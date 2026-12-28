@@ -554,6 +554,22 @@ These come from the game design and the art direction. Writers should know them,
 - Marking a section and playing it well come to the same thing.
 - In the solo, restored, the player may dance it with her. It is complete without her.
 
+## Plain telling
+
+Rulings for all eighteen chapters. The oblique manner was asked for at the start, and it stands only where it doesn't cost the player the thread. Where the two conflict, the thread wins, and these win over anything else in this file or in `outline.md`.
+
+- At every moment the player can answer three questions from what is on screen or was said in the last few lines: where am I, who is this, what am I trying to do.
+- The first time a name appears, the same passage says who that person is to Berit.
+- Every "it", "she", "that" and "them" has its noun inside the same exchange.
+- Each exchange makes plain what each speaker wants.
+- Every line of speech is marked with who says it. Stage directions say who does what.
+- Common words, short sentences, no idiom that needs a particular country. A fluent reader of English as a second language never has to guess. Plain does not mean flat: keep the specific objects, the dry humour and the restraint. Think of a good radio play.
+- A body voice speaks only when it tells the player something the scene has not: what the body notices, or which way it wants to go. The first time each voice speaks, the player is told what it is, once, lightly.
+- The first time each kind of interaction appears, one plain sentence says what to do with the hands and what counts as done. The interface says it, not the narration.
+- The aim is always on screen: one short sentence, an action the player can take. When something is counted, it says how many are left.
+- Nothing that can be touched is silent. A door that isn't ready, or a thing touched while somebody is waiting, gets an answer from a person in the room, and the answer says what is still to do.
+- A mystery is a question the player can put into words. If a player couldn't say what they don't know yet, it is not a mystery, it is a gap.
+
 ## Calls I made that you may want to change
 
 - The player learns in chapter 1 that Berit is the one who did not go on. Everyone in the cast knows, so hiding it would mean cheating for several chapters. The mystery is why, and how long.

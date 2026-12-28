@@ -29,7 +29,7 @@ function doubt(d) { const o = {}; for (const k in d.doubt) o[k] = { ...d.doubt[k
 function picture(t, sync) {
   const d = D(), person = st.person || d.person || 'berit', k = takeAt(t), cut = k ? clip.cuts[k - 1] : -9, [a, b] = span(), since = t - cut, figures = [], empty = d.empty ?? st.empty;
   let mem = st.memory; if (st.hideBadTracking) mem = Math.max(mem, .8 * (1 - Math.min(1, clip.confidence(t) / .7)));
-  const fig = { id: 'one', person, look: st.look, memory: mem, doubt: doubt(d), take: k, paint: st.paint };
+  const fig = { id: 'one', person, outfit: st.person ? undefined : d.outfit, look: st.look, memory: mem, doubt: doubt(d), take: k, paint: st.paint };
   let c = cameraFor(k), dim = 1;
   if (empty) { const dark = Math.min(8, (b - a) / 3), u = (b - t - dark) / Math.min(3, dark); dim = u >= 1 ? 1 : u > 0 ? .03 + .97 * u * u : .03; } // the last eight seconds are almost black
   else if (since < 2 * PULSE && cut >= a + 1e-6) { // a cut: the last drawing held for a pulse, then its outline on bare ground for a pulse
@@ -39,7 +39,7 @@ function picture(t, sync) {
     fig.pose = sample(t);
     if (d.lag) { const now = fig.pose, h = [now.q[0], now.q[2]]; fig.echoes = Array.from({ length: d.times || 1 }, (_, i) => { const p = sample(Math.max(clip.segments[k][0], a, t - d.lag * (i + 1) / (d.times || 1))); return stand(p, { x: h[0] - p.q[0], z: h[1] - p.q[2] }); }); }
     figures.push(fig);
-    if (d.partner) figures.push({ ...fig, id: 'two', person: d.partner.person, echoes: undefined, pose: facing(t, a, b, k, d.partner) });
+    if (d.partner) figures.push({ ...fig, id: 'two', person: d.partner.person, outfit: d.partner.outfit, echoes: undefined, pose: facing(t, a, b, k, d.partner) });
     // the rest of the company: outlines, each entering a round after the one before
     const n = st.group || d.company || 0; for (let i = 1; i <= n; i++) { const u = t - i * (st.group ? 2 : 5) * PULSE; if (u < Math.max(a, clip.segments[k][0])) continue; figures.push({ id: 'c' + i, style: 'line', person: ['dancer', 'berit', 'ambrose'][i % 3], take: k, weight: .9, pose: stand(sample(u), { x: (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .95, z: -.35 * i, scale: [1, .97, 1.04][i % 3] }) }); }
     // earlier viewings stay underneath, up to three

@@ -7,11 +7,13 @@ import { clamp, lerp, smooth } from './draw.js';
 // `match` is walked by rounds that somebody really danced, `off` by rounds that nobody did. When `off` runs out the story goes on
 // with the figure as uncertain as she left it. Add a round by adding a line; world.change() is where each word is carried out.
 export const BOUTS = { // the numbers live here, under the id in the tag, and not in the tag
-  'laying-out': { kind: 'count', cue: 'learn-laying-out', layers: [[7, 4], [5, 6]], second: 'down', music: 11,
+  'laying-out': { kind: 'count', cue: 'learn-laying-out', layers: [[7, 4], [5, 6]], second: 'down', music: 11, rounds: 3, // three true rounds and it is learned, each worth a third of the most it may write
+
     match: [
       { change: 'alone', note: 'he stops going with her and watches; her knee remarks on it' },
-      { change: 'lamp', note: 'the lamp is brought nearer: the ground she dances on is lit further along' },
       { change: 'behind', note: 'somebody enters behind her, one phrase late, in line; the count is kept in strokes' },
+      // for a longer bout: with three rounds these two are not reached
+      { change: 'lamp', note: 'the lamp is brought nearer: the ground she dances on is lit further along' },
       { change: 'both', note: 'the music leans on five and six while the feet go on in seven and four; the water comes up; the count is in figures' }],
     off: [
       { change: 'said', note: 'he says whose count that was, and she starts nearer the front of the step' },
@@ -39,7 +41,7 @@ export class Count {
     const first = this.phrase === 'walk'; this.seq.push(Math.min(n, 12)); this.end = c - len + n; if (first) { this.steps = Math.min(n, 9); this.emptied = 0; if (this.data.second === 'wait') this.settle(true); } else { this.q = Math.max(this.q, .8); this.settle(true); } this.taught = Math.max(this.taught, first ? 2 : 3); }
   settle(set) { // the pair is down: a round is over
     this.setDown = 1; this.w.setPair(this); const k = this.seq.join(','), match = this.data.layers.some(l => l.join() === k); this.log.push({ seq: this.seq.slice(), match, sure: this.sure });
-    if (match) { const D = this.data; this.stage++; this.dry = 0; this.doubt = 0; if (D.plain ? this.stage > D.match.length : this.sure >= .8 - 1e-6 && this.prev === 'match') this.over = 'done'; if (!D.plain) this.sure = Math.min(this.most, +(this.sure + TUNE.trueGain).toFixed(3)); this.prev = 'match'; this.enter = D.match[this.stage - 1] || null; }
+    if (match) { const D = this.data; this.stage++; this.dry = 0; this.doubt = 0; if (D.plain ? this.stage > D.match.length : D.rounds ? this.stage >= D.rounds : this.sure >= .8 - 1e-6 && this.prev === 'match') this.over = 'done'; if (!D.plain) this.sure = Math.min(this.most, +(this.sure + (D.rounds ? this.most / D.rounds + .001 : TUNE.trueGain)).toFixed(3)); this.prev = 'match'; this.enter = D.match[this.stage - 1] || null; }
     else { this.dry++; this.doubt = TUNE.doubt; if (this.prev === k && !this.steadied[k]) { this.steadied[k] = 1; if (!this.data.plain) this.sure = Math.min(this.most, this.sure + TUNE.steadyGain); } this.prev = k; const o = this.data.off[this.offs++]; if (o) { this.enter = o; if (this.offs <= 3) this.w.remark(this.id, 'off' + this.offs); else this.w.remark(this.id, 'help'); } else this.over = 'done'; } // nobody is kept here: the scene goes on
     if (this.over) this.enter = null; else if (match && this.enter) this.w.change(this, this.enter.change, 'now');
     this.w.sound.make('patten', { level: .7 }); }

@@ -33,8 +33,8 @@ Call `render` every frame with your own time. Marks are renewed `cadence` times 
 | `style: 'line'` | outline only, cheap. Also `weight`, `ink`, `bare` (no face or hands), `alpha` |
 | `take` | change it at a camera cut, so nothing is carried over |
 | `hold` | keep the last drawing as it is |
-
-| `outfit` | `'street'`, `'steps'`, `'dance'` (Berit), `'shop'`, `'dance'` (Ambrose), or `{ coat, apron, shoes }`. `coat` runs from 1 (on) through off the shoulders, off the arms and hanging from the nearer hand, to 0 (gone: put a coat where it went). Left out, Berit is in `dance` and Ambrose in `shop` |
+| `nib` | how heavy the contour and every line in it are, 1 as designed. The illustrated rooms use .66 |
+| `outfit` | `'street'`, `'steps'`, `'dance'`, `'rehearsal'` (Berit), `'shop'`, `'dance'` (Ambrose), or `{ coat, apron, shoes }`. `coat` runs from 1 (on) through off the shoulders, off the arms and hanging from the nearer hand, to 0 (gone: put a coat where it went). Left out, Berit is in `dance` and Ambrose in `shop` |
 
 `contradicted`, `wiped` and `overworked` are drawn, not filtered: where the part was a few drawings ago, as an outline; the contour gone over again; a stroke of rag with a hard edge; a patch left as bare ground. Nothing fades out. At `paint` 0 skin is the colour of the ground, so whatever stands behind a walking figure does not show through it.
 
@@ -66,6 +66,8 @@ To take over from a walking figure: `clip.at` with its spot and facing, `place` 
 Coat and apron are cloth of their own, hung from chest, waist and hips, pushed out by the thighs and stopped by the floor. They are not painted on the legs.
 
 ## Added in this round
+
+`rehearsal` is for dark boards: long sleeves and long trousers, nearly white (`CAST.berit.rehearsal`). As an object, `{ dress: 'rehearsal' }`. In `dances.js` a dance or its partner may carry `outfit`. The folds in the coat are places on the cloth (`coatFolds`), so they go with the stride and the turn. When the legs pass each other the figure is redrawn sooner than the beat, at most every 30 ms.
 
 All earlier names work as before. New: `CAST`, `OUTFITS`, the `outfit` field, `pairs` in `setStage` (`[{ x, z, turn }]`, pattens standing with nobody in them), and in `dances.js` `pairs` and `partner` (`{ person, apart, late }`: a second body half a turn round, `late` seconds behind). `PEOPLE` entries may carry `shirt`, `over`, `shoe`, `beard`, `hem`; one without them is drawn as before.
 

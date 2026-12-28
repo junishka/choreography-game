@@ -19,22 +19,36 @@ No server is needed, and nothing is fetched at run time.
 
 ## Hands
 
-Arrows or A and D go, Shift or a double click runs, a click goes to a place. Space touches; keeping it turns a thing over, or does what has to be held. In a dance, hold and let go. Down kept for half a second kneels, longer sits; tapped, Up and Down change depth. Tab walks to the next thing. M marks it, C is Pell's card, N shows the count, Esc stops.
+Arrows or A and D go, Shift or a double click runs, a click goes to a place. Space touches; keeping it turns a thing over, or does what has to be held. In a dance, hold and let go. Down kept for half a second kneels, longer sits; tapped, Up and Down change depth. Tab walks to the next thing. M marks it, C is Pell's card, N hides or shows the count, a number key takes the choice beside it, Esc stops.
 
 ## The counting rule
 
 - Hold: she starts on the next count (a press up to a quarter of a count late still catches the one just gone). A count is 0.8 s.
 - Let go: the phrase was as long as the nearest whole count, so there is half a count either side. The same window as `score.measure`. We work it out in `sound.js`/`bout.js` because `measure` always waits for the next count, and the second hold has to run straight on from the first.
-- 7 then 4, or 5 then 6, is a round that somebody really danced: 0.2 surer. Any other pair adds nothing, or 0.04 once if it is done twice alike. Under 2.5 counts is a stumble and is not judged.
-- At 0.8, one more true round after a true one ends it. After five rounds that were nobody's, the scene goes on with the figure as uncertain as she left it.
+- 7 then 4, or 5 then 6, is a round that somebody really danced, and counts. Any other pair adds nothing, or 0.04 once if it is done twice alike. Under 2.5 counts is a stumble and is not judged.
+- Three true rounds end it (`rounds` in `bout.js`), each worth a third of 0.8. After five rounds that were nobody's, the scene goes on with the figure as uncertain as she left it.
 
 **No two rounds are alike.** What changes is a list in `src/bout.js`, one entry a round; `World.change()` carries each out. Keep it that way: add a round by adding a change.
 
 ## Where things are
 
-`tuning.js` every number worth arguing about. `sets.js` the places, their spots and things. `body.js` how she moves. `drawn.js` puts `../src/figure.js` into the scene. `figure.js` is the flat stand-in: the same two people, dressed from `CAST` in `../src/figure.js`, so change a colour there and both change. What she has on is `World.wearing()`. `world.js` what is where and what is painted. `bout.js` learning: one engine, a class per kind (`Count`, and a small `Lean`). `barks.js` where a passing remark is set off (the words are in the ink). `story.js`, `book.js`, `sound.js` are the seams to ink, the page and the score.
+A set with a `look` draws her with a line a third thinner; `look: { nib: 1 }` gives the full weight back. A set with `dress: 'rehearsal'` puts her in the light clothes for the dark stage, barefoot and without the coat.
 
-Seven places in `main.js` match story lines by their text, because no tag says it: "Your coat goes down", "The kneeler goes down" (her coat comes off on both), "He hangs the pair", "leans the pole", "You sit down on the step", "He sets Joris", "It holds." If one is rewritten, the words still play and only the matching gesture is lost.
+`tuning.js` every number worth arguing about. `sets.js` the places, their spots and things. `body.js` how she moves. `drawn.js` puts `../src/figure.js` into the scene. `figure.js` is the flat stand-in: the same two people, dressed from `CAST` in `../src/figure.js`, so change a colour there and both change. What she has on is `World.wearing()`. `world.js` what is where and what is painted. `bout.js` learning: one engine, a class per kind (`Count`, and a small `Lean`). `barks.js` where a passing remark is set off (the words are in the ink). `how.js` the first-time instructions. `story.js`, `book.js`, `sound.js` are the seams to ink, the page and the score.
+
+`main.js` no longer matches any story line by its text. A gesture that belongs to a line is an `# act:` tag on it: `pole-out`, `pole-down`, `coat-down`, `kneeler-down`, `joris-set`, `sit`, `stand`. Rewrite the words as you like and keep the tag.
+
+## What tells the player what to do
+
+- **The aim**, at the top of the book, always. `# aim: text` on a line sets it, `# aim: none` clears it. `# until: text` is the aim while a line waits for her to walk somewhere. Where the player is free to choose, the ink function `aim_now()` may say it from the state ("Look at two more things in the shop.").
+- **The slip**, at the top of the picture: one sentence for each kind of thing done with the hands, the first time only. The words are in `src/how.js`, and `howTo()` in `main.js` says when.
+- **The numbers**, on the same slip during a count. A number is lit for exactly as long as letting go would be judged as that number. Under them is how the last round went. N hides them.
+- **Everything that can be chosen now** is at the foot of the page, near or far. A far one is dimmer and has a number key; taking it walks her there.
+- **A decision** is held for 1.8 s and fills its line as it goes. Letting go early only tries it. A number key walks her there and tries it, and never decides.
+- **Too early**: the shop door, or a thing touched while Ambrose is waiting, makes him say what is still to do. That is `bark_tull_shop("shop-door" or "thing", "early")`, by `c01_stage`.
+- **A voice's first line** is preceded by one line saying which part of her it is: the ink function `meet(who)`.
+
+The slice starts at the knot `slice_opening`, which stands in for the two scenes it doesn't play.
 
 ## Putting real drawings in
 
