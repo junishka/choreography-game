@@ -570,6 +570,16 @@ Rulings for all eighteen chapters. The oblique manner was asked for at the start
 - Nothing that can be touched is silent. A door that isn't ready, or a thing touched while somebody is waiting, gets an answer from a person in the room, and the answer says what is still to do.
 - A mystery is a question the player can put into words. If a player couldn't say what they don't know yet, it is not a mystery, it is a gap.
 
+Pace, for all chapters:
+
+- No line exists only to inform. A fact enters carried by something happening: a want, a refusal, a joke, a thing being handled. Otherwise it waits for a later scene, or it lives in something the player may choose to look at. Two lines in a row that only hand over facts is the limit.
+- A long exchange is welcome while it has momentum: somebody wants something, somebody else resists, and each line shifts something. There is no cap on its length. Don't chop a scene to meet a count, and don't put in an action only to break a run.
+- Narration that repeats the picture is cut. If the figure can do it, the figure does it, with an `# act:` tag if it needs one.
+- A line of speech is one thought. About fourteen words where it can be, two short sentences as a rule.
+- Few inner voices, each one short. Two never speak back to back unless they disagree.
+- What is worth keeping and not needed goes into optional things in the room. Optional reading isn't dense reading.
+- A line that can be missed for a moment may arrive by itself while she walks (`# auto`). The page keeps everything that was said.
+
 ## Calls I made that you may want to change
 
 - The player learns in chapter 1 that Berit is the one who did not go on. Everyone in the cast knows, so hiding it would mean cheating for several chapters. The mystery is why, and how long.
