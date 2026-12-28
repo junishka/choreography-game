@@ -8,7 +8,7 @@
 import { canvas } from './draw.js';
 export const ART = {}; let cache = new Map();
 export const ok = id => !!ART[id]?.ready;
-export const which = new URLSearchParams(location.search).get('art') || '';
+const asked = new URLSearchParams(location.search).get('art'); export const which = !asked ? 'box' : asked === 'drawn' ? '' : asked; // the illustrated places unless told otherwise; ?art=drawn is the set drawn in code
 export function loadArt(all, changed) { let left = 0; const list = {}; for (const k in all) if (!k.includes('/')) list[k] = all[k]; for (const w of which.split(/[+ ]/)) for (const k in all) if (w && k.startsWith(w + '/')) { const mine = w + '/'; const id = k.slice(mine.length); if (!/-(line|colour|ground)$/.test(id)) { delete list[id + '-line']; delete list[id + '-colour']; } list[id] = all[k]; }
   for (const [id, a] of Object.entries(list)) { left++; const img = new Image(), A = ART[id] = { n: 1, rows: 1, height: 1.9, foot: .96, ...a, img }, end = () => { if (--left === 0) { cache = new Map(); changed(); } }; img.onload = () => { A.ready = true; end(); }; img.onerror = end; img.src = a.src; } return ART; }
 function cut(id, i, row, k, dark) { // one cell at the size it is wanted, kept

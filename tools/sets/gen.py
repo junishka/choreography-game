@@ -67,7 +67,7 @@ w_ = load('b-training-room.webp')[300:440, 300:396] @ [.3, .59, .11]; big = np.a
 
 # ---- the room as a box, ?art=box, from two versions of one picture: full/shop-cleared.jpg is the room, and what full/shop.jpg has more of is what can be taken. The bench and the stove are cut so that he can stand behind them
 # Every number is in the pixels of a picture 2000 wide. A larger one of the same room needs nothing changed here: it is read off U.
-box = load('full/shop-cleared.jpg'); H, W, _ = box.shape; U = W / 2000; s = lambda v: round(v * U); K = 269.4 * U; LINE = np.zeros_like(box) + [43, 35, 29]
+box = load('full/shop-cleared-2.jpg' if os.path.exists(SRC + 'full/shop-cleared-2.jpg') else 'full/shop-cleared.jpg'); H, W, _ = box.shape; U = W / 2000; s = lambda v: round(v * U); K = 269.4 * U; LINE = np.zeros_like(box) + [43, 35, 29]
 P = lambda ps, x=0, y=0, k=1: poly((W, H), [((x + a * k) * U, (y + b * k) * U) for a, b in ps]); o3 = lambda ps: P(ps, 780, 580, 1 / 3); o2 = lambda ps: P(ps, 1340, 300, .5); o5 = lambda ps: P(ps, 1105, 430, .2)
 def cutout(id, m, b, ax, ay, img=box, two=False, **o): # two: a thing that waits in outline first
     x0, y0, x1, y1 = (s(v) for v in b); a_ = soft(m, .8 * U)[y0:y1, x0:x1]; o.update(px=K, x=round((ax * U - x0) / K, 4), y=round((ay * U - y0) / K, 4)); keep(id + ('-colour' if two else ''), img[y0:y1, x0:x1], a_, **o)
@@ -89,9 +89,10 @@ in_ = np.zeros((H, W), bool); in_[s(109):s(1016), s(79):s(1921)] = True; pap = n
 keep('tull-shop-ground', room2, al, **o); cutout('bench', bench, (830, 630, 1335, 910), 1086, 904, shade=False); cutout('stove', stove, (1385, 325, 1565, 900), 79, 848, shade=False)
 cutout('nail-pair', nail, (1300, 602, 1382, 692), 1342, 612, two=True); cutout('lasts', last, (1285, 438, 1332, 486), 1308, 478, two=True)
 # what is in the one picture and not in the other. Only inside these boxes: the maker of the pictures also redraws small things nobody asked about
-more = load('full/shop.jpg'); df = Image.fromarray(np.abs(more - box).max(2).astype('uint8')).filter(ImageFilter.GaussianBlur(2)); df = Image.fromarray(((np.asarray(df) > 22) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(25)).filter(ImageFilter.MinFilter(25)).filter(ImageFilter.MinFilter(7)).filter(ImageFilter.MaxFilter(7)); df = np.asarray(df) > 0
+more = load('full/shop.jpg'); df = Image.fromarray(np.abs(more - load('full/shop-cleared.jpg')).max(2).astype('uint8')).filter(ImageFilter.GaussianBlur(2)); df = Image.fromarray(((np.asarray(df) > 22) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(25)).filter(ImageFilter.MinFilter(25)).filter(ImageFilter.MinFilter(7)).filter(ImageFilter.MaxFilter(7)); df = np.asarray(df) > 0
 for id, (x, y, w, h), ax, ay in (('pole', (423, 464, 54, 270), 442, 480), ('kneeler', (1699, 629, 131, 158), 1765, 645), ('kneeler-bare', (1699, 629, 131, 158), 1765, 645), ('eighth', (628, 650, 168, 84), 712, 690), ('boots', (726, 803, 135, 109), 726, 905), ('boots-gone', (726, 803, 135, 109), 726, 905), ('joris', (268, 912, 176, 89), 356, 990)):
     b = (x - 4, y - 4, x + w + 4, y + h + 4); m = np.zeros((H, W), bool); m[s(b[1]):s(b[3]), s(b[0]):s(b[2])] = df[s(b[1]):s(b[3]), s(b[0]):s(b[2])]; cutout(id, m, b, ax, ay, img=more, two=True)
+    if id == 'eighth': cutout('eighth-held', m & ~(grow(more[..., 1] > more[..., 0] + 1, 3) | (np.indices((H, W))[0] > s(706))), b, ax, ay, img=more, two=True) # in the hand it comes without the felt
 for id in ('boathook-line', 'boathook-colour'): ent['box/' + id] = ent['gen/' + id] # the whole pole, for the hand
 base = json.load(open(OUT + 'art.json')) # the card is mine, put into that hand's ink and wash: neither picture has one
 for part in ('', '-colour', '-line'):
@@ -100,5 +101,6 @@ for part in ('', '-colour', '-line'):
 # ---- the quay, from the present-day street. The steps stand in profile at row 594, where a metre is 96 pixels, and that is where people walk
 st = load('full/tide-steps.jpg'); u = st.shape[1] / 1344; paper = np.median(st[-round(25 * u):, 200:-200].reshape(-1, 3), 0); in_ = np.zeros(st.shape[:2], bool); in_[round(34 * u):round(722 * u), round(35 * u):round(1309 * u)] = True; al = np.where(in_, 1, step(np.abs(st - paper).max(2), 22, 48)); o = dict(x0=round(10.52 - 346 / 96, 4), top=round(642 / 96, 4), px=96 * u); keep('quay-ground', st, al, **o)
 
+for id in ('tull-shop-line', 'quay-line', 'tull-shop-colour', 'quay-colour'): keep(id, np.zeros((4, 4, 3)), np.zeros((4, 4)), x0=0, top=0, px=100) # nothing, so that the drawn room's line does not show through
 f = OUT + 'art.json'; j = {k: v for k, v in json.load(open(f)).items() if not k.startswith(('gen/', 'box/')) or v.get('keep')}; j.update({k: v for k, v in ent.items() if k not in j})
 open(f, 'w').write('{\n' + ',\n'.join(' ' + json.dumps(k) + ': ' + json.dumps(v) for k, v in j.items()) + '\n}\n'); print(len(ent), 'pieces in play/art/gen')

@@ -15,7 +15,7 @@ export const genShop = { ...shop, width: 6.3, floor: .72, edge: null, z: [.6, 1.
     { id: 'nail-pair', box: [3.76, 2.02, 4.32, 1.15], art(g, p, s) { if (!s.gone) put(g, 'nail-pair', p, px(870), (657 - 252) / 207, 0, s); return true; } },
     { id: 'stove', box: [4.66, 2.86, 5.56, -.14], draw() {} }, { id: 'eight-lasts', box: [4.3, 2.1, 6.2, 1.6], art(g, p, s) { if (!s.gone) put(g, 'lasts', p, px(1177), (657 - 262) / 207, 0, s, { i: 5, turn: s.crooked ? .14 : 0 }); return true; } },
     move('programme-stuffing', -2.2, { front: .8 }), { id: 'bench', front: .72, box: [2.4, 1.2, 4.8, -.3], art: (g, p, s) => put(g, 'bench', p, 0, 0, 0, s) }, move('rehearsal-tape', -2.4)],
-  hang: [120, 243, 364, 487, 609, 736, 855, 979, 1103, 1224].map((u, i) => ({ x: px(u), y: 2.67, len: .3, a: 0, v: 0, seed: 200 + i * 9 })) };
+  hang: [120, 487, 855, 1224].map((u, i) => ({ n: i * 3, x: px(u), y: 2.67, len: .3, a: 0, v: 0, seed: 200 + i * 9 })) };
 for (const T of genShop.things) T.draw ||= T.art;
 
 // The shop as a room seen from the stalls. ?art=box. One picture in one-point perspective; people walk across the front of it, so they stay side-on and true.
@@ -23,7 +23,7 @@ for (const T of genShop.things) T.draw ||= T.art;
 // box: where the lines run to, how much further off the back wall is than the front of the floor, how deep the floor is in z, and the depth the scale is true at.
 const u = q => (q - 53) / 181, v = q => (570 - q) / 181;
 const big = (g, id, p, X, Y, s, o) => put(g, id, p, (X - 79) / 269.4, (848 - Y) / 269.4, 0, s, { on: true, ...o });
-export const boxShop = { ...shop, width: 6.84, floor: .72, edge: null, box: [u(672), 1.527, 2, 1.35], stays: true, shade: .42, look: { ink: '#3a2c22', light: '#fbe6c0', much: .6 }, z: [1.15, 1.7], start: { x: .8, z: 1.4 }, bounds: [.5, 6.45], way: [3.7, 1.4, .2], light: [5.2, 1.2, .3], bout: { x: 1.5, z: 1.35, step: .4 }, home: { x: 3.85, z: .3 }, hang: [],
+export const boxShop = { ...shop, tall: [2.72, .6], width: 6.84, floor: .72, edge: null, box: [u(672), 1.527, 2, 1.35], stays: true, shade: .42, look: { ink: '#3a2c22', light: '#fbe6c0', much: .6 }, z: [1.15, 1.7], start: { x: .8, z: 1.4 }, bounds: [.5, 6.45], way: [3.7, 1.4, .2], light: [5.2, 1.2, .3], bout: { x: 1.5, z: 1.35, step: .4 }, home: { x: 3.85, z: .3 }, hang: [],
   at: { back: 2.2, gate: 1.9, left: 3.05, begin: 2.5, past: 3.7, end: [4.86, 4.9], out: 5.2, near: [2.6, 2.5], door: 1.0, pair: [2.1, 2.25], hands: .8 },
   zones: [['joris-pattens', 1.05, .25], ['eighth-pair', 2.3, .3], ['bench', 3.7, .6], ['eight-lasts', 4.5, .3], ['stove', 5.1, .3], ['soles', 3.2, .3]],
   spots: { ...shop.spots, 'shop-door': spot('shop-door', .7, [.5, 1.2, .6], [.65, 1.05, 1.1]), boathook: spot('boathook', 1.6, [1.36, 1.1, .3], [1.38, 1.3, 1.0]), 'joris-pattens': spot('joris-pattens', 1.2, [1.05, .1, 1.5], [1.1, .25, 1.5]), 'eighth-pair': spot('eighth-pair', 2.15, [2.35, .7, .3], [2.35, .95, 1.0]),
@@ -41,4 +41,6 @@ for (const T of boxShop.things) T.draw ||= T.art;
 
 // the quay, ?art=box: six steps in profile at the left, the harbour road to the right. The picture has nothing to the left of the bottom step, so they arrive on it, and no way for the water to rise
 const Q = { x: 8.51, w: .335, h: .139, n: 6 };
-export const quay = { ...street, art: 'quay', sheet: 'quay', paper: '#c2a27a', width: 20.5, still: true, shade: .34, look: { ink: '#352d28', light: '#e6dccb', much: .7 }, patchA: .55, begin: [8.8, 9.7], start: { x: 8.8, z: 1.1 }, bounds: [8.45, 19.8], top: Q.n * Q.h, wet: () => false, things: street.things.filter(T => T.id !== 'pattens-row'), spots: { ...street.spots, 'pattens-row': { ...street.spots['pattens-row'], x: 11.5, look: [10.9, 1, .1] } }, ground: x => x < Q.x ? 0 : Math.min(Q.n, Math.floor((x - Q.x) / Q.w) + 1) * Q.h };
+export const quay = { ...street, art: 'quay', sheet: 'quay', tall: [6.29, .79], from: 7.28, paper: '#c2a27a', width: 20.5, still: true, shade: .34, look: { ink: '#352d28', light: '#e6dccb', much: .7 }, patchA: .55, begin: [8.8, 9.7], start: { x: 8.8, z: 1.1 }, bounds: [8.62, 19.8], top: Q.n * Q.h, wet: () => false, things: street.things.filter(T => T.id !== 'pattens-row'), spots: { ...street.spots, 'pattens-row': { ...street.spots['pattens-row'], x: 11.5, look: [10.9, 1, .1] } }, ground: x => x < Q.x ? 0 : Math.min(Q.n, Math.floor((x - Q.x) / Q.w) + 1) * Q.h };
+// Patten Row is the same harbour, walked the other way: in from the right, past the lamp, to the arched door beside the lit window, across the road
+export const harbourRow = { ...quay, id: 'patten-row', start: { x: 18.9, z: 1.15, heading: 3.14 }, bounds: [11.6, 19.8], way: [12.0, 2.1, -.6], bout: null, things: [], hang: [], patch: null, spots: { 'shop-door': { ...street.spots['shop-door'], x: 12.05, look: [12.0, 2.2, -1] } }, zones: [['drain-cover', 17.2, .5], ['lamp', 16.6, .4], ['gutter', 14.6, .5], ['window', 13.2, .5], ['tull-shop', 12.4, .5]] };
