@@ -4,21 +4,34 @@ This is for you, filming yourself, probably alone, probably in a room that is sl
 
 ## How much there is
 
-There are two sets. Berit walking about is 24 short takes, 4:05 in all, and the game can't be played without it. The dances are 28 takes and come to 19:46. Together that is 23:51 of finished footage.
+Four sets.
 
-Film in this order: everyday Berit, then the dances marked A, then B, then C.
+| Set | Takes | Length |
+|---|---|---|
+| Berit walking about, 24 to begin with and 17 that the game design added | 41 | 7:03 |
+| Other people, standing about and walking | 9 | 2:53 |
+| The dances | 28 | 19:46 |
+| Pieces of the dances, for the player to learn with | 11 | 5:20 |
+| Together | 89 | 35:02 |
 
-- A, the first dances: 8:12. More than half of that is one take of 4:10. Without it the A list is 4:02.
-- B, next: 9:07. Again 4:10 of it is one take.
-- C, if there's time: 2:27. The game has a fallback for each one.
+That is finished footage. With three takes, a slow one, and the calibration each time, expect to be filming for five or six times as long.
 
-If you can only do one evening on the dances, do `laying-out`, `laying-out-warped`, `inward-marked`, `holding` and the first eleven rounds of `inward-wing`. That covers most of chapter 1, and the start of the ending.
+Film in this order:
+
+1. One test take, put all the way through to the painted figure.
+2. The first evening of Berit walking about.
+3. A, the first dances and the two pieces that chapter 1 is played with: 9:09. More than half of that is one take of 4:10. Without it, 4:59.
+4. The rest of Berit, and the other people.
+5. B: 13:30. Again 4:10 of it is one take.
+6. C, if there's time: 2:27. The game has a fallback for each one.
+
+If you can only do one evening on the dances, do `laying-out`, `laying-out-pauses`, `laying-out-ends`, `laying-out-warped`, `inward-marked` and `holding`. With the first evening of walking, and `berit-set-floor` and `berit-support`, that is chapter 1 near enough. The one after it should be `inward-wing`. It's in chapters 10, 11, 13 and 18, and it's what her hand does whenever the player leaves her alone, so it's worth more than any other take here.
 
 ## Berit, walking about (needed first)
 
 The player moves her through every room for five hours, so these are seen more than anything else on this list. She is forty-four, she lifts people for a living, and she trained until she was twenty-four and then stopped. All of that should be in the walk and none of it should be shown. Wear shoes you'd go to work in.
 
-Film from the side, square to your path, because the rooms are seen like a stage from the audience. For anything that travels, cross the whole frame at an even pace, once in each direction. Don't rely on us flipping it, because her two sides aren't the same. For clips that loop, finish in the position you began in. Everything else should start and end in the stance of `berit-stand`, facing the same way, so that one can follow another.
+Film from the side, square to your path, because the rooms are seen like a stage from the audience. For anything that travels, cross the whole frame at an even pace, once in each direction. Don't rely on us flipping it, because her two sides aren't the same. Use a click: walk at 112, run at 150. Do them as if you were going to the shops. For clips that loop, finish in the position you began in. Everything else should start and end in the stance of `berit-stand`, facing the same way, so that one can follow another.
 
 | Id | Length | How |
 |---|---|---|
@@ -28,15 +41,15 @@ Film from the side, square to your path, because the rooms are seen like a stage
 | `berit-run` | 0:06 | For a tram. She's good at it and hasn't done it for a while. The arms are better than the legs. |
 | `berit-start-stop` | 0:10 | Standing to walking to standing, twice. Then walking to running to walking. |
 | `berit-turn` | 0:10 | Turning round, on the spot and out of a walk, both ways. She does it round one foot, cleanly, and it's the one thing that gives her away. |
-| `berit-stairs-up` | 0:06 | Good leg first. Hand near a rail and not on it. |
-| `berit-stairs-down` | 0:06 | Slower than up. The left knee is the reason. |
+| `berit-stairs-up` | 0:12 | Twice. Good leg first, with a hand on the rail. Then again without looking for the rail, for after chapter 8. |
+| `berit-stairs-down` | 0:12 | Twice. Slower than up, hand on the rail, because of the left knee. Then again without it. |
 | `berit-sit` | 0:12 | Sits, stays, gets up without using her hands. On the edge of the chair and not in it. |
 | `berit-kneel` | 0:12 | Down on the right knee, work at something on the floor, up again. |
 | `berit-floor` | 0:16 | All the way down to lying, and up, the way she teaches it: side, elbow, hands and knees, foot through. |
 | `berit-reach-high` | 0:06 | To a shelf. The ribs go first. |
 | `berit-reach-low` | 0:06 | To something at shin height, folding at the hips, back long. |
 | `berit-lift` | 0:10 | Picks up something heavy from the floor. Close to her, feet apart, breath out. Textbook. It's her job. |
-| `berit-carry` | 0:08 | Walks with it. Then the same with something light held in both hands. |
+| `berit-carry` | 0:14 | Walks with it. Then with a pair of shoes held low at the ribs, seven steps at 75. This is the walk of Laying Out and has to match it. |
 | `berit-handle` | 0:12 | Standing at a table, turns a small object over and looks at the underneath, puts it down square. Palms and thumbs clear to the camera. The most used clip in the game after the walk. |
 | `berit-push` | 0:08 | Leans into something heavy on wheels. A hoist, a piano. |
 | `berit-wade` | 0:08 | Walking in water to the shin. Lift, place, and wait for the water. |
@@ -47,15 +60,51 @@ Film from the side, square to your path, because the rooms are seen like a stage
 | `berit-run-late` | 0:06 | The run again, for chapter 17. The same person, six weeks on. Only do this if you feel a difference. |
 | `berit-walk-late` | 0:08 | The walk for chapters 16 to 18. Weight equal on both legs. Nobody needs to notice. |
 
-In the first evening do `berit-stand`, `berit-walk`, `berit-run`, `berit-turn`, `berit-start-stop`, `berit-kneel` and `berit-handle`. With those the shop can be walked.
+In the first evening do `berit-stand`, `berit-walk`, `berit-run`, `berit-turn`, `berit-start-stop`, `berit-floor`, `berit-kneel` and `berit-handle`, three clean cycles of anything that repeats. With those the shop can be walked.
 
 ### Room for more
 
-The designer will add to this set. Things I expect to be asked for: climbing a ladder, winding a wheel, holding a torch, walking arm in arm with somebody slower. The other people in the rooms also need to stand, sit and turn round. Twelve of them could share a few clips to begin with, but Ambrose at his bench, Odile at her sink and Hedda with her hands under her arms ought to have their own.
+These are the ones the game design asked for. If you only have an hour, do `berit-set-floor` and `berit-support`.
 
 | Id | Length | How | Asked for by |
 |---|---|---|---|
-| | | | |
+| `berit-set-floor` | 0:06 | sets a pair down on the floor from standing, and again from kneeling. Hand arrives last | shop, steps |
+| `berit-head` | 0:06 | only the head, left and right, as if someone had come in | everywhere |
+| `berit-run-turn` | 0:06 | running, turn, running back. Both ways | Herring, streets |
+| `berit-run-stop` | 0:06 | a run that stops in two steps, and one that drops to a low walk | Herring |
+| `berit-crouch` | 0:06 | down to look under something, and up | shop |
+| `berit-floor-sit` | 0:10 | sit down on a step or the floor, stay, get up | steps, 16 |
+| `berit-pass` | 0:08 | takes something from behind at waist height and gives it on in front | remake, 14 |
+| `berit-sleeve` | 0:10 | takes someone by the sleeve and walks them three steps, and turns someone by the shoulders | rehearsals |
+| `berit-support` | 0:20 | hip to hip with someone, arm across the back, down to the floor with them. Then wrist to wrist and sit back. Her side only | steps |
+| `berit-arm` | 0:12 | walking with somebody slower on your arm, and down four stairs | 15 |
+| `berit-cloth` | 0:20 | right hand on a hanging sheet, standing. Then let go | wing |
+| `berit-pole` | 0:10 | walks with a boathook or broom, turns with it, lets something down on the end | shop |
+| `berit-torch` | 0:08 | walks in the dark with a light, the other hand out | 11 |
+| `berit-ladder` | 0:08 | five rungs, up and down | crane |
+| `berit-wheel` | 0:10 | winds a heavy wheel, and pushes a beam with her back. A wall will do | lock |
+| `berit-door` | 0:06 | opens, goes through, closes behind her | everywhere |
+| `berit-wade-turn` | 0:08 | in water or pattens: turn, stop, one step up | 1, 11, 17 |
+
+If anything else is asked for, add it here and change the totals at the top.
+
+## Other people
+
+Three walks, shared out with different coats. For each: walk, stand, turn, sit, get up.
+
+| Id | Length | How | For |
+|---|---|---|---|
+| `other-heavy` | 0:30 | Weight in the heels. | Ambrose, Oskar |
+| `other-quick` | 0:30 | Upright, and there before you thought. | Casimir, Noor, Wen |
+| `other-careful` | 0:30 | Short steps, eyes on the floor. | Hedda, Odile |
+| `ambrose-bench` | 0:20 | Working at a bench, standing, not looking up. | the shop |
+| `ambrose-grab` | 0:03 | One hand shoots out and takes hold of the bench. | the shop |
+| `ambrose-down` | 0:20 | Going down with somebody at his left. His side only, to go with `berit-support`. | the steps |
+| `odile-sink` | 0:20 | At a sink with her back to us. Keep both elbows in sight. | 7, 15 |
+| `hedda-line` | 0:10 | Stops at a line on the floor as if stuck, then steps over it. | 10 |
+| `emeric-wheel` | 0:10 | Standing at a wheel. | 13 |
+
+The ids are mine. What to do is the designer's.
 
 ## The dances
 
@@ -90,19 +139,49 @@ The designer will add to this set. Things I expect to be asked for: climbing a l
 | `reeds-left` | 11, 18 | 0:30 | C | Hedda at 79, keeping still | standing | none |
 | `reeds-remade` | 10, 11, 18 | 0:30 | C | Hedda at 79, and everyone from her | standing | on the spot |
 
+## Pieces for the player to learn with
+
+While the player holds and lets go, the picture moves between places in these. They matter more to how the game feels than any of the B list. Still seconds between phrases are where it cuts, so keep them really still.
+
+| Id | Length | How | For | First? |
+|---|---|---|---|---|
+| `laying-out-pauses` | 0:27 | `laying-out` with a clear second of stillness at the end of the seven and of the four | `count` | A |
+| `laying-out-ends` | 0:30 | walk and set the pair down after two, three, four, five and six steps. Each is somebody's version, so do them as if they were right | `count` | A |
+| `herring-find-out` | 0:20 | the thirteenth alone. Running, hang, look, go on, in four directions | `flock` | B |
+| `mooring-noor-lean`, `mooring-piet-lean` | 0:23 each | on the towel: out as far as you honestly can over ten seconds, stay for three, back over ten. Evenly. The player slides up and down this take | `lean` | B |
+| `mooring-step` | 0:12 | one step to recover, each side. Not a stumble. A decision | `lean` | B |
+| `mooring-land` | 0:12 | Piet's landing early, and on twelve | `lean` | B |
+| `ebb-breath` | 0:58 | one breath, five out and four in, eight times at the same level. The take that goes down is the reward | `breathe` | B |
+| `reeds-hand` | 0:20 | one hand on a cup, close. Still, one finger touching, less, none | `join` | B |
+| `holding-renew` | 0:20 | from `holding`: ten fives where the renewing can only just be seen, and two where you have drifted and come back | `still` | B |
+| `inward-pieces` | 1:15 | each of the twenty-five alone, stillness to stillness, in order, full out | `string`, `run` | B |
+
+`laying-out-ends` and `mooring-land` are other people's right answers. Dance them as if nobody had ever told you otherwise.
+
 ## Before you film
 
 I haven't tested any of this against the motion tracking. The first evening should be one short take of standing, walking, going to the floor and turning your hands over, put all the way through to the painted figure, before you spend a day on the rest.
 
-- One camera, fixed, at about hip height, far enough back that your hands and feet stay in frame when you reach or lie down. No panning and no zoom.
-- One body in frame. Partner work is filmed as two solos (see Mooring). Mirrors covered.
-- Light from the front and side, so that your front and back look different. A plain wall. Socks and floor in different colours from each other.
-- Fitted clothes with bare forearms and ankles. A stripe of tape down the outside of each arm and leg, and a dot on the back of each hand, may help whoever checks which way round a limb is.
+- `../motion/FILMING.md` has the reasons and the measurements, and it wins over this list on anything to do with the camera. What follows is the short form.
+- One camera, locked on a tripod, level, between hip and chest height. No panning, no zoom, no cuts. One whole take is worth more than several good angles. A second phone at a right angle if you have one.
+- 4K, 50 or 60 frames a second, a fast shutter (1/250 at least, 1/500 for quick arms) and a lot of light. Send the original file and don't convert the frame rate.
+- Fill the height of the frame, with a small margin, floor included. Hands and feet stay in the picture when you reach or lie down. A hand should be about 100 pixels long.
+- Torso, sleeves and legs in three clearly different plain tones, and none of them the tone of the wall or floor. Better still, left and right sleeves in different colours, and the legs too. No black sleeves on a black top. Fitted, hair up.
+- Bare hands always. Bare feet for the dances, with a band of a different colour on each ankle. Shoes for walking about.
+- A plain wall with a clear line where it meets the floor. One body in frame. Partner work is filmed as two solos (see Mooring). Mirrors covered. Light from the front and both sides.
+- Start every take with the fifteen seconds in FILMING.md: clap, stand, arms out with palms forward and back, fists and pointing, quarter turns, walk the edges, back to the middle. Two still seconds, then begin. Two still seconds at the end.
 - Most faults will be in the hands and in crossed legs. When a palm turns, let it finish turning. When one leg passes behind the other, let the camera see light between them once before they close.
 - Unless a note says otherwise, face about 30 degrees off the camera and not flat to it. For anything that goes down, put the leg that slides behind on the camera side.
-- Stand still for two seconds at the start and the end. Clap once before you begin, for sync.
 - Use a click. A count is 75 to the minute everywhere. In Inward and the Holding the numbers are pulses, and those are 150 to the minute.
-- Do three takes of each. Do the small ones when you're tired and the floor ones when you're not.
+- Do three takes of each, and then once more at half speed, for the hands and the order of the limbs. Do the small ones when you're tired and the floor ones when you're not.
+- For every dance and every piece, one take with the counts called aloud, and say so on the slate. We turn that into markers, one for each count and one for each end of a phrase. In a warped version call the character's own wrong count. This is on top of the three.
+- A roll, a deep fold or a kneel with your back to us is where the tracking guesses. Turn it side-on or to a diagonal, and never point your head or feet at the camera. If a held palm matters, tilt it a little toward the lens.
+- Once, film your hands close, forearm to fingertips filling the frame, doing the shapes from `inward-wing` and `laying-out`.
+- Leave the sound on. The feet, the breath and the cloth are wanted for the score.
+- Keep the restarts, the scratched nose and the look at the ceiling for the next step. Mark them on the log.
+- Write down your height, and which foot starts.
+- When the A list is done, leave it for a week. Then, before you look at anything, film what's left of Laying Out, Ebb and Mooring. If that is better than the acted warped versions, we'll use it.
+- Anyone else in a shot agrees in writing how the footage and the movement may be used.
 
 Playing older or injured: don't act it. Give yourself one true restriction and then dance as well as you can inside it. Each note says which. Nothing on this list should hurt.
 
@@ -197,7 +276,7 @@ This is the one the game is about. One pulse, then two, then three, up to twenty
 | 14 to 8 | 0:31 | The turn goes. |
 | 7 to 1 | 0:11 | A tilt of the wrist. The end is a single pulse, and quiet. |
 
-`inward-wing`. The whole solo marked, in one take of 4:10. Eyes shut or nearly. Stand on one spot, left foot on a line of tape, with your right hand holding the edge of a curtain or a hanging sheet for as long as the material allows. Everything is at half strength, and the legs are mostly told by the hands: two fingers for a step, the wrist for a turn, a lifted heel for a jump. The timing is full and exact. It isn't sad or dreamy. She's working, and it's going well. Palms matter more here than anywhere. At the end, let go of the cloth, open your eyes and put your left foot out to walk on. Then stop the camera. If 4:10 in one breath of attention isn't possible, film it in the rows of the table and hold the last position of each for two seconds.
+`inward-wing`. The whole solo marked, in one take of 4:10. Eyes shut or nearly. Stand on one spot, left foot on a line of tape, with your right hand holding the edge of a curtain or a hanging sheet for as long as the material allows, and the left clear of your body, so that it can be used by itself, close. Everything is at half strength, and the legs are mostly told by the hands: two fingers for a step, the wrist for a turn, a lifted heel for a jump. The timing is full and exact. It isn't sad or dreamy. She's working, and it's going well. Palms matter more here than anywhere. At the end, let go of the cloth, open your eyes and put your left foot out to walk on. Then stop the camera. If 4:10 in one breath of attention isn't possible, film it in the rows of the table and hold the last position of each for two seconds.
 
 Two pieces of this take are used by themselves. `inward-seven` is 0 to 11.2 seconds, and stands for Hedda in chapter 10. `inward-eleven` is 0 to 26.4 seconds, in chapter 11.
 

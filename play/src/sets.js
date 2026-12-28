@@ -13,7 +13,7 @@ const off = (p, dx) => (x, y, z) => p(x + dx, y, z), run = (g, p, pts, o) => lin
 const W = 10.5;
 export const shop = {
   id: 'tull-shop', width: W, paper: '#c2a27a', z: [.75, 1.55], start: { x: -.5, z: 1.15 }, bounds: [.3, 10.1], wet: () => false, ground: () => 0,
-  way: [5.6, 1.4, .2], light: [8.5, 1.4, .3], bout: { x: 4.15, z: 1.15, step: .42 }, bar: 'bench', home: { x: 5.9, z: .02 },
+  way: [5.6, 1.4, .2], light: [8.5, 1.4, .3], bout: { x: 3.9, z: 1.15, step: .4 }, bar: 'bench', home: { x: 5.9, z: .02 },
   spots: { // where she stands, which way she turns, and what she does with her body
     'shop-door': { x: .55, z: .95, face: -2.4, look: [.4, 1.2, .2], pose: 'touch', at: [.62, 1.0, .35] },
     boathook: { x: 1.4, z: .85, face: -2.35, look: [1.05, 1.3, .3], pose: 'pole', at: [1.12, 1.2, .35], take: 1 }, 'joris-pattens': { x: 1.85, z: .95, face: -1.8, look: [1.75, .1, .4], pose: 'low', at: [1.78, .2, .5] },

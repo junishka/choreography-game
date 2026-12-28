@@ -230,7 +230,7 @@ He is a man at a workbench, and then his weight drops an inch into his heels and
 
 Ambrose: Six minutes, there were seven of us at it, and that's what I've got left. I'm sure of the sevens.
 
-SPINE: Sevens. One would swear to it.
+SPINE: One would swear to it.
 
 BREATH: it isn't, though, it's one short and one long, like stairs in somebody else's house
 
@@ -665,7 +665,7 @@ Ambrose: Which way?
 
 * [Stand in the wing, stage right, second one back. # at: stage-right-wing # do: hold]
 
-- The floor has a seam here. Your left foot finds it before you do. # scene: stage-right-wing
+- The floor has a seam here. Your left foot finds it before you do.
 
 HANDS: We're all right. We're only holding this.
 
@@ -710,7 +710,7 @@ EAR: One, two, three.
 ->->
 
 // ------------------------------------------------------------------
-// Said in passing. One function for each scene, called by the world as bark(what, how).
+// Said in passing. One function for each scene id, named bark_ and the id with _ for -, called by the world.
 // how: near, pass, touch, run, back, try, help, or off1, off2, off3 inside a bout.
 // off1 and off2 say whose version she has just danced. off3 is what somebody does the third time.
 // help is for four rounds without a gain, or twenty seconds with nothing pressed.
@@ -878,7 +878,7 @@ EAR: One, two, three.
     Ambrose: Go when I go. I'm slow, you can't miss it.
 }
 
-=== function bark_weighhouse(what, how) ===
+=== function bark_weighhouse_lobby(what, how) ===
 {
 - what == "scale" && how == "pass":
     KNEE: Didn't feel a thing.
@@ -888,6 +888,10 @@ EAR: One, two, three.
     SPINE: One used to go round.
 - what == "notice" && how == "near":
     SPINE: They've spelled demolition correctly.
+}
+
+=== function bark_weighhouse_stage(what, how) ===
+{
 - what == "seats" && how == "near":
     HANDS: Bed sheets. Those are bed sheets.
 - what == "row-d" && how == "pass":
