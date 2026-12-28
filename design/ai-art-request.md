@@ -1,0 +1,33 @@
+# Art request for an image generator: Ambrose's shop
+
+Three images. Put the style text first in each request, then the text for that image. Do not add any artist's name.
+
+Exact positions do not matter, the left-to-right order does. Hotspots get moved to wherever things land.
+
+| # | Image | Shape to ask for | Ends up as | Background |
+|---|---|---|---|---|
+| 1 | The room | widest on offer (21:9 or 3:1), largest size | 3150 x 1200 px | full picture |
+| 2 | The counter | 2:1 or 16:9 | about 930 x 400 px | transparent if offered, else plain white |
+| 3 | Ten pairs of pattens | 3:2 | about 120 px a pair | transparent if offered, else plain white |
+
+The counter and the hanging pattens are separate because people walk in front of and behind them.
+
+## Style text, the same for all three
+
+    Hand-drawn theatre set design drawing on warm tan paper (#c2a27a). Soft black pencil and brush line of uneven weight, with a few ruled construction lines left visible. Flat matt gouache colour in a few muted tones, laid slightly out of register with the line so the paper shows at the edges. No gradients, no shading, no cast shadows, no lighting effects, no texture overlays. Straight-on flat elevation view, like an architect's elevation or a painted stage flat, with no perspective and no vanishing point. No people. No lettering or text anywhere. Colours limited to alder brown #a4683c, pale beech #c79a62, iron black #37322d, ember red #a3472a, dull felt green #55613f, grey-blue #6b8389, brass #b08a3c, chalk white #e6dcc6.
+
+## 1. The room
+
+    The inside of a small old shoemaker's shop in a northern port town, seen from the street with the front wall removed, the whole back wall filling the picture from edge to edge. The foot of the back wall sits at about 85 percent of the picture height, and below it is a narrow band of bare scrubbed floorboards. From left to right: a closed plank door with one iron coat hook above it; a long wooden boathook with a brass hook leaning on the wall; a two-pane window with a deep wooden sill, grey-blue harbour dusk outside, and on the sill one pair of wooden pattens on a square of green felt beside a small blank card; then a long stretch of bare wall with one pair of pattens hanging from a nail at head height and nothing standing on the floor in front of it; a small blank paper notice pinned up; a small black iron stove with a kettle on top and a flue pipe rising to the ceiling; above the stove a shelf carrying eight wooden shoe lasts in a row; at the far right a green kneeling cushion hanging from a hook. Under the ceiling a plain wooden rail with ten empty iron hooks runs the full width. A patten is a wooden overshoe: a flat wooden sole raised on two short wooden blocks, with one leather strap across the toe. The middle third of the floor is empty.
+
+## 2. The counter
+
+    A long plain shoemaker's counter, 2.8 metres long and waist high. Alder wood top worn pale at the edges, front boarded in dark wood. Seen exactly side-on. Alone on a plain white background, nothing on it, no floor, no shadow.
+
+## 3. The pattens
+
+    Ten different pairs of old wooden pattens, each pair hanging by its leather straps as if from a hook, in two rows of five on a plain white background, none touching. A patten is a wooden overshoe: a flat wooden sole raised on two short wooden blocks, with one leather strap across the toe. Each pair a different size, wear and wood colour. Some straps mended, one sole split. No hooks, no shadows.
+
+## What happens next
+
+The room goes into the same slot as the code-drawn version and both are screenshotted with the figure standing in them. If the generated one wins, the second test is the tide steps in the same hand, because one good room proves less than two that match.
