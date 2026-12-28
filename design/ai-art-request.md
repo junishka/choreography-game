@@ -61,3 +61,18 @@ Tram:
 ## What happens next
 
 The room goes into the same slot as the code-drawn version and both are screenshotted with the figure standing in them. If the generated one wins, the second test is the tide steps in the same hand, because one good room proves less than two that match.
+
+## What every room request must say
+
+Learned from building the street, the shop and the steps into the game.
+
+1. Size 2000 x 1125 at least, and 3000 wide for long streets, with the same paper margin and frame.
+2. The room seen straight on, back wall parallel to the picture. One door of ordinary height. A bench or table at real height beside it, so scale can be read.
+3. Interiors about three and a half metres floor to ceiling and at least seven metres wide.
+4. A clear strip of floor right across the front, about a fifth of the picture's height, with nothing standing in it.
+5. Anything she handles stands apart from its neighbours, whole, not touching anything and not cropped.
+6. Anything a person stands behind is shown whole, with its feet visible.
+7. Two versions: the full picture, then "the same picture with only these things removed".
+8. Present day, no people, no lettering (signs left blank), and no dense repeats of one object.
+
+People walk one strip across the front of a picture. They do not walk into its depth.
