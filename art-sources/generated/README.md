@@ -11,3 +11,5 @@ Present-day versions. `today-listed` were edited with a list of things to add. `
 Keepers for chapter one, all from the second tool in one hand: `b-room-box-3-today-listed` (shop), `b-tide-steps-6-today` (street and steps, replaces `-4`), `b-training-room` (hospital), `b-tram` (tram, cut open along its length).
 
 `full/` holds the full-size versions of the keepers, as they arrive: `tide-steps`, `training-room`, `tram`. The shop is not there yet. The full-size shop that was sent (`b-room-box-4-today-loose-full`) is the loose version with the laptop and violin, not the keeper.
+
+`full/shop-cleared` is the keeper shop at full size with the movable things removed (pair and card on the sill, kneeler, boathook, boots, pair by the door). The tool redrew details at full size (window, right-hand shelves, hanging soles), so pieces cannot be lifted from the small keeper. The matching version with the things put back, `full/shop.jpg`, has been requested as an edit of this file.
