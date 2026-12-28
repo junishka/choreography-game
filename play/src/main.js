@@ -9,8 +9,8 @@ import { BLANK } from './barks.js';
 import { HOW } from './how.js';
 import { SETS } from './sets.js';
 import { loadArt, which } from './art.js';
-import { genShop, boxShop, quay, harbourRow } from './shop-gen.js';
-const sets = which.split(/[+ ]/); if (sets.includes('gen')) SETS['tull-shop'] = genShop; if (sets.includes('box')) { SETS['tull-shop'] = boxShop; SETS['tide-steps'] = quay; SETS['patten-row'] = harbourRow; }
+import { genShop, boxShop, quay, pattenRow } from './shop-gen.js';
+const sets = which.split(/[+ ]/); if (sets.includes('gen')) SETS['tull-shop'] = genShop; if (sets.includes('box')) { SETS['tull-shop'] = boxShop; SETS['tide-steps'] = quay; SETS['patten-row'] = pattenRow; }
 import { prepare, effort } from './drawn.js';
 const $ = id => document.getElementById(id), test = new URLSearchParams(location.search).get('test'), KEY = 'marking-play-2', cv = $('stage');
 const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private window */ } }, clear() { try { localStorage.removeItem(KEY); } catch { /* same */ } } };
@@ -46,7 +46,7 @@ function offer() { choices = tale.choices(); w.busy = false; line = null; w.hot 
 function choose(c) { if (!choices.includes(c)) return; choices = []; w.hot = {}; going = null; if (!c.learned) book.space(); if (!spotOf(c)) told.answer = 1; if (keep(c)) told[c.decision ? 'decide' : 'hold'] = 1; tale.choose(c.i); if (c.do === 'carry' && w.spot(c.at)?.take) w.take(c.at); pull(); }
 let reads = 0;
 function next() { if (inBout || over || !waiting() || (line.wait && w.show && w.show.t < 10.4 && !listMode)) return; if (w.dance && w.dance.t < 9.6) return; if (++reads > 1) told.read = 1; pull(); }
-const atDoor = () => w.set.id === 'tull-shop' && !gate?.door && !over && !waiting() && near('shop-door') && !w.path;
+const atDoor = () => w.set.id === 'tull-shop' && !gate?.door && !over && (w.bout ? !w.onTape : !waiting()) && near('shop-door') && !w.path;
 let earlyAt = 0; function early(what) { const r = tale?.bark(w.set.id, what, 'early'); if (!r) return; const text = r.replace(/^Ambrose:\s*/, ''); if (performance.now() - earlyAt > 1500) { w.say(r); book.aside({ who: 'Ambrose', text }); } earlyAt = performance.now(); } // the door before its time, or a thing when he is waiting: he says what is still to do
 let asks = []; // what can be chosen now, near or far. A far one, taken, walks her there
 function feet() { // the foot of the page
@@ -103,7 +103,7 @@ function howTo(dt) { const B = w.bout, n = w.nearest(), c = n && w.hot[n]; walke
   else if (waiting()) id = 'read'; else if (!told.walk) id = 'walk'; else if (w.carry) id = 'put'; else if (n === 'shop-door') id = 'door'; else if (choices.some(x => x.decision)) id = 'decide'; else if (choices.some(x => !spotOf(x))) id = 'answer';
   else if (c && keep(c)) id = 'hold'; else if (cardLine && near(cardLine) && !told.turn && choices.length) id = 'turn'; else if (choices.length && w.set.id !== 'patten-row') id = 'touch';
   if (id !== 'back' && told[id] || !HOW[id]) id = null; const s = HOW[id], put = (e, x) => { if ($(e).textContent !== x) $(e).textContent = x; };
-  if (id !== how) { if (how && howFor > 2.5) told[how] = 1; how = id; howFor = 0; put('words', !s ? '' : s.hold ? s[TUNE.pressMode ? 'press' : 'hold'] : s); const e = $('how'); e.style.animation = 'none'; e.offsetWidth; e.style.animation = ''; } howFor += dt;
+  if (id !== how) { if (how && howFor > 2.5 && how !== B?.id) told[how] = 1; how = id; howFor = 0; put('words', !s ? '' : s.hold ? s[TUNE.pressMode ? 'press' : 'hold'] : s); const e = $('how'); e.style.animation = 'none'; e.offsetWidth; e.style.animation = ''; } howFor += dt;
   const nums = counting && B?.log && B.data.layers && !B.auto && id !== 'back'; $('how').hidden = !id && !nums; numbers(nums ? B : null); }
 const NUM = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 function numbers(B) { const box = $('counts'); if (!B) { if (tally) { tally = null; box.replaceChildren(); $('verdict').textContent = ''; } return; }

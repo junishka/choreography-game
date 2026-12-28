@@ -92,7 +92,8 @@ cutout('nail-pair', nail, (1300, 602, 1382, 692), 1342, 612, two=True); cutout('
 more = load('full/shop.jpg'); df = Image.fromarray(np.abs(more - load('full/shop-cleared.jpg')).max(2).astype('uint8')).filter(ImageFilter.GaussianBlur(2)); df = Image.fromarray(((np.asarray(df) > 22) * 255).astype('uint8')).filter(ImageFilter.MaxFilter(25)).filter(ImageFilter.MinFilter(25)).filter(ImageFilter.MinFilter(7)).filter(ImageFilter.MaxFilter(7)); df = np.asarray(df) > 0
 for id, (x, y, w, h), ax, ay in (('pole', (423, 464, 54, 270), 442, 480), ('kneeler', (1699, 629, 131, 158), 1765, 645), ('kneeler-bare', (1699, 629, 131, 158), 1765, 645), ('eighth', (628, 650, 168, 84), 712, 690), ('boots', (726, 803, 135, 109), 726, 905), ('boots-gone', (726, 803, 135, 109), 726, 905), ('joris', (268, 912, 176, 89), 356, 990)):
     b = (x - 4, y - 4, x + w + 4, y + h + 4); m = np.zeros((H, W), bool); m[s(b[1]):s(b[3]), s(b[0]):s(b[2])] = df[s(b[1]):s(b[3]), s(b[0]):s(b[2])]; cutout(id, m, b, ax, ay, img=more, two=True)
-    if id == 'eighth': cutout('eighth-held', m & ~(grow(more[..., 1] > more[..., 0] + 1, 3) | (np.indices((H, W))[0] > s(706))), b, ax, ay, img=more, two=True) # in the hand it comes without the felt
+    if id == 'eighth': # in the hand it comes without the felt, and without the felt's outline
+        r_ = m & ~grow(more[..., 1] > more[..., 0] + 1, 5) & (np.indices((H, W))[0] < s(702)) & (np.indices((H, W))[1] < s(762)); r_ = np.asarray(Image.fromarray((r_ * 255).astype('uint8')).filter(ImageFilter.MinFilter(7)).filter(ImageFilter.MaxFilter(9))) > 0; cutout('eighth-held', r_ & m, b, ax, ay, img=more, two=True)
 for id in ('boathook-line', 'boathook-colour'): ent['box/' + id] = ent['gen/' + id] # the whole pole, for the hand
 base = json.load(open(OUT + 'art.json')) # the card is mine, put into that hand's ink and wash: neither picture has one
 for part in ('', '-colour', '-line'):
@@ -101,6 +102,8 @@ for part in ('', '-colour', '-line'):
 # ---- the quay, from the present-day street. The steps stand in profile at row 594, where a metre is 96 pixels, and that is where people walk
 st = load('full/tide-steps.jpg'); u = st.shape[1] / 1344; paper = np.median(st[-round(25 * u):, 200:-200].reshape(-1, 3), 0); in_ = np.zeros(st.shape[:2], bool); in_[round(34 * u):round(722 * u), round(35 * u):round(1309 * u)] = True; al = np.where(in_, 1, step(np.abs(st - paper).max(2), 22, 48)); o = dict(x0=round(10.52 - 346 / 96, 4), top=round(642 / 96, 4), px=96 * u); keep('quay-ground', st, al, **o)
 
-for id in ('tull-shop-line', 'quay-line', 'tull-shop-colour', 'quay-colour'): keep(id, np.zeros((4, 4, 3)), np.zeros((4, 4)), x0=0, top=0, px=100) # nothing, so that the drawn room's line does not show through
+# ---- Patten Row, house fronts seen flat. The doors make a metre 80 pixels; the foot of the wall is row 858
+pr = load('full/patten-row.jpg'); u = pr.shape[1] / 2000; in_ = np.zeros(pr.shape[:2], bool); in_[round(109 * u):round(1016 * u), round(79 * u):round(1921 * u)] = True; paper = np.median(pr[-round(35 * u):, 200:-200].reshape(-1, 3), 0); keep('patten-row-ground', pr, np.where(in_, 1, step(np.abs(pr - paper).max(2), 22, 48)), x0=round(-79 / 80, 4), top=round(858 / 80, 4), px=80 * u)
+for id in ('patten-row-line', 'patten-row-colour', 'tull-shop-line', 'quay-line', 'tull-shop-colour', 'quay-colour'): keep(id, np.zeros((4, 4, 3)), np.zeros((4, 4)), x0=0, top=0, px=100) # nothing, so that the drawn room's line does not show through
 f = OUT + 'art.json'; j = {k: v for k, v in json.load(open(f)).items() if not k.startswith(('gen/', 'box/')) or v.get('keep')}; j.update({k: v for k, v in ent.items() if k not in j})
 open(f, 'w').write('{\n' + ',\n'.join(' ' + json.dumps(k) + ': ' + json.dumps(v) for k, v in j.items()) + '\n}\n'); print(len(ent), 'pieces in play/art/gen')

@@ -234,7 +234,7 @@ This is Patten Row, beside the harbour. When the tides are at their biggest, the
 
 * [Go into the shop with the wooden soles in the window. # at: shop-door]
 
-- A man wipes one palm down his apron, then the other. He is sitting at a workbench, and he doesn't get up. This is Ambrose Tull, who danced beside you in Inward. # scene: tull-shop # until: Walk in to Ambrose, at the workbench. # aim: Listen to Ambrose. He remembers the first part.
+- A man wipes one palm down his apron, then the other. He is busy at his workbench, and he doesn't come to meet you. This is Ambrose Tull, who danced beside you in Inward. # scene: tull-shop # until: Walk in to Ambrose, at the workbench. # aim: Listen to Ambrose. He remembers the first part.
 
 Ambrose: You're wearing the wrong shoes for this street.
 
@@ -252,7 +252,7 @@ Ambrose: I told Pell I'd forgotten it. Then I found I had closed the shop and wa
 
 Ambrose: Seven of us walked on, one behind another. Each of us put out a pair of pattens for somebody who was late home. It took six minutes. This is all I've got left.
 
-He stands. His weight settles into his heels, and he is a dancer again. He walks seven steps and puts a pair of pattens on the bench. # dance: laying-out-warped memory=0.85 at=bench
+He puts down his knife. His weight settles into his heels, and he is a dancer again. He walks seven steps and puts a pair of pattens on the bench. # dance: laying-out-warped memory=0.85 at=bench
 
 Ambrose: I'm sure of the seven.
 
@@ -326,7 +326,7 @@ Ambrose: It was a good match. I'll make us some tea. Have a look round. # move: 
     There is tea at your elbow, black, the way you used to drink it. You take milk now.
 }
 
-* [Look at the wooden feet on the shelf over the stove. # at: eight-lasts]
+* [Look at the wooden feet on the long shelf. # at: eight-lasts]
     -> lasts
 * [Look at the pair of pattens in the window. # at: eighth-pair]
     -> pair

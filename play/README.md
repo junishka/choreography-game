@@ -44,7 +44,11 @@ Put PNGs in `play/art/` with an `art.json`, and build. Anything missing keeps it
       "tull-shop-colour": { "file": "shop-colour.png" },
       "berit-walk":       { "file": "berit-walk.png", "n": 12, "rows": 2, "height": 1.9, "foot": 0.96 } }
 
-**The shop, twice** (and later `tide-steps`). Outline only on transparent paper, then the same drawing in colour, in register. The picture is 10.5 m wide and its top edge is 3.4 m above the floor line at the back wall: 300 pixels a metre is 3150 wide and about 1200 high. Keep things where `box` in `sets.js` has them, or move the boxes. A thing's box is cut from the colour drawing once it has been handled. The bench, boots and hanging soles stay as separate stand-in pieces, because people pass in front of and behind them. The route has been tried with test cards, and not with a real scan.
+**The illustrated places** are the default. `python3 -I ../tools/sets/gen.py` cuts them from `../art-sources/generated/full/`, then `python3 -I ../tools/sets/cut.py`, then build. Staging (where she walks, what is where) is in `src/shop-gen.js`, in pixels of a picture 2000 wide. `tall` is metres of picture above and below the foot of the wall: it fills the frame top to bottom and the view follows her. A new picture under the same name replaces the old one; if things in it moved, move the numbers. `python3 -I ../tools/sets/lift.py full.jpg cleared.jpg outdir` cuts whatever the first picture has and the second has not.
+
+**The places drawn in code** are at `?art=drawn` (`node ../tools/sets/draw.mjs`), the first flat room at `?art=gen`, museum cuttings over the illustrated shop at `?art=box+cut`.
+
+**To replace any one drawing**: find its id in `art/art.json`, print its `-line` file, trace, scan, clear the paper to transparent, save it in `art/`, and give the entry your file's name with `"keep": true` so that no tool writes over it. `px` is pixels to a metre, `x` and `y` where its hanging or standing point is from the top left corner, in metres. An id without `-line` or `-colour` is one finished picture used in place of both, and gets the thin shadow of a paper edge (`"shade": false` for none; `"tape": "top"`, `"foot"` or `"pin"` for what holds it). In the illustrated places the id starts with `box/`.
 
 **Berit** (art direction 3.16): one strip per action, transparent, equal cells, feet on the same line.
 
