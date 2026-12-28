@@ -564,3 +564,13 @@ Hand test: would someone believe that this person was trying to remember? Look a
 - Rewarding the idle solo with a message or a line from EAR. If it is acknowledged, it stops being something that happened while nobody was looking.
 - Naming the artists in the credits. It is honest, and it tells the player how to have felt. The developers can say it to her in person.
 - A dark interface throughout. A prompt book is paper under a lamp. Keep real darkness for the stage, the flood and the lock, where it can mean something.
+
+## Period (added after the first generated sets came back looking nostalgic)
+
+The story happens now. The cancelled opening night was twenty years ago, so the early 2000s, and nothing in the game is older in feeling than that unless somebody in the story kept it.
+
+- Vessen today is a working port city: modern trams, plain street lights, bins, bicycles, aerials, a takeaway, cranes behind the roofs.
+- Rooms belong to the present. Ambrose's shop has a strip light, a calendar, an electric kettle, a card reader, a key-cutting machine under a cloth, plastic crates.
+- An old thing appears only where someone kept it, and it sits beside something of today. The pattens are the town's one old habit, and they read as that only if everything around them is the present.
+- No gas lamps, oil lamps, timber framing, leather trunks or other shorthand for the past.
+- The medium must not do the nostalgia either. Ink and wash is fine. Aged paper, foxing and sepia are not.

@@ -36,6 +36,10 @@ The tight request above tells the generator what to draw. This one tells it what
 
 Only three things are fixed, and each for a mechanical reason. Side-on with a floor strip, because a flat figure walks across it. No people, because the game adds them. No lettering, because generators garble it. Leave the counter and the pattens until a room has won.
 
+## Period
+
+Everything is the present day. The first requests said "old" and one said "early twentieth century", which was a mistake, and the generator added gas lamps and timber framing on top. See "Period" at the end of art-direction.md. In any new request say "present day" and name two or three things of today.
+
 ## What happens next
 
 The room goes into the same slot as the code-drawn version and both are screenshotted with the figure standing in them. If the generated one wins, the second test is the tide steps in the same hand, because one good room proves less than two that match.
