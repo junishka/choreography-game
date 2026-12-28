@@ -10,7 +10,7 @@
     import { createRenderer, prepareClip, frame, place, stand } from './figure.js';
     const R = createRenderer(canvas);            // or a WebGL2 context; {transparent: true} to lay it over something
     const clip = prepareClip(motion);            // parsed motion.json, 24 or 32 joints
-    R.resize(w, h);                              // twice the CSS size, also on ordinary screens: the marks have hard edges
+    R.resize(...R.best(cssWidth, cssHeight));    // about twice the CSS size, also on ordinary screens: the marks have hard edges
     R.setStage({ ground: '#6f5140', lines: ['floor', 'centre', 'wings'], tape: [{ x: 0, z: .2, turn: 8 }], dim: 1 });
     R.render({ time, camera, figures: [{ id: 'berit', pose: clip.sample(time), person: 'berit', look: 'drawn', memory: 0 }] });
 
@@ -69,6 +69,25 @@ Coat and apron are cloth of their own, hung from chest, waist and hips, pushed o
 
 All earlier names work as before. New: `CAST`, `OUTFITS`, the `outfit` field, `pairs` in `setStage` (`[{ x, z, turn }]`, pattens standing with nobody in them), and in `dances.js` `pairs` and `partner` (`{ person, apart, late }`: a second body half a turn round, `late` seconds behind). `PEOPLE` entries may carry `shirt`, `over`, `shoe`, `beard`, `hem`; one without them is drawn as before.
 
+## How much of the machine to use
+
+`createRenderer(canvas, { quality })` and `R.setQuality(q)` take a level from `QUALITY`, by number or name. A renderer starts at `ultra`. `standard` is the picture everything here was first tuned on (the body seen at 440 rows before it is drawn, on a canvas of at most 2560 by 1440), and a renderer with no graphics card behind it (SwiftShader, llvmpipe: a headless browser taking stills) starts there instead. `R.card` is the name of the card.
+
+| level | canvas up to | body seen at | |
+|---|---|---|---|
+| `low` | 1920 x 1080 | 440 rows | the same drawing on fewer pixels |
+| `standard` | 2560 x 1440 | 440 rows | what a software renderer gets |
+| `high` | 3840 x 2160 | 587 rows | |
+| `ultra` | 4096 x 2400 | 880 rows | the default: fingers, toes and the profile of the face are followed more closely |
+
+A level is a ceiling. The body is never seen at more rows than the canvas has, so a small canvas (one figure laid into a scene) gets a guide to match: 440, 587 or 733 rows on the way to 880. `R.guideRows` says what is in use. A level that is not one (a misspelt name) changes nothing.
+
+`R.best(cssWidth, cssHeight)` gives the canvas size the current level wants; pass it to `R.resize`. Changing level throws the drawing away and makes it again, so do it between passages, not during one. Lengths that were counted in guide pixels scale with the level, so the marks keep their number and length; given the same pose, `standard` draws exactly what it drew before levels existed.
+
+Only the rectangle the figure stands in is read back from the graphics card and searched for contours, so a redraw costs about a millisecond of script on a laptop. Pass `{ now: () => performance.now() }` to get `stats.ms` (`sit`, `read`, `trace`, `put`) for the last `render`.
+
+Nothing is measured and nothing steps down by itself: the level changes only when a host asks (`quality` in the query, the key `q`, or the message below).
+
 ## Inside a frame
 
 The page tells its parent `{marking:'ready'}`, `{marking:'failed', reason}` and `{marking:'done', token}`. It listens for:
@@ -77,6 +96,7 @@ The page tells its parent `{marking:'ready'}`, `{marking:'failed', reason}` and 
 - `{marking:'time', value}`: seconds since `from`.
 - `{marking:'memory', value}` for everything, or with `part` for one part.
 - `{marking:'paint', value}`, `{marking:'stop'}`.
+- `{marking:'quality', value}`: a level, by name or number.
 
 ## Several figures
 
@@ -84,4 +104,4 @@ One painted figure costs about 9 draw calls at each renewal and 3 on other frame
 
 ## Keys on the standalone page
 
-`l` look, `c` cadence (60, 25, 12.5, 8), `s` stepped, `n` next dance id, `d` figures, space. Query: `look`, `cadence`, `stepped=1`, `dance`, `memory`, `person`, `ground`, `group`, `t`, `paused=1`, `zoom`, `target` (a joint name), `debug=1`, `hide=1` (smear where tracking was poor; off otherwise).
+`l` look, `q` quality, `c` cadence (60, 25, 12.5, 8), `s` stepped, `n` next dance id, `d` figures, space. Query: `quality` (a level), `look`, `cadence`, `stepped=1`, `dance`, `memory`, `person`, `ground`, `group`, `t`, `paused=1`, `zoom`, `target` (a joint name), `debug=1`, `hide=1` (smear where tracking was poor; off otherwise).

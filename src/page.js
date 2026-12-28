@@ -1,10 +1,10 @@
 // The standalone page: a clip, a clock and a few keys on top of figure.js. Everything that knows about time is here.
-import { createRenderer, prepareClip, stand, restPose, frame, place, GROUNDS, LOOKS } from './figure.js';
+import { createRenderer, prepareClip, stand, restPose, frame, place, GROUNDS, LOOKS, QUALITY } from './figure.js';
 import { DANCES } from './dances.js';
 const $ = i => document.getElementById(i), query = new URLSearchParams(location.search), PULSE = .4, CADENCES = [60, 25, 12.5, 8];
 const tell = m => { if (parent !== window) parent.postMessage(m, '*'); };
 const canvas = $('c'); let R, clip;
-try { R = createRenderer(canvas); clip = prepareClip(JSON.parse($('motion').textContent)); } catch (e) { $('err').style.display = 'grid'; tell({ marking: 'failed', reason: String(e.message || e) }); throw e; }
+try { R = createRenderer(canvas, { now: () => performance.now() }); clip = prepareClip(JSON.parse($('motion').textContent)); } catch (e) { $('err').style.display = 'grid'; tell({ marking: 'failed', reason: String(e.message || e) }); throw e; }
 const st = { t: 0, playing: true, memory: +(query.get('memory') || 0), look: LOOKS.includes(query.get('look')) ? query.get('look') : 'drawn', cadence: +query.get('cadence') || 12.5, stepped: query.get('stepped') === '1', id: query.get('dance'), parts: {}, range: null, token: 0, place: null, at: null, paint: 1, person: query.get('person'), ground: query.get('ground'), hideBadTracking: query.get('hide') === '1', zoom: +query.get('zoom') || 1, target: query.get('target') || 'lHand', group: +query.get('group') || 0, past: 0 };
 const NAMES = 'pelvis,spine,chest,neck,head,nose,lShoulder,lElbow,lWrist,lHand,rShoulder,rElbow,rWrist,rHand,lHip,lKnee,lAnkle,lHeel,lToe,rHip,rKnee,rAnkle,rHeel,rToe'.split(',');
 const takeAt = t => { let k = 0; for (const c of clip.cuts) if (t >= c - 1e-6) k++; return k; };
@@ -49,8 +49,11 @@ function picture(t, sync) {
   R.setStage({ ground: st.ground ? GROUNDS[st.ground] || st.ground : GROUNDS[d.ground] || (st.look === 'red' ? '#dcd7cb' : GROUNDS.plain), lines: d.lines || ['floor'], tape: d.tape, pairs: d.pairs, dim });
   return R.render({ time: t, camera: c, figures, cadence: st.cadence, stepped: st.stepped, sync });
 }
-function fit() { // always about two pixels to one, so that small lines have clean edges
-  const k = Math.min(2, 1440 / innerHeight, 2560 / innerWidth); R.resize(Math.max(2, Math.round(innerWidth * k)), Math.max(2, Math.round(innerHeight * k))); }
+function fit() { const [w, h] = R.best(innerWidth, innerHeight); R.resize(w, h); } // about two pixels to one, so that small lines have clean edges, up to what the quality allows
+// ---------- how much of the machine to use ----------
+// The renderer starts at its top level. ?quality=low|standard|high|ultra, or the key q, asks for another.
+const LEVELS = QUALITY.map(q => q.name);
+{ const asked = query.get('quality'); if (LEVELS.includes(asked)) R.setQuality(asked); else if (asked && isFinite(+asked)) R.setQuality(+asked); }
 // ---------- hands on ----------
 const scrub = $('scrub'), mem = $('mem'); mem.value = st.memory; const bounds = () => { [scrub.min, scrub.max] = span(); }; bounds();
 let idle; const wake = () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => st.playing && document.body.classList.add('idle'), 2200); };
@@ -60,6 +63,7 @@ addEventListener('keydown', e => { wake(); if (e.metaKey || e.ctrlKey || e.altKe
   if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) setPlay(!st.playing); }
   if (k === 'd') $('dbg').hidden = !$('dbg').hidden;
   if (k === 'l') st.look = LOOKS[(LOOKS.indexOf(st.look) + 1) % LOOKS.length];
+  if (k === 'q' && !e.repeat) R.setQuality((R.quality + 1) % LEVELS.length);
   if (k === 'c') st.cadence = CADENCES[(CADENCES.indexOf(st.cadence) + 1) % CADENCES.length];
   if (k === 's') st.stepped = !st.stepped;
   if (k === 'n') { const ids = [null, ...Object.keys(DANCES)]; st.id = ids[(ids.indexOf(st.id) + 1) % ids.length]; st.parts = {}; } });
@@ -74,16 +78,18 @@ addEventListener('message', e => { const m = e.data; if (!m?.marking || e.source
   if (m.marking === 'stop') { st.playing = false; st.token = 0; }
   if (m.marking === 'memory') { if (m.part) st.parts[m.part] = m.value; else st.memory = m.value; }
   if (m.marking === 'paint') st.paint = m.value;
+  if (m.marking === 'quality') R.setQuality(m.value);
   if (m.marking === 'time') external = m.value; });
-let last = 0, frames = 0, since = 0, worst = 0;
+let last = 0, frames = 0, since = 0, worst = 0, redraws = 0; const cost = { sit: 0, read: 0, trace: 0, put: 0 };
 function tick(now) { requestAnimationFrame(tick); const ms = last ? now - last : 16; last = now; const [a, b] = span();
   if (st.playing) { if (external != null) st.t = a + external; else st.t += Math.min(.1, ms / 1000); if (st.t >= b) { if (st.range) { st.t = b; st.playing = false; if (st.token) tell({ marking: 'done', token: st.token }); st.token = 0; } else st.t = 0; } }
   if (document.activeElement !== scrub || st.playing) scrub.value = st.t;
   fit(); const s = picture(st.t);
-  frames++; since += ms; worst = Math.max(worst, ms); if (since > 500) { if (!$('dbg').hidden) $('dbg').textContent = `${(frames * 1000 / since).toFixed(0)} fps, slowest frame ${worst.toFixed(0)} ms\n${st.look}, marks renewed ${st.cadence} times a second${st.stepped ? ', stepped' : ''}\n${s.marks} marks, ${s.figures} figure(s), ${st.id || 'no dance id'}\n${canvas.width} x ${canvas.height}, ${st.t.toFixed(2)} s, doubt ${st.memory.toFixed(2)}, motion v${clip.version}`; frames = since = worst = 0; } }
+  redraws += s.redrawn; for (const k in cost) cost[k] += s.ms[k]; // a redraw is spread over two frames: the pose is set in one, the marks are made in the next
+  frames++; since += ms; worst = Math.max(worst, ms); if (since > 500) { if (!$('dbg').hidden) $('dbg').textContent = `${(frames * 1000 / since).toFixed(0)} fps, slowest frame ${worst.toFixed(0)} ms\n${st.look}, marks renewed ${st.cadence} times a second${st.stepped ? ', stepped' : ''}\n${s.marks} marks, ${s.figures} figure(s), ${st.id || 'no dance id'}\n${canvas.width} x ${canvas.height}, ${st.t.toFixed(2)} s, doubt ${st.memory.toFixed(2)}, motion v${clip.version}\nquality ${LEVELS[R.quality]}, body seen at ${R.guideRows} rows${redraws ? `\neach redraw ${((cost.sit + cost.read + cost.put) / redraws).toFixed(1)} ms of script: pose ${(cost.sit / redraws).toFixed(1)}, read back ${(cost.read / redraws).toFixed(1)}, contours ${(cost.trace / redraws).toFixed(1)}, marks ${((cost.put - cost.trace) / redraws).toFixed(1)}` : ''}`; frames = since = worst = redraws = 0; for (const k in cost) cost[k] = 0; } }
 $('dbg').hidden = query.get('debug') !== '1'; if (query.has('t')) st.t = Math.min(clip.duration, Math.max(0, +query.get('t')));
 // a still: plays the moments before it, so that what is rubbed over is there to be seen
-window.__marking = { st, R, clip, picture, DANCES, stand, place, frame, createRenderer, restPose };
+window.__marking = { st, R, clip, picture, DANCES, stand, place, frame, createRenderer, restPose, QUALITY };
 window.__seek = (t, o = {}) => { Object.assign(st, o); st.playing = false; st.t = t; fit(); const n = o.steps ?? (st.memory > 0 || D().doubt ? 14 : 0); let s; for (let i = n; i >= 0; i--) s = picture(Math.max(span()[0], t - i * .08), true); scrub.value = t; return { ...s }; };
 fit(); if (query.get('paused') === '1') { setPlay(false); window.__seek(st.t); if (!query.has('hold')) requestAnimationFrame(tick); } else { setPlay(true); requestAnimationFrame(tick); }
 tell({ marking: 'ready' });

@@ -32,7 +32,7 @@ uniform float uH; uniform vec4 JN[NG];                                          
 uniform vec4 uCam;   // eye.xyz, tan(half height)
 uniform vec4 uView;  // aspect, vertical shift, pool centre x, time
 uniform vec3 uKey,uKX,uKY,hP,hL,hU,hF,cP,cL,cU,cF,pP,pL,pF;
-const int MA=44;
+const int MA=__MA__;
 int act[MA]; int nA=0;
 float seg2(vec2 p,vec4 s){vec2 b=s.zw-s.xy,a=p-s.xy;return length(a-b*clamp(dot(a,b)/max(dot(b,b),1e-9),0.,1.));}
 float prim(int i,vec3 p){
@@ -65,7 +65,7 @@ void main(){
  for(int g=0;g<NG;g++){vec2 q=abs(s-uGV[g].xy);if(q.x>uGV[g].z||q.y>uGV[g].w)continue;
   for(int i=GR[g].x;i<GR[g].y;i++) if(nA<MA && seg2(s,S[i])<SR[i].x){act[nA++]=i;t0=min(t0,SR[i].y);t1=max(t1,SR[i].z);}}
  float t=t0,d=1.,best=1e3; bool hit=false; float px=2.*uCam.w/uH*t0;
- if(nA>0)for(int k=0;k<56;k++){d=map(ro+rd*t);best=min(best,d);if(d<.0009){hit=true;break;}t+=d*.9/rl;if(t>t1)break;}
+ if(nA>0)for(int k=0;k<__RS__;k++){d=map(ro+rd*t);best=min(best,d);if(d<.0009){hit=true;break;}t+=d*.9/rl;if(t>t1)break;}
  if(!hit&&best>px*.35){ // the floor: is the lamp blocked here?
   if(s.y<-.03){vec3 p=ro+rd*(-uCam.y/s.y); vec2 l=vec2(dot(p,uKX),dot(p,uKY)); float sh=0.;
    for(int g=0;g<NG;g++){vec2 q=abs(l-uGL[g].xy)-uGL[g].zw;if(max(q.x,q.y)>.05)continue;
@@ -110,10 +110,10 @@ vec4 bsp(sampler2D t,vec2 u){vec2 z=vec2(textureSize(t,0)),p=u*z-.5,f=fract(p),i
  return (texture(t,a)*g0.x+texture(t,vec2(b.x,a.y))*g1.x)*g0.y+(texture(t,vec2(a.x,b.y))*g0.x+texture(t,b)*g1.x)*g1.y;}
 vec4 over(vec4 a,vec3 c,float k){return a*(1.-k)+vec4(c*k,k);}`,
 
-block: String.raw`in vec2 uv; out vec4 o; uniform sampler2D uG,uM,uK,uSoft; uniform vec3 uGarm[12]; uniform vec4 uView; uniform float uLook,uSeed; uniform vec2 uAnchor; uniform vec2 uPart[10]; uniform vec3 uFlesh[3],uHair; uniform float uTone,uSmall,uGone[10]; uniform vec3 uPaper; // uPart: absent, overworked
+block: String.raw`in vec2 uv; out vec4 o; uniform sampler2D uG,uM,uK,uSoft; uniform vec3 uGarm[12]; uniform vec4 uView; uniform float uLook,uSeed; uniform vec2 uAnchor; uniform vec2 uPart[10]; uniform vec3 uFlesh[3],uHair; uniform float uTone,uSmall,uGS,uGone[10]; uniform vec3 uPaper; // uPart: absent, overworked ; uGS: how much finer the guide is than the 440 rows this was tuned on
 void main(){vec2 a=vec2(uView.x,1.),q=(uv*2.-1.)*a,w=q-uAnchor,px=gl_FragCoord.xy; o=vec4(0);
  vec2 wob=vec2(vn(w*7.+uSeed*1.7),vn(w*7.+31.+uSeed*1.7))-.5, slow=vec2(vn(w*2.3+4.),vn(w*2.3+17.))-.5;
- float lk=uLook; ivec2 gz=textureSize(uG,0),g0=ivec2(uv*vec2(gz)); vec4 ga=texelFetch(uG,g0,0); for(int i=0;i<16&&ga.a<.5;i++){float t=float(i)*.785;ga=texelFetch(uG,clamp(g0+ivec2(vec2(cos(t),sin(t))*(i<8?2.:5.)),ivec2(0),gz-1),0);} int gc=int(ga.g*255.+.5)&15; // just outside the edge belongs to whoever is nearest
+ float lk=uLook; ivec2 gz=textureSize(uG,0),g0=ivec2(uv*vec2(gz)); vec4 ga=texelFetch(uG,g0,0); for(int i=0;i<16&&ga.a<.5;i++){float t=float(i)*.785;ga=texelFetch(uG,clamp(g0+ivec2(vec2(cos(t),sin(t))*(i<8?2.:5.)*uGS),ivec2(0),gz-1),0);} int gc=int(ga.g*255.+.5)&15; // just outside the edge belongs to whoever is nearest
   float uMem=gc<10?uPart[gc].y:0.; vec2 slip=(wob*.010+slow*.022)*(1.+uMem*2.)*(lk>1.5?1.5:1.)+vec2(.0035,-.0025); slip*=uSmall;
  vec2 u=uv+slip/a*.5; vec4 g=bsp(uG,u); if(g.a<.02&&dot(texture(uSoft,u).rgb,vec3(1))<.02)return; vec4 m=bsp(uM,u); float cov=g.a,tone=g.r/max(cov,.25),gr=paper(px);
  float ba=.98+.55*sin(floor(w.y*2.6+w.x*.8+slow.x*1.2)*2.4); vec2 bd=vec2(cos(ba),sin(ba)),bw=vec2(dot(w,vec2(-bd.y,bd.x)),dot(w,bd)); bw.x+=(vn(bw*3.)-.5)*.05; // the brush: a few directions, each held for a passage
@@ -274,11 +274,11 @@ const frameAt=f=>n=>{const i=(f*NJ+J[n])*3;return[P[i],P[i+1],P[i+2]];};
 for(const sg of segs){const n=sg.end-sg.start,fr=Array.from({length:n},(_,i)=>{const g=frameAt(sg.start+i);g.trust=[trust[(sg.start+i)*2],trust[(sg.start+i)*2+1]];return evidence.map(e=>e(g));});
  for(let k=0;k<NT;k++){const re=new Float32Array(n),im=new Float32Array(n),E1=[],E2=[];let e1=null;
   for(let i=0;i<n;i++){const{ax,n:v}=fr[i][k];e1=e1?off(e1,ax):off(Math.abs(ax[0])<.8?[1,0,0]:[0,0,1],ax);const e2=cross(ax,e1);E1.push(e1);E2.push(e2);re[i]=dot(v,e1);im[i]=dot(v,e2);}
-  // the steadiest roll that agrees with the evidence: best path over 72 angles, at most 20 degrees a frame
-  const a=gauss(re,1.5),b=gauss(im,1.5),Q=72,W=4,from=new Int8Array(n*Q); let cost=new Float32Array(Q),nx=new Float32Array(Q);
-  for(let i=0;i<n;i++){for(let q=0;q<Q;q++){let best=1e9,arg=0;if(i)for(let d=-W;d<=W;d++){const v=cost[(q+d+Q)%Q]+.03*d*d;if(v<best){best=v;arg=d;}}else best=0;from[i*Q+q]=arg;nx[q]=best-a[i]*COS[q]-b[i]*SIN[q];}[cost,nx]=[nx,cost];}
+  // the steadiest roll that agrees with the evidence: best path over 72 angles, at most 20 degrees a frame. The trunk gets 40 and a light hand: she spins at up to 900 degrees a second, and a chest that falls a turn behind puts her arms on the wrong side of her
+  const[SE,W,PEN,SA]=k===FRONT||k===FRONT+1?[1,8,.002,1]:[1.5,4,.03,2.6],a=gauss(re,SE),b=gauss(im,SE),Q=72,from=new Int8Array(n*Q); let cost=new Float32Array(Q),nx=new Float32Array(Q);
+  for(let i=0;i<n;i++){for(let q=0;q<Q;q++){let best=1e9,arg=0;if(i)for(let d=-W;d<=W;d++){const v=cost[(q+d+Q)%Q]+PEN*d*d;if(v<best){best=v;arg=d;}}else best=0;from[i*Q+q]=arg;nx[q]=best-a[i]*COS[q]-b[i]*SIN[q];}[cost,nx]=[nx,cost];}
   let q=cost.indexOf(Math.min(...cost));const path=new Float32Array(n);for(let i=n-1,u=q;i>=0;i--){path[i]=u;const d=from[i*Q+q];q=(q+d+Q)%Q;u+=d;}
-  const sm=gauss(path,2.6);for(let i=0;i<n;i++){const t=sm[i]*2*Math.PI/Q,v=add(mul(E1[i],Math.cos(t)),E2[i],Math.sin(t));for(let c=0;c<3;c++)TW[((sg.start+i)*NT+k)*3+c]=v[c];}}}
+  const sm=gauss(path,SA);for(let i=0;i<n;i++){const t=sm[i]*2*Math.PI/Q,v=add(mul(E1[i],Math.cos(t)),E2[i],Math.sin(t));for(let c=0;c<3;c++)TW[((sg.start+i)*NT+k)*3+c]=v[c];}}}
 // A relaxed hand, driven by the arm: longer on a reach, softer when the elbow gives, trailing behind the palm on
 // springs that slow toward the little finger, flat when it carries weight.
 const FT=new Float32Array(N*2*FN);
@@ -332,6 +332,11 @@ export const PEOPLE={
 export const GROUNDS={'laying-out':'#6f5140',herring:'#8b968f',mooring:['#3c3029','#6d5745'],ebb:'#93a898',reeds:'#a0935c',holding:'#24252a',inward:'#46352a',flood:'#5a5c55',plain:'#858f8c'};
 export const PARTS=['torso','head','lArm','lHand','rArm','rHand','lLeg','rLeg','lFoot','rFoot'];
 export const LOOKS=['drawn','oil','red'];
+// How much of the machine to use. `standard` is the picture all of this was tuned on, and what a renderer starts at.
+// rows, cols: the largest canvas worth drawing ; guide: how finely the body is seen before it is drawn (3 = 440 rows, 6 = 880) ;
+// prims: how many pieces of the body may overlap in one spot ; steps: how far the eye looks for a surface
+export const QUALITY=[{name:'low',rows:1080,cols:1920,guide:3,prims:44,steps:56},{name:'standard',rows:1440,cols:2560,guide:3,prims:44,steps:56},
+ {name:'high',rows:2160,cols:3840,guide:4,prims:64,steps:72},{name:'ultra',rows:2400,cols:4096,guide:6,prims:96,steps:72}]; // past 72 steps no pixel changes
 const lum=c=>c[0]*.3+c[1]*.6+c[2]*.1;
 // ---------- light and camera ----------
 const KEY=nrm([-.52,.80,.50]),KX=nrm(cross([0,1,0],KEY)),KY=cross(KEY,KX);
@@ -344,6 +349,7 @@ export function place({x=.5,y=.9,height=.5},feet=[0,0,0],aspect=1.6,from='rowD',
 export function createRenderer(target,opts={}){
 const own=!!target.getContext,canvas=own?target:target.canvas,gl=own?target.getContext('webgl2',{alpha:!!opts.transparent,premultipliedAlpha:true,antialias:false,depth:false,powerPreference:'high-performance'}):target;
 if(!gl)throw Error('WebGL2 is not available');
+const now=opts.now||(()=>0); // a host that wants to know where the time goes passes its clock; the drawing itself never reads it
 const cam={x:0,y:1.35,z:6.4,tan:.2,shift:0,aspect:1.6};
 let ROLL=null,FING=null,WHO=PEOPLE.berit,ON={coat:0,apron:0,shoes:0},CLOTH=null;const twist=(i,ax)=>off([ROLL[i*3],ROLL[i*3+1],ROLL[i*3+2]],ax),fingers=si=>FING[si];
 const MAXP=136; let np=0;
@@ -495,10 +501,10 @@ function hang(S){const coat=ON.coat>0,apron=ON.apron>.5;if(!coat&&!apron||!WHO.o
 function drape(to,zr){gl.bindVertexArray(D.cv);gl.bindBuffer(gl.ARRAY_BUFFER,D.cb);gl.bufferSubData(gl.ARRAY_BUFFER,0,CV);gl.depthFunc(gl.LESS);use(D.cloth,{uCam:[cam.x,cam.y,cam.z,cam.tan],uView:[cam.aspect,cam.shift,0,0],uZ:zr,uKey:KEY});gl.bindFramebuffer(gl.FRAMEBUFFER,to.fb);gl.viewport(0,0,to.w,to.h);gl.drawArrays(gl.TRIANGLES,0,CV.length/6);}
 
 // ---------- GL ----------
-let HF,D=null,T=null,ubo,empty,lost=false;const figs=new Map(),stats={marks:0,redrawn:0};
-function prog(vs,fs){const p=gl.createProgram(),fix=s=>(SH.common+'\n'+s).replace(/__NP__/g,NP).replace(/__NF__/g,NF).replace(/__NG__/g,NG).replace('__GR__',GR.map(g=>`ivec2(${g})`).join());
-  for(const[ty,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(ty);gl.shaderSource(h,fix(s));gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)&&!gl.isContextLost())throw Error(gl.getShaderInfoLog(h)+s.slice(0,120));gl.attachShader(p,h);}
-  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)&&!gl.isContextLost())throw Error(gl.getProgramInfoLog(p));
+let HF,D=null,T=null,ubo,empty,lost=false;const figs=new Map(),ms={sit:0,read:0,trace:0,put:0},stats={marks:0,redrawn:0,ms};
+function prog(vs,fs){const p=gl.createProgram(),fix=s=>(SH.common+'\n'+s).replace(/__NP__/g,NP).replace(/__NF__/g,NF).replace(/__NG__/g,NG).replace(/__MA__/g,MA).replace(/__RS__/g,RS).replace('__GR__',GR.map(g=>`ivec2(${g})`).join());
+  for(const[ty,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(ty);gl.shaderSource(h,fix(s));gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)&&!gl.isContextLost()){const why=gl.getShaderInfoLog(h)+s.slice(0,120);gl.deleteShader(h);gl.deleteProgram(p);throw Error(why);}gl.attachShader(p,h);gl.deleteShader(h);} // a shader lives on in its program and goes with it
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)&&!gl.isContextLost()){const why=gl.getProgramInfoLog(p);gl.deleteProgram(p);throw Error(why);}
   const bi=gl.getUniformBlockIndex(p,'Body');if(bi!==gl.INVALID_INDEX)gl.uniformBlockBinding(p,bi,0);
   const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS)||0;for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name.replace('[0]','')]={l:gl.getUniformLocation(p,a.name),t:a.type};}return{p,u};}
 function use(pr,vals){gl.useProgram(pr.p);let unit=0;for(const k in vals){const u=pr.u[k];if(!u)continue;const v=vals[k];switch(u.t){
@@ -512,14 +518,22 @@ const free=t=>{if(t){gl.deleteTexture(t.tex);gl.deleteFramebuffer(t.fb);}};
 function draw(t){gl.bindFramebuffer(gl.FRAMEBUFFER,t?t.fb:null);gl.viewport(0,0,t.w,t.h);gl.bindVertexArray(empty);gl.drawArrays(gl.TRIANGLES,0,3);}
 
 
-const GH=440,MV=60000;
-function init(){HF=gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float');D={};D.guide=prog(SH.quad,SH.body+'\n'+SH.guide);for(const n of['block','cast','page','fig','wipe'])D[n]=prog(SH.quad,SH.paper+'\n'+SH[n]);for(const n of['carry','blur'])D[n]=prog(SH.quad,SH[n]);D.cloth=prog(SH.clothV,SH.clothF);D.cv=gl.createVertexArray();D.cb=gl.createBuffer();gl.bindVertexArray(D.cv);gl.bindBuffer(gl.ARRAY_BUFFER,D.cb);gl.bufferData(gl.ARRAY_BUFFER,CV.byteLength,gl.DYNAMIC_DRAW);for(const i of[0,1]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,i*12);}gl.bindVertexArray(null);D.mark=prog(SH.markV,SH.paper+'\n'+SH.markF);
+const MV=60000;
+// GH: rows of the guide ; GN: one contour point every so many guide pixels ; GS: how much finer than the 440 rows everything was tuned on ; GM: the finest GN the level allows
+let QL=-1,GM=3,GN=3,GS=1,GH=440,MA=44,RS=56; function fitGuide(h){const n=clamp(Math.floor(h*3/440),3,GM);if(n!==GN){GN=n;GS=GN/3;GH=Math.round(440*GS);}} // the body is never seen at more rows than the canvas has: a small picture laid into a scene gets a guide to match
+function setQuality(q){if(typeof q==='string'){const i=QUALITY.findIndex(o=>o.name===q);q=i>=0?i:q.trim()?+q:NaN;}if(typeof q!=='number'||!isFinite(q)){if(QL>=0)return QL;q=BASE;}q=clamp(Math.round(q),0,QUALITY.length-1);if(q===QL)return QL;const o=QUALITY[q],was=[MA,RS];MA=o.prims;RS=o.steps; // what is not a level changes nothing
+  if(D&&(MA!==was[0]||RS!==was[1])){let g;try{g=prog(SH.quad,SH.body+'\n'+SH.guide);}catch(e){[MA,RS]=was;throw e;}gl.deleteProgram(D.guide.p);D.guide=g;}QL=q;GM=o.guide;fitGuide(gl.drawingBufferHeight);return QL;} // the new program is made before the old one goes; the next render() makes the buffers again
+// starts at the top level; a software renderer (no graphics card to speak of) keeps the picture everything was first tuned on
+const card=(()=>{try{let s=String(gl.getParameter(gl.RENDERER));if(/^(webkit webgl|mozilla)$/i.test(s)){const e=gl.getExtension('WEBGL_debug_renderer_info');if(e)s=String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL));}return s;}catch(e){return'';}})(),BASE=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(card)?1:QUALITY.length-1;
+setQuality(opts.quality??BASE);
+function init(){try{init_();}catch(e){D=null;throw e;}} function init_(){HF=gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float');D={};D.guide=prog(SH.quad,SH.body+'\n'+SH.guide);for(const n of['block','cast','page','fig','wipe'])D[n]=prog(SH.quad,SH.paper+'\n'+SH[n]);for(const n of['carry','blur'])D[n]=prog(SH.quad,SH[n]);D.cloth=prog(SH.clothV,SH.clothF);D.cv=gl.createVertexArray();D.cb=gl.createBuffer();gl.bindVertexArray(D.cv);gl.bindBuffer(gl.ARRAY_BUFFER,D.cb);gl.bufferData(gl.ARRAY_BUFFER,CV.byteLength,gl.DYNAMIC_DRAW);for(const i of[0,1]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,i*12);}gl.bindVertexArray(null);D.mark=prog(SH.markV,SH.paper+'\n'+SH.markF);
   empty=gl.createVertexArray();ubo=gl.createBuffer();gl.bindBuffer(gl.UNIFORM_BUFFER,ubo);gl.bufferData(gl.UNIFORM_BUFFER,BODY.byteLength,gl.DYNAMIC_DRAW);gl.bindBufferBase(gl.UNIFORM_BUFFER,0,ubo);D.buf=new Float32Array(MV*12);D.shared=ribbon(MV);T=null;figs.clear();}
 function ribbon(cap){const v=gl.createVertexArray(),b=gl.createBuffer();gl.bindVertexArray(v);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,cap*48,gl.DYNAMIC_DRAW);for(const i of[0,1,2]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,48,i*16);}gl.bindVertexArray(null);return{v,b,cap,batches:[]};}
-function guideSet(){const gw=T.gw,g=target_(gw,GH),m=target_(gw,GH),k=target_(gw,GH),z=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,z);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,gw,GH);gl.bindFramebuffer(gl.FRAMEBUFFER,g.fb);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,z);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT1,gl.TEXTURE_2D,m.tex,0);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT2,gl.TEXTURE_2D,k.tex,0);gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1,gl.COLOR_ATTACHMENT2]);return{g,m,k,z,px:new Uint8Array(gw*GH*4)};}
+function guideSet(){const gw=T.gw,g=target_(gw,GH),m=target_(gw,GH),k=target_(gw,GH),z=gl.createRenderbuffer(),px=new Uint8Array(gw*GH*4+4);px.set([0,255,255,0],gw*GH*4); // the last pixel stands for everywhere that was not read back: bare page
+ gl.bindRenderbuffer(gl.RENDERBUFFER,z);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,gw,GH);gl.bindFramebuffer(gl.FRAMEBUFFER,g.fb);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,z);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT1,gl.TEXTURE_2D,m.tex,0);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT2,gl.TEXTURE_2D,k.tex,0);gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1,gl.COLOR_ATTACHMENT2]);return{g,m,k,z,px,r:[0,0,1,1]};}
 function pbo(){const b=gl.createBuffer();gl.bindBuffer(gl.PIXEL_PACK_BUFFER,b);gl.bufferData(gl.PIXEL_PACK_BUFFER,T.gw*GH*4,gl.STREAM_READ);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);return b;}
-function size(){const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;cam.aspect=w/h;if(T&&T.w===w&&T.h===h)return;for(const f of figs.values())drop(f);figs.clear();if(T){for(const k in T)if(T[k]&&T[k].tex&&k!=='g'&&k!=='m')free(T[k]);freeSet(T.line);if(T.echo)freeSet(T.echo);}
-  T={w,h,gw:Math.max(2,Math.round(GH*w/h/2)*2)};T.line=guideSet();T.echo=null;T.g=T.line.g;T.m=T.line.m;T.px=T.line.px;T.s0=target_(T.gw>>1,GH>>1);T.s1=target_(T.gw>>1,GH>>1);T.disp=target_(Math.max(2,w>>2),Math.max(2,h>>2),1);T.gnd=target_(w,h);stageKey='';}
+function size(){const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;cam.aspect=w/h;fitGuide(h);if(T&&T.w===w&&T.h===h&&T.gh===GH)return;for(const f of figs.values())drop(f);figs.clear();if(T){for(const k in T)if(T[k]&&T[k].tex&&k!=='g'&&k!=='m')free(T[k]);freeSet(T.line);if(T.echo)freeSet(T.echo);}
+  T={w,h,gh:GH,gw:Math.max(2,Math.round(GH*w/h/2)*2)};T.sent=T.gw*GH*4;T.line=guideSet();T.echo=null;T.g=T.line.g;T.m=T.line.m;T.px=T.line.px;const sw=Math.max(2,Math.round(440*w/h/2)*2)>>1;T.s0=target_(sw,220);T.s1=target_(sw,220);T.sh=GS>1?target_(sw*2,440):null;T.disp=target_(Math.max(2,w>>2),Math.max(2,h>>2),1);T.gnd=target_(w,h);stageKey='';}
 const freeSet=s=>{free(s.g);free(s.m);free(s.k);gl.deleteRenderbuffer(s.z);};
 function drop(f){if(f.pending){gl.deleteSync(f.pending.fence);f.pending=null;}if(f.pb)gl.deleteBuffer(f.pb);for(const k of['f0','f1','n0'])if(f[k])free(f[k]);if(f.set)freeSet(f.set);if(f.rib){gl.deleteBuffer(f.rib.b);gl.deleteVertexArray(f.rib.v);}}
 const wipeClean=b=>{gl.bindFramebuffer(gl.FRAMEBUFFER,b.fb);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);};
@@ -543,23 +557,26 @@ function layer(pr,to,v){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC
 // --- looking ---
 const pj=v=>{const z=cam.z-v[2];return[(v[0]-cam.x)/z/cam.tan,((v[1]-cam.y)/z-cam.shift)/cam.tan,z];};
 let zRef=6.4;const depthOf=z=>clamp((z-zRef)/2.2+.5,0,.98)*255;
-const look=(x,y)=>{const i=Math.floor((x/cam.aspect*.5+.5)*T.gw),j=Math.floor((y*.5+.5)*GH);return i<0||j<0||i>=T.gw||j>=GH?-1:(j*T.gw+i)*4;};
+let RX=0,RY=0,RW=1,RH=1; // the rectangle of the guide that T.px holds, packed tight
+const look=(x,y)=>{const i=Math.floor((x/cam.aspect*.5+.5)*T.gw),j=Math.floor((y*.5+.5)*GH);if(i<0||j<0||i>=T.gw||j>=GH)return -1;const a=i-RX,b=j-RY;return a<0||b<0||a>=RW||b>=RH?T.sent:(b*RW+a)*4;};
 const seen=(p,tol=.045,on)=>{const i=look(p[0],p[1]);return i>=0&&(T.px[i+3]<128?!on:T.px[i+2]>=depthOf(p[2])-tol/2.2*255);};
 // contour: follow the cracks between nearer and farther, whole lines at a time
-function trace(){const W=T.gw,H=GH,px=T.px,V=W+1,E=new Uint8Array(V*(H+1)),Mt=new Uint8Array(V*(H+1)),out=[];
-  const test=(i,k)=>{const A=px[i+3]>127,B=px[k+3]>127;if(!A&&!B)return 0;if(A!==B)return 1;if(Math.abs(px[i+2]-px[k+2])>6)return 1;const a=px[i+1],b=px[k+1];return (a>>4)!==(b>>4)?2:0;};
+function trace(){const W=RW,H=RH,px=T.px,V=W+1,NV=V*(H+1),out=[];if(!T.E||T.E.length<NV){T.E=new Uint8Array(NV);T.Mt=new Uint8Array(NV);}const E=T.E,Mt=T.Mt;E.fill(0,0,NV);Mt.fill(0,0,NV);
+  const DT=6/GS,test=(i,k)=>{const A=px[i+3]>127,B=px[k+3]>127;if(!A&&!B)return 0;if(A!==B)return 1;if(Math.abs(px[i+2]-px[k+2])>DT)return 1;const a=px[i+1],b=px[k+1];return (a>>4)!==(b>>4)?2:0;};
   for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=(y*W+x)*4;if(px[i+3]<128&&px[i+7]<128&&px[i+W*4+3]<128)continue;
     let k=test(i,i+4);if(k){const v=y*V+x+1,Q=k===1?E:Mt;Q[v]|=2;Q[v+V]|=8;}
     k=test(i,i+W*4);if(k){const v=(y+1)*V+x,Q=k===1?E:Mt;Q[v]|=1;Q[v+1]|=4;}}
   const DX=[1,0,-1,0],DY=[0,1,0,-1];
-  for(const[Q,kind]of[[E,0],[Mt,1]]){const run=(v,d0)=>{const c=[[v%V,(v/V)|0]];let d=d0,hx=0,hy=0;for(let g=0;g<6000;g++){if(!(Q[v]>>d&1))break;Q[v]&=~(1<<d);v+=DX[d]+DY[d]*V;Q[v]&=~(1<<((d+2)&3));hx=hx*.82+DX[d];hy=hy*.82+DY[d];c.push([v%V,(v/V)|0]);
+  const far=6000*GS,least=9*GS,HK=GS===1?.82:Math.pow(.82,1/GS),where=v=>[v%V+RX,((v/V)|0)+RY]; // lengths counted in guide pixels grow with the guide
+  for(const[Q,kind]of[[E,0],[Mt,1]]){const run=(v,d0)=>{const c=[where(v)];let d=d0,hx=0,hy=0;for(let g=0;g<far;g++){if(!(Q[v]>>d&1))break;Q[v]&=~(1<<d);v+=DX[d]+DY[d]*V;Q[v]&=~(1<<((d+2)&3));hx=hx*HK+DX[d];hy=hy*HK+DY[d];c.push(where(v));
       let best=-1,bs=-9;for(let e=0;e<4;e++)if(Q[v]>>e&1){const s=DX[e]*hx+DY[e]*hy;if(s>bs){bs=s;best=e;}}if(best<0)break;d=best;}return c;};
     const bits=b=>(b&1)+(b>>1&1)+(b>>2&1)+(b&1);
-    for(let pass=0;pass<2;pass++)for(let v=0;v<Q.length;v++){if(!Q[v]||(!pass&&bits(Q[v])!==1))continue;let d=0;while(!(Q[v]>>d&1))d++;const c=run(v,d);if(c.length>9)out.push({c,kind});}}
-  return out.map(({c,kind})=>{const n=c.length,s=[],g=[];const loop=Math.hypot(c[0][0]-c[n-1][0],c[0][1]-c[n-1][1])<2&&n>30;
-    for(let i=0;i<n;i+=3){let x=0,y=0,w=0;const r=loop?8:Math.min(8,i,n-1-i);for(let k=-r;k<=r;k++){const j=loop?(i+k+n)%n:i+k,e=Math.exp(-k*k*.045);x+=c[j][0]*e;y+=c[j][1]*e;w+=e;}s.push([(x/w/W*2-1)*cam.aspect,y/w/H*2-1]);}
+    for(let pass=0;pass<2;pass++)for(let v=0;v<NV;v++){if(!Q[v]||(!pass&&bits(Q[v])!==1))continue;let d=0;while(!(Q[v]>>d&1))d++;const c=run(v,d);if(c.length>least)out.push({c,kind});}}
+  const FW=T.gw,R8=Math.round(8*GS),soft=.045/(GS*GS); // the same smoothing and the same spacing on the page, whatever the guide's size
+  return out.map(({c,kind})=>{const n=c.length,s=[],g=[];const loop=Math.hypot(c[0][0]-c[n-1][0],c[0][1]-c[n-1][1])<2&&n>30*GS;
+    for(let i=0;i<n;i+=GN){let x=0,y=0,w=0;const r=loop?R8:Math.min(R8,i,n-1-i);for(let k=-r;k<=r;k++){const j=loop?(i+k+n)%n:i+k,e=Math.exp(-k*k*soft);x+=c[j][0]*e;y+=c[j][1]*e;w+=e;}s.push([(x/w/FW*2-1)*cam.aspect,y/w/GH*2-1]);}
     if(loop)s.push(s[0].slice());
-    for(let i=0;i<s.length;i++){const a=s[Math.max(0,i-1)],b=s[Math.min(s.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,e=3.2/GH*2;let nx=-dy/l,ny=dx/l;const p=look(s[i][0]+nx*e,s[i][1]+ny*e),q=look(s[i][0]-nx*e,s[i][1]-ny*e);
+    for(let i=0;i<s.length;i++){const a=s[Math.max(0,i-1)],b=s[Math.min(s.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,e=3.2/440*2;let nx=-dy/l,ny=dx/l;const p=look(s[i][0]+nx*e,s[i][1]+ny*e),q=look(s[i][0]-nx*e,s[i][1]-ny*e);
       const dp=p<0||px[p+3]<128?999:px[p+2],dq=q<0||px[q+3]<128?999:px[q+2],near=dp<dq?p:q;if(dp<dq){nx=-nx;ny=-ny;}const bg=Math.max(dp,dq)===999;g.push([nx,ny,near<0?0:px[near+1]&15,near<0?0:px[near+1]>>4,near<0?0:px[near]/255,bg?1:0]);} // normal points away from the nearer form
     return{s,g,kind,loop};});}
 
@@ -571,7 +588,7 @@ function contour(o){const{chains,seed,an,ab,ow}=o,S=o.style;
       const sd=jh(seed+id*3.1,ci+.7),times=1+(jh(key*91,2)<(S.restate??0)+mem*1.5?1:0)+(mem>.3&&key>.75-mem*.6?1:0)+(mem>.7&&key<.5?1:0);
       for(let r=0;r<times;r++){const amp=(S.wob??1)*o.small*(r?3.4:1.5)*U*(1+mem*3.2),sx=(jh(sd*77,r)-.5)*amp*(r?1.3:.5),sy=(jh(sd*55,r+4)-.5)*amp*(r?1.3:.5),f=8+5*sd,pts=[];
         const from=r?Math.floor(n*jh(sd*13,r)*.35):0,to=r?n-Math.floor(n*jh(sd*17,r)*.35):n;
-        for(let i=from;i<to;i++){const e=q[i],w=(jn(i*3/GH*f+seed*3.7+r*9,id+ci*1.3)-.5)*amp*1.5,wn=(jn(i*.09+seed*1.3,ci+id*5+r)-.5)*amp;pts.push([e.x+e.nx*(w+wn)+sx,e.y+e.ny*(w+wn)+sy,clamp(e.p*(r?.62:1),0,1)]);}
+        for(let i=from;i<to;i++){const e=q[i],w=(jn(i*3/440*f+seed*3.7+r*9,id+ci*1.3)-.5)*amp*1.5,wn=(jn(i*.09+seed*1.3,ci+id*5+r)-.5)*amp;pts.push([e.x+e.nx*(w+wn)+sx,e.y+e.ny*(w+wn)+sy,clamp(e.p*(r?.62:1),0,1)]);}
         if(pts.length<3)continue;const a=pts[0],b=pts[1],c=pts[pts.length-1],d=pts[pts.length-2],o1=(1.5+3*jh(sd,9))*U,l1=Math.hypot(a[0]-b[0],a[1]-b[1])||1,l2=Math.hypot(c[0]-d[0],c[1]-d[1])||1; // run on a little past the end
         pts.unshift([a[0]+(a[0]-b[0])/l1*o1,a[1]+(a[1]-b[1])/l1*o1,a[2]*.6]);pts.push([c[0]+(c[0]-d[0])/l2*o1*1.6,c[1]+(c[1]-d[1])/l2*o1*1.6,c[2]*.3]);
         mark(pts,{k:S.k,w:S.w*U*(r?.7:1)*(kind?.6:1)*(m0.gr===1?.8:1),c:S.in&&!m0.bg?S.in:S.c,a:S.a*(r?.75:1),seed:sd*50+r});}};
@@ -689,49 +706,56 @@ const hullOf=p=>{const s=p.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]),h=q=>{const
 
 // ---------- one figure ----------
 const FRr=[.10,.09,.05,.05,.07,.09,.045,.035,.03,.045,.035,.03,.07,.05,.04,.07,.05,.04],FA=new Float32Array(NF*4),FV=new Float32Array(NF*4),FR=new Float32Array(NF*2);
-const swap=s=>{T.g=s.g;T.m=s.m;T.px=s.px;};
+const swap=s=>{T.g=s.g;T.m=s.m;T.px=s.px;[RX,RY,RW,RH]=s.r;};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-function sit(pose,who,set,on,mem){WHO=who;ON=on;ROLL=pose.roll;FING=pose.fingers;V2=pose.q.length>=96;buildBody(pose.q);packBody();CLOTH=hang(mem);gl.bindBuffer(gl.UNIFORM_BUFFER,ubo);gl.bindBufferBase(gl.UNIFORM_BUFFER,0,ubo);gl.bufferSubData(gl.UNIFORM_BUFFER,0,BODY);const zr=cam.z-hips.P[2];
+function sit(pose,who,set,on,mem){const t0=now();WHO=who;ON=on;ROLL=pose.roll;FING=pose.fingers;V2=pose.q.length>=96;buildBody(pose.q);packBody();CLOTH=hang(mem);gl.bindBuffer(gl.UNIFORM_BUFFER,ubo);gl.bindBufferBase(gl.UNIFORM_BUFFER,0,ubo);gl.bufferSubData(gl.UNIFORM_BUFFER,0,BODY);const zr=cam.z-hips.P[2];
   gl.disable(gl.BLEND);use(D.guide,{uGV,uGL,JN:uJN,uCam:[cam.x,cam.y,cam.z,cam.tan],uView:[cam.aspect,cam.shift,0,0],uH:GH,uKey:KEY,uKX:KX,uKY:KY,hP:head.P,hL:head.L,hU:head.U,hF:head.F,cP:chest.P,cL:chest.L,cU:chest.U,cF:chest.F,pP:hips.P,pL:hips.L,pF:hips.F,uZ:zr,uWear:[...who.wear,who.beard?1:0],...cover()});gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.ALWAYS);draw(set.g);if(CLOTH)drape(set.g,zr);gl.disable(gl.DEPTH_TEST);
   gl.bindFramebuffer(gl.FRAMEBUFFER,set.g.fb);gl.readBuffer(gl.COLOR_ATTACHMENT0);
-  return{q:pose.q.slice(),z:zr,cam:{...cam},body:[uA,uB,uC,uD,uLR,uGV].map(a=>a.slice()),parts:[head,chest,hips].map(o=>({...o})),who,on,cloth:CLOTH};}
+  // the shader leaves everything outside the groups' boxes bare, and what hangs is a mesh whose corners are known, so that rectangle (and two pixels round it) is all there is to read back
+  let x0=9,x1=-9,y0=9,y1=-9;for(let g=0;g<NG;g++){x0=Math.min(x0,uGV[g*4]-uGV[g*4+2]);x1=Math.max(x1,uGV[g*4]+uGV[g*4+2]);y0=Math.min(y0,uGV[g*4+1]-uGV[g*4+3]);y1=Math.max(y1,uGV[g*4+1]+uGV[g*4+3]);}if(CLOTH)for(const row of CLOTH.Q)for(const p of row){const z=cam.z-p[2];if(z>1e-3){const x=(p[0]-cam.x)/z,y=(p[1]-cam.y)/z;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}}
+  const ax=cam.aspect*cam.tan,X0=clamp(Math.floor((x0/ax*.5+.5)*T.gw)-2,0,T.gw-1),X1=clamp(Math.ceil((x1/ax*.5+.5)*T.gw)+2,X0+1,T.gw),Y0=clamp(Math.floor(((y0-cam.shift)/cam.tan*.5+.5)*GH)-2,0,GH-1),Y1=clamp(Math.ceil(((y1-cam.shift)/cam.tan*.5+.5)*GH)+2,Y0+1,GH);
+  ms.sit+=now()-t0;
+  return{q:pose.q.slice(),z:zr,cam:{...cam},body:[uA,uB,uC,uD,uLR,uGV].map(a=>a.slice()),parts:[head,chest,hips].map(o=>({...o})),who,on,cloth:CLOTH,rect:[X0,Y0,X1-X0,Y1-Y0]};}
 function recall(h){restCur=h.q;[uA,uB,uC,uD,uLR,uGV].forEach((a,i)=>a.set(h.body[i]));[head,chest,hips].forEach((o,i)=>Object.assign(o,h.parts[i]));zRef=h.z;WHO=h.who;ON=h.on;CLOTH=h.cloth;}
-const readNow=set=>gl.readPixels(0,0,T.gw,GH,gl.RGBA,gl.UNSIGNED_BYTE,set.px);
+const readNow=(set,r)=>{const t0=now();set.r=r;gl.readPixels(r[0],r[1],r[2],r[3],gl.RGBA,gl.UNSIGNED_BYTE,set.px);ms.read+=now()-t0;};
 // doubt, part by part: {part:{level,kind,dir}} on top of one overall level, which is "gone over again"
 function doubts(f){const ab=new Float32Array(10),ow=new Float32Array(10).fill(clamp(f.memory??0,0,1)),wipes=[],echo=new Set();for(const k in f.doubt||{}){const d=f.doubt[k],i=PARTS.indexOf(k),l=clamp(d.level??0,0,1);if(i<0||!l)continue;if(d.kind==='absent')ab[i]=l;else if(d.kind==='wiped')wipes.push({i,l,dir:d.dir??0});else if(d.kind==='contradicted')echo.add(i);else ow[i]=Math.max(ow[i],l);}return{ab,ow,wipes,echo};}
 function info(h,seed,f,d){const c=h.cam,pel=pj(hips.P);let x0=9,x1=-9,y0=9,y1=-9;for(let g=0;g<NG;g++){x0=Math.min(x0,uGV[g*4]-uGV[g*4+2]);x1=Math.max(x1,uGV[g*4]+uGV[g*4+2]);y0=Math.min(y0,uGV[g*4+1]-uGV[g*4+3]);y1=Math.max(y1,uGV[g*4+1]+uGV[g*4+3]);}
-  const fg=lum((D.field||[[.5,.5,.5]])[0]);return{chains:trace(),seed,an:[pel[0],pel[1]],box:[x0/c.tan,x1/c.tan,(y0-c.shift)/c.tan,(y1-c.shift)/c.tan],ab:d.ab,ow:d.ow,ink:fg<.27?[.70,.66,.58]:[.075,.072,.082],small:clamp((y1-y0)/c.tan/1.2,.25,1),who:h.who,paint:f.paint??1};}
+  const fg=lum((D.field||[[.5,.5,.5]])[0]),t0=now(),chains=trace();ms.trace+=now()-t0;return{chains,seed,an:[pel[0],pel[1]],box:[x0/c.tan,x1/c.tan,(y0-c.shift)/c.tan,(y1-c.shift)/c.tan],ab:d.ab,ow:d.ow,ink:fg<.27?[.70,.66,.58]:[.075,.072,.082],small:clamp((y1-y0)/c.tan/1.2,.25,1),who:h.who,paint:f.paint??1};}
 function bones(q,c,out,o=0){const s={...cam};Object.assign(cam,c);for(let i=0;i<NF;i++){const p0=scr(q,BONES[i][0]),p1=scr(q,BONES[i][1]);out[i*4]=p0[0];out[i*4+1]=p0[1];out[i*4+2]=p1[0];out[i*4+3]=p1[1];}Object.assign(cam,s);}
 const HB=new Float32Array(NF*4),jumped=(S,h)=>!S.drawn||S.held&&!same(S.held.cam,h.cam)&&Math.abs(S.held.cam.tan-h.cam.tan)>1e-4;
-function put(S,h,seed,f,cad){const set=S.set??T.line,save={...cam};Object.assign(cam,h.cam);recall(h);swap(set);const d=doubts(f),lk=Math.max(0,LOOKS.indexOf(f.look??'drawn')),view=[cam.aspect,cam.shift,0,0],o=info(h,seed,f,d);nv=0;batches=[];count=0;stats.redrawn++;
+function put(S,h,seed,f,cad){const t0=now(),a=ms.sit+ms.read;put_(S,h,seed,f,cad);ms.put+=now()-t0-(ms.sit+ms.read-a);} // an echo sits and is read back inside: that time is already counted
+// the soft copy of the shape is made from 440 rows whatever the guide: a finer one is brought down to that first, so that none of its rows and columns is passed over
+function soften(){let src=T.m;if(T.sh){use(D.blur,{uT0:T.m,uD:[0,0]});draw(T.sh);src=T.sh;}use(D.blur,{uT0:src,uD:[2.2*GS/T.gw,0]});draw(T.s0);use(D.blur,{uT0:T.s0,uD:[0,2.2*GS/GH]});draw(T.s1);}
+function put_(S,h,seed,f,cad){const set=S.set??T.line,save={...cam};Object.assign(cam,h.cam);recall(h);swap(set);const d=doubts(f),lk=Math.max(0,LOOKS.indexOf(f.look??'drawn')),view=[cam.aspect,cam.shift,0,0],o=info(h,seed,f,d);nv=0;batches=[];count=0;stats.redrawn++;
   if(f.style==='line'){ // contour only
     lineOnly(o,f);const r=S.rib;gl.bindBuffer(gl.ARRAY_BUFFER,r.b);gl.bufferSubData(gl.ARRAY_BUFFER,0,D.buf.subarray(0,Math.min(nv,r.cap)*12));r.batches=batches;S.marks=count;nv=0;batches=[];S.held=h;Object.assign(cam,save);return;}
-  const who=h.who,oil=lk===1,u={uG:set.g,uM:set.m,uK:set.k,uSoft:T.s1,uView:view,uLook:lk,uSeed:seed,uAnchor:o.an,uUnit:T.h/900,uPart:Float32Array.from({length:20},(_,i)=>i%2?d.ow[i>>1]:Math.max(d.ab[i>>1],1-(f.paint??1))),uFlesh:who.flesh.flat(),uGarm:[who.cloth,who.shirt??who.cloth,who.over??who.cloth,who.shoe??who.cloth].flat(2),uHair:who.hair,uTone:(f.paint??1)<1?1:0,uGone:d.ab,uPaper:D.field?.[0]??[.5,.5,.5],uSmall:o.small};
+  const who=h.who,oil=lk===1,u={uG:set.g,uM:set.m,uK:set.k,uSoft:T.s1,uView:view,uLook:lk,uSeed:seed,uAnchor:o.an,uUnit:T.h/900,uPart:Float32Array.from({length:20},(_,i)=>i%2?d.ow[i>>1]:Math.max(d.ab[i>>1],1-(f.paint??1))),uFlesh:who.flesh.flat(),uGarm:[who.cloth,who.shirt??who.cloth,who.over??who.cloth,who.shoe??who.cloth].flat(2),uHair:who.hair,uTone:(f.paint??1)<1?1:0,uGone:d.ab,uPaper:D.field?.[0]??[.5,.5,.5],uSmall:o.small,uGS:GS};
   bones(h.q,h.cam,FA);wipeClean(S.f1);
   // an earlier try stays as its outline, under this one: seen where the part has moved on, and through what is left unpainted
   const mo=Math.max(...d.ow),old=S.old??=[];if(jumped(S,h))old.length=0;if(mo>.12)for(const[k,n]of[[1,.12],[3,.5]])if(old[k]&&mo>n){const near=new Float32Array(10);for(let i=0;i<NF;i++)near[BPART[i]]=Math.max(near[BPART[i]],Math.hypot(FA[i*4+2]-old[k].b[i*4+2],FA[i*4+3]-old[k].b[i*4+3]));const st={k:0,w:1.7*who.line*(.55+.45*o.small),c:o.ink,a:.9,base:.40,lift:.34,wob:1.2,only:g=>d.ow[g]>n&&((f.memory??0)>.12||near[g]<.13)};contour({...o,...old[k],seed:seed+40+k,ab:d.ab,ow:new Float32Array(10),style:st});}
   old.unshift({chains:o.chains,an:o.an,b:FA.slice()});if(old.length>4)old.pop();if(nv)flush(S.f1,view);
   // the other version of what happened, for the parts that contradict themselves: drawn, and not rubbed out
-  if(d.echo.size&&f.echoes?.length){T.echo??=guideSet();for(const[i,e]of f.echoes.slice(0,3).entries()){const he=sit(e,who,T.echo,h.on);readNow(T.echo);recall(he);swap(T.echo);const ab=new Float32Array(10).fill(1);for(const p of d.echo)ab[p]=0;const oe=info(he,seed+31*(i+1),f,{ab,ow:new Float32Array(10)});
-     use(D.blur,{uT0:T.m,uD:[2.2/T.gw,0]});draw(T.s0);use(D.blur,{uT0:T.s0,uD:[0,2.2/GH]});draw(T.s1);const pt=new Float32Array(20);for(let k=0;k<10;k++)pt[k*2]=ab[k];layer(D.block,S.f1,{...u,uG:T.echo.g,uM:T.echo.m,uK:T.echo.k,uAnchor:oe.an,uPart:pt});strokesFor(oe,lk);flush(S.f1,view);}
+  if(d.echo.size&&f.echoes?.length){T.echo??=guideSet();for(const[i,e]of f.echoes.slice(0,3).entries()){const he=sit(e,who,T.echo,h.on);readNow(T.echo,he.rect);recall(he);swap(T.echo);const ab=new Float32Array(10).fill(1);for(const p of d.echo)ab[p]=0;const oe=info(he,seed+31*(i+1),f,{ab,ow:new Float32Array(10)});
+     soften();const pt=new Float32Array(20);for(let k=0;k<10;k++)pt[k*2]=ab[k];layer(D.block,S.f1,{...u,uG:T.echo.g,uM:T.echo.m,uK:T.echo.k,uAnchor:oe.an,uPart:pt});strokesFor(oe,lk);flush(S.f1,view);}
     recall(h);swap(set);}
-  use(D.blur,{uT0:T.m,uD:[2.2/T.gw,0]});draw(T.s0);use(D.blur,{uT0:T.s0,uD:[0,2.2/GH]});draw(T.s1);
+  soften();
   wipeClean(S.n0);if(stage.shadow!==false&&!stage.transparent){const g=D.field?.[0]??[.5,.5,.5];layer(D.cast,S.n0,{...u,uIn:(1-Math.max(d.ab[6],d.ab[7])*.9)*(f.paint??1),uShade:g.map((v,i)=>v*[.34,.35,.42][i])});}
   layer(D.block,S.f1,u);o.paint=f.paint??1;strokesFor(o,lk);S.marks=count;flush(S.f1,view);[S.f0,S.f1]=[S.f1,S.f0];
   for(const w of d.wipes){const b=[];for(let i=0;i<NF;i++)if(BPART[i]===w.i)b.push(i);let cx=0,cy=0;for(const i of b){cx+=(FA[i*4]+FA[i*4+2])/2/b.length;cy+=(FA[i*4+1]+FA[i*4+3])/2/b.length;}const a=w.dir*Math.PI/180,k=1/(cam.z*cam.tan),R=[.24,.125,.16,.10,.16,.10,.30,.30,.12,.12][w.i];
     use(D.wipe,{uT0:S.f0,uView:view,uWipe:[cx,cy,Math.cos(a),Math.sin(a)],uWipeB:[R*2.5*k,R*1.15*k,w.l,w.i*3+1]});draw(S.f1);[S.f0,S.f1]=[S.f1,S.f0];}
   S.drawn=true;S.held=h;Object.assign(cam,save);}
 // time is the caller's; the same time and pose always give the same picture
-function render(fr){if(lost||gl.isContextLost())return stats;if(!D)init();size();if(fr.camera)Object.assign(cam,fr.camera);const view=[cam.aspect,cam.shift,0,0],t=fr.time??0,cad=fr.cadence??12.5,list=fr.figures??[],out=fr.framebuffer??null;stats.redrawn=0;stats.marks=0;
+function render(fr){if(lost||gl.isContextLost())return stats;if(!D)init();size();if(fr.camera)Object.assign(cam,fr.camera);const view=[cam.aspect,cam.shift,0,0],t=fr.time??0,cad=fr.cadence??12.5,list=fr.figures??[],out=fr.framebuffer??null;stats.redrawn=0;stats.marks=0;ms.sit=ms.read=ms.trace=ms.put=0;
   ruleStage(view);const dim=stage.dim??1;
   const seenIds=new Set(),N=list.length;list.forEach((f,fi)=>{const id=f.id??fi;seenIds.add(id);let S=figs.get(id);const line=f.style==='line';if(S&&S.line!==line){drop(S);S=null;}
     if(!S){S={line,key:'',held:null,pb:null,still:0,prev:null,pt:t,roll:null};if(line)S.rib=ribbon(9000);else{S.set=guideSet();S.f0=target_(T.w,T.h);S.f1=target_(T.w,T.h);S.n0=target_(T.w,T.h);}figs.set(id,S);}
     if(S.take!==f.take)S.roll=null;const p=S.pose=f.pose.roll?f.pose:live(f.pose,S,t),q=p.q;let mv=0;if(S.prev&&S.prev.length===q.length&&t>S.pt){for(let i=0;i<q.length;i++)mv=Math.max(mv,Math.abs(q[i]-S.prev[i]));S.still=mv/(t-S.pt)<.05?S.still+t-S.pt:0;}if(!S.prev||t!==S.pt){S.prev=q.slice();S.pt=t;}
-    if(S.pending){const s=S.pending.fence?gl.clientWaitSync(S.pending.fence,0,0):gl.WAIT_FAILED;if(s===gl.WAIT_FAILED){S.pending=null;S.key='';}else if(s===gl.ALREADY_SIGNALED||s===gl.CONDITION_SATISFIED){const set=S.set??T.line;gl.bindBuffer(gl.PIXEL_PACK_BUFFER,S.pb);gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,0,set.px);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);gl.deleteSync(S.pending.fence);const w=S.pending;S.pending=null;put(S,w.h,w.seed,w.f,cad);}}
+    if(S.pending){const s=S.pending.fence?gl.clientWaitSync(S.pending.fence,0,0):gl.WAIT_FAILED;if(s===gl.WAIT_FAILED){S.pending=null;S.key='';}else if(s===gl.ALREADY_SIGNALED||s===gl.CONDITION_SATISFIED){const set=S.set??T.line,r=S.pending.h.rect,t0=now();set.r=r;gl.bindBuffer(gl.PIXEL_PACK_BUFFER,S.pb);gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,0,set.px,0,r[2]*r[3]*4);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);ms.read+=now()-t0;gl.deleteSync(S.pending.fence);const w=S.pending;S.pending=null;put(S,w.h,w.seed,w.f,cad);}}
     const still=S.still>.4&&!fr.sync,beat=still?Math.floor(t/2):Math.floor(t*cad+(line?fi/Math.max(1,N):0)+1e-3),jump=!S.held||S.take!==f.take||Math.abs((S.at??t)-t)>(still?2.6:.35),key=(still?'r':'')+beat+'|'+[f.look,f.memory?.toFixed(2),f.paint?.toFixed(2),f.take,f.style].join()+JSON.stringify([f.doubt??0,f.outfit??0])+(fr.sync?t:'')+T.w+(jump?t:'');
     const cameraMoved=S.held&&!same(S.held.cam,{...cam});
-    if((key!==S.key||cameraMoved&&f.style!=='line'&&Math.abs(S.held.cam.tan-cam.tan)>1e-4)&&!f.hold&&!S.pending){const sb=still||!fr.marks?beat:Math.floor(t*fr.marks+1e-3),seed=(sb%997+997)%997;if(jump||S.take!==f.take)S.drawn=false;S.key=key;S.take=f.take;S.at=t;const set=S.set??T.line,h=sit(p,typeof f.person==='object'?f.person:PEOPLE[f.person]??PEOPLE.berit,set,wearing(f),fr.sync||jump?null:S);
-      if(fr.sync||jump||opts.sync){readNow(set);put(S,h,seed,f,cad);}else{S.pb??=pbo();gl.bindBuffer(gl.PIXEL_PACK_BUFFER,S.pb);gl.readPixels(0,0,T.gw,GH,gl.RGBA,gl.UNSIGNED_BYTE,0);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);S.pending={fence:gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0),h,seed,f};gl.flush();}}
+    if((key!==S.key||cameraMoved&&f.style!=='line'&&Math.abs(S.held.cam.tan-cam.tan)>1e-4)&&!(f.hold&&S.held)&&!S.pending){const sb=still||!fr.marks?beat:Math.floor(t*fr.marks+1e-3),seed=(sb%997+997)%997;if(jump||S.take!==f.take)S.drawn=false;S.key=key;S.take=f.take;S.at=t;const set=S.set??T.line,h=sit(p,typeof f.person==='object'?f.person:PEOPLE[f.person]??PEOPLE.berit,set,wearing(f),fr.sync||jump?null:S);
+      if(fr.sync||jump||opts.sync){readNow(set,h.rect);put(S,h,seed,f,cad);}else{S.pb??=pbo();gl.bindBuffer(gl.PIXEL_PACK_BUFFER,S.pb);gl.readPixels(h.rect[0],h.rect[1],h.rect[2],h.rect[3],gl.RGBA,gl.UNSIGNED_BYTE,0);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);S.pending={fence:gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0),h,seed,f};gl.flush();}}
     stats.marks+=S.marks??0;});
   for(const[id,S]of figs)if(!seenIds.has(id)){drop(S);figs.delete(id);}
   // put it together: the ground, then everyone from the back
@@ -745,6 +769,9 @@ function render(fr){if(lost||gl.isContextLost())return stats;if(!D)init();size()
   gl.bindVertexArray(null);stats.figures=N;return stats;}
 if(own){canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;});canvas.addEventListener('webglcontextrestored',()=>{lost=false;D=null;T=null;figs.clear();});}
 return{gl,stats,setStage,setCamera:c=>Object.assign(cam,c),render,figures:figs,camera:cam,
+ setQuality,card,get quality(){return QL;},get guideRows(){return GH;},
+ // the canvas size this quality wants for a window of w by h CSS pixels: about two pixels to one, up to its limit
+ best(w,h){const o=QUALITY[QL],k=Math.min(2,o.rows/h,o.cols/w);return[Math.max(2,Math.round(w*k)),Math.max(2,Math.round(h*k))];},
  resize(w,h){if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}},
- dispose(){for(const f of figs.values())drop(f);figs.clear();if(T){for(const k in T)if(T[k]&&T[k].tex&&k!=='g'&&k!=='m')free(T[k]);freeSet(T.line);if(T.echo)freeSet(T.echo);}T=null;D=null;}};
+ dispose(){for(const f of figs.values())drop(f);figs.clear();if(T){for(const k in T)if(T[k]&&T[k].tex&&k!=='g'&&k!=='m')free(T[k]);freeSet(T.line);if(T.echo)freeSet(T.echo);}if(D){for(const k in D)if(D[k]&&D[k].p)gl.deleteProgram(D[k].p);gl.deleteVertexArray(D.cv);gl.deleteBuffer(D.cb);}T=null;D=null;}};
 }
