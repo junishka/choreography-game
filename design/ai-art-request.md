@@ -28,6 +28,14 @@ The counter and the hanging pattens are separate because people walk in front of
 
     Ten different pairs of old wooden pattens, each pair hanging by its leather straps as if from a hook, in two rows of five on a plain white background, none touching. A patten is a wooden overshoe: a flat wooden sole raised on two short wooden blocks, with one leather strap across the toe. Each pair a different size, wear and wood colour. Some straps mended, one sole split. No hooks, no shadows.
 
+## Loose version, to try first
+
+The tight request above tells the generator what to draw. This one tells it what the place is and lets it decide the rest. Run it several times and keep whatever surprises.
+
+    A wide picture of the inside of a small old workshop where a man makes wooden overshoes for a port town that floods twice a day. He used to be a dancer, and he has kept things for twenty years. It is dusk and the tide is coming in outside the window. Wooden soles hang from the ceiling. Made by hand, in whatever drawing or painting medium suits it, with the marks of making left in. Seen from the side like a stage set, with a clear strip of bare floor along the bottom for a figure to walk across. A door at the left, a window, a stove. No people, no lettering.
+
+Only three things are fixed, and each for a mechanical reason. Side-on with a floor strip, because a flat figure walks across it. No people, because the game adds them. No lettering, because generators garble it. Leave the counter and the pattens until a room has won.
+
 ## What happens next
 
 The room goes into the same slot as the code-drawn version and both are screenshotted with the figure standing in them. If the generated one wins, the second test is the tide steps in the same hand, because one good room proves less than two that match.
