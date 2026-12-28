@@ -19,7 +19,7 @@ No server is needed, and nothing is fetched at run time.
 
 ## Hands
 
-Arrows or A and D go, Shift or a double click runs, a click goes to a place. Space touches; keeping it turns a thing over, or does what has to be held. In a dance, hold and let go. Down kept for half a second kneels, longer sits; tapped, Up and Down change depth. Tab walks to the next thing. M marks it, C is Pell's card, N hides or shows the count, a number key takes the choice beside it, Esc stops.
+Arrows or A and D go, Shift or a double click runs, a click goes to a place. Space touches; keeping it turns a thing over, or does what has to be held. In a dance, hold and let go. Down kept for half a second kneels, longer sits; tapped, Up and Down change depth. Tab walks to the next thing. M marks it, C is Pell's card, N hides or shows the count, L looks at something optional nearby, a number key takes the choice beside it, Esc stops.
 
 ## The counting rule
 
@@ -46,6 +46,10 @@ A set with a `look` draws her with a line a third thinner; `look: { nib: 1 }` gi
 - **Everything that can be chosen now** is at the foot of the page, near or far. A far one is dimmer and has a number key; taking it walks her there.
 - **A decision** is held for 1.8 s and fills its line as it goes. Letting go early only tries it. A number key walks her there and tries it, and never decides.
 - **Too early**: the shop door, or a thing touched while Ambrose is waiting, makes him say what is still to do. That is `bark_tull_shop("shop-door" or "thing", "early")`, by `c01_stage`.
+
+- **Speech** is lettered beside whoever says it, and the page keeps the record (`letter()` and `placeStrip()` in `main.js`). Narration stays on the page.
+- **Lines that arrive by themselves**: any line with `# auto`, and the last line before a choice. Space still hurries them.
+- **Optional looks**: a spot with no choice on it is offered with the L key when she is near, if its bark has a `name` (what the page offers) and a `look` (what is said). Once each. Nothing depends on them.
 
 The slice starts at the knot `slice_opening`, which stands in for the two scenes it doesn't play.
 

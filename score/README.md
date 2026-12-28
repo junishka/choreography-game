@@ -1,6 +1,6 @@
 # The score for Inward
 
-Generative music for "Marking". One ES module, `score.js`, with no dependencies. Everything is synthesised until you supply recordings (see "Recordings we need"). In the fiction it is Ruth Ebeling's lost score, played by seven tired professionals on an old tape, until the tape comes off.
+Generative music for "Marking". One ES module, `score.js`, with no dependencies. The organ, piano, clarinet, viola and marimba are single recorded notes (`samples/`, sources in `CREDITS.md`). The voice, footsteps and room noises are synthesised, and so is everything else if the recordings are missing. In the fiction it is Ruth Ebeling's lost score, played by seven tired professionals on an old tape, until the tape comes off.
 
 Try it: `cd score && python3 -m http.server`, then open `http://localhost:8000/demo.html`. Opening the file directly will not work, because browsers refuse module imports from `file://`.
 
@@ -10,8 +10,8 @@ This table is the reference for voice numbers, instruments and counts.
 
 | Index | Id | Section, carried by | Instrument | Cycle | Phrases inside it |
 |---|---|---|---|---|---|
-| 0 | `laying-out` | Laying Out, Ambrose | first organ | 11 counts of two pulses | 5, 6 (or 7, 4). Five notes rise, then the same five and one more, with a low note under each group. |
-| 1 | `herring` | Herring, Casimir | clarinet | 13 pulses | 3, 3, 3, 3, 1. The same rising figure enters each time. The thirteenth is empty. |
+| 0 | `laying-out` | Laying Out, Ambrose | Ruth's piano, with the first organ under it | 11 counts of two pulses | 5, 6 (or 7, 4). Five notes rise, then the same five and one more, with a low note under each group. |
+| 1 | `herring` | Herring, Casimir | clarinet | 13 pulses | 3, 3, 3, 3, 1. The thirteenth is empty. |
 | 2 | `mooring-noor` | Mooring, Noor | bass clarinet | 12 pulses | 3, 3, 3, 3 |
 | 3 | `mooring-piet` | Mooring, Piet | viola | 12 pulses | 4, 4, 4. Meets Noor's line every twelfth. |
 | 4 | `ebb` | Ebb, Sunniva | woman's voice, no words | 9 pulses | 5, 4. A tone goes out over five, air comes back over four. |
@@ -98,7 +98,7 @@ Nobody is on the clock, and nobody is off it without a reason.
 
 | Player | Habit |
 |---|---|
-| First organ | Slows into the top of the six because she looks up at the wing, and is back by the one. Wide reaches cost her hands a moment. |
+| Piano, first organ | Slows into the top of the six because she looks up at the wing, and is back by the one. Wide reaches cost her hands a moment. |
 | Clarinet | Each note of a run is a little earlier than the last. The breath before the next entry puts it right. |
 | Bass clarinet | The lower the note, the later it speaks. |
 | Viola | Late by the size of the shift, slightly sharp when it goes up. |
@@ -108,66 +108,87 @@ Nobody is on the clock, and nobody is off it without a reason.
 
 The band pushes on through the first half of a harmony and eases through the second. What remains is a few milliseconds of tired hands. `human` in a cue scales all of it. The playing differs from visit to visit; pass `visit: 7` to repeat one.
 
-`setMemory` works on top of that. As it rises, notes go missing, players drift in time and pitch, attacks soften and the tape gets worse. The "one" of each cycle drifts least.
+`setMemory` works on top of that. As it rises the music comes apart in order: first the notes between, then the figure, then the tune's passing notes. The low notes and the first and last note of each phrase of the tune are never lost, so the count can always be found. Players hesitate by a few hundredths of a second at most, and the sound moves further off.
 
-## Harmony and change
+## The tune and the chords
 
-Three notes, A, D and E, belong to every harmony. Two colour notes and the low note move around them: D (F♯ B), C (F♯ C), G (G B♭), B♭ (B♭ C), F (F C), A (G B). Each lasts 72 s in the ensemble and 70.4 s (eight elevens) in the Laying Out cues. The Holding, the wing, the solo and the scene changes stay on A, which is suspended. The Flood opens on D.
+Eight chords, always in this order, under everything:
 
-The harmony turns every 72 s. Half way between, one note is added to or taken from one of the clarinet, bass clarinet or viola. Nothing swells, except the low note in `holding-remade`, which the bible asks for.
+**Dm7, C6, B♭maj9, F/A, Gadd9, Am7, B♭6, C6/9**, and round again.
 
-There is no tune, on purpose: the bible says that the count is the only thing to hold on to.
+The bass walks D, C, B♭, A, G and back up A, B♭, C. The note A fits all eight. That is why the solo's one note, and the A that ends the tune, can stay still while the ground moves.
+
+The tune is one long line cut into seven phrases, one for each section. A phrase has eight chords. A section heard alone has only its own phrase. When all seven are back, the phrases are played end to end, and that is the only time the whole tune is heard. It takes 625 pulses (4:10), the same as the solo and the wait.
+
+**Laying Out**, on the piano. Each group of five notes is one eleven. The notes fall on counts 1, 3, 4, 6 and 8, so the tune moves for seven and holds for four.
+
+| Eleven | Notes | Chords |
+|---|---|---|
+| 1 | D5 E5 F5 E5 C5 | Dm7, C6 |
+| 2 | B♭4 C5 D5 C5 A4 | B♭maj9, F/A |
+| 3 | B4 C5 D5 E5 G5 | Gadd9, Am7 |
+| 4 | F5 E5 D5 C5 D5 | B♭6, C6/9 |
+
+The other six, with bars between the chords:
+
+| Section | Instrument | Notes |
+|---|---|---|
+| Herring | clarinet | A4 D5 \| E5 C5 \| D5 F5 \| E5 C5 \| D5 G5 \| E5 C5 \| D5 E5 F5 \| E5 |
+| Mooring (Noor) | bass clarinet | F4 E4 \| E4 C4 \| D4 C4 \| C4 \| D4 B3 \| C4 E4 \| F4 D4 \| E4 |
+| Mooring (Piet) | viola | A4 D5 \| C5 G4 \| A4 B♭4 \| C5 \| D5 B4 \| C5 E5 \| D5 F5 \| E5 D5 |
+| Ebb | voice | A4 \| G4 \| F4 \| G4 \| B4 \| C5 \| D5 \| E5 |
+| Reeds | marimba, shaken | D5 \| E5 \| F5 \| E5 \| D5 \| C5 \| D5 \| E5 |
+| The Holding | second organ | D5 \| C5 \| B♭4 \| A4 \| A4 \| A4 \| A4 \| A4 |
+
+Noor's and Piet's phrases fit together as a duet, which is how the `mooring-…` cues play them.
+
+### The shape of Laying Out
+
+Twelve elevens and then round again, after one eleven of figure to walk in: four with the tune, four fuller with a second line under it, two with almost nothing, and two with the tune nearly alone. In the other sections the tune is heard for eight chords and then the figure goes on without it for eight.
+
+### Two arrangements
+
+```js
+createScore({ arrangement: 'piano' })   // the default: the piano leads, as in preview/a-laying-out.mp3
+createScore({ arrangement: 'organ' })   // organ, with the tune on a clarinet, as in preview/b-laying-out.mp3
+```
+
+In the game this is the line `const LED_BY = 'piano'` near the top of `play/src/sound.js`. The tape is a piano in both.
 
 The material was written for this game. It has not been checked against existing music by a person or a database.
 
 ## Why it does not loop
 
-The counts and the first note of each cycle are fixed. Everything inside them moves.
+The chords and the tune come back on purpose. What goes round between them changes.
 
-- `turn`: every so many pulses, each part changes one inner thing. A note goes to its neighbour, a figure gains or loses a note, or an accent moves. At most three things are away from home at once. The order comes from the visit and never comes round.
-- `rest`: in the reading cues, each player sits out for about 20 s now and then.
-- `rotate`: in the reading cues, one player hands over to another every 2 min 24 s, when more are recovered than the cue lets sound.
+- `turn`: every so many pulses, each part changes one inner note of its figure. At most three are away from home at once. The order comes from the visit and never comes round.
+- `rest`: in the reading cues, each player sits out for about 20 s now and then. Whoever has the tune does not.
 
-The table gives the written notes only, with every voice recovered unless it says otherwise. It leaves out the looseness of the playing, which never repeats either. "Loops" is the longest that the music equals itself a moment earlier. Worst of eight visits, an hour each. It describes the parts together: inside the full ensemble a single part changes about once in 50 s, so its own line may go round five times or more before it moves.
+Measured on the written notes for an hour of each cue, one visit, without the looseness of the playing. "Loops" is the longest that the music equals itself a moment earlier.
 
 | Cue | Exact repeat of the whole | Loops for at most | Longest passage heard twice |
 |---|---|---|---|
-| `pulse-lost`, `laying-out-certain`, `laying-out-remade` | none in 60 min | 35 s | 35 s |
-| `tape-laying-out` | none in 60 min | 20 s | 36 s |
+| Laying Out (`tape-`, `-certain`, `-remade`), `pulse-lost` | none in 60 min | 4 s | 73 s |
 | `short-count` | after 4:30 | 29 s | the whole climb |
-| `shoal` | none in 60 min | 37 s | 44 s |
-| `herring-certain` | none in 60 min | 0 s | 7 s |
-| `count-lost`, `rehearsal`, `performance` | none in 60 min | 0 s | 1 s |
-| `table-tap` | none in 60 min | 38 s | 43 s |
-| `exercise-book` | none in 60 min | 37 s | 48 s |
-| `mooring-noor-certain`, `mooring-piet-certain`, `mooring-noor-remade`, `mooring-piet-remade` | none in 60 min | 0 s | 24 s |
-| `mooring-certain`, `mooring-remade` | none in 60 min | 0 s | 18 s |
-| `mooring-together` | none in 60 min | 17 s | 18 s |
-| `ebb-hum` | none in 60 min | 41 s | 48 s |
-| `ebb-certain`, `ebb-remade`, `reeds-remade` | none in 60 min | 0 s | 3 s |
-| `table-keys` | none in 60 min | 38 s | 46 s |
-| `reeds-certain` | none in 60 min | 0 s | 5 s |
-| `the-five` | none in 60 min | 36 s | 56 s |
-| `holding-certain`, `holding-remade` | none in 60 min | 8 s | 55 s |
-| `inward-wing` | none in its 4:10 | 7 s | 14 s |
-| `inward-solo` | none in its 4:10 | 11 s | 17 s |
-| `change-1`, `change-2`, `change-3`, `change-4`, `change-5` | none in 60 min | 26 s | 57 s |
-| `flood` | none in 60 min | 19 s | 19 s |
-| `room-sparse` | none in 60 min | 22 s | 23 s |
-| `room-sparse` (organ only), `room-warm` (organ only), `threshold` (organ only) | none in 60 min | 34 s | 63 s |
-| `room-warm` | none in 60 min | 20 s | 21 s |
-| `threshold` | none in 60 min | 21 s | 22 s |
-| `herring-remade` | none in 60 min | 0 s | 22 s |
-
-`short-count` is one climb to 25 and back, so it starts again after 4 min 30 s. The `learn-` cues are written the same way as the cues they come from.
+| Herring, Mooring, Ebb, Reeds (`-certain`, `-remade`) | none in 60 min | 0 s | 32 s |
+| `mooring-together` | none in 60 min | 4 s | 54 s |
+| `ebb-hum` | none in 60 min | 140 s: one person humming the same phrase | 148 s |
+| `exercise-book` | none in 60 min | 4 s | 118 s |
+| `the-five`, Holding | none in 60 min | 7 s | 19 s |
+| `inward-wing`, `inward-solo` | none in 4:10 | 11 s | 17 s |
+| `change-1` to `change-5` | none in 60 min | 26 s | 29 s |
+| `rehearsal`, `performance`, `flood` | none in 60 min | 2 s | 3 s |
+| `room-sparse`, `room-warm`, `threshold` | none in 60 min | 22 s | 45 s |
 
 ## The eleven, both ways
 
-`score.cue('laying-out-certain', { eleven: 'both' })`, or `score.setEleven(mode)` while it plays. The three readings use the same pitches in any given round; only weight and the low note move.
+`score.cue('laying-out-certain', { eleven: 'both' })`, or `score.setEleven(mode)` while it plays. Three things mark the division: the chord changes, a low note falls, and the figure starts again from the bottom.
 
-- `'5+6'` (default): the weight and the low note fall on 1 and 6.
-- `'7+4'`: they fall on 1 and 8.
-- `'both'`: the organ stays in five and six, while soft footfalls walk seven and a low tone goes down over four. Use it on the tide steps, where the notes and the feet "come out at the same door".
+- `'5+6'` (default): on 1 and 6. The figure goes up five steps, then the same five and one more.
+- `'7+4'`: on 1 and 8. The figure goes up for seven and comes down for four.
+- `'both'`: the piano stays in five and six, while soft footfalls walk seven and a low tone goes down over four.
+
+The tune is the same in all three. It moves for seven counts and then holds one note for four, so somebody who follows the tune is sure of seven and four while the ground under them turns at six. The tape is always five and six.
 
 `setEleven` lasts until `setEleven(null)`.
 
@@ -175,7 +196,7 @@ The table gives the written notes only, with every voice recovered unless it say
 
 | Call | Effect |
 |---|---|
-| `createScore(options)` | `volume`, `muted`, `voices`, `memory`, `memorySeconds`, `cues`, `visit`, `pauseWhenHidden` (default true), `onEnd(cueId)`, `onNote(note)`, `warn` |
+| `createScore(options)` | `arrangement` (see above), `recordings` (as for `loadRecordings`, ready before the first key press), `volume`, `muted`, `voices`, `memory`, `memorySeconds`, `cues`, `visit`, `pauseWhenHidden` (default true), `onEnd(cueId)`, `onNote(note)`, `warn` |
 | `unlock()` | Creates or resumes audio. Call it in a click or key handler. Earlier calls are remembered. |
 | `cue(id, { from, now, eleven, tape, memory })` | Crossfades on the next "one" of a five, at most 2 s away. From silence it starts after half a second, with somebody breathing in, a stool or a switch. With `now` it starts at once, or on the next pulse. |
 | `setVoices(array)` | For each voice: `true` recovered or restored, `'remade'`, `false` absent, `'still'` left. |
@@ -187,7 +208,7 @@ The table gives the written notes only, with every voice recovered unless it say
 | `sound(kind, { surface, level, delay })` | One sound: `foot` (`lino`, `stone`, `boards`, `wet`), `patten`, `knuckle`, `chair`, `breath`, `switch`. |
 | `loadRecordings(map)` | See below. |
 | `silence(seconds)`, `setMuted(bool)`, `setVolume(0..1)`, `dispose()` | |
-| `getState()` | The clock's fields plus each voice's state and sounding notes. |
+| `getState()` | The clock's fields, `chord`, `singing` (the voice whose phrase of the tune this is, or `null`), plus each voice's state and sounding notes. |
 | `defineCue(id, def)`, `listCues()` | |
 | `renderOffline({ duration, events, ...options })` | The same engine, faster than real time. Resolves to `{ buffer, notes }`. |
 
@@ -210,26 +231,26 @@ A hidden tab fades out at once and stops the clock; it resumes at the same pulse
 
 | Cue | What sounds |
 |---|---|
-| `pulse-lost` | First organ, most notes missing, with the tram's wheels knocking five and six |
+| `pulse-lost` | Laying Out with most notes missing, with the tram's wheels knocking five and six |
 | `tape-laying-out` | Upright piano on the cassette |
-| `laying-out-certain`, `-remade` | First organ alone |
+| `laying-out-certain`, `-remade` | Piano and first organ, or organ and clarinet |
 | `short-count` | One key: one note, rest, two notes, rest |
 | `shoal` | Casimir's version: clarinet squared to twelve, a kick drum, played by a machine |
 | `herring-certain`, `-remade` | Clarinet and one recovered voice |
 | `count-lost` | Every recovered voice right, none agreeing on where one is |
-| `table-tap`, `table-keys` | Noor's line on knuckles; the first organ's line on fingertips |
+| `table-tap`, `table-keys` | Noor's line on knuckles; Laying Out's rhythm on fingertips |
 | `exercise-book` | Piet's viola line on chime bars, played by a child |
 | `mooring-noor-…`, `mooring-piet-…`, `mooring-…` | One half, or both, each `-certain` and `-remade` |
 | `mooring-together` | The two halves settling into each other over 48 s |
 | `ebb-hum`; `ebb-certain`, `-remade` | A hum in a corridor; the voice and up to two others |
 | `reeds-certain`, `-remade` | Marimba and up to two others. Remade starts from one note and spreads. |
 | `the-five` | The five alone |
-| `holding-certain`, `-remade` | The five over a held low A. Remade: the low A comes up from nothing over about four minutes. |
-| `inward-wing` (also `inward-wait`) | The five and the solo's count, 625 pulses, no tape |
+| `holding-certain`, `-remade` | The five, its phrase of the tune, and a low note that moves with the chords. Remade: the low note comes up from nothing over about four minutes. |
+| `inward-wing` (also `inward-wait`) | The five and the solo's count over the slow chords, 625 pulses, no tape |
 | `inward-solo` | The solo's one note. Recovered voices enter one by one between groups 17 and 23 and leave the same way. |
-| `change-1` to `change-5` | The scene changes: the five on one organ, one harmony. Every fifth five is empty, for KNEE's count or its absence. In `change-5` the harmony moves once, after 30 s. |
+| `change-1` to `change-5` | The scene changes: the five on one organ, one harmony. Every fifth five is empty, for KNEE's count or its absence. In `change-5` the chord moves once, after 30 s. |
 | `learn-…` | See "Learning cues" |
-| `rehearsal`, `performance`, `flood` | All recovered voices. `flood` brings them in over 3 min 36 s, the Holding first. |
+| `rehearsal`, `performance`, `flood` | All recovered voices, and the whole tune. `flood` brings them in over about 3 min 30 s, the Holding first, and plays the phrases from the last section to the first. |
 | `room-sparse`, `room-warm`, `threshold`, `ground` | For reading |
 | `left`, `off` | See above |
 
@@ -238,9 +259,18 @@ A hidden tab fades out at once and stops the clock; it resumes at the same pulse
 - After the solo cues reach 625 pulses the players stop, `onEnd` is called and the room stays on until the next cue.
 - An unknown id falls back to a cue with the same first word, or to `room-sparse`, with one console warning.
 
-To add one: `score.defineCue('kitchen', { like: 'room-sparse', voices: 3, order: [3, 5, 0], tape: 0.6 })`, or add a row to `CUE_TABLE` in `score.js`. The comment above the table explains every field. `turn`, `rest` and `rotate` keep it from looping. Tempo is not a field.
+To add one: `score.defineCue('kitchen', { like: 'room-sparse', voices: 3, order: [3, 5, 0], tape: 0.6 })`, or add a row to `CUE_TABLE` in `score.js`. The comment above the table explains every field. `turn` and `rest` keep it from looping. `plan`, `each`, `intro` and `tunes` choose where the chords come from and who has the tune. Tempo is not a field.
 
-## Recordings we need
+## Recordings
+
+In `samples/`, as MP3 inside two scripts so that they load from a page opened as a file:
+
+- `chapter1.js` (5.2 MB, 3.9 MB of it sound): piano, first organ, pedal, clarinet, viola. The game has this one.
+- `company.js` (0.7 MB): second organ and marimba. Add it when the later sections go in: `score.loadRecordings(COMPANY)`.
+
+The bass clarinet uses the clarinet's notes played lower. A recording may also be `{ data, cents }`, where `cents` says how far out of tune it is, and a list under one pitch goes from soft to loud.
+
+### Still to record
 
 Each file replaces one synthesised sound. Add them one at a time, in any order. A missing or broken file leaves the synthesised sound in place.
 
@@ -265,15 +295,18 @@ Record as WAV, 44.1 or 48 kHz, mono, close, in a quiet room. Leave breath and cr
 
 ## Previews
 
-In `preview/`:
+In `preview/`. Listen to these three first. They are the same 45 seconds, matched in loudness:
 
-1. `1-build-one-to-seven`: the voices enter in index order, no tape.
-2. `2-memory-1-to-0`: all seven, uncertain to certain.
-3. `3-reading-cue`: `room-warm`.
-4. `4-eleven-both-ways`: two elevens each of five-and-six, seven-and-four and both, then the remade version.
-5. `5-tape-then-present`: the same 36 s of six voices as tape, then in the room.
-6. `6-each-player-alone`: each voice for about 14 s, in index order. Use this for the hand test.
-7. `7-scene-changes-4-and-5`: the last two changes. Only the second one moves.
-8. `8-inward-wing`: the whole 4:10.
-9. `9-reading-long-six-recovered`: `room-warm` for 3 min 20 s, with six voices recovered. A player changes at 2:24.
-10. `10-reading-long-organ-only`: `room-sparse` for 3 min 20 s as in chapter 1, one voice and its rests.
+- `a-laying-out.mp3`: led by the piano. This is the one in the game.
+- `b-laying-out.mp3`: organ, with the tune on a clarinet and a viola joining under it.
+- `old-laying-out.mp3`: what was there before.
+
+Then:
+
+1. `1-shop-tape`: the cassette in the shop.
+2. `2-learning-it`: the first count, from unsure to sure. The tune comes together. The chords move to five and six at the first eleven after 45 s.
+3. `3-laying-out-changed`: Ambrose's changed version.
+4. `4-mooring-two-together`: Noor's and Piet's phrases as a duet.
+5. `5-whole-tune-all-seven`: all seven phrases end to end, 4:10.
+6. `6-reading`: `room-warm` in chapter 1, one voice.
+7. `7-inward-from-the-wings`: the wait, 4:10.

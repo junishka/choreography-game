@@ -1,8 +1,10 @@
 // The one place that touches the score. Everything that counts reads the time here, in counts (two pulses, 0.8 s) since the cue began.
 import { createScore } from '../../score/score.js';
+import SAMPLES from '../../score/samples/chapter1.js';
 import { TUNE } from './tuning.js';
+const LED_BY = 'piano'; // THE ONE LINE: 'piano' is score/preview/a-laying-out.mp3, 'organ' is b-laying-out.mp3. Build and reload
 export function createSound() {
-  let score = null, own = null, cueing = null; try { score = createScore({ volume: TUNE.volume, memorySeconds: .6, warn() {} }); } catch (e) { console.warn('no score', e); }
+  let score = null, own = null, cueing = null; try { score = createScore({ volume: TUNE.volume, memorySeconds: .6, arrangement: LED_BY, recordings: SAMPLES, warn() {} }); } catch (e) { console.warn('no score', e); }
   const safe = f => { try { return f(); } catch { return null; } };
   return {
     unlock: () => score && safe(() => score.unlock()), get score() { return score; },

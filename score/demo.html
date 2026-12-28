@@ -30,7 +30,9 @@ input[type=range]{accent-color:var(--hot);width:210px}output{min-width:3ch;color
 <div id="long"></div><div id="where">Not playing.</div><div id="voices"></div>
 </main><script type="module">
 import { createScore, VOICES, FIELDS } from './score.js';
-const score = window.score = createScore(), $ = (s) => document.querySelector(s), el = (t, x, p) => { const e = document.createElement(t); if (x) e.textContent = x; p?.append(e); return e; };
+import one from './samples/chapter1.js'; import company from './samples/company.js';
+const led = new URLSearchParams(location.search).get('led') || 'piano'; // demo.html?led=organ for the other arrangement
+const score = window.score = createScore({ arrangement: led, recordings: { ...one, ...company } }), $ = (s) => document.querySelector(s), el = (t, x, p) => { const e = document.createElement(t); if (x) e.textContent = x; p?.append(e); return e; };
 const N = ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'], name = (m) => N[m % 12] + (Math.floor(m / 12) - 1);
 const voices = VOICES.map(() => true), btn = {}; let seen = null;
 const press = () => { seen = score.getState().cue;  const c = score.getState().cue; for (const [k, b] of Object.entries(btn)) b.setAttribute('aria-pressed', k === c); };
@@ -57,7 +59,7 @@ const el11 = [['five and six', '5+6'], ['seven and four', '7+4'], ['both', 'both
 sync(); press();
 (function draw() {
   const s = score.getState();
-  head.style.left = (s.field + s.fieldPosition) / 6 * 100 + '%'; fields.forEach((f, i) => f.classList.toggle('on', !!s.cue && i === s.field));
+  head.style.left = (s.field + s.fieldPosition) / FIELDS.length * 100 + '%'; fields.forEach((f, i) => f.classList.toggle('on', !!s.cue && i === s.field));
   if (s.cue !== seen) press();
   el11.forEach(([b, m]) => b.setAttribute('aria-pressed', !!s.cue && s.eleven === m));
   $('#where').textContent = s.cue && s.context === 'running' ? `${s.cue}, ${s.bpm} to the minute. Pulse ${s.sinceCue + 1}, ${s.fives} fives gone round. ${FIELDS[s.field].label}. Memory now ${s.memory.toFixed(2)}.${s.solo ? ` Solo: ${s.solo.place} of ${s.solo.group}.` : ''}${s.inStillness ? ' Stillness.' : ''}` : 'Not playing.';
