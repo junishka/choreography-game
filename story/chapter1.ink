@@ -231,7 +231,7 @@ This is Patten Row, beside the harbour. When the tides are at their biggest, the
 
 * [Go into the shop with the wooden soles in the window. # at: shop-door]
 
-- A man wipes one palm down his apron, then the other. He is busy at his workbench, and he doesn't come to meet you. This is Ambrose Tull, the first of the seven. # scene: tull-shop # until: Walk in to Ambrose, at the workbench. # aim: Listen to Ambrose. He remembers the first part.
+- A man at a workbench wipes one palm down his apron, then the other. He doesn't come to meet you. This is Ambrose Tull, the first of the seven. # scene: tull-shop # until: Walk in to Ambrose, at the workbench. # aim: Listen to Ambrose. He remembers the first part.
 
 Ambrose: You're wearing the wrong shoes for this street.
 
@@ -294,11 +294,11 @@ Ambrose: Nothing. We'd put the pair on the bench by then.
     Ambrose moves a pot of glue off it.
     Ambrose: Where else would I put them?
 - heed_spine >= 2:
-    SPINE: The tape is at fault. The man's posture is flawless. One would change nothing.
-    You have known your spine for forty-four years. It only praises people like this when it is hiding something.
+    SPINE: The tape is at fault. The man's posture is flawless.
+    Your spine only praises people like this when it is hiding something.
     Ambrose does up a button that was undone when you came in.
 - heed_breath >= 2:
-    BREATH: and he holds it, did you hear, he puts them on the bench and stops breathing, and he doesn't start again till he's turned away
+    BREATH: and he holds it, did you hear, he puts them on the bench and stops breathing
     Berit: You hold your breath after the seven.
     Ambrose: Do I? Nobody ever told me.
 - else:
@@ -336,7 +336,7 @@ Ambrose: It was a good match. I'll make us some tea. Have a look round. # move: 
     -> shop_done
 
 = lasts
-Eight wooden feet, for building shoes around. Each has a dancer's name on the ankle, one for each of the eight in Inward. Yours says LOME, and it is much the darkest. # object: eight-lasts
+Eight wooden feet, for building shoes around. Each has a dancer's name on the ankle, one for each of the eight. Yours says LOME, and it is much the darkest. # object: eight-lasts
 
 KNEE: I liked that foot. It did its share.
 
@@ -350,12 +350,11 @@ So your foot, aged twenty-four, has been walking about this town for twenty year
 = pair
 A pair of pattens, and a card that says NOT FOR SALE, written by a man who has been asked. Under one sole is a strip of the pink tape that marks places on a stage. # object: eighth-pair
 
-In Laying Out seven people each put out a pair. Then Ambrose walked out alone and put out one more, for the dancer who came on last. That was you. This is the eighth pair.
+At the end of Laying Out Ambrose walked out alone and put out one more pair, for the dancer who came on last. That was you. This is the eighth pair.
 
 {
 - asked == "hands":
     HANDS: Never seen them before.
-    You hadn't asked your hands.
 - heed_spine >= 1:
     SPINE: One would have seen them clearly from the side of the stage.
     HANDS: We never saw them. # beat
@@ -371,7 +370,7 @@ He turns his back and dries a cup. You can hear that it was dry already. # move:
 -> shop
 
 = programme
-It is a programme. INWARD, a new work by Odile Rask, who made the dance and told you all how to do it. Its eight parts: Laying Out. Herring. Mooring. Ebb. Reeds. The Holding. Inward. Flood. # object: programme-stuffing
+It is a programme. INWARD, a new work by Odile Rask, who made the dance. Its eight parts: Laying Out. Herring. Mooring. Ebb. Reeds. The Holding. Inward. Flood. # object: programme-stuffing
 
 Ambrose: The theatre was throwing those away, six hundred of them. It's lovely paper. It dries a boot in one night.
 
