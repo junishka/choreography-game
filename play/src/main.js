@@ -7,15 +7,17 @@ import { createTale } from './story.js';
 import { createBook } from './book.js';
 import { BLANK } from './barks.js';
 import { SETS } from './sets.js';
+import { prepare } from './drawn.js';
 const $ = id => document.getElementById(id), test = new URLSearchParams(location.search).get('test'), KEY = 'marking-play-1', cv = $('stage');
 const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private window */ } }, clear() { try { localStorage.removeItem(KEY); } catch { /* same */ } } };
-const art = {}; for (const [id, a] of Object.entries(window.MARKING_ART || {})) { const img = new Image(); img.onload = () => { art[id].ready = true; w.size(); }; img.src = a.src; art[id] = { n: 1, rows: 1, height: 1.9, foot: .96, ...a, img }; }
-const sound = createSound(), w = new World(cv, new Motion(window.MARKING_MOTION), sound, art), log = { runs: 0, putDown: 0, wentBack: 0, turned: 0, rounds: [], changes: [], seconds: 0 };
+const art = {}; for (const [id, a] of Object.entries(window.MARKING_ART || {})) { const img = new Image(); img.onload = () => { art[id].ready = true; w.layers = {}; }; img.src = a.src; art[id] = { n: 1, rows: 1, height: 1.9, foot: .96, ...a, img }; }
+prepare(window.MARKING_MOTION); const sound = createSound(), w = new World(cv, new Motion(window.MARKING_MOTION), sound, art), log = { runs: 0, putDown: 0, wentBack: 0, turned: 0, rounds: [], changes: [], seconds: 0 };
 let tale = null, line = null, choices = [], gate = null, inBout = null, over = false, cardN = 0, cardLine = null, press = null, tabbed = null, going = null;
 const listMode = test === 'list', knows = {}, bookOn = test !== 'count', book = createBook($('book'), { next: () => next(), turn: () => turnCard() });
-$('desk').classList.toggle('alone', !bookOn);
+$('desk').classList.toggle('alone', !bookOn); new ResizeObserver(() => w.size()).observe(cv); w.size();
 
 // ---- story ----
+if (new URLSearchParams(location.search).get('figure') === 'plain') for (const f of [w.figA, w.figB, w.figC]) f.R = null; // the flat stand-in, for machines without WebGL2 and for quick tests
 const near = id => { const s = w.spot(id); return !!s && Math.abs(s.x - w.b.x) < TUNE.near + .15; }, waiting = () => line && !line.held, spotOf = c => !listMode && c.at && w.spot(c.at) && !c.away;
 function pull() { if (over) return; line = tale.next(); if (!line) return offer(); const s = line.tags.scene; if (s && !SETS[s]) return end(); if (!listMode && before(line)) { w.busy = false; line.held = true; feet(); return; } show(line); }
 function before(l) { // where a line waits for her to get somewhere

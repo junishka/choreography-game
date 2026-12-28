@@ -8,7 +8,8 @@ const isEmpty = id => DANCES[id]?.empty ?? /-left$/.test(id);
 const strangers = new Set();
 const span = ({ id, from, to }) => { if (!DANCES[id] && from == null && !strangers.has(id)) { strangers.add(id); console.info(`dance "${id}" has no entry in config.js; using the default passage`); } const d = DANCES[id] || {}; const a = from ?? d.from ?? 0; return [a, to ?? d.to ?? a + DANCE_DEFAULT_SECONDS]; };
 
-// Both stages: play({id, memory, from, to}) -> Promise, setMemory(m), stop(). stop() resolves a running play().
+// Both stages: play({id, memory, from, to, clock}) -> Promise, setMemory(m), stop(). clock() gives seconds since the
+// passage began and is the only time either of them uses. stop() resolves a running play().
 
 // Stand-in: a rough 2D figure from thinned motion data, with smear driven by memory.
 export class PlaceholderStage {
@@ -22,14 +23,14 @@ export class PlaceholderStage {
   prepare() { if (!this.canvas) this.setup(); }
   setMemory(m) { this.memory = m; }
   stop() { cancelAnimationFrame(this.raf); this.finish?.(); this.finish = null; }
-  play({ id, memory = .3, from, to }) {
+  play({ id, memory = .3, from, to, clock }) {
     this.stop(); if (!this.canvas) this.setup(); this.memory = memory; const empty = isEmpty(id);
     const [a, b] = span({ id, from, to }), d = Math.min(devicePixelRatio || 1, 2);
     this.canvas.width = this.host.clientWidth * d; this.canvas.height = this.host.clientHeight * d; this.cx = null;
     this.g.drawImage(this.ground, 0, 0, this.canvas.width, this.canvas.height);
     return new Promise(done => {
       this.finish = done; let t0;
-      const tick = now => { t0 ??= now; const t = a + (now - t0) / 1000; if (t >= b) return this.stop(); this.raf = requestAnimationFrame(tick); empty ? this.drawEmpty() : this.draw(t); };
+      const tick = now => { t0 ??= now; const t = a + (clock ? clock() : (now - t0) / 1000); if (t >= b) return this.stop(); this.raf = requestAnimationFrame(tick); empty ? this.drawEmpty() : this.draw(t); };
       this.raf = requestAnimationFrame(tick);
     });
   }
@@ -73,14 +74,15 @@ export class RendererStage {
     }));
   }
   send(m) { this.frame.contentWindow?.postMessage(m, '*'); }
-  setMemory(value) { this.send({ marking: 'memory', value }); this.fallback.setMemory(value); }
-  stop() { this.send({ marking: 'stop' }); this.fallback.stop(); this.finish?.(); this.finish = null; }
+  setMemory(value, part) { this.send({ marking: 'memory', value, part }); this.fallback.setMemory(value); }
+  stop() { cancelAnimationFrame(this.raf); this.send({ marking: 'stop' }); this.fallback.stop(); this.finish?.(); this.finish = null; }
   async play(d) {
     const token = ++this.token, stopped = new Promise(ok => this.finish = ok);
     this.waiting = true; const up = await Promise.race([this.ready, stopped.then(() => 'stopped'), new Promise(ok => setTimeout(ok, 15000, false))]);
     this.waiting = false; this.onready?.(); if (up === 'stopped') return;
     this.frame.hidden = !up; if (!up) return this.fallback.play(d);
-    const [from, to] = span(d); this.send({ marking: 'play', token, id: d.id, memory: d.memory, from, to, empty: isEmpty(d.id) });
+    const [from, to] = span(d), clock = d.clock, { place, at, paint, past, look } = d; this.send({ marking: 'play', token, id: d.id, memory: d.memory, from, to, empty: isEmpty(d.id), place, at: typeof at === 'object' ? at : undefined, paint, past, look, time: clock ? clock() : undefined });
+    if (clock) { const tick = () => { if (token !== this.token || !this.finish) return; this.send({ marking: 'time', value: clock() }); this.raf = requestAnimationFrame(tick); }; this.raf = requestAnimationFrame(tick); }
     return stopped;
   }
 }

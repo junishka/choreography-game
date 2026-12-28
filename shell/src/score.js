@@ -29,5 +29,16 @@ export class Score {
   setVoices(v) { if (String(v) === String(this.voices)) return; this.voices = v; if (this.unlocked) this.tell('setVoices', v); }
   danceStart(d) { this.setMemory(d.memory); if (this.unlocked) this.tell('danceStart', d); }
   state() { try { return this.unlocked ? this.impl.getState?.() : null; } catch { return null; } }
+  // Seconds since now, by the score's own clock while it is sounding and by the wall otherwise, never backwards.
+  // A cue that has not begun yet holds it for up to .6 s, so the first step and the first note come together.
+  clock(held = () => false) {
+    let t = 0, wall = performance.now(), last = null, waited = 0;
+    return () => {
+      const now = performance.now(), real = (now - wall) / 1000, dt = Math.min(1, real); wall = now; if (held()) { last = null; return t; }
+      const s = this.state(), P = s && s.context === 'running' && s.cue && !s.ended ? (s.pulse + s.phase) * .4 : null, d = P != null && last != null ? P - last : null; last = P;
+      if (d === 0) { waited += dt; t += waited > .6 ? dt : 0; } else { waited = 0; t += d > 0 && Math.abs(d - real) < .5 ? d : dt; } // a new cue starts its pulses again: that is not a jump in the dance
+      return t;
+    };
+  }
   danceEnd() { if (this.unlocked) this.tell('danceEnd'); }
 }

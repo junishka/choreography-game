@@ -162,9 +162,10 @@ async function beat(node) { // the pause mark is there for as long as the pause 
 // Nothing here fades: the press is the go, and the stage is there on the next frame.
 async function dance(d) {
   const s = $('stage'), hint = $('stagehint'), was = document.activeElement; s.hidden = false; root.classList.add('dancing'); hint.textContent = ''; $('counts').textContent = '';
-  let asked = false, over = false; emit('dance', { ...d }); score.danceStart({ id: d.id, memory: d.memory, from: d.from, to: d.to });
+  let asked = false, over = false; emit('dance', { ...d, with: o => Object.assign(d, o) }); // a world can add place, at, paint: the renderer's words for taking over from her
+  score.danceStart({ id: d.id, memory: d.memory, from: d.from, to: d.to });
   const slow = [setTimeout(() => { if (stage.waiting) hint.textContent = TEXT.loading; }, 300), setTimeout(() => { if (stage.waiting) hint.textContent = TEXT.fuse; }, 5000)]; stage.onready = () => { hint.textContent = ''; };
-  const played = Promise.resolve(stage.play(d)); countAlong(d, () => over);
+  const played = Promise.resolve(stage.play({ ...d, clock: score.clock(() => paused) })); countAlong(d, () => over);
   await during(played, () => { if (asked) { stage.stop(); return; } asked = true; hint.textContent = 'press again to leave'; setTimeout(() => { asked = false; if (hint.textContent === 'press again to leave') hint.textContent = ''; }, 3200); });
   over = true; slow.forEach(clearTimeout); score.danceEnd(); emit('danceend', { id: d.id }); root.classList.remove('dancing'); s.hidden = true; if (was?.isConnected) was.focus?.({ preventScroll: true });
 }

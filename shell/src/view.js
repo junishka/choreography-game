@@ -77,7 +77,7 @@ export class View {
       const v = voice(e.who); node = el('p', 'voice' + (run ? ' run' : '')); dress(node, v, e.h); node.dataset.who = e.who; if (v.ruled) node.classList.add('ruled');
       node.append(el('span', 'who' + (run ? ' sr' : ''), html(titleCase(e.who)))); node.append(' '); body = el('span', 't', words(e.t, v)); node.append(body); if (v.ruled) node.insertAdjacentHTML('beforeend', pen('rule'));
     } else { node = el('p', (e.k === 's' ? 'speech' : 'narration') + (run ? ' run' : '')); if (e.k === 's') node.append(el('span', 'who' + (run ? ' sr' : ''), html(e.who)), ' '); body = el('span', 't', words(e.t)); node.append(body); }
-    if ((e.k === 'n' || e.k === 's') && !e.x) this.asked = e.t; // what a decision is an answer to
+    if ((e.k === 'n' || e.k === 's') && !e.x) this.asked = e.k === 's' ? `${e.who.toUpperCase()}. ${e.t}` : e.t; // what a decision is an answer to
     if (this.gap) { node.classList.add('gapped'); this.gap = false; }
     this.put(node); if (this.page.flow.firstElementChild === node) node.querySelector('.who')?.classList.remove('sr'); // a page always says who is speaking
     this.last = e; return { node, body, e };

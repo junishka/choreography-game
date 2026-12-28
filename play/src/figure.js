@@ -44,7 +44,7 @@ function head(g, R, st, o) {
 const mean = (R, ...n) => n.reduce((s, q) => s + R.W[q][2], 0) / n.length;
 
 export const PEOPLE = {
-  berit: { flesh: '#d2bd9c', tone: '#7c3a2b', hair: 'grip', hairTone: '#6b5a4b', shoe: '#2f2823', coat: true, paint: ['#dcb892', '#b5805c', '#8f3a2c', '#652a24', '#48525a', '#2f383f'] },
+  berit: { flesh: '#d2bd9c', tone: '#3b4250', hair: 'grip', hairTone: '#2a211f', shoe: '#2f2823', coat: true, paint: ['#dcb892', '#b5805c', '#3b4250', '#23262e', '#3b4250', '#23262e'] },
   ambrose: { flesh: '#d2bd9c', tone: '#5d6460', hair: '', hairTone: '#e3dac6', shoe: '#2f2823', apron: true, beard: true, bulk: 1.42, neck: 1.3, paint: ['#d9b18c', '#ab7756', '#c9bb9c', '#9a8d74', '#5d6460', '#3f4643'] },
 };
 // the walked figure: contour, and one flat tone for what she has on

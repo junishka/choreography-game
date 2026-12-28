@@ -1,0 +1,22 @@
+// The drawn figure (../../src/figure.js) standing in our places. One of these per person: a small transparent picture she is
+// always in the middle of, laid into the scene where she stands. paint 0 is the woman who walks, paint 1 the same woman dancing.
+import { createRenderer, place, prepareClip } from '../../src/figure.js';
+import { TUNE } from './tuning.js';
+import { clamp, smooth } from './draw.js';
+const WIDE = 2.9, HIGH = 2.45, FOOT = .86; // metres of picture around her, and how far down it her feet are
+// what comes clear, in order, as she gets surer: one leg, the other, then the feet, then the hands. Below the hip it is not there at all
+const ORDER = [['lLeg', 'absent', .98, .74], ['rLeg', 'absent', .8, .56], ['lFoot', 'absent', .62, .4], ['rFoot', 'absent', .5, .3], ['lHand', 'overworked', .42, .2], ['rHand', 'overworked', .34, .12]];
+export const doubtOf = m => { const d = {}; for (const [p, kind, hi, lo] of ORDER) { const level = Math.round(smooth(lo, hi, m) * 20) / 20; if (level > 0) d[p] = { level, kind }; } return d; };
+let ready = false; export const prepare = m => { if (!ready) { prepareClip(m); ready = true; } };
+export class Drawn {
+  constructor(id, person) { this.id = id; this.person = person; const c = this.c = document.createElement('canvas'); c.width = c.height = 8; try { this.R = createRenderer(c, { transparent: true }); } catch (e) { console.info('no drawn figure here:', e.message); } }
+  ground(hex) { if (this.hex !== hex) { this.hex = hex; this.R?.setStage({ transparent: true, ground: hex, lines: [], shadow: false }); } }
+  // pose: joints in millimetres in the scene. at: { x, y, z } her spot. o: { time, paint, memory, doubt, alpha, line }
+  draw(g, V, pose, at, o) {
+    if (!this.R) return false; const n = pose.length, q = this.q?.length === n ? this.q : (this.q = new Float32Array(n)); for (let i = 0; i < n; i += 3) { q[i] = pose[i] / 1000 - at.x; q[i + 1] = pose[i + 1] / 1000 - at.y; q[i + 2] = pose[i + 2] / 1000 - at.z; }
+    const S = V.S, px = Math.min(1500, Math.round(S * TUNE.zoom * HIGH * Math.max(1.6, Math.min(2, devicePixelRatio || 1)) / 16) * 16), w = Math.round(px * WIDE / HIGH / 16) * 16; this.R.resize(w, px);
+    const f = { id: this.id, pose: { q: q.slice() }, person: this.person, look: TUNE.look, memory: o.memory || 0, paint: clamp(o.paint ?? 0), alpha: o.alpha ?? 1, take: o.take }; if (o.doubt) f.doubt = o.doubt; if (o.line) Object.assign(f, { style: 'line', bare: true, weight: o.line });
+    try { this.R.render({ time: o.time, camera: { ...place({ x: .5, y: FOOT, height: 1.68 / HIGH }, [0, 0, 0], w / px), aspect: w / px }, stepped: TUNE.stepped, figures: [f] }); } catch (e) { console.warn('figure:', e.message); this.R = null; return false; }
+    g.drawImage(this.c, V.x(at.x) - WIDE * S / 2, V.y(at.y, at.z) - HIGH * S * FOOT, WIDE * S, HIGH * S); return true;
+  }
+}

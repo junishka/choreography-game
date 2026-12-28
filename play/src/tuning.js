@@ -15,6 +15,8 @@ export const TUNE = {
   downTime: .5, sitTime: 1.5,    // seconds of keeping Down before she kneels, and before she sits
   remarkGap: 12,         // seconds between one passing remark and the next
   drawings: 12.5,        // drawings a second of the walked figure ("on twos"). 60 is smooth and wrong
+  look: 'drawn',         // drawn, oil or red: how she is painted (../src/README.md)
+  stepped: false,        // true holds each drawing still ("on twos"); false lets the marks renew 12.5 times a second and the movement stay smooth
   walkCycle: 12,         // different drawings in one walking cycle
 
   // --- learning: hold through a phrase, let go at its end. Everything is judged in whole counts, never in milliseconds ---
