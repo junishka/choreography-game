@@ -81,13 +81,13 @@ With a world attached, M is left to the world (marking a bout) and doesn't mute.
 - It answers `{marking:'done', token}` at the end. It obeys `memory` and `stop`.
 - `empty: true` means the lit stage and nobody on it. Ids ending in `-left` get it unless `config.js` says otherwise.
 
-Time comes from the score's pulse (`(pulse + phase) * 0.4`) while a cue is sounding, and from the wall when it isn't.
+Time comes from `score.clock()` (`(pulse + phase) * 0.4`) while a cue is sounding, and from the wall when it isn't.
 
 `DANCES` in `src/config.js` says which seconds of the film each id means. **They are provisional: chosen for length, not matched to the choreography.** A tag's own `from=` and `to=` win.
 
 ## What the score must do
 
-`unlock()`, `cue(id)`, `silence()`, `setMemory(m)`, `setMuted(b)`, `setVolume(0..1)`, `setVoices(array)`, `getState()`. `danceStart(d)` and `danceEnd()` are called if they exist. Nothing is called until the first key or click, and then everything that should be sounding is replayed. `setVoices` follows the decisions: restored `true`, remade `'remade'`, left `'still'`, not yet found `false`. `getState()` supplies the clock and the counts at the foot of a dance. For cue options such as `from` and `now`, call the score itself: `shell.score.impl`.
+`unlock()`, `cue(id)`, `silence()`, `setMemory(m)`, `setMuted(b)`, `setVolume(0..1)`, `setVoices(array)`, `getState()`, `clock()`. `danceStart(d)` and `danceEnd()` are called if they exist. Nothing is called until the first key or click, and then everything that should be sounding is replayed. `setVoices` follows the decisions: restored `true`, remade `'remade'`, left `'still'`, not yet found `false`. `clock()` is the clock for a dance, and with `getState()` gives the counts at its foot. `setTape(0)` is called when a save from after `inward-wing` is loaded. For cue options such as `from` and `now`, call the score itself: `shell.score.impl`.
 
 ## Keeping the place
 

@@ -243,11 +243,11 @@ h2.chapter { margin-top: 32cqh; width: fit-content; font-size: 1.9em; line-heigh
 #idle { position: absolute; z-index: 2; left: 3.4em; bottom: 1.7em; width: 7.4em; color: #4a453e; } #idle path { fill: currentColor; }
 
 /* a decision: one loose sheet across both pages, three drawings of one moment */
-.deciding::after { display: none; } .deciding .flow { display: block; } .deciding .flow > * { margin: 0 3em; }
+.deciding::after { display: none; } .deciding .flow { display: block; font-size: min(1em, 2.55cqh); } .deciding .flow > * { margin: 0 3em; }
 .asked { text-align: center; padding: .3em 12% 1.2em; }
 #choices.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2.6em; padding: 0; align-items: start; }
 .panel { position: relative; display: block !important; text-align: center; touch-action: none; user-select: none; -webkit-user-select: none; }
-.panel .drawing :is(svg, img) { width: 100%; max-height: 30cqh; display: block; } .panel .drawing path { fill: var(--ink); }
+.panel .drawing :is(svg, img) { width: 100%; max-height: 27cqh; display: block; } .panel .drawing path { fill: var(--ink); }
 .panel .word { display: block; font-size: 1.25em; margin-top: .5em; } .panel .as { display: block; min-height: 3em; padding: .15em .3em 0; line-height: 1.4; }
 .panel .writing { display: block; height: 3.2em; margin-top: .5em; } .panel .urge { position: static; display: inline-block; margin-top: .2em; }
 .panel.untried .drawing path { fill: #8d8068; }
@@ -271,7 +271,7 @@ h2.chapter { margin-top: 32cqh; width: fit-content; font-size: 1.9em; line-heigh
 /* a dance */
 #stage { background: #0b0d0c; z-index: 6; } #stage canvas, #stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
 .dancing :is(#corner, #desk) { visibility: hidden; }
-#counts { position: absolute; z-index: 2; left: 6%; right: 6%; bottom: 3.5%; height: 1.4em; font: 1.6em/1.3 var(--pell); color: var(--bone); white-space: nowrap; } #counts span { display: inline-block; width: 1.75em; } #counts img { height: 1.3em; } #counts .lost { visibility: hidden; }
+#counts { position: absolute; z-index: 2; left: 6%; right: 6%; bottom: 3.5%; height: 1.4em; font: 1.6em/1.3 var(--pell); color: var(--bone); white-space: nowrap; } #counts span { display: inline-block; width: 1.75em; } #counts img { height: 1.3em; } #counts .phrase { margin-left: 1.6em; } #counts .lost { visibility: hidden; }
 #stagehint { position: absolute; z-index: 2; right: 5%; top: 5%; color: var(--bone); background: #0b0d0c; padding: .1em .5em; } #stagehint:empty { display: none; }
 
 /* the first ten seconds */
@@ -324,7 +324,8 @@ h2.chapter { margin-top: 32cqh; width: fit-content; font-size: 1.9em; line-heigh
   .flow > .sketch { width: 9em; margin-left: 3.4em; } .deciding .flow > * { margin: 0 1.1em; } .asked { padding: 0 0 .7em; } #idle { left: auto; right: 5em; bottom: .4em; width: 5em; }
 }
 @container desk (max-width: 700px) {
-  #choices.three { grid-template-columns: 1fr; gap: .5em; } .panel { display: grid !important; grid-template-columns: 38% 1fr; column-gap: .8em; text-align: left; align-items: start; }
+  .deciding .flow { font-size: min(.95em, 2.15cqh); } .opinion ~ .opinion { display: none; } .opinion { margin-top: 0; }
+  #choices.three { grid-template-columns: 1fr; gap: .5em; } .panel { display: grid !important; grid-template-columns: 34% 1fr; column-gap: .8em; text-align: left; align-items: start; }
   .panel .drawing { grid-row: 1 / 5; } .panel .as { min-height: 0; font-size: .88em; } .panel .word { margin: 0; } .panel .writing { height: 2.4em; margin: .1em 0 0; } .three .how { margin-top: 0; }
 }
 @media (max-width: 760px) {

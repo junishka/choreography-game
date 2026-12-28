@@ -46,7 +46,7 @@ let act = null;      // what is happening now: { skip() }. While set, an advance
 let run = 0;         // bumped on restart/import so that old async work stops
 let mode = 'title';  // title | text | choices | end
 
-const snapshot = () => ({ v: 2, sv: version, ink: story.state.ToJson(), log, pending, after, scene, music: score.cueId, memory: score.memory, world: worldState, learn, chapter, ledger, deciding, trying, prefs: { ...prefs } });
+const snapshot = () => ({ v: 2, sv: version, ink: story.state.ToJson(), log, pending, after, scene, music: score.cueId, memory: score.memory, dry: score.dry, world: worldState, learn, chapter, ledger, deciding, trying, prefs: { ...prefs } });
 const save = () => { score.setVoices(voicesFrom(getVariable, scoreVoices)); store.writeSave(snapshot()); emit('save'); };
 // The way on: an arrow, or, when a dance is next, "stand by" and a ruled line. The press after that is the go.
 const cue = on => { const b = $('cue'), sb = on && after[0]?.name === 'dance'; b.hidden = !on; b.classList.toggle('standby', !!sb); if (on) { b.innerHTML = sb ? `<span>${TEXT.standby}</span>${pen('rule')}` : pen('arrow'); b.setAttribute('aria-label', sb ? 'Stand by. Press to start the dance' : 'Next line'); } changed(); };
@@ -142,7 +142,7 @@ function offer() {
   if (!list.length) return view.clearChoices();
   if (list.some(c => c.decision)) { // "# decision: laying_out" names the section; otherwise the chapter's title does
     const section = list.find(c => c.section)?.section || trying || Object.keys(SECTIONS).find(k => SECTIONS[k].title === chapter); return view.decision(list, { section, was: ledger[section] || [], single: () => prefs.single, tried, opinions: world ? null : how => remarks(how, 'try').map(parseLine) }, take); }
-  if (view.choices(list, take)) { const k = log.findLastIndex(e => ['n', 's', 'v', 'c', 'dec', 'd', 'b'].includes(e.k)); if (k >= 0) log.splice(k, 0, { k: 'pb' }); }
+  if (view.choices(list, take)) { const k = log.findLastIndex(e => ['n', 's', 'v', 'c', 'dec'].includes(e.k) && !e.quiet); if (k >= 0) log.splice(k, 0, { k: 'pb' }); }
 }
 
 const remarks = (what, how) => { const f = `bark_${(scene || '').replace(/-/g, '_')}`; if (mode === 'title' || !story.HasFunction(f)) return []; try { return (story.EvaluateFunction(f, [what, how], true).output || '').split('\n').map(l => l.trim()).filter(Boolean); } catch (e) { console.error(e); return []; } };
@@ -175,10 +175,12 @@ function countAlong(d, over) {
   const key = Object.keys(SECTIONS).sort((a, b) => SECTIONS[b].dance.length - SECTIONS[a].dance.length).find(k => d.id.startsWith(SECTIONS[k].dance)), sec = SECTIONS[key], box = $('counts'); if (!sec) return;
   const lost = n => !prefs.count && (hashOf(d.id + n) % 100) / 100 < (d.memory - .15) * 1.1;
   let last = '', put = null; // put: the last number on the page
-  const write = n => { const f = el('span', lost(n) ? 'lost' : '', MADE.figures?.[n] ? `<img src="${MADE.figures[n]}" alt="">` : String(n)); box.append(f); put = n; };
+  const total = sec.phrases?.reduce((a, b) => a + b), label = n => { for (const p of sec.phrases || []) { if (n <= p) return n; n -= p; } return n; };
+  const write = n => { const x = label(n), f = el('span', lost(n) ? 'lost' : '', MADE.figures?.[x] ? `<img src="${MADE.figures[x]}" alt="">` : String(x)); if (n > 1 && x === 1) f.classList.add('phrase'); box.append(f); put = n; };
   const tick = () => {
-    if (over()) return; requestAnimationFrame(tick); const st = score.state(); if (!st) return;
-    const v = sec.solo ? st.solo && { count: st.solo.place, playing: true, key: st.solo.group } : st.voices?.[sec.voice]; if (!v?.playing || !v.count) return;
+    if (over()) return; requestAnimationFrame(tick); const st = score.state(), at = score.now(); if (!st || !at || at.finished) return;
+    let v = sec.solo ? at.solo && { count: at.solo.place, playing: true, key: at.solo.group } : st.voices?.[sec.voice];
+    if (v?.playing && total) v = { playing: true, count: Math.floor(at.sinceCue / sec.unit) % total + 1 }; if (!v?.playing || !v.count) return;
     const k = `${v.key ?? ''}:${v.count}`; if (k === last) return; last = k;
     if (put !== null && v.count <= put) { box.replaceChildren(); put = 0; } // the next cycle
     for (let n = put === null ? v.count : put + 1; n <= v.count; n++) write(n); // a slow frame must not lose a number
@@ -197,7 +199,7 @@ function advance() {
 }
 
 // ---- starting, resuming -----------------------------------------------------
-function clear() { run++; act = null; pending = null; after = []; offered = []; learn = null; places = null; tried = null; chapter = ''; ledger = {}; deciding = null; trying = ''; lastPick = null; log = []; scene = null; worldState = null; stage.stop(); score.danceEnd(); score.silence(); view.reset(); view.clearChoices(); cue(false); root.classList.remove('dancing'); $('stage').hidden = true; $('cover').hidden = true; }
+function clear() { run++; act = null; pending = null; after = []; offered = []; learn = null; places = null; tried = null; chapter = ''; ledger = {}; deciding = null; trying = ''; score.setDry(false); lastPick = null; log = []; scene = null; worldState = null; stage.stop(); score.danceEnd(); score.silence(); view.reset(); view.clearChoices(); cue(false); root.classList.remove('dancing'); $('stage').hidden = true; $('cover').hidden = true; }
 
 // The first ten seconds: a lamp drawn in seven strokes, a shut book, then its title on a strip of tape, then begin.
 function title() {
@@ -213,7 +215,7 @@ function resume(s) {
   const st = newStory(); st.state.LoadJson(s.ink); // throws before anything is lost
   clear(); story = st; log = s.log; pending = s.pending; after = s.after || []; scene = s.scene; worldState = s.world ?? null; learn = s.learn || null; chapter = s.chapter || ''; ledger = s.ledger || {}; deciding = s.deciding || null; trying = s.trying || '';
   if (s.prefs) Object.assign(prefs, s.prefs); applyPrefs();
-  score.setMemory(s.memory ?? 0); if (s.music) score.cue(s.music);
+  score.setDry(s.dry); score.setMemory(s.memory ?? 0); if (s.music) score.cue(s.music);
   view.scene(scene || '~title'); view.quick = true;
   for (const e of log) view.place(e);
   view.quick = false;

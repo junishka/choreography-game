@@ -22,7 +22,7 @@ export const HEED = { KNEE: 'heed_knee', SPINE: 'heed_spine', BREATH: 'heed_brea
 
 // The running order. Ink variable -> what the book writes. voice: index in score.getState().voices, for the pencilled counts.
 export const SECTIONS = {
-  laying_out:   { title: 'Laying Out', length: '6:00', dance: 'laying-out', voice: 0 },
+  laying_out:   { title: 'Laying Out', length: '6:00', dance: 'laying-out', voice: 0, phrases: [7, 4], unit: 2 },
   herring:      { title: 'Herring', length: '3:30', dance: 'herring', voice: 1 },
   mooring_noor: { title: 'Mooring, Noor', length: '7:00', dance: 'mooring-noor', voice: 2 },
   mooring_piet: { title: 'Mooring, Piet', length: '7:00', dance: 'mooring-piet', voice: 3 },

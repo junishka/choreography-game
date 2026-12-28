@@ -13,18 +13,18 @@ const system = matchMedia('(prefers-reduced-motion: reduce)'); export const redu
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 export const el = (tag, cls, inner) => { const e = document.createElement(tag); if (cls) e.className = cls; if (inner != null) e.innerHTML = inner; return e; };
 
-export function voice(name) { const v = VOICES[name] || VOICE_SPARES[hash(name) % VOICE_SPARES.length]; return { ...v, faces: MADE.hands?.[name] || [v.face] }; }
+export function voice(name) { const v = VOICES[name] || VOICE_SPARES[hash(name) % VOICE_SPARES.length]; return { ...v, faces: MADE.hands?.[name] || [v.face] }; } // a letter missing from a real alphabet falls back to the stand-in
 const titleCase = n => n.toLowerCase().replace(/(^|\s)\p{L}/gu, c => c.toUpperCase());
 function dress(node, v, heed = 0) {
   const s = node.style, h = Math.min(6, heed) / 6; // followed often: larger, and nearer the fold
-  s.setProperty('--vc', v.color); s.setProperty('--hand', v.faces.map(f => `'${f}'`).join()); s.setProperty('--vs', (v.size * (1 + h * .16)).toFixed(3)); s.setProperty('--vl', v.lead); s.setProperty('--from', (v.from + (.8 - v.from) * h * .5).toFixed(3)); s.setProperty('--tilt', v.tilt + 'deg'); s.setProperty('--press', v.press + 'em'); if (v.caps) node.classList.add('caps');
+  s.setProperty('--vc', v.color); s.setProperty('--hand', [...v.faces, v.face].map(f => `'${f}'`).join()); s.setProperty('--vs', (v.size * (1 + h * .16)).toFixed(3)); s.setProperty('--vl', v.lead); s.setProperty('--from', (v.from + (.8 - v.from) * h * .5).toFixed(3)); s.setProperty('--tilt', v.tilt + 'deg'); s.setProperty('--press', v.press + 'em'); if (v.caps) node.classList.add('caps');
 }
 // Words are wrapped so that they can arrive one at a time. With several cuts of a hand, the same letter takes
 // the next cut each time it comes round, so no two in a line are alike.
 function words(text, v) {
   const box = el('span', '', html(text)), walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), texts = [], seen = {}; while (walk.nextNode()) texts.push(walk.currentNode);
   for (const t of texts) { const f = document.createDocumentFragment(); for (const w of t.data.split(/(\s+)/)) { if (!w) continue; if (/^\s+$/.test(w)) { f.append(w); continue; } const s = el('span', 'w');
-    if (v?.faces.length > 1) { s.append(el('span', 'sr', html(w)), ...[...w].map(ch => { const c = el('span', ''), k = ch.toLowerCase(); seen[k] = (seen[k] ?? -1) + 1; c.textContent = ch; c.setAttribute('aria-hidden', 'true'); c.style.fontFamily = `'${v.faces[seen[k] % v.faces.length]}'`; return c; })); } else s.textContent = w; f.append(s); } t.replaceWith(f); }
+    if (v?.faces.length > 1) { s.append(el('span', 'sr', html(w)), ...[...w].map(ch => { const c = el('span', ''), k = ch.toLowerCase(); seen[k] = (seen[k] ?? -1) + 1; c.textContent = ch; c.setAttribute('aria-hidden', 'true'); c.style.fontFamily = `'${v.faces[seen[k] % v.faces.length]}', '${v.face}'`; return c; })); } else s.textContent = w; f.append(s); } t.replaceWith(f); }
   return box.innerHTML;
 }
 
@@ -103,7 +103,9 @@ export class View {
       if (c.voice) { const v = voice(c.voice), u = el('span', 'urge', html(titleCase(c.voice)) + pen('underline', i)); dress(u, v, c.heed); b.append(u); }
       b.onclick = () => pick(c); box.append(b);
     });
-    if (this.full() && this.page.flow.childElementCount > 2) { const n = this.lastNode; this.newPage(); this.page.flow.insertBefore(n, this.foot); n.querySelector('.who')?.classList.remove('sr'); this.show(this.pages.length - 1, true); return true; }
+    const space = () => { this.spacer?.remove(); if (this.foot.previousElementSibling?.matches('.voice, .held, .danced') && box.querySelector('.urge')) this.page.flow.insertBefore(this.spacer = el('i', 'spacer'), this.foot); }; space(); // so that a name is not written over the line before
+    if (this.full() && this.page.flow.childElementCount > 2) { // the choices take the last words said with them to the next page
+      const all = [...this.page.flow.children].filter(n => n !== this.foot && n !== this.spacer), i = all.findLastIndex(n => !n.matches('.held, .danced')), go = all.slice(Math.max(0, i)); if (!go.length || go.length === all.length) return false; this.newPage(); go.forEach(n => this.page.flow.insertBefore(n, this.foot)); space(); go[0].querySelector('.who')?.classList.remove('sr'); this.show(this.pages.length - 1, true); return true; }
     return false;
   }
 
@@ -127,7 +129,7 @@ export class View {
     });
     box.append(el('p', 'how', single() ? TEXT.press : TEXT.hold));
   }
-  clearChoices() { const b = $('choices'); b.replaceChildren(); b.className = ''; b.setAttribute('aria-label', 'Choices'); }
+  clearChoices() { this.spacer?.remove(); const b = $('choices'); b.replaceChildren(); b.className = ''; b.setAttribute('aria-label', 'Choices'); }
   endDecision() { const p = this.page; if (!p.classList.contains('deciding')) return; this.clearChoices(); this.foot.remove(); p.remove(); this.pages.pop(); if (!this.pages.length) this.newPage(); else { this.page.flow.append(this.foot); this.show(this.pages.length - 1); } this.last = null; }
   notice(t, ms = 9000) { const n = $('notice'); n.textContent = t || ''; n.hidden = !t; clearTimeout(this.nt); if (t) this.nt = setTimeout(() => n.hidden = true, ms); }
 }
