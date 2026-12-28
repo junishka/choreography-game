@@ -9,3 +9,5 @@ These are not museum material and are not in the manifest or the credits.
 Present-day versions. `today-listed` were edited with a list of things to add. `today-loose` were edited with only "modern day, no people". The loose ones read as today more easily (cars, a laptop) but lost story props: the row of pattens is gone from the steps, and the shop has no boathook, boots or pair by the door and keeps a violin and a rosette. Current candidates for the game: `b-room-box-3-today-listed` and `b-tide-steps-4-today-listed`.
 
 Keepers for chapter one, all from the second tool in one hand: `b-room-box-3-today-listed` (shop), `b-tide-steps-6-today` (street and steps, replaces `-4`), `b-training-room` (hospital), `b-tram` (tram, cut open along its length).
+
+`full/` holds the full-size versions of the keepers, as they arrive: `tide-steps`, `training-room`, `tram`. The shop is not there yet. The full-size shop that was sent (`b-room-box-4-today-loose-full`) is the loose version with the laptop and violin, not the keeper.
