@@ -14,7 +14,7 @@
     R.setStage({ ground: '#6f5140', lines: ['floor', 'centre', 'wings'], tape: [{ x: 0, z: .2, turn: 8 }], dim: 1 });
     R.render({ time, camera, figures: [{ id: 'berit', pose: clip.sample(time), person: 'berit', look: 'drawn', memory: 0 }] });
 
-Call `render` every frame with your own time. Marks are renewed `cadence` times a second (12.5), and the drawing in between is carried by the bones, so movement stays smooth. Add `stepped: true` to hold each drawing still instead. A body that has not moved for .4 s is redrawn every two seconds. `sync: true` gives a finished still and is slow. The return value counts marks, figures and redraws.
+Call `render` every frame with your own time. Marks are renewed `cadence` times a second (12.5), and the drawing in between is carried by the bones, so movement stays smooth. At a walk the feet cross faster than that: pass `cadence: 25, marks: 12.5` to take the pose twice as often without the line trembling twice as often. Add `stepped: true` to hold each drawing still instead. A body that has not moved for .4 s is redrawn every two seconds. `sync: true` gives a finished still and is slow. The return value counts marks, figures and redraws.
 
 `setStage`: `ground` is one colour, or two that meet at an edge; `lines` any of floor, centre, wings; `tape`; `board` (the border colour); `shadow: false`; `dim` 0 to 1; `transparent: true`.
 
@@ -34,6 +34,10 @@ Call `render` every frame with your own time. Marks are renewed `cadence` times 
 | `take` | change it at a camera cut, so nothing is carried over |
 | `hold` | keep the last drawing as it is |
 
+| `outfit` | `'street'`, `'steps'`, `'dance'` (Berit), `'shop'`, `'dance'` (Ambrose), or `{ coat, apron, shoes }`. `coat` runs from 1 (on) through off the shoulders, off the arms and hanging from the nearer hand, to 0 (gone: put a coat where it went). Left out, Berit is in `dance` and Ambrose in `shop` |
+
+`contradicted`, `wiped` and `overworked` are drawn, not filtered: where the part was a few drawings ago, as an outline; the contour gone over again; a stroke of rag with a hard edge; a patch left as bare ground. Nothing fades out. At `paint` 0 skin is the colour of the ground, so whatever stands behind a walking figure does not show through it.
+
 ### Where things stand
 
 - `clip.at(t0, { x, z, facing })` gives a sampler whose pose at `t0` stands at that spot, in metres, turned that way: 0 to the audience, 90 to audience right. Leave out what should not change.
@@ -41,6 +45,29 @@ Call `render` every frame with your own time. Marks are renewed `cadence` times 
 - `frame({ ...clip.extent(from, to), aspect, from })` gives a still camera that holds a whole passage. `from` is `rowD` or `floor`.
 
 To take over from a walking figure: `clip.at` with its spot and facing, `place` with its feet and height, `paint` 0, then raise `paint` over a second or so.
+
+## Who they are and what they wear
+
+`CAST` in `figure.js` holds every colour, and `OUTFITS` what is on. The flat figure in `play/` and any drawing by hand take theirs from there. The story and the art direction leave most of this open, so these are choices:
+
+| | Berit | Ambrose |
+|---|---|---|
+| Body | 44, narrow, long arms | 60, large, a head taller |
+| Hair | cut short and dark, ears and nape clear, `#2a211f`. It was up that night twenty years ago and has not been since: no bun | white and thick, short white beard, `#dcd3c1` |
+| Over | plum coat to just below the knee, buttoned, two pockets, `#5e404b`, lining `#83606b` | grey-green apron, bib and one pocket, tied behind, `#5d6460` |
+| Under | navy sleeveless top and trousers that stop at the shin, `#3b4250`. What she works in and what she dances in | oatmeal shirt rolled to the elbow, `#c9bb9c`; dark trousers, `#434036` |
+| Feet | plain dark shoes, `#352c27` | the same |
+
+- Street and shop: coat and shoes. She keeps them on for whatever she dances there.
+- Tide steps: the coat comes off when it goes down on the stone, and stays off until she leaves. If the kneeler goes down instead, she hangs it on the railing. Shoes stay on: it is wet stone.
+- Barefoot: only on a stage, and in anything remembered from that night. Never in the street, the shop or on the steps.
+- Ambrose is never without shoes, and only a stage takes his apron off.
+
+Coat and apron are cloth of their own, hung from chest, waist and hips, pushed out by the thighs and stopped by the floor. They are not painted on the legs.
+
+## Added in this round
+
+All earlier names work as before. New: `CAST`, `OUTFITS`, the `outfit` field, `pairs` in `setStage` (`[{ x, z, turn }]`, pattens standing with nobody in them), and in `dances.js` `pairs` and `partner` (`{ person, apart, late }`: a second body half a turn round, `late` seconds behind). `PEOPLE` entries may carry `shirt`, `over`, `shoe`, `beard`, `hem`; one without them is drawn as before.
 
 ## Inside a frame
 

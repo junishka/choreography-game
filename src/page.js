@@ -17,17 +17,21 @@ function cameraFor(k) {
   const aspect = canvas.width / canvas.height, from = D().from || 'rowD';
   if (st.place) { const q = sample(span()[0]).q, f = [18, 23].map(j => [q[j * 3], q[j * 3 + 1], q[j * 3 + 2]]); return place(st.place, [(f[0][0] + f[1][0]) / 2, 0, (f[0][2] + f[1][2]) / 2], aspect, from); }
   const seg = clip.segments[k], [a, b] = span(), key = [k, aspect.toFixed(3), a, b, st.id, st.group].join();
-  if (!views.has(key)) { const e = clip.extent(Math.max(seg[0], a), Math.min(seg[1], b)); views.set(key, frame({ ...e, half: e.half + (st.group || D().company ? .9 : 0), aspect, from })); }
+  if (!views.has(key)) { const e = clip.extent(Math.max(seg[0], a), Math.min(seg[1], b)); views.set(key, frame({ ...e, half: e.half + (st.group || D().company || D().partner ? .9 : 0), near: D().partner ? Math.max(e.near ?? 0, 1.5) : e.near, aspect, from })); }
   return views.get(key);
 }
 const close = (c, q) => { const i = NAMES.indexOf(st.target) * 3, d = c.z - q[i + 2]; return { ...c, tan: c.tan / st.zoom, x: q[i], shift: (q[i + 1] - c.y) / d }; };
+// the other one, across from the first: the same passage half a turn round a point between them, a beat late, so a hand has a hand to go to
+const middles = new Map();
+function facing(t, a, b, k, o) { const s = clip.segments[k], lo = Math.max(a, s[0]), hi = Math.min(b, s[1]), key = [k, a, b, st.at && JSON.stringify(st.at)].join(); if (!middles.has(key)) { let x = 0, z = 0, fx = 0, fz = 0; for (let i = 0; i < 24; i++) { const q = sample(lerp2(lo, hi, (i + .5) / 24)).q; x += q[0] / 24; z += q[2] / 24; const lx = q[42] - q[57], lz = q[44] - q[59]; fx -= lz; fz += lx; } const n = Math.hypot(fx, fz) || 1; middles.set(key, [x + fx / n * o.apart, z + fz / n * o.apart]); } const m = middles.get(key); return stand(sample(Math.max(lo, t - o.late)), { turn: 180, about: m }); }
+const lerp2 = (a, b, k) => a + (b - a) * k;
 function doubt(d) { const o = {}; for (const k in d.doubt) o[k] = { ...d.doubt[k] }; for (const k in st.parts) o[k] = { kind: 'overworked', ...o[k], level: st.parts[k] }; return Object.keys(o).length ? o : undefined; }
 function picture(t, sync) {
   const d = D(), person = st.person || d.person || 'berit', k = takeAt(t), cut = k ? clip.cuts[k - 1] : -9, [a, b] = span(), since = t - cut, figures = [], empty = d.empty ?? st.empty;
   let mem = st.memory; if (st.hideBadTracking) mem = Math.max(mem, .8 * (1 - Math.min(1, clip.confidence(t) / .7)));
   const fig = { id: 'one', person, look: st.look, memory: mem, doubt: doubt(d), take: k, paint: st.paint };
   let c = cameraFor(k), dim = 1;
-  if (empty) { const dark = Math.min(8, (b - a) / 2), u = (b - t - dark) / dark; dim = u >= 1 ? 1 : u > 0 ? .03 + .97 * u * u : .03; } // the last eight seconds are almost black
+  if (empty) { const dark = Math.min(8, (b - a) / 3), u = (b - t - dark) / Math.min(3, dark); dim = u >= 1 ? 1 : u > 0 ? .03 + .97 * u * u : .03; } // the last eight seconds are almost black
   else if (since < 2 * PULSE && cut >= a + 1e-6) { // a cut: the last drawing held for a pulse, then its outline on bare ground for a pulse
     c = cameraFor(k - 1); const last = sample(cut - 1 / 30 - 1e-4);
     figures.push(since < PULSE ? { ...fig, pose: last, take: k - 1, hold: !sync } : { id: 'ghost', style: 'line', bare: true, alpha: .42, person, pose: last, take: k - 1 });
@@ -35,13 +39,14 @@ function picture(t, sync) {
     fig.pose = sample(t);
     if (d.lag) { const now = fig.pose, h = [now.q[0], now.q[2]]; fig.echoes = Array.from({ length: d.times || 1 }, (_, i) => { const p = sample(Math.max(clip.segments[k][0], a, t - d.lag * (i + 1) / (d.times || 1))); return stand(p, { x: h[0] - p.q[0], z: h[1] - p.q[2] }); }); }
     figures.push(fig);
+    if (d.partner) figures.push({ ...fig, id: 'two', person: d.partner.person, echoes: undefined, pose: facing(t, a, b, k, d.partner) });
     // the rest of the company: outlines, each entering a round after the one before
     const n = st.group || d.company || 0; for (let i = 1; i <= n; i++) { const u = t - i * (st.group ? 2 : 5) * PULSE; if (u < Math.max(a, clip.segments[k][0])) continue; figures.push({ id: 'c' + i, style: 'line', person: ['dancer', 'berit', 'ambrose'][i % 3], take: k, weight: .9, pose: stand(sample(u), { x: (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .95, z: -.35 * i, scale: [1, .97, 1.04][i % 3] }) }); }
     // earlier viewings stay underneath, up to three
     for (let i = 1; i <= Math.min(3, st.past); i++) figures.push({ id: 'p' + i, style: 'line', bare: true, person, take: k, alpha: .34 - .07 * i, weight: .7, pose: sample(Math.max(a, clip.segments[k][0], t - .12 * i)) });
   }
   if (st.zoom > 1 && figures[0]) c = close(c, figures[0].pose.q);
-  R.setStage({ ground: st.ground ? GROUNDS[st.ground] || st.ground : GROUNDS[d.ground] || (st.look === 'red' ? '#dcd7cb' : GROUNDS.plain), lines: d.lines || ['floor'], tape: d.tape, dim });
+  R.setStage({ ground: st.ground ? GROUNDS[st.ground] || st.ground : GROUNDS[d.ground] || (st.look === 'red' ? '#dcd7cb' : GROUNDS.plain), lines: d.lines || ['floor'], tape: d.tape, pairs: d.pairs, dim });
   return R.render({ time: t, camera: c, figures, cadence: st.cadence, stepped: st.stepped, sync });
 }
 function fit() { // always about two pixels to one, so that small lines have clean edges
