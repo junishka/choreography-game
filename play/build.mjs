@@ -1,0 +1,13 @@
+// node build.mjs            the game, in dist/. Opens from the file system.
+import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url'; import { build } from 'esbuild';
+const here = path.dirname(fileURLToPath(import.meta.url)), at = (...p) => path.join(here, ...p), { Compiler, CompilerOptions } = createRequire(import.meta.url)('./vendor/inkjs/ink-full.cjs');
+const root = at('../story'), errors = [], file = path.join(root, 'chapter1.ink'), files = { ResolveInkFilename: f => path.resolve(root, f), LoadInkFileContents: f => fs.readFileSync(f, 'utf8') };
+let story; try { story = new Compiler(fs.readFileSync(file, 'utf8'), new CompilerOptions(file, [], false, (m, t) => { if (t === 2) errors.push(m); }, files)).Compile(); } catch (e) { errors.push(e.message); }
+if (errors.length || !story) { console.error(errors.join('\n')); process.exit(1); }
+const art = {}, list = at('art/art.json'); if (fs.existsSync(list)) for (const [id, a] of Object.entries(JSON.parse(fs.readFileSync(list, 'utf8')))) art[id] = { ...a, src: 'data:image/png;base64,' + fs.readFileSync(at('art', a.file)).toString('base64') };
+const js = s => s.replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'), out = at('dist'); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out);
+fs.writeFileSync(path.join(out, 'data.js'), `window.MARKING_STORY=${js(story.ToJson())};\nwindow.MARKING_MOTION=${fs.readFileSync(at('../motion/motion.json'), 'utf8')};\nwindow.MARKING_ART=${JSON.stringify(art)};\n`);
+const common = { bundle: true, target: ['chrome111', 'safari16.4'], minify: !process.argv.includes('--plain'), charset: 'utf8', legalComments: 'none', loader: { '.woff2': 'dataurl' } };
+await build({ ...common, format: 'iife', entryPoints: [at('src/main.js')], outfile: path.join(out, 'app.js') }); await build({ ...common, entryPoints: [at('src/style.css')], outfile: path.join(out, 'style.css') });
+fs.copyFileSync(at('src/index.html'), path.join(out, 'index.html')); fs.mkdirSync(path.join(out, 'licences')); for (const f of fs.readdirSync(at('fonts'))) if (f.endsWith('.txt')) fs.copyFileSync(at('fonts', f), path.join(out, 'licences', f)); fs.copyFileSync(at('vendor/inkjs/LICENSE.md'), path.join(out, 'licences/inkjs.md'));
+console.log('built dist/index.html');

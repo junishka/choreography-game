@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.npz
+*.task
+*.mov
+*.mp4
+__pycache__/

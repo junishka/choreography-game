@@ -1,0 +1,18 @@
+// The book: where longer talk goes. Lines in, clicks out. Swap for the shell by giving the world the same five calls.
+import { CARDS } from './sets.js';
+import { canvas } from './draw.js';
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+export function createBook(root, on) {
+  const page = el('div', 'page'), foot = el('div', 'foot'); page.setAttribute('aria-live', 'polite'); root.append(page, foot); let card = null, back = false, cardId, cardState, prevWho = null;
+  const down = () => { page.scrollTo({ top: page.scrollHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  const paintCard = () => { const g = card.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 340, 190); CARDS[cardId]?.(g, back, cardState || {}); };
+  root.addEventListener('click', e => { if (e.target.closest('button, canvas')) return; on.next(); });
+  return {
+    line(l) { const p = el('p', l.voice ? 'voice ' + l.who : l.who ? 'speech' : 'told'); if (l.who && !(l.who === prevWho && !l.voice)) p.append(el('span', 'who', l.who)); p.append(el('span', 't', l.text)); prevWho = l.who; page.append(p); while (page.children.length > 60) page.firstChild.remove(); page.querySelectorAll('.now').forEach(q => q.classList.remove('now')); p.classList.add('now'); requestAnimationFrame(down); },
+    aside(l) { const p = el('p', 'voice aside ' + l.who); p.append(el('span', 'who', l.who), el('span', 't', l.text)); page.append(p); requestAnimationFrame(down); },
+    card(id, state) { if (!CARDS[id]) return; card = canvas(680, 380); card.className = 'card'; card.setAttribute('role', 'button'); card.setAttribute('aria-label', 'turn it over'); cardId = id; cardState = state; back = false; card.onclick = () => on.turn(); page.append(card); paintCard(); prevWho = null; },
+    turn(state) { if (!card) return; back = !back; cardState = state; paintCard(); return back; }, space() { prevWho = null; page.append(el('div', 'space')); },
+    foot(items) { const key = JSON.stringify(items.map(i => [i.text, i.kind])); if (foot.dataset.k === key) return; foot.dataset.k = key; foot.replaceChildren(...items.map(i => { const b = el(i.go ? 'button' : 'div', i.kind || '', i.text); if (i.key) b.append(el('span', 'key', i.key)); if (i.go) b.onclick = i.go; return b; })); requestAnimationFrame(down); },
+    clear() { page.replaceChildren(); foot.replaceChildren(); foot.dataset.k = ''; card = null; },
+  };
+}

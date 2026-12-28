@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marking: score demo</title>
+<style>
+:root{--bg:#15110f;--panel:#1e1815;--ink:#eadfd2;--dim:#9d8c7d;--line:#3a2f29;--hot:#e2694a;--warm:#d9a679}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Georgia,'Times New Roman',serif}
+main{max-width:1000px;margin:0 auto;padding:28px 20px 60px}h1{font-weight:400;font-size:28px;margin:0 0 4px}p{color:var(--dim);margin:0 0 20px;max-width:62ch}
+button,input{font:inherit;color:inherit}button{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--warm)}button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#1a0f0a}
+:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.row label{display:flex;gap:10px;align-items:center;color:var(--dim);margin-right:18px}
+input[type=range]{accent-color:var(--hot);width:210px}output{min-width:3ch;color:var(--ink);font-variant-numeric:tabular-nums}
+#long{position:relative;height:46px;border:1px solid var(--line);margin:22px 0 6px;display:flex}
+#long div{flex:1;border-right:1px solid var(--line);padding:3px 8px;color:var(--dim);font-size:14px;white-space:nowrap;overflow:hidden}#long div:last-of-type{border:0}#long div.on{color:var(--ink);background:#2a201b}
+#long i{position:absolute;top:0;bottom:0;width:2px;background:var(--hot);left:0}#where{color:var(--dim);font-size:15px;min-height:1.5em;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.v{display:grid;grid-template-columns:140px 276px 1fr 96px;gap:14px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.v b{font-weight:400;display:block}.v small{color:var(--dim);font-size:13px;line-height:1.25;display:block}.seg{display:flex}.seg button{padding:5px 9px;font-size:14px;border-radius:0;margin-left:-1px}
+.cells{display:flex;gap:3px}.cells span{flex:1 1 0;min-width:0;max-width:40px;height:30px;display:grid;place-items:center;border:1px solid var(--line);color:var(--dim);font-size:14px}
+.v.playing .cells span.on{background:var(--warm);color:#1a0f0a;border-color:var(--warm)}.v:not(.playing) .cells{opacity:.35}.notes{color:var(--warm);font-size:15px;min-height:1.4em}
+@media(max-width:760px){.v{grid-template-columns:1fr auto}.cells{grid-column:1/-1}}
+</style></head><body><main>
+<h1>Inward, the recovered score</h1><p>Choose a cue to begin. Each row shows one voice, the count it is on, and what it is sounding. “Still” leaves the voice out and lets its silence cut through the others. “Remade” keeps the voice and moves its weight. Cues that name their own part ignore these switches.</p>
+<div class="row" id="cues"></div>
+<div class="row"><label>Memory: certain<input id="mem" type="range" min="0" max="1" step=".01" value="0">uncertain <output id="memo">0.00</output></label>
+<label>Volume<input id="vol" type="range" min="0" max="1" step=".01" value=".8"></label><button id="mute" aria-pressed="false">Mute</button><button id="pause" aria-pressed="false">Pause</button></div>
+<div class="row"><button id="tap">Count with them (space)</button><span id="tapped" style="color:var(--dim)">Press once on every pulse. The band leans toward a steady hand, except in the wing and the solo.</span></div>
+<div class="row" id="sounds"><span style="color:var(--dim)">Single sounds:</span></div>
+<div class="row" id="presets"></div>
+<div class="row" id="elevens"><span style="color:var(--dim)">Laying Out’s eleven:</span></div>
+<div id="long"></div><div id="where">Not playing.</div><div id="voices"></div>
+</main><script type="module">
+import { createScore, VOICES, FIELDS } from './score.js';
+const score = window.score = createScore(), $ = (s) => document.querySelector(s), el = (t, x, p) => { const e = document.createElement(t); if (x) e.textContent = x; p?.append(e); return e; };
+const N = ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'], name = (m) => N[m % 12] + (Math.floor(m / 12) - 1);
+const voices = VOICES.map(() => true), btn = {}; let seen = null;
+const press = () => { seen = score.getState().cue;  const c = score.getState().cue; for (const [k, b] of Object.entries(btn)) b.setAttribute('aria-pressed', k === c); };
+for (const id of Object.keys(score.listCues())) { const b = btn[id] = el('button', id, $('#cues')); b.onclick = async () => { score.cue(id); press(); await score.unlock(); }; }
+el('button', 'off', $('#cues')).onclick = () => { score.silence(3); press(); };
+$('#mem').oninput = (e) => { score.setMemory(+e.target.value); $('#memo').textContent = (+e.target.value).toFixed(2); };
+$('#vol').oninput = (e) => score.setVolume(+e.target.value);
+$('#mute').onclick = (e) => { const m = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', m); score.setMuted(m); };
+$('#pause').onclick = async (e) => { const on = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', on); await (on ? score.pause() : score.resume()); };
+const tap = (t) => { const r = score.lead(t); if (r) $('#tapped').textContent = `${Math.abs(r.habit).toFixed(0)} ms ${r.habit < 0 ? 'early' : 'late'} as a habit, spread ${r.spread.toFixed(0)} ms. ${r.steadiness == null ? '' : `Steadiness ${r.steadiness.toFixed(2)}. `}The band has moved ${r.lean.toFixed(0)} ms.`; };
+$('#tap').onpointerdown = (e) => tap(e.timeStamp);
+addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) tap(e.timeStamp); } });
+for (const [x, k, o] of [['lino', 'foot', { surface: 'lino' }], ['stone', 'foot', { surface: 'stone' }], ['boards', 'foot', { surface: 'boards' }], ['wet boards', 'foot', { surface: 'wet' }], ['patten', 'patten'], ['knuckle', 'knuckle'], ['chair', 'chair'], ['breath', 'breath'], ['switch', 'switch']]) el('button', x, $('#sounds')).onclick = async () => { await score.unlock(); score.sound(k, o); };
+FIELDS.forEach((f) => { el('div', f.name, $('#long')).title = f.label; }); const head = el('i', '', $('#long')), fields = [...$('#long').querySelectorAll('div')];
+const rows = VOICES.map((v, i) => {
+  const r = el('div', '', $('#voices')); r.className = 'v'; const t = el('div', '', r); el('b', v.name, t); el('small', `${v.role}; ${v.counts}`, t);
+  const s = el('div', '', r); s.className = 'seg'; s.setAttribute('role', 'group'); s.setAttribute('aria-label', v.name);
+  const bs = [['recovered', true], ['remade', 'remade'], ['absent', false], ['still', 'still']].map(([x, val]) => { const b = el('button', x, s); b.onclick = () => { voices[i] = val; sync(); }; return [b, val]; });
+  const c = el('div', '', r); c.className = 'cells'; const n = el('div', '', r); n.className = 'notes'; return { r, bs, c, n, of: 0 };
+});
+function sync() { score.setVoices(voices); rows.forEach((r, i) => r.bs.forEach(([b, v]) => b.setAttribute('aria-pressed', voices[i] === v))); }
+[1, 2, 3, 4, 5, 6, 7].forEach((n) => { el('button', n === 1 ? 'first voice only' : n === 7 ? 'all seven' : `first ${n}`, $('#presets')).onclick = () => { voices.forEach((_, i) => { voices[i] = i < n; }); sync(); }; });
+const el11 = [['five and six', '5+6'], ['seven and four', '7+4'], ['both', 'both']].map(([x, m]) => { const b = el('button', x, $('#elevens')); b.onclick = () => score.setEleven(m); return [b, m]; });
+sync(); press();
+(function draw() {
+  const s = score.getState();
+  head.style.left = (s.field + s.fieldPosition) / 6 * 100 + '%'; fields.forEach((f, i) => f.classList.toggle('on', !!s.cue && i === s.field));
+  if (s.cue !== seen) press();
+  el11.forEach(([b, m]) => b.setAttribute('aria-pressed', !!s.cue && s.eleven === m));
+  $('#where').textContent = s.cue && s.context === 'running' ? `${s.cue}, ${s.bpm} to the minute. Pulse ${s.sinceCue + 1}, ${s.fives} fives gone round. ${FIELDS[s.field].label}. Memory now ${s.memory.toFixed(2)}.${s.solo ? ` Solo: ${s.solo.place} of ${s.solo.group}.` : ''}${s.inStillness ? ' Stillness.' : ''}` : 'Not playing.';
+  s.voices.forEach((v, i) => { const r = rows[i];
+    if (r.of !== v.of) { r.of = v.of; r.c.replaceChildren(...(v.of ? Array.from({ length: v.of }, (_, k) => el('span', String(k + 1))) : [el('span', '·')])); }
+    r.r.classList.toggle('playing', v.playing && !s.inStillness); [...r.c.children].forEach((c, k) => c.classList.toggle('on', v.of ? k === v.count - 1 : s.phase < .5));
+    r.n.textContent = v.notes.map(name).join(' '); });
+  requestAnimationFrame(draw);
+})();
+</script></body></html>
