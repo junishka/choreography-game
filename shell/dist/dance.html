@@ -151,11 +151,11 @@ void main(){vec2 a=vec2(uView.x,1.),q=(uv*2.-1.)*a; float uKeep=0.;
  float hole=smoothstep(.30,.62,vn(q*3.1+floor(uSeed/2.)*7.7)*.6+comb*.5);        // where the rag pressed
  o=s*clamp(uKeep*mix(.55,1.12,hole),0.,.95);}`,
 
-block: String.raw`in vec2 uv; out vec4 o; uniform sampler2D uG,uM,uSoft; uniform vec4 uView; uniform float uLook,uSeed; uniform vec2 uAnchor; uniform vec2 uPart[10]; uniform vec3 uFlesh[3],uCloth[3],uHair; uniform float uTone; // uPart: absent, overworked
+block: String.raw`in vec2 uv; out vec4 o; uniform sampler2D uG,uM,uSoft; uniform vec4 uView; uniform float uLook,uSeed; uniform vec2 uAnchor; uniform vec2 uPart[10]; uniform vec3 uFlesh[3],uCloth[3],uHair; uniform float uTone,uSmall; // uPart: absent, overworked
 void main(){vec2 a=vec2(uView.x,1.),q=(uv*2.-1.)*a,w=q-uAnchor,px=gl_FragCoord.xy; o=vec4(0);
  vec2 wob=vec2(vn(w*7.+uSeed*1.7),vn(w*7.+31.+uSeed*1.7))-.5, slow=vec2(vn(w*2.3+4.),vn(w*2.3+17.))-.5;
  float lk=uLook; ivec2 gz=textureSize(uG,0),g0=ivec2(uv*vec2(gz)); vec4 ga=texelFetch(uG,g0,0); for(int i=0;i<16&&ga.a<.5;i++){float t=float(i)*.785;ga=texelFetch(uG,clamp(g0+ivec2(vec2(cos(t),sin(t))*(i<8?2.:5.)),ivec2(0),gz-1),0);} int gc=int(ga.g*255.+.5)&15; // just outside the edge belongs to whoever is nearest
-  float uMem=gc<10?uPart[gc].y:0.; vec2 slip=(wob*.010+slow*.022)*(1.+uMem*2.)*(lk>1.5?1.5:1.)+vec2(.0035,-.0025);
+  float uMem=gc<10?uPart[gc].y:0.; vec2 slip=(wob*.010+slow*.022)*(1.+uMem*2.)*(lk>1.5?1.5:1.)+vec2(.0035,-.0025); slip*=uSmall;
  vec2 u=uv+slip/a*.5; vec4 g=bsp(uG,u); if(g.a<.02&&dot(texture(uSoft,u).rgb,vec3(1))<.02)return; vec4 m=bsp(uM,u); float cov=g.a,tone=g.r/max(cov,.25),gr=paper(px);
  float ba=.98+.55*sin(floor(w.y*2.6+w.x*.8+slow.x*1.2)*2.4); vec2 bd=vec2(cos(ba),sin(ba)),bw=vec2(dot(w,vec2(-bd.y,bd.x)),dot(w,bd)); bw.x+=(vn(bw*3.)-.5)*.05; // the brush: a few directions, each held for a passage
  float br=vn(vec2(bw.x*170.,bw.y*7.)+floor(uSeed/2.)*3.7)*.55+vn(vec2(bw.x*64.,bw.y*4.)+3.)*.45;
@@ -175,7 +175,7 @@ void main(){vec2 a=vec2(uView.x,1.),q=(uv*2.-1.)*a,w=q-uAnchor,px=gl_FragCoord.x
  }else if(lk<1.5){ // a thin ground under the oil
   vec3 c=sk>.5?uFlesh[tone+n<.26?0:tone+n<.54?1:2]:cl>.5?uCloth[0]:uHair*.7; o=over(o,c,edge*smoothstep(.10,.3,br)*.97*all);
  }else{ // one red, much water
-  float head=step(.5,1.-abs(mod(floor(texture(uG,u).g*255.+.5),8.)-1.)); float soft=dot(texture(uSoft,uv+slip/a*.4).rgb,vec3(1)),gran=vn(px/uUnit*.9)*.5+vn(px/uUnit*.33)*.5,bloom=vn(w*5.+uSeed*.25)*.6+vn(w*11.+9.)*.4;
+  float head=step(.5,1.-abs(mod(floor(texture(uG,u).g*255.+.5),16.)-1.)); float soft=dot(texture(uSoft,uv+slip/a*.4).rgb,vec3(1)),gran=vn(px/uUnit*.9)*.5+vn(px/uUnit*.33)*.5,bloom=vn(w*5.+uSeed*.25)*.6+vn(w*11.+9.)*.4;
   float e=smoothstep(.45,.53,cov+(bloom-.5)*.22+(vn(w*40.)-.5)*.22+(gr-.5)*.10),rim=e*(1.-smoothstep(.50,.80,soft+(bloom-.5)*.2)); // pigment gathers where the wash stops
   float ed2=.37-tone+(bloom-.5)*mix(.34,.10,head)+(vn(w*34.+5.)-.5)*.05,second=smoothstep(.0,.012,ed2),pool=exp(-pow((ed2-.012)/.016,2.)),dark=max(cl,hr),keepw=1.-.8*smoothstep(.16,.42,min(m.r,m.g)/max(cov,.2)); // a sliver of dry paper keeps two wet reds apart
   float den=.26+.24*bloom+.10*(1.-tone); den=max(den*(1.-.75*smoothstep(.0,.014,tone-.62+(bloom-.5)*mix(.42,.12,head))*(1.-dark)),.05); den+=second*.22+pool*.16*(1.-dark); den=mix(den,.62+.40*bloom+.10*second,cl); den=mix(den,.93,hr*.9); den+=rim*.24; den*=.90+.20*gran;
@@ -556,7 +556,7 @@ function contour(o){const{chains,seed,an,ab,ow}=o,S=o.style;
     const end=()=>{if(st.length>3)emit(st);st=[];len_=0;id++;};
     const emit=q=>{const n=q.length,m0=q[n>>1],key=jh(Math.round((m0.x-an[0])*9)+m0.gr*17,Math.round((m0.y-an[1])*9));const mem=ow[m0.gr];if(S.only&&!S.only(m0.gr,key))return;
       const sd=jh(seed+id*3.1,ci+.7),times=1+(jh(key*91,2)<(S.restate??0)+mem*1.5?1:0)+(mem>.3&&key>.75-mem*.6?1:0)+(mem>.7&&key<.5?1:0);
-      for(let r=0;r<times;r++){const amp=(S.wob??1)*(r?3.4:1.5)*U*(1+mem*3.2),sx=(jh(sd*77,r)-.5)*amp*(r?1.3:.5),sy=(jh(sd*55,r+4)-.5)*amp*(r?1.3:.5),f=8+5*sd,pts=[];
+      for(let r=0;r<times;r++){const amp=(S.wob??1)*o.small*(r?3.4:1.5)*U*(1+mem*3.2),sx=(jh(sd*77,r)-.5)*amp*(r?1.3:.5),sy=(jh(sd*55,r+4)-.5)*amp*(r?1.3:.5),f=8+5*sd,pts=[];
         const from=r?Math.floor(n*jh(sd*13,r)*.35):0,to=r?n-Math.floor(n*jh(sd*17,r)*.35):n;
         for(let i=from;i<to;i++){const e=q[i],w=(jn(i*3/GH*f+seed*3.7+r*9,id+ci*1.3)-.5)*amp*1.5,wn=(jn(i*.09+seed*1.3,ci+id*5+r)-.5)*amp;pts.push([e.x+e.nx*(w+wn)+sx,e.y+e.ny*(w+wn)+sy,clamp(e.p*(r?.62:1),0,1)]);}
         if(pts.length<3)continue;const a=pts[0],b=pts[1],c=pts[pts.length-1],d=pts[pts.length-2],o1=(1.5+3*jh(sd,9))*U,l1=Math.hypot(a[0]-b[0],a[1]-b[1])||1,l2=Math.hypot(c[0]-d[0],c[1]-d[1])||1; // run on a little past the end
@@ -678,7 +678,7 @@ const HB=new Float32Array(NF*4);
 function put(S,h,seed,f,cad){const set=S.set??T.line,save={...cam};Object.assign(cam,h.cam);recall(h);swap(set);const d=doubts(f),lk=Math.max(0,LOOKS.indexOf(f.look??'drawn')),view=[cam.aspect,cam.shift,0,0],o=info(h,seed,f,d);nv=0;batches=[];count=0;stats.redrawn++;
   if(f.style==='line'){ // contour only
     lineOnly(o,f);const r=S.rib;gl.bindBuffer(gl.ARRAY_BUFFER,r.b);gl.bufferSubData(gl.ARRAY_BUFFER,0,D.buf.subarray(0,Math.min(nv,r.cap)*12));r.batches=batches;S.marks=count;nv=0;batches=[];S.held=h;Object.assign(cam,save);return;}
-  const who=h.who,oil=lk===1,u={uG:set.g,uM:set.m,uSoft:T.s1,uView:view,uLook:lk,uSeed:seed,uAnchor:o.an,uUnit:T.h/900,uPart:Float32Array.from({length:20},(_,i)=>i%2?d.ow[i>>1]:Math.max(d.ab[i>>1],1-(f.paint??1))),uFlesh:who.flesh.flat(),uCloth:who.cloth.flat(),uHair:who.hair,uTone:(f.paint??1)<1?1:0};
+  const who=h.who,oil=lk===1,u={uG:set.g,uM:set.m,uSoft:T.s1,uView:view,uLook:lk,uSeed:seed,uAnchor:o.an,uUnit:T.h/900,uPart:Float32Array.from({length:20},(_,i)=>i%2?d.ow[i>>1]:Math.max(d.ab[i>>1],1-(f.paint??1))),uFlesh:who.flesh.flat(),uCloth:who.cloth.flat(),uHair:who.hair,uTone:(f.paint??1)<1?1:0,uSmall:o.small};
   // what stays of the last drawing: only where the part has been gone over
   bones(h.q,h.cam,FA);let keep=0;for(let i=0;i<NF;i++){const l=d.ow[BPART[i]],k=l<.12?0:Math.exp(-1/(cad*lerp(.03,.75,l*l)))*(.55+.4*l);FK[i*2]=FRr[i]/(cam.z*cam.tan);FK[i*2+1]=S.drawn?k:0;keep=Math.max(keep,FK[i*2+1]);}
   if(keep>.02){bones(S.held.q,S.held.cam,HB);for(let i=0;i<NF*4;i++)FV[i]=(FA[i]-HB[i])*cad;use(D.flow,{FA,FV,uView:view,uSpread:9});draw(T.flow);use(D.rub,{uOld:S.f0,uFlow:T.flow,uView:view,uShift:[0,0],FA,FK,uSeed:seed});draw(S.f1);}else wipeClean(S.f1);
@@ -786,7 +786,8 @@ function picture(t, sync) {
   R.setStage({ ground: st.ground ? GROUNDS[st.ground] || st.ground : GROUNDS[d.ground] || (st.look === 'red' ? '#dcd7cb' : GROUNDS.plain), lines: d.lines || ['floor'], tape: d.tape, dim });
   return R.render({ time: t, camera: c, figures, cadence: st.cadence, stepped: st.stepped, sync });
 }
-function fit() { const k = Math.min(devicePixelRatio || 1, 2, 1440 / innerHeight, 2560 / innerWidth); R.resize(Math.max(2, Math.round(innerWidth * k)), Math.max(2, Math.round(innerHeight * k))); }
+function fit() { // always about two pixels to one, so that small lines have clean edges
+  const k = Math.min(2, 1440 / innerHeight, 2560 / innerWidth); R.resize(Math.max(2, Math.round(innerWidth * k)), Math.max(2, Math.round(innerHeight * k))); }
 // ---------- hands on ----------
 const scrub = $('scrub'), mem = $('mem'); mem.value = st.memory; const bounds = () => { [scrub.min, scrub.max] = span(); }; bounds();
 let idle; const wake = () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => st.playing && document.body.classList.add('idle'), 2200); };

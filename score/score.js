@@ -349,7 +349,7 @@ for (const [id, from] of [['laying-out', 'laying-out-certain'], ['herring', 'her
   ['ebb', 'ebb-certain'], ['reeds', 'reeds-certain'], ['holding', 'holding-certain'], ['inward', 'inward-solo']]) CUE_TABLE[`learn-${id}`] = { ...CUE_TABLE[from], memory: null, top: true };
 const DEFAULT_CUES = Object.fromEntries(Object.entries(CUE_TABLE).map(([k, c]) => [k, { ...BASE, turn: c.only?.length < 3 ? 22 : c.voices < 4 ? 60 : 125, ...c }]));
 const FALLBACK_CUE = 'room-sparse';
-const ALIASES = { 'the-holding-certain': 'holding-certain', 'the-holding-remade': 'holding-remade' };
+const ALIASES = { 'inward-wait': 'inward-wing', 'the-holding-certain': 'holding-certain', 'the-holding-remade': 'holding-remade' };
 
 // ────────────────────────────── helpers ──────────────────────────────
 
@@ -1107,6 +1107,11 @@ function makeScore(options, offlineCtx) {
           const bytes = typeof src === 'string' ? await fetch(src).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }) : src.slice(0);
           const buffer = await ctx.decodeAudioData(bytes); let peak = .001;
           for (let c = 0; c < buffer.numberOfChannels; c++) for (const x of buffer.getChannelData(c)) peak = Math.max(peak, Math.abs(x));
+          if (midi != null) { // held tones are matched by the loudest third of a second, not by peak: it is what the ear goes by
+            const d = buffer.getChannelData(0), w = Math.floor(buffer.sampleRate / 3); let top = 0;
+            for (let i = 0; i < d.length; i += w) { let e = 0; const n = Math.min(w, d.length - i); for (let k = 0; k < n; k++) e += d[i + k] ** 2; top = Math.max(top, e / w); }
+            peak = Math.max(.001, Math.sqrt(top) * 5.4);
+          }
           return { buffer, peak, midi };
         } catch (e) { failed.push(slot); warn(`[score] recording for "${slot}" not used: ${e.message || e}`); return null; }
       }))).filter(Boolean);

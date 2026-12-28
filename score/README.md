@@ -6,7 +6,7 @@ Try it: `cd score && python3 -m http.server`, then open `http://localhost:8000/d
 
 ## The band
 
-This table is the reference for voice numbers, instruments and counts. The story bible's table and music cue list still describe an earlier version (flute, sustained bass, other numbers) and need to be changed to match.
+This table is the reference for voice numbers, instruments and counts.
 
 | Index | Id | Section, carried by | Instrument | Cycle | Phrases inside it |
 |---|---|---|---|---|---|
@@ -114,13 +114,56 @@ The band pushes on through the first half of a harmony and eases through the sec
 
 Three notes, A, D and E, belong to every harmony. Two colour notes and the low note move around them: D (F♯ B), C (F♯ C), G (G B♭), B♭ (B♭ C), F (F C), A (G B). Each lasts 72 s in the ensemble and 70.4 s (eight elevens) in the Laying Out cues. The Holding, the wing, the solo and the scene changes stay on A, which is suspended. The Flood opens on D.
 
-One thing changes at a time: the harmony every 72 s, and half way between, one note added to or taken from one of the clarinet, bass clarinet or viola. Nothing swells, except the low note in `holding-remade`, which the bible asks for.
+The harmony turns every 72 s. Half way between, one note is added to or taken from one of the clarinet, bass clarinet or viola. Nothing swells, except the low note in `holding-remade`, which the bible asks for.
+
+There is no tune, on purpose: the bible says that the count is the only thing to hold on to.
 
 The material was written for this game. It has not been checked against existing music by a person or a database.
 
+## Why it does not loop
+
+The counts and the first note of each cycle are fixed. Everything inside them moves.
+
+- `turn`: every so many pulses, each part changes one inner thing. A note goes to its neighbour, a figure gains or loses a note, or an accent moves. At most three things are away from home at once. The order comes from the visit and never comes round.
+- `rest`: in the reading cues, each player sits out for about 20 s now and then.
+- `rotate`: in the reading cues, one player hands over to another every 2 min 24 s, when more are recovered than the cue lets sound.
+
+The table gives the written notes only, with every voice recovered unless it says otherwise. It leaves out the looseness of the playing, which never repeats either. "Loops" is the longest that the music equals itself a moment earlier. Worst of eight visits, an hour each. It describes the parts together: inside the full ensemble a single part changes about once in 50 s, so its own line may go round five times or more before it moves.
+
+| Cue | Exact repeat of the whole | Loops for at most | Longest passage heard twice |
+|---|---|---|---|
+| `pulse-lost`, `laying-out-certain`, `laying-out-remade` | none in 60 min | 35 s | 35 s |
+| `tape-laying-out` | none in 60 min | 20 s | 36 s |
+| `short-count` | after 4:30 | 29 s | the whole climb |
+| `shoal` | none in 60 min | 37 s | 44 s |
+| `herring-certain` | none in 60 min | 0 s | 7 s |
+| `count-lost`, `rehearsal`, `performance` | none in 60 min | 0 s | 1 s |
+| `table-tap` | none in 60 min | 38 s | 43 s |
+| `exercise-book` | none in 60 min | 37 s | 48 s |
+| `mooring-noor-certain`, `mooring-piet-certain`, `mooring-noor-remade`, `mooring-piet-remade` | none in 60 min | 0 s | 24 s |
+| `mooring-certain`, `mooring-remade` | none in 60 min | 0 s | 18 s |
+| `mooring-together` | none in 60 min | 17 s | 18 s |
+| `ebb-hum` | none in 60 min | 41 s | 48 s |
+| `ebb-certain`, `ebb-remade`, `reeds-remade` | none in 60 min | 0 s | 3 s |
+| `table-keys` | none in 60 min | 38 s | 46 s |
+| `reeds-certain` | none in 60 min | 0 s | 5 s |
+| `the-five` | none in 60 min | 36 s | 56 s |
+| `holding-certain`, `holding-remade` | none in 60 min | 8 s | 55 s |
+| `inward-wing` | none in its 4:10 | 7 s | 14 s |
+| `inward-solo` | none in its 4:10 | 11 s | 17 s |
+| `change-1`, `change-2`, `change-3`, `change-4`, `change-5` | none in 60 min | 26 s | 57 s |
+| `flood` | none in 60 min | 19 s | 19 s |
+| `room-sparse` | none in 60 min | 22 s | 23 s |
+| `room-sparse` (organ only), `room-warm` (organ only), `threshold` (organ only) | none in 60 min | 34 s | 63 s |
+| `room-warm` | none in 60 min | 20 s | 21 s |
+| `threshold` | none in 60 min | 21 s | 22 s |
+| `herring-remade` | none in 60 min | 0 s | 22 s |
+
+`short-count` is one climb to 25 and back, so it starts again after 4 min 30 s. The `learn-` cues are written the same way as the cues they come from.
+
 ## The eleven, both ways
 
-`score.cue('laying-out-certain', { eleven: 'both' })`, or `score.setEleven(mode)` while it plays. The eleven pitches never change.
+`score.cue('laying-out-certain', { eleven: 'both' })`, or `score.setEleven(mode)` while it plays. The three readings use the same pitches in any given round; only weight and the low note move.
 
 - `'5+6'` (default): the weight and the low note fall on 1 and 6.
 - `'7+4'`: they fall on 1 and 8.
@@ -182,7 +225,7 @@ A hidden tab fades out at once and stops the clock; it resumes at the same pulse
 | `reeds-certain`, `-remade` | Marimba and up to two others. Remade starts from one note and spreads. |
 | `the-five` | The five alone |
 | `holding-certain`, `-remade` | The five over a held low A. Remade: the low A comes up from nothing over about four minutes. |
-| `inward-wing` | The five and the solo's count, 625 pulses, no tape |
+| `inward-wing` (also `inward-wait`) | The five and the solo's count, 625 pulses, no tape |
 | `inward-solo` | The solo's one note. Recovered voices enter one by one between groups 17 and 23 and leave the same way. |
 | `change-1` to `change-5` | The scene changes: the five on one organ, one harmony. Every fifth five is empty, for KNEE's count or its absence. In `change-5` the harmony moves once, after 30 s. |
 | `learn-…` | See "Learning cues" |
@@ -195,7 +238,7 @@ A hidden tab fades out at once and stops the clock; it resumes at the same pulse
 - After the solo cues reach 625 pulses the players stop, `onEnd` is called and the room stays on until the next cue.
 - An unknown id falls back to a cue with the same first word, or to `room-sparse`, with one console warning.
 
-To add one: `score.defineCue('kitchen', { like: 'room-sparse', voices: 3, order: [3, 5, 0], tape: 0.6 })`, or add a row to `CUE_TABLE` in `score.js`. The comment above the table explains every field. Tempo is not a field.
+To add one: `score.defineCue('kitchen', { like: 'room-sparse', voices: 3, order: [3, 5, 0], tape: 0.6 })`, or add a row to `CUE_TABLE` in `score.js`. The comment above the table explains every field. `turn`, `rest` and `rotate` keep it from looping. Tempo is not a field.
 
 ## Recordings we need
 
@@ -218,7 +261,7 @@ score.loadRecordings({
 | `call-five`, `call-six` | A woman, bored and exact, saying "five" and "and six" | 2 or 3 takes each. Heard only on the rehearsal tape, and only once recorded. |
 | `breath`, `chair`, `page`, `switch`, `thump` | A breath in before playing, a wooden chair, a page, a lamp switch, a heel | 3 to 6 takes each, optional |
 
-Record as WAV, 44.1 or 48 kHz, mono, close, in a quiet room. Leave breath and creak in. Start each file within 5 ms of the sound, because the engine places the start of the file on the beat. Do not add reverb or compression. Levels are matched automatically by peak.
+Record as WAV, 44.1 or 48 kHz, mono, close, in a quiet room. Leave breath and creak in. Start each file within 5 ms of the sound, because the engine places the start of the file on the beat. Do not add reverb or compression. Levels are matched automatically: held tones by loudness, single sounds by peak.
 
 ## Previews
 
@@ -232,3 +275,5 @@ In `preview/`:
 6. `6-each-player-alone`: each voice for about 14 s, in index order. Use this for the hand test.
 7. `7-scene-changes-4-and-5`: the last two changes. Only the second one moves.
 8. `8-inward-wing`: the whole 4:10.
+9. `9-reading-long-six-recovered`: `room-warm` for 3 min 20 s, with six voices recovered. A player changes at 2:24.
+10. `10-reading-long-organ-only`: `room-sparse` for 3 min 20 s as in chapter 1, one voice and its rests.

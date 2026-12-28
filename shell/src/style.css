@@ -76,14 +76,18 @@ h2.chapter { margin-top: 32cqh; width: fit-content; font-size: 1.9em; line-heigh
 /* a decision: one loose sheet across both pages, three drawings of one moment */
 .deciding::after { display: none; } .deciding .flow { display: block; } .deciding .flow > * { margin: 0 3em; }
 .asked { text-align: center; padding: .3em 12% 1.2em; }
-#choices.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2.6em; padding: 0; }
+#choices.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2.6em; padding: 0; align-items: start; }
 .panel { position: relative; display: block !important; text-align: center; touch-action: none; user-select: none; -webkit-user-select: none; }
-.panel .drawing :is(svg, img) { width: 100%; max-height: 33cqh; display: block; } .panel .drawing path { fill: var(--ink); }
+.panel .drawing :is(svg, img) { width: 100%; max-height: 30cqh; display: block; } .panel .drawing path { fill: var(--ink); }
 .panel .word { display: block; font-size: 1.25em; margin-top: .5em; } .panel .as { display: block; min-height: 3em; padding: .15em .3em 0; line-height: 1.4; }
 .panel .writing { display: block; height: 3.2em; margin-top: .5em; } .panel .urge { position: static; display: inline-block; margin-top: .2em; }
 .panel.untried .drawing path { fill: #8d8068; }
 .panel:is(:hover, :focus-visible) .word { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: .1em; text-underline-offset: .22em; } .panel:focus-visible .word { text-decoration-thickness: .2em; }
 .three .how { grid-column: 1 / -1; justify-self: end; margin-top: .5em; font: 1.4em/1.2 var(--pell); color: var(--lead); }
+
+/* what each voice thinks of it, when there is no set to say it on */
+.opinion { display: block; margin-top: .3em; font: calc(.92em * var(--vs))/1.12 var(--hand); color: var(--vc); -webkit-text-stroke: var(--press) var(--vc); text-wrap: balance; } .opinion.caps { text-transform: uppercase; }
+.panel:has(.opinion) .writing { height: 2.5em; }
 
 /* how it stays in the book */
 .written { position: relative; display: inline-block; color: var(--ink); } .written .mark { position: relative; display: inline-block; --d: var(--done, 1); }

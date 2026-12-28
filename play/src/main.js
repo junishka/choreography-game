@@ -7,30 +7,31 @@ import { createTale } from './story.js';
 import { createBook } from './book.js';
 import { BLANK } from './barks.js';
 import { SETS } from './sets.js';
-import { prepare } from './drawn.js';
+import { prepare, effort } from './drawn.js';
 const $ = id => document.getElementById(id), test = new URLSearchParams(location.search).get('test'), KEY = 'marking-play-1', cv = $('stage');
 const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private window */ } }, clear() { try { localStorage.removeItem(KEY); } catch { /* same */ } } };
 const art = {}; for (const [id, a] of Object.entries(window.MARKING_ART || {})) { const img = new Image(); img.onload = () => { art[id].ready = true; w.layers = {}; }; img.src = a.src; art[id] = { n: 1, rows: 1, height: 1.9, foot: .96, ...a, img }; }
 prepare(window.MARKING_MOTION); const sound = createSound(), w = new World(cv, new Motion(window.MARKING_MOTION), sound, art), log = { runs: 0, putDown: 0, wentBack: 0, turned: 0, rounds: [], changes: [], seconds: 0 };
+const tried = {}, keep = c => c && (c.do === 'hold' || c.decision); // things that are kept hold of, not tapped
 let tale = null, line = null, choices = [], gate = null, inBout = null, over = false, cardN = 0, cardLine = null, press = null, tabbed = null, going = null;
 const listMode = test === 'list', knows = {}, bookOn = test !== 'count', book = createBook($('book'), { next: () => next(), turn: () => turnCard() });
 $('desk').classList.toggle('alone', !bookOn); new ResizeObserver(() => w.size()).observe(cv); w.size();
 
 // ---- story ----
-if (new URLSearchParams(location.search).get('figure') === 'plain') for (const f of [w.figA, w.figB, w.figC]) f.R = null; // the flat stand-in, for machines without WebGL2 and for quick tests
+const figure = new URLSearchParams(location.search).get('figure'); if (figure === 'plain') for (const f of [w.figA, w.figB, w.figC]) f.R = null; // the flat stand-in, for machines without WebGL2 and for quick tests
 const near = id => { const s = w.spot(id); return !!s && Math.abs(s.x - w.b.x) < TUNE.near + .15; }, waiting = () => line && !line.held, spotOf = c => !listMode && c.at && w.spot(c.at) && !c.away;
 function pull() { if (over) return; line = tale.next(); if (!line) return offer(); const s = line.tags.scene; if (s && !SETS[s]) return end(); if (!listMode && before(line)) { w.busy = false; line.held = true; feet(); return; } show(line); }
 function before(l) { // where a line waits for her to get somewhere
   const s = l.tags.scene, now = w.set.id;
   if (s === 'tull-shop' && now !== s) { const back = now === 'tide-steps'; if (back) { w.lamp = false; w.tide = 0; w.keep = null; w.b.release(); } w.go(s, back ? 3.4 : null, 0); if (back) { w.edge = 1; return false; } gate = { test: () => w.b.x > 2.9, way: [5.6, 1.4, .2] }; return true; }
   if (s === 'tide-steps' && now !== s) { gate = { way: w.spot('shop-door').look, door: true }; w.hot = { 'shop-door': {} }; return true; }
-  if (/^There is a gap in the row/.test(l.text)) { gate = { test: () => w.b.x > 11.2, way: [12.9, 2, .5] }; return true; }
+  if (/^He hangs the pair/.test(l.text)) { gate = { test: () => w.b.x > 11.2, way: [12.9, 2, .5] }; return true; }
   if (s && s !== now) w.go(s); return false; }
 function show(l) {
   const t = l.tags; l.held = false; gate = null; w.busy = true; w.hot = {}; if (t.scene && listMode) { w.go(t.scene); w.edge = 1; }
   if (t.music) sound.cue(t.music); if (t.object) { const id = t.object; if (cardLine !== id) { book.card(id, w.state(id)); cardLine = id; } w.paintIn(id); (w.shown ||= {})[id] = 1; }
   if (t.light === 'tide-steps') w.lamp = true; if (t.light === 'bench') w.moveAmb('bench'); if (t.move === 'ambrose') w.moveAmb(t['move.']?.to);
-  if (/^He hangs the pair/.test(l.text)) w.feeding = true; if (/leans? the pole|lean it on the railing/.test(l.text)) { w.feeding = false; w.amb.hands = { l: null, r: null }; } if (/^You sit down on the step/.test(l.text)) { w.b.want.sit = w.amb.want.sit = 1; w.amb.want.kneel = 0; } if (/^He sits back, and it holds/.test(l.text)) w.b.want.sit = w.amb.want.sit = 0;
+  if (/^He hangs the pair/.test(l.text)) w.feeding = true; if (/leans? the pole|lean it on the railing/.test(l.text)) { w.feeding = false; w.amb.hands = { l: null, r: null }; } if (/^You sit down on the step/.test(l.text)) { w.b.want.sit = w.amb.want.sit = 1; w.amb.want.kneel = 0; } if (/^It holds\./.test(l.text)) w.b.want.sit = w.amb.want.sit = 0;
   if (l.text) book.line(l); if (t.dance) { const m = parseFloat(t['dance.']?.memory); w.playDance(t.dance, Number.isFinite(m) ? m : .5); l.wait = /warped/.test(t.dance); }
   if (t.learn && !listMode && !tale.more) { const c = tale.choices().find(x => x.learned); if (c) learn(t, c); } feet(); }
 function learn(t, c) { const a = { ...t['learn.'], sure: +tale.get(t['learn.']?.writes) || 0 }, ok = w.startBout(t.learn, a, (v, B) => { inBout = null; log.rounds.push(...(B.log || []).map(r => r.seq.join('+'))); log.changes.push(...(B.changes || [])); if (v != null && a.writes) tale.set(a.writes, Math.max(a.sure, Math.min(v, +a.most || .8))); if ((B.log || []).some(r => r.match)) cardN = Math.max(cardN, B.data.plain ? 1 : 2); if (B.data.plain) sound.cue('off'); tale.choose(c.i); pull(); }); if (!ok) return; inBout = t.learn; w.busy = false; if (w.bout.data.kind === 'count') { w.b.release(); w.amb.want.kneel = 0; w.walkTo(w.bout.x0, w.bout.z0); } }
@@ -40,7 +41,7 @@ function next() { if (inBout || over || !waiting() || (line.wait && w.show && w.
 function feet() { // the foot of the page
   if (!bookOn) return; const f = []; if (over) f.push({ kind: 'quiet', text: 'begin again', go: again }); else if (inBout) f.push({ kind: 'quiet', text: 'mark it', key: 'M', go: () => w.bout?.mark() }); else if (waiting()) f.push({ kind: 'quiet', text: 'go on', key: 'space', go: next });
   else if (gate?.door) { if (near('shop-door')) f.push({ kind: 'choice', text: 'Go out to the steps.', key: 'space', go: () => act('shop-door') }); }
-  else for (const c of choices) if (!spotOf(c) || near(c.at)) f.push({ kind: 'choice', text: c.text, key: spotOf(c) && w.nearest() === c.at ? (c.do === 'hold' ? 'hold space' : 'space') : null, go: () => { if (spotOf(c) && w.touching !== c.at) { going = c; w.touch(c.at); } else choose(c); } }); book.foot(f); }
+  else for (const c of choices) if (!spotOf(c) || near(c.at)) f.push({ kind: 'choice', text: c.text, key: spotOf(c) && w.nearest() === c.at ? (keep(c) ? 'hold space' : 'space') : null, go: () => { if (spotOf(c) && w.touching !== c.at) { going = c; w.touch(c.at); } else choose(c); } }); book.foot(f); }
 function act(id) { if (gate?.door && id === 'shop-door') { const l = line; if (w.carry) w.drop(); w.go('tide-steps', .9, 0); w.b.z = 1; w.amb.place(3.4, 1.05, 0); w.moveTo([{ x: 12.5, z: 1.15, face: .1 }]); w.amb.want.kneel = 0; show(l); return; } const c = w.hot[id]; if (c?.text) choose(c); }
 function end() { over = true; line = null; w.busy = false; store.clear(); book.space(); book.line({ text: 'This is as far as it has been drawn.' }); feet(); }
 function again() { store.clear(); location.reload(); }
@@ -49,14 +50,14 @@ function turnCard() { if (!cardLine) return; log.turned++; book.turn(w.state(car
 
 // ---- hands ----
 w.on.bark = (what, how) => tale ? tale.bark(w.set.id, what, how) : BLANK[what + ' ' + how]; w.on.said = s => { if (s.long && bookOn) book.aside({ who: s.voice ? s.who : '', text: s.who ? `${s.who}: ${s.text}` : s.text }); $('live').textContent = s.text; };
-w.on.touch = id => { if (going?.at === id) { const c = going; going = null; return choose(c); } const c = w.hot[id]; if (c && c.do !== 'hold') act(id); feet(); }; w.on.dropped = () => { log.putDown++; feet(); };
+w.on.touch = id => { if (going?.at === id) { const c = going; going = null; return choose(c); } const c = w.hot[id]; if (c?.decision) { if (!tried[id]) { tried[id] = 1; w.remark({ boathook: 'restore', stove: 'leave', ambrose: 'remake' }[id] || id, 'try'); } } else if (c && c.do !== 'hold') act(id); feet(); }; w.on.dropped = () => { log.putDown++; feet(); };
 const HOLD = 420, stage = B => B && (B.data.kind !== 'count' || B.started || w.onTape), free = id => { const s = w.set.spots[id]; return s?.take && w.state(id).on && !w.state(id).gone && !w.loose[id]; };
 function down(t) { // the one button
   sound.unlock(); const B = w.bout; if (stage(B)) { if (TUNE.pressMode && B.holding) { B.up(t); press = null; return; } B.down(t); press = { t, bout: B }; return; }
   if (B) { w.walkTo(B.x0, B.z0); return; } if (waiting()) { next(); return; } const id = w.nearest(); press = { t, id, c: id && w.hot[id] }; }
-function up(t) { const p = press; press = null; if (!p) return; if (p.bout) { if (!TUNE.pressMode) p.bout.up(t); return; } if (p.done) return; if (w.touching && w.touching === p.id && p.c?.do === 'hold') return; if (p.id && w.touching !== p.id) { w.touch(p.id); return; } if (w.carry) { w.drop(); return; } if (w.pickUp()) return; const s = Object.keys(w.set.spots).find(i => free(i) && Math.abs(w.spot(i).x - w.b.x) < TUNE.near); if (s) takeUp(s); }
+function up(t) { const p = press; press = null; if (!p) return; if (p.bout) { if (!TUNE.pressMode) p.bout.up(t); return; } if (p.done) return; if (w.touching && w.touching === p.id && keep(p.c)) return; if (p.id && w.touching !== p.id) { w.touch(p.id); return; } if (w.carry) { w.drop(); return; } if (w.pickUp()) return; const s = Object.keys(w.set.spots).find(i => free(i) && Math.abs(w.spot(i).x - w.b.x) < TUNE.near); if (s) takeUp(s); }
 function takeUp(id) { const s = w.spot(id); w.walkTo(s.x, s.z, false, () => { w.arrive(id); w.take(id); w.b.release(); w.touching = null; feet(); }); }
-function holding(now) { const p = press; if (!p || p.done || p.bout || now - p.t < HOLD) return; p.done = true; if (p.c?.do === 'hold') { if (w.touching === p.id) choose(p.c); else { going = p.c; w.touch(p.id); } } else if (w.carry) { w.turnOver(); if (cardLine === w.carry) turnCard(); else log.turned++; } else if (cardLine && near(cardLine)) turnCard(); else if (p.id) w.touch(p.id); }
+function holding(now) { const p = press; if (!p || p.done || p.bout || now - p.t < HOLD) return; p.done = true; if (keep(p.c)) { if (w.touching === p.id) choose(p.c); else { going = p.c; w.touch(p.id); } } else if (w.carry) { w.turnOver(); if (cardLine === w.carry) turnCard(); else log.turned++; } else if (cardLine && near(cardLine)) turnCard(); else if (p.id) w.touch(p.id); }
 const MAP = { arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right', arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', shift: 'shift' }, tapped = {};
 addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; const K = e.key.toLowerCase(), k = MAP[K], onButton = e.target.closest?.('button, input'); if (K === 'escape') return pause(); if (!$('pause').hidden) return; if (K === ' ' && onButton && !waiting() && !w.bout) return; if (listMode) { if (K === ' ' && !onButton) { e.preventDefault(); if (!e.repeat) next(); } return; }
   if (k) { e.preventDefault(); if (e.repeat) return; sound.unlock(); w.keys[k] = true; tapped[k] = e.timeStamp; if (k === 'left' || k === 'right') knows.went = 1; if (k === 'down' && w.bout) w.bout.floor(true, e.timeStamp); return; }
@@ -68,7 +69,7 @@ const at = e => { const r = cv.getBoundingClientRect(), px = e.clientX - r.left;
 const hit = p => { let best = null, bd = 9; for (const id of new Set([...w.offered(), ...Object.keys(w.set.spots).filter(free)])) { const s = w.spot(id), l = id === 'ambrose' ? [w.amb.x, w.amb.gy + 1, w.amb.z] : s.look, dx = Math.abs(p.V.x(l[0]) - p.px) / w.S, dy = Math.abs(p.V.y(l[1], l[2] || 0) - p.py) / w.S, big = /ambrose|boathook|shop-door|lamp|curtain/.test(id) ? 1.1 : .42, d = dx + dy * .3; if (dx < .4 && dy < big && d < bd) { bd = d; best = id; } } return best; };
 cv.addEventListener('pointerdown', e => { if (listMode) return next(); if (e.button || !$('pause').hidden) return; try { cv.setPointerCapture(e.pointerId); } catch { /* fine */ } sound.unlock(); w.pointer = true; const p = at(e), B = w.bout, t = e.timeStamp; if (stage(B)) return down(t); if (B) return w.walkTo(B.x0, B.z0);
   const id = hit(p), run = e.detail > 1; if (waiting() && !(p.py > w.F - 10)) return next(); // the floor is always for walking
-  if (id) { if (w.touching === id || (w.hot[id]?.do === 'hold' && w.nearest() === id)) { press = { t, id, c: w.hot[id] }; return; } if (w.hot[id]) { if (w.hot[id].do === 'hold') going = w.hot[id]; w.touch(id, run); } else takeUp(id); return; }
+  if (id) { if (w.touching === id || (keep(w.hot[id]) && w.nearest() === id)) { press = { t, id, c: w.hot[id] }; return; } if (w.hot[id]) { if (w.hot[id].do === 'hold') going = w.hot[id]; w.touch(id, run); } else takeUp(id); return; }
   if (Math.abs(p.x - w.b.x) < .3) { if (w.carry && p.py < w.F) { press = { t }; return; } if (p.py > w.F) { w.keys.down = true; w.byMouse = 1; return; } } knows.went = 1; w.walkTo(p.x, (p.py - w.F) / (w.S * .28) + w.set.ground(p.x) / .28, run); });
 const lift = e => { w.pointer = false; if (w.byMouse) { w.keys.down = false; w.byMouse = 0; } up(e.timeStamp); }; cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', lift); cv.addEventListener('contextmenu', e => e.preventDefault());
 
@@ -84,7 +85,8 @@ function hints() { const h = [], B = w.bout, n = w.nearest(), hold = TUNE.pressM
   if (w.touching) knows.touched = 1; if (w.b.runW > .6) { if (!knows.running) { log.runs++; knows.running = 1; } knows.ran = 1; } else knows.running = 0; w.hints = h.map(x => ({ at: 'feet', ...x })); }
 let last = performance.now(), nearWas = null; const been = {};
 function step(dt, now) { if ($('pause').hidden) { holding(now); w.way = gate?.way || (choices.length ? choices.filter(spotOf).map(c => w.spot(c.at)).sort((a, b) => Math.abs(a.x - w.b.x) - Math.abs(b.x - w.b.x))[0]?.look || w.set.way : null); w.update(dt); log.seconds += dt; if (gate?.test?.()) show(line); const c = choices.find(q => q.away); if (c && !listMode && cardLine && Math.abs(w.spot(cardLine).x - w.b.x) > 1.3) choose(c); const n = w.nearest(); if (n !== nearWas) { nearWas = n; if (n && (been[n] = (been[n] || 0) + 1) > 2) log.wentBack++; } hints(); if (w.t - (step.f || 0) > .1) { step.f = w.t; feet(); } } w.render(); }
-function frame(now) { const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; step(dt, performance.now()); requestAnimationFrame(frame); }
+const pace = []; function watch(ms) { if (document.hidden || figure || pace.push(ms) < 50) return; const m = pace.sort((a, b) => a - b)[25]; pace.length = 0; if (m < 55) return; if (effort.k > .5) effort.k *= .7; else for (const f of [w.figA, w.figB, w.figC]) f.R = null; } // coarser figure first, then the flat one
+function frame(now) { watch(now - last); const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; step(dt, performance.now()); requestAnimationFrame(frame); }
 
 // ---- begin ----
 async function start() {
@@ -93,6 +95,6 @@ async function start() {
   if (test === 'count') { w.go('blank'); const round = () => { inBout = 'laying-out'; w.startBout('laying-out', { most: .8 }, (v, B) => { log.rounds.push(...B.log.map(r => r.seq.join('+'))); log.changes.push(...B.changes); w.playDance('laying-out', 1 - (v ?? B.sure)); setTimeout(() => { sound.cue('off'); round(); }, 13500); }); }; round(); w.b.place(w.set.bout.x - .6, w.set.bout.z, 0); w.walkTo(w.set.bout.x, w.set.bout.z); }
   else { let s = !test && store.get(); try { tale = createTale(window.MARKING_STORY, s?.ink); } catch { s = null; tale = createTale(window.MARKING_STORY); }
     if (s?.ink) { Object.assign(w.states, s.states); Object.assign(w, { shown: s.shown, lamp: s.lamp, feeding: s.feeding }); cardN = s.cardN || 0; knows.went = knows.touched = 1; w.go(s.set, s.x, 0); w.edge = 1; w.ambHere = s.set !== 'patten-row'; if (w.ambHere) w.amb.place(...s.amb, .3); if (s.sit) w.b.want.sit = w.amb.want.sit = 1; offer(); } else { w.go('patten-row'); pull(); } }
-  window.MARKING = { tune: TUNE, world: w, sound, log, book, get tale() { return tale; }, get line() { return line; }, get choices() { return choices; }, get gate() { return gate; }, get over() { return over; } }; requestAnimationFrame(frame);
+  window.MARKING = { debugPull: () => { choices = []; w.hot = {}; pull(); }, tune: TUNE, world: w, sound, log, book, get tale() { return tale; }, get line() { return line; }, get choices() { return choices; }, get gate() { return gate; }, get over() { return over; } }; requestAnimationFrame(frame);
 }
 start();

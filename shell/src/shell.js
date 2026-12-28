@@ -141,10 +141,11 @@ function offer() {
   const list = offered.filter(c => !mine(c)).flatMap(inText), take = (c, how) => { if (performance.now() - offeredAt > 350) pick(c, how); }; // 350: a stray extra click on the line before
   if (!list.length) return view.clearChoices();
   if (list.some(c => c.decision)) { // "# decision: laying_out" names the section; otherwise the chapter's title does
-    const section = list.find(c => c.section)?.section || trying || Object.keys(SECTIONS).find(k => SECTIONS[k].title === chapter); return view.decision(list, { section, was: ledger[section] || [], single: () => prefs.single, tried }, take); }
+    const section = list.find(c => c.section)?.section || trying || Object.keys(SECTIONS).find(k => SECTIONS[k].title === chapter); return view.decision(list, { section, was: ledger[section] || [], single: () => prefs.single, tried, opinions: world ? null : how => remarks(how, 'try').map(parseLine) }, take); }
   if (view.choices(list, take)) { const k = log.findLastIndex(e => ['n', 's', 'v', 'c', 'dec', 'd', 'b'].includes(e.k)); if (k >= 0) log.splice(k, 0, { k: 'pb' }); }
 }
 
+const remarks = (what, how) => { const f = `bark_${(scene || '').replace(/-/g, '_')}`; if (mode === 'title' || !story.HasFunction(f)) return []; try { return (story.EvaluateFunction(f, [what, how], true).output || '').split('\n').map(l => l.trim()).filter(Boolean); } catch (e) { console.error(e); return []; } };
 function pick(c, how) {
   if (c.sure != null) setSure(c.sure); if (c.learned) learn = null;
   const nth = offered.indexOf(c), before = decisions(); tried = null; story.ChooseChoiceIndex(c.i); offered = []; view.endDecision(); view.clearChoices();
@@ -171,9 +172,17 @@ async function dance(d) {
 }
 // The count, pencilled along the foot of the picture from the score's own clock. Where memory is poor, figures are missing.
 function countAlong(d, over) {
-  const key = Object.keys(SECTIONS).sort((a, b) => SECTIONS[b].dance.length - SECTIONS[a].dance.length).find(k => d.id.startsWith(SECTIONS[k].dance)), sec = SECTIONS[key], box = $('counts'); let last = '', n = 0; if (!sec) return;
-  const tick = () => { if (over()) return; requestAnimationFrame(tick); const st = score.state(); if (!st) return; const v = sec.solo ? st.solo && { count: st.solo.place, playing: true, key: st.pulse } : st.voices?.[sec.voice]; if (!v?.playing || !v.count) return;
-    const k = `${v.key ?? ''}:${v.count}`; if (k === last) return; last = k; n++; if (v.count === 1) box.replaceChildren(); const f = el('span', '', MADE.figures?.[v.count] ? `<img src="${MADE.figures[v.count]}" alt="">` : String(v.count)); if (!prefs.count && (hashOf(d.id + v.count) % 100) / 100 < (d.memory - .15) * 1.1) f.className = 'lost'; box.append(f); };
+  const key = Object.keys(SECTIONS).sort((a, b) => SECTIONS[b].dance.length - SECTIONS[a].dance.length).find(k => d.id.startsWith(SECTIONS[k].dance)), sec = SECTIONS[key], box = $('counts'); if (!sec) return;
+  const lost = n => !prefs.count && (hashOf(d.id + n) % 100) / 100 < (d.memory - .15) * 1.1;
+  let last = '', put = null; // put: the last number on the page
+  const write = n => { const f = el('span', lost(n) ? 'lost' : '', MADE.figures?.[n] ? `<img src="${MADE.figures[n]}" alt="">` : String(n)); box.append(f); put = n; };
+  const tick = () => {
+    if (over()) return; requestAnimationFrame(tick); const st = score.state(); if (!st) return;
+    const v = sec.solo ? st.solo && { count: st.solo.place, playing: true, key: st.solo.group } : st.voices?.[sec.voice]; if (!v?.playing || !v.count) return;
+    const k = `${v.key ?? ''}:${v.count}`; if (k === last) return; last = k;
+    if (put !== null && v.count <= put) { box.replaceChildren(); put = 0; } // the next cycle
+    for (let n = put === null ? v.count : put + 1; n <= v.count; n++) write(n); // a slow frame must not lose a number
+  };
   requestAnimationFrame(tick);
 }
 
@@ -340,7 +349,7 @@ api = { idleAfter: 12000,
   setPlaces(ids) { places = ids; if (mode === 'choices' && !act) offer(); changed(); },
   openDecision(what = []) { if (mode !== 'choices' || act || !offered.some(c => c.decision)) return false; tried = what; offer(); changed(); return true; },
   // Passing remarks: the Ink function bark_<scene>(what, how). Returns false if there is none or it had nothing to say.
-  bark(what, how = 'near', o = {}) { const f = `bark_${(scene || '').replace(/-/g, '_')}`; if (mode === 'title' || !story.HasFunction(f)) return false; let out = ''; try { out = story.EvaluateFunction(f, [what, how], true).output; } catch (e) { console.error(e); } const ls = (out || '').split('\n').map(l => l.trim()).filter(Boolean); ls.forEach(l => say(l, o)); return ls.length > 0; },
+  bark(what, how = 'near', o = {}) { const ls = remarks(what, how); ls.forEach(l => say(l, o)); return ls.length > 0; },
   setWorldState(o) { worldState = o; if (mode !== 'title') save(); }, get worldState() { return worldState; },
   get worldElement() { return $('world'); }, get element() { return root; }, get story() { return story; }, get score() { return score; }, get stage() { return stage; },
   exportCode: () => store.encode(JSON.parse(JSON.stringify(snapshot()))), importCode: async c => resume(await store.decode(c, version)), restart() { store.clearSave(); title(); }, openMenu,

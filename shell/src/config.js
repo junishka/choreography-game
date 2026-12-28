@@ -71,7 +71,7 @@ export const DANCES = {
   'laying-out':         { from: 14, to: 37 },
   'laying-out-warped':  { from: 14, to: 37 },
   'laying-out-restored':{ from: 14, to: 37 },
-  'laying-out-left':    { from: 0, to: 18 },
+  'laying-out-left':    { from: 0, to: 32 },
   'laying-out-remade':  { from: 5, to: 27 },
 };
 export const DANCE_DEFAULT_SECONDS = 16;

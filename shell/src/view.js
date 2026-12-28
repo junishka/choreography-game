@@ -108,12 +108,14 @@ export class View {
   }
 
   // Three equal panels across both pages. Holding writes it in; letting go leaves the line half drawn.
-  decision(list, { section, was, single, tried }, pick) {
+  decision(list, { section, was, single, tried, opinions }, pick) {
     this.clearChoices(); const line = this.asked || '', p = this.newPage('deciding'), box = $('choices'); this.show(this.pages.length - 1, true); box.className = 'three'; box.setAttribute('aria-label', line);
     p.flow.insertBefore(el('p', 'asked', html(line)), this.foot);
     list.forEach((c, i) => {
       const how = howOf(c.t, i), m = /^(.{3,28}?)[.!?]\s+(.+)$/s.exec(c.t) || [0, c.t, ''], b = el('button', 'panel', `<span class="drawing">${decisionDrawing(how, section)}</span><span class="word">${html(m[1])}</span><span class="as">${html(m[2])}</span><span class="writing">${written(how, section, was)}</span>`); b.type = 'button'; b.dataset.how = how; if (tried?.length && !tried.includes(c.at)) b.classList.add('untried');
-      if (c.voice) { const u = el('span', 'urge', html(titleCase(c.voice))); dress(u, voice(c.voice), c.heed); b.append(u); }
+      // Walking about, she has heard what each voice thinks where its act is. Without a set it is written under the drawing.
+      const said = opinions?.(how) || []; for (const o of said) { const v = voice(o.who), u = el('span', 'opinion', `<span class="who">${html(titleCase(o.who))}:</span> ${html(o.t)}`); dress(u, v); b.append(u); }
+      if (c.voice && !said.length) { const u = el('span', 'urge', html(titleCase(c.voice))); dress(u, voice(c.voice), c.heed); b.append(u); }
       let done = 0, from = 0, raf = 0; const mark = b.querySelector('.writing > .written > .mark'), draw = () => mark.style.setProperty('--done', done.toFixed(3)); draw();
       const tick = t => { const now = done + (t - from) / 2000; from = t; done = Math.min(1, now); draw(); if (done >= 1) { stop(); pick(c, how); } else raf = requestAnimationFrame(tick); };
       const start = () => { if (raf) return; if (single()) { done = 1; draw(); return pick(c, how); } b.classList.add('writing-in'); from = performance.now(); raf = requestAnimationFrame(tick); };
