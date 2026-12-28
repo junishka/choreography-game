@@ -15,3 +15,5 @@ Keepers for chapter one, all from the second tool in one hand: `b-room-box-3-tod
 `full/shop-cleared` is the keeper shop at full size with the movable things removed (pair and card on the sill, kneeler, boathook, boots, pair by the door). The tool redrew details at full size (window, right-hand shelves, hanging soles), so pieces cannot be lifted from the small keeper. The matching version with the things put back, `full/shop.jpg`, has been requested as an edit of this file.
 
 `full/weighhouse-stage` and `full/weighhouse-lobby` complete chapter one. Its seven scenes are now covered by six pictures in `full/`: training-room, tram, tide-steps (street and steps), shop with shop-cleared, weighhouse-lobby, weighhouse-stage.
+
+`full/patten-row` is the opening street: house fronts seen flat, the shop with the green door at the left, a takeaway with its shutter half down, water lying across the road.
