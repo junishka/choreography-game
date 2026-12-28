@@ -40,6 +40,24 @@ Only three things are fixed, and each for a mechanical reason. Side-on with a fl
 
 Everything is the present day. The first requests said "old" and one said "early twentieth century", which was a mistake, and the generator added gas lamps and timber framing on top. See "Period" at the end of art-direction.md. In any new request say "present day" and name two or three things of today.
 
+## The pattern that works
+
+A list of everything produced a checklist picture, and "modern day" alone produced clutter and dropped the story's props. The middle version:
+
+    Same hand and paper as the reference image. [The place, in one sentence.] Present day, no people, no lettering. Seen from the front like a stage from the stalls, with clear floor across the front. It must have: [three or four things the story uses]. Everything else is yours.
+
+Street and steps, as an edit of the present-day street:
+
+    Keep the row of wooden shoes at the top of the steps, the steps down into the water, the modern street light and the tram wires. Add whatever else a street like this has today. No people, no lettering.
+
+Hospital training room:
+
+    Same hand and paper as the reference image. A training room in a city hospital where porters are taught to lift patients. Present day, no people, no lettering. Seen from the front like a stage from the stalls, with clear floor across the front. It must have: a patient hoist, a blank safety poster on the wall, a stack of plastic chairs, a wide empty patch of vinyl floor in the middle. Everything else is yours.
+
+Tram:
+
+    Same hand and paper as the reference image. The inside of a city tram at dusk, cut open along its length so we see it from the side. Present day, no people, no lettering. It must have: a row of seats facing forward, tall windows with a port city going past, grab poles, one seat by a window with a handbag left on it. Everything else is yours.
+
 ## What happens next
 
 The room goes into the same slot as the code-drawn version and both are screenshotted with the figure standing in them. If the generated one wins, the second test is the tide steps in the same hand, because one good room proves less than two that match.
