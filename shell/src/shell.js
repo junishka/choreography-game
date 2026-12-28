@@ -206,6 +206,8 @@ function title() {
   clear(); mode = 'title'; story = newStory(); changed(); view.scene('~title');
   if (!autoStart) { mode = 'text'; return; }
   const c = $('cover'); c.hidden = false; c.innerHTML = `${lamp()}<div class="shutbook"><div class="strip">${tape()}<h1>${MADE.title?.[0] ? `<img src="${MADE.title[0]}" alt="${TEXT.title}">` : TEXT.title}</h1></div><button type="button">${TEXT.begin}${pen('underline')}</button></div>`;
+  const lights = [...c.querySelectorAll('#lamp g path')], glow = [...c.querySelectorAll('#lamp > path')], me = run; // stroke by stroke, then the light, the book, the title, the way in
+  for (const [n, at] of [[lights[0], 500], [lights[1], 850], [lights[2], 1150], [lights[3], 1400], ...glow.map(g => [g, 2000]), [c.querySelector('.shutbook'), 2000], [c.querySelector('.strip'), 4600], [c.querySelector('.shutbook button'), 7400]]) if (n && !reduced.matches) { n.classList.add('late'); setTimeout(() => { if (me === run) n.classList.add('up'); }, at); }
   c.querySelector('button').onclick = advance; c.querySelector('button').focus({ preventScroll: true });
 }
 async function begin() { $('cover').hidden = true; $('book').focus({ preventScroll: true }); next(); }

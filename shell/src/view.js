@@ -55,8 +55,9 @@ export class View {
   full() { const f = this.page.flow; return Math.max(...[...f.children].slice(-4).map(c => c.offsetTop + c.offsetHeight)) > f.clientHeight - ($('choices').childElementCount ? -2 : this.reserve ??= parseFloat(getComputedStyle(f).fontSize) * 2.9); } // there is always room left for the way on
   empty() { return this.page.flow.childElementCount < 2; }
   put(node) { // sets a line; a line that will not go on the page starts the next one
-    this.page.flow.insertBefore(node, this.foot);
+    this.page.flow.insertBefore(node, this.foot); this.space();
     if (this.full() && this.page.flow.firstElementChild !== node) { node.remove(); this.newPage(); this.show(this.pages.length - 1, true); this.page.flow.insertBefore(node, this.foot); }
+    this.space();
     this.script.querySelector('.now')?.classList.remove('now'); node.classList.add('now'); this.lastNode = node;
   }
 
@@ -103,9 +104,9 @@ export class View {
       if (c.voice) { const v = voice(c.voice), u = el('span', 'urge', html(titleCase(c.voice)) + pen('underline', i)); dress(u, v, c.heed); b.append(u); }
       b.onclick = () => pick(c); box.append(b);
     });
-    const space = () => { this.spacer?.remove(); if (this.foot.previousElementSibling?.matches('.voice, .held, .danced') && box.querySelector('.urge')) this.page.flow.insertBefore(this.spacer = el('i', 'spacer'), this.foot); }; space(); // so that a name is not written over the line before
+    this.space();
     if (this.full() && this.page.flow.childElementCount > 2) { // the choices take the last words said with them to the next page
-      const all = [...this.page.flow.children].filter(n => n !== this.foot && n !== this.spacer), i = all.findLastIndex(n => !n.matches('.held, .danced')), go = all.slice(Math.max(0, i)); if (!go.length || go.length === all.length) return false; this.newPage(); go.forEach(n => this.page.flow.insertBefore(n, this.foot)); space(); go[0].querySelector('.who')?.classList.remove('sr'); this.show(this.pages.length - 1, true); return true; }
+      const all = [...this.page.flow.children].filter(n => n !== this.foot && n !== this.spacer), i = all.findLastIndex(n => !n.matches('.held, .danced')), go = all.slice(Math.max(0, i)); if (!go.length || go.length === all.length) return false; this.newPage(); go.forEach(n => this.page.flow.insertBefore(n, this.foot)); this.space(); go[0].querySelector('.who')?.classList.remove('sr'); this.show(this.pages.length - 1, true); return true; }
     return false;
   }
 
@@ -129,6 +130,7 @@ export class View {
     });
     box.append(el('p', 'how', single() ? TEXT.press : TEXT.hold));
   }
+  space() { this.spacer?.remove(); if (this.foot.previousElementSibling?.matches('.voice, .held, .danced') && $('choices').querySelector('.choice .urge')) this.page.flow.insertBefore(this.spacer = el('i', 'spacer'), this.foot); } // so that a name is not written over the line before
   clearChoices() { this.spacer?.remove(); const b = $('choices'); b.replaceChildren(); b.className = ''; b.setAttribute('aria-label', 'Choices'); }
   endDecision() { const p = this.page; if (!p.classList.contains('deciding')) return; this.clearChoices(); this.foot.remove(); p.remove(); this.pages.pop(); if (!this.pages.length) this.newPage(); else { this.page.flow.append(this.foot); this.show(this.pages.length - 1); } this.last = null; }
   notice(t, ms = 9000) { const n = $('notice'); n.textContent = t || ''; n.hidden = !t; clearTimeout(this.nt); if (t) this.nt = setTimeout(() => n.hidden = true, ms); }
