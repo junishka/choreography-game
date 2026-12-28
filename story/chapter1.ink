@@ -18,11 +18,6 @@ VAR c01_questions = 0
 VAR c01_way_in = ""
 // Where the shop has got to: "in", "dance", "look", "help", "decide". The door and Ambrose answer by it.
 VAR c01_stage = "in"
-VAR c01_met_any = false
-VAR c01_met_knee = false
-VAR c01_met_spine = false
-VAR c01_met_breath = false
-VAR c01_met_hands = false
 
 -> training_room ->
 
@@ -223,7 +218,9 @@ Twenty years ago you were the eighth dancer in a piece called Inward. On its ope
 
 In six weeks the theatre will be pulled down. Pell, who was the stage manager, wants to show Inward there first.
 
-Nobody wrote it down. The other seven dancers each remember one part. The first is Ambrose Tull, who makes pattens, wooden soles for wet streets. # aim: Find Ambrose Tull's shop.
+Nobody wrote it down. The other seven dancers each remember one part. The first is Ambrose Tull, who makes pattens, wooden soles for wet streets.
+
+Parts of your body talk to you: KNEE, SPINE, BREATH and HANDS. Nobody else hears them. # aim: Find Ambrose Tull's shop.
 
 -> patten_row
 
@@ -240,7 +237,7 @@ Ambrose: You're wearing the wrong shoes for this street.
 
 Berit: Hello, Ambrose. Pell sent me.
 
-Ambrose: Pell told us when to walk on, every night for years. We're still doing it.
+Ambrose: Pell told us when to walk on, in every show we danced. Twenty years later, she's still telling us.
 
 Ambrose: Your shoes used to be size thirty-seven and a half. Those are thirty-eight. Everyone's feet grow.
 
@@ -262,8 +259,6 @@ SPINE: He is right. One remembers it exactly.
 
 BREATH: but the music didn't go in sevens, it went a short one and then a long one, like stairs in somebody else's house
 
-Your spine remembers the steps. Your breath remembers the music. They don't agree.
-
 Ambrose: Well. Ruth, who wrote the music, made us a tape to practise with. Listen.
 
 -> the_tape
@@ -277,7 +272,7 @@ HANDS: Mended with nail polish. Somebody loved this tape, or stood on it.
 
 On the tape a chair creaks, in a room twenty years ago. A piano plays five notes going up, then the same five and one more. Over it a woman calls the counts. She sounds bored. # music: tape-laying-out
 
-Ambrose: That's Ruth. She lives with Hedda now, one of the seven. She used to say, if you want a tune, go home and whistle.
+Ambrose: That's Ruth. She used to say, if you want a tune, go home and whistle.
 
 ~ c01_stage = "dance"
 Ambrose: Take a pair of pattens and walk it with me. Seven steps, then put them on the bench. # learn: laying-out-tape kind=count with=ambrose # aim: Walk the seven steps with Ambrose.
@@ -308,7 +303,6 @@ Ambrose: Nothing. We'd put the pair on the bench by then.
     Ambrose: Do I? Nobody ever told me.
 - else:
     HANDS: It's fine. It's nice. Feel the leather on these.
-    Your hands are changing the subject. They do that when something is missing.
 }
 
 The piano starts again. Then it is cut off, and a football crowd roars, and somebody scores. # music: off
@@ -455,7 +449,7 @@ Odile, who made the dance, is eighty-three, and she has refused to help. But she
     ~ heed_breath++
     ~ c01_way_in = "others"
     He reads three of the names on the wooden feet.
-    Ambrose: Sunniva went slowly, like a coin settling. Casimir left it till the last count, so we'd worry. Hedda did it on one hand, as if she'd dropped some money.
+    Ambrose: Sunniva went slowly, like a coin settling. Casimir, the fast one, left it till the last count, so we'd worry. Hedda, the oldest, did it on one hand, as if she'd dropped some money.
     BREATH: but where, he's telling us how they went and not where they went to, and
     Berit: And where were you?
     Ambrose: Next to Hedda. # beat
@@ -467,7 +461,7 @@ Odile, who made the dance, is eighty-three, and she has refused to help. But she
     He leans over the bench for the pair. It is further than he expected. He starts to fall, and his left hand grabs the edge.
     Ambrose: I know that. The moment before you catch yourself. We had that in the dance.
 
-- He looks past the bench, at the floor, for a long time. He is working something out.
+- He looks past the bench, at the floor, for a long time.
 
 A bell starts up along the harbour. It means that the water is rising.
 
@@ -530,9 +524,9 @@ KNEE: Lean on me, both of you. I've got it. # learn: ambrose-down kind=lean with
 
 + [Go on. # learned]
 
-- Now you can see all seven of them. They come on with the walk. Then they go down, ankle, shin, hip, and the hand sets the pair on the ground last. # dance: laying-out memory={sure_laying_out >= 0.4:{1 - sure_laying_out}|0.6} at=top-step # aim: Watch Laying Out as it used to be.
+- You remember all seven of them now, as they were. They come on with the walk. Then they go down, ankle, shin, hip, and the hand sets the pair on the ground last. # dance: laying-out memory={sure_laying_out >= 0.4:{1 - sure_laying_out}|0.6} at=top-step # aim: Watch Laying Out as it used to be.
 
-Under it the music goes its own way, a short five and a long six. On the eleventh count the feet and the notes come out together. They were both right, your spine and your breath. # music: laying-out-certain
+Under it the music goes its own way, a short five and a long six. On the eleventh count the feet and the notes come out together. Your spine and your breath were both right. # music: laying-out-certain
 
 You had thought it was a dance about shoes. You get all the way down on the floor for somebody who isn't there, and then you do it again.
 
@@ -561,7 +555,7 @@ Ambrose: Was it because of the shoes?
 
 Ambrose: I had the eighth pair, the one we put out for you. I walked out with it, I put it on the mark, I went back to my place. When it was time for your solo the seven of us stood still and waited. And you didn't come on.
 
-So he has said it. Inward stopped because of you. You had wondered how you would tell the seven that, and of course they know. They were there. # beat
+You had wondered how you would tell the seven that Inward stopped because of you. Of course they know. They were there. # beat
 
 Ambrose: And I looked at that pair, and it was the wrong way round. I'd set it toes out, pointing off the stage. As if it was for somebody leaving.
 
@@ -601,7 +595,7 @@ He pats Joris's pattens, twice, as you would a dog that was staying behind. # ai
 
 Ambrose: How did I use to get up from this, in the dance?
 
-Berit: You didn't. You rolled out of the way, and the next dancer jumped over you. Casimir, usually.
+Berit: You didn't. You rolled out of the way, and the next dancer jumped over you.
 
 * [Take him wrist to wrist, and lean back. # at: ambrose # do: hold]
 
@@ -615,7 +609,7 @@ KNEE: Got him.
 === decision ===
 ~ c01_stage = "decide"
 
-You are back in the shop, and the stove is lit. # scene: tull-shop # light: stove # aim: Decide how Laying Out will be done on the stage.
+You walk Ambrose back up the street to his shop, and dry your feet at the stove. # scene: tull-shop # light: stove # aim: Decide how Laying Out will be done on the stage.
 
 Ambrose: So that's where the last four counts went. Down to the ground. I'd put a bench there instead.
 
@@ -625,7 +619,7 @@ Then somebody has to say how it goes on the stage. That used to be Odile, sittin
 
 Ambrose: I had the first pair and the eighth. So I'm down on the floor twice, every time we dance it. I can do it. I'm only telling you what it takes. # try: laying-out
 
-* [Restore it. He goes down to the floor in the four, as it was made. # decision # voice: SPINE # at: boathook # do: hang]
+* [Restore it. He goes down to the floor in the last four counts, as it was made. # decision # voice: SPINE # at: boathook # do: hang]
     ~ laying_out = "restore"
     ~ heed_spine++
     Berit: We do it as it was. I'll stand next to you till you don't want me.
@@ -885,15 +879,15 @@ EAR: One, two, three.
 - what == "kettle-curtain" && how == "near":
     HANDS: Two cups. One's facing the wall.
 - what == "eighth-pair" && how == "touch":
-    HANDS: Stage tape. It marked where these stood.
+    HANDS: The window pair has stage tape underneath.
 - what == "eighth-pair" && how == "back":
-    HANDS: He's put that pair straight again.
+    HANDS: He's put the window pair straight again.
 - what == "boathook" && how == "touch":
     HANDS: His hands have worn it, here and here.
 - what == "boathook" && how == "run":
     Ambrose: Point that down, if you're going to run.
 - what == "eight-lasts" && how == "back":
-    HANDS: That's the arch we had. Feel it.
+    HANDS: That wooden foot has our old arch.
 - what == "eight-lasts" && how == "near":
     KNEE: One of those wooden feet is ours.
 - what == "key-machine" && how == "touch":
@@ -901,9 +895,9 @@ EAR: One, two, three.
 - what == "floor" && how == "touch":
     HANDS: There's a floor here.
 - what == "laying-out-tape" && how == "off1":
-    Ambrose: Casimir did it like that. He was one of the seven. I stop on seven.
+    Ambrose: That wasn't seven. I put mine down on seven.
 - what == "laying-out-tape" && how == "off2":
-    Ambrose: Hedda did that. She'd be talking. I stop on seven.
+    Ambrose: Not seven yet. One of us used to talk all through this, and she never got it either.
 - what == "laying-out-tape" && how == "off3":
     Ambrose puts his foot down next to yours and leaves it there till seven.
 - what == "laying-out-tape" && how == "help":
@@ -935,9 +929,9 @@ EAR: One, two, three.
 - what == "ambrose-down" && how == "off3":
     Ambrose gets a good hold of your belt.
 - what == "laying-out" && how == "off1":
-    Ambrose: Noor did it like that. She was one of the seven. I walk seven, then four down.
+    Ambrose: One of the others danced it that way. Mine's seven, then four down.
 - what == "laying-out" && how == "off2":
-    Ambrose: Piet did that. He danced with Noor. Mine's seven, and then four.
+    Ambrose: That's another of the others. Mine's seven, and then four.
 - what == "laying-out" && how == "off3":
     A woman setting her husband's pair down says seven, not to you, and goes in.
 - what == "laying-out" && how == "help":
@@ -953,30 +947,6 @@ EAR: One, two, three.
     - 2: Look at one more thing in the shop.
     - else: Go back to Ambrose at the bench, and ask him to show you again.
     }
-}
-
-// The first time a part of her speaks, the reader is told what it is, once. The world calls this
-// before a voice's first line, spoken or in passing. "" means it has been introduced already.
-=== function meet(who) ===
-{
-- who == "KNEE" && not c01_met_knee:
-    ~ c01_met_knee = true
-    {meet_first()}KNEE is your left knee. It complains.
-- who == "SPINE" && not c01_met_spine:
-    ~ c01_met_spine = true
-    {meet_first()}SPINE is your back. It minds how you look, and calls you "one".
-- who == "BREATH" && not c01_met_breath:
-    ~ c01_met_breath = true
-    {meet_first()}BREATH is your breathing. It never quite finishes a sentence.
-- who == "HANDS" && not c01_met_hands:
-    ~ c01_met_hands = true
-    {meet_first()}HANDS are your own two hands. They notice what things are made of.
-}
-
-=== function meet_first() ===
-{ not c01_met_any:
-    ~ c01_met_any = true
-    Parts of your body talk to you. Nobody else hears them. <>
 }
 
 === function bark_weighhouse_lobby(what, how) ===

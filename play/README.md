@@ -46,7 +46,6 @@ A set with a `look` draws her with a line a third thinner; `look: { nib: 1 }` gi
 - **Everything that can be chosen now** is at the foot of the page, near or far. A far one is dimmer and has a number key; taking it walks her there.
 - **A decision** is held for 1.8 s and fills its line as it goes. Letting go early only tries it. A number key walks her there and tries it, and never decides.
 - **Too early**: the shop door, or a thing touched while Ambrose is waiting, makes him say what is still to do. That is `bark_tull_shop("shop-door" or "thing", "early")`, by `c01_stage`.
-- **A voice's first line** is preceded by one line saying which part of her it is: the ink function `meet(who)`.
 
 The slice starts at the knot `slice_opening`, which stands in for the two scenes it doesn't play.
 

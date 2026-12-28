@@ -10,6 +10,6 @@ export function createTale(json, saved) {
     choose: i => ink.ChooseChoiceIndex(i), set(k, v) { try { ink.variablesState[k] = v; } catch (e) { console.warn(e.message); } }, get: k => ink.variablesState[k],
     bark(scene, what, how) { const f = 'bark_' + scene.replace(/-/g, '_'); if (!ink.HasFunction(f)) return undefined; const r = ink.EvaluateFunction(f, [what, how], true); return (r.output || '').trim(); },
     say(f) { return ink.HasFunction(f) ? (ink.EvaluateFunction(f, [], true).output || '').trim() : ''; },
-    meet(who) { return who && ink.HasFunction('meet') ? (ink.EvaluateFunction('meet', [who], true).output || '').trim() : ''; }, save: () => ink.state.ToJson(),
+    save: () => ink.state.ToJson(),
   };
 }
