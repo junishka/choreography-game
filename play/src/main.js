@@ -7,10 +7,13 @@ import { createTale } from './story.js';
 import { createBook } from './book.js';
 import { BLANK } from './barks.js';
 import { SETS } from './sets.js';
+import { loadArt, which } from './art.js';
+import { genShop, boxShop, quay } from './shop-gen.js';
+const sets = which.split(/[+ ]/); if (sets.includes('gen')) SETS['tull-shop'] = genShop; if (sets.includes('box')) { SETS['tull-shop'] = boxShop; SETS['tide-steps'] = quay; }
 import { prepare, effort } from './drawn.js';
 const $ = id => document.getElementById(id), test = new URLSearchParams(location.search).get('test'), KEY = 'marking-play-1', cv = $('stage');
 const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private window */ } }, clear() { try { localStorage.removeItem(KEY); } catch { /* same */ } } };
-const art = {}; for (const [id, a] of Object.entries(window.MARKING_ART || {})) { const img = new Image(); img.onload = () => { art[id].ready = true; w.layers = {}; }; img.src = a.src; art[id] = { n: 1, rows: 1, height: 1.9, foot: .96, ...a, img }; }
+const art = loadArt(window.MARKING_ART, () => { w.layers = {}; w.sized = null; w.size(); book.redraw(); });
 prepare(window.MARKING_MOTION); const sound = createSound(), w = new World(cv, new Motion(window.MARKING_MOTION), sound, art), log = { runs: 0, putDown: 0, wentBack: 0, turned: 0, rounds: [], changes: [], seconds: 0 };
 const tried = {}, keep = c => c && (c.do === 'hold' || c.decision); // things that are kept hold of, not tapped
 let tale = null, line = null, choices = [], gate = null, inBout = null, over = false, cardN = 0, cardLine = null, press = null, tabbed = null, going = null;
@@ -23,7 +26,7 @@ const near = id => { const s = w.spot(id); return !!s && Math.abs(s.x - w.b.x) <
 function pull() { if (over) return; line = tale.next(); if (!line) return offer(); const s = line.tags.scene; if (s && !SETS[s]) return end(); if (!listMode && before(line)) { w.busy = false; line.held = true; feet(); return; } show(line); }
 function before(l) { // where a line waits for her to get somewhere
   const s = l.tags.scene, now = w.set.id;
-  if (s === 'tull-shop' && now !== s) { const back = now === 'tide-steps'; if (back) { w.lamp = false; w.tide = 0; w.keep = null; w.b.release(); } w.go(s, back ? 3.4 : null, 0); if (back) { w.edge = 1; return false; } gate = { test: () => w.b.x > 2.9, way: [5.6, 1.4, .2] }; return true; }
+  if (s === 'tull-shop' && now !== s) { const back = now === 'tide-steps'; if (back) { w.lamp = false; w.tide = 0; w.keep = null; w.b.release(); } w.go(s, back ? SETS[s].at.back : null, 0); if (back) { w.edge = 1; return false; } gate = { test: () => w.b.x > SETS[s].at.gate, way: SETS[s].way }; return true; }
   if (s === 'tide-steps' && now !== s) { gate = { way: w.spot('shop-door').look, door: true }; w.hot = { 'shop-door': {} }; return true; }
   if (/^He hangs the pair/.test(l.text)) { gate = { test: () => w.b.x > 11.2, way: [12.9, 2, .5] }; return true; }
   if (s && s !== now) w.go(s); return false; }
@@ -32,6 +35,7 @@ function show(l) {
   if (t.music) sound.cue(t.music); if (t.object) { const id = t.object; if (cardLine !== id) { book.card(id, w.state(id)); cardLine = id; } w.paintIn(id); (w.shown ||= {})[id] = 1; }
   if (t.scene === 'tide-steps') { (w.shown ||= {})['pattens-row'] = 1; w.state('pattens-row').on = 1; } if (/^He sets Joris/.test(l.text)) { (w.shown ||= {})['joris-set'] = 1; w.state('joris-set').on = 1; sound.make('patten', { level: .5 }); }
   if (t.light === 'tide-steps') w.lamp = true; if (t.light === 'bench') w.moveAmb('bench'); if (t.move === 'ambrose') w.moveAmb(t['move.']?.to);
+  if (/^Your coat goes down/.test(l.text)) w.coatOff('stone', listMode); if (/^The kneeler goes down/.test(l.text)) w.coatOff('rail', listMode);
   if (/^He hangs the pair/.test(l.text)) w.feeding = true; if (/leans? the pole|lean it on the railing/.test(l.text)) { w.feeding = false; w.amb.hands = { l: null, r: null }; } if (/^You sit down on the step/.test(l.text)) { w.amb.want.kneel = 0; w.amb.want.sit = 1; w.walkTo(w.amb.x + .9, w.amb.z, false, () => { w.b.want.sit = 1; }); } if (/^It holds\./.test(l.text)) w.b.want.sit = w.amb.want.sit = 0;
   if (l.text) book.line(l); if (t.dance) { const m = parseFloat(t['dance.']?.memory); w.playDance(t.dance, Number.isFinite(m) ? m : .5); l.wait = /warped/.test(t.dance); }
   if (t.learn && !listMode && !tale.more) { const c = tale.choices().find(x => x.learned); if (c) learn(t, c); } feet(); }
@@ -43,10 +47,10 @@ function feet() { // the foot of the page
   if (!bookOn) return; const f = []; if (over) f.push({ kind: 'quiet', text: 'begin again', go: again }); else if (inBout) f.push({ kind: 'quiet', text: 'mark it', key: 'M', go: () => w.bout?.mark() }); else if (waiting()) f.push({ kind: 'quiet', text: 'go on', key: 'space', go: next });
   else if (gate?.door) { if (near('shop-door')) f.push({ kind: 'choice', text: 'Go out to the steps.', key: 'space', go: () => act('shop-door') }); }
   else for (const c of choices) if (!spotOf(c) || near(c.at)) f.push({ kind: 'choice', text: c.text, key: spotOf(c) && w.nearest() === c.at ? (keep(c) ? 'hold space' : 'space') : null, go: () => { if (spotOf(c) && w.touching !== c.at) { going = c; w.touch(c.at); } else choose(c); } }); book.foot(f); }
-function act(id) { if (gate?.door && id === 'shop-door') { const l = line; if (w.carry) w.drop(); w.go('tide-steps', .9, 0); w.b.z = 1; w.amb.place(3.4, 1.05, 0); w.moveTo([{ x: 12.5, z: 1.15, face: .1 }]); w.amb.want.kneel = 0; show(l); return; } const c = w.hot[id]; if (c?.text) choose(c); }
+function act(id) { if (gate?.door && id === 'shop-door') { const l = line; if (w.carry) w.drop(); const [mine, his] = SETS['tide-steps'].begin || [.9, 3.4]; w.go('tide-steps', mine, 0); w.b.z = 1; w.amb.place(his, 1.05, 0); w.moveTo([{ x: 12.5, z: 1.15, face: .1 }]); w.amb.want.kneel = 0; show(l); return; } const c = w.hot[id]; if (c?.text) choose(c); }
 function end() { over = true; line = null; w.busy = false; store.clear(); book.space(); book.line({ text: 'This is as far as it has been drawn.' }); feet(); }
 function again() { store.clear(); location.reload(); }
-function save() { if (!test && !inBout) store.set({ ink: tale.save(), set: w.set.id, x: w.b.x, states: w.states, lamp: w.lamp, amb: [w.amb.x, w.amb.z], sit: w.b.want.sit, cardN, shown: w.shown, feeding: w.feeding }); }
+function save() { if (!test && !inBout) store.set({ ink: tale.save(), set: w.set.id, x: w.b.x, states: w.states, lamp: w.lamp, amb: [w.amb.x, w.amb.z], sit: w.b.want.sit, cardN, shown: w.shown, feeding: w.feeding, coat: w.coat }); }
 function turnCard() { if (!cardLine) return; log.turned++; book.turn(w.state(cardLine)); sound.make('knuckle', { level: .2 }); }
 
 // ---- hands ----
@@ -95,7 +99,7 @@ async function start() {
   w.ambHere = false;
   if (test === 'count') { w.go('blank'); const round = () => { inBout = 'laying-out'; w.startBout('laying-out', { most: .8 }, (v, B) => { log.rounds.push(...B.log.map(r => r.seq.join('+'))); log.changes.push(...B.changes); w.playDance('laying-out', 1 - (v ?? B.sure)); setTimeout(() => { sound.cue('off'); round(); }, 13500); }); }; round(); w.b.place(w.set.bout.x - .6, w.set.bout.z, 0); w.walkTo(w.set.bout.x, w.set.bout.z); }
   else { let s = !test && store.get(); try { tale = createTale(window.MARKING_STORY, s?.ink); } catch { s = null; tale = createTale(window.MARKING_STORY); }
-    if (s?.ink) { Object.assign(w.states, s.states); Object.assign(w, { shown: s.shown, lamp: s.lamp, feeding: s.feeding }); cardN = s.cardN || 0; knows.went = knows.touched = 1; w.go(s.set, s.x, 0); w.edge = 1; w.ambHere = s.set !== 'patten-row'; if (w.ambHere) w.amb.place(...s.amb, .3); if (s.sit) w.b.want.sit = w.amb.want.sit = 1; offer(); } else { w.go('patten-row'); pull(); } }
+    if (s?.ink) { Object.assign(w.states, s.states); Object.assign(w, { shown: s.shown, lamp: s.lamp, feeding: s.feeding }); cardN = s.cardN || 0; knows.went = knows.touched = 1; w.go(s.set, s.x, 0); w.edge = 1; w.ambHere = s.set !== 'patten-row'; if (s.coat?.on) w.coat = { ...s.coat, t: 9 }; if (w.ambHere) w.amb.place(...s.amb, .3); if (s.sit) w.b.want.sit = w.amb.want.sit = 1; offer(); } else { w.go('patten-row'); pull(); } }
   window.MARKING = { debugPull: () => { choices = []; w.hot = {}; pull(); }, tune: TUNE, world: w, sound, log, book, get tale() { return tale; }, get line() { return line; }, get choices() { return choices; }, get gate() { return gate; }, get over() { return over; } }; requestAnimationFrame(frame);
 }
 start();

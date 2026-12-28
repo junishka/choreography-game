@@ -1,0 +1,44 @@
+// The shop as the generated picture has it: 6.2 m wide where ours is 10.6, so everything stands closer. Played with ?art=gen. Pictures: play/art/gen, cut by tools/sets/gen.py
+import { shop, street } from './sets.js'; import { piece } from './art.js'; import { letter } from './draw.js';
+const px = u => (u - 30) / 207, S = p => p(1, 0, 0)[0] - p(0, 0, 0)[0], put = (g, id, p, x, y, z, s, o = {}) => piece(g, id, ...p(x, y, z), S(p) * (o.k || 1), { on: !!s.on, ...o }), was = id => shop.things.find(T => T.id === id), spot = (id, x, look, at, o = {}) => ({ ...shop.spots[id], x, look, ...(at ? { at } : {}), ...o });
+const move = (id, dx, o = {}) => { const T = was(id), art = (g, p, s) => T.art(g, (x, y, z) => p(x + dx, y, z), s); return { ...T, box: T.box.map((v, i) => i % 2 ? v : v + dx), art, draw: art, ...o }; };
+export const genShop = { ...shop, width: 6.3, floor: .72, edge: null, z: [.6, 1.2], start: { x: .5, z: 1 }, bounds: [.3, 6.0], way: [3.6, 1.4, .2], light: [5.1, 1.3, .3], bout: { x: 1.2, z: 1.0, step: .4 }, home: { x: 3.6, z: .02 },
+  at: { back: 2.2, gate: 1.9, left: 2.75, begin: 2.35, past: 3.4, end: [4.74, 4.82], out: 6.6, near: [2.36, 2.3], door: .95, pair: [2.0, 2.1] },
+  zones: [['joris-pattens', 1.3, .2], ['eighth-pair', 1.95, .35], ['bench', 3.3, .7], ['calendar', 4.6, .2], ['stove', 5.1, .4], ['eight-lasts', 5.5, .3], ['kettle-curtain', 5.95, .2], ['soles', 2.6, .4]],
+  spots: { 'shop-door': spot('shop-door', .72, [.6, 1.2, .2], [.9, 1.0, .3]), boathook: spot('boathook', 1.5, [1.25, 1.3, .2], [1.27, 1.2, .3]), 'joris-pattens': spot('joris-pattens', 1.75, [1.62, .1, .4], [1.66, .2, .45]), 'eighth-pair': spot('eighth-pair', 1.9, [1.95, .95, .2], [2.0, .95, .35]),
+    ambrose: spot('ambrose', 3.1, [3.6, 1.5, .1]), 'nail-pair': spot('nail-pair', 3.95, [4.05, 1.5, .1], [4.05, 1.4, .3]), 'rehearsal-tape': spot('rehearsal-tape', 3.55, [3.7, .95, .5], [3.7, 1.05, .6]), calendar: spot('calendar', 4.6, [4.65, 1.35, 0], [4.6, 1.3, .25]),
+    'programme-stuffing': spot('programme-stuffing', 5.3, [5.66, .3, .8], [5.7, .5, .8]), boots: spot('boots', 5.3, [5.66, .3, .8], [5.7, .5, .8]), 'eight-lasts': spot('eight-lasts', 5.35, [5.5, 1.95, .2], [5.55, 1.8, .3]), stove: spot('stove', 5.0, [5.1, .6, .3], [5.1, 1.0, .5]), 'green-kneeler': spot('green-kneeler', 5.6, [5.73, 1.25, .1], [5.75, 1.3, .3]), 'kettle-curtain': spot('kettle-curtain', 5.95, [6.2, 1.1, 0], [6.15, 1.1, .3]) },
+  things: [{ id: 'shop-door', box: [.16, 2.5, 1.1, -.03], draw() {} }, { id: 'calendar', box: [4.44, 1.56, 4.77, 1.06], draw() {} },
+    { id: 'boathook', box: [1.1, 2.1, 1.5, -.12], art(g, p, s) { if (!s.gone) put(g, 'boathook', p, 1.401, 0, .1, s, { k: .872, turn: s.crooked ? -.17 : -.1 }); return true; } }, move('joris-pattens', -.14, {}),
+    { id: 'eighth-pair', box: [1.4, 2.36, 2.8, .5], art(g, p, s) { if (!s.gone) put(g, 'eighth', p, px(404), (657 - 496) / 207, 0, s, { turn: s.crooked ? .14 : 0 }); if (s.on) { const [x, y] = p(px(508), (657 - 476) / 207, 0); letter(g, 'NOT', x + 4, y - 3, S(p) * .062, { font: 'IM Fell DW Pica' }); letter(g, 'FOR SALE', x + 1, y + S(p) * .055, S(p) * .058, { font: 'IM Fell DW Pica' }); } return true; } },
+    { id: 'green-kneeler', box: [5.46, 1.65, 6.05, .95], art(g, p, s) { if (!s.gone) put(g, s.bare ? 'kneeler-bare' : 'kneeler', p, px(1218), (657 - 382) / 207, 0, s, { turn: s.crooked ? .1 : 0 }); return true; } },
+    { id: 'nail-pair', box: [3.76, 2.02, 4.32, 1.15], art(g, p, s) { if (!s.gone) put(g, 'nail-pair', p, px(870), (657 - 252) / 207, 0, s); return true; } },
+    { id: 'stove', box: [4.66, 2.86, 5.56, -.14], draw() {} }, { id: 'eight-lasts', box: [4.3, 2.1, 6.2, 1.6], art(g, p, s) { if (!s.gone) put(g, 'lasts', p, px(1177), (657 - 262) / 207, 0, s, { i: 5, turn: s.crooked ? .14 : 0 }); return true; } },
+    move('programme-stuffing', -2.2, { front: .8 }), { id: 'bench', front: .72, box: [2.4, 1.2, 4.8, -.3], art: (g, p, s) => put(g, 'bench', p, 0, 0, 0, s) }, move('rehearsal-tape', -2.4)],
+  hang: [120, 243, 364, 487, 609, 736, 855, 979, 1103, 1224].map((u, i) => ({ x: px(u), y: 2.67, len: .3, a: 0, v: 0, seed: 200 + i * 9 })) };
+for (const T of genShop.things) T.draw ||= T.art;
+
+// The shop as a room seen from the stalls. ?art=box. One picture in one-point perspective; people walk across the front of it, so they stay side-on and true.
+// Across the picture a metre is 181 pixels at the depth where she walks (z 1.35). The foot of a wall or a leg falls within ten pixels of where the flat shift puts it, so only size needs the depth.
+// box: where the lines run to, how much further off the back wall is than the front of the floor, how deep the floor is in z, and the depth the scale is true at.
+const u = q => (q - 53) / 181, v = q => (570 - q) / 181;
+const big = (g, id, p, X, Y, s, o) => put(g, id, p, (X - 79) / 269.4, (848 - Y) / 269.4, 0, s, { on: true, ...o });
+export const boxShop = { ...shop, width: 6.84, floor: .72, edge: null, box: [u(672), 1.527, 2, 1.35], stays: true, shade: .42, look: { ink: '#3a2c22', light: '#fbe6c0', much: .6 }, z: [1.15, 1.7], start: { x: .8, z: 1.4 }, bounds: [.5, 6.45], way: [3.7, 1.4, .2], light: [5.2, 1.2, .3], bout: { x: 1.5, z: 1.35, step: .4 }, home: { x: 3.85, z: .3 }, hang: [],
+  at: { back: 2.2, gate: 1.9, left: 3.05, begin: 2.5, past: 3.7, end: [4.86, 4.9], out: 5.2, near: [2.6, 2.5], door: 1.0, pair: [2.1, 2.25], hands: .8 },
+  zones: [['joris-pattens', 1.05, .25], ['eighth-pair', 2.3, .3], ['bench', 3.7, .6], ['eight-lasts', 4.5, .3], ['stove', 5.1, .3], ['soles', 3.2, .3]],
+  spots: { ...shop.spots, 'shop-door': spot('shop-door', .7, [.5, 1.2, .6], [.65, 1.05, 1.1]), boathook: spot('boathook', 1.6, [1.36, 1.1, .3], [1.38, 1.3, 1.0]), 'joris-pattens': spot('joris-pattens', 1.2, [1.05, .1, 1.5], [1.1, .25, 1.5]), 'eighth-pair': spot('eighth-pair', 2.15, [2.35, .7, .3], [2.35, .95, 1.0]),
+    ambrose: spot('ambrose', 3.3, [3.85, 1.4, .3]), 'nail-pair': spot('nail-pair', 4.75, [4.7, .8, .1], [4.7, 1.0, 1.0]), 'rehearsal-tape': spot('rehearsal-tape', 3.6, [3.4, .6, .3], [3.45, .85, 1.1]), 'programme-stuffing': spot('programme-stuffing', 2.75, [2.62, .1, .8], [2.66, .4, 1.1]), boots: spot('boots', 2.75, [2.62, .1, .8], [2.66, .4, 1.1]),
+    'eight-lasts': spot('eight-lasts', 4.5, [4.57, 1.5, .1], [4.6, 1.75, 1.0]), stove: spot('stove', 5.05, [5.2, .6, .6], [5.2, .9, 1.0]), 'green-kneeler': spot('green-kneeler', 6.1, [6.26, .5, .3], [6.26, .75, 1.1]), 'kettle-curtain': spot('kettle-curtain', 5.2, [5.2, .9, .6], [5.2, 1.0, 1.0]), calendar: spot('calendar', 1.75, [1.62, 1.1, .1], [1.64, 1.25, 1.0]) },
+  // numbers below are pixels of the full-size picture (2000 wide)
+  things: [{ id: 'boathook', box: [1.2, 1.5, 1.55, .35], art(g, p, s) { if (!s.gone) big(g, 'pole', p, 442, 480, s, { turn: s.crooked ? .05 : 0 }); return true; } },
+    { id: 'joris-pattens', box: [.65, -.2, 1.4, -.6], art: (g, p, s) => big(g, 'joris', p, 356, 990, s) },
+    { id: 'eighth-pair', box: [2.0, .8, 3.1, .4], art(g, p, s) { if (!s.gone) big(g, 'eighth', p, 712, 690, s, { turn: s.crooked ? .14 : 0 }); big(g, 'not-for-sale', p, 838, 692, s, { k: .7 }); return true; } }, { id: 'programme-stuffing', box: [2.35, .2, 2.95, -.25], art: (g, p, s) => big(g, s.gone ? 'boots-gone' : 'boots', p, 726, 905, s) },
+    { id: 'green-kneeler', box: [6.0, .85, 6.55, .2], art(g, p, s) { if (!s.gone) big(g, s.bare ? 'kneeler-bare' : 'kneeler', p, 1765, 645, s, { turn: s.crooked ? .1 : 0 }); return true; } },
+    { id: 'nail-pair', box: [4.5, .95, 4.85, .55], art(g, p, s) { if (!s.gone) big(g, 'nail-pair', p, 1342, 612, s); return true; } },
+    { id: 'eight-lasts', box: [3.75, 1.6, 5.1, 1.35], art(g, p, s) { if (!s.gone) big(g, 'lasts', p, 1308, 478, s, { turn: s.crooked ? .14 : 0 }); return true; } },
+    { id: 'stove', front: .6, box: [4.85, 1.95, 5.55, -.2], art: (g, p, s) => big(g, 'stove', p, 79, 848, s) }, { id: 'bench', front: 1.0, box: [2.6, 1.0, 5.0, -.35], art: (g, p, s) => big(g, 'bench', p, 1113, 926, s, { k: 1.15 }) }, { id: 'calendar', box: [1.45, 1.36, 1.78, .85], draw() {} }] };
+for (const T of boxShop.things) T.draw ||= T.art;
+
+// the quay, ?art=box: six steps in profile at the left, the harbour road to the right. The picture has nothing to the left of the bottom step, so they arrive on it, and no way for the water to rise
+const Q = { x: 8.51, w: .335, h: .139, n: 6 };
+export const quay = { ...street, art: 'quay', sheet: 'quay', paper: '#c2a27a', width: 20.5, still: true, shade: .34, look: { ink: '#352d28', light: '#e6dccb', much: .7 }, patchA: .55, begin: [8.8, 9.7], start: { x: 8.8, z: 1.1 }, bounds: [8.45, 19.8], top: Q.n * Q.h, wet: () => false, things: street.things.filter(T => T.id !== 'pattens-row'), spots: { ...street.spots, 'pattens-row': { ...street.spots['pattens-row'], x: 11.5, look: [10.9, 1, .1] } }, ground: x => x < Q.x ? 0 : Math.min(Q.n, Math.floor((x - Q.x) / Q.w) + 1) * Q.h };

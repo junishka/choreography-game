@@ -12,12 +12,12 @@ let ready = false; export const prepare = m => { if (!ready) { prepareClip(m); r
 export class Drawn {
   constructor(id, person) { this.id = id; this.person = person; const c = this.c = document.createElement('canvas'); c.width = c.height = 8; try { this.R = createRenderer(c, { transparent: true }); } catch (e) { console.info('no drawn figure here:', e.message); } }
   ground(hex) { if (this.hex !== hex) { this.hex = hex; this.R?.setStage({ transparent: true, ground: hex, lines: [], shadow: false }); } }
-  // pose: joints in millimetres in the scene. at: { x, y, z } her spot. o: { time, paint, memory, doubt, alpha, line }
+  // pose: joints in millimetres in the scene. at: { x, y, z } her spot. o: { time, paint, memory, doubt, alpha, line, outfit, quick } (quick: feet are crossing, take the pose twice as often, with the same hand)
   draw(g, V, pose, at, o) {
     if (!this.R) return false; const n = pose.length, q = this.q?.length === n ? this.q : (this.q = new Float32Array(n)); for (let i = 0; i < n; i += 3) { q[i] = pose[i] / 1000 - at.x; q[i + 1] = pose[i + 1] / 1000 - at.y; q[i + 2] = pose[i + 2] / 1000 - at.z; }
     const S = V.S, px = Math.min(1500, Math.round(S * TUNE.zoom * HIGH * Math.max(1.6, Math.min(2, devicePixelRatio || 1)) * effort.k / 16) * 16), w = Math.round(px * WIDE / HIGH / 16) * 16; this.R.resize(w, px);
-    const f = { id: this.id, pose: { q: q.slice() }, person: this.person, look: TUNE.look, memory: o.memory || 0, paint: clamp(o.paint ?? 0), alpha: o.alpha ?? 1, take: o.take }; if (o.doubt) f.doubt = o.doubt; if (o.line) Object.assign(f, { style: 'line', bare: true, weight: o.line });
-    try { this.R.render({ time: o.time, camera: { ...place({ x: .5, y: FOOT, height: 1.68 / HIGH }, [0, 0, 0], w / px), aspect: w / px }, stepped: TUNE.stepped, figures: [f] }); } catch (e) { console.warn('figure:', e.message); this.R = null; return false; }
+    const f = { id: this.id, pose: { q: q.slice() }, person: this.person, look: TUNE.look, memory: o.memory || 0, paint: clamp(o.paint ?? 0), alpha: o.alpha ?? 1, take: o.take, outfit: o.outfit }; if (o.doubt) f.doubt = o.doubt; if (o.line) Object.assign(f, { style: 'line', bare: true, weight: o.line });
+    try { this.R.render({ time: o.time, camera: { ...place({ x: .5, y: FOOT, height: 1.68 / HIGH }, [0, 0, 0], w / px), aspect: w / px }, stepped: TUNE.stepped, ...(o.quick && effort.k > .9 && { cadence: 25, marks: 12.5 }), figures: [f] }); } catch (e) { console.warn('figure:', e.message); this.R = null; return false; }
     g.drawImage(this.c, V.x(at.x) - WIDE * S / 2, V.y(at.y, at.z) - HIGH * S * FOOT, WIDE * S, HIGH * S); return true;
   }
 }

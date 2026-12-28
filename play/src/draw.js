@@ -45,8 +45,8 @@ let tooth; export function grain(g, amount = 1, ox = 0, oy = 0) { // the paper s
     const at = (x, y) => f[((y + n) % n) * n + (x + n) % n]; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const v = (at(x, y) * 2 + at(x + 1, y) + at(x, y + 1) + at(x - 1, y) + at(x, y - 1)) / 6; d.data[(y * n + x) * 4 + 3] = clamp((v - .6) * 6) * 225; } t.putImageData(d, 0, 0); }
   const w = g.canvas.width, h = g.canvas.height; g.save(); g.setTransform(1, 0, 0, 1, -ox, -oy); g.globalCompositeOperation = 'destination-out'; g.globalAlpha = amount; g.fillStyle = g.createPattern(tooth, 'repeat'); g.fillRect(ox, oy, w, h); g.restore();
 }
-export function paper(c, color, seed = 3) { // sugar paper: one colour, with its fibres
+export function paper(c, color, seed = 3, many = 1) { // sugar paper: one colour, with its fibres
   const g = c.getContext('2d'), w = c.width, h = c.height, r = rng(seed); g.fillStyle = color; g.fillRect(0, 0, w, h); g.lineCap = 'round';
-  for (let i = 0; i < Math.min(12000, w * h / 700); i++) { const x = r() * w, y = r() * h, l = 3 + r() * 15, t = r() * 6.3; g.strokeStyle = r() < .6 ? `rgba(50,30,12,${.04 + r() * .1})` : `rgba(255,248,228,${.04 + r() * .12})`; g.lineWidth = .6 + r(); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(t) * l * .5 + r() * 4, y + Math.sin(t) * l * .5, x + Math.cos(t) * l, y + Math.sin(t) * l); g.stroke(); }
+  for (let i = 0; i < Math.min(12000, w * h / 700) * many; i++) { const x = r() * w, y = r() * h, l = 3 + r() * 15, t = r() * 6.3; g.strokeStyle = r() < .6 ? `rgba(50,30,12,${.04 + r() * .1})` : `rgba(255,248,228,${.04 + r() * .12})`; g.lineWidth = .6 + r(); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(t) * l * .5 + r() * 4, y + Math.sin(t) * l * .5, x + Math.cos(t) * l, y + Math.sin(t) * l); g.stroke(); }
 }
 export function letter(g, text, x, y, size, o = {}) { g.save(); g.translate(x, y); g.rotate(o.tilt ?? -.02); g.font = `${size}px '${o.font || 'Covered By Your Grace'}'`; g.textAlign = o.align || 'left'; g.textBaseline = o.base || 'alphabetic'; g.fillStyle = rgba(o.color || PENCIL, o.a ?? .9); g.fillText(text, 0, 0); g.restore(); }

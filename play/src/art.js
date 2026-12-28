@@ -1,0 +1,24 @@
+// The drawings, and whatever has been put in their place. Entries come from play/art/art.json; a name that is missing keeps its stand-in.
+//   name-line + name-colour   one of ours: an outline, and the colour that goes with it, in register
+//   name                      a real thing, cut out: used instead of both. One cell of a strip can be given as name-1, name-2 (the hanging pairs, the pattens, the lasts)
+//   gen/name                  another set of drawings, played with ?art=gen. It stands in for name and leaves the first set as it was
+//   anything with "set"       pasted on to the wall of that place. "at": [x, y, z] in metres
+// Size: "px" to the metre, or "w", how many metres wide the picture is. "x", "y": metres from its left and top edge to the point it stands on or hangs by; left out, the middle of its foot.
+// A cut-out is a piece of paper and is treated as one: a thin hard shadow of its own edge ("shade": false to leave it out), and "tape": "top", "foot" or "pin".
+import { canvas } from './draw.js';
+export const ART = {}; let cache = new Map();
+export const ok = id => !!ART[id]?.ready;
+export const which = new URLSearchParams(location.search).get('art') || '';
+export function loadArt(all, changed) { let left = 0; const list = {}; for (const k in all) if (!k.includes('/')) list[k] = all[k]; for (const w of which.split(/[+ ]/)) for (const k in all) if (w && k.startsWith(w + '/')) { const mine = w + '/'; const id = k.slice(mine.length); if (!/-(line|colour|ground)$/.test(id)) { delete list[id + '-line']; delete list[id + '-colour']; } list[id] = all[k]; }
+  for (const [id, a] of Object.entries(list)) { left++; const img = new Image(), A = ART[id] = { n: 1, rows: 1, height: 1.9, foot: .96, ...a, img }, end = () => { if (--left === 0) { cache = new Map(); changed(); } }; img.onload = () => { A.ready = true; end(); }; img.onerror = end; img.src = a.src; } return ART; }
+function cut(id, i, row, k, dark) { // one cell at the size it is wanted, kept
+  const A = ART[id], key = [id, i, row, k.toFixed(3), dark].join(), had = cache.get(key); if (had) return had; const w = A.img.width / A.n, h = A.img.height / A.rows, c = canvas(Math.max(1, w * k), Math.max(1, h * k)), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(A.img, i * w, row * h, w, h, 0, 0, c.width, c.height); if (dark) { g.globalCompositeOperation = 'source-in'; g.fillStyle = '#1d1611'; g.fillRect(0, 0, c.width, c.height); } if (cache.size > 300) cache.clear(); cache.set(key, c); return c; }
+function lay(g, id, x, y, S, o) { const A = ART[id], cw = A.img.width / A.n, ch = A.img.height / A.rows, px = A.w ? cw / A.w : A.px || 300, i = (o.i || 0) % A.n, row = (o.row || 0) % A.rows, m = g.getTransform(), k = S / px * Math.min(3, Math.ceil(Math.hypot(m.a, m.b) * 2 - .01) / 2), w = cw / px * S, h = ch / px * S, ax = (A.x ?? cw / px / 2) * S, ay = (A.y ?? ch / px) * S;
+  g.save(); g.translate(x, y); g.rotate((o.turn || 0) + (A.turn || 0) * Math.PI / 180); if (o.flip) g.scale(-1, 1); if (o.shade) { const a = g.globalAlpha; g.globalAlpha = a * .3; g.drawImage(cut(id, i, row, k, 1), -ax + S * .009, -ay + S * .013, w, h); g.globalAlpha = a; } g.drawImage(cut(id, i, row, k), -ax, -ay, w, h); if (A.tape) tape(g, w / 2 - ax, A.tape === 'foot' ? h - ay : -ay + h * .02, S, A.tape === 'pin'); g.restore(); }
+function tape(g, x, y, S, pin) { g.fillStyle = pin ? '#2b231d' : 'rgba(220,207,159,.86)'; g.beginPath(); if (pin) g.arc(x, y + S * .02, S * .011, 0, 7); else { const w = S * .1, h = S * .034; for (const [a, b] of [[-1, -1], [.96, -1.2], [1.04, -.3], [.94, .2], [1.02, 1], [-.97, 1.1], [-1.05, .1]]) g.lineTo(x + a * w, y + b * h); } g.fill(); }
+// a piece with its origin at x, y. S: pixels to the metre. on: with its colour. Says whether there was one to draw
+export function piece(g, id, x, y, S, o = {}) { const one = o.i != null && ok(id + '-' + (o.i + 1)) ? id + '-' + (o.i + 1) : ok(id) ? id : null; if (one) { lay(g, one, x, y, S, { ...o, row: 0, flip: !!o.row, shade: ART[one].shade !== false }); return true; }
+  const c = ok(id + '-colour'), l = ok(id + '-line'); if (c && o.on !== false) lay(g, id + '-colour', x, y, S, o); if (l) lay(g, id + '-line', x, y, S, o); return c || l; }
+// a whole sheet, laid where it says it starts. Without x0 and top it is the old size: from 0, 3.4 m up, as wide as the shop
+export function sheet(g, id, p, S) { const A = ART[id]; if (!A?.ready) return false; const [x, y] = p(A.x0 ?? 0, A.top ?? 3.4, 0), k = S / (A.px || 300); g.imageSmoothingQuality = 'high'; g.drawImage(A.img, x, y, A.img.width * k, A.img.height * k); return true; }
+export function pasted(g, set, p, S) { for (const [id, A] of Object.entries(ART)) if (A.set === set && A.ready) lay(g, id, ...p(...[0, 1, 0].map((v, i) => A.at?.[i] ?? v)), S, { shade: A.shade !== false }); }

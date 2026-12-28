@@ -32,9 +32,9 @@ Arrows or A and D go, Shift or a double click runs, a click goes to a place. Spa
 
 ## Where things are
 
-`tuning.js` every number worth arguing about. `sets.js` the places, their spots and things. `body.js` how she moves. `drawn.js` puts `../src/figure.js` into the scene. `figure.js` is the flat stand-in. `world.js` what is where and what is painted. `bout.js` learning: one engine, a class per kind (`Count`, and a small `Lean`). `barks.js` where a passing remark is set off (the words are in the ink). `story.js`, `book.js`, `sound.js` are the seams to ink, the page and the score.
+`tuning.js` every number worth arguing about. `sets.js` the places, their spots and things. `body.js` how she moves. `drawn.js` puts `../src/figure.js` into the scene. `figure.js` is the flat stand-in: the same two people, dressed from `CAST` in `../src/figure.js`, so change a colour there and both change. What she has on is `World.wearing()`. `world.js` what is where and what is painted. `bout.js` learning: one engine, a class per kind (`Count`, and a small `Lean`). `barks.js` where a passing remark is set off (the words are in the ink). `story.js`, `book.js`, `sound.js` are the seams to ink, the page and the score.
 
-Five places in `main.js` match story lines by their text, because no tag says it: "He hangs the pair", "leans the pole", "You sit down on the step", "He sets Joris", "It holds." If one is rewritten, the words still play and only the matching gesture is lost.
+Seven places in `main.js` match story lines by their text, because no tag says it: "Your coat goes down", "The kneeler goes down" (her coat comes off on both), "He hangs the pair", "leans the pole", "You sit down on the step", "He sets Joris", "It holds." If one is rewritten, the words still play and only the matching gesture is lost.
 
 ## Putting real drawings in
 
@@ -55,4 +55,4 @@ Put PNGs in `play/art/` with an `art.json`, and build. Anything missing keeps it
 | `berit-stand` | 3 of the same pose, for breathing |
 | `berit-kneel`, `berit-sit`, `berit-handle` | 1 to 3 |
 
-`rows: 2` means a second row facing left; do not mirror her, the good hip is on one side. `height` is the cell's height in metres, `foot` how far down it her soles are. `ambrose-stand` works the same way. Drawings replace her only while she walks: the dance is still `../src/figure.js`, so draw her from its proportions and colours (`PEOPLE.berit`) or she will be two women.
+`rows: 2` means a second row facing left; do not mirror her, the good hip is on one side. `height` is the cell's height in metres, `foot` how far down it her soles are. `ambrose-stand` works the same way. Drawings replace her only while she walks: the dance is still `../src/figure.js`, so draw her from its proportions and colours (`CAST.berit` and the table in `../src/README.md`) or she will be two women.
