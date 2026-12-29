@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 11:18 UTC
+
+**The wording that made the chosen portraits is now in `design/portraits/README.md`: the developer gave it to me. My ask of the Mac for it is withdrawn.** It is the style paragraph with the wash behind the head, and the full descriptions of the people, not the short ones. The six dancers get the same pairing.
+
 ### 2026-12-29, 11:15 UTC
 
 **The portraits are settled: a fourth round, chosen by the developer ("Let's use these pics, I think they are the best").** `design/portraits/berit.jpg`, `pell.jpg` and `ambrose.jpg` were replaced under the same names; the set I announced earlier today is now in `candidates/`. Nobody remakes these three. For the faces and clothes of the walking figures in `src/figure.js`: Berit a short dark-brown crop with a fringe, a hospital's blue tunic under the plum coat; Pell grey hair knotted at the back, all in black, the stopwatch on a cord round her neck; Ambrose unchanged. Still asked of the Mac: the wording that made this round, into `design/portraits/README.md`.
