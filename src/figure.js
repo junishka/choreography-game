@@ -61,6 +61,7 @@ guide: String.raw`uniform float uZ; uniform vec4 uWear; // sleeve, trouser leg (
  uniform vec4 uFringe; // a fringe: how high it lies on the brow in the middle, how much higher towards her left ; the height below which an ear shows ; how much higher the hair stops in front of the ear than behind it
  uniform float uTemple; // how far round the side of the head the bare brow goes: 1 leaves hair from the corner of the eye to the ear, and from the side that hides the face
  uniform vec2 uOpen; // the coat open at the throat: half its width at the collar, how far down it goes
+ uniform vec4 uNape; uniform float uFold; // her neck folded forward over her chest, as when she sits and folds over her feet. uNape: where cloth stops on the neck, a direction and a shift; upright it is the chest's own up, folded it goes round the neck. uFold: 0 upright, 1 folded; folded, what was the open throat of a coat is the back of her neck, and closed
  uniform vec4 uCoat,uDress; // coat: neckline, sleeve from, sleeve to, on ; dress: a shirt of its own, where it ends (above or below the hips), shoes, how deep the V of its neck is
 void main(){
  vec2 s=(uv*2.-1.)*vec2(uView.x,1.)*uCam.w; s.y+=uView.y; vec3 ro=uCam.xyz, rd=vec3(s,-1.); float rl=length(rd),t0=1e3,t1=0.;
@@ -82,11 +83,11 @@ void main(){
     float fc=step(length(ov),1.02)*step(.012,z)*step(y,uFringe.x+uFringe.y*x);fc=max(fc,step(y-.35*min(z,0.)-uFringe.w*smoothstep(-.025,.03,z),-.037));fc=max(fc,step(6.5,LR[i].z)*step(y,uFringe.z));fc*=1.-uWear.w*step(y+.10*abs(x),-.034)*step(-.030,z)*step(LR[i].z,6.5)*(1.-step(length(vec2(x/.022,(y+.053)/.0065)),1.));wH+=w*(1.-fc);wS+=w*fc;}
   else if(m==1){vec3 q=p-cP;float qx=dot(q,cL),qy=dot(q,cU),qz=dot(q,cF);
     float line=qz<-.01?-.175+.10*smoothstep(.02,.10,abs(qx))+.35*max(abs(qx)-.09,0.):-.055+.55*max(abs(qx)-.055,0.);
-    if(uWear.x>.02)line=.12-uDress.w*smoothstep(.0,.04,qz)*max(0.,1.-abs(qx)/.075);
+    if(uWear.x>.02)line=.12+.1*uFold-uDress.w*smoothstep(.0,.04,qz)*max(0.,1.-abs(qx)/.075)*(1.-uFold*smoothstep(.03,.06,qy));
     if(uWear.x<=.02)line=min(line,-.03-3.*max(abs(qx)-.10,0.));
-    float op=qz>.0?uOpen.y*max(0.,1.-abs(qx)/uOpen.x):0.; float c=step(qy,line);if(uWear.x<=.02)c=max(c,step(abs(abs(qx)-.082+(qz<0.?.18*(qy+.02):0.)),.0095)*step(qy,.2));c=max(c,step(13.5,LR[i].z)*(uCoat.w>.5&&op>=.19?0.:1.)); if(uCoat.w>.5&&(LR[i].z>13.5?op<.19:qy<uCoat.x-op)){c=1.;wG.y+=w;} else wG.x+=w*c*uDress.x*step(uDress.y,dot(p-pP,cross(pF,pL))); wC+=w*c;wS+=w*(1.-c);}
-  else{int g=int(SR[i].w),k=i-GR[g].x; float c=0.; if(g==0&&uWear.x>.8){c=step(dot(p-cP,cU),.082);wG.x+=w*c*uDress.x;} // a plain round neck
-   if(g==0&&uDress.w>0.&&uWear.x<=.8){c=step(dot(p-cP,cU),.078)*step(dot(p-cP,cF),.004);wG.x+=w*c*uDress.x;} // a V in front: the cloth still goes round the back of the neck
+    float op=qz>.0?uOpen.y*max(0.,1.-abs(qx)/uOpen.x)*(1.-uFold*smoothstep(.03,.06,qy)):0.; float c=step(qy,line);if(uWear.x<=.02)c=max(c,step(abs(abs(qx)-.082+(qz<0.?.18*(qy+.02):0.)),.0095)*step(qy,.2));c=max(c,step(13.5,LR[i].z)*(uCoat.w>.5&&op>=.19?0.:1.)); if(uCoat.w>.5&&(LR[i].z>13.5?op<.19:qy<uCoat.x+.1*uFold-op)){c=1.;wG.y+=w;} else wG.x+=w*c*uDress.x*step(uDress.y,dot(p-pP,cross(pF,pL))); wC+=w*c;wS+=w*(1.-c);}
+  else{int g=int(SR[i].w),k=i-GR[g].x; float c=0.; if(g==0&&uWear.x>.8){c=step(dot(p-cP,uNape.xyz)+uNape.w,.082);wG.x+=w*c*uDress.x;} // a plain round neck
+   if(g==0&&uDress.w>0.&&uWear.x<=.8){c=step(dot(p-cP,uNape.xyz)+uNape.w,.078)*step(dot(p-cP,cF),.004);wG.x+=w*c*uDress.x;} // a V in front: the cloth still goes round the back of the neck
    if(LR[i].z<9.5||LR[i].z>11.5){ // cloth to the length it is worn
     if(g==2||g==4){int u=GR[g].x+(k<5?1:5);c=step((dot(p-A[u].xyz,B[u].xyz)*B[u].w+(k<5?0.:1.))*.5,uWear.x-.001)*step(.01,uWear.x);wG.x+=w*c*uDress.x; float t=(dot(p-A[u].xyz,B[u].xyz)*B[u].w+(k<5?0.:1.))*.5; if(uCoat.w>.5&&t>=uCoat.y-(uCoat.y<.01?1.:0.)&&t<uCoat.z){wG.x-=w*c*uDress.x;c=1.;wG.y+=w;}}
     else if(g>5&&k<10){int u=GR[g].x+(k<3?0:3);c=step((dot(p-A[u].xyz,B[u].xyz)*B[u].w+(k<3?0.:1.))*.5,uWear.y);if(uDress.y<0.&&k<3&&uCoat.w<.5)wG.x+=w*c*uDress.x*step(dot(p-A[u].xyz,B[u].xyz)*B[u].w,-uDress.y*2.2);}} // a tunic's hem lies on the thigh and goes with it: seated, it is still a hand's breadth from the hip
@@ -376,6 +377,7 @@ const MAXP=136; let np=0;
 const uA=new Float32Array(MAXP*4),uB=new Float32Array(MAXP*4),uC=new Float32Array(MAXP*4),uD=new Float32Array(MAXP*4),uS=new Float32Array(MAXP*4),uSR=new Float32Array(MAXP*4),uL=new Float32Array(MAXP*4),uLR=new Float32Array(MAXP*4);
 const TORSO=0,HEAD=1,NG=8,uJN=new Float32Array(NG*4),uGV=new Float32Array(NG*4),uGL=new Float32Array(NG*4),GR=[]; // groups: torso, head, arm, hand, arm, hand, leg, leg
 const head={},chest={},hips={};
+const NAPE=[52,62,.03,.15,.030,.020]; // a neck folded forward over the chest: the lean in degrees at which the mend starts and at which it is whole ; how far in front of the middle of her chest the skin of her nape starts ; how far along the neck a collar reaches ; how far the base of the neck goes down into her shoulders and forward
 // A: a.xyz,r1  B: (b-a).xyz,1/len2  C: which way its front (or palm, or instep) faces, flattening-1  D: blend k, bulge, bulge centre, r2
 // S: projected segment  SR: screen radius, depth range, group  L: segment seen from the lamp  LR: r1,r2,region,material(+8 if a small detail)
 const SKIN=0,BODICE=1,HAIR=2,THIGH=3, R_ARM=2,R_PALM=3,R_FINGER=4,R_TIP=5,R_HEAD=6,R_EAR=7,R_THIGH=8,R_SHIN=9,R_FOOT=10,R_TOE=11,R_BONE=12,R_TORSO=13,R_COLLAR=14;
@@ -439,8 +441,10 @@ function buildBody(q){np=0;const g=n=>{const i=J[n]*3;return[q[i],q[i+1],q[i+2]]
     addPrim(T,B,c(s*.016,-.012,.053),add(add(tip,cU,.013),cF,.026),.0085,.0085,.013,cF,Tm);               // collarbone
     addPrim(T,B,add(mix3(ch,S,.48),cF,-.066).map((v,i)=>v-cU[i]*.030),c(s*.060,-.150,-.078),.030,.014,.022,cF,{s:1.5,region:R_TORSO,minor:1});} // shoulder blade
   const hF=nrm(sub(g('nose'),hd)),hU=twist(CROWN,hF),hL=cross(hU,hF),h=(x,y,z)=>at(hd,hL,hU,hF,x,y,z);
-  addPrim(T,SKIN,nb,at(nk,hL,hU,hF,0,.012,-.004),.048,.043,.05,cF,{region:R_TORSO});
-  {const cc=ON.coat>0&&off_<.06,sc=WHO.wear[0]>0&&!WHO.tunic,k=cc||sc;addPrim(T,k?B:SKIN,k?c(0,.030,-.012):nb,k?mix3(c(0,.052+.022*cw,-.004),nk,.35):nb,k?(cc?.061:.056):.004,k?(cc?.063:.054):.004,k?.012:.002,cF,k?{region:R_COLLAR,s:1.04}:{region:R_COLLAR,minor:1});}
+  const ne=at(nk,hL,hU,hF,0,.012,-.004),nd=nrm(sub(ne,nb)),fold=sstep(NAPE[0],NAPE[1],Math.atan2(dot(nd,cF),dot(nd,cU))*180/Math.PI),fa=fold*Math.PI/2,nf=mix3(nb,c(0,.040-NAPE[4],-.018+NAPE[5]),fold); // how far her neck is folded forward over her chest: nothing below 50 degrees, and she stands at 22. Folded, the neck comes out of the front of her shoulders, not the top
+  chest.N=[...add(mul(cU,Math.cos(fa)),cF,Math.sin(fa)),.082*(1-Math.cos(fa))-NAPE[2]*Math.sin(fa)];chest.fold=fold;
+  addPrim(T,SKIN,nf,ne,.048,.043,.05,cF,{region:R_TORSO});
+  {const cc=ON.coat>0&&off_<.06,sc=WHO.wear[0]>0&&!WHO.tunic,k=cc||sc;addPrim(T,k?B:SKIN,k?mix3(c(0,.030,-.012),nf,fold):nb,k?mix3(mix3(c(0,.052+.022*cw,-.004),nk,.35),mix3(nf,ne,NAPE[3]),fold):nb,k?(cc?.061:.056):.004,k?(cc?.063:.054):.004,k?.012:.002,cF,k?{region:R_COLLAR,s:1.04}:{region:R_COLLAR,minor:1});}
   for(const s of[1,-1])addPrim(T,SKIN,h(s*.056,-.030,-.018),c(s*.012,.004,.050),.0100,.0075,.016,cF,Tm);     // the two cords of the neck
   close();
   Object.assign(head,{P:hd,L:hL,U:hU,F:hF}); const HR=s=>({s,region:R_HEAD});
@@ -786,7 +790,7 @@ const FRr=[.10,.09,.05,.05,.07,.09,.045,.035,.03,.045,.035,.03,.07,.05,.04,.07,.
 const swap=s=>{T.g=s.g;T.m=s.m;T.px=s.px;[RX,RY,RW,RH]=s.r;};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function sit(pose,who,set,on,mem){const t0=now();WHO=who;ON=on;ROLL=pose.roll;FING=pose.fingers;V2=pose.q.length>=96;buildBody(pose.q);packBody();CLOTH=hang(mem);gl.bindBuffer(gl.UNIFORM_BUFFER,ubo);gl.bindBufferBase(gl.UNIFORM_BUFFER,0,ubo);gl.bufferSubData(gl.UNIFORM_BUFFER,0,BODY);const zr=cam.z-hips.P[2];
-  gl.disable(gl.BLEND);use(D.guide,{uGV,uGL,JN:uJN,uCam:[cam.x,cam.y,cam.z,cam.tan],uView:[cam.aspect,cam.shift,0,0],uH:GH,uKey:KEY,uKX:KX,uKY:KY,hP:head.P,hL:head.L,hU:head.U,hF:head.F,cP:chest.P,cL:chest.L,cU:chest.U,cF:chest.F,pP:hips.P,pL:hips.L,pF:hips.F,uZ:zr,uWear:[...who.wear,who.beard?1:0],uFringe:who.fringe??[1,0,1,0],uTemple:who.temple??1,...cover()});gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.ALWAYS);draw(set.g);if(CLOTH)drape(set.g,zr);gl.disable(gl.DEPTH_TEST);
+  gl.disable(gl.BLEND);use(D.guide,{uGV,uGL,JN:uJN,uCam:[cam.x,cam.y,cam.z,cam.tan],uView:[cam.aspect,cam.shift,0,0],uH:GH,uKey:KEY,uKX:KX,uKY:KY,hP:head.P,hL:head.L,hU:head.U,hF:head.F,cP:chest.P,cL:chest.L,cU:chest.U,cF:chest.F,uNape:chest.N,uFold:chest.fold,pP:hips.P,pL:hips.L,pF:hips.F,uZ:zr,uWear:[...who.wear,who.beard?1:0],uFringe:who.fringe??[1,0,1,0],uTemple:who.temple??1,...cover()});gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.ALWAYS);draw(set.g);if(CLOTH)drape(set.g,zr);gl.disable(gl.DEPTH_TEST);
   gl.bindFramebuffer(gl.FRAMEBUFFER,set.g.fb);gl.readBuffer(gl.COLOR_ATTACHMENT0);
   // the shader leaves everything outside the groups' boxes bare, and what hangs is a mesh whose corners are known, so that rectangle (and two pixels round it) is all there is to read back
   let x0=9,x1=-9,y0=9,y1=-9;for(let g=0;g<NG;g++){x0=Math.min(x0,uGV[g*4]-uGV[g*4+2]);x1=Math.max(x1,uGV[g*4]+uGV[g*4+2]);y0=Math.min(y0,uGV[g*4+1]-uGV[g*4+3]);y1=Math.max(y1,uGV[g*4+1]+uGV[g*4+3]);}if(CLOTH)for(const row of CLOTH.Q)for(const p of row){const z=cam.z-p[2];if(z>1e-3){const x=(p[0]-cam.x)/z,y=(p[1]-cam.y)/z;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}}
