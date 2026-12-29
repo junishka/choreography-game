@@ -21,6 +21,10 @@ No server is needed, and nothing is fetched at run time.
 
 Arrows or A and D go, and Shift runs. She goes only while a direction is held: nothing walks her anywhere, not a click, a number key, Tab, or the start of a dance. The exceptions are the last half step that stands her squarely at a thing she has just been told to touch, at the tape of a count or beside Ambrose for the lean, and what is watched and not played: the steps inside a dance, and a passage from one place to the next, where the picture holds and she is there. A held picture may also hide an action, and then she is where that action leaves her: beside the thing she lay down by, on her feet by her seat on the tram, and on the steps beside Ambrose once his coat, or the pad, is down, when his pair is set, when they sit, and wrist to wrist. Space touches; keeping it turns a thing over, or does what has to be held. In a dance, hold and let go. Down kept for half a second kneels, longer sits; tapped, Up and Down change depth. A click goes on with the text, and presses the thing she is standing at. M marks it, C is Pell's card, N hides or shows the count, L looks at something optional nearby, a number key takes an answer that has no place in the room, Esc stops.
 
+## Saving
+
+At every line, twice a second, and as the page goes. A save is the story as it was before the line on the page, and the place as it is now (`save()` in `src/main.js`, `src/saved.js`); opening it says that line again. So what a line does (`show()` in `main.js`) must come out the same done twice, and anything new that lasts belongs in `pack()` and `unpack()`. A count, the tram's fingers and the placing on the stage keep the rounds done (`kept()` and `take()` on each). The end is saved too, and opens on the closing card until she begins again. A save made with another version of the story is dropped, and the chapter begins.
+
 ## The counting rule
 
 - Hold: she starts on the next count (a press up to a quarter of a count late still catches the one just gone). A count is 0.8 s.

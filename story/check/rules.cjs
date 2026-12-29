@@ -9,9 +9,9 @@ try{const c=new Compiler(src,new CompilerOptions(F,[],false,(m,t)=>errs.push(t+'
 catch(e){console.log('COMPILE FAIL',e.message,errs);process.exit(1)}
 console.log('compile messages:',errs.length,errs);
 const LAST='EAR: One, two, three.';
-const NAMES=new Set(['Berit','Pell','Ambrose','Child','KNEE','SPINE','BREATH','HANDS','EAR']);
+const NAMES=new Set(['Berit','Pell','Ambrose','Child','Driver','KNEE','SPINE','BREATH','HANDS','EAR']);
 const TAG=/^(chapter: .+|scene: [a-z-]+|object: [a-z-]+|music: [a-z-]+|dance: [a-z-]+ memory=(0(\.\d+)?|1)( from=[\d.]+ to=[\d.]+)?( at=[a-z-]+)?|beat|learn: [a-z-]+ kind=(count|flock|lean|breathe|join|still|string|place|run)( writes=sure_[a-z_]+)?( most=0\.\d+)?( with=[a-z]+)?( at=[a-z-]+)?|try: [a-z-]+|pace: (walk|slow|wade|carry|still)|hold: [a-z-]+|move: [a-z]+ to=[a-z-]+|tide: (low|half|high|slack)|light: [a-z-]+|aim: .+|until: .+|way: .+|act: [a-z-]+|walk: \d+|auto)$/;
-const CTAG=/^(voice: (KNEE|SPINE|BREATH|HANDS)|decision|at: [a-z-]+|do: (touch|hold|carry|sit|kneel|lie|stand|hang)|near: [a-z-]+|away|learned)$/;
+const CTAG=/^(voice: (KNEE|SPINE|BREATH|HANDS)|decision|at: [a-z-]+|do: (touch|hold|carry|sit|kneel|lie|stand|hang)|near: [a-z-]+|away|say|learned)$/;
 const problems=new Map(),allLines=new Set(),allChoices=new Set(),tagsSeen=new Map();
 const prob=(k,p)=>{if(!problems.has(k))problems.set(k,p)};
 function walk(pick,roundtrip){

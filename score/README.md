@@ -164,7 +164,7 @@ In the game this is the line `const LED_BY = 'band'` near the top of `play/src/s
 
 In `'band'` the marimba has the figure, the first organ plays a chord where each group starts, the bass clarinet is under it and the clarinet has the tune. Each note was made by the sketch's own program at the length it is played. If the score needs a new note or length, run `tools/need.mjs` and then `samples/make-band.py`.
 
-Nobody has checked the material against existing music. The four-chord loop itself is common property.
+The material was checked against existing music on 29 December (`design/tune-check/`): the tune is in none of the open indexes of melodies searched, the low figure parts from its two nearest relations on the fourth note, and nothing needs changing. Music since about 1920 is in no open index, so for that the check rests on what the checker knows. The four-chord loop itself is common property.
 
 ## What comes round again
 
@@ -191,14 +191,15 @@ The tune is the same in all three, so only the ground under it tells which divis
 |---|---|
 | `createScore(options)` | `arrangement` (see above), `recordings` (as for `loadRecordings`, ready before the first key press), `volume`, `muted`, `voices`, `memory`, `memorySeconds`, `cues`, `visit`, `pauseWhenHidden` (default true), `onEnd(cueId)`, `onNote(note)`, `warn` |
 | `unlock()` | Creates or resumes audio. Call it in a click or key handler. Earlier calls are remembered. |
-| `cue(id, { from, now, eleven, tape, memory })` | Crossfades on the next "one" of a five, at most 2 s away. From silence it starts after half a second, with somebody breathing in, a stool or a switch. With `now` it starts at once, or on the next pulse. |
+| `cue(id, { from, now, eleven, tape, memory })` | Crossfades on the next "one" of a five, at most 2 s away. `laying-out-certain` and `-remade` wait for the end of the eleven if Laying Out is already playing (at most 8.8 s); `clock().started` is false until then. From silence it starts after half a second, with somebody breathing in, a stool or a switch. With `now` it starts at once, or on the next pulse. |
 | `setVoices(array)` | For each voice: `true` recovered or restored, `'remade'`, `false` absent, `'still'` left. |
 | `setMemory(0..1)` | 0 certain, 1 uncertain. |
 | `setTape(0..1 or null)` | Overrides every cue's tape. `null` gives it back. |
 | `setFocus(i or null)` | Brings one voice forward. |
 | `onPulse`, `onCount`, `clock`, `measure`, `lead`, `leadEnd` | See "The clock". |
+| `latency()` | Seconds between asking for a sound and hearing it. Ask for a sound that belongs on a beat at least this long before the beat, with `heardAt`. |
 | `pause()`, `resume()` | Finishes the round of five, lets the room go quiet, then stops. Resumes on the next one. |
-| `sound(kind, { surface, level, delay })` | One sound: `foot` (`lino`, `stone`, `boards`, `wet`), `patten`, `knuckle`, `chair`, `breath`, `switch`. |
+| `sound(kind, { surface, level, delay, heardAt })` | `heardAt` (on `performance.now()`) is when it should be heard; without it, as soon as possible, which is one output delay late against the picture and the music. One sound: `foot` (`lino`, `stone`, `boards`, `wet`), `patten`, `knuckle`, `chair`, `breath`, `switch`. |
 | `loadRecordings(map)` | See below. |
 | `silence(seconds)`, `setMuted(bool)`, `setVolume(0..1)`, `dispose()` | |
 | `getState()` | The clock's fields, `chord`, `singing` (the voice whose phrase of the tune this is, or `null`), plus each voice's state and sounding notes. |
@@ -294,6 +295,7 @@ In `preview/`, as the game plays them. BAND is the default, PIANO the other arra
 - `1-shop-tape-ruths-piano-both`: the cassette in the shop.
 - `2-learning-it-BAND`, `-PIANO`: the first count, from unsure to sure. The chords move to five and six at 0:52 or soon after.
 - `3-wrong-count-BAND`, `-PIANO`: five and six, then seven and four.
+- `stage-0-placing-into-the-dance-BAND`: from the placing (here at a memory of 0.3) into the dance, which comes in at 0:26.
 - `stage-1-restored-BAND`, `stage-2-remade-BAND`: the dances on the stage. If Laying Out is left, the stage has no music.
 - `stage-3-her-hands-short-count`: the last thing heard in chapter one.
 - `5-whole-tune-BAND`: all seven phrases, 4:10.

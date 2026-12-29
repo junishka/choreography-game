@@ -575,13 +575,14 @@ for (const id of ['herring', 'mooring-noor', 'mooring-piet', 'mooring', 'ebb', '
 for (const [id, from] of [['laying-out', 'laying-out-certain'], ['herring', 'herring-certain'], ['mooring-noor', 'mooring-noor-certain'], ['mooring-piet', 'mooring-piet-certain'], ['mooring', 'mooring-certain'],
   ['ebb', 'ebb-certain'], ['reeds', 'reeds-certain'], ['holding', 'holding-certain'], ['inward', 'inward-solo']]) CUE_TABLE[`learn-${id}`] = { ...CUE_TABLE[from], memory: null, top: true, intro: 0 };
 const DEFAULT_CUES = Object.fromEntries(Object.entries(CUE_TABLE).map(([k, c]) => [k, { ...BASE, turn: c.only?.length < 3 ? 22 : c.voices < 4 ? 60 : 125, ...c }]));
+const MADE = { patten: .5, knuckle: .65 }; // sound(): wood on wood stood out over the quiet cues
 /** What the arrangements 'piano' and 'band' ask of a cue that the others do not. The room and the brightness are the ones it was chosen in. */
-const SEVEN_CUES = { 'laying-out-certain': { room: .8, bright: 1.05, tape: 0, intro: 0 }, 'laying-out-remade': { room: .8, bright: 1.05, tape: 0, intro: 0 }, 'learn-laying-out': { room: .8, bright: 1.05, tape: 0, intro: 0 }, 'tape-laying-out': { intro: 1, bright: 1.05 },
+const SEVEN_CUES = { 'laying-out-certain': { room: .8, bright: 1.05, tape: 0, intro: 0, bar: true }, 'laying-out-remade': { room: .8, bright: 1.05, tape: 0, intro: 0, bar: true }, 'learn-laying-out': { room: .8, bright: 1.05, tape: 0, intro: 0 }, 'tape-laying-out': { intro: 1, bright: 1.05, level: .95 }, 'short-count': { level: .9 },
   'pulse-lost': { level: .42 }, performance: { level: .9 }, rehearsal: { level: .8 }, flood: { level: .9, enter: [268, 216, 168, 120, 84, 40, 0] } };
 /** And 'band' on top of that. The sketch opens softly for two elevens before the tune (intro: 2), but the dances on the stage are over in 27 and 19 counts, so here the tune starts at once. */
 /** How much louder a section's own cues have to be with 'band' to sit beside Laying Out: herring-certain, learn-herring and so on. */
 const BAND_LOUD = { herring: .66, holding: 1.9, ebb: 1.35, reeds: 1.3 }, sectionOf = (id) => id.replace(/^learn-|-(certain|remade)$/g, '');
-const BAND_CUES = { 'laying-out-certain': { human: .3 }, 'laying-out-remade': { human: .3 }, 'learn-laying-out': { human: .3 } };
+const BAND_CUES = { 'laying-out-certain': { human: .3 }, 'laying-out-remade': { human: .3 }, 'learn-laying-out': { human: .3 }, 'pulse-lost': { level: .6 } };
 const FALLBACK_CUE = 'room-sparse';
 const ALIASES = { 'inward-wait': 'inward-wing', 'the-holding-certain': 'holding-certain', 'the-holding-remade': 'holding-remade' };
 
@@ -760,7 +761,7 @@ class Rig {
   bandRoom() { // the room arrives with the notes
     const B = this.band, take = this.takes['band-room']?.[0]; if (!B || B.room.buffer || !take) return;
     const sr = take.buffer.sampleRate, out = this.ctx.sampleRate, r = sr / out, i = Math.round(take.from * sr), n = take.buffer.length - i; if (n < 1) return; const N = Math.max(1, Math.floor((n - 1) / r) + 1), b = this.ctx.createBuffer(2, N, out), end = take.buffer.length - 1, chans = take.buffer.numberOfChannels; // a convolver takes a room only at the rate the machine is playing at. The take is at 44100 and most laptops play at 48000: there this threw at every note, and the band was silent
-    for (const c of [0, 1]) { const from = take.buffer.getChannelData(Math.min(c, chans - 1)), to = b.getChannelData(c); for (let k = 0; k < N; k++) { const p = i + k * r, j = Math.floor(p), a = from[j], z = from[Math.min(end, j + 1)]; to[k] = (a + (z - a) * (p - j)) * take.gain * r; } } B.room.buffer = b; // times r: the convolver is not normalised, and a room made of more samples a second adds up to more by just that much (0.7 dB at 48000)
+    for (const c of [0, 1]) { const from = take.buffer.getChannelData(Math.min(c, chans - 1)), to = b.getChannelData(c); for (let k = 0; k < N; k++) { const p = i + k * r, j = Math.floor(p), a = from[j], z = from[Math.min(end, j + 1)]; to[k] = (a + (z - a) * (p - j)) * take.gain * 44100 / out; } } B.room.buffer = b; // times 44100 / out, the rate it was made at over the rate it is played at, whichever of them decoded it: the convolver is not normalised, and a room made of more samples a second adds up to more by just that much (0.7 dB at 48000)
   }
   /** A note made for its length: played whole unless it has to stop sooner. */
   playBand(inst, dest, n) {
@@ -1029,13 +1030,14 @@ class Engine {
   startCue(id, cue, { from, now = false, eleven, tape, memory } = {}) {
     if (this.s.g && SEVEN_CUES[id]) cue = { ...cue, ...SEVEN_CUES[id], ...(this.s.band && BAND_CUES[id]) };
     if (this.s.band && BAND_LOUD[sectionOf(id)]) cue = { ...cue, level: cue.level * BAND_LOUD[sectionOf(id)] };
+    const bar = cue.bar && !now && this.current?.score.plan === 'laying' && !this.current.cue.freeze && from == null; // it waits for the end of the eleven that is playing
     const old = this.current, t = this.ctx.currentTime + (old || !cue.people || now ? .06 : .5); // from silence, leave time for somebody to breathe in
     if (id === 'inward-wing' && this.s.tape == null) this.s.tape = 0; // the tape comes off here and stays off
     if (from == null && cue.top) from = 0;
     let at = t, pulse = from != null ? Math.round(from * STEPS) : Math.ceil(this.position / 10) * 10;
     if (old) {
       const pos = this.pulseAt(old, t);
-      const next = now ? Math.ceil(pos / 2) * 2 : Math.ceil(pos / 10) * 10; // the next pulse, or the next "one" of a five
+      const next = now ? Math.ceil(pos / 2) * 2 : bar ? Math.ceil(pos / 44) * 44 : Math.ceil(pos / 10) * 10; // the next pulse, or the next "one" of a five, or of an eleven
       at = Math.max(t, this.timeAt(old, next));
       if (from == null) pulse = next;
     }
@@ -1048,15 +1050,15 @@ class Engine {
     layer.gains = Array.from({ length: PARTS }, (_, v) => {
       const gate = g(0), fade = g(0); gate.connect(fade).connect(this.s.g && (this.s.band ? TO_BAND[v] : CHAIR[v]) ? this.rig.seat(this.s.band ? `band-${TO_BAND[v][0]}` : CHAIR[v]).input : strips[v].input);
       // the first voice in should speak at once when nothing else is sounding
-      glide(fade.gain, 1, at - .05, old ? cue.fade / 4 : .02);
+      glide(fade.gain, 1, at - .05, old && !bar ? cue.fade / 4 : .02);
       return { gate, fade };
     });
     layer.seats = {}; if (this.s.g) for (const v of [0, TAPE]) if (cue.only ? layer.on[v] : v === 0) layer.seats[v] = Object.fromEntries((this.s.band && v === 0 ? ['organ', 'pedal', ...['marimba', 'organ', 'bassclar', 'clarinet', 'viola', 'voice'].map((x) => `band-${x}`)] : ['lead', 'hand', 'low', 'organ', 'pedal', 'bassclar', 'viola', 'marimba']).map((k) => {
-      const gate = g(0), fade = g(0); gate.connect(fade).connect(this.rig.seat(k).input); glide(fade.gain, 1, at - .05, old ? cue.fade / 4 : .02); return [k, { gate, fade }]; }));
+      const gate = g(0), fade = g(0); gate.connect(fade).connect(this.rig.seat(k).input); glide(fade.gain, 1, at - .05, old && !bar ? cue.fade / 4 : .02); return [k, { gate, fade }]; }));
     if (cue.bed || cue.tram || cue.people) this.startBed(layer);
     if (old) {
       if (old.t0 > t) this.endLayer(old, Math.max(t, at - .06), .1); // it had not begun: withdraw it
-      else this.endLayer(old, at, cue.fade);
+      else { this.endLayer(old, at, bar ? 1.2 : cue.fade); if (bar) old.fadeUntil = Math.min(old.fadeUntil, at - .01); } // nothing of the old eleven is played over the new one
     }
     this.layers.push(layer); this.current = layer; this.toneKey = '';
     if (cue.people) { // before every start, somebody
@@ -1391,16 +1393,16 @@ function makeScore(options, offlineCtx) {
       const takes = (await Promise.all(list.map(async ([midi, given]) => {
         const src = given?.data ?? given, cents = given?.cents || 0;
         try {
-          const buffer = await decode(await bytesOf(src)); let peak = .001, from = 0;
+          const buffer = await decode(await bytesOf(src)); let peak = .001, from = 0, raw = 0;
           for (let c = 0; c < buffer.numberOfChannels; c++) for (const x of buffer.getChannelData(c)) peak = Math.max(peak, Math.abs(x));
           if (midi != null) { // held tones are matched by the loudest third of a second, not by peak: it is what the ear goes by
             const d = buffer.getChannelData(0), w = Math.floor(buffer.sampleRate / 3); let top = 0;
             for (let i = 0; i < d.length; i += w) { let e = 0; const n = Math.min(w, d.length - i); for (let k = 0; k < n; k++) e += d[i + k] ** 2; top = Math.max(top, e / w); }
             peak = Math.max(.001, Math.sqrt(top) * 5.4);
           }
-          { const d = buffer.getChannelData(0); let top = 0, i = 0; for (const x of d) top = Math.max(top, Math.abs(x)); while (i < d.length && Math.abs(d[i]) < top * .012) i++; from = Math.max(0, i / buffer.sampleRate - .004); } // some browsers leave the encoder's silence in front
+          { const d = buffer.getChannelData(0); let top = 0, i = 0; for (const x of d) top = Math.max(top, Math.abs(x)); while (i < d.length && Math.abs(d[i]) < top * .012) i++; raw = i / buffer.sampleRate; from = Math.max(0, raw - .004); } // some browsers leave the encoder's silence in front
           let level = peak; if (midi != null) { const d = buffer.getChannelData(0), W = Math.round(buffer.sampleRate / 20); let top = 0; for (const x of d) top = Math.max(top, Math.abs(x)); if (!['piano', 'marimba'].includes(slot)) { let best = 0; for (let k = 0; k + W < d.length; k += W) { let e = 0; for (let i = k; i < k + W; i++) e += d[i] * d[i]; best = Math.max(best, e / W); } top = Math.sqrt(best) * 1.9; } level = Math.max(.001, top); } // the arrangement 'piano' was balanced this way: struck notes by peak, held ones by their loudest twentieth of a second
-          if (given?.gain) return { ...given, data: undefined, buffer, peak, level, midi, cents, from: Math.max(0, from + .004 - given.at) };
+          if (given?.gain) return { ...given, data: undefined, buffer, peak, level, midi, cents, from: Math.max(0, raw - given.at) };
           return { buffer, peak, level, midi, cents, from };
         } catch (e) { failed.push(slot); warn(`[score] recording for "${slot}" not used: ${e.message || e}`); return null; }
       }))).filter(Boolean);
@@ -1486,6 +1488,8 @@ function makeScore(options, offlineCtx) {
      */
     measure(down, up = null, { unit = 2, grace = .25 } = {}) { return eng && !s.paused ? eng.measure(down, up, unit, grace) : null; },
     /** The position as heard now. Null when nothing is playing. nextPulseAt is on the audio clock, nextPulseHeardAt on performance.now(). */
+    /** Seconds between asking for a sound and hearing it on this machine. */
+    latency: () => (eng ? Math.max(0, ctx.currentTime + .005 - eng.toAudio(performance.now())) : 0),
     clock() {
       const l = eng?.current; if (!l || s.paused) return null;
       const lean = eng.leanFor(l) / 1000, t = eng.toAudio(performance.now()) - lean, P = eng.pulseAt(l, t), whole = Math.floor(P / STEPS) * STEPS, next = eng.timeAt(l, t < l.t0 ? l.p0 : whole + STEPS) + lean;
@@ -1500,9 +1504,9 @@ function makeScore(options, offlineCtx) {
     lead(timeStamp = performance.now()) { return eng && !s.paused ? eng.lead(timeStamp) : null; },
     leadEnd() { if (eng) { eng.taps = []; eng.leanTo = 0; } },
     /** One sound for the play runtime: 'foot' (surface lino | stone | boards | wet), 'patten', 'knuckle', 'chair', 'breath', 'switch'. */
-    sound(kind, { surface = 'boards', level = 1, delay = 0 } = {}) {
+    sound(kind, { surface = 'boards', level = 1, delay = 0, heardAt } = {}) { // heardAt: on performance.now(), when it should leave the loudspeakers. Ask at least latency() before it
       const inst = kind === 'breath' ? 'gasp' : kind; if (!eng || !(inst in TRIM)) return false;
-      eng.rig.play(inst, eng.rig.strips[FEET].input, { t: ctx.currentTime + .005 + delay, dur: .28, midi: inst === 'gasp' ? 82 : 45, vel: level, gain: 1, m: 0, bright: 1, det: 0, detEnd: 0, surface, seed: Math.random() }); return true;
+      eng.rig.play(inst, eng.rig.strips[FEET].input, { t: Math.max(ctx.currentTime + .005, heardAt == null ? 0 : eng.toAudio(heardAt)) + delay, dur: .28, midi: inst === 'gasp' ? 82 : 45, vel: level * (MADE[kind] ?? 1) * (kind === 'foot' && surface === 'wet' ? .5 : 1), gain: 1, m: 0, bright: 1, det: 0, detEnd: 0, surface, seed: Math.random() }); return true;
     },
     /** { slot: url | [urls] | { midi: url } }, see README. Safe before unlock. Resolves to { loaded, failed }. */
     loadRecordings(map) { return loadInto(map); },

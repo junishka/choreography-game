@@ -83,7 +83,8 @@ try {
     return r; }
 
   // PLAY_COUNT=1: instead of the probes above, play each count through as somebody would who has understood it. She stands on the tape; space is held for
-  // the counts of the first way of counting it and let go a tenth of a count after the last; each round after the first begins on the music's bar of eleven;
+  // the counts of the first way of counting it and let go a tenth of a count after the last (in the shop the count joins the running tape at its next eleven, so the
+  // hold can begin up to eleven counts before the first step); each round after the first begins on the music's bar of eleven;
   // round after round until the story goes on. What was let go when, and what the game made of it, is kept in results['bout ...'].
   async function playCount(s0) {
     const id = s0.bout.id, r = { played: true, rounds: [] };
@@ -95,7 +96,7 @@ try {
       const want = s.want, letGo = [], began = s.c;
       for (let k = 0; k < want.length; k++) {
         await press('space'); const t1 = Date.now(); let g = null;
-        while (Date.now() - t1 < 14000) { await sleep(25); s = await st(); if (!s || s.id !== id) break; if (s.g != null) g = s.g; if (g != null && g >= want[k] + .1) break; }
+        while (Date.now() - t1 < 26000) { await sleep(25); s = await st(); if (!s || s.id !== id) break; if (s.g != null) g = s.g; if (g != null && g >= want[k] + .1) break; }
         await release('space'); letGo.push(g); if (!s || s.id !== id) break; if (k < want.length - 1) await sleep(200); }
       await sleep(400); s = await st(); r.rounds.push({ pressedAtCount: began, letGoAfter: letGo, taken: s ? s.log.at(-1) : null, stage: s ? s.stage : null, sure: s ? s.sure : null, slip: s ? s.slip.slice(0, 80) : null });
       note(`  played round ${n}: let go after ${letGo.join(', ')} counts; the game took it as ${s ? s.log.at(-1) : 'the end'}`); }

@@ -39,9 +39,9 @@ We take: a few drawn lines that hold a body, damage in one place, versions side 
 
 - The additive process: a figure is repeated until you have stopped hearing it, and then it is one note longer. The change is tiny and your attention does the rest.
 - Cycles of different lengths run over each other and meet. The bible already uses this properly: dancers and players count differently, both are right, and they arrive together.
-- Counting as text. In the opera he made with Robert Wilson the singers have numbers and solfège syllables. A number is a word with its meaning taken out, which is also what EAR says about its own.
+- Counting as text. In one opera, made with a stage director, the singers have numbers and solfège syllables. A number is a word with its meaning taken out, which is also what EAR says about its own.
 - The joints. That opera has five short pieces that frame and connect its acts, called knee plays because a knee joins two similar things. They also covered the changes of scenery. We have a voice called KNEE and no joints between our chapters.
-- Dance as a partner. In a 1979 work with the choreographer Lucinda Childs, a film of the dancers was projected on a scrim in front of live dancers doing the same steps. In its revival the filmed bodies were the original cast, thirty years earlier. That is close to the central situation of this game. Take the thought and leave the picture alone.
+- Dance as a partner. In one dance made to this kind of music, a film of the dancers was projected on a scrim in front of live dancers doing the same steps. In its revival the filmed bodies were the original cast, thirty years earlier. That is close to the central situation of this game. Take the thought and leave the picture alone.
 - Time gets odd when little happens on purpose. The Holding depends on it.
 
 We take: growth by one, two right counts, joints between acts, patience. All four can be played as well as heard.
