@@ -7,14 +7,19 @@ import { Fingers, Place } from './company.js';
 // NO ROUND IS EVER THE SAME AS THE ONE BEFORE. Each entry is the one thing that has changed when she takes hold again.
 // `match` is walked by rounds that somebody really danced, `off` by rounds that nobody did. When `off` runs out the story goes on
 // with the figure as uncertain as she left it. `last` is watched after the last true round, for so many counts. Add a round by adding a line; world.change() is where each word is carried out.
-// THE PASSAGE. What is danced in both counts is the tracked dance itself (motion.json, 30 frames a second), 24 frames to a count, so at its own speed (design/dance-score/mapping.md). The music's eleven is two, five and four:
-//   two   717 to 764  "two for nothing": the held balance. Nobody presses anything
-//   five  765 to 884  the leg swings down and through; a step to the right; a step to the left and the turn begins; turning, both arms high; still turning, down into a bent knee and up
-//   four  885 to 980  arms up, legs crossed, down to sitting; folds over, hands at the feet, where a pair is set down; comes up sitting, arms open; holds it
+// THE PASSAGES. What is danced in both counts is the tracked dance itself (motion.json, 30 frames a second), 24 frames to a count, so at its own speed (design/dance-score/mapping.md).
+//   OPENING (the shop, laying-out-tape): the dance's own quiet opening.
+//     two   160         stands still in frame 160 for the two counts before it: no key is held then, so nothing moves her
+//     five  161 to 280  slides a foot through, bows over a bending knee with one hand low (the pair goes down around frame 235), and rises with that arm straight up; the four counts after it in the dance (283 to 396) are stillness
+//   PASSAGE (the steps, laying-out): the second five and the four that goes to the ground.
+//     two   717 to 764  "two for nothing": the held balance. Nobody presses anything
+//     five  765 to 884  the leg swings down and through; a step to the right; a step to the left and the turn begins; turning, both arms high; still turning, down into a bent knee and up
+//     four  885 to 980  arms up, legs crossed, down to sitting; folds over, hands at the feet, where a pair is set down; comes up sitting, arms open; holds it
 // mends: [from, to], frames between which the tracker lost her. The body goes evenly from the one to the other instead. down: the part used where she goes down as somebody else did, on the stage (clipPose() in world.js): from standing to the hands at the feet
-export const PASSAGE = { count: 24, two: [717, 764], five: [765, 884], four: [885, 980], mends: [[901, 915], [929, 949], [949, 981]], down: [886, 921], turn: 160 };
+export const OPENING = { id: 'shop', count: 24, two: [160, 160], five: [161, 280], mends: [], handsDown: 3.1, oneHand: 'l', turn: -20 };
+export const PASSAGE = { id: 'steps', count: 24, two: [717, 764], five: [765, 884], four: [885, 980], mends: [[901, 915], [929, 949], [949, 981]], down: [886, 921], handsDown: 6.35, turn: 160 };
 export const BOUTS = { // the numbers live here, under the id in the tag, and not in the tag. lead: how many counts at the front of each eleven are for nothing
-  'laying-out': { kind: 'count', cue: 'learn-laying-out', layers: [[5, 4]], second: 'down', lead: 2, music: 11, rounds: 2, // two true rounds and it is learned, once with him and once alone, each worth half of the most it may write
+  'laying-out': { kind: 'count', cue: 'learn-laying-out', passage: PASSAGE, layers: [[5, 4]], second: 'down', lead: 2, music: 11, rounds: 2, // two true rounds and it is learned, once with him and once alone, each worth half of the most it may write
     last: { change: 'behind', counts: 11, note: 'after the last true round, with nothing to press: somebody dances it behind her, one phrase late, in line: the two, the five and the four' },
     match: [
       { change: 'alone', note: 'he stops going with her and watches; her knee remarks on it' },
@@ -26,7 +31,7 @@ export const BOUTS = { // the numbers live here, under the id in the tag, and no
       { change: 'lead', note: 'he says another; he goes first, she can follow' },
       { change: 'accent', note: 'a neighbour says the number; the weight in the music moves to five and six' },
       { change: 'water', note: 'the water comes up a mark; he tells her to go when he goes' }] },
-  'laying-out-tape': { kind: 'count', cue: 'tape-laying-out', layers: [[5]], second: 'wait', lead: 2, music: 11, plain: true,
+  'laying-out-tape': { kind: 'count', cue: 'tape-laying-out', passage: OPENING, layers: [[5]], second: 'wait', lead: 2, music: 11, plain: true,
     match: [], // one true round, danced with him, and it is done
     last: { change: 'listen', counts: 5, note: 'after it, with nothing to press: he stops and listens, and the four go on alone: only the prints of where the feet would be' },
     off: [{ change: 'said', note: 'he says whose count that was, and she starts nearer the front' }, { change: 'said', note: 'he says another, and she starts further back' }, { change: 'lead', note: 'he puts his foot down next to hers' }] },
@@ -52,7 +57,7 @@ export class Count {
     if (match) { const D = this.data; this.stage++; this.dry = 0; this.doubt = 0; if (D.plain ? this.stage > D.match.length : D.rounds ? this.stage >= D.rounds : this.sure >= .8 - 1e-6 && this.prev === 'match') this.over = 'done'; if (!D.plain) this.sure = Math.min(this.most, +(this.sure + (D.rounds ? this.most / D.rounds + .001 : TUNE.trueGain)).toFixed(3)); this.prev = 'match'; this.enter = D.match[this.stage - 1] || null; }
     else { this.dry++; this.doubt = TUNE.doubt; if (this.prev === k && !this.steadied[k]) { this.steadied[k] = 1; if (!this.data.plain) this.sure = Math.min(this.most, this.sure + TUNE.steadyGain); } this.prev = k; const o = this.data.off[this.offs++]; if (o) { this.enter = o; if (this.offs <= 3) this.w.remark(this.id, 'off' + this.offs); else this.w.remark(this.id, 'help'); } else this.over = 'done'; } // nobody is kept here: the scene goes on
     this.w.setPair(this, match); if (this.over) { this.enter = null; const L = match && this.data.last; if (L) { this.tail = L.counts; this.w.change(this, L.change, 'next'); this.changes.push(L.note); } } else if (match && this.enter) this.w.change(this, this.enter.change, 'now');
-    if (this.data.plain && this.over) this.w.sound.make('patten', { level: .7 }); }
+    if (this.data.plain && this.over && !this.landed) this.w.sound.make('patten', { level: .7 }); }
   again(stumble) { if (!stumble) { if (this.enter) { this.w.change(this, this.enter.change, 'next'); this.changed.push(this.enter.change); this.changes.push(this.enter.note); this.enter = null; }  this.prints.forEach(p => p.age++); this.prints = this.prints.filter(p => p.age < 3); } this.rec = []; this.seq = []; this.end = null; this.q = 0; this.steps = 0; this.setDown = 0; this.emptied = 0; this.fresh = true; }
   floor(on, t) { // the Down key. On the steps it is the second hold. In the shop it finds something nobody has mentioned
     if (this.data.second === 'down') { if (on && this.seq.length && !this.holding && !this.setDown) { this.down(t); this.byDown = true; } else if (!on && this.byDown) { this.byDown = false; this.up(t); } } else if (on) { this.w.b.want.kneel = 1; if (!this.found) { this.found = true; this.w.remark('floor', 'kneel'); } } else this.w.b.want.kneel = 0; }

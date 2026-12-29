@@ -16,7 +16,7 @@ const off = (p, dx) => (x, y, z) => p(x + dx, y, z), run = (g, p, pts, o) => lin
 const W = 10.5;
 export const shop = {
   id: 'tull-shop', width: W, paper: '#c2a27a', z: [.75, 1.55], start: { x: -.5, z: 1.15 }, bounds: [.3, 10.1], wet: () => false, ground: () => 0,
-  way: [5.6, 1.4, .2], light: [8.5, 1.4, .3], bout: { x: 3.9, z: 1.15, step: .4, turn: 195, his: [1.45, .06] }, home: { x: 5.9, z: .02 },
+  way: [5.6, 1.4, .2], light: [8.5, 1.4, .3], bout: { x: 3.9, z: 1.15, step: .4, turn: -20, his: [1.75, .04] }, home: { x: 5.9, z: .02 },
   at: { back: 3.4, gate: 2.9, left: 4.55, begin: 4.6, past: 5, end: [7.42, 7.5], out: 10.0, near: [4.1, 4.0], door: 1.2, pair: [2.6, 2.9] }, // where Ambrose goes round things
   spots: { // where she stands, which way she turns, and what she does with her body
     'shop-door': { x: .55, z: .95, face: -2.4, look: [.4, 1.2, .2], pose: 'touch', at: [.62, 1.0, .35] },

@@ -8,7 +8,7 @@ import { REMEMBERED } from './company.js';
 import { canvas, clamp, smooth } from './draw.js';
 
 // ---- to change ----
-const FROM = 435, TO = 1164; // frames of motion.json, first and last: the end of the first shot, with no cut in it. Laying Out is all of that shot, from 0 (design/dance-score/mapping.md); this is the part that ends with the going down to the floor and the getting up
+const FROM = 0, TO = 1164; // frames of motion.json, first and last: the whole of the first shot, with no cut in it. Laying Out is all of that shot, from 0 (design/dance-score/mapping.md): standing still, the walk on, the quiet bow and arm fold, the balance, the turn, the descent to sitting and the rise
 const TURN = -60; // degrees the whole dance is turned on the floor
 const LATE = 1.6; // seconds between the first three and the other three: two counts
 const UP = 1, HELD = 1, OVER = 2; // they come up, hold the last shape, and go over

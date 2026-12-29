@@ -212,7 +212,7 @@ Playing older or injured: don't act it. Give yourself one true restriction and t
 
 ### Laying Out
 
-Elevens: two for nothing, held on one leg; five, two steps and a turn; four, down to sitting with the hands at the feet. 11 counts last 8.8 seconds. The tracked dance does this, and where a take below says seven steps, the tracked dance wins.
+Elevens. In the shop's quiet opening (frames 160 to 280): two counts standing still in frame 160; five, sliding a foot through, bowing low with one hand to set the pair down, and rising with that arm straight up; followed by four counts of stillness (283 to 396). On the steps (frames 717 to 980): two for nothing, held on one leg; a second five, two steps and a turn; four, down to sitting with the hands at the feet. 11 counts last 8.8 seconds. The tracked dance does this, and where a take below says seven steps, the tracked dance wins.
 
 `laying-out`. Three rounds. Walk in with a pair of shoes held low against the ribs, weight in the heels, no presentation. On the end of seven the left foot slides behind the right. In the four you go down the outside of the left shin, ankle, shin, hip, spiralling, and the free hand arrives last and sets the pair. Palm down, heel of the hand first. The hand stays while the rest of you leaves. Release over the back, roll clear, and find a way up that is already the next walk. Breathe out for the whole of the four. The camera must see the left foot go behind, the hip arrive, and the palm. Use real shoes.
 

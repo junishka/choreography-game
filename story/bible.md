@@ -193,7 +193,7 @@ Room, a workshop with a stove:
 - Joris's boathook. It holds the way that he avoids the floor.
 - Joris's pattens by the door, with new straps on.
 
-Section: seven dancers hold a balance for two counts, take two steps into a turn with both arms high for five, and go down in four to sitting, where the hands set the pair at the feet. (It is the real dance, frames 717 to 980: see design/dance-score/mapping.md.) The back releases and they roll clear as the next walker arrives. Weighted, plain, no display. Ambrose sets the first pair, and at the end he crosses alone and sets the eighth. About six minutes. It meant care as labour: you go all the way down for someone who is not there.
+Section: the opening bar waits two counts still, slides a foot through and bows low with one hand to set the pair down, and rises with that arm straight up over five, followed by four counts of stillness (frames 160 to 280, then 283 to 396). Later in the section, seven dancers hold a balance for two counts, take two steps into a turn with both arms high for a second five, and go down in four to sitting, where the hands set the pair at the feet (frames 717 to 980: see design/dance-score/mapping.md). The back releases and they roll clear as the next walker arrives. Weighted, plain, no display. Ambrose sets the first pair, and at the end he crosses alone and sets the eighth. About six minutes. It meant care as labour: you go all the way down for someone who is not there.
 
 Distortion: it has risen to bench height. The four counts of descent are simply missing, and he does not know that they were there. His hands have worked at one level for twenty years and his hip has given him a reason to keep it so.
 

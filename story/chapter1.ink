@@ -286,7 +286,7 @@ The label says LAYING OUT, FOR FEET. # object: rehearsal-tape
 A piano plays. Over it a woman calls the counts. She sounds bored. # music: tape-laying-out
 
 ~ c01_stage = "dance"
-Ambrose: That's Ruth. Do it with me. Two for nothing, then five, and put your pair on the bench. # learn: laying-out-tape kind=count with=ambrose # aim: Dance the five counts with Ambrose.
+Ambrose: That's Ruth. Do it with me. Two for nothing, then five. # learn: laying-out-tape kind=count with=ambrose # aim: Dance the five counts with Ambrose.
 
 + [Go on. # learned]
 
@@ -294,7 +294,7 @@ Ambrose: That's Ruth. Do it with me. Two for nothing, then five, and put your pa
 
 Berit: She counts to eleven. What did you all do in the last four? # aim: Find out what you all did in the last four counts.
 
-Ambrose: Nothing. We'd put the pair on the bench by then.
+Ambrose: Nothing. Stood still. We'd put the pair on the bench by then.
 
 {
 - heed_hands >= 2:
@@ -503,7 +503,7 @@ KNEE: Lean on me, both of you. I've got it. # learn: ambrose-down kind=lean with
 
 + [Go on. # learned]
 
-- Ambrose: Wait. I know this. Five, and then down we sat, for four. Get me up. # learn: laying-out kind=count writes=sure_laying_out most=0.8 with=ambrose at=top-step # aim: Dance it with Ambrose: five counts, then four down.
+- Ambrose: Wait. I know this. There's a second five, with the turn in it, and then down we sat, for four. Get me up. # learn: laying-out kind=count writes=sure_laying_out most=0.8 with=ambrose at=top-step # aim: Dance it with Ambrose: five counts, then four down.
 
 + [Go on. # learned]
 

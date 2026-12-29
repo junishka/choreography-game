@@ -283,7 +283,7 @@ Hands: five things to play, and only two of them write anything.
 | the steps, the eleven | `laying-out`, `count` | `sure_laying_out`, at most 0.8 |
 | the first rehearsal, walking three people who aren't there | `laying-out-places`, `place` | `sure_laying_out`, at most 0.9 |
 
-In the shop the four is missing. She waits two, lets go at the end of the five, and the music goes on without her, and nothing anybody says there may mention down. On the steps down is what the four was. Each of the three decisions is an act: hang the pole up, sit away from the stove, pass a mug along. Then the pair is put in her hands and she chooses which side of the tape to set it from.
+In the shop they dance the quiet opening five (frames 161 to 280, standing still in frame 160 for the two counts before it): she bows low to set the pair down and rises empty-handed while Ambrose marks it at bench height, and the four counts after it in the dance are stillness. Nothing anybody says there may mention down. On the steps comes the second five with the turn (765 to 884) and the four that goes to the ground (885 to 980). Each of the three decisions is an act: hang the pole up, sit away from the stove, pass a mug along. Then the pair is put in her hands and she chooses which side of the tape to set it from.
 
 Decides: `laying_out`, `facing`, and what she told Ambrose. Who decides: she gives a note, take it inward, and finds that she doesn't know what it means.
 

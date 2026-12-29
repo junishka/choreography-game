@@ -62,7 +62,7 @@ Count by count:
 - The first two of the seven don't travel. The travel is 0.8 m in all, two steps and then a turn on one leg.
 - Of the four, only the first goes down. It is a drop of about half a second (893 to 910), and the other three are on the floor.
 
-**The numbers the dance wants** are **five and four**: 765 to 884 (120 frames) and 885 to 980. In five every count moves. If seven has to stay, say "two to hold, five to go, four on the floor". It is still eleven.
+**The numbers the dance wants** are **five and four**, in two phrases. In the shop (`laying-out-tape`), the quiet opening stands still in frame 160 for the two counts before it and dances **161 to 280** for the five (sliding a foot through, bowing over a bending knee with the left hand low so the pair goes down around frame 235, and rising with that arm straight up); the four counts after it (283 to 396) are stillness. On the steps (`laying-out`), the second five and four are **765 to 884** (after two counts in the balance, 717 to 764) and **885 to 980** (down to sitting with hands at the feet). In both fives every count moves. If seven has to stay, say "two to hold, five to go, four on the floor". It is still eleven.
 
 There is a second pair at the very start, if the walk on is what the words need: three steps, 81 to 160 (3.3 counts), and then four counts of lowering, 161 to 254 (3.9 counts). It gives "three steps, then down for four". But it only bends towards the floor, with the hand still 35 cm above it. It is the first hint of the real descent and could be taught as that.
 
@@ -178,4 +178,4 @@ There are three moves and no honest fourth.
 
 - The parts are very unequal, from 6.0 to 38.8 seconds. The times in `story/dance-list.md` and in the outline are for other dances and no longer hold.
 - The weakest tracking is on the floor in chapter 1 (908 to 1037) and at the start of chapter 4 (2183 to 2279). Chapter 1's hands at the feet are the most important shape for the story and are partly the tracker's guess: they should be checked against the film.
-- The end of chapter one now shows 435 to 1164, not all of Laying Out. That is 24.3 seconds and it ends with the descent and the rise.
+- The end of chapter one now shows 0 to 1164, all of Laying Out in its own order. That is 38.8 seconds, from standing still through the walk on, the quiet bow and arm fold, the balance, the turn, the descent to sitting and the rise.
