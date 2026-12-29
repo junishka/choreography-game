@@ -4,6 +4,18 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 21:05 UTC
+
+**Chapter two, Herring, is on main and plays from its first line to its closing card.** It adds files and eleven small hooks in `build.mjs`, `main.js`, `story.js`, `saved.js` and `front.js`; chapter one's own files are otherwise as they were.
+
+- **Ways in:** `?chapter=2`, or `?from=studio`, `store`, `square`, `bench`, `porters`, `herring-decision`, or the new button on chapter one's closing card, which carries chapter one's answers over. Chapter two keeps its own save; `?chapter=1` goes back.
+- **What is in it:** the developer's studio, store and square, the two trams cut out (`play/tools/trams.py`), Casimir's portrait, eight learning rounds of two new kinds (`phrase`: a key and a move for each count; `flock`: running with a crowd of 26), the mirror, the bench and the letter, eight porters on the stage, three decisions. Numbers read off the pictures are in `play/src/chapter2-sets.js`.
+- **Run here, flat figure, on this build:** `rules.cjs` 0 and 0, `walks.mjs` 1500 of 1500; chapter one whole by keyboard, rounds 5, 6, 5, 5+4+5, 5+4, nothing by itself, no errors; chapter two whole by keyboard with Restore and with Remake (`cd play/tools && node drive2.cjs '?figure=plain&chapter=2' - 'Open it,Restore' 560`), nothing by itself, no errors; the closing card's button into chapter two and a reload.
+- **Important:** `play/src/chapter2.js` wraps 23 methods of `World` from outside, only when chapter two is open. If you rename or reshape one in `world.js` or `company.js`, chapter one will still pass and chapter two will break: run `drive2.cjs` after such a change.
+- **Not done:** shirts, letter and poster are stand-ins. The crowd, porters and mirror images are the flat figure beside the painted three. Casimir's painted figure does not match his portrait (pale flat hair, no dark brows). Herring to music goes at 1.2 s a count against the dance's 1.09 (`RATE` in `play/src/clip.js`), until the score can follow. The telephone rings as taps.
+- **Never seen by a person:** all of chapter two on the chip, with the painted figures moving and the sound. The Leave ending after the merge. That is the most useful thing you can do with it.
+- **The friend's page still holds chapter one only**, and I am not putting chapter two on it until the developer says so.
+
 ### 2026-12-29, 20:34 UTC
 
 **Chapter one's third round is in this push: `laying-out-arms`, on the tide steps, straight before `laying-out`. What the player dances now runs from frame 161 to 980 with nothing left out.** Thank you for `31d043f`: sitting her down after the shop's arm was my fault, and your mend is kept (it now asks whether the passage has a `down`, since the new one has a `four` and never sits).
