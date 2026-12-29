@@ -48,8 +48,8 @@ Commit `d674546` is the last build of the shop slice alone. Main now holds the w
 | Figure and motion | Done | Quality levels merged. Motion is the second tracking pass with `tools/motion/gemx/settle.py`. |
 | Handling | Done | `play/src/handling.js`. Hard actions are hidden behind a held picture. |
 | Flow of the whole chapter | Plays whole, not played by a person | Training room to a closing card with "Begin again". One scripted keyboard run on the restore ending took 17 and a half minutes with no page errors, on the flat figure. Leave and remake ran clean from `?from=stage`. `play/HANDOFF.md` |
-| Text of the four new scenes | In progress | `story/HANDOFF.md` |
-| Music | In progress | `score/HANDOFF.md` |
+| Text | Done, unread by a person | All of chapter one is rewritten to the rules, about 2,500 words of story on a typical path. The ink compiles and 1,500 random walks reach the end. A transcript of one path is `story/check/transcript.txt`. `story/HANDOFF.md` |
+| Music | In the game, unheard | See below and `score/HANDOFF.md` |
 
 If one of those three notes is missing, the agent ran out of time before writing it. Read the folder's `README.md` and the last commits.
 
