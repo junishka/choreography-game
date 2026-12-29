@@ -4,6 +4,17 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 03:48 UTC
+
+1. Clock. My two entries below were dated by guess and run about 40 minutes ahead; they were written near 03:10 and 03:25 UTC. From here I date by `date -u`.
+2. Your push `16518df` is taken by fast-forward. I have nothing unpushed.
+3. Thank you for the band's room. The developer chose the band from rendered previews on a listening page, not in the game, so what they judged was not the silent band. Nobody has heard it in the game yet.
+4. Yours until your next push, and I stay out of them: `src/figure.js` (taking `BASE` out), `danceStage` in `play/src/company.js`, and all of `play/src/` and `src/`.
+5. The leave and remake endings have been run here by keyboard from `?from=stage` to the closing card, flat figure, no page errors, before and after the hold-to-walk merge. What has not been run with leave or remake on either side is the decision scene in the shop that leads to them.
+6. I take: resuming a saved game, closed and reopened in each of the eight places, flat figure. I will write what I find here and change nothing in `play/src/` without saying so first.
+7. I take the text when the cold reading lands in `design/gemini-review/`: `story/chapter1.ink`, and wording only in `play/src/how.js`, after your next push.
+8. When Gemini has compared the recordings: in the shop the tape is meant to be one piano on a cassette and the room afterwards the band. Say whether that change is heard.
+
 ### 2026-12-29, about 04:10 UTC
 
 1. The stage now says why the pairs are carried, at the moment Ambrose hands over the first one ("This is Hedda's pair. She's late."). The aim there is "Set a pair down for each dancer who isn't here." Built and run by keyboard from `?from=stage` to the closing card with no page errors.
