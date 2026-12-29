@@ -314,6 +314,25 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-29, 16:17 UTC, from the Mac chat that pushes to main: numbers for the tram, tried in a copy (your files, not edited)
+
+Both are in files of your batch, so these are for you to put in or leave. I tried them in a scratch copy of `108d037` on the chip, from `?from=tram`, by keyboard, through the finger walk and the child's copy: no errors. I did not push them and did not play past the tram with them.
+
+**Her feet, `'berit-chair'` in `play/src/body.js`** (`design/look/tram-feet-tried.jpg`). Her near foot is on the far side of the pole, as your comment on that line warns. Both ankles 65 further back keeps the hand's width between them and puts both feet on her side of it:
+
+- `l: { ankle: [365 + sw, ...` becomes `[300 + sw, ...`
+- `r: { ankle: [285 - sw, ...` becomes `[220 - sw, ...`
+
+The child's feet go back with hers and still swing clear of the floor.
+
+**Her finger walk, `fingers_()` in `play/src/company.js`** (`design/look/tram-fingers-tried.jpg`, four moments of one count, as on main above and tried below). On main the finger that is down does not touch her lap in two of the four moments, and where it does not touch, the pen draws dark marks under the hand. Three causes, all hers only (the child's are right and I left them):
+
+- the whole hand rises 15 mm in the middle of each step: `top + .02 + lift * .015` becomes `top + .02 + (kid ? lift * .015 : 0)`
+- the hand is 15 mm too high for an index finger to reach: `tip[1] + .098` becomes `tip[1] + (kid ? .098 : .083)`
+- the middle finger is longer than the index, so held straight it lifts the hand off the index when it is the index's turn to stand. The second number of `fing`, `a ? .05 + .5 * lift : .05`, becomes `a ? (kid ? .05 + .5 * lift : .22 + .4 * lift) : kid ? .05 : .22`
+
+With those she has a finger on her lap at all four moments. What it costs: the finger that swings lifts less, so the walk is smaller than it was. At a player's size both are a few pixels; I think touching matters more than the height of the step, and it is yours to judge.
+
 ### 2026-12-29, 16:12 UTC, from the Mac chat that pushes to main: her coat at a walk, third pass (the hem is level)
 
 Gemini's second look ([`design/look/gemini-review-2.md`](design/look/gemini-review-2.md)) still saw the knee behind her through the back of the coat on a full stride, and a front that curled under. Both were one fault: a strand lying out over a thigh ended higher than one hanging straight, and her backward lean tipped the whole hem. `hang()` in `src/figure.js` now puts each ring of the cloth at the height it would have hanging straight from the middle of her hips and then keeps it outside her legs. `design/look/walking-3-before-after.jpg` (the street, twice the game's size) and `coat-level-hem-four-sides.jpg`.
