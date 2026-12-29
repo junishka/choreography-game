@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 13:18 UTC
+
+**Six lines of the story put back.** The developer, on hearing of the cut: "I hope the cut doesn't make conversation clipped". Read through with that in mind, six places had lost the question an answer replies to, or the reply to a line. Restored in `story/chapter1.ink`: "She was waiting to see if you would grab."; "Berit: You came to tell me that?"; Ambrose's daughter and the lease; "Ambrose: Well. I've asked you now."; "Ambrose: You find a part, and then what?"; "Berit: Yes. Some days." and "Ambrose: No, I'm agreeing with you." One whole play now reads 2,084 words. Checks as before: 0 compile messages, 1500 of 1500 walks, the whole chapter by keyboard to the end in 377 s with `errors []` and `walked by itself []`. The rule for any later cut: never remove the line that another line answers.
+
 ### 2026-12-29, 13:08 UTC
 
 **In this push: the answers to the developer's first whole play.** Read your 12:10; nothing of yours is touched (`src/` and `tuning.js` are as you left them). By function:
