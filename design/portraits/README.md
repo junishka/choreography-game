@@ -27,7 +27,7 @@ A character portrait for a hand-drawn story game set in the present day in a rai
 
 ## Berit Lome
 
-Berit Lome, 44, the person the player is. She was a contemporary dancer until she was twenty-four and has not danced since. Now she teaches hospital porters how to lift patients without hurting them or themselves, and she is good at it and dry about it. The dancer still shows in how she carries herself and nowhere else: a long neck, shoulders low and wide, the chin level, the weight settled, nothing decorative. A strong back and shoulders from twenty years of physical work. Warm light-brown skin, fine lines at the eyes and one between the brows. Very dark brown hair in a short blunt crop that covers the tops of the ears, with a heavy fringe pushed to one side. Dark steady eyes that watch and do not perform. The mouth is closed, with the start of a private joke at one corner. No make-up, no jewellery. She wears a plum wool coat with the collar up over a slate-blue work tunic. She looks a little past the viewer and slightly down, the way you look at another person's feet to see how they are standing.
+Berit Lome, 44, the person the player is. She was a contemporary dancer until she was twenty-four and has not danced since. Now she teaches hospital porters how to lift patients, and she is good at it and dry about it. The dancer still shows in how she carries herself and nowhere else. She says little about herself, and would sooner hold up somebody else's weight than let them feel hers. In the game she has short dark hair and a plum-coloured coat. Everything else about how she looks is yours: make her somebody you would know again across a street.
 
 ## Pell
 
@@ -35,8 +35,21 @@ Pell, 74. Nobody uses her first name. For forty years she was the stage manager 
 
 ## Ambrose Tull
 
-Ambrose Tull, 60. Twenty years ago he was the big man of a dance company, the one the others were thrown at and who always caught them. Now he makes and mends wooden-soled overshoes in a small workshop that was his uncle's. He is a large, heavy, gentle man: broad sloping shoulders, a thick neck, a deep chest, a belly. He carries his size quietly, like someone who is careful not to knock things over. Weathered ruddy-tan skin. Thick cream-white hair cropped short, and a short full white beard. Heavy brows over small, tired, kind eyes with creases at the corners, looking down and a little away, as if at something he is holding. His husband died four years ago; it is the face of a man who is managing and would rather not be asked. He wears a sand-coloured cotton work shirt with the top button open and the sleeves rolled, and a grey-green canvas workshop apron with its strap round his neck. If hands show, they are big, square, a craftsman's.
+Ambrose Tull, 60. Twenty years ago he was the big man of a dance company, the one the others were thrown at and who always caught them. Now he makes and mends wooden-soled overshoes in a small workshop that was his uncle's. He is large and gentle and careful not to knock things over. His husband died four years ago; he is managing and would rather not be asked. In the game he has white hair and a beard and wears a workshop apron. Everything else about how he looks is yours: make him somebody you would know again across a street.
 
 ## Later
 
 The other six dancers (Casimir, Noor, Piet, Sunniva, Hedda, Emeric) get theirs as their chapters are written; their descriptions will be added here from `story/outline-eight.md`.
+
+## The first, fuller requests
+
+`berit.jpg` and `ambrose.jpg` were made from these. Kept for the record; use the shorter ones above for anything new.
+
+### Berit Lome, first request
+
+Berit Lome, 44, the person the player is. She was a contemporary dancer until she was twenty-four and has not danced since. Now she teaches hospital porters how to lift patients without hurting them or themselves, and she is good at it and dry about it. The dancer still shows in how she carries herself and nowhere else: a long neck, shoulders low and wide, the chin level, the weight settled, nothing decorative. A strong back and shoulders from twenty years of physical work. Warm light-brown skin, fine lines at the eyes and one between the brows. Very dark brown hair in a short blunt crop that covers the tops of the ears, with a heavy fringe pushed to one side. Dark steady eyes that watch and do not perform. The mouth is closed, with the start of a private joke at one corner. No make-up, no jewellery. She wears a plum wool coat with the collar up over a slate-blue work tunic. She looks a little past the viewer and slightly down, the way you look at another person's feet to see how they are standing.
+
+### Ambrose Tull, first request
+
+Ambrose Tull, 60. Twenty years ago he was the big man of a dance company, the one the others were thrown at and who always caught them. Now he makes and mends wooden-soled overshoes in a small workshop that was his uncle's. He is a large, heavy, gentle man: broad sloping shoulders, a thick neck, a deep chest, a belly. He carries his size quietly, like someone who is careful not to knock things over. Weathered ruddy-tan skin. Thick cream-white hair cropped short, and a short full white beard. Heavy brows over small, tired, kind eyes with creases at the corners, looking down and a little away, as if at something he is holding. His husband died four years ago; it is the face of a man who is managing and would rather not be asked. He wears a sand-coloured cotton work shirt with the top button open and the sleeves rolled, and a grey-green canvas workshop apron with its strap round his neck. If hands show, they are big, square, a craftsman's.
+
