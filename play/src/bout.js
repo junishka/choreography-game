@@ -2,6 +2,7 @@
 // Everything is judged in whole counts. A bout ends by calling finish(value): a number to write, or null if she walked away.
 import { TUNE } from './tuning.js';
 import { clamp, lerp, smooth } from './draw.js';
+import { Fingers, Place } from './company.js';
 
 // NO ROUND IS EVER THE SAME AS THE ONE BEFORE. Each entry is the one thing that has changed when she takes hold again.
 // `match` is walked by rounds that somebody really danced, `off` by rounds that nobody did. When `off` runs out the story goes on
@@ -26,6 +27,8 @@ export const BOUTS = { // the numbers live here, under the id in the tag, and no
       { change: 'listen', note: 'he stops and listens; the light goes to the stove; the four empty prints go on alone' }],
     off: [{ change: 'said', note: 'he says whose count that was, and she starts nearer the front' }, { change: 'said', note: 'he says another, and she starts further back' }, { change: 'lead', note: 'he puts his foot down next to hers' }] },
   'ambrose-down': { kind: 'lean' },
+  'tram-hands': { kind: 'fingers', as: 'count', plain: true }, // company.js, both of these
+  'laying-out-places': { kind: 'place' },
 };
 
 export class Count {
@@ -65,5 +68,5 @@ export class Lean { // a stand-in with the right shape: hold and they go down to
   update(dt) { if (this.over) return; if (this.held) { this.p += dt / 5; this.taught = 2; } const b = this.w.b, a = this.w.amb; b.want.kneel = smooth(0, .8, this.p); a.want.kneel = smooth(.15, 1, this.p); if (this.p >= 1.05) { this.over = 'done'; this.o.finish(null); } }
   mark() { this.p = 1; this.held = true; } leave() { this.over = 'left'; this.o.finish(null); }
 }
-export const KINDS = { count: Count, lean: Lean };
-export const startBout = (w, id, args, o) => { const data = BOUTS[id] || BOUTS[id.replace(/-(tape|places)$/, '')], K = data && KINDS[data.kind]; return K && (!args.kind || args.kind === data.kind) ? new K(w, id, data, o) : null; };
+export const KINDS = { count: Count, lean: Lean, fingers: Fingers, place: Place };
+export const startBout = (w, id, args, o) => { const data = BOUTS[id], K = data && KINDS[data.kind]; return K && (!args.kind || args.kind === (data.as || data.kind)) ? new K(w, id, data, o) : null; };

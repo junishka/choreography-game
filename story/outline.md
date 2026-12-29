@@ -33,7 +33,7 @@ Words are counted on one path. Those that stop play are read with the feet still
 
 That is 5 hours and 22 minutes. If it runs long, the changes of scene and the city give first.
 
-Chapter 1 has been cut to this. It meets about 2,100 words that stop play and 550 that don't, not counting the words of the choices, or what is said in passing. It was 5,700. It's still a little over, and the shop should lose the rest once somebody has walked it.
+Chapter 1 was 5,700 words and a whole path through it is now about 2,900, choices included, not counting what is said in passing.
 
 When you cut, take it out of narration of what can be seen, reached or done. What people say stays, and what a thing used to be, and what a body thinks.
 
@@ -230,6 +230,7 @@ On a line:
 | `# until: text` | The aim while this line waits for her to walk somewhere. |
 | `# auto` | The line goes on by itself after time to read it, and she can walk meanwhile. Only where nothing depends on its being read at that instant. The last line before a choice does this without the tag. |
 | `# walk: n` | In the street: the line waits until she has gone n metres since the last one that waited, or has reached the door. |
+| `# way: text` | The words over the held picture between one place and the next, if the usual ones won't do. |
 | `# act: word` | A gesture that goes with this line: `pole-out`, `pole-down`, `coat-down`, `kneeler-down`, `joris-set`, `sit`, `stand`. Never let the walking game match the words. |
 
 Remarks in passing are one Ink function for each scene, at the end of the chapter's file. It is named after the scene id: `# scene: tide-steps` is `bark_tide_steps(what, how)`. Look at the end of `chapter1.ink`. The world calls it with a thing and a way (`near`, `pass`, `look`, `name`, `touch`, `run`, `back`, `try`, `help`, `off1`, `off2`, `off3`) and shows what comes back. No choices or diverts inside. The two voices for each act of a decision are there too, under `try`.

@@ -24,53 +24,49 @@ VAR c01_stage = "in"
 // ------------------------------------------------------------------
 === training_room ===
 
-The poster says to bend your knees. It is the least useful sentence in the building. # chapter: Laying Out # scene: training-room # music: off
+The porters go off for their break. You have spent an hour teaching them to lift people without getting hurt, and one of them is still on the floor. # chapter: Laying Out # scene: training-room # music: off
 
-Berit: You won't get hurt lifting. You'll get hurt lifting while thinking about lunch.
-
-KNEE: Nine hours standing yesterday. I've made a note of it.
-
-You ask for a volunteer. A hand goes up behind the porters, a good deal older than the other hands.
-
-She folds her arms on her chest and waits to be collected. # move: pell to=lino
-
-HANDS: Bitten nails, right hand only. That hand used to hold a pencil and a stopwatch at the same time.
+It isn't a porter. It is a woman of seventy or so, waiting to be collected. # move: pell to=lino
 
 Pell: I've had a fall. I'm a dead weight and I have opinions. Carry on, Lome.
 
-Nobody here calls you Lome. # beat
+Nobody has called you Lome since you were a dancer. # beat
+
+KNEE: It's Pell. Leave her there.
+
+That was your knee. Parts of your body talk to you, and nobody else hears them.
+
+It's right, too. Pell was the stage manager, and you haven't seen her for twenty years. # aim: Choose a way to get Pell up off the floor.
 
 * [Kneel beside her and ask where it hurts. # voice: HANDS # at: pell # do: kneel]
     ~ heed_hands++
     Berit: Does anything hurt?
     Pell: Only the lighting.
-    HANDS: Waxed cotton. A pencil in the lining, gone through the pocket. She eats standing up.
-    She was waiting to see if you would grab.
-* [Stand where they can all see, and talk her up. # voice: SPINE # at: poster # do: stand]
+    HANDS: She still bites her nails. Right hand only.
+    She was waiting to see if you would grab. You don't, so she gets up.
+* [Stand at the whiteboard, and talk her up. # voice: SPINE # at: whiteboard # do: stand]
     ~ heed_spine++
     Berit: Nobody is going to lift this lady. She is going to get up, and I am going to stand here and be in favour of it.
     Berit: Hands and knees. Now you're a table.
-    A porter at the front writes down the word table and underlines it.
+    Outside the door, a porter who has come back for something writes down the word table and underlines it.
 * [Lie down on the floor next to her. # voice: BREATH # at: lino # do: lie]
     ~ heed_breath++
-    BREATH: and it's cool down here, and the ceiling's miles off, and when did we last
-    Berit: This is what they're looking at. Eleven ceiling tiles and the inside of your nose.
-    Pell: You always did go down early.
+    BREATH: and it's cool down here, and the ceiling's miles off
+    Berit: This is what they look at, when I lift them. Ceiling tiles, and the inside of my nose.
+    Pell: You always did go down early. Up we get.
 * [Fetch the hoist. # voice: KNEE # at: hoist # do: hold]
     ~ heed_knee++
     KNEE: Hoist. That's what it's for.
-    She leaves the ground with her ankles crossed, revolving slightly, like a piano going out of an upstairs window.
-    Pell: I have called flying cues with less ceremony than this.
+    She leaves the ground with her ankles crossed, turning slightly, like a piano going out of an upstairs window.
+    Pell: I have flown scenery with less ceremony than this.
 
-- The porters clap, because they are nice. You send them for coffee. # move: porters to=off
-
-Pell: You were always good at where the weight was.
+- Pell: You were always good at where the weight was. # aim: Find out what Pell wants. # move: pell to=whiteboard
 
 Berit: You could have telephoned.
 
 Pell: You'd have been out. How's the knee?
 
-You wait. Your knee has a view on most things by nine in the morning. It has nothing to say to Pell. # beat
+You wait for it. Your knee has a view on most things by nine in the morning. It has nothing to say to Pell. # beat
 
 Berit: It gets me about.
 
@@ -79,87 +75,92 @@ Berit: It gets me about.
 // ------------------------------------------------------------------
 === commission ===
 
-Pell: They're knocking the Weighhouse down. The flood barrier has to go somewhere, and it turns out we're standing on it. # move: pell to=skeleton
+Pell: They're knocking the Weighhouse down. The flood barrier has to go somewhere, and it turns out our theatre is standing on it.
 
-Pell: So I have it for six weeks. Lights, heating in one dressing room, and a last night that nobody has thought to ask me about. I want to put Inward back on.
+Berit: You came to tell me that?
+
+Pell: I came because I've got it for six weeks first. I want to put Inward back on.
 
 The hoist, which you haven't locked, rolls a hand's width by itself and stops. # beat
 
 KNEE: No.
 
-Berit: There isn't an Inward. It was never written down.
+Berit: There isn't an Inward. Nobody wrote it down.
 
-Pell: We had a video camera, and Odile sold it to pay for the wood. It got in front of an audience once, as far as the middle.
+Pell: We had a video camera. Odile made the dance, and then she sold the camera to pay for the wood.
 
-Pell: So it's in the seven people who did it, or it's nowhere. I've got addresses.
+Berit: It stopped halfway through its first night, Pell.
+
+Pell: I know. I was there.
+
+Pell: So it's in the seven people who danced it, or it's nowhere. I've got addresses.
 
 Berit: Eight people. # beat
 
-Pell: Eight. Yes. I wondered which of us would say it.
+Pell: Eight. Yes. I wondered which of us would say it. # aim: Ask Pell two things before you answer her.
 
 -> pell_questions
 
 = pell_questions
 { c01_questions >= 2: -> pell_list }
 
-* [Why me? # at: skeleton]
-    Pell: You knew everyone's part. You used to stand at the back and do all of them at once with your fingers. It drove Casimir up the wall.
+* [Why me?]
+    Pell: You stood at the back and did everybody's part with your fingers. It drove Casimir up the wall.
     HANDS: We were nosy.
     ~ c01_questions++
     -> pell_questions
-* [Is Odile alive? # at: wall-switches]
-    Pell: Odile is eighty-three, she can't see her own hand, and she shouts at the radio. She said she only made it, so she's the last person to ask.
+* [Is Odile alive?]
+    Pell: She's eighty-three, and she shouts at the radio. She says she only made it, so she's the last person to ask.
     Pell: Then she said, start with Ambrose, and shut the door, there's a draught.
     ~ c01_questions++
     -> pell_questions
-* [What did the others say? # at: training-door]
-    Pell: Six of them told me they've forgotten it, and then said, ask Berit. Emeric picked up. I could hear water. Then he put it down again, very gently.
-    Pell: Not one of them asked me how I was.
+* [What did the others say?]
+    Pell: Six of them said they'd forgotten it. Then they said, ask Berit.
+    Pell: Emeric picked up, and I could hear water. Then he put the telephone down again, very gently.
     ~ c01_questions++
     -> pell_questions
 
 = pell_list
-She gives you an index card. Seven names, seven addresses. Where the eighth would be she has ruled a line and written nothing on it.
+She holds out a card. Seven names, seven addresses. The eighth was you. There she has ruled a line, and written nothing on it. # aim: Give Pell some kind of answer.
 
 Pell: You get me those seven. The middle was yours. I'll ask you for the middle last, and you can say no to my face.
 
 * [Take the card. # at: index-card]
-    There's a phone number on the back for a boiler man.
     SPINE: It may be observed that one has not said no.
     KNEE: I said no. I said it first.
 * [Say you'll look at the card. Only look. # voice: KNEE]
     ~ heed_knee++
-    Berit: I'm not saying anything, I'm looking at it.
+    Berit: I'm not saying anything. I'm looking at it.
     Pell: That's all a rehearsal is.
-* [Ask what happens if it's gone from all of them. # voice: BREATH]
+* [Ask what happens if they really have forgotten. # voice: BREATH]
     ~ heed_breath++
     Pell: Then I'll light an empty stage for fifty-one minutes. I've lit worse.
     BREATH: and that would be, actually that would be
 
-- Pell: Ambrose Tull. Eleven, Patten Row. He goes first because he went first. It's a spring tide tonight, so he'll be in. # hold: index-card
+- Pell: Ambrose Tull goes first, because he went first. He's got a shop in Patten Row. The tide's big tonight, so he'll be in. # hold: index-card
 
 She looks down at your feet.
 
-Pell: You'll want better shoes. # move: pell to=off
+Pell: You'll want better shoes. # aim: Go out of the door, and catch the tram to Patten Row.
 
--> tram
+* [Go and catch the tram. # at: training-door]
+
+- -> tram
 
 // ------------------------------------------------------------------
 === tram ===
 
-The wheel knocks over the rail joints. Five, and then a gap, and then six. Your hands have joined in. # scene: tram-nine # music: pulse-lost # pace: still
+The wheels knock over the joints in the rails. Five, and then a gap, and then six. Your hands have joined in. # scene: tram-nine # music: pulse-lost # pace: still # aim: Ride the tram to Patten Row.
 
-They are doing it small, in your lap, over the handbag. Fingers for feet. Dancers call it marking. It's how you keep your place. # dance: inward-marked memory=0.95
-
-You haven't danced since you were twenty-four.
+They are doing the dance small, on your knee, with fingers for feet. Dancers call it marking. It's how you keep your place. # dance: inward-marked memory=0.95
 
 HANDS: We do this most days. You're usually reading.
 
-A child on the opposite seat takes a mitten out of her mouth, and walks two fingers along her own knee. # learn: tram-hands kind=count
+A child on the opposite seat takes a mitten out of her mouth, and gets two fingers ready on her own knee. # learn: tram-hands kind=count # aim: Do it again on your knee, so the child can copy it.
 
 + [Go on. # learned]
 
-- She has had it from you in one go, across an aisle, on a tram. # beat
+- She has it now. # beat # aim: Ride the tram to Patten Row.
 
 Child: What is it?
 
@@ -174,9 +175,9 @@ Child: Why?
 * [I've forgotten. I'm on my way to ask.]
     Berit: I've forgotten. I'm on my way to ask a man.
     Child: Write it down this time.
-    SPINE: One feels one has been given a note by the director.
+    SPINE: One has been given a note by the director.
 
-- They were all there that night, all the parts of you. They ought to be able to say what happened. # music: off
+- You have never known what happened to you that night. But all the parts of you were there, and one of them ought to be able to say. # music: off # aim: Ask a part of you what happened that night.
 
 * [Ask your knee. # at: knee # do: hold]
     ~ asked = "knee"
@@ -184,18 +185,19 @@ Child: Why?
     KNEE: Next stop's ours.
     It isn't. There are four more.
     KNEE: Then we'll stand.
-    You stand, the whole way to the harbour, with empty seats on both sides. # pace: walk
+    You stand, the whole way to the harbour, with empty seats all round you. # pace: walk
 * [Ask your spine. # at: back # do: hold]
     ~ asked = "spine"
     ~ heed_spine++
-    SPINE: One withdrew. There were artistic differences. One left by the stage door with one's bag packed and one's hair still up.
+    SPINE: One withdrew. There were artistic differences.
     You were twenty-four. You had an opinion about soup.
+    SPINE: One left by the stage door, with one's bag packed.
     There was a bag. You remember the zip.
 * [Ask your breath. # at: chest # do: hold]
     ~ asked = "breath"
     ~ heed_breath++
-    BREATH: and we lost count, that's all, it was fives, it was five and five and five with no edge on it anywhere, and they were waiting, and it went in and in and in
-    You make it go out. There's rain in this memory, you're nearly sure. A wet coat, a street. You asked about a theatre.
+    BREATH: and we lost count, that's all, it was five and five and five, and they were waiting, and it went in and in and in
+    You make it go out. There's rain in this memory, you're nearly sure. A wet coat, a street.
 * [Ask your hands. # at: hands # do: hold]
     ~ asked = "hands"
     ~ heed_hands++
@@ -203,18 +205,20 @@ Child: Why?
     You look at them. One thumb is going round and round the other.
     HANDS: It was dark and we were holding a curtain. Ask someone who was doing something.
 
-- Harbour, says the driver. Mind the water. # pace: walk
+- Harbour, the driver calls. Mind the water. # pace: walk # aim: Get off the tram.
 
--> patten_row
+* [Get off at the harbour. # at: tram-door]
+
+- -> patten_row
 
 // ------------------------------------------------------------------
-// The walking game starts here until the two scenes above can be played. The whole chapter, read
-// as text, goes from the tram to patten_row and never passes through this knot.
+// Only for trying the shop by itself (?test=shop). It says in short what the two scenes above play out.
+// The whole chapter goes from the tram to patten_row and never passes through this knot.
 === slice_opening ===
 
 You are Berit Lome. You were a dancer once. Now you teach hospital porters to lift people. # aim: Find Ambrose Tull's shop.
 
-KNEE: Wet street. Mind how you go. # walk: 1 # auto
+KNEE: Long way to go for a favour. # walk: 1 # auto
 
 That was your knee. Parts of your body talk to you, and nobody else hears them. # auto
 
@@ -226,7 +230,7 @@ HANDS: We brought the card. # auto
 
 Inward stopped halfway on its opening night, twenty years ago, and the eight of you never danced it again. Nobody wrote it down. # walk: 3 # auto
 
-So you have to ask the other seven what they remember. The first is Ambrose Tull, who makes pattens: wooden soles for wet streets. # auto
+So you have to ask the other seven what they remember. The first is Ambrose Tull. # auto
 
 -> patten_row
 
@@ -234,6 +238,10 @@ So you have to ask the other seven what they remember. The first is Ambrose Tull
 === patten_row ===
 
 The sea is coming up through the drains in Patten Row. It has done that at the biggest tides since 1611, and nobody is surprised. # scene: patten-row # tide: half # light: tull-shop # aim: Find Ambrose Tull's shop. # walk: 3 # auto
+
+Everybody here keeps a pair of pattens by the door, wooden soles for wet streets. You have come in your hospital shoes. # walk: 3 # auto
+
+KNEE: Wet street. Mind how you go. # walk: 3 # auto
 
 * [Go into the shop with the wooden soles in the window. # at: shop-door]
 
@@ -429,7 +437,7 @@ Ambrose: I can show you again. It'll be the same as before. # light: bench # aim
 
 He has made you black tea, the way you used to drink it. You take milk now.
 
-Odile, who made the dance, had a rule. If you forget a step, go back to the last thing you were sure of, and start from there.
+Odile had a rule, when she was making the dance. If you forget a step, go back to the last thing you were sure of, and start from there.
 
 * [Ask Ambrose to count all eleven aloud. # voice: SPINE # at: ambrose # do: hold]
     ~ heed_spine++
@@ -624,13 +632,15 @@ Ambrose: I had the first pair and the eighth. So I'm down on the floor twice, ev
 // ------------------------------------------------------------------
 === weighhouse ===
 
-GOODS INWARD, it says over the door. Odile got her title from it. She let the critics think it was something deeper. # scene: weighhouse-lobby # tide: low # light: pass-door
+GOODS INWARD, it says outside, over the street door of the Weighhouse. Odile got her title from it. She let the critics think it was something deeper. # scene: weighhouse-lobby # way: Monday, across the bridge. # tide: low # light: pass-door # aim: Go through the lobby to the stage door, behind the red curtain.
 
-* [Through the pass door, in the dark. # at: pass-door]
+It is Monday morning. The city used to weigh its goods here, and you still have to walk over the scale to get in.
 
-- Your feet do the two steps down before you can warn them. It smells of dust and rope. # scene: weighhouse-stage
+* [Go through to the stage. # at: pass-door]
 
-Pell: When you're ready. Or not. He's brought eight pairs in a laundry bag and I've got a flask.
+- There are two steps down, in the dark. Your feet take them before you can warn them. # scene: weighhouse-stage
+
+Pell: When you're ready. Or not. He's brought eight pairs in a laundry bag and I've got a flask. # aim: Warm up, or start with Ambrose.
 
 * [Lie on your back and let the floor have you. # at: bare-stage # do: lie]
     A bone at a time. At twenty-four that took a minute. Now it takes nine, and the left shoulder won't.
@@ -639,11 +649,15 @@ Pell: When you're ready. Or not. He's brought eight pairs in a laundry bag and I
 * [Start with Ambrose. # at: ambrose]
     KNEE: No warm-up. I'm writing that down.
 
-- You walk everyone who isn't here. # learn: laying-out-places kind=place writes=sure_laying_out most=0.9 with=ambrose
+- Ambrose: It was made for seven of us. I'm only one.
+
+Berit: Then I'll be the others. I'll walk where they walked, and put a pair down where each of them stopped. # learn: laying-out-places kind=place writes=sure_laying_out most=0.9 with=ambrose # aim: Stand in for the missing dancers, one place at a time.
 
 + [Go on. # learned]
 
-- Berit: Take it inward a bit.
+- Ambrose: And me? Somebody has to tell me how it should go. # aim: Give Ambrose a note, and watch him do it.
+
+Berit: Take it inward a bit.
 
 It was the only note Odile ever gave. It could mean smaller, or slower, or stop showing me your neck.
 
@@ -657,24 +671,24 @@ You haven't the least idea. There's nobody behind you to look round at. # beat
     He goes down like a man getting into cold water, by stages, with his eyes open. It takes him three goes to get up.
     Ambrose: Twenty years ago that was easy, and I was thinking about my supper. # music: off
 - laying_out == "leave":
-    He sets seven pairs, and goes and sits in row C. Nobody comes. # dance: laying-out-left memory=1
+    The pairs stand where he set them before you came. He waits by Pell's desk, and nobody walks on. # dance: laying-out-left memory=1
     You could swear to one of the people. It's in the way the pairs stand, a little pigeon-toed on the left.
-    Ambrose has his arms folded. His right foot, on the carpet, is doing the walk.
+    Ambrose has his arms folded. His right foot is doing the walk.
 - else:
-    There's a place in the turn where your weight goes into his palm and he gives it back. # dance: laying-out-remade memory=0.1 # music: laying-out-remade
-    The last pair goes down on the hook, and it swings. There's nobody on the floor. You miss them, and you do it again.
+    He hands you the pair at the height of the bench. Your weight goes into his palm, and he gives it back. # dance: laying-out-remade memory=0.1 # music: laying-out-remade
+    There's nobody down on the floor. You miss them, and you do it again.
     Ambrose: It's like doing the washing-up with a lot of people. # music: off
 }
 
-That leaves the eighth pair. He puts it in your hands. The boards still have half a cross in pink tape. # hold: eighth-pair # light: tape-cross
+That leaves the eighth pair. He puts it in your hands. There is one tape cross left, the pale one by the curtain. # hold: eighth-pair # light: tape-cross # aim: Put the eighth pair on the pale cross by the curtain.
 
-Ambrose: Which way?
+Ambrose: I got it wrong last time. Which way round?
 
-* [Toes facing home. # at: tape-cross-home # do: carry]
+* [Toes facing in, towards the stage. # at: tape-cross-home # do: carry]
     ~ facing = "home"
-    Berit: Home. So whoever it is can walk in.
+    Berit: In. So whoever it is can walk on.
     He checks them, and checks them once more.
-* [Toes facing out. # at: tape-cross-wing # do: carry]
+* [Toes facing out, towards the curtain. # at: tape-cross-wing # do: carry]
     ~ facing = "out"
     Berit: Out. Whoever it is might want to leave. They ought to have shoes for that as well.
     He thinks about it, and his shoulders come down.
@@ -682,19 +696,19 @@ Ambrose: Which way?
     ~ facing = "his"
     You turn your back. You hear the wood touch down, once, and stay down.
 
-- Ambrose goes off to help Pell find a fuse. # move: ambrose to=off # hold: none # light: stage-right-wing
+- Pell: Ambrose. Come and hold a torch. I've lost a fuse. # move: ambrose to=off # hold: none # light: stage-right-wing # aim: Stand where you waited that night, behind the second curtain.
 
-* [Stand in the wing, stage right, second one back. # at: stage-right-wing # do: hold]
+* [Stand behind the second curtain, and take hold of it. # at: stage-right-wing # do: hold]
 
 - The floor has a seam here. Your left foot finds it before you do.
 
 HANDS: We're all right. We're only holding this.
 
-At the height of your hip the nap has gone from the drape, in a patch the size of a palm. Eleven weeks of somebody standing here. It fits.
+At the height of your hip the cloth is worn smooth, in a patch the size of a palm. Eleven weeks of somebody standing here. It fits.
 
 {
-- told == "knee": KNEE has said nothing since the lobby. On Friday you told a kind man that it was to blame, and it let you.
-- told == "unknown": You said on Friday that you didn't know. You said it again on Saturday, to the kettle.
+- told == "knee": On Friday you told a kind man that it was your knee. Your knee let you, and it has nothing to say now.
+- told == "unknown": You told Ambrose on Friday that you didn't know. You said it again on Saturday, to the kettle.
 - else: You told Ambrose on Friday that you never saw the shoes. You look now. From here you couldn't miss them.
 }
 
@@ -702,7 +716,7 @@ Pell: Standing by?
 
 Nobody says go. # beat
 
-EAR: That's nine.
+EAR: That's nine. # aim: Listen.
 
 You don't know this one.
 
@@ -710,7 +724,7 @@ EAR: Drips. There's a bucket up there somewhere. Carry on, don't mind me.
 
 Berit: How long have you been there?
 
-EAR: I don't do how long. I do counts. There's the big one. I've had that going twenty years, it's enormous. And there's the little one, from that night.
+EAR: I don't do how long. I do counts. There's a big one I've had going twenty years, it's enormous. And there's the little one, from that night.
 
 Berit: I thought we lost count that night.
 
@@ -739,25 +753,48 @@ EAR: One, two, three.
 === function bark_training_room(what, how) ===
 {
 - what == "poster" && how == "near":
-    SPINE: Badly drawn. Look at that lumbar curve.
-- what == "skeleton" && how == "near":
-    HANDS: Someone's put a glove on it.
-- what == "skeleton" && how == "touch":
-    KNEE: His are lovely. Never used.
+    SPINE: A poster about posture. Nobody in it.
+- what == "poster" && how == "name":
+    Look at the poster.
+- what == "poster" && how == "look":
+    It says that lifting is easy, in four colours. Whoever made it had not met anybody.
 - what == "hoist" && how == "near":
     KNEE: Lock the wheels.
 - what == "hoist" && how == "back":
     KNEE: You didn't lock the wheels.
-- what == "porters" && how == "pass":
-    SPINE: Eight people looking. Chin.
-- what == "porters" && how == "back":
-    HANDS: The tall one's got odd socks.
+- what == "whiteboard" && how == "name":
+    Look at the whiteboard.
+- what == "whiteboard" && how == "look":
+    It is perfectly clean. Nobody has ever learned to lift from a whiteboard.
+- what == "bed" && how == "near":
+    KNEE: That bed. Five minutes. Nobody would know.
+- what == "bed" && how == "name":
+    Look at the bed.
+- what == "bed" && how == "look":
+    Pell: I tried that first. One of them tucked me in.
+- what == "smocks" && how == "near":
+    HANDS: Two smocks. Someone's ironed one.
+- what == "wheelchair" && how == "near":
+    KNEE: Not yet, thank you.
+- what == "chairs" && how == "near":
+    HANDS: Nine hundred chairs we've stacked, about.
+- what == "cabinet" && how == "near":
+    HANDS: The cabinet door sticks. Lift it.
+- what == "basin" && how == "name":
+    Wash your hands.
+- what == "basin" && how == "look":
+    HANDS: Again?
+    It is a rule. You have washed them eleven times since breakfast.
 - what == "lino" && how == "near":
     BREATH: it's always cooler by the floor, and
-- what == "door" && how == "near":
-    BREATH: canteen, and wet coats, and
+- what == "training-door" && how == "near":
+    BREATH: soup, and wet coats, and
+- what == "training-door" && how == "early":
+    Pell: I haven't finished, Lome.
+- what == "thing" && how == "early":
+    Pell: Leave that. I'm over here.
 - what == "room" && how == "run":
-    KNEE: It's a basement. Where are we going?
+    KNEE: It's a classroom. Where are we going?
 - what == "pell" && how == "off1":
     Pell: I'm not a sack. I'm coming when you come.
 - what == "pell" && how == "off2":
@@ -772,10 +809,14 @@ EAR: One, two, three.
     SPINE: One rises to it.
 - what == "aisle" && how == "run":
     KNEE: On a tram.
-- what == "wheel-seat" && how == "near":
-    KNEE: There. It's warm, that one.
 - what == "window" && how == "near":
-    BREATH: sugar works, and it's all gone sweet, and
+    BREATH: ships, and cranes, and the sky going, and
+- what == "window" && how == "name":
+    Look out of the window.
+- what == "window" && how == "look":
+    One of the cranes still has a light in its cab. There is always somebody up there who hasn't gone home.
+- what == "driver-door" && how == "near":
+    KNEE: He takes that bend too fast.
 - what == "child" && how == "near":
     HANDS: That mitten's been darned twice.
 - what == "tram-hands" && how == "off1":
@@ -851,7 +892,7 @@ EAR: One, two, three.
 - what == "stove" && how == "name":
     Warm your hands at the stove.
 - what == "stove" && how == "look":
-    Ambrose: Odile is eighty-three, and she won't help you. Did Pell say? She made it, so she won't be asked.
+    Ambrose: Don't sit on that. People do.
 - what == "rehearsal-tape" && how == "name":
     Look at the tape player.
 - what == "rehearsal-tape" && how == "look":
@@ -957,18 +998,47 @@ EAR: One, two, three.
     HANDS: No works in it. It can't tell.
 - what == "scale" && how == "run":
     SPINE: One used to go round.
+- what == "scale" && how == "name":
+    Look at the scale.
+- what == "scale" && how == "look":
+    Odile had the works taken out, so that no dancer would ever cross her lobby and be told a number.
 - what == "notice" && how == "near":
     SPINE: They've spelled demolition correctly.
+- what == "notice" && how == "name":
+    Read the notice board.
+- what == "notice" && how == "look":
+    The demolition order has the best place. Next to it, somebody is still selling a bicycle.
+- what == "bar" && how == "near":
+    BREATH: coffee, no, where coffee was, and
+- what == "bar" && how == "name":
+    Look at the coffee bar.
+- what == "bar" && how == "look":
+    The buns under the glass are painted wood. They are left over from a play.
+    HANDS: We've checked.
+- what == "box-office" && how == "name":
+    Look at the box office.
+- what == "box-office" && how == "look":
+    The night Inward stopped, people queued at that window for their money back. One of them asked if they could pay again.
 }
 
 === function bark_weighhouse_stage(what, how) ===
 {
-- what == "seats" && how == "near":
-    HANDS: Bed sheets. Those are bed sheets.
-- what == "row-d" && how == "pass":
-    SPINE: Shoulders.
 - what == "prompt-desk" && how == "near":
-    Pell: Don't lean on that. It's only paint holding it.
+    Pell: Don't lean on that. I'm holding it up.
+- what == "prompt-desk" && how == "name":
+    Look at Pell's desk.
+- what == "prompt-desk" && how == "look":
+    Pell: I called every show from there. Don't move the pencil.
+- what == "work-light" && how == "near":
+    SPINE: One bulb. One has been lit worse.
+- what == "bricked-door" && how == "near":
+    HANDS: There was a door here.
+- what == "bricked-door" && how == "name":
+    Look at the bricked-up doorway.
+- what == "bricked-door" && how == "look":
+    Pell: That's where the carts came in. It was bricked up before any of us. People still walk into it.
+- what == "radiator" && how == "near":
+    BREATH: cold, and it ticks anyway, and
 - what == "stage" && how == "run":
     BREATH: and it's big, I'd forgotten, and it's all
 - what == "stage" && how == "back":
@@ -988,7 +1058,8 @@ EAR: One, two, three.
 - what == "laying-out-places" && how == "off2":
     Pell: Casimir went round that. He said it was damp.
 - what == "laying-out-places" && how == "off3":
-    Pell comes out with her pencil and stands on the tape herself.
+    Ambrose: Those two? Always within reach of each other.
 - what == "laying-out-places" && how == "help":
-    Ambrose: Do Sunniva. She's easy. She just turned up.
+    Ambrose: There's Sunniva. You never had to look for her.
 }
+

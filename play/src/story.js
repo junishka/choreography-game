@@ -1,8 +1,8 @@
 // Ink owns what is said, the choices, and the order of things. This turns lines and tags into events and nothing else.
 import { Story } from '../vendor/inkjs/ink.mjs';
-export function parseTags(tags) { const o = {}; for (const t of tags || []) { const m = t.match(/^\s*([\w-]+)\s*(?::\s*(.*))?$/); if (!m) continue; if (m[1] === 'aim' || m[1] === 'until') { o[m[1]] = (m[2] || '').trim(); continue; } const [head, ...rest] = (m[2] || '').trim().split(/\s+/); o[m[1]] = head || true; for (const r of rest) { const [k, v] = r.split('='); if (v !== undefined) (o[m[1] + '.'] ||= {})[k] = v; } } return o; }
-export function createTale(json, saved) {
-  const ink = new Story(json); ink.onError = m => console.warn('ink:', m); if (saved) ink.state.LoadJson(saved); else ink.ChoosePathString('slice_opening');
+export function parseTags(tags) { const o = {}; for (const t of tags || []) { const m = t.match(/^\s*([\w-]+)\s*(?::\s*(.*))?$/); if (!m) continue; if (/^(aim|until|way)$/.test(m[1])) { o[m[1]] = (m[2] || '').trim(); continue; } const [head, ...rest] = (m[2] || '').trim().split(/\s+/); o[m[1]] = head || true; for (const r of rest) { const [k, v] = r.split('='); if (v !== undefined) (o[m[1] + '.'] ||= {})[k] = v; } } return o; }
+export function createTale(json, saved, from) { // from: the knot to begin at. Without it, the chapter's own beginning
+  const ink = new Story(json); ink.onError = m => console.warn('ink:', m); if (saved) ink.state.LoadJson(saved); else if (from) { ink.Continue(); ink.ChoosePathString(from, false); } // inside the chapter's tunnel, so that it can end as it should
   return {
     ink, get more() { return ink.canContinue; },
     next() { while (ink.canContinue) { const raw = ink.Continue().trim(), tags = parseTags(ink.currentTags); if (!raw && !Object.keys(tags).length) continue; const m = raw.match(/^([A-Z][\w' ]{0,18}):\s+(.*)$/); return { who: m ? m[1] : null, voice: !!m && /^[A-Z]{2,}$/.test(m[1]), text: m ? m[2] : raw, tags }; } return null; },

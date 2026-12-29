@@ -2,7 +2,7 @@
 import { createScore } from '../../score/score.js';
 import SAMPLES from '../../score/samples/chapter1.js';
 import { TUNE } from './tuning.js';
-const LED_BY = 'piano'; // THE ONE LINE: 'piano' is score/preview/a-laying-out.mp3, 'organ' is b-laying-out.mp3. Build and reload
+const LED_BY = 'band'; // THE ONE LINE: 'band' is the outside musician's second sketch in its own sounds, 'piano' is the same notes with the piano on the tune. Build and reload
 export function createSound() {
   let score = null, own = null, cueing = null; try { score = createScore({ volume: TUNE.volume, memorySeconds: .6, arrangement: LED_BY, recordings: SAMPLES, warn() {} }); } catch (e) { console.warn('no score', e); }
   const safe = f => { try { return f(); } catch { return null; } };

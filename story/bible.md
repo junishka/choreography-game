@@ -478,13 +478,13 @@ Berit is walked through each place, seen from the side like a stage set. The hot
 
 | Scene | Chapters | Hotspot ids |
 |---|---|---|
-| `training-room` | 1 | `pell`, `poster`, `lino`, `hoist`, `skeleton`, `wall-switches`, `training-door`, `index-card`; `porters` |
-| `tram-nine` | 1 | Berit's own `knee`, `back`, `chest`, `hands`; `child`, `wheel-seat`, `strap`, `window`, `aisle` |
+| `training-room` | 1 | `pell`, `whiteboard`, `lino`, `hoist`, `index-card`, `training-door`; `poster`, `bed`, `smocks`, `wheelchair`, `chairs`, `cabinet`, `basin`. The porters are never in the picture |
+| `tram-nine` | 1 | Berit's own `knee`, `back`, `chest`, `hands`, and `tram-door`; `child`, `driver-door`, `strap`, `window`, `aisle` |
 | `patten-row` | 1 | `shop-door`; `drain-cover`, `gutter`, `lamp`, `neighbour`, `dog`, `window` |
 | `tull-shop` | 1 | `ambrose`, `bench`, `rehearsal-tape`, `eight-lasts`, `eighth-pair`, `programme-stuffing`, `boots`, `coat`, `green-kneeler`, `boathook`, `nail-pair`, `stove`; `joris-pattens`, `kettle-curtain`, `soles`, `calendar`, `key-machine`, `floor` |
 | `tide-steps` | 1 | `ambrose`, `top-step`, `boathook`, `lamp`; `row-of-pattens`, `railing`, `water`, `neighbour`, `chip-fork` |
-| `weighhouse-lobby` | 1, 17, 18 | `pass-door`; `scale`, `notice`, `goods-inward`, `box-office`, `street-door` |
-| `weighhouse-stage` | 1, 3, 6, 9, 14 | `ambrose`, `bare-stage`, `tape-cross-home` and `tape-cross-wing` (the two sides of the half cross), `stage-right-wing`; `pell`, `prompt-desk`, `seats`, `row-d`, `tape-cross`, `stage`, `work-light`, `piano-dolly` |
+| `weighhouse-lobby` | 1, 17, 18 | `pass-door`; `scale`, `notice`, `bar`, `box-office`, `street-door`. GOODS INWARD is over the street door, outside |
+| `weighhouse-stage` | 1, 3, 6, 9, 14 | `ambrose`, `bare-stage`, `tape-cross-home` and `tape-cross-wing` (the two sides of the tape cross: into the stage, and out to the curtain), `stage-right-wing`; `pell`, `prompt-desk`, `bricked-door`, `radiator`, `tape-cross`, `stage`, `work-light`. The seats are where the player is |
 | `vold-studio` | 2 | `casimir`, `lio`, `shoal-poster`, `thirteen-shirts`, `dented-roller`, `telephone`, `fishing-net`, `letter`, `mirror`, `lift` |
 | `tram-terminus` | 2 | `casimir`, `crowd`, `tram-shelter`, `bench` |
 | `noor-flat` | 4 | `noor`, `binoculars`, `eye-splice`, `two-egg-cups`, `worn-cushion`, `tapping-table`, `noor-envelope`, `window` |

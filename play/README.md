@@ -1,6 +1,6 @@
-# Marking, first playable slice
+# Marking, chapter one
 
-Patten Row, Ambrose's shop, the tide steps. She walks, handles things, and learns eleven counts of Laying Out by holding and letting go.
+A hospital training room, a tram, Patten Row, Ambrose's shop, the tide steps, the Weighhouse. She walks, handles things, and learns eleven counts of Laying Out by holding and letting go.
 
     npm install        # once, for esbuild
     node build.mjs     # reads ../story, ../motion, ../score, ../src/figure.js
@@ -10,15 +10,16 @@ No server is needed, and nothing is fetched at run time.
 
 | Address | What it is |
 |---|---|
-| `dist/index.html` | the slice, from the street to the decision; saves as it goes |
+| `dist/index.html` | chapter one, from the training room to the stage; saves as it goes |
 | `?test=count` | one key, one cue, one figure. No story, no set (risk test 1) |
-| `?test=shop` | the slice, always from the beginning, never saved. Esc shows what the player did unasked |
+| `?test=shop` | from the street on, always from there, never saved. Esc shows what the player did unasked |
+| `?from=name` | starts at one place, with what the player would have by then, and saves nothing over: `training`, `tram`, `street`, `patten`, `shop`, `steps`, `decision`, `weighhouse`, `stage`. For the last two add `&as=restore`, `leave` or `remake` |
 | `?test=list` | the same text as a list of choices, nothing to walk (risk test 2) |
 | `&figure=plain` | the flat stand-in figure, for quick tests. A machine that cannot draw the figure (no WebGL2, or the renderer fails) gets it too. The game does not watch its own speed: slow frames never make the drawn figure coarser or flat |
 
 ## Hands
 
-Arrows or A and D go, and Shift runs. She goes only while a direction is held: nothing walks her anywhere, not a click, a number key, Tab, or the start of a dance. The one exception is the last half step that stands her squarely at a thing she has just been told to touch. Space touches; keeping it turns a thing over, or does what has to be held. In a dance, hold and let go. Down kept for half a second kneels, longer sits; tapped, Up and Down change depth. A click goes on with the text, and presses the thing she is standing at. M marks it, C is Pell's card, N hides or shows the count, L looks at something optional nearby, a number key takes an answer that has no place in the room, Esc stops.
+Arrows or A and D go, and Shift runs. She goes only while a direction is held: nothing walks her anywhere, not a click, a number key, Tab, or the start of a dance. The one exception is the last step that stands her squarely at a thing she has just been told to touch, or on a cross when space is held to place a dancer; on the deep stage that step can be a metre towards the back, and she steps off the cross again when the dancer is there. Leaving the shop puts her outside the door and does not walk her on. Space touches; keeping it turns a thing over, or does what has to be held. In a dance, hold and let go. Down kept for half a second kneels, longer sits; tapped, Up and Down change depth. A click goes on with the text, and presses the thing she is standing at. M marks it, C is Pell's card, N hides or shows the count, L looks at something optional nearby, a number key takes an answer that has no place in the room, Esc stops.
 
 ## The counting rule
 
@@ -70,7 +71,38 @@ These six are a matter of a name. The other handling takes in `../story/dance-li
 - **Lines that arrive by themselves**: any line with `# auto`, and the last line before a choice. Space still hurries them.
 - **Optional looks**: a spot with no choice on it is offered with the L key when she is near, if its bark has a `name` (what the page offers) and a `look` (what is said). Once each. Nothing depends on them.
 
-The slice starts at the knot `slice_opening`, which stands in for the two scenes it doesn't play.
+The chapter starts where the ink does, at `training_room`. `?test=shop` and `?from=street` start at the knot `slice_opening`, which says in short what the first two scenes play out.
+
+## The rest of chapter one
+
+`src/company.js` holds everybody who isn't Berit or Ambrose, the seated tram, and the two interactions below. `src/rooms.js` is the four rooms.
+
+**From place to place.** A line with a new `# scene:` holds the picture for two seconds with one clause of travel on a strip of paper, and then she is there. The clauses are `WAYS` in `company.js`; `# way: text` on the line itself comes first.
+
+**`tram-hands` (`kind=count`): what it asks.** She is seated and can't walk. Press and hold space: two fingers of her near hand walk along her own thigh, one step to a count, and the numbers light up. Let go on the last number and the hand goes back to the start. Then the child does the same number of steps on her own knee, and nothing need be pressed. It wants a five and then a six (a six first is taken too, and then it asks for the five). Any other length counts for nothing, the child copies it all the same, and seven phrases end it whatever they were. After both, the child pats the place. A press while the child is still going is kept, and starts when she has finished. M does it once and goes on. About 25 seconds.
+
+**`laying-out-places` (`kind=place`): what it asks.** The arrows walk her about the stage with a pair of pattens in her hands. There are tape crosses for all seven. Walk to the one where a dancer stood, then **hold** space for about three seconds: she goes down as that dancer did and sets the pair, and they stay there, in chalk line. Letting go early stands her up again and loses nothing. The next pair is in her hands a moment later. Four holds, always in this order, and each needs a sentence saying where that person stood, because that is what the player looks for:
+
+| line in `how.js` | who | where |
+|---|---|---|
+| `place-hedda` | Hedda | the cross next to Ambrose on the right, so that she has her back to him. The cross on his left is the wrong one |
+| `place-casimir` | Casimir | the far right, the longest way to come |
+| `place-noor` | Noor and Piet | two crosses close together, right of the middle. One hold does both |
+| `place-emeric` | Emeric | the far left, the only one still empty: while she looks for it Sunniva turns up by herself, with the `help` bark |
+
+A wrong cross lets her halfway down and no further. Whoever it is shows faintly in the right place for a moment, and the first time for each person there is a bark: `off1` for Hedda, `off2` for Casimir, `off3` for Noor and Piet. Coming near the right cross makes them flicker before anything is pressed. Nothing can be failed. M fills all six. It writes `sure_laying_out`, 0.9 at most.
+
+**Asking a part of herself, on the tram.** Left and right move her attention from knee to back to chest to hands, and her own hand goes there; hold space asks. A number key asks directly. The line for it is `part` in `how.js`.
+
+**The eighth pair.** `# hold: eighth-pair` puts it in her hands (not shown). A choice at `tape-cross-home` or `tape-cross-wing` with `# do: carry` walks her to that side of the cross and she sets it down, toes that way. At `ambrose` the picture holds and it is done; it is drawn end on, so that nobody can tell.
+
+**The dance on the stage.** `# dance: laying-out-restored`, `-left` or `-remade`, in the scene `weighhouse-stage`, plays `startFinale()`: 22, 17 and 16 seconds. The page waits for it; M ends it. `# dance: inward-marked` starts her hands and nothing else.
+
+**What isn't shown:** lying down and getting up (`# do: lie`), Pell in the hoist, sitting down and standing up on the tram, a pair coming out of the bag, or changing hands before the last choice.
+
+**Pell, the child, and the six in chalk** are `OTHERS` and `COMPANY` at the top of `company.js`. What they look like isn't in the story, so it is a choice made there.
+
+**The end.** When the ink runs out, the closing card: words in `CLOSE` in `how.js`.
 
 ## Putting real drawings in
 
@@ -81,6 +113,8 @@ Put PNGs in `play/art/` with an `art.json`, and build. Anything missing keeps it
       "berit-walk":       { "file": "berit-walk.png", "n": 12, "rows": 2, "height": 1.9, "foot": 0.96 } }
 
 **The illustrated places** are the default. `python3 -I ../tools/sets/gen.py` cuts them from `../art-sources/generated/full/`, then `python3 -I ../tools/sets/cut.py`, then build. Staging (where she walks, what is where) is in `src/shop-gen.js`, in pixels of a picture 2000 wide. `tall` is metres of picture above and below the foot of the wall: it fills the frame top to bottom and the view follows her. A new picture under the same name replaces the old one; if things in it moved, move the numbers. `python3 -I ../tools/sets/lift.py full.jpg cleared.jpg outdir` cuts whatever the first picture has and the second has not.
+
+**The training room, tram, lobby and stage** are in `src/rooms.js`, each read off its picture: `k` pixels to a metre, `f` the foot of the back wall, `see` the rows that fill the frame. `at` is where the other people are. `things` made with `over()` are cut from the picture and drawn only when somebody is behind them. They have no drawn version and are the same at every `?art=`.
 
 **The places drawn in code** are at `?art=drawn` (`node ../tools/sets/draw.mjs`), the first flat room at `?art=gen`, museum cuttings over the illustrated shop at `?art=box+cut`.
 

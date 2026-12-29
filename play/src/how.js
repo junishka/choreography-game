@@ -17,7 +17,20 @@ export const HOW = {
   mark: 'Press M if you would rather skip the counting.',
   back: 'Walk to the tape on the floor. That is your place to begin from.', // these two come back as often as they are needed. Nothing walks her there
   beside: 'Walk up to Ambrose and stop just to the right of him.',
+  'tram-hands': { good: 2, hold: 'Hold space while your fingers walk, and let go while the last number is red: first five, then six.', press: 'Press space to start your fingers walking, and again while the last number is red: first five, then six.' },
+  'laying-out-places': 'Walk to the cross where a dancer stood, and hold space until they are there.',
+  // the four she walks, one after another. Each needs to say where that dancer stood
+  'place-hedda': 'Hedda stood just to the right of Ambrose, with her back to him: walk to that cross, and hold space until she is there.',
+  'place-casimir': 'Casimir always came the furthest: walk to the cross at the far right, and hold space.',
+  'place-noor': 'Noor and Piet were never more than an arm apart: walk to the two crosses that are close together, and hold space.',
+  'place-emeric': 'Emeric took whatever place was left: find the last empty cross, and hold space.',
+  part: 'Left and right move from one part of you to another. Hold space to ask it.',
   'laying-out-tape': { good: 3, hold: 'Hold space to walk: each step is one count. Let go while the 7 is red. You need three good rounds.', press: 'Press space to walk: each step is one count. Press again while the 7 is red. You need three good rounds.' },
   'ambrose-down': { hold: 'Hold space for about five seconds, until this slip has filled.', press: 'Hold space for about five seconds, until this slip has filled.' },
   'laying-out': { good: 3, hold: 'Hold space to walk, and let go while the 7 is red. Hold again to go down, and let go while the 4 is red. You need three good rounds.', press: 'Press space to walk, and again while the 7 is red. Press to go down, and again while the 4 is red. You need three good rounds.' },
+};
+// the card at the end of the chapter
+export const CLOSE = {
+  title: '1. Laying Out', restore: 'Ambrose will go down to the floor for the last four counts, as it was made.', leave: 'The pairs will be there when the lights come up, and nobody will be seen to set them.', remake: 'The pairs will go from hand to hand, at the height of a bench.',
+  home: 'The eighth pair has its toes towards the stage.', out: 'The eighth pair has its toes towards the way out.', his: 'Only Ambrose knows which way the eighth pair is facing.', last: 'One of seven.', again: 'Begin again',
 };
