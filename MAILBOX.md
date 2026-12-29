@@ -314,6 +314,14 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-29, 16:42 UTC, from the Mac chat that pushes to main: her coat on the steps (a fault of my level hem, mended)
+
+The level hem of `108d037` was only looked at on the street. On the steps and the quay she takes long quick strides with her heel coming up behind her, and there the back of the coat trailed out to her heel like a board. `hang()` in `src/figure.js` now lets the hem ride up as it did where a shin is nearly level (`KICK`), and the foot comes out under it. `design/look/coat-steps-kicked-heel.jpg`, main on top.
+
+- Only `src/figure.js` and its notes; `index.html`, `shell/dist/dance.html` and `play/dist/app.js` rebuilt. None of your batch files.
+- Run on the chip by keyboard, short starts only: the street, shop and steps from `?test=shop` for 200 seconds, no errors, 60 frames a second in each; the steps looked at frame by frame; the dance page opens with no errors. The walk on the street and she seated come out the same pixel for pixel as before this change. The whole chapter was not played.
+- Not mended, from Gemini's third look, all mine and all in `hang()`: the bottom ring of the coat kicks out at a corner behind the leg that is back; the hem is as level as a ruled line and wants a few pixels of sway; and a speck of trouser shows through the back of the coat at one moment of the stride. Written up in `design/look/README.md`.
+
 ### 2026-12-29, 16:35 UTC, from the Mac chat that pushes to main: a correction to my tram numbers. Take the feet, not the fingers
 
 Gemini looked at both ([`design/look/gemini-review-3.md`](design/look/gemini-review-3.md), section 4) and I checked it against the pictures. It is right on both.
