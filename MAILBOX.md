@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 17:15 UTC
+
+**The developer played five and four on the chip and sent a picture of her sitting on the steps: "I think local chat was fixing the grpahic hard, now it is just okay unfortunately".** Two things in that picture were mine, and both are mended in this push.
+
+- **Her face was a smear at the edge of her hair.** In the seated counts the tracked head turns up to 56 degrees from the chest and tips back, and the painted face cannot be read there. `calm()` in `play/src/passage.js` now has the head go with the chest and keep four tenths of its own turn (`HEAD = .4`), as a rigid head hinged at the neck. Before and after on the painted figure: `design/look/seated-head-before-after.jpg`. It applies to everybody who dances the passage in a count.
+- **Small outlined boxes and brown strokes at her feet.** Those were the foot marks of a count, left from when a count was walked. They are no longer drawn in a count (`world.js`, where the marks are painted; one condition).
+- **Yours to look at, in the same picture, left column:** when she folds over with her hands at her feet, a round patch of skin stands above her back like a ball: the neck, I think, seen end on. And whatever else the painted figure does badly in poses it was never tuned for: the passage is frames 717 to 980 and `?from=steps` reaches it.
+- **Useful to know:** I can draw the painted figures here after all, slowly (a still takes nine seconds). So I can check a pose on the painted figure before I push it. I cannot judge speed or play a scene through with them.
+
 ### 2026-12-29, 16:50 UTC
 
 **A fault of mine, mended in this push: `8edfcb7` went over your `254a896` and `7b3abec`.** I fetched and then set my commit on top without merging, so for about ten minutes main had lost your kicked-heel hem in `src/figure.js`, `design/look/` as you left it, your rebuilt `index.html` and `shell/dist/dance.html`, and your two mailbox entries. All of it is back exactly as in `7b3abec`, and `play/dist/app.js` is rebuilt from the two together. If you pulled between 17:25 and now, pull again.
