@@ -1,0 +1,585 @@
+// MARKING
+// Chapter 3: Mooring, her half
+//
+// It follows chapter2.ink and is written to be included after it, in marking.ink. The state it reads and writes is in
+// state.ink, which only chapter1.ink includes. To run this chapter by itself compile chapter3-alone.ink.
+// Variables starting with c03_ matter only inside this chapter.
+//
+// The dance is frames 1590 to 2182 of motion/motion.json: twenty-four counts of 24.7 frames, which is eight threes.
+// The counts, the moves, what each learning place asks for and what each dance id shows are in design/chapter3/plan.md.
+//
+// "NEW:" in a comment names something the line under it needs that neither play/README.md nor chapter two's plan offers yet.
+// The bark_ functions at the end hold what is said in passing. Nothing in them may be needed.
+
+VAR c03_objects = 0
+VAR c03_saw_envelope = false
+VAR c03_oskar = false
+// Where the chapter has got to, for the doors: "rope", "learn", "ship", "cab", "talk", "floor", "post", "decide", "end"
+VAR c03_stage = "rope"
+
+-> crane_quay ->
+
+// ------------------------------------------------------------------
+=== crane_quay ===
+
+// NEW: scene crane-quay
+You have two parts of Inward now. The third is called Mooring, and it's for two people. Noor Haddix danced the first half of it, and she works here, under this crane or on top of it. # chapter: Mooring, her half # scene: crane-quay # way: Tuesday evening, to the end of the east quay. # music: off # until: Walk in under the crane. # aim: Get Noor to show you her half of the dance.
+
+// NEW: act flat-hand
+Noor: Stop there. That's where things land. # act: flat-hand
+
+Berit: Hello, Noor.
+
+Noor: You want Mooring. I've still got it, and I've got a ship at nine. How heavy are you?
+
+Berit: Why?
+
+Noor: There's a tug-of-war on Saturday, us against the west bank. The man at the end of my rope has hurt his back.
+
+Berit: I teach people how not to do that.
+
+Noor: Then you'll be good at it. Pick up that end.
+
+Berit: I came about the dance.
+
+// NEW: learn kind=rope. She runs, and the rope between them has to stay straight
+Noor: This is about the dance. I move, you move, and the rope stays off the ground. # learn: mooring-rope kind=rope with=noor # aim: Keep the rope straight between you and Noor. When she stops, lean back on it.
+
++ [Go on. # learned]
+~ c03_stage = "learn"
+
+- Noor: You didn't pull. Everybody pulls. Are you free on Saturday?
+
+* [I'll think about it. # say]
+    Noor: People who think about it are always at a wedding.
+* [I know a man the size of a door. # say]
+    ~ c03_oskar = true
+    Noor: Does he fall over?
+    Berit: He's a hospital porter. He's very careful.
+    Noor: Bring him.
+
+- Berit: And Mooring?
+
+Noor: Mooring's a boat and a post. One of us stands still, and the other one goes out on the end of his arm. I'm the boat first, and then Piet is.
+
+Piet Sorley danced the other half. He and Noor lived together then, and they don't now.
+
+* [Watch Noor's half. # at: belt]
+
+// NEW: dance mooring-short, frames 1590 to 1836, held on one leg until her foot comes down
+- Noor: Reach, kick, turn. Step, spring, and a long one. Then he's got my wrist, and I lean. # dance: mooring-short memory=0.1 at=belt
+
+EAR: Ten.
+
+Noor: And then Piet sits down with his arms round his head. He gets up, he runs, he jumps, and he lands on one leg like a stork.
+
+Berit: That's Piet's half. What do you do, after you lean?
+
+Noor: I wait for him.
+
+Berit: For fourteen counts?
+
+Noor: I'm very patient. Get on the belt. It's dry there, and it's softer than it looks.
+
+// NEW: counts 1 to 6, with this chapter's own keys
+Noor: It goes in threes. Reach, kick, turn, and then step, spring, and long. # learn: mooring-out kind=phrase with=noor at=belt # aim: Learn the way out. Reach, kick, turn, then step, spring, and a long step.
+
++ [Go on. # learned]
+
+- Noor: You kicked my crane.
+
+Berit: It's very close.
+
+// NEW: counts 7 to 12, wrist to wrist
+Noor: Now I'm Piet. Give me your wrist, and lean till there's only me keeping you up. # learn: mooring-lean kind=phrase with=noor at=belt # aim: Lean on Noor's wrist. She opens her hand on eight. Stay up on one leg.
+
++ [Go on. # learned]
+~ c03_stage = "ship"
+
+- Berit: You dropped me!
+
+Noor: That's the dance. Piet lets go on eight. I'm used to it.
+
+// NEW: act ship-horn
+A ship sounds its horn, and Noor is already on the ladder. # act: ship-horn
+
+Noor: Forty boxes. You can come up and watch, if you don't mind heights.
+
+KNEE: Nobody has asked me about ladders.
+
+* [Climb up after her. # at: crane-ladder # do: hold]
+
+- -> cab
+
+// ------------------------------------------------------------------
+=== cab ===
+~ c03_stage = "cab"
+
+// NEW: scene crane-cab
+The cab has a glass floor. Noor sits with the whole harbour between her boots, and a red box coming up at her on four ropes. # scene: crane-cab # way: Up the ladder, forty metres. # aim: Look at two things in the cab while Noor works.
+
+Noor: Stand behind me, and talk if you like. I can lift and talk.
+
+-> things
+
+= things
+{ c03_objects >= 2: -> swing }
+
+* [Look at the egg cup. # at: egg-cup]
+    -> eggcup
+* [Look at the envelope behind the lamp. # at: noor-envelope]
+    -> envelope_
+* [Look through the binoculars. # at: binoculars]
+    -> window
+
+= eggcup
+One good china egg cup, with three pencils standing in it. # object: egg-cup
+
+HANDS: They sell those in twos.
+
+Noor: Piet's got the other one. We divided everything very fairly. # aim: Look at one more thing.
+~ saw_eggcup = true
+~ c03_objects++
+-> things
+
+= envelope_
+It's addressed to Piet Sorley. The stamp is the kind they stopped selling twelve years ago. # object: noor-envelope
+
+Berit: You never posted this.
+
+Noor: The postbox is down there. # aim: Look at one more thing.
+~ c03_saw_envelope = true
+~ c03_objects++
+-> things
+
+= window
+They're pointing across the river, at one lit window. There are very small chairs in it, upside down on the tables. # object: binoculars
+
+Berit: Whose window is that?
+
+Noor: It goes off at eleven. # aim: Look at one more thing.
+~ c03_objects++
+-> things
+
+= swing
+~ c03_stage = "talk"
+
+// NEW: act box-swings, the load under the glass floor
+The box begins to swing, and Noor takes both her hands off the levers. # act: box-swings # aim: Ask Noor about opening night.
+
+Berit: Shouldn't you stop it?
+
+Noor: If I chase it, it swings more. I leave it alone, and it stops.
+
+* [Was I frightened that night? # say]
+
+- Noor: You? You were holding our coats. Piet and I were having an argument, in whispers, and you were in the middle of it.
+
+Berit: What was it about?
+
+Noor: Which one of us was going to give up dancing first. We both won.
+
+Berit: I don't remember an argument.
+
+Noor: Don't worry, I don't feel bad about it. We upset you, you couldn't go on, and I've thought it through. I think it through most nights.
+
+Berit: Did I look upset?
+
+Noor: No, that's what was so annoying. You were humming.
+
+Berit: Humming what?
+
+Noor: It wasn't a tune. It was a little bit, and then the same bit and a bit more, on and on. I had to whisper round it.
+
+Berit: That was the solo. I'd have been going over it.
+
+Noor: You sounded like somebody checking that they'd packed. # beat
+
+BREATH: but you can't hum if you're frightened, there isn't the air for it
+
+Berit: On Sunday I lost the count in the middle of Herring. I thought that must be what happened.
+
+Noor: I couldn't tell you. When it was time for you to come on, I had my back to you.
+
+Berit: How long did you all wait?
+
+Noor: As long as it takes to read a letter twice.
+
+Berit: Casimir says it was ninety seconds.
+
+Noor: Casimir only reads the beginning.
+
+Berit: You haven't asked how he is.
+
+Noor: How is he?
+
+{ herring:
+- "leave": Berit: He's having a rest.
+- "remake": Berit: Slower. It suits him.
+- else: Berit: In the middle, with people all round him.
+}
+
+Noor: Good.
+
+// NEW: music table-tap is in the score. act knuckles: she knocks on the window frame, in threes
+Her knuckles are knocking on the window frame, in threes. She doesn't seem to know. # act: knuckles # music: table-tap # aim: See what your hand does with Noor's threes.
+
+HANDS: We know this. We did everybody's part, at the back, small.
+
+* [Let two fingers dance it on the window sill. # voice: HANDS # at: cab-sill # do: hold]
+    ~ heed_hands++
+
+// NEW: act fingers-fall, the tram's finger picture with a new walk
+- Your fingers lean, and let go, and spin. Then they fall down on the sill, kick one leg in the air, and get up. They do it all again. # act: fingers-fall
+
+EAR: Twenty-four. # music: off
+
+Noor: What's that?
+
+Berit: That's you, after you lean. You don't wait for Piet. You fall down.
+
+Noor: I've never fallen down in my life. Ask anybody in this harbour.
+
+Berit: You did it twice, every time we ran it.
+
+Noor: Show me on the ground.
+
+* [Climb down with her. # at: cab-hatch]
+
+- -> floor
+
+// ------------------------------------------------------------------
+=== floor ===
+~ c03_stage = "floor"
+
+Noor: Forty boxes, and I went through the dance in my head with every one. Nobody falls down in it. # scene: crane-quay # way: Down again. It's ten, and the ship has gone. # aim: Show Noor the part she has forgotten.
+
+Berit: You had splinters. Somebody had to take them out of your hands with a needle, every Friday.
+
+Noor: That was Piet.
+
+Berit: It was you.
+
+// NEW: act palms
+She takes her gloves off, and has a look at her hands. # act: palms # beat
+
+Noor: Boots off, then. Wind yourself up in the rope, and I'll pull.
+
+// NEW: counts 13 to 18. She winds in first: hold left, and the spin runs backwards
+Berit: I spin out, I go down on my hands, a leg goes up, and I go over. # learn: mooring-down kind=phrase with=noor at=belt # aim: Wind yourself in. Then spin, down, leg, over your arm, and up.
+
++ [Go on. # learned]
+
+- KNEE: We've met the floor now. It's rubber.
+
+Noor: And what does Piet do, while I'm down there?
+
+Berit: He stands still. He's the post.
+
+Noor: I do remember him standing there. # beat
+
+// NEW: act helmet-off
+Noor: Move over. What's the second one like? # act: helmet-off
+
+// NEW: counts 19 to 24, Noor beside her and a little behind
+Berit: Lower. You go right down, and you come up by one knee, turning. # learn: mooring-again kind=phrase with=noor at=belt # aim: Fall the second time, with Noor. Spin, right down, leg, over, one knee, and up.
+
++ [Go on. # learned]
+
+- Noor gets up with black hands, and she's laughing.
+
+Noor: Twice! And nobody helped me?
+
+Berit: Nobody had to. I used to watch it from the side. It was the best thing in Mooring.
+
+Noor: Falling down?
+
+Berit: Getting up.
+
+// NEW: counts 1 to 24 at the dance's own speed
+Noor: I'll be Piet. You do the lot. # learn: mooring-noor kind=phrase writes=sure_mooring_noor most=0.7 with=noor at=belt # aim: Dance all of Noor's half, eight threes, with Noor for the post.
+
++ [Go on. # learned]
+~ c03_stage = "post"
+
+- Noor: Now let me lean. Stand here, put your arm out, and be Piet. You let go on eight.
+
+// NEW: learn kind=post. Noor dances counts 1 to 12. The player holds her wrist, and it goes before the player can let go
+Berit: I'm not very good at letting go. # learn: mooring-post kind=post writes=sure_mooring_noor most=0.9 with=noor at=belt # aim: Hold Noor's wrist when she gives it to you. Let go on eight.
+
++ [Go on. # learned]
+
+- Noor stops there, on one leg, and puts her foot down.
+
+Noor: You see? You let go, the same as he did.
+
+* [I didn't. You'd already gone. # say]
+    Noor: He lets go. That's how it starts.
+    Berit: I was going to. There wasn't anything in my hand.
+* [Hold her wrist again, and don't let go at all. # voice: HANDS # at: noor # do: hold]
+    ~ heed_hands++
+    On eight her hand comes out of yours. Yours is still shut.
+    HANDS: That wasn't us.
+
+- Noor looks at her own hand, as if somebody had left it there. # beat
+
+Noor: For twenty years I've told everybody that he let go.
+
+Berit: Who's everybody?
+
+Noor: Frank. He drives the other crane.
+
+{ c03_saw_envelope:
+    Noor: And it's what the letter's about. It's four pages long, and it's wrong. # aim: Decide what to do about Noor's letter.
+- else:
+    Noor: And I wrote Piet a letter about it, that I never posted. Four pages, and it's wrong. # aim: Decide what to do about Noor's letter.
+}
+
+{ letter == "left":
+    Berit: Casimir's got one of those. It's to me.
+- else:
+    Berit: I've just been given one of those. It was twenty years late.
+}
+
+// NEW: act letter-over
+* [Give it to me, and I'll take it to him. # say]
+    ~ envelope = "taken"
+    Noor: But it's wrong.
+    Berit: Then he can correct it.
+    Noor: He'd like that. He's a teacher. # act: letter-over
+* [Write him a shorter one. # say]
+    ~ envelope = "left"
+    Noor: How short?
+    Berit: "It was me."
+    Noor: He'll want more than that. He'll want a drawing.
+
+- -> mooring_decision
+
+// ------------------------------------------------------------------
+=== mooring_decision ===
+~ c03_stage = "decide"
+
+Berit: So how do we do your half, on the stage? # aim: Decide how Noor's half of Mooring will be done.
+
+Noor: Don't ask me. It's not my piece.
+
+Berit: It's not mine, either.
+
+Noor: Well, you're the one carrying it about.
+
+SPINE: One looks round for whoever is in charge. One finds a crane.
+
+Berit: You must want something.
+
+Noor: I want to win on Saturday. # try: mooring
+
+* [Restore it. Noor dances it as it was, and Piet holds her wrist. # decision # voice: SPINE # at: belt # do: stand]
+    ~ mooring_noor = "restore"
+    ~ heed_spine++
+    Berit: You do it with Piet. He holds on, and you let go.
+    Noor: In front of all those people?
+    Berit: In front of Piet.
+    Noor: That's worse.
+    Berit: I know. You'll fall down twice, and he'll have to watch you get up.
+* [Leave it empty. Somebody stands with an arm out for twenty-four counts, and nobody takes it. # decision # voice: BREATH # at: bollard # do: stand]
+    ~ mooring_noor = "leave"
+    ~ heed_breath++
+    Berit: Nobody dances it. The post stands there with an arm out, all the way through.
+    Noor: So I don't have to be in a room with him.
+    Berit: No.
+    Noor: People will think that somebody's late.
+    Berit: They'll be right.
+* [Remake it. Noor dances it on a rope, with the other end tied to an iron post. # decision # voice: HANDS # at: long-rope # do: hold]
+    ~ mooring_noor = "remake"
+    ~ heed_hands++
+    Berit: You do it on this rope, tied to one of those iron things.
+    Noor: A bollard. You can hang a ship on a bollard.
+    Berit: So it'll hold you.
+    Noor: It won't let go, though. I'd have to do that myself.
+    Berit: You always did.
+
+-
+{
+- mooring_noor == "restore":
+    // NEW: dance mooring-noor-restored
+    You put your arm out for Piet, until there's a Piet. Noor goes to the far end of the belt, and for the first time she does all of it. # dance: mooring-noor-restored memory=0.1 at=belt # music: mooring-noor-certain # aim: Watch Noor's half, as it was.
+    She falls down at your feet, and you keep yours where they are. # beat
+    Noor: You wanted to help me up.
+    Berit: It's my job.
+    Noor: I know. I saw you not doing it. # music: off
+- mooring_noor == "leave":
+    // NEW: dance mooring-noor-left
+    You stand on the belt with your arm out, and Noor goes and stands where the audience would be. # dance: mooring-noor-left memory=1 at=belt # music: off # aim: Hold your arm out, for nobody.
+    By sixteen your arm is shaking. She doesn't come and take it. # beat
+    Noor: That's horrible.
+    Berit: Shall I stop?
+    Noor: No. Finish it. I want to see how long it is.
+- else:
+    // NEW: dance mooring-noor-remade
+    She ties one end to the bollard, without looking at the knot, and takes the other end out along the belt. # dance: mooring-noor-remade memory=0.1 at=belt # music: mooring-noor-remade # aim: Watch Noor's half, on a rope.
+    On eight she drops the rope, and it lies there while she falls down and gets up. # beat
+    Noor: It's a bit lonely.
+    Berit: Is it wrong?
+    Noor: No. It's just a bit lonely. # music: off
+}
+
+-> lights_out
+
+// ------------------------------------------------------------------
+=== lights_out ===
+~ c03_stage = "end"
+
+// NEW: act lights-out. The cab's light, and the window across the river
+At eleven the light in the cab goes off by itself. Across the river the lit window goes off too. # act: lights-out # aim: Find out who could see you that night.
+
+Noor: Goodnight.
+
+Berit: Who are you talking to?
+
+Noor: The crane.
+
+* [Who was looking my way, that night? # say]
+
+- Noor: Piet was. I was looking at him, and he was looking straight past me, at you.
+
+Berit: Where do I find him?
+
+Noor: Behind that window. He marks schoolbooks there till eleven. He'll tell you that night was all his fault, so have something to eat first.
+
+{ c03_oskar:
+    Noor: And bring your door on Saturday. # aim: Go home along the quay.
+- else:
+    Noor: And think about Saturday. # aim: Go home along the quay.
+}
+
+* [Walk home. # at: quay-end]
+
+// NEW: act hum
+- You're halfway along the quay before you notice that you're humming. # act: hum # beat
+
+EAR: You do that when you're about to go on.
+
+->->
+
+// ------------------------------------------------------------------
+// Said in passing. One function for each scene id. how: near, pass, touch, run, back, early, name, look, try, help, off1, off2, off3.
+
+=== function bark_crane_quay(what, how) ===
+{
+- what == "restore" && how == "try":
+    SPINE: She'd have to be seen getting up.
+    HANDS: He'd have to hold on till she went.
+- what == "leave" && how == "try":
+    BREATH: one arm out, and nobody, and
+    SPINE: One would be asked who was missing.
+- what == "remake" && how == "try":
+    HANDS: It's good rope. It isn't a wrist.
+    KNEE: A rope never dropped anybody.
+- what == "bollard" && how == "near":
+    HANDS: Iron. Worn shiny, just on one side.
+- what == "bollard" && how == "name":
+    Look at the bollard.
+- what == "bollard" && how == "look":
+    Noor: That's two hundred years old. It's never been late.
+- what == "belt" && how == "near":
+    HANDS: A conveyor belt. It used to move coal.
+- what == "belt" && how == "run":
+    Noor: Run on the belt all you like. Not off the end of it.
+- what == "water" && how == "near":
+    KNEE: That's the edge.
+- what == "score-board" && how == "name":
+    Look at what's chalked on the crane's leg.
+- what == "score-board" && how == "look":
+    East bank, three. West bank, eleven.
+    Noor: They've got a school. There's no end to them.
+- what == "crane-ladder" && how == "early":
+    Noor: Not yet. It's cold up there, and there's no room to kick.
+- what == "quay-end" && how == "early":
+    { c03_stage:
+    - "rope": Noor: Wrong way. The rope's over here.
+    - "decide": Noor: You can't leave that with me. What do we do with my half?
+    - "end": Noor: One minute. You've got something else to ask me.
+    - else: Noor: Stay where I can see you. We haven't finished.
+    }
+- what == "thing" && how == "early":
+    Noor: Leave that. Look at me.
+- what == "mooring-rope" && how == "off1":
+    Noor: It's on the ground. Go away from me.
+- what == "mooring-rope" && how == "off2":
+    Noor: Now you're pulling. Come in a bit.
+- what == "mooring-rope" && how == "off3":
+    Noor holds up a flat hand, waits for you, and starts again.
+- what == "mooring-rope" && how == "help":
+    Noor: When I come at you, go backwards. That's all it is.
+- what == "mooring-out" && how == "off1":
+    Noor: You kicked before you reached. Reach first.
+- what == "mooring-out" && how == "off2":
+    EAR: Three, and then three.
+- what == "mooring-out" && how == "off3":
+    Noor turns one finger in the air, and it means turn.
+- what == "mooring-out" && how == "help":
+    Noor: Go when my hand goes.
+- what == "mooring-lean" && how == "off1":
+    Noor: You're standing up. I can feel it.
+- what == "mooring-lean" && how == "off2":
+    KNEE: One leg. This one. I'm doing it.
+- what == "mooring-lean" && how == "off3":
+    Noor waits, with her arm out, till you lean on it.
+- what == "mooring-lean" && how == "help":
+    Noor: Be as heavy as you are.
+- what == "mooring-down" && how == "off1":
+    Noor: You've stopped halfway down. That's the worst place.
+- what == "mooring-down" && how == "off2":
+    HANDS: Flat. Fingers wide. We've got it.
+- what == "mooring-down" && how == "off3":
+    Noor bangs the belt with her glove, where your hands should go.
+- what == "mooring-down" && how == "help":
+    BREATH: round, and down, and leg, and over, and
+- what == "mooring-again" && how == "off1":
+    Noor: Is the knee before you go over, or after? It's after.
+- what == "mooring-again" && how == "off2":
+    KNEE: That was me. You're welcome.
+- what == "mooring-again" && how == "off3":
+    Noor is up already, and she looks down at you, very pleased.
+- what == "mooring-again" && how == "help":
+    Noor: I'm going. Come on, come down with me.
+- what == "mooring-noor" && how == "off1":
+    Noor: Don't stop. The next one's leg.
+- what == "mooring-noor" && how == "off2":
+    EAR: Eight threes. Keep going.
+- what == "mooring-noor" && how == "off3":
+    Noor says it with her hands, forty metres big.
+- what == "mooring-noor" && how == "help":
+    Noor: Out, lean, stay up. Down, and up. Down, and up.
+- what == "mooring-post" && how == "off1":
+    Noor: Not yet! I'm not leaning yet.
+- what == "mooring-post" && how == "off2":
+    Noor: You've stepped after me. Posts don't.
+- what == "mooring-post" && how == "off3":
+    SPINE: One stands. That is all one does.
+- what == "mooring-post" && how == "help":
+    Noor: Arm out. Hold on when I get there.
+}
+
+=== function bark_crane_cab(what, how) ===
+{
+- what == "glass-floor" && how == "near":
+    KNEE: I'm not standing on that.
+- what == "seat-cushion" && how == "name":
+    Look at the cushion on her seat.
+- what == "seat-cushion" && how == "look":
+    It's worn flat on the left side. She's been leaning on nobody for years.
+    Noor: It's the levers.
+- what == "flask" && how == "name":
+    Look at the flask.
+- what == "flask" && how == "look":
+    Noor: Soup. Have the lid. I had the lid last time.
+- what == "radio" && how == "near":
+    A voice on the radio: Noor, who's that up there with you?
+- what == "levers" && how == "touch":
+    Noor: No.
+- what == "cab-hatch" && how == "early":
+    Noor: Don't open that while I've got a box up.
+- what == "thing" && how == "early":
+    Noor: You've seen that one. It hasn't changed.
+}
