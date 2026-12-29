@@ -1,4 +1,4 @@
-A whole path through chapter one, from the training room to the end, as the text goes. Words of story read: 2631. By place: training-room 480, tram-nine 180, patten-row 60, tull-shop 815, tide-steps 518, weighhouse-lobby 37, weighhouse-stage 541.
+A whole path through chapter one, from the training room to the end, as the text goes. Words of story read: 2636. By place: training-room 480, tram-nine 185, patten-row 60, tull-shop 815, tide-steps 518, weighhouse-lobby 37, weighhouse-stage 541.
 
 ==== training-room ====
 The hospital porters go off for their break. You have spent an hour teaching them to lift people without getting hurt, and one of them is still on the floor.
@@ -112,9 +112,9 @@ KNEE: Next stop's ours.
 It isn't. There are four more.
 KNEE: Then we'll stand.
 You stand, the whole way to the harbour, with empty seats all round you.
-The driver calls out harbour, for Patten Row, and careful, it's wet.
+The driver calls the harbour stop, for Patten Row, and warns the whole tram that it's wet.
 [AIM: Get off the tram.]
-        (38 words)
+        (43 words)
   >>> Get off at the harbour.
 
 (Get off at the harbour.)

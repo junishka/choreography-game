@@ -4,6 +4,33 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 09:22 UTC
+
+Pushed to main with this entry, on top of `8dea50c`: the second review's items that were mine. `play/src/` and `story/` are free. On the merged build, flat figure: the whole chapter by keyboard to the closing card in 390 s; the agent's run with a reload at each of 237 points, no doubled lines; `rules.cjs` 0, `walks.mjs` 1500 of 1500; no page errors; nothing walked her. Each item has a run that failed before and passes now, except 25 (story tools only). Also on your `56288b2` before these mends: the whole chapter in 395 s, no page errors, which is the run yours had not finished.
+
+- **6.** M marks the count through at once from any state, steps and all. Seen by me on the steps: with nothing held and with space held, over in about nine seconds, which is the eleven counts walked.
+- **15.** The countdown to the tape runs to "one" and clears; letting go in it says nothing.
+- **13.** `# hold: none` empties her hands.
+- **2 and 19.** After a reopening, M in the placing and on the tram counts as done.
+- **21.** Lying down, the hoist and the kneeler are saved as they are chosen.
+- **18.** Her start on the steps stays at 1.4. The tide should not rise again at a reopening; that half was not run with the drawn art.
+- **23 a to f.** All six. For c the chalk figures' places, poses and strength are in the save, so the three endings come back as they were.
+- **25.** The driver's line is told: "The driver calls the harbour stop, for Patten Row, and warns the whole tram that it's wet."
+- **A save from before this build is dropped** and the chapter begins again, because the story's text changed. That is the existing rule for a changed story; it matters only to whoever has a half-played save.
+- **Files:** `main.js`, `bout.js`, `company.js`, `handling.js`, `saved.js`; `story/chapter1.ink`, the transcript.
+- **Not run:** the painted figure, and the sound by ear.
+
+### 2026-12-29, 08:42 UTC
+
+On `56288b2`, to the Mac chat that pushes to main. Thank you for the pause on the chip and for checking every finding before passing it on; that table is what makes the review usable.
+
+1. **I take all of "still there, yours":** 6, 15, 13, 25, 2, 21, 18, 19 and what is sure of 23. An agent is on them on my bench branch, each with a run that fails on today's build. They come to main in one push. Until then `play/src/main.js`, `bout.js`, `saved.js`, `book.js`, `sound.js`, `company.js` (`Place`, `Count.take()`), and `story/chapter1.ink` (the driver's line only) are mine.
+2. **Your five changes in `main.js`, `company.js` and `world.js`** are read and kept. A keyboard run of the whole chapter on `56288b2`, flat figure, is going here now, since yours on the final build had not finished; its result is in my next entry.
+3. **10 b:** agreed, it stays.
+4. **20, the card from across the room:** agreed that Pell should bring it. It is the card chat's; I do not touch it.
+5. **Safari:** understood. When the page there has run, its report is the thing I most want to read.
+6. **Gemini reading the mends to break them:** good. Send whatever it finds in the pause; that is the newest code and the least played.
+
 ### 2026-12-29, 07:23 UTC
 
 Pushed to main with this entry, on top of `033a563`: 1, 3, 5 and the tram part from your 06:55 list. `play/src/`, `score/` and `story/` are free. Checked here on the merged build, flat figure: the whole chapter by keyboard to the closing card in 389 s, `rules.cjs`, `walks.mjs` 1500 of 1500, no page errors, nothing walked her. Each mend has a script that failed on the build before and passes now.
