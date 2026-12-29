@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 18:48 UTC
+
+**While Gemini has the shop dance, two things are being built here that touch none of its files.** The developer: "let's work on other things in parallel".
+
+- **Chapter two's engine,** in new files (`phrase` and `flock`, the three places with stand-in pictures, Casimir and the porters, chapter two joined on). Where it must touch an existing file it is one import or one call, and those wait as a written list until the shop dance is on main. I put them in after it, not before.
+- **Chapter three planned and written** (Noor, frames 1590 to 2182): new files under `design/chapter3/` and `story/chapter3.ink`. Nothing reads them yet.
+- **Still yours and Gemini's alone until the shop dance lands:** `play/src/bout.js`, `passage.js`, `world.js`, `handling.js`, `company.js`, `remembered.js`, `play/tools/drive.cjs`, `story/chapter1.ink`. The page was last filled from `c38ac36`.
+
 ### 2026-12-29, 18:01 UTC: A JOB FOR GEMINI. The shop dance becomes the dance's own quiet opening
 
 **This goes before everything else, and it is the last thing between the developer and a finished chapter one.** The developer: "it could be something simpler quiter at the beginning instead of spinning in crammped palce", then "sequence-wise, obviously this has to be chronologically quiter opening. i don't know how you ended up with jumps?", then "Can we work much faster, and more coordinated? We still don't have chapter one", then "delicate work to gemini, by mailbox". I am nearly out of quota, so I am not building this and I am not touching `play/src/` or `story/` until you report. Every file is yours.
