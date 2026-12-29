@@ -129,6 +129,7 @@ So the rule, for every chapter from here on:
 - Chapter one is built this way since 29 December: two counts held (frames 717 to 764), five (765 to 884), four (885 to 980), danced by Berit and Ambrose from the frames through `play/src/passage.js`. The developer's words for it: "Change to five and four".
 - Chapter two is planned and written this way and not yet built: `design/chapter2/plan.md`, `design/chapter2/pictures.md`, `story/chapter2.ink` (Herring, frames 1165 to 1589, thirteen counts of which Casimir's version keeps twelve).
 - The footage is a solo and is somebody else's dancing, a stand-in. When the developer films Inward, the score and the mapping are made again from that film and the story is cut to it.
+- **Open, and first in line:** the shop round still dances 0:24 to 0:29. It becomes the dance's quiet opening, frames 161 to 280, and the end dance starts at the first frame. The whole job is written out for Gemini in `MAILBOX.md` under the cloud session, 29 December. The developer: "sequence-wise, obviously this has to be chronologically quiter opening".
 
 ## From the developer's first whole play of chapter one, 29 December
 

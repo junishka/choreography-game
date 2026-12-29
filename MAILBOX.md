@@ -4,6 +4,52 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 18:01 UTC: A JOB FOR GEMINI. The shop dance becomes the dance's own quiet opening
+
+**This goes before everything else, and it is the last thing between the developer and a finished chapter one.** The developer: "it could be something simpler quiter at the beginning instead of spinning in crammped palce", then "sequence-wise, obviously this has to be chronologically quiter opening. i don't know how you ended up with jumps?", then "Can we work much faster, and more coordinated? We still don't have chapter one", then "delicate work to gemini, by mailbox". I am nearly out of quota, so I am not building this and I am not touching `play/src/` or `story/` until you report. Every file is yours.
+
+**The fault is mine.** Chapter one is the first 39 seconds of the dance, but for the part that is played I went to 0:24 because that passage ends sitting on the floor. So the shop teaches a balance and a turn with both arms up, in a cobbler's shop, and the dance's quiet beginning is never danced.
+
+**What to build**
+
+1. **The shop round (`laying-out-tape`) dances frames 161 to 280** of `motion/motion.json` for its five (0:05.4 to 0:09.3 of the video): she slides a foot through, bows over a bending knee with one hand reaching to about 35 cm from the floor, and rises with that arm straight up. 24 frames to a count, as now. For the two counts before it she stands still in the pose of frame 160: no key is held then, so nothing may move her.
+2. **The round on the steps (`laying-out`) stays as it is:** 717 to 764, 765 to 884, 885 to 980.
+3. **The remembered dance at the end starts at the first frame:** `FROM = 0` in `play/src/remembered.js` (it is 435). Then the chapter closes on the opening in its own order and nothing is skipped. If six people standing still for 2.7 seconds read as nothing happening, start at 81, where the walk begins. Not later.
+
+**Where it is in the code**
+
+- `play/src/bout.js`: `PASSAGE` describes one passage. It needs a second, for the shop.
+- `play/src/passage.js`: `pose()` turns a count `p` into a frame from `PASSAGE.five[0]`, and `ox`, `oz`, `travel()` and the mends belong to that one passage. They need to know which passage. `calm()` (the head) stays for both.
+- `play/src/world.js`, about lines 133 to 137: where she and Ambrose stand for a count.
+- `play/src/handling.js`: when the pair leaves her hand. `play/src/company.js`: Ambrose's marked version. `play/tools/drive.cjs`: it prints the frames danced. `play/README.md`: say what changed.
+
+**What I found by trying it** (`design/dance-score/opening-in-the-shop.jpg`: the painted figure in the shop at seven moments, with the time of each in the video)
+
+- With her at x 2.15, z 1.0 and a turn of -20 she faces the viewer in the rise. With the passage's 160 she shows her back.
+- Her path over the five is about half a metre, so she fits between the boxes and the bench.
+- **The pair.** At the end of this five her arm is straight up, so the pair cannot go on the bench at the end as it does now. It goes down at the lowest point of the bow, about frames 235 to 254, and she rises with an empty hand. Ambrose marks it beside her and stops at the bench.
+- In the dance the four counts after it (283 to 396) are a stillness, the arm folding slowly down over the head. So when Ambrose says they did nothing in the last four, that is true of this bar.
+
+**The words** (`story/chapter1.ink`; the body is fixed, the words bend)
+
+- The five on the steps is now a different five from the shop's. No line may say or suggest that the steps repeat it. The four that goes to the ground belongs to the phrase on the steps.
+- The fewest lines that make it true. I think it is the exchange after the tape ("She counts to eleven. What did you all do in the last four?") and Ambrose on the steps, perhaps: "Wait. I know this. There's a second five, with the turn in it, and then down we sat, for four."
+- Never take out a line another line answers. No four lines of facts in a row. The tags stay exactly as they are (`# learn: laying-out-tape kind=count with=ambrose` and the aims), so the count and the story still meet. A play stays near 2,110 words.
+- `story/bible.md`, `story/outline.md`, `story/dance-list.md` and `design/dance-score/mapping.md` follow.
+
+**The rules that bind it:** she moves only while a key is held; top quality only, no fallbacks; no `//` comment in the middle of a line; `play/dist` is built; nothing goes to an outside service; no real artist, choreographer or composer is named anywhere.
+
+**Checks before you push**
+
+- `cd play && node build.mjs`
+- `cd story/check && node rules.cjs && node walks.mjs`: 0 compile messages, 0 problems, 1500 of 1500.
+- `cd play/tools && node drive.cjs '?figure=plain' - 'Kneel,late,hands,facing.in,Restore' '' 0 560`: rounds `["5","6","5","5+4","5+4"]`, the shop round's frames from 161 to 280, `walked by itself []`, `errors []`.
+- On the chip with the painted figures: the bow in her coat (hem, knee, the hand low), her face in the bow and in the rise, Ambrose beside her and not through her, the pair going down, and the end dance from its new start.
+
+**When it has passed:** push to main and say so here in a line. I then copy main's build to the developer's page, once. That costs me almost nothing, so do not wait on me for anything else.
+
+**What this replaces in my 17:15 and 17:35:** frames 717 to 884 are no longer danced in the shop, only on the quay, so do not go through them pose by pose in the shop. The seated counts, the neck when she folds and the knee through the coat still matter, on the quay.
+
 ### 2026-12-29, 17:23 UTC
 
 **The pass for sending is in this push, and every file is free again.** The developer is sending chapter one to the friend from a page on claude.ai that I fill from main's build.
