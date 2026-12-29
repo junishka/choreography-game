@@ -84,3 +84,22 @@ On the way down into the squat of the danced passage (5.5 counts in) a dark patc
 - **Mend** (`CHORD` beside `KICK`, and ten lines in `hang()`, `src/figure.js`): where a piece between two strands comes inside a leg, both strands step outward until it is clear, at most six steps; only while she is on her legs (`lv` above .15).
 - **Checked by the Mac chat:** the knee is covered from four sides at 5.5; of 22 other poses drawn before and after from two sides, 21 are the same to the pixel and one differs, the wide step at 2.6, where the patch at the hem is now covered. Gemini measured 0.02 to 0.04 ms a call.
 - **Not mended:** squatting and sitting with her knees wide (5.7 to 5.9) her thighs still come out through the sides of the coat. Gemini tried wrapping the coat over them; it stretched into a tent a metre wide and moved other poses. It needs a coat that opens in front below the hips.
+
+## Her knees in the bow (29 December)
+
+At the low point of the bow that opens the dance (frames 228 to 249, the shop round) both her thighs and knees came out of the coat, and the skirt hung behind them like a bag. `bow-coat-before-after.jpg` is frame 240 from three sides, before above and after below; `bow-knees-covered-in-the-shop.jpg` is the shop: before, and after at 3.1 and 3.5 counts into the five.
+
+**Why.** Folded right over, her back is uppermost and the front of the coat at her hips is in the crease under her, below the thighs. The front strands began there, fell between the thighs and were pushed out behind them. The back strands began on top of her, were let straight down through her hips and were pushed up again into a heap.
+
+**The mend** is in `hang()` in `src/figure.js`, with its numbers in `LAP`. In this one case the skirt is laid, not settled:
+- **The front** goes straight across from the top of one thigh to the top of the other, round each thigh to its outer side and straight down from there, and at the knees round them and down. Each strand keeps its place across, each row its distance along. The first row lies close by her hips.
+- **The back** goes over her seat and hangs behind her.
+- **The hem** is level, at the height the front reaches from the lower knee.
+- **Lines of the cloth** from one point to the next are kept off her legs too, not only the points.
+
+**When.** All of these at once: both thighs raised, not seated, no knee above the hips, hips well above the ankles (so not on the way to the floor or on it), and folded forward. Outside that nothing changes. In the tracked dance that is frames 228 to 249 and, in later chapters, short stretches about 1545, 1926, 2025 to 2073, 2754 to 2781, 2949 to 2994, 3072 to 3087 and 3180.
+
+**Checked.** The 22 other poses of the sameness check are identical to the pixel (0 differing pixels in six sets). The steps passage is not touched: 897 to 909 draw as before. The shop round by keyboard on the chip: taken as a five, errors 0, 60 frames a second. Looked at in the shop at 2.2, 2.7, 3.1, 3.5, 3.9 and 4.4 counts into the five, on the build with both of them out in the middle of the floor.
+
+**Not mended, seen on the way.** Upright with her knees wide (1161, 1737) the thighs still come through the sides of the coat; a first try that used this lay there put a knee through it, so it is left as it was. From behind, in the bow, the back of the lower knee shows under the hem.
+

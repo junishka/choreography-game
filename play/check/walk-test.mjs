@@ -134,10 +134,12 @@ try {
           if (!s || s.id !== id || s.over) break;
           if (s.start != null && startAt == null) startAt = s.start;
           if (s.g != null) g = s.g;
+          if (process.env.HOLD_SHOTS && g != null) for (const at of process.env.HOLD_SHOTS.split(',').map(Number)) if (g >= at && g < at + .3 && !shot['hold' + id + n + k + at]) { shot['hold' + id + n + k + at] = 1; await shot(`hold-${id}-${n}-${k}-${at}`); } // HOLD_SHOTS=2.6,3.1 with SHOTS=1: a picture at those counts into each hold, to look at her in the middle of a dance. Not near a hold's end: a picture takes a moment
           if (s.c != null) upAt = s.c;
           if (!s.holding && Date.now() - t1 > 300) break;
         }
         await release('space'); letGo.push(g); holds.push({ downAt, startAt, upAt, letGoAfter: g });
+        if (process.env.TAIL_SHOTS && k === want.length - 1 && id === (process.env.TAIL_BOUT || 'laying-out-tape')) for (let i = 1; i <= +process.env.TAIL_SHOTS; i++) { await sleep(500); await shot(`tail-${id}-${n}-${i}`); } // TAIL_SHOTS=8 with SHOTS=1: that many pictures, half a second apart, after the last hold of a round is let go (the shop round by default, TAIL_BOUT for another), to look at what goes on by itself after it. It holds the test up for that long, so not for a count that has a second round to press
         if (!s || s.id !== id || s.over) break;
         if (k < want.length - 1) await sleep(200);
       }
@@ -148,6 +150,8 @@ try {
     const waitMs = s && s.tail ? Math.max(s.plain ? 6000 : 12000, s.tail * 800 + 3000) : (s && s.plain) || id === 'laying-out-tape' ? 6000 : 12000, t2 = Date.now();
     while (Date.now() - t2 < waitMs) { s = await st(); if (!s || s.id !== id) break; await sleep(200); }
     r.ended = !s || s.id !== id ? 'the story went on' : s.over || 'still going'; r.seconds = Math.round((Date.now() - t0) / 1000);
+    try { r.after = await ev(`(() => { const W = window.MARKING.world, b = W.b, D = b.dancing; return { dancing: D ? { p: +(+D.p).toFixed(2), passage: D.passage ? D.passage.id || 'yes' : null } : null, wore: b.wore ? { p: +(+b.wore.p).toFixed(2), passage: b.wore.passage ? b.wore.passage.id || 'yes' : null } : null, fade: !!b.fade, hipsHigh: +((b.shown || b.pose)[1] / 1000 - b.gy).toFixed(2) }; })()`); } catch (e) { r.after = String(e.message); } await shot('after-' + id); // what she is wearing once the count is over: a dance left on her shows here, and in the picture
+
     return r; } /* up to 6 s in the shop (tail 5 counts, ~4.2 s) and up to 12 s on the steps (tail 11 counts, ~9.0 s, while Hedda dances behind her) so M is never pressed in that time */
 
   async function testLean(s0) {
