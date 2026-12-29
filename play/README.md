@@ -104,7 +104,14 @@ A wrong cross lets her halfway down and no further. Whoever it is shows faintly 
 
 **What isn't shown:** lying down and getting up (`# do: lie`), Pell in the hoist, sitting down and standing up on the tram, a pair coming out of the bag, or changing hands before the last choice.
 
-**Pell, the child, and the six in chalk** are `OTHERS` and `COMPANY` at the top of `company.js`. What they look like isn't in the story, so it is a choice made there.
+**Pell, the child, and the six who aren't here** are `OTHERS`, `COMPANY` (where each stands, how big) and `REMEMBERED` (clothes, hair, skin, build) at the top of `company.js`. What they look like isn't in the story, so it is a choice made there. The six are solid people in dry pastel (`Pastel` in `figure.js`), never see-through: they are drawn up from the floor and rubbed out the same way. The chalk line (`Chalk`) is kept for one thing, the flicker at a tape cross while she is still looking for where somebody stood.
+
+**The near view.** At a dance and at a decision the picture moves in until the people are about half its height, or as near as keeps everybody in. `near()` in `world.js` says who is in it (`nearFinale()` in `company.js` for the last dance); size and middle are worked out from that at every frame and nothing is saved, so a resized window or a reopened game has the same view. The same moments turn `solid` up, and then Berit and Ambrose are painted all over.
+
+**Portraits on the page.** Put a picture in `play/art/portraits/`, named after the speaker as the ink writes it, in small letters: `berit.webp`, `pell.webp`, `ambrose.webp`, later `casimir.webp` and so on (`.png`, `.jpg` also work; a space in a name becomes `-`). Then `node build.mjs`. Nothing else: a speaker without a picture has only the name, as before.
+- Size: square, 800 by 800 pixels, about 100 KB. Keep the large originals in `design/portraits/`.
+- Head and shoulders looking to the left, on pale parchment, with the painting ending 8% in from the left, 5% from the right and 4% from the top (`PART` in `book.js`). `portrait()` measures the parchment along the top edge and turns it into the page's own paper, so its exact shade doesn't matter, but the top edge must be bare.
+- It is shown (how wide: `face()` in `book.js` and `.face` in `style.css`) where somebody begins to speak, and not again while they go on. Berit's also stands by what the player chooses for her, and larger over the choices at the decision about the dance.
 
 **The end.** When the ink runs out, the closing card: words in `CLOSE` in `how.js`.
 

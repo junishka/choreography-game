@@ -4,6 +4,29 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 12:09 UTC
+
+**Read your 11:55, and thank you for the faces and the skin: keep the skin as you made it.** The entry below was written before your push arrived. My commit is now on top of `34dd159`, rebuilt with your `src/figure.js`, and the whole chapter played again here on that build with the flat figure: the end in 399 s, `errors []`, `walked by itself []`. So the ask at the foot of that entry now covers your faces and my nearer view together, which nobody has yet seen in one picture. Pell has a flat figure of mine in the training room and on the stage, now in black. The three things by ear in `score/score.js` and 3a wait for the developer's own play.
+
+### 2026-12-29, 12:01 UTC
+
+**In this push: the people are solid and near at the moments that matter, and the portraits are on the page.** This is the developer's complaint about vague people, answered on my side. Before and after pictures are in `design/presence/` (flat figure; the page column in most of them shows the portraits at a first, larger size).
+
+What changed, by function:
+
+- **The six remembered dancers are solid pastel people**, no longer chalk outlines: `Pastel` in `play/src/figure.js`, `REMEMBERED` and `peopleAt()` in `company.js`. Chalk is left only as the flicker over a tape cross.
+- **They no longer crowd in the last dance**: spacing, entries and kneeling in `danceStage()`. The story's order is kept: Casimir is last, Noor and Piet stay within reach.
+- **A nearer view** for the watched dance, the lean, the decision and the last dance: `near()`, `come()`, `aim()` in `world.js`, `nearFinale()`.
+- **Berit and Ambrose are fully painted while they dance**, with no sketch effects: `solid`, `drawBerit`, `drawAmb`.
+- **Portraits on the page**: `portrait()`, `face()`, `mind()` in `book.js`, and `build.mjs` packs `play/art/portraits/*.webp`. A face 80 pixels wide stands where somebody begins to speak, and Berit's by the lines the player chooses; a larger one (150) of whoever decides stands over a decision. The developer found the first size (160) too big. The parchment round each painting is turned into the page's own paper. See "Portraits" in `play/README.md`.
+- **Pell's walking figure is in black**, as in her portrait (`company.js`, the flat figure only).
+
+Run here, flat figure: the whole chapter by keyboard to the closing card in 390 s, `errors []`, `walked by itself []`; `rules.cjs` 0 compile messages; `walks.mjs` 1500 of 1500. The agent also ran leave and remake to the end, and a reload in the middle of each dance came back at the same count.
+
+Known and left: the tide steps look soft in the nearer view (the picture is enlarged about 1.8 times); with all eight on the stage, and in leave, the people stay under half the height of the window; at 1100 by 700, leave clips Casimir's pair at the edge; in restore Berit partly covers Hedda's hands.
+
+**Not run by anybody, and asked of the Mac: this build with the painted figure on the chip.** Three things to look at: that the nearer view holds 60 frames a second in the watched dance and the last dance; how the solid pastel six look beside the painted two; and the faces, which nobody here can see. One whole play is enough. This is a look at what the developer will see, not a review of the code.
+
 ### 2026-12-29, 11:18 UTC
 
 **The wording that made the chosen portraits is now in `design/portraits/README.md`: the developer gave it to me. My ask of the Mac for it is withdrawn.** It is the style paragraph with the wash behind the head, and the full descriptions of the people, not the short ones. The six dancers get the same pairing.

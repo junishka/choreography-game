@@ -1,7 +1,11 @@
 // Pose in, picture out. drawWalker is the line figure (pencil and one flat tone). DanceRenderer is the painted one.
-// Both take the skeleton of motion.json in millimetres and a view: { S px per metre, x(mx,mz), y(my,mz) }.
+// Pastel is somebody remembered: the same flat person filled in solid with dry pastel, inside an edge of chalk.
+// All take the skeleton of motion.json in millimetres and a view: { S px per metre, x(mx,mz), y(my,mz) }.
 import { CAST } from '../../src/figure.js';
-import { lerp, clamp, smooth, noise, rgba, mix, line, shape, brush, hatch, canvas, grain, INK, rng, count } from './draw.js';
+import { lerp, clamp, smooth, noise, rgba, mix, line as stroke, shape as fill, brush, hatch, canvas, grain, INK, rng, count, along } from './draw.js';
+// how the marks below are put down. Nothing set: ink. ink: another colour of line. edge: every shape fatter by that much and all one colour, and no lines, which laid down first is a chalk edge round the whole of somebody
+let MARK = null; const line = (g, q, o = {}) => { if (MARK?.edge) return; stroke(g, q, MARK ? { ...o, color: MARK.ink } : o); };
+const shape = (g, q, c, o = {}) => { if (!MARK?.edge) return fill(g, q, c, o); const p = along(q, 8, o.straight, true); g.fillStyle = g.strokeStyle = MARK.ink; g.lineWidth = MARK.edge * 2; g.lineJoin = 'round'; g.beginPath(); p.forEach((v, i) => i ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1])); g.closePath(); g.fill(); g.stroke(); };
 
 const hull = pts => { const p = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), half = q => { const h = []; for (const v of q) { while (h.length > 1 && (h[h.length - 1][0] - h[h.length - 2][0]) * (v[1] - h[h.length - 2][1]) - (h[h.length - 1][1] - h[h.length - 2][1]) * (v[0] - h[h.length - 2][0]) <= 0) h.pop(); h.push(v); } h.pop(); return h; }; return half(p).concat(half(p.reverse())); };
 const disc = (c, r, n = 10) => Array.from({ length: n }, (_, i) => [c[0] + Math.cos(i / n * 6.283) * r, c[1] + Math.sin(i / n * 6.283) * r]);
@@ -99,4 +103,24 @@ export class DanceRenderer {
     grain(A, .4); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = o.alpha ?? 1; g.drawImage(this.a, 0, 0); g.restore(); return count.strokes - n0;
   }
   contour(g, pose, view, a = .25, seed = 7) { const R = rig(pose, this.m, view), { P, mm } = R; for (const [q, w] of [[[P.lHip, P.lKnee, P.lAnkle, P.lToe], 60], [[P.rHip, P.rKnee, P.rAnkle, P.rToe], 60], [[P.lShoulder, P.lElbow, P.lHand], 38], [[P.rShoulder, P.rElbow, P.rHand], 38]]) { const [A, B] = limbSides(q[0], q[1], q[2], w * mm, w * .7 * mm, w * .5 * mm); line(g, A, { w: 1.3, a, seed }); line(g, B, { w: 1.3, a, seed: seed + 1 }); if (q[3]) line(g, [q[2], q[3]], { w: 1.3, a, seed }); } const t = hull([...disc(P.lShoulder, 44 * mm), ...disc(P.rShoulder, 44 * mm), ...disc(P.pelvis, 105 * mm)]); line(g, [...t, t[0]], { w: 1.3, a, seed: seed + 2 }); const h = disc(P.head, 100 * mm); line(g, [...h, h[0]], { w: 1.3, a, seed: seed + 3 }); }
+}
+
+// Somebody who is not here. The flat figure in their own colours, gone over with dry pastel: the strokes and the tooth of the paper show in the colour and
+// nothing shows through it. One small canvas each, made again 25 times a second while they move, and one pass over it: nothing is copied from canvas to canvas.
+// a, 0 to 1, is how much of them has been drawn: they come up from the floor under the hand and are rubbed out the same way. They are never see-through.
+const TALL = 2.15, BROAD = 2.1, SOLE = .87, rough = (r, w, h, n) => { const c = canvas(w, h), g = c.getContext('2d'); g.lineCap = 'round'; for (let i = 0; i < n; i++) { const x = r() * w, y = r() * h, l = 5 + r() * 17, light = r() < .62; g.strokeStyle = light ? `rgba(255,248,230,${.10 + r() * .22})` : `rgba(62,40,28,${.05 + r() * .12})`; g.lineWidth = .7 + r() * 1.5; for (const [X, Y] of [[0, 0], [w, 0], [0, h], [-w, 0], [0, -h]]) { g.beginPath(); g.moveTo(x + X, y + Y); g.lineTo(x + X + l * .62, y + Y - l); g.stroke(); } } return c; };
+let PASTEL = null;
+export class Pastel {
+  constructor(m) { this.m = m; this.kept = {}; }
+  // at: { x, y, z } their spot. V: the view where they stand. res: pixels of the picture to one of V's
+  draw(g, id, pose, at, V, st, a, { t = 0, res = 1, still = false } = {}) {
+    if (a <= .01) return; const K = this.kept[id] ||= { c: canvas(8, 8) }, S = V.S * res, W = Math.ceil(BROAD * S), H = Math.ceil(TALL * S), n = Math.floor(t * 25), part = a < .99 ? Math.round(a * 60) : 60;
+    if (K.n !== n || K.part !== part || K.c.width !== W || K.c.height !== H || K.st !== st) { K.n = n; K.part = part; K.st = st; if (K.c.width !== W || K.c.height !== H) { K.c.width = W; K.c.height = H; } K.x = at.x; K.z = at.z; K.y = at.y; this.make(K.c, pose, at, V, S, st, a, still ? Math.floor(t / 2) % 3 : Math.floor(t * 6) % 3); }
+    const w = BROAD * V.S, h = TALL * V.S; g.drawImage(K.c, V.x(K.x) - w / 2, V.y(K.y, K.z) - h * SOLE, w, h); }
+  make(c, pose, at, V, S, st, a, no) {
+    const g = c.getContext('2d'), W = c.width, H = c.height, k = S / V.S, X = V.x(at.x), Y = V.y(at.y, at.z), view = { S, x: (x, z) => (V.x(x, z) - X) * k + W / 2, y: (y, z) => (V.y(y, z) - Y) * k + H * SOLE }; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); g.save();
+    if (a < .99) { const top = lerp(H * .93, H * .02, a), r = rng(17); g.beginPath(); g.moveTo(0, H); g.lineTo(0, top); for (let i = 0; i <= 26; i++) { const x = i / 26 * W; g.lineTo(x, top + (r() - .2) * S * .11); g.lineTo(x + W * .012, top - r() * S * .13); } g.lineTo(W, H); g.clip(); } // as far as the hand has got
+    try { MARK = { ink: st.edge, edge: S * .013 }; drawWalker(g, pose, this.m, view, st, no); MARK = { ink: st.ink }; drawWalker(g, pose, this.m, view, st, no, { lw: Math.max(1.2, S * .0085) }); } finally { MARK = null; }
+    g.globalCompositeOperation = 'source-atop'; const q = S / 260, sh = g.createLinearGradient(W * .3, 0, W * .74, H * .25); sh.addColorStop(0, 'rgba(255,246,222,.14)'); sh.addColorStop(.5, 'rgba(255,246,222,0)'); sh.addColorStop(1, 'rgba(48,28,24,.26)'); g.fillStyle = sh; g.fillRect(0, 0, W, H);
+    PASTEL ||= rough(rng(23), 256, 256, 1500); g.translate(W / 2, H * SOLE); g.scale(q, q); g.fillStyle = g.createPattern(PASTEL, 'repeat'); g.fillRect(-W / q, -H / q, W * 2 / q, H * 2 / q); g.restore(); }
 }

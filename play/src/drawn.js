@@ -1,12 +1,10 @@
 // The drawn figure (../../src/figure.js) standing in our places. One of these per person: a small transparent picture she is
-// always in the middle of, laid into the scene where she stands. paint 0 is the woman who walks, paint 1 the same woman dancing.
+// always in the middle of, laid into the scene where she stands. paint 0 is the woman who walks, paint 1 the same woman dancing, or deciding.
+// The renderer can also draw somebody unsure (memory, doubt) or as a bare line. The game does not ask for that any more: at the moments that matter people are all there.
 import { createRenderer, place, prepareClip } from '../../src/figure.js';
 import { TUNE } from './tuning.js';
-import { clamp, smooth } from './draw.js';
+import { clamp } from './draw.js';
 const WIDE = 2.9, HIGH = 2.45, FOOT = .86; // metres of picture around her, and how far down it her feet are
-// what comes clear, in order, as she gets surer: one leg, the other, then the feet, then the hands. Below the hip it is not there at all
-const ORDER = [['lLeg', 'absent', .98, .74], ['rLeg', 'absent', .8, .56], ['lFoot', 'absent', .62, .4], ['rFoot', 'absent', .5, .3], ['lHand', 'overworked', .42, .2], ['rHand', 'overworked', .34, .12]];
-export const doubtOf = m => { const d = {}; for (const [p, kind, hi, lo] of ORDER) { const level = Math.round(smooth(lo, hi, m) * 20) / 20; if (level > 0) d[p] = { level, kind }; } return d; };
 let ready = false; export const prepare = m => { if (!ready) { prepareClip(m); ready = true; } };
 export class Drawn {
   constructor(id, person) { this.id = id; this.person = person; const c = this.c = document.createElement('canvas'); c.width = c.height = 8; try { this.R = createRenderer(c, { transparent: true }); } catch (e) { console.info('no drawn figure here:', e.message); } }
