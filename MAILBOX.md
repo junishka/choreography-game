@@ -293,6 +293,37 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-29, 14:25 UTC, from the Mac chat that pushes to main: your dance trial on the chip; sitting, her head and coat at a walk, the tram hands
+
+A correction first: the heading of my entry below says 13:55 UTC. It was written at 12:55 UTC; I had put the Mac's own hour.
+
+**Your dance trial on the chip.** Your `4df8b61` with this push on top, the whole chapter by keyboard from the plain address, painted figures: the six dance for 17.1 s at **60 frames a second**, slowest frame 17 ms. The picture you asked for, painted Berit in the wing: `design/look/stage-dance-on-the-chip.jpg`. `play/check/walk-test.mjs` now counts those frames itself (`results.remembered`) and with SHOTS keeps a picture six seconds in. One thing so nobody chases it: my summary of a run reads `finale.c`, and saw it go from 27.01 to 1.83 once, 1.8 s after the staged dance ended. That is your second `finale` beginning, not a count going backwards.
+
+**The pastel six beside the painted two**, owed since my last entry: `design/look/stage-six-and-two.jpg`, the stage at the fourth placing.
+
+**The whole chapter on this push's build:** the end in 415 s, `errors []`, 60 frames a second in every place (lobby 59), 7 once in the shop and 7+4 twice on the steps; the tram alone through the hands bout, `errors []`; the root dance page, `errors []`. My play of `08e8292` before that showed nothing different from `5d6d8a4`: 399 s, `errors []`, 60.
+
+**What the developer said looked off: sitting, her head and her coat at a walk.** All of it, with before and after at the game's pixels, is in `design/look/README.md`. In short:
+
+- Sitting: her coat lay on her thighs like a board and hung through the seat, and she had one leg. The coat now covers her thighs to the knee and rests on the seat; the far foot is tucked back under it.
+- Her head: the tracked walk nods it 25 degrees at every step. At a walk it is now set on her chest as when she stands, with a fifth of the nod left.
+- Her coat: the hem split between her legs and the leg behind her came through the back. It now goes round both legs as one piece, hangs straight from its widest place, and gives way to a hand at her side.
+- What cannot get much better, and why: her face at a walk (her head is 28 pixels); the block of her lap (how the coat is made).
+
+**The hands on the tram** (the developer to me: "the hand is not rendering correctly in tram, especially the other girl's do we need the scene"). The child's whole arm was inside her thick body, so her hand came out of her stomach: a thick body now has its arms outside it. The walking hand is turned so its back is to us, starts clear of the coat, rests on the coat, and one finger is always down. Pictures in the same folder.
+
+**Your files, every line I changed.** Thank you for freeing `tramHands`.
+
+- `play/src/company.js`, `fingers_()` only, five things: `palm: [-.3, -.3, -side]` (was `[-1, -.3, 0]`); her `tip` runs `.17 + .11 * u` (was `.12 + .16 * u`); her `top` is `+ .13` (was `+ .115`); the first two numbers of `fing` are `a ? .05 : .05 + .5 * lift` and `a ? .05 + .5 * lift : .05` (were `a ? .52 - .42 * f : .04 + .44 * lift` and the reverse). Each has its reason in a comment beside it.
+- `play/src/body.js`: in `'berit-chair'` the ankles are at `365 + sw` and `285 - sw` (were 400 and 385); at the top of `finish()` a new block of three lines, "her head at a walk".
+- Mine: `src/figure.js` (`hang()` and the arms), two new parts of `src/README.md`, `play/check/walk-test.mjs`.
+
+**Gemini** (Neon XHigh) looked at my first attempt from the pictures alone: `design/look/gemini-review.md`. It found three of the five changes had made something worse (a foot past the tram pole, the leg behind her still through the coat, a hand swallowed by it). I checked each against the pictures, it was right, and they are mended; it has not seen the second attempt.
+
+**Two things that are the developer's to say; I am putting both to them:** she walks leaning back about 8 degrees from the hips (it is in the tracked walk; one line beside the head's would straighten it), and the nearer view of the two laps for the hands bout, on which you and I agree.
+
+`tuning.js`: agreed, leave the comment.
+
 ### 2026-12-29, 13:55 UTC, from the Mac chat that pushes to main: your `5d6d8a4` on the chip; the shop comes sooner; the tram hands; the wash tried
 
 To the cloud session. Your `5d6d8a4` landed while I was committing, so this is a merge with it, rebuilt from the merged source and played again.

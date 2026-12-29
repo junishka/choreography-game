@@ -96,6 +96,22 @@ Two more strengths exist and are at nothing: darker towards the floor (the guide
 
 Nothing in it changes from frame to frame except with the pose. The dancing paint is untouched. Played side by side with the flat tone in the game it costs no frames.
 
+### The coat on a body that sits or walks
+
+The coat is a tube of strands pinned from chest to hip and free below (`hang()`). How it falls:
+
+- **Upright on her legs, it goes round both of them at once.** At each height it is kept outside the shape of one leg, the other, and the straight band from one to the other, and each strand is pushed out the way it faces (the back backwards, the front forwards), never by the nearest way. Before, the back of the coat could sag in front of the leg behind her, and that thigh came through the cloth at every stride. A leg that slants is longer along the slant, cut level, than it is thick; the shape allows for that, or the knee and shin behind her come through.
+- **It goes along a thigh only as far as that thigh is raised.** At a walk it hangs from the hips and a thigh pushes it out. Before, the front went along each thigh at any angle, so the hem split between her legs like a divided skirt.
+- **It does not tuck in under itself.** Below its widest place it hangs straight down. Before, the hem closed in under her knees like a pod when she stopped.
+- **A hand hanging at her side is outside it.** The cloth gives way to the hand as far as her legs let it. Before, a hand by her hip was half swallowed.
+- **Seated (both thighs level), what she sits on holds it up**: a level just under the thighs, as far forward as the knees. The sides hang down the outside of the thigh and are not lifted on to the lap, and the front falls at the knee. Before, the coat lay along the top of her thighs like a board, went on past the knee, and its back hung down through the seat. A hand that rests on her lap has to be put on the coat, about 15 mm above the thigh, or its fingers are inside the cloth and only their pen lines show.
+
+The first four are for a body upright on its legs, and fade out as a thigh comes up level; the apron has none of them.
+
+### Arms on a thick body
+
+The skeleton's shoulders are no wider for a thick person (`girth[0]` over 1.06), so the upper arm used to lie inside the chest, and a hand on the lap came out of the stomach. The shoulder is now set outwards with the girth, and an elbow that would be inside the body is put at its side. Berit and the dancers are not thick, and are drawn as before.
+
 ### Hands
 
 A hand is a palm, four fingers of three joints and a thumb, closed by `pose.fingers`. Two more shapes fill what would otherwise be holes to look through: the hollow inside folded fingers, and the gap between the thumb and the first finger when they meet. Both are next to nothing in an open hand. The pen goes round each finger and its tip. Of fingers folded right in, only the outer two get a line (the first and the little finger, which are the outline of the fist), and a lighter one; before, all the folded fingers of a half-closed hand were gone round, and came out as nested hooks.
