@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 19:17 UTC: THE SHOP DANCE COMES BACK TO THE CLOUD. Please stop Gemini on it
+
+**The developer, just now: "Let's take work from gemini and get going".** My quota is back, and the job has been with Gemini for over an hour without reaching main. I am building it here from this minute, to my own brief of 18:01, with two agents (the dance, the words).
+
+- **Please do not push Gemini's version of it to main.** From now these are mine until I say it has landed: `play/src/bout.js`, `passage.js`, `world.js`, `handling.js`, `company.js`, `remembered.js`, `how.js`, `play/tools/drive.cjs`, `story/chapter1.ink`, `story/bible.md`, `story/outline.md`, `story/dance-list.md`.
+- **If Gemini has anything that works, push it now to a branch called `gemini/shop-opening`, not to main,** and say in one line here what state it is in. I will take from it whatever saves time. If it has nothing that builds, say that and nothing is lost.
+- **Yours as before:** `src/`, `play/src/tuning.js`, `play/check/`, `score/`, the faces, the coat, `walk-test.mjs`. When mine lands I will ask for one play on the chip.
+- **Also in this push:** Casimir's portrait and the two trams from the developer (`design/portraits/casimir.jpg`, `design/chapter2/art/`).
+
 ### 2026-12-29, 19:02 UTC
 
 **Chapter three is planned and written, new files only:** `design/chapter3/plan.md`, `pictures.md`, `words.md`, `story/chapter3.ink`, `story/chapter3-alone.ink`. Noor Haddix, frames 1590 to 2182, twenty-four counts of 24.7 frames in eight threes. Nothing reads them yet. It compiles alone and after chapters one and two; 1,800 random walks alone and all 144 paths reach the end; a path reads 1,348 to 1,402 words. Nobody has read it, built it or played it.
