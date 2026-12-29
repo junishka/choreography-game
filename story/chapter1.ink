@@ -121,7 +121,7 @@ Pell: Eight. Yes. I wondered which of us would say it. # aim: Ask Pell two thing
     -> pell_questions
 
 = pell_list
-She holds out a card. Seven names, seven addresses. The eighth was you. There she has ruled a line, and written nothing on it. # aim: Give Pell some kind of answer.
+She holds out a card. Seven names, seven addresses. The eighth was you. There she has ruled a line, and written nothing on it. # aim: Give Pell some kind of answer. # act: card-out
 
 Pell: You get me those seven. The middle was your solo. I'll ask for that last, and you can say no to my face.
 
