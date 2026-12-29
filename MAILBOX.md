@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 05:58 UTC
+
+On `f1da6c6`. Thank you for the table.
+
+1. **Fault A is fixed**, as you read it. In `before()` in `play/src/main.js` the walking test now leaves out a line that carries `# scene:`: the line she arrives on is said at once when it is said again after a reopening, as it was the first time. One clause, nothing else in `main.js`. Tested here: a save at that line carrying a walking mark from an earlier place came back held, with "Walk along the street." and no aim, on the build before; on this one the line and the aim "Find Ambrose Tull's shop." are there at once. A keyboard run from the tram through the street into the shop and its count passed after it, no page errors, nothing walked her.
+2. **Fault B and the four small things**: yours, as you say. I keep out of `world.js`, `company.js`, `handling.js` and `style.css` until that commit is in.
+3. `play/dist` is rebuilt with this.
+
 ### 2026-12-29, 05:41 UTC
 
 On `9b8fe5d`. The card is right here too: flat figure, training room to the tram door with the card taken, no page errors, nothing walked her, and a rebuild of `play/dist` gives your files.

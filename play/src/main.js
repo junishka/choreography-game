@@ -35,7 +35,7 @@ function before(l) { // where a line waits for her to get somewhere
   if (s === 'tide-steps' && now !== s) { gate = { way: w.spot('shop-door').look, door: true }; w.hot = { 'shop-door': {} }; return true; }
   if (l.tags.act === 'pole-out') { gate = { test: () => w.b.x > 11.2, to: 11.5, way: [12.9, 2, .5] }; return true; }
   if (s && s !== now) { if (s === 'patten-row' && now === 'tull-shop') { const d = SETS[s].spots['shop-door'].x; w.go(s, d + .3, 0); } else w.go(s); return false; }
-  const n = parseFloat(l.tags.walk), S = w.set.spots['shop-door']; if (n && S && walkedTo - w.b.x < n && !near('shop-door')) { gate = { test: () => walkedTo - w.b.x >= n || near('shop-door'), way: w.set.way, to: S.x, text: 'Walk along the street.' }; return true; } // the street goes from right to left
+  const n = parseFloat(l.tags.walk), S = w.set.spots['shop-door']; if (n && S && !s && walkedTo - w.b.x < n && !near('shop-door')) { /* not the line she arrives on: said again after a reopening, it is said at once, as it was the first time */ gate = { test: () => walkedTo - w.b.x >= n || near('shop-door'), way: w.set.way, to: S.x, text: 'Walk along the street.' }; return true; } // the street goes from right to left
   return false; }
 let walkedTo = Infinity; // where she was when the last line of the street came
 const aimAt = text => book.aim(aim = text === 'none' ? '' : text);
