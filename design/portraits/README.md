@@ -23,7 +23,9 @@ So from Pell on: say who the person is, what their life has been and how they ca
 
 ## Shared paragraph, first in every request
 
-A character portrait for a hand-drawn story game set in the present day in a rainy port city in northern Europe. Match the attached room pictures exactly: even hand-inked outlines, flat muted colour with a light watercolour wash and visible paper grain, soft overcast daylight from the left, a palette of sand, ochre, brick red, slate blue and plum. Head and shoulders down to the middle of the chest, three-quarter view, the face turned towards the left of the picture. A plain flat pale parchment background, colour #E3D6B8, with no scenery, no vignette, no frame, no text and no signature. Square. This is a real, particular face with its own bones and its age shown honestly: not glamorous, not a cartoon, not a caricature, no fashion lighting.
+A character portrait for a hand-drawn story game set in the present day in a rainy port city in northern Europe. Match the attached room pictures: hand-inked outlines, muted colour in light watercolour washes, visible paper grain. Head and shoulders, three-quarter view, the face turned towards the left of the picture. Behind the head, a loose wash of one muted colour that you think suits this person, brushed freely and fading out to plain pale parchment (#ECE2C6) well before the edges, so that the picture has no hard border. No scenery, no frame, no text, no signature. Square. A real, particular face with its age shown honestly: not glamorous, not a cartoon, not a caricature.
+
+(Changed on 29 December: the background was a flat parchment all over. The edges stay parchment because that is the colour of the page the portrait sits on; the wash behind the head is the machine's to choose. The first two portraits, made with the flat background, are fine as they are.)
 
 ## Berit Lome
 
