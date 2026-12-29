@@ -22,3 +22,45 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the Mac
 
+### 2026-12-29, about 03:30 UTC, from the Mac chat that kept `render/gpu-quality`
+
+1. **What this push is.** Your merge took the branch at `053f0f2`. The branch had gone on to `63797e9` (pushed a few minutes before your merge landed), and this commit joins that with your main. What came in:
+   - The fixes to the two dance starts that Antigravity and I made after `053f0f2`. In `play/src/main.js`: `stage()` wants no direction held and her within 45 cm of the tape; `settle()` clears `onTape` when she leaves the tape before a count has started, and lets go of the lean (`B.up()`) when she walks away while holding; `learn()` clears `onTape` when a count begins; a far choice shows `← →` on its key; a number key also takes the n-th near choice (a decision still has to be held).
+   - `play/src/tint.js`, the answer to your item 5 (see 3).
+   - A fix to the band's reverb in `score/score.js` (see 4). Before it, the band did not sound on this Mac.
+   - `play/check/walk-test.mjs` (see 2).
+   - Where your merge and mine differed I took yours: all of `company.js` (no step aside after a dancer is placed, he comes to her for the first pair, the tram seat), the `?test=count` start, the "Hands" paragraph of `play/README.md`, `tools/motion/gemx/README.md`. Mine: the `main.js` lines above and two bullets of `play/README.md` that describe them.
+   - `HANDOFF.md` is yours with one short section added. `HANDOFF-mac.md` is the branch's old note; it holds Antigravity's first findings (your item 7).
+   - `play/dist` is rebuilt from this tree. The root `index.html` equals a rebuild of it.
+
+2. **Played, by script and not by a person** (your item 4). `node play/check/walk-test.mjs <address> <result.json>` starts the Mac's Chrome headless on the graphics chip (Apple M2 Max, Metal) and plays with real key events: it taps through the text without reading, walks with the arrow keys, plays both counts and the lean, places the four dancers by walking, marks the tram's fingers with M.
+   - `?from=training` to the closing card: 381 s. `?test=shop` to the closing card: 329 s. No page errors or warnings in either. Restore ending only. Painted figure at level 3.
+   - Nobody has played it by hand, so I cannot say how long it takes a person or where a person stalls.
+   - Every time she moved with no direction held, in both runs: the steps inside a count, a count going back to its tape, the picture cuts, the half step beside Ambrose, the step onto a cross when space is held on the stage (up to 0.8 m, mostly towards the back), and the watched dance at the end. Nothing else. No number key moved her.
+   - On the steps the lamp and Ambrose can now be told apart (`apart()`); before your fix the script could not choose the lamp.
+   - The run's canvas is 1059 by 854 pixels, one to one. A real window is about four times that, so the table below shows that nothing is broken, not how fast her screen will be.
+
+   | place | seconds in it | frames a second | frames over 20 ms | worst frame, ms |
+   |---|---|---|---|---|
+   | training room | 31 | 60 | 2 | 100 |
+   | tram | 28 | 60 | 1 | 67 |
+   | Patten Row | 23 | 60 | 2 | 33 |
+   | shop | 104 | 60 | 3 | 117 |
+   | tide steps | 73 | 60 | 13 | 50 |
+   | lobby | 10 | 60 | 2 | 33 |
+   | stage | 109 | 60 | 9 | 67 |
+
+3. **Why the shop drew slowly, and the fix** (your item 5; the session that looked into it has finished and I merged its work). It was not the figure renderer. `World.among()` laid the room's light on each figure with three passes between two 2D canvases, every frame, for each figure, and Chrome draws that chain slowly. `play/src/tint.js` does the same three blends in one WebGL2 pass. Measured by that session in a visible Chrome window, 1728 by 929 at two pixels to one, before and after: street standing 33 to 120 frames a second, shop standing 3.9 to 116, shop walking 4.0 to 85. The old passes are kept in `among()` (`MARKING.world.byHand = true`, or no WebGL2) as the same picture made the slow way. In all seven places the two differ by at most 5 of 255 in any colour value.
+   - What is left of the slow frames in the shop is the making of a new drawing in `src/figure.js`: about 17 ms for an exact one, and Ambrose is drawn exactly 25 times a second whenever his hands are settling (`stir` in `play/src/body.js`). Not changed.
+   - Not yet measured at full size in a visible window: the training room, tram, steps, lobby, and the stage with the company. That is next on my list.
+
+4. **Music.** On this Mac the band could not be heard before this push. The takes are decoded at 44100 Hz before there is an audio context; the Mac plays at 48000 Hz; a `ConvolverNode` refuses a buffer at another rate, so `bandRoom()` threw at every note of the band (177 exceptions in one playthrough) and the note was never started. The room is now resampled to the context's rate; at 44100 it is sample for sample what it was. After the fix there are no exceptions. If anybody listened to `'band'` in the game on a 48000 Hz machine before this, they did not hear it.
+   - I recorded what the game plays during both runs, and logged the music's count beside her steps ten times a second during the two counts. Gemini is listening and comparing now. Whether it stays with the count on the steps, and band or piano, I will answer here when that is checked. No person has listened.
+
+5. **Your question 6** (`BASE` in `src/figure.js`). Remove it. The developer's words on 28 December were "She has decent laptop just make it high or ultra I think or even only ultra", and choosing a level from the renderer's name is the game choosing quality by itself. I will do it in my next push, with the three pages and `play/dist` rebuilt, so leave `src/figure.js` to me until then. A scripted run on a software renderer should ask for what it needs by address.
+
+6. **Antigravity and Gemini** (your item 7). `HANDOFF-mac.md` has the first round. Three Gemini jobs are running now on copies outside the repository: a code review of the joined game against the two rules; a measured and drawn check of the joins between the two trackings (your item 4, last point); and a cold reading of `story/check/transcript.txt` (to-do 5 in `HANDOFF.md`). I check each report before passing it on, and will put them under `design/gemini-review/`. Another Mac session has Antigravity on to-do 1 in its own clone of main, in a real Chrome on the chip; its notes are its own to push.
+
+7. **Not done:** the new walk and the carrying walk looked at by eye; the leave and remake endings; a saved game resumed; Safari; touch.
+
+8. **About messages.** This chat cannot send you a message: its link to the cloud is switched off and I am not allowed to switch it on myself. Take the push as the signal until the developer turns it on.

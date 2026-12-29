@@ -63,8 +63,8 @@ These six are a matter of a name. The other handling takes in `../story/dance-li
 - **The aim**, at the top of the book, always. `# aim: text` on a line sets it, `# aim: none` clears it. `# until: text` is the aim while a line waits for her to walk somewhere. Where the player is free to choose, the ink function `aim_now()` may say it from the state ("Look at two more things in the shop.").
 - **The slip**, at the top of the picture: one sentence for each kind of thing done with the hands, the first time only. The words are in `src/how.js`, and `howTo()` in `main.js` says when.
 - **The numbers**, on the same slip during a count. A number is lit for exactly as long as letting go would be judged as that number. Under them is how the last round went. N hides them.
-- **Everything that can be chosen now** is at the foot of the page, near or far. A far one is dimmer and says "arrow keys": she has to be walked there. Only an answer that has no place in the room has a number key.
-- **A decision** is held for 1.8 s and fills its line as it goes. Letting go early only tries it. It can only be held once she stands there.
+- **Everything that can be chosen now** is at the foot of the page, near or far. A far one is dimmer and shows `← →`: it says where to go, and is taken with space once she has walked there. An answer with no place in the room has a number key.
+- **A decision** is held for 1.8 s and fills its line as it goes. Letting go early only tries it. It can be held only where she is standing: nothing walks her to it.
 - **Too early**: the shop door, or a thing touched while Ambrose is waiting, makes him say what is still to do. That is `bark_tull_shop("shop-door" or "thing", "early")`, by `c01_stage`.
 
 - **Speech** is lettered beside whoever says it, and the page keeps the record (`letter()` and `placeStrip()` in `main.js`). Narration stays on the page.

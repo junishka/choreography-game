@@ -79,6 +79,13 @@ Both were done on main with the merge, by script, on the flat figure.
 - **The chapter on foot.** Every place was reached with the arrow keys. On the steps the lamp and Ambrose stood 9 cm apart, so one could hardly be chosen; `apart()` in `play/src/world.js` now picks them half a metre apart. Number keys, Tab and clicks move her nowhere.
 - One exception to top quality is left in `src/figure.js` (`BASE`): a browser with no graphics chip behind it starts at `standard`. Both sides had it. A real graphics chip always gets the top level.
 
+## Added on the Mac on 29 December
+
+- **The room's light on a figure is put on by the graphics card** (`play/src/tint.js`, used by `among()` in `play/src/world.js`). The three 2D-canvas passes it replaces held a visible Chrome window to 4 frames a second in the shop on the developer's laptop; with it the shop stands at 116 and walks at 85. The old passes are kept in `among()` and run when `MARKING.world.byHand = true` or WebGL2 cannot be had: the same picture made the slow way, to compare, not a lower quality.
+- **The band's room in the music** (`bandRoom()` in `score/score.js`) is resampled to the rate the machine plays at. The takes are decoded at 44100 Hz before there is an audio context, and a convolver refuses that buffer on a machine playing at 48000 Hz: every note of the band threw and did not sound.
+- **`play/check/walk-test.mjs`** plays the game in headless Chrome on the Mac's graphics chip with real key presses, from the street (`?test=shop`) or from the training room (`?from=training`), and lists every time she moves with no direction held, the page's errors and the frame times by place. `SHOTS=1` keeps pictures, `TINT=1` compares the light done both ways, `AUDIO=1` records what the game plays.
+- The notes of the Mac branch before the merge, with Antigravity's first findings, are in `HANDOFF-mac.md`.
+
 ## To do, in order
 
 1. Play chapter one from the plain address to the end, on the Mac, in a real browser with the console open. Note every place it stalls, throws, shows the wrong aim or the wrong page, or looks wrong. Then each ending once from `?from=stage`. Fix what is small. Write the rest in `design/playtest-notes.md`. Weak or unchecked by the last run: the finger close-up on the tram, the hand on the chest, the grip on the curtain, the index card (never seen), resuming a save in the new scenes, sound, touch, and speed on a real graphics chip. The lobby's aim line was checked only by `?from=`, not in the full run.
