@@ -203,7 +203,7 @@ Child: Why?
     You look at them. One thumb is going round and round the other.
     HANDS: It was dark and we were holding a curtain. Ask someone who was doing something.
 
-- Driver: Harbour, for Patten Row. Careful, it's wet. # pace: walk # aim: Get off the tram.
+- The driver calls the harbour, for Patten Row, and says to be careful, it's wet. # pace: walk # aim: Get off the tram.
 
 * [Get off at the harbour. # at: tram-door]
 
