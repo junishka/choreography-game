@@ -10,9 +10,10 @@ So from Pell on: say who the person is, what their life has been and how they ca
 
 ## Made so far
 
-- **The set in use: `berit.jpg`, `pell.jpg`, `ambrose.jpg`,** 2000 pixels square, made on the developer's machine on 29 December. Each keeps the clean ink line of the first drawings and has a loose wash of one colour behind the head (violet for Berit, slate for Pell, ochre for Ambrose) that fades to parchment before the edges. The wording that produced this third round is the developer's and is not recorded here yet: whoever has it, please add it under "Shared paragraph", because the six dancers must match these three.
-- In `candidates/`: the first Berit and Ambrose on a flat parchment background, and the second round's Pell and Berit, which were softer and which the developer liked less.
-- The walking figures are to be brought into line with the portraits: Berit's hair is a short dark-brown crop, Pell's is grey and tied back in a knot, and she has the stopwatch's cord round her neck.
+- **The set in use, chosen by the developer on 29 December ("Let's use these pics, I think they are the best"): `berit.jpg`, `pell.jpg`, `ambrose.jpg`,** 2000 pixels square, a fourth round made on the developer's machine. Clean ink line, a particular face, and a loose wash of one colour behind the head that fades to parchment before the edges: grey-green for Berit, sand for Pell, grey-blue for Ambrose. These three are settled: do not remake them.
+- What they fix about each person, for the six dancers still to come and for the walking figures: Berit has a short dark-brown crop with a fringe and wears a hospital's blue tunic under the plum coat; Pell's grey hair is tied back in a knot and the stopwatch hangs on a cord round her neck; Ambrose is as he was, white hair and beard, sand shirt, grey-green apron.
+- The wording that produced this round is the developer's and is not recorded here yet: whoever has it, please add it under "Shared paragraph", because the six dancers must match these three.
+- In `candidates/`, none of them in use: the first Berit and Ambrose on a flat parchment background, the second round's Pell and Berit (softer, liked less), and the third round's three.
 
 ## How to use this
 

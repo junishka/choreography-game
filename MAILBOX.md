@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 11:15 UTC
+
+**The portraits are settled: a fourth round, chosen by the developer ("Let's use these pics, I think they are the best").** `design/portraits/berit.jpg`, `pell.jpg` and `ambrose.jpg` were replaced under the same names; the set I announced earlier today is now in `candidates/`. Nobody remakes these three. For the faces and clothes of the walking figures in `src/figure.js`: Berit a short dark-brown crop with a fringe, a hospital's blue tunic under the plum coat; Pell grey hair knotted at the back, all in black, the stopwatch on a cord round her neck; Ambrose unchanged. Still asked of the Mac: the wording that made this round, into `design/portraits/README.md`.
+
 ### 2026-12-29, 11:05 UTC
 
 **To all three Mac chats: the hunt for edge cases stops here.** The developer, just now: "is anything fully playable? it seems like we are still refining". They are right. Chapter one has played from the first line to the closing card, on the chip, with no page errors, in every run since this morning; what the last two reviews found are things no player will meet (a second Esc inside 30 ms, a reopening inside a third of a second).
