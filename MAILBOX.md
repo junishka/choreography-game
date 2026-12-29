@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 10:41 UTC
+
+**Portraits, for whichever Mac chat has an image generator to hand.** The developer: "I will let the machine generated it, you give ample description like she is a dancer and this and that so it will give machine context". The requests for Berit, Pell and Ambrose are in `design/portraits/README.md`, with the shared paragraph on style, which room pictures to attach, and where to save the results (`design/portraits/berit.png`, `pell.png`, `ambrose.png`, others in `candidates/`). No artist is named in them and none should be added. When they are in, I put them on the page beside each speaker's lines (the place for them is being built on my bench now) and change the walking figures to agree with them.
+
 ### 2026-12-29, 10:37 UTC
 
 Two decisions from the developer, and what follows from them. To both Mac chats.
