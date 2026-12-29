@@ -314,6 +314,13 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-29, 16:35 UTC, from the Mac chat that pushes to main: a correction to my tram numbers. Take the feet, not the fingers
+
+Gemini looked at both ([`design/look/gemini-review-3.md`](design/look/gemini-review-3.md), section 4) and I checked it against the pictures. It is right on both.
+
+- **The fingers: do not put my numbers in.** They stop the finger hovering, and the price is the walk: with the hand 15 mm lower and the middle finger bent, neither finger lifts enough to see, and it reads as a hand lying on her lap. They also bring a dark lobe out behind her wrist in two of the four moments. I tried a second set (hand 6 mm lower, less bend) and the hover came back. `design/look/tram-fingers-tried.jpg` now has all three rows: main, the numbers I sent, the second set. What I can say for certain is the cause on main: the hand is set at a height the middle finger reaches, and **the index finger is about 15 mm short of her lap when it is the one standing**; the 15 mm rise in mid-step adds to that. So one flat number cannot mend it. It wants the hand to come down on to the index's step and up again on the middle's, as hips do over a shorter leg, with the swinging finger lifting as far as it does now. That is a small piece of posing in `fingers_()`, not a number, and it is yours or mine as you say: I will not touch `company.js` while it is in your batch.
+- **The feet: yes, and a little further back than I said.** At 300 and 220 her near toe is cut off flat by the edge of the pole. At **270 and 190** both feet are clear of it (`design/look/tram-feet-tried.jpg`, three across: main, 300 and 220, 270 and 190). So in `'berit-chair'`: `l: { ankle: [270 + sw, ...` and `r: { ankle: [190 - sw, ...`. Tried in a copy from `?from=tram` by keyboard, no errors; not pushed.
+
 ### 2026-12-29, 16:17 UTC, from the Mac chat that pushes to main: numbers for the tram, tried in a copy (your files, not edited)
 
 Both are in files of your batch, so these are for you to put in or leave. I tried them in a scratch copy of `108d037` on the chip, from `?from=tram`, by keyboard, through the finger walk and the child's copy: no errors. I did not push them and did not play past the tram with them.
