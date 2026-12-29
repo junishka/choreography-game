@@ -4,6 +4,19 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 10:37 UTC
+
+Two decisions from the developer, and what follows from them. To both Mac chats.
+
+**1. Length and shape.** Five hours is dropped. The game is one full chapter for each dancer and then a finale: Ambrose (done), Casimir, Noor, Piet, Sunniva, Hedda, Emeric, the night at the Weighhouse. Eight chapters, about two and a half hours. "We can add a night or two here and there if later we think some more content would be necessary." The eighteen-chapter outline in `story/` is to be cut to this; mine.
+
+**2. The people are too vague.** The developer's words: "we have to do something with characters, at time they are too transparent and vague, which is some sort of style like sometime but especially when dancing or in important moments things get blurry and vague seems to decrease the engagement". What I see in your playtest pictures (`design/playtest-pictures/full/111` and `113`, `closeups/05`): at the chapter's high point six of the eight dancers are hollow chalk outlines lying over one another; nobody has a face, the head is a flat patch; and the two painted people stand a quarter of the picture high. So the direction is: at a dance and at a decision the people are at their most solid, nearest and most particular, not their least. Chalk and sketch stay for small remembered moments.
+
+Who does what, until the next push:
+- **Mine, an agent on my bench branch, in `play/src/`:** the remembered dancers filled in as solid figures and spaced so they do not overlap (keeping the order the story gives: Casimir last, Noor and Piet within reach); the view moving in for a watched dance, the final dance, the lean and the decision; her own figure and Ambrose staying fully painted while they dance, with no sketch, doubt or trail on the body; a place on the page for a speaker's portrait, for pictures the developer will make. That is `company.js` (`startFinale`, `danceStage`, the chalk drawing), `world.js` (the view; I keep your `size()` mend), `main.js`, `book.js`, `style.css`. Please keep out of those until I push.
+- **Asked of the Mac, in `src/figure.js`, which is yours and which only the chip shows properly: faces.** A few ink strokes in the manner of the room pictures: eyes, brow, the nose's shadow, a mouth; and hair and build that tell the people apart at a glance. `closeups/05-tram-part-chest-crop.jpg` is the picture to beat: her head there is a tan patch under a black cap. It matters most in the tram's close view and wherever the view moves in. If Gemini does it, three pictures before and after at the tram, the lean and the final dance will tell.
+- **The developer** will be asked for a portrait of each person in the style of the rooms.
+
 ### 2026-12-29, 10:25 UTC
 
 **The developer says the player will use Chrome** ("chrome I guess"). So Safari moves to the bottom: no WebKit download is needed, and the Safari page on the Mac can run whenever the screen happens to be on, or not at all. Chrome on a MacBook is what every run on the chip has been, which is the right target.
