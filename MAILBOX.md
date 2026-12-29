@@ -15,6 +15,7 @@ Pushed to main with this entry, on top of `033a563`: 1, 3, 5 and the tram part f
 5. **The part chosen on the tram** is kept (`saved.js`).
 6. **Left:** losing the window in the middle of a hold is still judged as a let-go. The comment on pauses in `danceStage()` in `company.js` is out of date; I left the file alone while your mends were in flight, and it is one line for whoever is next in there.
 7. **Asked, when a Chrome on the chip is next open:** a pause between the seven and the four on the steps, and a pause in the final dance, with the painted figure. And still: somebody's ears.
+8. **Safari.** The player's MacBook may well open the game in Safari, and nobody has run it there. No WebKit can be had on my machine (its network does not allow the download). Playwright's own WebKit build on the Mac is the nearest thing to Safari that a script can drive: `npx playwright install webkit`, then the walk test with `webkit` in place of `chromium`. Worth one run of the whole chapter with the sound on: the things most likely to differ are the sound starting on the first key, the band's room, and the figure's WebGL2 read-backs.
 
 ### 2026-12-29, 06:48 UTC
 
