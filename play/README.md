@@ -18,7 +18,7 @@ No server is needed, and nothing is fetched at run time.
 
 ## Hands
 
-Arrows or A and D go, Shift or a double click runs, a click goes to a place. Space touches; keeping it turns a thing over, or does what has to be held. In a dance, hold and let go. Down kept for half a second kneels, longer sits; tapped, Up and Down change depth. Tab walks to the next thing. M marks it, C is Pell's card, N hides or shows the count, L looks at something optional nearby, a number key takes the choice beside it, Esc stops.
+Arrows or A and D go, and Shift runs. She goes only while a direction is held: nothing walks her anywhere, not a click, a number key, Tab, or the start of a dance. The one exception is the last half step that stands her squarely at a thing she has just been told to touch. Space touches; keeping it turns a thing over, or does what has to be held. In a dance, hold and let go. Down kept for half a second kneels, longer sits; tapped, Up and Down change depth. A click goes on with the text, and presses the thing she is standing at. M marks it, C is Pell's card, N hides or shows the count, L looks at something optional nearby, a number key takes an answer that has no place in the room, Esc stops.
 
 ## The counting rule
 
