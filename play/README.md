@@ -1,6 +1,6 @@
 # Marking, chapter one
 
-A hospital training room, a tram, Patten Row, Ambrose's shop, the tide steps, the Weighhouse. She walks, handles things, and learns eleven counts of Laying Out by holding and letting go.
+A hospital training room, a tram, Patten Row, Ambrose's shop, the tide steps, the Weighhouse. She walks, handles things, and learns eleven counts of Laying Out (two for nothing, five, and four) by holding and letting go.
 
     npm install        # once, for esbuild
     node build.mjs     # reads ../story, ../motion, ../score, ../src/figure.js
@@ -27,10 +27,13 @@ At every line, twice a second, and as the page goes. A save is the story as it w
 
 ## The counting rule
 
-- Hold: she starts on the next count (a press up to a quarter of a count late still catches the one just gone). A count is 0.8 s.
+- The music goes round in eleven. In both of Ambrose's counts the first two of it are **two for nothing**: she stands in a held balance and nothing is pressed. Then come **five**, and then **four**. A count is 0.8 s. On the slip the two are dots, and only the five and the four have numbers.
+- What is danced is the tracked dance (`PASSAGE` in `bout.js`, `passage.js`), 24 frames to a count: 717 to 764 the two, 765 to 884 the five, 885 to 980 the four. She moves through it only while space is held, stops where she is when it is let go, and goes on from there in the second hold.
+- Hold: her five begins on the next third count of the eleven (a press up to half a count late still catches the one just gone). A press before that, or a tap, stands her in the balance, and letting go before the five begins costs nothing. The first press on the steps starts the music.
 - Let go: the phrase was as long as the nearest whole count, so there is half a count either side. The same window as `score.measure`. We work it out in `sound.js`/`bout.js` because `measure` always waits for the next count, and the second hold has to run straight on from the first.
-- 7 then 4, or 5 then 6, is a round that somebody really danced, and counts. Any other pair adds nothing, or 0.04 once if it is done twice alike. Under 2.5 counts is a stumble and is not judged.
-- In the shop one true round ends it. On the tide steps two do (`rounds` in `bout.js`), the first with Ambrose and the second alone, each worth half of 0.8. After the last true round something is watched, with nothing to press, for as many counts as `last` says: in the shop he stops and the four empty prints go on alone, on the steps Hedda enters behind her. M skips it. After five rounds that were nobody's, the scene goes on with the figure as uncertain as she left it.
+- 5 then 4 is a round that counts. Any other pair adds nothing, or 0.04 once if it is done twice alike. Under 2.5 counts is a stumble and is not judged. The music's own grouping, five and then six, is not taken for a round any more: the asked five begins on the music's third count, so a five and a six from there would run into the next eleven.
+- In the shop one true five ends it, and she and Ambrose each put their pair on the bench. On the tide steps two rounds do (`rounds` in `bout.js`), the first with Ambrose and the second alone, each worth half of 0.8; there the pair is set down in the second count of the four, when her hands reach her feet. After the last true round something is watched, with nothing to press, for as many counts as `last` says: in the shop he stops and the prints of the four go on alone, on the steps Hedda dances it all behind her. M skips it. After five rounds that were nobody's, the scene goes on with the figure as uncertain as she left it.
+- Ambrose dances the same frames beside her, smaller (`small` in `passage.js`): the leg lifts part of the way and the arms go to the shoulder, but the feet, the turn and the sitting down are the same. While she isn't dancing he shows her the five with the music.
 
 **No two rounds are alike.** What changes is a list in `src/bout.js`, one entry a round; `World.change()` carries each out. Keep it that way: add a round by adding a change (and, for the steps, one to `rounds`, and `good` in `how.js`).
 

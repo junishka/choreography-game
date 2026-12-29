@@ -113,10 +113,10 @@ let PASTEL = null;
 export class Pastel {
   constructor(m) { this.m = m; this.kept = {}; }
   // at: { x, y, z } their spot. V: the view where they stand. res: pixels of the picture to one of V's
-  draw(g, id, pose, at, V, st, a, { t = 0, res = 1, still = false } = {}) {
-    if (a <= .01) return; const K = this.kept[id] ||= { c: canvas(8, 8) }, S = V.S * res, W = Math.ceil(BROAD * S), H = Math.ceil(TALL * S), n = Math.floor(t * 25), part = a < .99 ? Math.round(a * 60) : 60;
+  draw(g, id, pose, at, V, st, a, { t = 0, res = 1, still = false, tall = TALL } = {}) { // tall: metres of paper from top to bottom, more for somebody with both arms up
+    if (a <= .01) return; const K = this.kept[id] ||= { c: canvas(8, 8) }, S = V.S * res, W = Math.ceil(BROAD * S), H = Math.ceil(tall * S), n = Math.floor(t * 25), part = a < .99 ? Math.round(a * 60) : 60;
     if (K.n !== n || K.part !== part || K.c.width !== W || K.c.height !== H || K.st !== st) { K.n = n; K.part = part; K.st = st; if (K.c.width !== W || K.c.height !== H) { K.c.width = W; K.c.height = H; } K.x = at.x; K.z = at.z; K.y = at.y; this.make(K.c, pose, at, V, S, st, a, still ? Math.floor(t / 2) % 3 : Math.floor(t * 6) % 3); }
-    const w = BROAD * V.S, h = TALL * V.S; g.drawImage(K.c, V.x(K.x) - w / 2, V.y(K.y, K.z) - h * SOLE, w, h); }
+    const w = BROAD * V.S, h = tall * V.S; g.drawImage(K.c, V.x(K.x) - w / 2, V.y(K.y, K.z) - h * SOLE, w, h); }
   make(c, pose, at, V, S, st, a, no) {
     const g = c.getContext('2d'), W = c.width, H = c.height, k = S / V.S, X = V.x(at.x), Y = V.y(at.y, at.z), view = { S, x: (x, z) => (V.x(x, z) - X) * k + W / 2, y: (y, z) => (V.y(y, z) - Y) * k + H * SOLE }; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); g.save();
     if (a < .99) { const top = lerp(H * .93, H * .02, a), r = rng(17); g.beginPath(); g.moveTo(0, H); g.lineTo(0, top); for (let i = 0; i <= 26; i++) { const x = i / 26 * W; g.lineTo(x, top + (r() - .2) * S * .11); g.lineTo(x + W * .012, top - r() * S * .13); } g.lineTo(W, H); g.clip(); } // as far as the hand has got

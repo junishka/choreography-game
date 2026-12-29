@@ -126,6 +126,8 @@ So the rule, for every chapter from here on:
 
 - The dance in `motion/motion.json` is Inward. Each chapter teaches and shows the passage that stands at its place in the real dance, and the last chapter plays the dance from its first frame to its last. `design/dance-score/README.md` is the dance written out passage by passage; `design/dance-score/mapping.md` gives each chapter its frames and the separate moves inside them.
 - Where the story's words and the body disagree, the words change. `mapping.md` says where, chapter by chapter. Nothing in the story has been changed for it yet.
+- Chapter one is built this way since 29 December: two counts held (frames 717 to 764), five (765 to 884), four (885 to 980), danced by Berit and Ambrose from the frames through `play/src/passage.js`. The developer's words for it: "Change to five and four".
+- Chapter two is planned and written this way and not yet built: `design/chapter2/plan.md`, `design/chapter2/pictures.md`, `story/chapter2.ink` (Herring, frames 1165 to 1589, thirteen counts of which Casimir's version keeps twelve).
 - The footage is a solo and is somebody else's dancing, a stand-in. When the developer films Inward, the score and the mapping are made again from that film and the story is cut to it.
 
 ## From the developer's first whole play of chapter one, 29 December

@@ -266,11 +266,11 @@ Ambrose: I closed the shop last week and tried it. # beat
 
 Ambrose: This is all I've got left. # dance: laying-out-warped memory=0.85 at=bench
 
-Ambrose: I'm sure of the seven steps.
+Ambrose: I'm sure of the five counts.
 
-SPINE: Seven. One remembers it exactly.
+SPINE: Five, after one has stood still for two. One remembers it exactly.
 
-BREATH: no, the music went five and then six, a short one and a long one
+BREATH: no, the five came first, the music went five and then six, a short one and a long one
 
 Ambrose: You don't look sure. Ruth wrote the music, and she made us a tape.
 
@@ -286,7 +286,7 @@ The label says LAYING OUT, FOR FEET. # object: rehearsal-tape
 A piano plays. Over it a woman calls the counts. She sounds bored. # music: tape-laying-out
 
 ~ c01_stage = "dance"
-Ambrose: That's Ruth. Walk it with me. Seven steps, then put your pair on the bench. # learn: laying-out-tape kind=count with=ambrose # aim: Walk the seven steps with Ambrose.
+Ambrose: That's Ruth. Do it with me. Two for nothing, then five, and put your pair on the bench. # learn: laying-out-tape kind=count with=ambrose # aim: Dance the five counts with Ambrose.
 
 + [Go on. # learned]
 
@@ -306,7 +306,7 @@ Ambrose: Nothing. We'd put the pair on the bench by then.
     Your spine only praises people like this when it is hiding something.
 - heed_breath >= 2:
     BREATH: and he holds it, did you hear, he puts them on the bench and stops breathing
-    Berit: You hold your breath after the seven.
+    Berit: You hold your breath after the five.
     Ambrose: Do I? Nobody ever told me.
 }
 
@@ -436,8 +436,8 @@ Odile had a rule. Go back to the last thing you were sure of.
 * [Ask Ambrose to count all eleven aloud. # voice: SPINE # at: ambrose # do: hold]
     ~ heed_spine++
     ~ c01_way_in = "count"
-    Ambrose: Five, six, seven. And then there's four more. Seven to get there, and four to. # beat
-    His hand finishes it for him, sinking on each count. Halfway, it hits the bench.
+    Ambrose: Three, four, five. And then there's four more. Two to wait, five to get there, and four to. # beat
+    His hand finishes it for him, going straight down, and hits the bench.
     Ambrose: The bench is in the way. I'm still going when I get to it.
 * [Ask Ambrose what the other dancers did in the last four. # voice: BREATH # at: eight-lasts]
     ~ heed_breath++
@@ -475,7 +475,7 @@ The empty place in the row is for Joris's pair. Ambrose doesn't want to kneel, s
     ~ heed_knee++
     The pair lands, and goes over on its side.
     Ambrose: It usually works. # act: pole-down
-* [Tap the count for him on the lamp, seven and then four. # voice: SPINE # at: ambrose # do: hold]
+* [Tap the count for him on the lamp, five and then four. # voice: SPINE # at: ambrose # do: hold]
     ~ heed_spine++
     On the four his hands go down, and the pole is too long to go with them. # act: pole-down
 * [Get down on the step first, to show him that it is safe. # voice: BREATH # at: top-step # do: lie]
@@ -503,13 +503,13 @@ KNEE: Lean on me, both of you. I've got it. # learn: ambrose-down kind=lean with
 
 + [Go on. # learned]
 
-- Ambrose: Wait. I know this. Seven steps, and then down here, for four. Get me up. # learn: laying-out kind=count writes=sure_laying_out most=0.8 with=ambrose at=top-step # aim: Dance it with Ambrose: seven steps, then four counts down.
+- Ambrose: Wait. I know this. Five, and then down we sat, for four. Get me up. # learn: laying-out kind=count writes=sure_laying_out most=0.8 with=ambrose at=top-step # aim: Dance it with Ambrose: five counts, then four down.
 
 + [Go on. # learned]
 
 - You remember all seven of them now, each with a pair for somebody else's feet. # dance: laying-out memory={sure_laying_out >= 0.4:{1 - sure_laying_out}|0.6} at=top-step # aim: Watch Laying Out as it used to be.
 
-The feet go seven and four. The music goes five and six. Your spine and your breath were both right. # music: laying-out-certain
+The feet wait two, then go five and four. The music goes five and six. Both come to eleven. Your spine and your breath were both right. # music: laying-out-certain
 
 You get all the way down on the floor for somebody who isn't there, and then you do it again.
 
@@ -685,7 +685,7 @@ You haven't the least idea. There's nobody behind you to look round at. # beat
 - laying_out == "leave":
     The pairs stand where the two of you set them, and nobody walks on. # dance: laying-out-left memory=1 # music: off
     One pair has its left toe turned in. You'd know whose feet those are anywhere.
-    Ambrose has his arms folded. His right foot is doing the walk.
+    Ambrose has his arms folded. His right foot is doing the steps.
 - else:
     He hands you the pair at the height of the bench. Your weight goes into his palm, and he gives it back. # dance: laying-out-remade memory=0.1 # music: laying-out-remade
     You miss the floor, and you do it again.
@@ -872,7 +872,7 @@ EAR: One, two, three.
 {
 - what == "restore" && how == "try":
     SPINE: It was made to touch the floor.
-    KNEE: He'd kneel twice, every time we dance it.
+    KNEE: He'd be on the floor twice, every time.
 - what == "leave" && how == "try":
     BREATH: six minutes of shoes, and nobody, and
     SPINE: One would be asked where the dancers were.
@@ -882,7 +882,7 @@ EAR: One, two, three.
 - what == "shop-door" && how == "early":
     { c01_stage:
     - "in": Ambrose: Come in, come in. I'm over here, at the bench.
-    - "dance": Ambrose: Don't go yet. Walk the seven steps with me first, over here.
+    - "dance": Ambrose: Don't go yet. Do the five counts with me first, over here.
     - "look": { c01_objects >= 3: Ambrose: The water isn't up yet. Come back to the bench, and I'll show you again. | Ambrose: The water isn't up yet. Have a look round the shop first. }
     - "help": Ambrose: Before you go, help me with those last four counts.
     - "decide": Ambrose: Don't go home till you've decided about Laying Out.
@@ -890,7 +890,7 @@ EAR: One, two, three.
 - what == "thing" && how == "early":
     { c01_stage:
     - "in": Ambrose: Come in, come in. I'm over here, at the bench.
-    - "dance": Ambrose: That can wait. Come and walk the seven steps with me, by the bench.
+    - "dance": Ambrose: That can wait. Come and do the five counts with me, by the bench.
     - "look": { c01_objects >= 3: Ambrose: Come back to the bench when you're ready, and I'll show you again. | Ambrose: You've seen that one. Look at something else. }
     - "help": Ambrose: Leave that. What did we do in the last four counts?
     - "decide": Ambrose: Leave that. What do we do with Laying Out?
@@ -953,11 +953,11 @@ EAR: One, two, three.
 - what == "floor" && how == "touch":
     HANDS: There's a floor here.
 - what == "laying-out-tape" && how == "off1":
-    Ambrose: That wasn't seven. I put mine down on seven.
+    Ambrose: That wasn't our five. We wait two, and then it starts.
 - what == "laying-out-tape" && how == "off2":
-    Ambrose: Not seven yet. One of us used to talk all through this, and she never got it either.
+    Ambrose: Still not our five. One of us used to talk all through this, and she never got it either.
 - what == "laying-out-tape" && how == "off3":
-    Ambrose puts his foot down next to yours and leaves it there till seven.
+    Ambrose puts his foot down next to yours and leaves it there till five.
 - what == "laying-out-tape" && how == "help":
     Ambrose: I'll go in front. You follow me.
 }
@@ -989,11 +989,11 @@ EAR: One, two, three.
 - what == "ambrose-down" && how == "off3":
     Ambrose gets a good hold of your belt.
 - what == "laying-out" && how == "off1":
-    Ambrose: One of the others danced it that way. Mine's seven, then four down.
+    Ambrose: One of the others danced it that way. Mine's five, then four down.
 - what == "laying-out" && how == "off2":
-    Ambrose: That's another of the others. Mine's seven, and then four.
+    Ambrose: That's another of the others. Mine's five, and then four.
 - what == "laying-out" && how == "off3":
-    A woman setting her husband's pair down says seven, not to you, and goes in.
+    A woman setting her husband's pair down says five, not to you, and goes in.
 - what == "laying-out" && how == "help":
     Ambrose: Go when I go. I'm slow, you can't miss it.
 }

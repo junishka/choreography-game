@@ -65,7 +65,7 @@ That matters to dancers. With a melody you can get lost and be picked up again b
 
 The counts, for anyone writing later chapters:
 
-- Laying Out is in elevens, at a slow walking pulse of 75. The organ plays five and six. The dancers walk seven and go down in four. Both arrive on the eleven.
+- Laying Out is in elevens, at a slow walking pulse of 75. The organ plays five and six. The dancers stand for two, go five and go down in four. Both arrive on the eleven.
 - From Herring on, the pulse is 150 to the minute and a dancer's count is two pulses, so counts still go by at 75.
 - Herring is in thirteens, a six and a seven, in canon, each dancer entering three counts after the last. Casimir remembers twelve.
 - Mooring is threes against fours. Noor counted threes, Piet counted fours, and they met every twelve, for a moment, with their full weight on each other. The bass clarinet has the threes, long on one. The viola has the fours. They land together on the twelfth.
@@ -193,7 +193,7 @@ Room, a workshop with a stove:
 - Joris's boathook. It holds the way that he avoids the floor.
 - Joris's pattens by the door, with new straps on.
 
-Section: seven dancers walk in a file, seven counts, and go down in four. The left foot slides behind, the body spirals down the outside of the shin to the hip, and the hand sets the pair last. The back releases and they roll clear as the next walker arrives. Weighted, plain, no display. Ambrose sets the first pair, and at the end he crosses alone and sets the eighth. About six minutes. It meant care as labour: you go all the way down for someone who is not there.
+Section: seven dancers hold a balance for two counts, take two steps into a turn with both arms high for five, and go down in four to sitting, where the hands set the pair at the feet. (It is the real dance, frames 717 to 980: see design/dance-score/mapping.md.) The back releases and they roll clear as the next walker arrives. Weighted, plain, no display. Ambrose sets the first pair, and at the end he crosses alone and sets the eighth. About six minutes. It meant care as labour: you go all the way down for someone who is not there.
 
 Distortion: it has risen to bench height. The four counts of descent are simply missing, and he does not know that they were there. His hands have worked at one level for twenty years and his hip has given him a reason to keep it so.
 
@@ -552,7 +552,7 @@ These come from the game design and the art direction. Writers should know them,
 - When nothing has been pressed for 12 seconds Berit's free hand begins the solo, small, from the first movement. Left alone it does all of it, lets go, and she puts her left foot out. Nobody in the game mentions it, ever, and the writing must not either.
 - Going to the floor is on a key that the game doesn't teach. Somebody may find it in Ambrose's shop, twenty minutes before he does. HANDS have one line for it and the story carries on.
 - Until the end of chapter 8 she saves the left knee and uses rails. After it she doesn't. After 13 her head is up. Nobody points at this except where chapter 8 ends on it.
-- Any count that somebody in the piece really kept is a right count. Seven and four is as right as five and six. Being off is always somebody's version, and the people in the room say whose.
+- Any count that somebody in the piece really kept is a right count. In chapter one the feet go two for nothing, five and four, and the music five and six. Being off is always somebody's version, and the people in the room say whose.
 - Marking a section and playing it well come to the same thing.
 - In the solo, restored, the player may dance it with her. It is complete without her.
 

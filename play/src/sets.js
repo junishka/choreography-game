@@ -16,7 +16,7 @@ const off = (p, dx) => (x, y, z) => p(x + dx, y, z), run = (g, p, pts, o) => lin
 const W = 10.5;
 export const shop = {
   id: 'tull-shop', width: W, paper: '#c2a27a', z: [.75, 1.55], start: { x: -.5, z: 1.15 }, bounds: [.3, 10.1], wet: () => false, ground: () => 0,
-  way: [5.6, 1.4, .2], light: [8.5, 1.4, .3], bout: { x: 3.9, z: 1.15, step: .4 }, home: { x: 5.9, z: .02 },
+  way: [5.6, 1.4, .2], light: [8.5, 1.4, .3], bout: { x: 3.9, z: 1.15, step: .4, turn: 195, his: [1.45, .06] }, home: { x: 5.9, z: .02 },
   at: { back: 3.4, gate: 2.9, left: 4.55, begin: 4.6, past: 5, end: [7.42, 7.5], out: 10.0, near: [4.1, 4.0], door: 1.2, pair: [2.6, 2.9] }, // where Ambrose goes round things
   spots: { // where she stands, which way she turns, and what she does with her body
     'shop-door': { x: .55, z: .95, face: -2.4, look: [.4, 1.2, .2], pose: 'touch', at: [.62, 1.0, .35] },
@@ -73,7 +73,7 @@ export function inHand(g, id, p, x, y, z, s) { const I = { 'eight-lasts': 'lasts
 const ST = { x: 8.9, w: .27, h: .155, n: 6 }, TOP = ST.n * ST.h, EDGE = ST.x + ST.n * ST.w, W2 = 18.6; // six stone steps up to the harbour road
 export const street = {
   id: 'tide-steps', width: W2, paper: '#a9aea2', z: [.75, 1.5], start: { x: .9, z: 1.1 }, bounds: [.3, 18.1], top: TOP, wet: x => x < ST.x + ST.w * 1.5, ground: x => x < ST.x ? 0 : Math.min(ST.n, Math.floor((x - ST.x) / ST.w) + 1) * ST.h,
-  way: [12.5, 2.2, .5], bout: { x: 12.0, z: 1.2, step: .58 }, patch: [12, 17, .06, 1.9, 11.6, 17.5], gap: 13.25,
+  way: [12.5, 2.2, .5], bout: { x: 12.0, z: 1.3, step: .58, turn: 160, his: [1.5, -.3], watch: [2.9, -.2], behind: [-.7, -.5] }, patch: [12, 17, .06, 1.9, 11.6, 17.5], gap: 13.25,
   spots: { railing: { x: 11.05, z: .85, look: [12.6, 1.6, 1] }, lamp: { x: 11.75, z: .85, face: .2, look: [12.9, 1.8, .8], pose: 'lamp' }, ambrose: { x: 12.45, z: 1.2, face: -.1, look: [12.95, 2.4, .9] }, boathook: { x: 13.45, z: .85, face: 2.9, look: [13.1, 1.8, .85], pose: 'pole', at: [13.2, 2.05, .85] }, 'top-step': { x: 14.1, z: .95, face: 2.6, look: [13.25, 1, .5], pose: 'sit' }, 'pattens-row': { x: 15.1, z: .85, face: -1.4, look: [15.1, 1, .4], pose: 'low', at: [15.1, 1.1, .4] }, 'shop-door': { x: .9, z: .9, face: -1.5, look: [.9, 1, 0] } },
   back(g, p) {
     const h = [[.1, 3.1, 1], [2.1, 3.35, 2], [3.9, 2.95, 3], [5.7, 3.2, 4], [7.3, 3.0, 5]];
@@ -92,7 +92,7 @@ export const street = {
     for (let i = 0; i < 18; i++) { const x = 11.09 + i * .36; if (Math.abs(x - 13.25) < .25) continue; const k = .8 + (i * 29 % 7) * .045, tone = ['#8d6a45', '#a1794b', '#7c6048'][i % 3]; patten(g, p, x, TOP, .22, { on: true, tone, seed: 420 + i * 8, dir: -1, k }); patten(g, p, x + .03, TOP, .36, { on: true, tone, seed: 424 + i * 8, dir: -1, k }); } // everyone's pairs, toes home
   } }, { id: 'joris-set', box: [12.9, 1.4, 13.65, .68], hidden: true, art: (g, p) => at(g, 'joris-set', p, 0, 0, 0, {}), draw(g, p) { patten(g, p, 13.23, TOP, .22, { on: true, seed: 450, dir: -1, k: 1.12 }); patten(g, p, 13.26, TOP, .36, { on: true, seed: 455, dir: -1, k: 1.12 }); } }], hang: [],
 };
-export const blank = { id: 'blank', width: 9, paper: '#c9b896', z: [.75, 1.5], start: { x: 1.2, z: 1.2 }, bounds: [.3, 8.6], wet: () => false, ground: () => 0, way: null, patch: [1.2, 7.6, .1, 1.8, .9, 7.9], bout: { x: 1.6, z: 1.2, step: .58 }, spots: {}, things: [], hang: [], back(g, p) { shape(g, [p(1.2, 0, .1), p(7.6, 0, .1), p(7.9, 0, 1.8), p(.9, 0, 1.8)], C.alder, { straight: true, a: .85 }); run(g, p, [[.2, 0, 0], [4.5, 0, 0], [8.8, 0, 0]], { w: 1.8, seed: 3 }); } };
+export const blank = { id: 'blank', width: 9, paper: '#c9b896', z: [.75, 1.5], start: { x: 1.2, z: 1.2 }, bounds: [.3, 8.6], wet: () => false, ground: () => 0, way: null, patch: [1.2, 7.6, .1, 1.8, .9, 7.9], bout: { x: 3.4, z: 1.3, step: .58, turn: 160, behind: [-.7, -.5] }, spots: {}, things: [], hang: [], back(g, p) { shape(g, [p(1.2, 0, .1), p(7.6, 0, .1), p(7.9, 0, 1.8), p(.9, 0, 1.8)], C.alder, { straight: true, a: .85 }); run(g, p, [[.2, 0, 0], [4.5, 0, 0], [8.8, 0, 0]], { w: 1.8, seed: 3 }); } };
 export const row = { ...street, id: 'patten-row', art: 'tide-steps', start: { x: 17.2, z: 1.15, heading: 3.14 }, way: [1, 1.2, .3], bout: null, spots: { 'shop-door': street.spots['shop-door'] } };
 export const SETS = { 'tull-shop': shop, 'tide-steps': street, 'patten-row': row, blank };
 

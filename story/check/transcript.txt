@@ -1,4 +1,4 @@
-A whole path through chapter one, from the training room to the end, as the text goes. Words of story read: 2084. By place: training-room 406, tram-nine 144, patten-row 46, tull-shop 635, tide-steps 381, weighhouse-lobby 33, weighhouse-stage 439.
+A whole path through chapter one, from the training room to the end, as the text goes. Words of story read: 2105. By place: training-room 406, tram-nine 144, patten-row 46, tull-shop 649, tide-steps 388, weighhouse-lobby 33, weighhouse-stage 439.
 
 ==== training-room ====
 You teach hospital porters to lift people. They go off for their break, and one of them is still on the floor.
@@ -146,20 +146,20 @@ Ambrose: I closed the shop last week and tried it.
 (Ask him to show you.)
 Ambrose: We each put a pair down for somebody who was late, so they could walk home through the water.
 Ambrose: This is all I've got left.
-Ambrose: I'm sure of the seven steps.
-SPINE: Seven. One remembers it exactly.
-BREATH: no, the music went five and then six, a short one and a long one
+Ambrose: I'm sure of the five counts.
+SPINE: Five, after one has stood still for two. One remembers it exactly.
+BREATH: no, the five came first, the music went five and then six, a short one and a long one
 Ambrose: You don't look sure. Ruth wrote the music, and she made us a tape.
-        (65 words)
+        (76 words)
   >>> Play the tape.
 
 (Play the tape.)
 The label says LAYING OUT, FOR FEET.
 A piano plays. Over it a woman calls the counts. She sounds bored.
-Ambrose: That's Ruth. Walk it with me. Seven steps, then put your pair on the bench.
-[AIM: Walk the seven steps with Ambrose.]
-[INSTRUCTION: Hold space to walk: each step is one count. Let go while the 7 is red. Once is enough.]
-        (35 words)
+Ambrose: That's Ruth. Do it with me. Two for nothing, then five, and put your pair on the bench.
+[AIM: Dance the five counts with Ambrose.]
+[INSTRUCTION: Press space to stand ready. Two counts go by first, and nothing is pressed for them. Then hold space for five, and let go while the 5 is red. Once is enough.]
+        (38 words)
   >>> [she does it]
 
 Ambrose: I've finished, and she's still playing.
@@ -245,7 +245,7 @@ The empty place in the row is for Joris's pair. Ambrose doesn't want to kneel, s
 [AIM: Choose a way to help Ambrose set the pair down.]
         (107 words)
       Let him do it his way.
-      Tap the count for him on the lamp, seven and then four.
+      Tap the count for him on the lamp, five and then four.
       Get down on the step first, to show him that it is safe.
   >>> Put your hand on the pole, next to his.
 
@@ -261,15 +261,15 @@ KNEE: Lean on me, both of you. I've got it.
         (50 words)
   >>> [she does it]
 
-Ambrose: Wait. I know this. Seven steps, and then down here, for four. Get me up.
-[AIM: Dance it with Ambrose: seven steps, then four counts down.]
-[INSTRUCTION: Hold space to walk, and let go while the 7 is red. Hold again to go down, and let go while the 4 is red. Once with him, then once alone.]
+Ambrose: Wait. I know this. Five, and then down we sat, for four. Get me up.
+[AIM: Dance it with Ambrose: five counts, then four down.]
+[INSTRUCTION: Press space to stand ready. Two counts go by, with nothing pressed. Hold for five, and let go while the 5 is red. Hold again to go down, and let go while the 4 is red. Once with him, then once alone.]
         (15 words)
   >>> [she does it]
 
 You remember all seven of them now, each with a pair for somebody else's feet.
 [AIM: Watch Laying Out as it used to be.]
-The feet go seven and four. The music goes five and six. Your spine and your breath were both right.
+The feet wait two, then go five and four. The music goes five and six. Both come to eleven. Your spine and your breath were both right.
 You get all the way down on the floor for somebody who isn't there, and then you do it again.
 Ambrose: That's the four. There wasn't any bench. We went to the ground.
 He sets Joris's pair in the empty place, without looking. His hand stays on it.
@@ -287,7 +287,7 @@ Ambrose: Ten minutes, I stood and looked at those shoes telling you to go.
 [AIM: Tell Ambrose why you didn't come on.]
 For twenty years he has thought it was his fault. You have always said it was your knee.
 Your knee says nothing.
-        (207 words)
+        (214 words)
       It was my knee.
   >>> I don't know what it was.
       It wasn't the shoes.

@@ -25,9 +25,9 @@ export const HOW = {
   'place-noor': { hold: 'Noor and Piet were never more than an arm apart: walk to the two crosses that are close together, and hold space.', press: 'Noor and Piet were never more than an arm apart: walk to the two crosses that are close together, press space once, and wait.' },
   'place-emeric': { hold: 'Emeric took whatever place was left: find the last empty cross, and hold space.', press: 'Emeric took whatever place was left: find the last empty cross, press space once, and wait.' },
   part: 'Left and right move from one part of you to another. Hold space to ask it.',
-  'laying-out-tape': { good: 1, hold: 'Hold space to walk: each step is one count. Let go while the 7 is red. Once is enough.', press: 'Press space to walk: each step is one count. Press again while the 7 is red. Once is enough.' },
+  'laying-out-tape': { good: 1, hold: 'Press space to stand ready. Two counts pass. Then hold space for five, and let go while the 5 is red.', press: 'Press space to stand ready. Two counts go by first, and nothing is pressed for them. Then five: press again while the 5 is red. Once is enough.' },
   'ambrose-down': { hold: 'Hold space for about five seconds, until this strip of paper has filled.', press: 'Press space once, and wait about five seconds, until this strip of paper has filled.' },
-  'laying-out': { good: 2, hold: 'Hold space to walk, and let go while the 7 is red. Hold again to go down, and let go while the 4 is red. Once with him, then once alone.', press: 'Press space to walk, and again while the 7 is red. Press to go down, and again while the 4 is red. Once with him, then once alone.' },
+  'laying-out': { good: 2, hold: 'Press space to stand ready. Two counts pass. Hold for five, and let go while the 5 is red. Hold again to go down, and let go while the 4 is red. Once with him, then once alone.', press: 'Press space to stand ready. Two counts go by, with nothing pressed. Press again while the 5 is red. Press to go down, and again while the 4 is red. Once with him, then once alone.' },
 };
 // the card before the first line of a new game, and the one at the end of the chapter
 export const OPEN = { title: 'Marking', chapter: '1. Laying Out', sound: 'Best with sound.', begin: 'Begin', key: 'space' };

@@ -133,7 +133,7 @@ One button and her feet: go, hold, let go. There are eight kinds, and `run`, whi
 
 | Kind | Section | What the player does | What makes it surer | Being off is |
 |---|---|---|---|---|
-| `count` | Laying Out | Holds through a phrase and lets go at its end. Seven and four, or five and six. | Phrases that somebody in the piece really kept. It's judged by the count she lets go in and by nothing finer. | somebody else's count |
+| `count` | Laying Out | Holds through a phrase and lets go at its end. Two for nothing, then five and four; or five and six. | Phrases that somebody in the piece really kept. It's judged by the count she lets go in and by nothing finer. | somebody else's count |
 | `flock` | Herring | Runs among people and keeps her distance. On the thirteenth everybody hangs, and whichever way she goes they go. | Seconds spent with them. | Casimir's version, clean, flat and in front |
 | `lean` | Mooring, both halves | Holds to give her weight. Steering spoils it. | Both of them leaning far at once. | two people at a bus stop, or Piet landing early to be safe |
 | `breathe` | Ebb | Holds for the breath in, over four. Lets go for the breath out, over five. | Long letting go. | the breath the wrong way round, and it grips |
@@ -239,7 +239,7 @@ Remarks in passing are one Ink function for each scene, at the end of the chapte
 An interaction reports before the choice is taken, because the story decides the next line at that moment. Values in tags can come from variables, so how sure she is drives the picture:
 
 ```
-Ambrose: Go on, then. Seven, and see what's left. # learn: laying-out kind=count writes=sure_laying_out most=0.9 with=ambrose
+Ambrose: Go on, then. Five, and see what's left. # learn: laying-out kind=count writes=sure_laying_out most=0.9 with=ambrose
 
 + [Go on. # learned]
 
@@ -283,7 +283,7 @@ Hands: five things to play, and only two of them write anything.
 | the steps, the eleven | `laying-out`, `count` | `sure_laying_out`, at most 0.8 |
 | the first rehearsal, walking three people who aren't there | `laying-out-places`, `place` | `sure_laying_out`, at most 0.9 |
 
-In the shop the four is missing. She lets go at seven and the music goes on without her, and nothing anybody says there may mention down. On the steps down is what the four was. Each of the three decisions is an act: hang the pole up, sit away from the stove, pass a mug along. Then the pair is put in her hands and she chooses which side of the tape to set it from.
+In the shop the four is missing. She waits two, lets go at the end of the five, and the music goes on without her, and nothing anybody says there may mention down. On the steps down is what the four was. Each of the three decisions is an act: hang the pole up, sit away from the stove, pass a mug along. Then the pair is put in her hands and she chooses which side of the tape to set it from.
 
 Decides: `laying_out`, `facing`, and what she told Ambrose. Who decides: she gives a note, take it inward, and finds that she doesn't know what it means.
 

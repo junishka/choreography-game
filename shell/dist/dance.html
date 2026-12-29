@@ -527,7 +527,6 @@ const packBody=()=>[uA,uB,uC,uD,uS,uSR,uL,uLR].forEach((a,k)=>BODY.set(a.subarra
 // A tube or a sheet of strands, pinned to the body from chest to hip and free below. It falls, lies over the thighs and shins
 // and never through the floor. With no memory (a still) it is let down from scratch, so a still is always the same.
 const CA=27,CR=10,CV=new Float32Array((CA-1)*(CR-1)*36),CN=new Float64Array(CA*CR*3); // the mesh that is drawn, and its normals on the way there
-const KICK=[-.45,-.2]; // the shin of a heel kicked up behind her: from the first the hem of her coat stops being level, at the second it is as it rides
 const cover=()=>{const u=1-ON.coat,c=ON.coat>0;return{uCoat:[.13-.42*sstep(.02,.40,u),sstep(.05,.45,u)*1.0,.975,c&&u<.6?1:0],uDress:[WHO.wear[0]>0&&WHO.shirt!==WHO.cloth?1:0,WHO.tunic?.[1]??.02,ON.shoes?1:0,WHO.tunic?.[0]??0],uOpen:WHO.open??[1,0]};};
 function hang(S){const coat=ON.coat>0,apron=ON.apron>.5;if(!coat&&!apron||!WHO.over){if(S)S.cloth=null;return null;}
   const u=coat?1-ON.coat:0,held=sstep(.42,.66,u),gt=WHO.girth[0],bl=WHO.belly,pt=(o,U,L,F,y,x,z)=>at(o.P,L,U,F,x,y,z),C=chest,H=hips,mU=nrm(add(C.U,H.U)),mL=off(add(C.L,H.L),mU),mF=cross(mL,mU),mid={P:mix3(H.P,C.P,.47)};
@@ -562,11 +561,8 @@ function hang(S){const coat=ON.coat>0,apron=ON.apron>.5;if(!coat&&!apron||!WHO.o
   if(coat&&NT)for(let n=0;n<2;n++)clear();
   if(both>.02)for(let r=3;r<CR;r++)for(let j=0;j<CA;j++)round2(P[r][j],col[j].c);
   // the hem is level at a walk. A strand that lies out over a thigh ended higher than one that hangs straight: from the side that left a notch in the back of the coat with the knee behind her in it, and a front that curled under. And she leans back a little as she walks, which tipped the whole hem up at the front. So each ring of the cloth is put at the height it would have hanging straight from the middle of her hips, and is then put outside her legs at that height: the back of the coat lies on the calf behind her, the front hangs from the knee in front
-  // but not where a heel is kicked up behind her, as it is at every stride on the steps and the quay: level, the cloth had to go out round that foot, and trailed behind her like a board. There the hem is let ride up as it did, and the foot comes out under it. KICK is how level a shin has to be (its downward part, of 1): at a walk on the flat no shin gets past .5
-  let lv=both;for(const l of legs){const dy=l.n[1]-l.k[1];lv=Math.min(lv,both*(1-sstep(KICK[0],KICK[1],dy/(Math.hypot(l.n[0]-l.k[0],dy,l.n[2]-l.k[2])||1))));}
-  if(lv>.02){let ym=0;for(let j=0;j<CA;j++)ym+=P[2][j][1]/CA;for(let r=3;r<CR;r++)for(let j=0;j<CA;j++){const p=P[r][j];p[1]=lerp(p[1],Math.max(.014,ym-(r-2)*L*.995),lv);}
-    for(let r=3;r<CR;r++)for(let j=0;j<CA;j++)round2(P[r][j],col[j].c,.012);
-    if(NT)clear();}
+  if(both>.02){let ym=0;for(let j=0;j<CA;j++)ym+=P[2][j][1]/CA;for(let r=3;r<CR;r++)for(let j=0;j<CA;j++){const p=P[r][j];p[1]=lerp(p[1],Math.max(.014,ym-(r-2)*L*.995),both);}
+    for(let r=3;r<CR;r++)for(let j=0;j<CA;j++)round2(P[r][j],col[j].c,.012);if(NT)clear();}
   if(both>.02){const face=j=>{const c=col[j].c,l=Math.hypot(c[0],c[2])||1;return[c[0]/l,c[2]/l];};
     // it does not tuck in under itself: below the widest place it hangs straight down. Without this the hem closed in under her knees like a pod
     for(let r=3;r<CR;r++)for(let j=0;j<CA;j++){const p=P[r][j],q=P[r-1][j],f=face(j),d=(p[0]-q[0])*f[0]+(p[2]-q[2])*f[1];if(d<0){p[0]-=f[0]*d*both;p[2]-=f[1]*d*both;}}
