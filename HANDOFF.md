@@ -93,5 +93,8 @@ Merged with `main` at `c25a6d4` on 29 December. What that branch adds, and what 
 - **No frame-rate check.** `watch`, `pace` and `effort` are gone from `play/src/main.js` and `play/src/drawn.js`: one decent laptop is the target and the figure stays at the top level.
 - **The walk cycles** in `play/src/body.js` (`LOOP` at frame 1260, `SLOW` at 103 for carrying). `tools/motion/gemx/walk_seam.py` measures their loop points; both hold on the settled motion.
 
+- **The room's light on a figure is put on by the graphics card** (`play/src/tint.js`, used by `among()` in `play/src/world.js`). The three 2D-canvas passes it replaces held a visible Chrome window to 4 frames a second in the shop on this laptop. They are kept in `among()` and run when `MARKING.world.byHand = true` or WebGL2 cannot be had: the same picture made the slow way, to compare, not a lower quality. `TINT=1` with `play/check/walk-test.mjs` compares the two in every place.
+- **The band's room in the music** (`bandRoom()` in `score/score.js`) is resampled to the rate the machine plays at. The takes are decoded at 44100 Hz before there is an audio context; a convolver refuses that buffer on a machine playing at 48000 Hz, so every note of the band threw and did not sound. Nobody has listened to the result yet.
+
 The notes from that branch, with Antigravity's findings and the checks, are in `HANDOFF-mac.md`.
 
