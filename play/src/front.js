@@ -18,7 +18,7 @@ export function openPage(OPEN, sound, begin) { // gives back what takes it away
 export function turnOver() { const f = $('front'); if (!f || f.classList.contains('gone')) return; f.classList.add('gone'); setTimeout(() => f.remove(), 900); hush.corner(); } // the sheet goes, and what is under it is the game
 
 // ---- the closing card: where in the whole this was ----
-export const eightPairs = () => { const p = pairs(1); settled(p.querySelectorAll('img')).then(() => p.classList.add('laid')); return p; };
+export const eightPairs = (upTo = 1) => { const p = pairs(upTo); settled(p.querySelectorAll('img')).then(() => p.classList.add('laid')); return p; };
 
 // ---- sound on and off: the V key, or the words themselves. Off is only silence: the music's count goes on, and everything that follows it ----
 const KEPT = 'marking-sound'; let sound = null, off = false; const all = new Set();

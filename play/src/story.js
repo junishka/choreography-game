@@ -8,7 +8,7 @@ export function createTale(json, saved, from) { // from: the knot to begin at. W
     next() { while (ink.canContinue) { const raw = ink.Continue().trim(), tags = parseTags(ink.currentTags); if (!raw && !Object.keys(tags).length) continue; const m = raw.match(/^([A-Z][\w' ]{0,18}):\s+(.*)$/); return { who: m ? m[1] : null, voice: !!m && /^[A-Z]{2,}$/.test(m[1]), text: m ? m[2] : raw, tags }; } return null; },
     choices: () => ink.currentChoices.map((c, i) => { let text = c.text; const tags = parseTags(c.tags); return { i, text: text.trim(), at: tags.at, do: tags.do || 'touch', near: tags.near, away: tags.away, learned: tags.learned, decision: tags.decision, voice: tags.voice, say: tags.say }; }),
     choose: i => ink.ChooseChoiceIndex(i), set(k, v) { try { ink.variablesState[k] = v; } catch (e) { console.warn(e.message); } }, get: k => ink.variablesState[k],
-    bark(scene, what, how) { const f = 'bark_' + scene.replace(/-/g, '_'); if (!ink.HasFunction(f)) return undefined; const r = ink.EvaluateFunction(f, [what, how], true); return (r.output || '').trim(); },
+    bark(scene, what, how) { const f = ['c02_', ''].map(c => c + 'bark_' + scene.replace(/-/g, '_')).find(f => ink.HasFunction(f)) || ''; /* a later chapter has its own for a place the first one has too */ if (!ink.HasFunction(f)) return undefined; const r = ink.EvaluateFunction(f, [what, how], true); return (r.output || '').trim(); },
     say(f) { return ink.HasFunction(f) ? (ink.EvaluateFunction(f, [], true).output || '').trim() : ''; },
     save: () => ink.state.ToJson(),
   };

@@ -4,7 +4,7 @@
 import { SETS } from './sets.js';
 const round = x => Math.round(x * 1000) / 1000, stance = (b, to) => ({ x: round(to?.x ?? b.x), z: round(to?.z ?? b.z), face: round(to?.face ?? b.heading), want: { ...b.want } });
 const stand = (b, s) => { b.place(s.x, s.z, s.face); b.face = s.face; for (const k in s.want) b.want[k] = b[k] = s.want[k]; };
-export const KEY = 'marking-play-6', OLD = ['marking-play-5']; // a save from before lines were kept is dropped: it says nothing about the version of the story it was made with
+export let KEY = 'marking-play-6'; export const saveAs = k => { KEY = k; }; export const OLD = ['marking-play-5']; // a save from before lines were kept is dropped: it says nothing about the version of the story it was made with
 export const print = story => { const t = JSON.stringify(story); let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return t.length + '.' + h; }; // which story it was made with. In another one the same address may be another line
 export function pack(w) {
   const shop = w.set.id === 'tull-shop', a = w.amb, P = w.ambPath.at(-1), busy = shop && (!w.ambHere || P?.then || w.show), setting = !w.eighth && w.setting, carry = setting ? null : w.taking || w.carry, states = Object.fromEntries(Object.entries(w.states).map(([k, v]) => [k, { ...v, gone: carry === k ? 1 : v.gone }])), W = w.will, D = w.finale?.end && !w.away ? w.finale : null, me = stance(w.b); if (w.peeling) states['green-kneeler'] = { ...states['green-kneeler'], bare: 1 }; if (W) Object.assign(me, { x: W.x, z: W.z, face: 0, want: { ...me.want, lie: 1 } });

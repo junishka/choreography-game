@@ -1,0 +1,169 @@
+// Chapter two, Herring, on the same engine. This file is everything that is only chapter two's: which chapter is opened, who is where, what each act and dance in its story does, its places' extra pictures, and its closing card.
+// It is imported first of all by main.js. When chapter one is open it changes nothing but the closing card, which gets a way on.
+//   ?chapter=2            chapter two from its beginning, with the stand-in decisions of story/chapter2-alone.ink. ?chapter=1 goes back to chapter one
+//   ?from=studio, store, square, bench, porters or herring-decision      from there, and nothing is saved over
+// The rest of it: clip.js (a tracked passage on anybody), phrase.js, flock.js and lead.js (its three kinds of learning), watched.js (its dances), chapter2-sets.js, chapter2-people.js
+import { World } from './world.js';
+import { SETS, CARDS } from './sets.js';
+import { rooms } from './rooms.js';
+import { BOUTS, KINDS } from './bout.js';
+import { OTHERS } from './company.js';
+import { Drawn } from './drawn.js';
+import { HOLD } from './handling.js';
+import { HOW, OPEN } from './how.js';
+import { Body } from './body.js';
+import { saveAs } from './saved.js';
+import { eightPairs } from './front.js';
+import { piece } from './art.js';
+import { line, shape, letter as write, clamp, smooth, INK } from './draw.js';
+import { SETS2, CARDS2, fit } from './chapter2-sets.js';
+import { PEOPLE2, PAINTED, PORTERS, flat, forget, mirror, inGlass } from './chapter2-people.js';
+import { wearClip, stride, poseAt, frameAt } from './clip.js';
+import { Phrase, PHRASES, listen, strip } from './phrase.js';
+import { Flock, FLOCKS, crowd, oldMan, flockOn } from './flock.js';
+import { Lead, LEAD, NUMBER } from './lead.js';
+import { begin, watchOn, watchView, watchAt, endWatch, canon, WATCHED } from './watched.js';
+
+// ---- which chapter ----
+const Q = new URLSearchParams(location.search), shelf = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* private window */ } } }, OPENED = 'marking-chapter', CARRY = 'marking-carry';
+const alone = { laying_out: 'restore', told: 'unknown', facing: 'home' };
+export const FROM2 = { studio: ['vold_studio', 'blank', alone], store: ['store', 'vold-studio', alone], square: ['square', 'vold-studio', { ...alone, saw_shirt: true, c02_saw_envelope: true }], bench: ['bench', 'tram-terminus', { ...alone, saw_shirt: true, c02_saw_envelope: true, sure_herring: .7 }, () => { (the.shown ||= {}).sq = 'gone'; }], porters: ['porters', 'tram-terminus', { ...alone, saw_shirt: true, letter: 'read', sure_herring: .7 }], 'herring-decision': ['herring_decision', 'weighhouse-stage', { ...alone, saw_shirt: true, letter: 'read', sure_herring: .9, theory: 'count' }] };
+const test = Q.get('test'), asked = Q.get('chapter'); if (asked === '1') shelf.set(OPENED, null);
+export const TWO = !test && !!window.MARKING_STORY_2 && (asked === '2' || Q.get('from') in FROM2 || !asked && !Q.get('from') && shelf.get(OPENED) === '2');
+let the = null; // the world, once it goes anywhere
+
+// ---- the closing cards. First in closing() in main.js: true when it has made the card itself ----
+export function closing2(tale, sheet, again) {
+  if (!TWO) return false; const { c, el } = sheet('close', '2. Herring'), way = tale.get('herring'), L = tale.get('letter');
+  el('p', '', { restore: 'Casimir will dance it in the middle, to thirteen, and the programme says where Shoal came from.', leave: 'Seven lights will go over and come back, and nobody will be under them.', remake: 'It will be danced slower, by the people who are here, and nobody stops looking.' }[way] || ''); if (L) el('p', '', { read: 'You have read the letter.', taken: 'The letter is in your pocket, shut.', left: 'Casimir still has the letter.' }[L]);
+  c.append(eightPairs(2)); el('p', 'last', 'This was the second chapter of eight. The rest is being made.'); const b = el('button', '', 'Begin it again'); b.onclick = again; const a = el('button', '', 'Back to the first chapter'); a.onclick = () => { shelf.set(OPENED, null); open('1'); }; a.style.marginLeft = '8px'; c.tabIndex = -1; c.focus({ preventScroll: true }); return true;
+}
+const open = n => { const u = new URL(location.href); for (const k of ['from', 'as', 'chapter']) u.searchParams.delete(k); if (n === '2') { shelf.set(OPENED, '2'); shelf.set(KEY2, null); } location.replace(u); };
+export function onward(el, tale) { // on chapter one's card
+  if (!window.MARKING_STORY_2) return; const b = el('button', '', 'Go on to the second chapter'); b.style.marginRight = '8px'; b.onclick = () => { const v = {}; for (const k of KEEP) { const x = tale.get(k); if (x !== undefined && x !== null) v[k] = x; } shelf.set(CARRY, JSON.stringify(v)); open('2'); }; }
+const KEEP = ['heed_knee', 'heed_spine', 'heed_breath', 'heed_hands', 'heed_ear', 'laying_out', 'theory', 'asked', 'told', 'facing', 'kept_programme', 'opened_kneeler', 'saw_lasts', 'saw_pair', 'saw_programme', 'saw_kneeler', 'saw_hook', 'sure_laying_out'], KEY2 = 'marking-play-2-1'; /* what crosses from one chapter to the next: story/state.ink */
+
+// ---- before every line, from show() in main.js: what this chapter's tags do that the engine does not know ----
+export function tell(l, { tale, book, card, bout }) {
+  if (!TWO) return; const t = l.tags, w = the, act = t.act, C = w.people?.Casimir, P = w.people || {}, S = w.shown ||= {};
+  if (t.chapter && !Q.get('from')) { let v = null; try { v = JSON.parse(shelf.get(CARRY)); } catch { /* none */ } if (v && asked !== '2') for (const k in v) tale.set(k, v[k]); } // what was decided in chapter one. The first line does not depend on it, and the second does
+  if (w.watch?.done && (t.learn || t.act || t.scene || t.move) && !/curtain/.test(act)) endWatch(w);
+  if (act === 'coat-off') w.cut(() => { S.coat = 1; }, .7);
+  if (act === 'out-backwards' && C) { C.path = null; const D = w.set.at.door; w.goes('Casimir', { x: D.x + .1, z: D.z, face: 0, v: 1.05, back: 1, then: () => { C.gone = 1; } }); S.coat = 0; }
+  if (act === 'phone-ring') w.ringing = { t: 0, n: 0 }; if (act === 'phone-up') { w.ringing = null; S.phone = 1; } else if (t.pace === 'walk') S.phone = 0;
+  if (act === 'envelope-out') S.env = 1; if (l.who === 'Casimir' && tale.get('letter') === 'left') S.env = 2;
+  if (t.object === 'letter') { const st = w.state('letter'); st.open = tale.get('letter') === 'read' ? 1 : 0; if (st.open && card === 'letter') book.card('letter', st); }
+  if (tale.get('letter') === 'read' || tale.get('letter') === 'taken') S.env = 0;
+  if (t.hold === 'grey-shirt') S.shirt = 1; if (t.hold === 'none') S.shirt = 0;
+  if (act === 'last-man' && w.crowd) oldMan(w, w.set.home + 4.2); if (act === 'tram-goes') w.cut(() => { w.crowd = null; S.sq = 'gone'; w.trams.left.go = -1; w.trams.right.go = 1; w.sound.make('rail', { level: .6 }); }, .7);
+  if (act === 'elbow') w.cut(() => { endWatch(w); w.canon = null; const b = w.b, O = P.Oskar.b; for (const n of PORTERS) { P[n].b.clip = null; w.goes(n, null); } b.release(); b.place(clamp(b.x, 5, 8), 2.1, 0); b.face = 0; O.place(b.x - .5, b.z - .12, 0); O.face = 0; this_(w).place(b.x + 1.6, .7, Math.PI - .4); ['Wen', 'Mags', 'Porter1', 'Porter2', 'Porter3', 'Porter4', 'Porter5'].forEach((n, i) => { P[n].b.place(1.7 + i * .5, .5 + i % 2 * .35, .5); P[n].b.face = .5; }); }, .6);
+  if (act === 'curtain-moves') w.curtain = { t: 0 }; if (t.light === 'stage-right-wing') S.wing = 1;
+  if (t.move === 'casimir' && C) { w.goes('Casimir', null); C.path = null; w.goes('Casimir', { x: w.set.width + .8, z: w.set.z[0], v: 1.35, then: () => { C.gone = 1; } }); }
+  if (t.move === 'pell' && t['move.']?.to === 'off') PORTERS.forEach((n, i) => { const left = P[n].b.x < 4.5; w.goes(n, { x: left ? -.8 : w.set.width + .8, z: P[n].b.z, v: 1.1 + i * .06, then: () => { P[n].gone = 1; } }); });
+}
+const this_ = w => { w.goes('Casimir', null); const b = w.people.Casimir.b; b.face = Math.PI - .4; return b; };
+export { strip };
+
+if (TWO) {
+  window.MARKING_STORY = window.MARKING_STORY_2; saveAs(KEY2); if (asked === '2') shelf.set(KEY2, null); /* asked for by name it is new each time */ else if (!Q.get('from')) shelf.set(OPENED, '2');
+  Object.assign(OPEN, { chapter: '2. Herring' }); Object.assign(CARDS, CARDS2); Object.assign(OTHERS, PEOPLE2); Object.assign(rooms, SETS2); /* main.js puts rooms into SETS */ Object.assign(SETS, SETS2);
+  Object.assign(HOW, {
+    'herring-across': { hold: 'The strip shows the counts of this round, and under each one its key. Hold down to turn in, let go on 2, then hold right for the walk and let go on 6. If you are late, she waits for you.', press: 'The strip shows the counts of this round, and under each one its key. Press down once, and once again on 2. Press right once for the walk, and once again on 6. If you are late, she waits for you.' },
+    'herring-far-side': 'One key for each count: up, down, left, space.',
+    'herring-over': 'Hold right to walk, and shift to run. Up and down move you nearer the shops or nearer us. Stay in among people.',
+    'herring-back': { hold: 'Hold left, and she goes home backwards with the crowd. When they all stop, take your hands off the keys.', press: 'Press left once, and she goes home backwards with the crowd. When they all stop, press it again.' },
+    herring: 'All thirteen. The keys are the ones you know: over, up, down, turn, kick, back. On 13 take your hands off everything, and she looks back.',
+    'herring-places': { hold: 'Lead each of them to the number they start on, and hold space there for a second.', press: 'Lead each of them to the number they start on, and press space there.' },
+    'herring-middle': 'As you learned it, in the middle of the others. Hold down to begin.', 'herring-elbow': { hold: 'Oskar has your elbow. Hold left for two counts, and then take your hands off the keys.', press: 'Oskar has your elbow. Press left once, and once again after two counts.' },
+  });
+  Object.assign(KINDS, { phrase: Phrase, flock: Flock, lead: Lead }); for (const k in PHRASES) BOUTS[k] = { kind: 'phrase', ...PHRASES[k] }; for (const k in FLOCKS) BOUTS[k] = { kind: 'flock', ...FLOCKS[k] }; BOUTS['herring-places'] = { kind: 'lead', as: 'place' };
+  const stage = rooms['weighhouse-stage'], [zn, zf] = stage.z; stage.marks = { one: { x: 2.45, z: 1.7 }, four: { x: 3.35, z: 2.3 }, seven: { x: 4.2, z: 1.4 }, ten: { x: 5.05, z: 1.95 } }; stage.at.casimir = { x: 8.25, z: zn, face: Math.PI - .5 };
+
+  const W = World.prototype, over = (name, f) => { const was = W[name]; W[name] = function (...a) { return f.call(this, (...b) => was.apply(this, b), ...a); }; }, ours = w => w.set.id in SETS2 || w.set.id === 'weighhouse-stage';
+  let heard = false;
+
+  // ---- coming into a place ----
+  over('go', function (was, ...a) { the = this; if (!heard) { heard = true; listen(this); } was(...a); });
+  over('size', function (was) { fit(this.set); was(); });
+  over('enter_', function (was, id) {
+    was(id); if (!ours(this)) return; const S = this.set, A = S.at; this.ambHere = false; this.watch = this.canon = this.crowd = this.ringing = this.curtain = null; this.walks = {}; forget(); const C = this.shown ||= {}; C.shirt = 0; C.phone = 0; C.env = 0;
+    if (id === 'vold-store') { C.coat = 1; const b = this.behind = new Body(this.m, { scale: 1.05, seed: 7 }); b.ground = this.b.ground; b.place(0, 0, .6); b.face = .6; return; } this.behind = null;
+    this.person('Casimir', A.casimir); const c = this.people.Casimir.b; if (id === 'tram-terminus') { this.b.seatY = A.bench.y; c.seatY = A.sits.y; this.trams = { left: { x: 0, go: 0 }, right: { x: 0, go: 0 } }; }
+    if (id === 'weighhouse-stage') PORTERS.forEach((n, i) => this.person(n, { x: [5.9, 6.7, 7.6, 5.5, 6.3, 7.15, 8.0, 5.05][i], z: [.95, 1.05, .9, .5, .45, .5, .4, .7][i], face: .5 }));
+  });
+  over('wearing', function (was) { const o = was(); if (this.set.id === 'vold-studio' || this.set.id === 'vold-store') { o.coat = this.shown?.coat ? 0 : 1; } return o; });
+  over('at', function (was, z) { const S = this.set; if (!S.size) return was(z); const V = this.view(), s = V.S * S.size(z), vp = S.middle, c = V.x(vp); return { S: s, x: x => c + (x - vp) * s, y: (y, w) => this.F - y * s + z * V.S * .28 + (w - z) * s * .28 }; });
+  over('who', function (was, n) { return was(n) || null; });
+
+  // ---- somebody going somewhere by themselves, forwards or backwards: { x, z, face, v, back, then } or null ----
+  W.goes = function (n, to) { this.walks ||= {}; if (!to) delete this.walks[n]; else this.walks[n] = Object.assign(this.walks[n] || { s: 0 }, { back: 0, then: null }, to); };
+  function walkOn(w, dt) { for (const n in w.walks) { const o = w.walks[n], P = w.people[n]; if (!P) { delete w.walks[n]; continue; } const b = P.b, dx = o.x - b.x, dz = o.z - b.z, v = Math.abs(dx) < .04 ? 0 : clamp(dx * 2.6, -o.v, o.v); P.path = null; o.s += clamp(v - o.s, -5 * dt, 5 * dt); if (Math.sign(o.s) !== Math.sign(dx) && Math.abs(dx) < .04) o.s = 0; b.z += clamp(dz, -.7 * dt, .7 * dt); b.going = o.s; if (Math.abs(o.s) < .05) b.face = o.face ?? b.face; stride(w, b, dt, o.s, o.back); if (Math.abs(dx) < .05 && Math.abs(dz) < .03) { delete w.walks[n]; b.going = 0; o.then?.(); } } }
+
+  // ---- every frame ----
+  const taken = w => w.bout?.owns?.(); // while a round has the keys they do not walk her
+  over('update', function (was, dt) { const K = this.keys; this.dt2 = dt; const B = this.bout; if (this.b.chair > .5 && !this.seated && (K.left || K.right)) this.b.want.chair = this.b.chair = 0; if (taken(this)) this.keys = {}; try { was(dt); } finally { if (this.keys !== K) this.keys = K; } });
+  over('hold_', function (was, L, h) { return was(L, this.set.size ? h * .74 : h); }); // out of doors, with room round them
+  over('zones', function (was, dt) { if (!this.finale && !this.watch) was(dt); });
+  over('dancing', function (was, dt) {
+    was(dt); if (!ours(this)) return; const S = this.set, X = this.shown ||= {}, P = this.people || {}, C = P.Casimir;
+    if (S.edge_) { const e = S.edge_(this.b.z) - .35; this.b.x = clamp(this.b.x, S.middle - e, S.middle + e); if (X.sq !== 'gone' && !this.crowd) crowd(this, X.sq || 'left'); if (this.crowd && this.bout?.data.kind !== 'flock') { X.sq = this.crowd.where === 'going' ? X.sq : this.crowd.where; flockOn(this, dt, 0, [{ b: this.b, lane: -1 }]); }
+      if (this.crowd?.last) { const o = this.crowd.last; o.s = o.b.x > S.home + 1.3 ? -o.v : 0; o.b.going = o.s; o.b.hands = { r: { p: [.3, 1.0, .12], dir: [1, -.1, 0], palm: [0, 1, 0], curl: .5 }, l: { p: [.3, 1.0, -.05], dir: [1, -.1, 0], palm: [0, 1, 0], curl: .5 } }; stride(this, o.b, dt, o.s, false); }
+      for (const k of ['left', 'right']) { const T = this.trams[k]; if (T.go && Math.abs(T.x) > 1500) T.go = 0; if (X.sq === 'gone' && !T.go) { T.x = k === 'left' ? -1500 : 1500; } if (T.go) { T.v = (T.v || 0) + dt * 90; T.x += T.go * T.v * dt; } T.open = k === 'left' ? X.sq === 'home' || X.sq === 'left' : X.sq === 'left' || X.sq === 'right'; } }
+    watchOn(this, dt); walkOn(this, dt);
+    if (this.canon && !this.watch) for (const o of canon(this, this.canon.c)) { const b = P[o.who].b, c = clamp(1 - o.late, 1, 13.98); o.place = this.canon['p' + o.who] ||= { x: o.x, z: o.z, ref: frameAt(1), turn: 0, scale: b.scale }; b.clip = 1 - o.late > .5 ? { f: frameAt(c), place: o.place, own: this.canon, loud: .15 } : null; } /* until just before their own count they stand and wait */
+    if (C && !C.gone) { const b = C.b, o = b.clip || this.walks.Casimir; C.hold = X.env ? 'letter' : null; b.hands = X.phone ? { r: { p: [.12, b.chair > .5 ? 1.13 : 1.52, .13], dir: [-.2, .9, -.3], palm: [-.2, 0, -1], curl: .7 }, l: null } : X.env && !o ? HOLD.offer : { l: null, r: null }; }
+    if (X.shirt) this.b.hands = HOLD.paper; for (const n of ['Wen', 'Mags', 'Oskar']) if (P[n] && !this.bout && !this.finale && !this.busy && !this.seen['by' + n] && Math.abs(P[n].b.x - this.b.x) < .4 && this.t - this.remarkAt > 8) { this.seen['by' + n] = 1; this.remark(n.toLowerCase(), 'near'); }
+    const all = [this.b, ...Object.values(P).map(p => p.b)]; for (const b of all) { if (b.clip?.own instanceof Phrase && this.bout !== b.clip.own) b.clip = null; if (b !== this.b) wearClip(this, b, dt); } wearClip(this, this.b, dt); if (P.Oskar?.b.clip?.grip) wearClip(this, P.Oskar.b, 0);
+    if (this.ringing) { const r = this.ringing; r.t += dt; const u = r.t % 1.5; r.on = r.t < 6 && u < .8; if (r.on && this.t - (r.k || 0) > .055) { r.k = this.t; this.sound.make('fingertip', { level: .5 }); } if (r.t > 6) this.ringing = null; } if (this.curtain) this.curtain.t += dt;
+  });
+  over('startBout', function (was, id, args, fn) { if (this.watch) { endWatch(this); this.watch = null; } this.touching = null; this.sat = 0; if (this.b.chair) this.b.chair = this.b.want.chair = 0; const P = PHRASES[id]; if (P?.canon) { this.goes('Casimir', { x: 9.7, z: .6, face: Math.PI - .4, v: 1.3 }); this.canon = { c: -2, numbers: x => ['Wen', 'Mags', 'Oskar', 'Porter1', 'Porter3', 'Porter5'].map(n => [Math.abs(this.people[n].b.x - x), clamp(Math.floor(this.canon.c + (/Wen|1/.test(n) ? 3 : /Mags|3/.test(n) ? -3 : -6)), 1, 13)]).sort((a, b) => a[0] - b[0]).map(q => q[1]) }; for (const n of PORTERS) this.goes(n, null); } return was(id, args, fn); });
+  over('playDance', function (was, id, memory) { if (!begin(this, id, memory)) was(id, memory); });
+
+  // ---- how near ----
+  over('near', function (was) { const v = this.bout?.view?.() || (this.watch && watchView(this)); if (v) return v; if (this.finale?.kind === 'watched') return null; const N = this.set.at?.bench, C = this.people?.Casimir; if (N && C && this.shown?.sq === 'gone' && !this.trams.left.go && Math.abs(this.b.x - N.x) < 2) return this.hold_([[this.b, .8, .8], [C.b, .8, .8]], .56); return was(); });
+  over('come', function (was, dt) { was(dt); if (this.bout?.data.kind === 'flock') this.solid += (this.bout.inn - this.solid) * (1 - Math.exp(-4 * dt)); });
+
+  // ---- where things are that move ----
+  over('bodySpot', function (was, id) {
+    const s = was(id); if (s || !ours(this)) return s; const P = this.people?.[id[0].toUpperCase() + id.slice(1)], B = this.b, S = this.set, bench = S.at.bench;
+    if (bench && this.shown?.sq === 'gone' && /^(letter|coat|casimir)$/.test(id)) { const c = this.people.Casimir.b, k = { coat: -.45, letter: .1, casimir: .7 }[id]; return { x: bench.x + k, z: bench.z, face: id === 'casimir' ? .2 : 1.2, look: id === 'coat' ? [bench.x, .8, bench.z] : [c.x, id === 'letter' ? 1 : 1.3, c.z] }; }
+    if (id === 'bare-stage' && this.shown?.marks && S.marks) { const m = S.marks.four; return { ...S.spots[id], x: m.x, z: m.z, look: [m.x + .3, 0, m.z] }; }
+    if (!P || P.gone) return null; const b = P.b, side = B.x <= b.x ? -1 : 1, x = clamp(b.x + side * .75, ...S.bounds); return { x, z: clamp(b.z + .2, ...S.z), face: x < b.x ? 0 : Math.PI, look: [b.x, b.gy + 1.5, b.z] };
+  });
+  over('sitBoth', function (was) { if (this.set.id !== 'tram-terminus') return was(); const { bench: a, sits: c } = this.set.at; this.touching = null; this.path = null; this.goes('Casimir', null); this.cut(() => { const b = this.b, C = this.people.Casimir.b; for (const [q, s] of [[b, a], [C, c]]) { q.release(); q.place(s.x, s.z, 1.3); q.face = 1.3; q.chair = q.want.chair = 1; } }, .7); });
+
+  // ---- what is drawn ----
+  const pixel = (w, V, q, r) => [V.x((q - 79) / w.set.k), w.F - (w.set.f - r) / w.set.k * V.S], look = P => PEOPLE2[P.name].look;
+  over('drawPerson', function (was, g, V, P) { if (!ours(this)) return was(g, V, P); if (PEOPLE2[P.name]?.look) { if (!P.b.chair) this.stand(g, V, P.b, { x: P.b.x, y: P.b.gy, z: P.b.z }); return flat(this, g, P.name, P.b, look(P), V); } if (!PAINTED.includes(P.name)) return was(g, V, P); const F = this.figs2 ||= {}; F[P.name] ||= new Drawn(P.name, OTHERS[P.name].person); this.figD = F[P.name]; was(g, V, P.name === 'Casimir' && this.set.id === 'tram-terminus' ? { ...P, name: 'CasimirOut' } : P); });
+  over('peopleAt', function (was, front, g, V, B) {
+    was(front, g, V, B); if (!ours(this)) return; const S = this.set, X = this.shown || {}, C = this.people?.Casimir; watchAt(this, front, g);
+    if (S.glass) front.push([-9, () => mirror(this, g, V, [...(C && !C.gone ? [['c', C.b, inGlass.casimir]] : []), ['b', this.b, inGlass.berit]].sort((a, b) => b[1].z - a[1].z))]);
+    if (S.at.hook && X.coat) front.push([-8, () => { const x = V.x(S.at.hook.x), y = V.y(S.at.hook.y, 0), u = V.S * .72, q = [[-.1, .02], [.04, 0], [.13, .12], [.17, .95], [-.18, .98], [-.17, .14]].map(([a, b]) => [x + a * u, y + b * u]); shape(g, q, '#8a6166'); line(g, [...q, q[0]], { w: 1.5, seed: 12 }); line(g, [[x, y + .05 * u], [x + .02 * u, y + .9 * u]], { w: 1.1, seed: 13 }); }]);
+    if (this.ringing?.on && S.at.phone) front.push([-7, () => { const [x, y] = [V.x(S.at.phone.x), V.y(S.at.phone.y, 0)], j = Math.sin(this.t * 90) * 2, u = V.S; for (const [s, a] of [[-1, .3], [-1, .37], [1, .3], [1, .37]]) line(g, [[x + s * a * u + j, y - .14 * u], [x + s * (a + .04) * u + j, y - .05 * u], [x + s * a * u + j, y + .04 * u]], { w: 1.8, seed: 5 + a * 100, color: INK }); }]);
+    if (S.pane && this.behind) front.push([-9, () => this.through(g, V)]);
+    if (S.size) this.squareAt(front, g, V);
+    if (X.wing && S.marks) front.push([-1, () => { const x = V.x(S.at.wing.x), y = V.y(0, S.at.wing.z), r = V.S * .9, c = g.createRadialGradient(0, 0, 0, 0, 0, r); c.addColorStop(0, 'rgba(255,220,150,.55)'); c.addColorStop(1, 'rgba(255,220,150,0)'); g.save(); g.translate(x, y); g.scale(1, .35); g.fillStyle = c; g.fillRect(-r, -r, r * 2, r * 2); g.restore(); }]);
+    if (S.marks && this.watch?.D.dark) front.push([-3, () => { g.fillStyle = `rgba(14,11,16,${.6 * this.watch.a})`; g.fillRect(V.x(0), -200, S.width * V.S, this.H + 400); }]);
+  });
+  // the crowd, the trams, and a post where the picture has none
+  W.squareAt = function (front, g, V) {
+    const S = this.set, k = V.S / S.k * 1, T = this.trams; for (const n of ['left', 'right']) { const t = T[n]; if (Math.abs(t.x) > 1400) continue; front.push([S.lanes[0] - 1.0, () => { const s = S.size((S.rail - S.f) / (S.k * .28)) * V.S, w = 12 * s, h = w * 660 / 2400, [x, y] = pixel(this, V, S.tram[n] + t.x, S.rail); const id = t.open && !t.go ? 'tram-open' : 'tram-shut', A = this.art && piece; g.save(); g.translate(n === 'left' ? x - w : x, y - h); drawFit(g, id, w, h); g.restore(); }]); }
+    if (T.right.x > 1400 || T.right.go) front.push([S.lanes[0] - 1.2, () => { const [x, y] = pixel(this, V, ...S.at.post), u = 94 * V.S / S.k; line(g, [[x, y], [x, y - 2.5 * u]], { w: 4, seed: 3, straight: true }); const q = [[x, y - 2.5 * u], [x + .5 * u, y - 2.5 * u], [x + .5 * u, y - 2.05 * u], [x, y - 2.05 * u]]; shape(g, q, '#8e939b', { straight: true }); line(g, [...q, q[0]], { w: 1.8, seed: 4, straight: true }); }]);
+    for (const p of [...this.crowd?.list || [], ...(this.crowd?.last ? [this.crowd.last] : [])]) { const b = p.b, V2 = this.at(b.z), x = V2.x(b.x); if (x < V.x(0) - 40 || x > V.x(S.width) + 40) continue; front.push([b.z, () => { this.stand(g, V2, { chair: 0, lie: 0 }, { x: b.x, y: 0, z: b.z }); const front = b.z > this.b.z && Math.abs(b.x - this.b.x) < .5 && this.bout; p.a = (p.a ?? 1) + ((front ? .42 : 1) - (p.a ?? 1)) * .12; flat(this, g, 'crowd' + p.i, b, p.look, V2, { a: p.a }); /* whoever is between us and her is seen through */ }]); }
+  };
+  const drawFit = (g, id, w, h) => { const A = the.art[id]; if (A?.ready) { g.imageSmoothingQuality = 'high'; g.drawImage(A.img, 0, 0, w, h); } };
+  // the studio seen from the store: small, bright, and behind glass
+  W.through = function (g, V) {
+    const S = this.set, [a, b, lo, hi] = S.pane, T = S.there, o = this.watch?.cast?.find(o => o.glass), B = this.behind, q = B.seen ||= new Float32Array(this.m.n * 3), s = V.S * T.k, X = V.x(T.x), Y = V.y(T.y, 0); let at = { x: 0, y: 0, z: 0 };
+    if (o) at = poseAt(this, o.f ?? frameAt(o.from), { ...o.place, ref: frameAt(11.6), scale: 1.05 }, q); else { B.update(this.dt2 || 0, null); q.set(B.pose); }
+    g.save(); g.beginPath(); g.rect(V.x(a), V.y(hi, 0), (b - a) * V.S, (hi - lo) * V.S); g.clip(); flat(this, g, 'through', { pose: q, gy: 0, clip: o ? 1 : 0, walkW: 0 }, inGlass.casimir, { S: s, x: x => X + x * s, y: (y, z) => Y - y * s + z * s * .2 }); g.fillStyle = 'rgba(214,220,206,.18)'; g.fillRect(V.x(a), V.y(hi, 0), (b - a) * V.S, (hi - lo) * V.S); g.restore();
+  };
+  over('stageFloor', function (was, g, V) { was(g, V); const S = this.set; if (!S.marks || !this.shown?.marks) return; for (const n in S.marks) { const m = S.marks[n], A = this.at(m.z), B = this.bout, on = B?.data.kind === 'lead' && B.here === n; g.save(); g.translate(A.x(m.x), A.y(0, m.z)); g.scale(1, .55); write(g, String(NUMBER[n]), 0, .16 * A.S, .5 * A.S, { align: 'center', color: '#efe6d0', a: on ? 1 : .8, tilt: 0 }); g.restore(); } const B = this.bout; });
+  over('floorMarks', function (was, g, V, B, D, pt) { was(g, V, B, D, pt); if (B instanceof Phrase && !B.running && !B.over) { const A = this.at(B.place.z), x = A.x(B.place.x), y = A.y(0, B.place.z), u = A.S * .13; g.save(); g.lineCap = 'butt'; for (const [a, b] of [[-1, 1], [1, 1]]) { g.strokeStyle = '#c98078'; g.lineWidth = u * .3; g.beginPath(); g.moveTo(x - a * u, y - b * u * .5); g.lineTo(x + a * u, y + b * u * .5); g.stroke(); } g.restore(); } });
+  over('heldThing', function (was, g, V, b, pose, what, when) { if (what !== 'letter') return was(g, V, b, pose, what, when); if (!when) return; const h = b.joint('lHand', pose), x = V.x(h[0]), y = V.y(h[1], h[2]), u = V.S, q = [[x - .02 * u, y - .07 * u], [x + .2 * u, y - .1 * u], [x + .21 * u, y + .03 * u], [x - .01 * u, y + .05 * u]]; shape(g, q, '#e6d7a2', { straight: true }); line(g, [...q, q[0]], { w: 1.3, seed: 8, straight: true }); });
+  over('drawBerit', function (was, g, V, B, D, pt) { was(g, V, B, D, pt); if (!this.shown?.shirt || !ours(this)) return; const h = this.b.joint('rHand'), x = V.x(h[0]), y = V.y(h[1], h[2]), u = V.S, q = [[x - .16 * u, y - .05 * u], [x + .12 * u, y - .06 * u], [x + .13 * u, y + .05 * u], [x - .15 * u, y + .06 * u]]; shape(g, q, '#a3a19a', { straight: true }); line(g, [...q, q[0]], { w: 1.4, seed: 9, straight: true }); line(g, [[x - .15 * u, y], [x + .12 * u, y]], { w: 1, seed: 10 }); });
+  over('blitThing', function (was, g, T, V) { const c = T.id === 'drape-left' && this.curtain; if (!c) return was(g, T, V); const a = Math.sin(c.t * 1.5) * .018 * Math.exp(-c.t / 5), x = V.x(T.box[0]); g.save(); g.transform(1, 0, a, 1, 0, 0); g.translate(-a * V.y(T.box[3], 0) * 0, 0); was(g, T, V); g.restore(); });
+
+  // ---- a door before its time, or a thing: somebody says what is still to do ----
+  addEventListener('keydown', e => { if (e.key !== ' ' || e.repeat || !the || !ours(the) || the.bout || the.finale || the.nearest() || !Object.keys(the.hot).length) return; const id = ['store-door', 'studio-door', 'square-edge'].find(n => { const s = the.set.spots[n]; return s && Math.abs(s.x - the.b.x) < .5; }) || Object.keys(the.set.spots).find(n => Math.abs(the.set.spots[n].x - the.b.x) < .4) && 'thing'; if (id && the.t - (the.early2 || -9) > 2) { the.early2 = the.t; the.remark(id, 'early'); } }, true);
+}
