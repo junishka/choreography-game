@@ -2,6 +2,10 @@
 
 Chapter 1 is `chapter1.ink`. Chapters 2 to 18 exist only as plans, in `outline.md`.
 
+The five-hour plan of eighteen chapters was dropped on 29 December 2026.
+The game is now eight chapters, one for each dancer and then the night at the Weighhouse, about two and a half hours, and the plan is `outline-eight.md`.
+`outline.md` and "The five-hour structure" in `bible.md` are kept for reference; the handmade rules and the tags in `outline.md` still hold.
+
 ## Where it stands
 
 All of chapter 1 is rewritten to the rules: `training_room`, `commission`, `tram`, `patten_row`, `the_tape`, `shop`, `shop_done`, `tide_steps`, `the_question`, `decision`, `weighhouse`, and the `bark_` functions at the end. A whole path is about 2,500 words of story. No knot is waiting to be done.

@@ -386,7 +386,9 @@ The voices are parts of one woman. None is wise and none is the enemy. They lie 
 
 How checks work: each voice has a small counter of how often the player has followed it. A voice that has been listened to notices things in its own domain. One that has not will deflect, flatter or go quiet, and the line says enough for an attentive reader to see that it is doing so. There are no dice and no failure messages. A voice can also fire because Berit has walked past something, stopped, or started to run. From chapter 8 on, voices may also be asked directly whether they are lying. HANDS always say no. The thresholds are in the ledger in `outline.md`.
 
-## The five-hour structure
+## The five-hour structure (superseded)
+
+This plan was dropped on 29 December 2026: the game is now eight chapters, one for each dancer and then the night at the Weighhouse, about two and a half hours. The plan that holds is `outline-eight.md`, and what follows here is kept only for reference.
 
 Eighteen chapters, a little over five hours. The table of lengths and every chapter's beats are in `outline.md`. This section is the reasoning.
 
