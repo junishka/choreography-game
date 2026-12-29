@@ -1,5 +1,5 @@
 import numpy as np,json,sys,subprocess,os
-sr=44100;N='C C# D Eb E F F# G Ab A Bb B'.split();db=lambda x:20*np.log10(np.maximum(x,1e-9));P='/home/user/marking-prototype/'
+sr=44100;N='C C# D Eb E F F# G Ab A Bb B'.split();db=lambda x:20*np.log10(np.maximum(x,1e-9));import os;P=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../..')+'/'
 def get(p):
     if p.endswith('.f32'):return np.fromfile(p,'<f4').reshape(-1,2).astype(float)
     return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-f','f32le','-ac','2','-ar','44100','-'],capture_output=True).stdout,'<f4').reshape(-1,2).astype(float)
