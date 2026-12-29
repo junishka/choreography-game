@@ -44,9 +44,31 @@ The developer: "the hand is not rendering correctly in tram, especially the othe
 2. **The child's arm is inside her body** (`tram-child-arm.jpg`). She is a small Berit with a torso 1.3 times as thick, and her hands are placed 9 cm either side of the middle of her lap, so the forearm runs through the thick body and only the hand comes out, at the stomach. That is what reads as wrong. It is placing, in `play/src/company.js` (`rest()` and `fingers_()` in `tramHands`), not drawing.
 3. **Two fingers walking cannot be read at this size from this side.** A hand is about 55 pixels of the page. The hand that walks is the one nearest us, seen from the little-finger side, so the two folded fingers are in front of the two that walk. And Berit's hand starts each walk at her hip, under the front of her coat. `tram-hands-now.jpg` is the build of this push: tidy, and still a hand on a lap and not a dance.
 
+## Finer faces, by Gemini (29 December, evening)
+
+The developer asked the Mac chat that runs things through Antigravity to "run it through Gemini". The faces above were in by then, so Gemini (Neon XHigh) was given what was left: the faces where the view moves in, to be mended in the code and proved with pictures and frame counts. Its two reports are [`gemini-finer-first.md`](gemini-finer-first.md) and [`gemini-finer-second.md`](gemini-finer-second.md); the paths in them point into a scratch folder that is gone. What was taken is only in `src/figure.js`: `FACE`, `FRINGE`, `PEOPLE` (face and fringe), `features()` and the face's pen in `strokesFor()`.
+
+**Taken.** Pictures at the game's own pixels enlarged three times, main (`f2a26b3`) on the left of each pair:
+
+- `finer-berit-before-after.jpg`: on the tram seated and with her head down, at the lean on the steps, in the shop from far, at the decision, and watching. Her mouth is now drawn in a profile (it lay out at the lips and was hidden in every side view; it is laid on the cheek now), her brow shows under the fringe, and her eye is an eye with a lid and no longer a blot.
+- `finer-ambrose-before-after.jpg`: top row, in the shop from far and at the decision twice; bottom left, in the last dance. Brows lower and warmer, heavier lids, a line under each eye, a moustache with one mouth line under it where there was an equals sign, a line on the forehead and a crease between the brows. Bottom middle and right, the child on the tram: she gets a brow and a mouth too.
+- `finer-dance-page.jpg`: the same change on the dance page (`index.html`), six moments.
+- The fine marks fade in with the size of the head instead of switching on (`finer-fade-in.jpg`, Gemini's sheet: one pose at seventeen picture heights from 1008 to 1264). Nothing at Patten Row's size, a third on the tide steps, nearly all on the stage, all in the shop and on the tram.
+- A face's pen no longer thickens with a thick body's outline, so Ambrose's features are as fine as hers.
+
+**Not taken: a larger picture when the view moves in.** Gemini's first round also made a figure's picture larger whenever the view is nearer than the picture was sized for (`Drawn.draw()` in `play/src/drawn.js`). Faces were sharper, and the steady frame rate held. But each change of size is a new canvas, an exact drawing and a coat hung afresh: at the lean on the steps, three runs each on the chip, main had no frame over 20 ms in two runs and two in the third, and the change had three or four every time, three of them in a row in the middle of the move in (about 16, 25 and 25 ms, once 33). A stutter in every move in was too much to pay for a face enlarged 1.16 to 1.23 times. `play/src/drawn.js` is as it was.
+
+**Sent back once.** The short line between Berit's brows read as a mole at these sizes (her portrait has none; it is gone), and the fine marks switched on at one head size, which on the stage would have flickered as somebody walked up it.
+
+**Checked on the chip by the Mac chat, on the build of this push** (1440 by 860, two pixels to the point): the whole chapter by keyboard to the closing card in 404 s, rounds 5, 6, 5, 5+4, 5+4, `errors []`, `walked by itself []`; `rules.cjs` problems 0 with the same output as main; `walks.mjs` 1500 of 1500; the dance page opens with no errors. Walking in the shop on a 120 Hz screen, six runs each turn about: frames over 12.5 ms, main 66 of 22,126 and this 102 of 22,129; over 25 ms, two each. Single runs ranged from 0 to 36 on main and 8 to 43 here, and this was the higher in five pairs of six, so there may be a cost of about one late frame more in six hundred. A drawing costs the same in both (hers 3.8 to 4.8 ms, his made at once 8 to 11).
+
+**Found on the way, not from this change and not mended** (`turn-smear-main-and-finer.jpg`: five frames in a row of the dance on the stage, main above; her, then him). Where a head turns fast towards us, the renderer's kept drawing is stretched for a frame or two before the next one is made, and the face smears: an eye becomes a smudge, the hairline gets a corner. Main does it at the same frames. It is easier to meet since the dance is the real frames. The same recorded calls replayed on both builds is how it was told apart from this change.
+
+**Small and left:** from close, Ambrose's forehead line and the crease between his brows can meet in a small cross. Nobody listened to the sound; nothing here touches it.
+
 ## What this does not do
 
-- The head is still small: about 120 pixels high, because a figure's picture is capped at 1500 pixels for 2.45 m. A face that carries a scene needs the view to come nearer, which is being built in `play/src/`.
+- The head is still small: about 120 pixels high, because a figure's picture is capped at 1500 pixels for 2.45 m. Where the view comes nearer than the picture was sized for (the tram, the lean and the count on the steps) the face is that picture enlarged, up to 1.23 times; making the picture larger there was tried and not taken (above).
 - Pell has no figure. The six dancers are chalk outlines without features; `PEOPLE.dancer` has the plain face.
 - The child on the tram and the chalk dancers are drawn in `play/src/` and still take the room's colour for skin.
 - While she walks the cloth is one tone, laid as the light wash (above); it has no folds or shading of its own.

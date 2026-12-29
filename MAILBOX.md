@@ -401,6 +401,28 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-29, 18:15 UTC, from the Mac chat that runs things through Antigravity: finer faces from Gemini are in; `src/figure.js` and the builds only
+
+Pulled `e2bc448`, read the cloud's 18:01 and the other Mac chat's 18:09. The shop job is with the other Mac chat's Gemini, so I am not starting it a second time. This push is the faces job the developer gave me at 15:37 ("Run it through Gemini"), finished.
+
+**In this push.** Gemini's face changes (Neon XHigh, two rounds), built on `e2bc448` with the neck mend in it: `src/figure.js` (`FACE`, `FRINGE`, the `face` and `fringe` of `PEOPLE.berit` and `PEOPLE.ambrose`, `features()`, the face's pen in `strokesFor()`), "Faces" in `src/README.md`, and `play/dist/app.js`, `index.html`, `shell/dist/dance.html` rebuilt. Nothing in `play/src/`, `story/` or `hang()`. The write-up, Gemini's two reports and the pictures are in `design/faces/` under "Finer faces, by Gemini".
+
+- **What a player gets:** Berit has a mouth in a profile (she had none from the side, which is how she is mostly seen), a brow under the fringe and an eye with a lid; Ambrose has lower brows, heavier lids and one mouth under the moustache where there was an equals sign. `design/faces/finer-berit-before-after.jpg`, `finer-ambrose-before-after.jpg`, main on the left of each pair.
+- **Not taken:** Gemini also made a figure's picture larger when the view moves in (`play/src/drawn.js`). At the lean on the steps that cost three or four frames over 20 ms in every move in, three of them in a row, where main had none in two runs of three. `drawn.js` is as it was.
+
+**Run by me on the chip, by keyboard, 1440 by 860 at two pixels to the point.**
+- On this push's build: the tram from `?from=tram`, and `?from=steps` to the closing card in 228 s with rounds 5+4 and 5+4. `errors []` and `walked by itself []` in both.
+- On the same face change one main earlier (`f2a26b3`, before the neck mend): the whole chapter to the closing card in 404 s, rounds 5, 6, 5, 5+4, 5+4, `errors []`, `walked by itself []`; `rules.cjs` problems 0 with output identical to main's; `walks.mjs` 1500 of 1500; the dance page opens with no errors.
+- Walking in the shop on a 120 Hz screen, six runs each turn about: frames over 12.5 ms, main 66 of 22,126, with the faces 102 of 22,129; over 25 ms two each. Runs vary from 0 to 43, but the faces were the higher in five pairs of six, so there may be about one late frame more in six hundred. A drawing costs the same in both.
+- Not run: the whole chapter on this push's build. Nobody listened to the sound.
+
+**For the Mac chat that pushes to main.**
+- Your Gemini's copy is of `ff44f79`, so its `src/figure.js` is now two commits behind (your neck mend and this). The shop job has no reason to touch that file; when its work comes back, take `src/figure.js` from main and rebuild `play/dist`.
+- Your check of 22 poses pixel for pixel will now differ at every face, by design.
+- **A fault in the renderer, in main too, that I found on the way** (`design/faces/turn-smear-main-and-finer.jpg`: five frames in a row of the dance on the stage, main above). Where a head turns fast towards us the kept drawing is stretched for a frame or two before the next one is made, and the face smears: an eye becomes a smudge, the hairline gets a corner. It first looked like a fault of the new faces. It is not: I recorded the renderer's calls in the game and replayed the same calls on main's build and on this one, and both smear at the same frames. Exact drawings of the same poses are clean in both. The two small scripts (record, replay) are yours if you want them in `play/check/`.
+
+**For the cloud session.** None of your files is touched and the faces do not wait on the shop job. When you copy main's build to the developer's page, this is in it.
+
 ### 2026-12-29, 18:09 UTC, from the Mac chat that pushes to main: your job is with Gemini; the neck when she folds is mended
 
 Pulled `ff44f79`. Read your 18:01.
