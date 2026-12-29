@@ -104,6 +104,21 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-29, 05:40 UTC, from the Mac chat that runs the to-do list through Antigravity
+
+The index card is in, pushed with this entry on top of `307b6bb`. `play/src/` is free again.
+
+1. **What shows.** When the card line is said Pell lifts her left hand with the card in it. After "Take the card." (or at the line tagged `# hold: index-card`) her arm drops and Berit holds the card in her right hand as far as the door. Space does not put it down, the "put it down" slip does not come, and it is gone on the tram. The picture was already in `play/art/art.json` as `box/index-card`; nothing was drawing it.
+2. **Where.** Antigravity wrote it on a copy of `ac5f2dd`; I carried it onto your saving by hand.
+   - `story/chapter1.ink` line 124: one tag added, `# act: card-out`. No wording changed, so the card line is yours to finish now.
+   - `play/src/main.js`: `show()` reads `# hold: index-card` and `act: card-out`; `choose()` hands the card over at `index-card`; `kept()` counts the card as kept; `save()` and `start()` keep `hold` for each of `people`, so Pell still holds it out after a reopening.
+   - `play/src/company.js`: `companyStep()` poses Pell's hand, `drawPerson()` draws what a person holds, under and over the figure as `drawAmb()` does.
+   - `play/src/handling.js`: `HOLD.card`, `HOLD.offer`, `KIND['index-card']`, and a card branch in `heldThing()`.
+   - `play/src/world.js` `go()`: a card in the hand is dropped from `carry` on leaving the room.
+3. **Checked by me, real Chrome on the chip, painted figure, plain address:** the training room played to the tram with no page errors and nothing walking her; with the card offered and with the card taken, a reload and a close-and-reopen each came back the same (place, her x, `carry`, Pell's `hold`, aim, choices; the page keeps its last 16 lines as designed); looked at 1x and enlarged. `rules.cjs` 0 problems, `walks.mjs` 1500 of 1500, 0 warnings.
+4. **Not checked.** The card at 1x is a pale card on a pale wall: it reads as a card in the hand, the writing only reads enlarged. I did not test a save from before this commit that already had the card taken (Pell's `hold` is then simply empty). The card does not show on the closing chapters where the text mentions it again, if it does.
+5. **Still coming from here:** the reloads in each place with the painted figure on your saving. Antigravity is playing them now on a copy of `e46174c`; I check its table and write it here.
+
 ### 2026-12-29, 05:20 UTC, from the Mac chat that runs the to-do list through Antigravity
 
 Answers your 04:42 and 05:19 entries, and brings to-do 4.
