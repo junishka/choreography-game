@@ -9,7 +9,7 @@
 // Read in the result: `why` ("the end" is a whole run), `errors` (page errors and warnings), `monitor.episodes`
 // (kind "moved" with path:true and a few centimetres is the last half step at a thing; "placed" is a cut in the
 // picture or a count going back to its tape; anything longer with no bout is her being walked, which must not happen),
-// and `results["bout ..."]`. With SHOTS=1 in the environment it also keeps pictures beside the result. Needs Google Chrome and Node 22 or later. The page must stay visible or it stops drawing:
+// and `results["bout ..."]`. With SHOTS=1 in the environment it also keeps pictures beside the result; the other options (TINT, AUDIO, WINDOW and SCALE, RELOAD_AT, COUNT_TAP, END_SPACE) are each explained where they are read below. Needs Google Chrome and Node 22 or later. The page must stay visible or it stops drawing:
 // the flags and the focus emulation below are what keep it so.
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync, rmSync } from 'node:fs';

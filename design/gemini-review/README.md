@@ -1,6 +1,6 @@
 # Gemini's reviews, 29 December
 
-Three reports written by Gemini (Antigravity in print mode, `gemini-4-neon-xhigh`) on the Mac, each working alone in a copy of the repository with one written request. They are kept as Gemini wrote them. Paths that begin `tree/` are the repository's own paths. The copies were of the merged source just before `16518df`, so a few line numbers have moved.
+Four reports written by Gemini (Antigravity in print mode, `gemini-4-neon-xhigh`) on the Mac, each working alone in a copy of the repository with one written request. They are kept as Gemini wrote them. Paths that begin `tree/` are the repository's own paths. The copies were of the merged source just before `16518df`, so a few line numbers have moved.
 
 Gemini reads and measures well and is sure of itself in both. Nothing here was acted on until it had been checked against the code or the running game. What was checked, and how, is below.
 
@@ -9,6 +9,7 @@ Gemini reads and measures well and is sure of itself in both. Nothing here was a
 | [code-review.md](code-review.md) | A pre-release read of `play/src/`, `score/score.js` and the merge: anything that walks her without a key, anything left of a quality switch, the room light on the card, the band's room, places a player can get stuck | you work in `play/src/` |
 | [first-reading.md](first-reading.md) | A cold first reading of chapter one from `story/check/transcript.txt` and twelve pictures of the game, then again with `bible.md` "Plain telling" and the ink open | you work on the text |
 | [motion-joins.md](motion-joins.md) | Where the two trackings of the dance are joined in `motion/motion.json`, and whether any join shows | you work on the motion |
+| [listening.md](listening.md) | Listening to, and measuring, a recording of everything the game played during one scripted run of the chapter, against the previews in `score/preview/` and a log of the game's clocks | you work on the music |
 
 ## The code review: what held up
 
@@ -43,3 +44,15 @@ Not checked line by line: it is a reader's report, and that is its use. Two caut
 ## The joins
 
 Spot-checked three of its measurements against `motion/motion.json`, all three right: the forearm, hand and neck are at their shortest of the whole dance at frames 92 and 93 (J01); the hip line turns about 90 degrees in five frames at 1112 to 1117 (J05); and the left toe moves 18 cm in depth across frames 3684 to 3696 while the pelvis moves under 4 cm (J15; Gemini says 22.5 cm). Its verdict: eleven of fifteen joins cannot be seen, and two are worth repairing, J15 at 123.0 s and J05 at 37.2 s. Neither is in a part of the dance the walking game takes from the capture (her two walks, frames 103 to 138 and 1260 to 1296 in `body.js`, and by the report a sit at 3810 to 3858); they show only where the whole dance is played. Five of the fifteen picture strips are kept in `joins/`; `joins/analyze_joins.py` makes them all.
+
+## The listening
+
+The recording was made by `walk-test.mjs` with `AUDIO=1` from the build of `16518df`: after the band's room was mended, before its level was scaled and before the final dance was put on the music's count. The script does not read and marks each count with M after three steps, so scenes are short and no count is played through.
+
+What it found, in short: the band sounds wherever it should and matches the previews (the final dance correlates 0.97 to 0.98 with `stage-1-restored-BAND.mp3`, loudness within 1 LU); nothing clips (peak -9.6 dBFS), clicks or drops out; the room was about 0.7 dB wet, as the arithmetic said, and is now scaled. It recommends keeping the band, and says plainly that it is a matter of taste. It could not name a well-known piece the tune is close to, and could not search for one.
+
+Checked here:
+
+- **Footsteps in a count sound 75 to 105 ms after the music's beat.** Read in `score/score.js`: `clock()` gives the count as it leaves the loudspeakers (`heard()` takes the output latency off), and `sound()` starts a footstep at `ctx.currentTime + .005`. So a footstep asked for when the heard count crosses a beat sounds one output latency after that beat, and the picture is with the beat. The lag is the machine's output latency: about 80 ms in this recording, more on wireless headphones. Not changed: it is a decision about the score.
+- **The final dance's footsteps 270 to 308 ms late.** That was the dance on its own clock. The dance now follows the music's count to within 0.02 of a count, which leaves it the same one-latency lag as the counts.
+- **In the shop nothing but the cassette piano is heard**, and holding space to begin the count starts the tape again from its first bar, cutting the tune off. True of this recording. Whether the band is heard in the shop after a count played through was not covered, because the script does not play one through.

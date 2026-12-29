@@ -507,7 +507,7 @@ const packBody=()=>[uA,uB,uC,uD,uS,uSR,uL,uLR].forEach((a,k)=>BODY.set(a.subarra
 // ---------- what hangs: a coat, an apron ----------
 // A tube or a sheet of strands, pinned to the body from chest to hip and free below. It falls, lies over the thighs and shins
 // and never through the floor. With no memory (a still) it is let down from scratch, so a still is always the same.
-const CA=27,CR=10,CV=new Float32Array((CA-1)*(CR-1)*36);
+const CA=27,CR=10,CV=new Float32Array((CA-1)*(CR-1)*36),CN=new Float64Array(CA*CR*3); // the mesh that is drawn, and its normals on the way there
 const cover=()=>{const u=1-ON.coat,c=ON.coat>0;return{uCoat:[.13-.42*sstep(.02,.40,u),sstep(.05,.45,u)*1.0,.975,c&&u<.6?1:0],uDress:[WHO.wear[0]>0&&WHO.shirt!==WHO.cloth?1:0,.02,ON.shoes?1:0,0]};};
 function hang(S){const coat=ON.coat>0,apron=ON.apron>.5;if(!coat&&!apron||!WHO.over){if(S)S.cloth=null;return null;}
   const u=coat?1-ON.coat:0,held=sstep(.42,.66,u),gt=WHO.girth[0],bl=WHO.belly,pt=(o,U,L,F,y,x,z)=>at(o.P,L,U,F,x,y,z),C=chest,H=hips,mU=nrm(add(C.U,H.U)),mL=off(add(C.L,H.L),mU),mF=cross(mL,mU),mid={P:mix3(H.P,C.P,.47)};
@@ -519,20 +519,28 @@ function hang(S){const coat=ON.coat>0,apron=ON.apron>.5;if(!coat&&!apron||!WHO.o
   const hs=[3,5].map(G=>pB_(GR[G][0])),hd=hs[0][2]>hs[1][2]?hs[0]:hs[1];
   for(let r=0;r<3;r++){const[o,U,Lx,F,y,rx,rz,z0]=rows[r],row=[];for(let j=0;j<CA;j++){const a=ang(j,r),t=pt(o,U,Lx,F,y,Math.sin(a)*rx,Math.cos(a)*rz+z0);row.push(held?mix3(t,add(add(hd,[Math.sin(a)*.05,-.02-r*.115,Math.cos(a)*.045]),[Math.sin(a*2)*.02*r,0,0]),held):t);}P.push(row);}
   if(!held)for(const l of legs){const up=sstep(-.86,-.35,l.u[1]);if(up)for(const r of[1,2])for(const p of P[r]){const d=sub(p,l.a),h=clamp(dot(d,l.u)/lt,0,1);if(dot(d,l.u)<-.02)continue;const c=add(l.a,l.u,lt*h),q=sub(p,c),R=lerp(l.ra,l.rk,h)+.024,w=Math.hypot(q[0],q[2]);if(w<R&&q[1]<Math.sqrt(R*R-w*w)&&q[1]>-R)p[1]=lerp(p[1],c[1]+Math.sqrt(R*R-w*w),up);}}
-  for(let r=3;r<CR;r++){const row=[];for(let j=0;j<CA;j++){const a=ang(j,3),fr=(.5+.5*Math.cos(a))**.8,w=sstep(.30,-.30,Math.sin(a)),th=nrm(add(mix3(legs[0].u,legs[1].u,w),down,.02)),dn=(r-3)*L<lt*1.04?nrm(add(mul(down,1-fr),th,fr)):down,out=add(mul(H.L,Math.sin(a)),H.F,Math.cos(a)*.7);row.push(add(add(P[r-1][j],held?down:dn,L*(1+held*(.10*Math.sin(a+1)+.07*Math.sin(3*a)-.08))),[out[0],0,out[2]],L*.10*(1-held)));}P.push(row);}
-  let V=null;if(S){const c=S.cloth;if(c&&c.P.length===CR&&c.kind===(coat?1:2)){const dx=H.P[0]-c.at[0],dy=H.P[1]-c.at[1],dz=H.P[2]-c.at[2],k=.82;V=c.V;for(let r=3;r<CR;r++)for(let j=0;j<CA;j++){const q=c.P[r][j],t=P[r][j],v=V[r][j];for(let i=0;i<3;i++){const n=q[i]+[dx,dy,dz][i]*k+v[i]*.45;P[r][j][i]=lerp(n,t[i],.30+.2*held);}}}}
+  // what a strand has the same in every row and every pass is worked out once for the strand
+  const col=[];for(let j=0;j<CA;j++){const a=ang(j,3),sa=Math.sin(a),ca=Math.cos(a),fr=(.5+.5*ca)**.8,w=sstep(.30,-.30,sa),th=nrm(add(mix3(legs[0].u,legs[1].u,w),down,.02)),out=add(mul(H.L,sa),H.F,ca*.7);
+    col.push({dn:nrm(add(mul(down,1-fr),th,fr)),o:[out[0],0,out[2]],Lj:L*(1+held*(.10*Math.sin(a+1)+.07*Math.sin(3*a)-.08)),sk:Math.sin(a*(coat?6:7)+.8),c:add(mul(H.L,sa),H.F,ca)});}
+  for(let r=3;r<CR;r++){const row=[],up=P[r-1],fall=held||!((r-3)*L<lt*1.04),k=L*.10*(1-held);for(let j=0;j<CA;j++){const c=col[j];row.push(add(add(up[j],fall?down:c.dn,c.Lj),c.o,k));}P.push(row);}
+  let V=null;if(S){const c=S.cloth;if(c&&c.P.length===CR&&c.kind===(coat?1:2)){const dd=[H.P[0]-c.at[0],H.P[1]-c.at[1],H.P[2]-c.at[2]],k=.82,m=.30+.2*held;V=c.V;for(let r=3;r<CR;r++){const cr=c.P[r],pr=P[r],vr=V[r];for(let j=0;j<CA;j++){const q=cr[j],t=pr[j],v=vr[j];for(let i=0;i<3;i++){const n=q[i]+dd[i]*k+v[i]*.45;t[i]=lerp(n,t[i],m);}}}}}
   const rest=[];for(let r=3;r<CR;r++){const b=(coat?.215:.205)*gt**.6+(r-3)*.008;rest.push(b*(coat?2*Math.PI:1.2*Math.PI)/(CA-1)*(1-.55*held));}
   const tapes=[];for(const l of legs){tapes.push([l.a,l.k,l.ra+.004,l.rk+.006]);tapes.push([l.k,l.n,l.rk+.006,.040]);}
-  const it=V?6:12;for(let n=0;n<it;n++){for(let r=3;r<CR;r++){const row=P[r],up=P[r-1],m=rest[r-3];
+  const tp=tapes.map(([a,b,r1,r2])=>{const bx=b[0]-a[0],by=b[1]-a[1],bz=b[2]-a[2];return{a,bx,by,bz,bb:bx*bx+by*by+bz*bz,flat:1-Math.abs(by)/Math.hypot(bx,by,bz),r1,r2};}),NT=held?0:tp.length;
+  const it=V?6:12;for(let n=0;n<it;n++){for(let r=3;r<CR;r++){const row=P[r],up=P[r-1],m=rest[r-3],m8=m*.8;
      for(let j=0;j<CA;j++){const p=row[j];p[1]-=.006;}
-     for(let e=0;e<4;e++)for(let j=0;j<CA-1+(coat?1:0);j++){const a=row[j%CA],b=row[(j+1)%CA];if(coat&&j===CA-1){for(let i=0;i<3;i++)a[i]=b[i]=(a[i]+b[i])/2;continue;}const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],d=Math.hypot(dx,dy,dz)||1e-4,g=d>m?(d-m)/d*.5:d<m*.8?(d-m*.8)/d*.22:0;a[0]+=dx*g;a[1]+=dy*g;a[2]+=dz*g;b[0]-=dx*g;b[1]-=dy*g;b[2]-=dz*g;}
-     for(let j=0;j<CA;j++){const p=row[j],q=up[j];if(!held)for(const[a,b,r1,r2]of tapes){const bx=b[0]-a[0],by=b[1]-a[1],bz=b[2]-a[2],h=clamp(((p[0]-a[0])*bx+(p[1]-a[1])*by+(p[2]-a[2])*bz)/(bx*bx+by*by+bz*bz),0,1),x=p[0]-a[0]-bx*h,y=p[1]-a[1]-by*h,z=p[2]-a[2]-bz*h,d=Math.hypot(x,y,z)||1e-4,R=lerp(r1,r2,h)+.020;if(d<R){const bl=Math.hypot(bx,by,bz),flat=1-Math.abs(by)/bl,uy=y>-.5*d?y+d*1.1*flat:y,k=R/(Math.hypot(x,uy,z)||1e-4);p[0]=a[0]+bx*h+x*k;p[1]=a[1]+by*h+uy*k;p[2]=a[2]+bz*h+z*k;}}
-       let dx=p[0]-q[0],dy=p[1]-q[1],dz=p[2]-q[2],d=Math.hypot(dx,dy,dz)||1e-4,Lj=held?L*(1+held*(.10*Math.sin(ang(j,3)+1)+.07*Math.sin(3*ang(j,3))-.08)):L,k=Lj/d;if(d>Lj){p[0]=q[0]+dx*k;p[1]=q[1]+dy*k;p[2]=q[2]+dz*k;}if(p[1]<.014)p[1]=.014;}}}
-  const out={P,at:H.P.slice(),kind:coat?1:2,held,V:P.map((row,r)=>row.map((p,j)=>S?.cloth?.kind===(coat?1:2)?p.map((v,i)=>clamp(v-S.cloth.P[r][j][i]-(H.P[i]-S.cloth.at[i]),-.05,.05)):[0,0,0]))};if(S)S.cloth=out;
+     for(let e=0;e<4;e++){for(let j=0;j<CA-1;j++){const a=row[j],b=row[j+1],dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],d=Math.hypot(dx,dy,dz)||1e-4,g=d>m?(d-m)/d*.5:d<m8?(d-m8)/d*.22:0;a[0]+=dx*g;a[1]+=dy*g;a[2]+=dz*g;b[0]-=dx*g;b[1]-=dy*g;b[2]-=dz*g;}
+       if(coat){const a=row[CA-1],b=row[0];for(let i=0;i<3;i++)a[i]=b[i]=(a[i]+b[i])/2;}}
+     for(let j=0;j<CA;j++){const p=row[j],q=up[j];for(let t=0;t<NT;t++){const tq=tp[t],a=tq.a,bx=tq.bx,by=tq.by,bz=tq.bz,h=clamp(((p[0]-a[0])*bx+(p[1]-a[1])*by+(p[2]-a[2])*bz)/tq.bb,0,1),x=p[0]-a[0]-bx*h,y=p[1]-a[1]-by*h,z=p[2]-a[2]-bz*h,R=lerp(tq.r1,tq.r2,h)+.020,o=R*1.000001;if(x>o||x<-o||y>o||y<-o||z>o||z<-o)continue; // farther off along one axis than the limb is thick: not inside it, and the distance need not be taken
+         const d=Math.hypot(x,y,z)||1e-4;if(d<R){const uy=y>-.5*d?y+d*1.1*tq.flat:y,k=R/(Math.hypot(x,uy,z)||1e-4);p[0]=a[0]+bx*h+x*k;p[1]=a[1]+by*h+uy*k;p[2]=a[2]+bz*h+z*k;}}
+       let dx=p[0]-q[0],dy=p[1]-q[1],dz=p[2]-q[2],d=Math.hypot(dx,dy,dz)||1e-4,Lj=held?col[j].Lj:L,k=Lj/d;if(d>Lj){p[0]=q[0]+dx*k;p[1]=q[1]+dy*k;p[2]=q[2]+dz*k;}if(p[1]<.014)p[1]=.014;}}}
+  const pc=S?S.cloth:null,same=!!pc&&pc.kind===(coat?1:2),hp=H.P;
+  const out={P,at:H.P.slice(),kind:coat?1:2,held,V:P.map((row,r)=>{if(!same)return row.map(()=>[0,0,0]);const o=pc.P[r],c=pc.at;return row.map((p,j)=>{const q=o[j];return[clamp(p[0]-q[0]-(hp[0]-c[0]),-.05,.05),clamp(p[1]-q[1]-(hp[1]-c[1]),-.05,.05),clamp(p[2]-q[2]-(hp[2]-c[2]),-.05,.05)];});})};if(S)S.cloth=out;
   // folds: the hem has more cloth in it than the hip does
-  const Q=P.map((row,r)=>row.map((p,j)=>{if(r<3)return p;const a=ang(j,3),k=(r-2)/(CR-3)*(coat?.013:.008)*Math.sin(a*(coat?6:7)+.8)*(1+held*2.2);const c=add(mul(H.L,Math.sin(a)),H.F,Math.cos(a));return add(p,c,k);}));out.Q=Q;
-  const N=Q.map((row,r)=>row.map((p,j)=>{const w=coat?i=>(i+CA-1)%(CA-1):i=>clamp(i,0,CA-1),a=sub(row[w(j+1)],row[w(j-1)]),b=sub(Q[Math.min(CR-1,r+1)][j],Q[Math.max(0,r-1)][j]);return nrm(cross(b,a));}));
-  let n=0;const v=(r,j)=>{CV.set(Q[r][j],n);CV.set(N[r][j],n+3);n+=6;};for(let r=0;r<CR-1;r++)for(let j=0;j<CA-1;j++){v(r,j);v(r+1,j);v(r,j+1);v(r,j+1);v(r+1,j);v(r+1,j+1);}
+  const ck=coat?.013:.008,hk=1+held*2.2,Q=P.map((row,r)=>r<3?row.slice():row.map((p,j)=>add(p,col[j].c,(r-2)/(CR-3)*ck*col[j].sk*hk)));out.Q=Q;
+  const w=coat?i=>(i+CA-1)%(CA-1):i=>clamp(i,0,CA-1);
+  for(let r=0;r<CR;r++){const row=Q[r],dn=Q[Math.min(CR-1,r+1)],ur=Q[Math.max(0,r-1)];for(let j=0;j<CA;j++){const p1=row[w(j+1)],p0=row[w(j-1)],q1=dn[j],q0=ur[j],ax=p1[0]-p0[0],ay=p1[1]-p0[1],az=p1[2]-p0[2],bx=q1[0]-q0[0],by=q1[1]-q0[1],bz=q1[2]-q0[2],cx=by*az-bz*ay,cy=bz*ax-bx*az,cz=bx*ay-by*ax,il=1/(Math.hypot(cx,cy,cz)||1e-9),k=(r*CA+j)*3;CN[k]=cx*il;CN[k+1]=cy*il;CN[k+2]=cz*il;}}
+  let n=0;const v=(r,j)=>{const q=Q[r][j],k=(r*CA+j)*3;CV[n]=q[0];CV[n+1]=q[1];CV[n+2]=q[2];CV[n+3]=CN[k];CV[n+4]=CN[k+1];CV[n+5]=CN[k+2];n+=6;};for(let r=0;r<CR-1;r++)for(let j=0;j<CA-1;j++){v(r,j);v(r+1,j);v(r,j+1);v(r,j+1);v(r+1,j);v(r+1,j+1);}
   return out;}
 function drape(to,zr){gl.bindVertexArray(D.cv);gl.bindBuffer(gl.ARRAY_BUFFER,D.cb);gl.bufferSubData(gl.ARRAY_BUFFER,0,CV);gl.depthFunc(gl.LESS);use(D.cloth,{uCam:[cam.x,cam.y,cam.z,cam.tan],uView:[cam.aspect,cam.shift,0,0],uZ:zr,uKey:KEY});gl.bindFramebuffer(gl.FRAMEBUFFER,to.fb);gl.viewport(0,0,to.w,to.h);gl.drawArrays(gl.TRIANGLES,0,CV.length/6);}
 
@@ -559,8 +567,8 @@ const MV=60000;
 let QL=-1,GM=3,GN=3,GS=1,GH=440,MA=44,RS=56; function fitGuide(h){const n=clamp(Math.floor(h*3/440),3,GM);if(n!==GN){GN=n;GS=GN/3;GH=Math.round(440*GS);}} // the body is never seen at more rows than the canvas has: a small picture laid into a scene gets a guide to match
 function setQuality(q){if(typeof q==='string'){const i=QUALITY.findIndex(o=>o.name===q);q=i>=0?i:q.trim()?+q:NaN;}if(typeof q!=='number'||!isFinite(q)){if(QL>=0)return QL;q=BASE;}q=clamp(Math.round(q),0,QUALITY.length-1);if(q===QL)return QL;const o=QUALITY[q],was=[MA,RS];MA=o.prims;RS=o.steps; // what is not a level changes nothing
   if(D&&(MA!==was[0]||RS!==was[1])){let g;try{g=prog(SH.quad,SH.body+'\n'+SH.guide);}catch(e){[MA,RS]=was;throw e;}gl.deleteProgram(D.guide.p);D.guide=g;}QL=q;GM=o.guide;fitGuide(gl.drawingBufferHeight);return QL;} // the new program is made before the old one goes; the next render() makes the buffers again
-// starts at the top level; a software renderer (no graphics card to speak of) keeps the picture everything was first tuned on
-const card=(()=>{try{let s=String(gl.getParameter(gl.RENDERER));if(/^(webkit webgl|mozilla)$/i.test(s)){const e=gl.getExtension('WEBGL_debug_renderer_info');if(e)s=String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL));}return s;}catch(e){return'';}})(),BASE=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(card)?1:QUALITY.length-1;
+// starts at the top level, whatever draws it: the game does not choose a level by itself. card is the graphics card's name, for whoever asks
+const card=(()=>{try{let s=String(gl.getParameter(gl.RENDERER));if(/^(webkit webgl|mozilla)$/i.test(s)){const e=gl.getExtension('WEBGL_debug_renderer_info');if(e)s=String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL));}return s;}catch(e){return'';}})(),BASE=QUALITY.length-1;
 setQuality(opts.quality??BASE);
 function init(){try{init_();}catch(e){D=null;throw e;}} function init_(){HF=gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float');D={};D.guide=prog(SH.quad,SH.body+'\n'+SH.guide);for(const n of['block','cast','page','fig','wipe'])D[n]=prog(SH.quad,SH.paper+'\n'+SH[n]);for(const n of['carry','blur'])D[n]=prog(SH.quad,SH[n]);D.cloth=prog(SH.clothV,SH.clothF);D.cv=gl.createVertexArray();D.cb=gl.createBuffer();gl.bindVertexArray(D.cv);gl.bindBuffer(gl.ARRAY_BUFFER,D.cb);gl.bufferData(gl.ARRAY_BUFFER,CV.byteLength,gl.DYNAMIC_DRAW);for(const i of[0,1]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,i*12);}gl.bindVertexArray(null);D.mark=prog(SH.markV,SH.paper+'\n'+SH.markF);
   empty=gl.createVertexArray();ubo=gl.createBuffer();gl.bindBuffer(gl.UNIFORM_BUFFER,ubo);gl.bufferData(gl.UNIFORM_BUFFER,BODY.byteLength,gl.DYNAMIC_DRAW);gl.bindBufferBase(gl.UNIFORM_BUFFER,0,ubo);D.buf=new Float32Array(MV*12);D.shared=ribbon(MV);T=null;figs.clear();}
@@ -597,20 +605,25 @@ let RX=0,RY=0,RW=1,RH=1; // the rectangle of the guide that T.px holds, packed t
 const look=(x,y)=>{const i=Math.floor((x/cam.aspect*.5+.5)*T.gw),j=Math.floor((y*.5+.5)*GH);if(i<0||j<0||i>=T.gw||j>=GH)return -1;const a=i-RX,b=j-RY;return a<0||b<0||a>=RW||b>=RH?T.sent:(b*RW+a)*4;};
 const seen=(p,tol=.045,on)=>{const i=look(p[0],p[1]);return i>=0&&(T.px[i+3]<128?!on:T.px[i+2]>=depthOf(p[2])-tol/2.2*255);};
 // contour: follow the cracks between nearer and farther, whole lines at a time
-function trace(){const W=RW,H=RH,px=T.px,V=W+1,NV=V*(H+1),out=[];if(!T.E||T.E.length<NV){T.E=new Uint8Array(NV);T.Mt=new Uint8Array(NV);}const E=T.E,Mt=T.Mt;E.fill(0,0,NV);Mt.fill(0,0,NV);
-  const DT=6/GS,test=(i,k)=>{const A=px[i+3]>127,B=px[k+3]>127;if(!A&&!B)return 0;if(A!==B)return 1;if(Math.abs(px[i+2]-px[k+2])>DT)return 1;const a=px[i+1],b=px[k+1];return (a>>4)!==(b>>4)?2:0;};
-  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=(y*W+x)*4;if(px[i+3]<128&&px[i+7]<128&&px[i+W*4+3]<128)continue;
-    let k=test(i,i+4);if(k){const v=y*V+x+1,Q=k===1?E:Mt;Q[v]|=2;Q[v+V]|=8;}
-    k=test(i,i+W*4);if(k){const v=(y+1)*V+x,Q=k===1?E:Mt;Q[v]|=1;Q[v+1]|=4;}}
-  const DX=[1,0,-1,0],DY=[0,1,0,-1];
-  const far=6000*GS,least=9*GS,HK=GS===1?.82:Math.pow(.82,1/GS),where=v=>[v%V+RX,((v/V)|0)+RY]; // lengths counted in guide pixels grow with the guide
-  for(const[Q,kind]of[[E,0],[Mt,1]]){const run=(v,d0)=>{const c=[where(v)];let d=d0,hx=0,hy=0;for(let g=0;g<far;g++){if(!(Q[v]>>d&1))break;Q[v]&=~(1<<d);v+=DX[d]+DY[d]*V;Q[v]&=~(1<<((d+2)&3));hx=hx*HK+DX[d];hy=hy*HK+DY[d];c.push(where(v));
-      let best=-1,bs=-9;for(let e=0;e<4;e++)if(Q[v]>>e&1){const s=DX[e]*hx+DY[e]*hy;if(s>bs){bs=s;best=e;}}if(best<0)break;d=best;}return c;};
-    const bits=b=>(b&1)+(b>>1&1)+(b>>2&1)+(b&1);
-    for(let pass=0;pass<2;pass++)for(let v=0;v<NV;v++){if(!Q[v]||(!pass&&bits(Q[v])!==1))continue;let d=0;while(!(Q[v]>>d&1))d++;const c=run(v,d);if(c.length>least)out.push({c,kind});}}
-  const FW=T.gw,R8=Math.round(8*GS),soft=.045/(GS*GS); // the same smoothing and the same spacing on the page, whatever the guide's size
-  return out.map(({c,kind})=>{const n=c.length,s=[],g=[];const loop=Math.hypot(c[0][0]-c[n-1][0],c[0][1]-c[n-1][1])<2&&n>30*GS;
-    for(let i=0;i<n;i+=GN){let x=0,y=0,w=0;const r=loop?R8:Math.min(R8,i,n-1-i);for(let k=-r;k<=r;k++){const j=loop?(i+k+n)%n:i+k,e=Math.exp(-k*k*soft);x+=c[j][0]*e;y+=c[j][1]*e;w+=e;}s.push([(x/w/FW*2-1)*cam.aspect,y/w/GH*2-1]);}
+const TDX=[1,0,-1,0],TDY=[0,1,0,-1],TLE=new Uint8Array(new Uint32Array([1]).buffer)[0]===1,TSA=TLE?24:0,TSZ=TLE?16:8,TSG=TLE?12:20,TSAME=128<<TSA|255<<TSZ|15<<TSG; // where alpha, depth and the kind of stuff sit when a pixel is read as one number
+function trace(){const W=RW,H=RH,px=T.px,V=W+1,NV=V*(H+1),out=[];if(!T.E||T.E.length<NV){T.E=new Uint8Array((NV+3)&~3);T.Mt=new Uint8Array((NV+3)&~3);T.E4=new Uint32Array(T.E.buffer);T.Mt4=new Uint32Array(T.Mt.buffer);}const E=T.E,Mt=T.Mt;E.fill(0,0,NV);Mt.fill(0,0,NV);
+  if(T.p4of!==px){T.p4of=px;T.p4=new Int32Array(px.buffer,px.byteOffset,px.length>>2);}const P=T.p4;
+  // a crack lies between two pixels where one is body and the other is not, or one is much nearer (1: an outline); or where the stuff changes (2: an inner line)
+  const DT=6/GS;let lo=NV,hi=-1,lo2=NV,hi2=-1; // the first and last corner any crack touches: nothing is ever found outside them
+  for(let y=1;y<H-1;y++){const v0=y*V;let p=y*W+1,r=P[p];for(let x=1;x<W-1;x++,p++){const c=r,d=P[p+W];r=P[p+1];if(!(((c^r)|(c^d))&TSAME)||!((c|r|d)>>>TSA&128))continue;const A=c>>>TSA&128; // the same body, depth and stuff as its two neighbours, or all three empty: no crack here
+    let k=0;if(A!==(r>>>TSA&128))k=1;else if(A){const z=(c>>>TSZ&255)-(r>>>TSZ&255);if((z<0?-z:z)>DT)k=1;else if((c>>>TSG&15)!==(r>>>TSG&15))k=2;}
+    if(k){const v=v0+x+1;if(k===1){E[v]|=2;E[v+V]|=8;if(v<lo)lo=v;if(v+V>hi)hi=v+V;}else{Mt[v]|=2;Mt[v+V]|=8;if(v<lo2)lo2=v;if(v+V>hi2)hi2=v+V;}}
+    k=0;if(A!==(d>>>TSA&128))k=1;else if(A){const z=(c>>>TSZ&255)-(d>>>TSZ&255);if((z<0?-z:z)>DT)k=1;else if((c>>>TSG&15)!==(d>>>TSG&15))k=2;}
+    if(k){const v=v0+V+x;if(k===1){E[v]|=1;E[v+1]|=4;if(v<lo)lo=v;if(v+1>hi)hi=v+1;}else{Mt[v]|=1;Mt[v+1]|=4;if(v<lo2)lo2=v;if(v+1>hi2)hi2=v+1;}}}}
+  const far=6000*GS,least=9*GS,HK=GS===1?.82:Math.pow(.82,1/GS);
+  for(let kind=0;kind<2;kind++){const Q=kind?Mt:E,Q4=kind?T.Mt4:T.E4,a=kind?lo2:lo,b=kind?hi2:hi;
+    for(let pass=0;pass<2;pass++)for(let v=a;v<=b;v++){if(!(v&3)&&v+3<=b&&!Q4[v>>2]){v+=3;continue;}const q=Q[v];if(!q||(!pass&&(q&1)+(q>>1&1)+(q>>2&1)+(q&1)!==1))continue;let d=0;while(!(q>>d&1))d++; // four empty corners are passed over at once
+      const c=[v];let u=v,hx=0,hy=0;for(let g=0;g<far;g++){if(!(Q[u]>>d&1))break;Q[u]&=~(1<<d);u+=TDX[d]+TDY[d]*V;Q[u]&=~(1<<((d+2)&3));hx=hx*HK+TDX[d];hy=hy*HK+TDY[d];c.push(u);
+        const m=Q[u];let best=-1,bs=-9;for(let e=0;e<4;e++)if(m>>e&1){const s=TDX[e]*hx+TDY[e]*hy;if(s>bs){bs=s;best=e;}}if(best<0)break;d=best;}
+      if(c.length>least)out.push({c,kind});}}
+  const FW=T.gw,R8=Math.round(8*GS),soft=.045/(GS*GS),EX=new Float64Array(2*R8+1);for(let k=-R8;k<=R8;k++)EX[k+R8]=Math.exp(-k*k*soft); // the same smoothing and the same spacing on the page, whatever the guide's size
+  return out.map(({c,kind})=>{const n=c.length,s=[],g=[],cx=new Float64Array(n),cy=new Float64Array(n);for(let i=0;i<n;i++){const v=c[i];cx[i]=v%V+RX;cy[i]=((v/V)|0)+RY;}const loop=Math.hypot(cx[0]-cx[n-1],cy[0]-cy[n-1])<2&&n>30*GS;
+    for(let i=0;i<n;i+=GN){let x=0,y=0,w=0;const r=loop?R8:Math.min(R8,i,n-1-i);for(let k=-r;k<=r;k++){const j=loop?(i+k+n)%n:i+k,e=EX[k+R8];x+=cx[j]*e;y+=cy[j]*e;w+=e;}s.push([(x/w/FW*2-1)*cam.aspect,y/w/GH*2-1]);}
     if(loop)s.push(s[0].slice());
     for(let i=0;i<s.length;i++){const a=s[Math.max(0,i-1)],b=s[Math.min(s.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,e=3.2/440*2;let nx=-dy/l,ny=dx/l;const p=look(s[i][0]+nx*e,s[i][1]+ny*e),q=look(s[i][0]-nx*e,s[i][1]-ny*e);
       const dp=p<0||px[p+3]<128?999:px[p+2],dq=q<0||px[q+3]<128?999:px[q+2],near=dp<dq?p:q;if(dp<dq){nx=-nx;ny=-ny;}const bg=Math.max(dp,dq)===999;g.push([nx,ny,near<0?0:px[near+1]&15,near<0?0:px[near+1]>>4,near<0?0:px[near]/255,bg?1:0]);} // normal points away from the nearer form
