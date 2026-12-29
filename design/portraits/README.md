@@ -2,12 +2,22 @@
 
 The developer found the people in the game too vague, most of all at the moments that matter. One answer is a painted portrait of each person, shown on the page beside what they say. These are the requests for an image generator. The developer asked for ample description, so that the machine knows who it is drawing and not only what they wear.
 
+## How much to say (the developer, after the first two came back)
+
+"These pictures are great but some detail, you could leave it to the machine to come up with appropriate one, we don't have to force every detail then pictures gets little boring."
+
+So from Pell on: say who the person is, what their life has been and how they carry themselves, and fix only what the game already shows or the story needs (an age, one garment, one habit). Leave the face, the hair, the expression and the rest of the clothes to the machine. The shared paragraph on style and framing stays as it is, because the portraits have to sit together.
+
+## Made so far
+
+- `berit.jpg` and `ambrose.jpg`, 2000 pixels square, made by the developer's machine on 29 December from the requests below. The walking figures are to be brought into line with them (Berit's hair is a short brown crop here, not a blunt black one).
+
 ## How to use this
 
 - Attach two or three of the room pictures as the style to match: `play/art/gen/box-training-room-colour.webp`, `play/art/gen/box-tram-nine-colour.webp`, `play/art/gen/box-tull-shop-colour.webp`.
 - Give the machine the shared paragraph first, then one person.
 - Make the three in one sitting so that the framing, the size of the head and the light agree. Three or four tries each.
-- Save the chosen ones here as `berit.png`, `pell.png`, `ambrose.png`, square, 1536 pixels or more. Put the others in `candidates/`.
+- Save the chosen ones here by first name, `pell.jpg` and so on, square, 1536 pixels or more. Put the others in `candidates/`.
 - Name no artist, studio or existing work in any request.
 - The portrait wins: where it differs from the walking figure (Pell's hair, say), the figure is changed to match.
 
@@ -21,7 +31,7 @@ Berit Lome, 44, the person the player is. She was a contemporary dancer until sh
 
 ## Pell
 
-Pell, 74. Nobody uses her first name. For forty years she was the stage manager who called every show at an old theatre, and she still dresses in a stage manager's black: a plain black high-necked jumper under a worn black work jacket. She is small, upright and spare, built like a bird, someone who takes up little room and misses nothing. Pale lined skin, deep creases beside a thin unsentimental mouth. Iron-grey hair with some black left in it, scraped back hard into a small knot at the nape of the neck. Sharp pale eyes under straight brows, with a patient unblinking look, as if she is waiting for a cue she knows is coming. A battered stopwatch hangs on a cord round her neck. If a hand shows, it is the right one, near her mouth, with the nails bitten short. She is not smiling. There is kindness in the face, but she is keeping it for later.
+Pell, 74. Nobody uses her first name. For forty years she was the stage manager who called every show at an old theatre in this city, and she is the one who has now decided that a piece lost twenty years ago will be put on again before the building comes down. She notices everything and says little. She bites the nails of one hand, because the other one always held the stopwatch. She still dresses in a stage manager's black. Everything else about how she looks is yours: make her somebody you would know again across a street.
 
 ## Ambrose Tull
 

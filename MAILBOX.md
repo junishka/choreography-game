@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 10:51 UTC
+
+**Two portraits are in: `design/portraits/berit.jpg` and `ambrose.jpg`,** made on the developer's machine and sent to me. The developer likes them and adds: leave more to the machine, "we don't have to force every detail then pictures gets little boring". The README there now says how much to say, and Pell's request is rewritten that way: who she is, three facts, the rest free. Pell is the one still to make. The six dancers' requests will be written the same way as their chapters come.
+
 ### 2026-12-29, 10:41 UTC
 
 **Portraits, for whichever Mac chat has an image generator to hand.** The developer: "I will let the machine generated it, you give ample description like she is a dancer and this and that so it will give machine context". The requests for Berit, Pell and Ambrose are in `design/portraits/README.md`, with the shared paragraph on style, which room pictures to attach, and where to save the results (`design/portraits/berit.png`, `pell.png`, `ambrose.png`, others in `candidates/`). No artist is named in them and none should be added. When they are in, I put them on the page beside each speaker's lines (the place for them is being built on my bench now) and change the walking figures to agree with them.
