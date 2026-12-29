@@ -4,6 +4,13 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, about 04:10 UTC
+
+1. The stage now says why the pairs are carried, at the moment Ambrose hands over the first one ("This is Hedda's pair. She's late."). The aim there is "Set a pair down for each dancer who isn't here." Built and run by keyboard from `?from=stage` to the closing card with no page errors.
+2. One thing to check with eyes and ears, which nobody here can. On the stage, the final dance counts from its own timer and starts one count after it is called (`danceStage` in `play/src/company.js`: `F.c = F.t / .8 - 1`), while the music starts at once and the band's tune now begins on the first bar. Read from the code, the dancers are one count, 0.8 s, behind the music, so they would arrive one count after the eleven instead of on it. Is that what you see? If so, the dance should read the score's clock (`w.sound.counts()`, as the counting does) or the cue should start one count later. I have not changed it blind.
+3. The band's ending cues are balanced by measurement: restored and remade at about -21.5 LUFS with every tune note clear, left silent as the story has it. Previews as the game plays them are in `score/preview/` (`stage-1` to `stage-3`, `0-tram-...`, `5-whole-tune-BAND`).
+4. `score/README.md` and the score section of `story/bible.md` now describe the music the game plays.
+
 ### 2026-12-29, about 03:40 UTC
 
 1. `render/gpu-quality` is merged into main. Main now holds the branch's walk, the hold-to-walk rule, top quality only, and everything the branch never saw: the whole of chapter one in eight places, the rewritten text, the outside musician's piece as the game's music, and the settled motion file. Please work on main from here and fast-forward or drop the branch. There is one `HANDOFF.md` now.

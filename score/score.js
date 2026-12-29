@@ -421,7 +421,7 @@ function writtenBand(P, at, p, o) {
   return out;
 }
 /** The other six in the same sounds. How loud each is when it plays as written for 'piano'. */
-const TO_BAND = [null, ['clarinet', 1.25], ['bassclar', .95], ['viola', .9], ['voice', .75], ['marimba', 1.15], ['organ2', 1.2]], UNDER_BAND = { organ: ['organ', 1.1], hand: ['organ', .75], pedal: ['bassclar', 1.1] };
+const TO_BAND = [null, ['clarinet', 1.25], ['bassclar', 1.25], ['viola', 1.35], ['voice', 1.4], ['marimba', 1.75], ['organ2', 1.4]], UNDER_BAND = { organ: ['organ', 1.1], hand: ['organ', .75], pedal: ['bassclar', 1.1] };
 function toBand(v, e) {
   const to = v ? !e.inst && TO_BAND[v] : UNDER_BAND[e.seat]; if (!to) return v ? e : null;
   return { ...e, inst: `band-${to[0]}`, seat: `band-${to[0]}`, vel: e.vel * to[1], gain: 1, as: undefined };
@@ -578,8 +578,10 @@ const DEFAULT_CUES = Object.fromEntries(Object.entries(CUE_TABLE).map(([k, c]) =
 /** What the arrangements 'piano' and 'band' ask of a cue that the others do not. The room and the brightness are the ones it was chosen in. */
 const SEVEN_CUES = { 'laying-out-certain': { room: .8, bright: 1.05, tape: 0, intro: 0 }, 'laying-out-remade': { room: .8, bright: 1.05, tape: 0, intro: 0 }, 'learn-laying-out': { room: .8, bright: 1.05, tape: 0, intro: 0 }, 'tape-laying-out': { intro: 1, bright: 1.05 },
   'pulse-lost': { level: .42 }, performance: { level: .9 }, rehearsal: { level: .8 }, flood: { level: .9, enter: [268, 216, 168, 120, 84, 40, 0] } };
-/** And 'band' on top of that: the sketch opens softly for two elevens before the tune. Learning the step, there is no time for that. */
-const BAND_CUES = { 'laying-out-certain': { intro: 2, human: .3 }, 'laying-out-remade': { intro: 2, human: .3 }, 'learn-laying-out': { human: .3 } };
+/** And 'band' on top of that. The sketch opens softly for two elevens before the tune (intro: 2), but the dances on the stage are over in 27 and 19 counts, so here the tune starts at once. */
+/** How much louder a section's own cues have to be with 'band' to sit beside Laying Out: herring-certain, learn-herring and so on. */
+const BAND_LOUD = { herring: .66, holding: 1.9, ebb: 1.35, reeds: 1.3 }, sectionOf = (id) => id.replace(/^learn-|-(certain|remade)$/g, '');
+const BAND_CUES = { 'laying-out-certain': { human: .3 }, 'laying-out-remade': { human: .3 }, 'learn-laying-out': { human: .3 } };
 const FALLBACK_CUE = 'room-sparse';
 const ALIASES = { 'inward-wait': 'inward-wing', 'the-holding-certain': 'holding-certain', 'the-holding-remade': 'holding-remade' };
 
@@ -1025,6 +1027,7 @@ class Engine {
   open(l, v, x, t, tau) { glide(l.gains[v].gate.gain, x, t, tau); if (v === 0 || v === TAPE) for (const s of Object.values(l.seats[v] || {})) glide(s.gate.gain, x, t, tau); }
   startCue(id, cue, { from, now = false, eleven, tape, memory } = {}) {
     if (this.s.g && SEVEN_CUES[id]) cue = { ...cue, ...SEVEN_CUES[id], ...(this.s.band && BAND_CUES[id]) };
+    if (this.s.band && BAND_LOUD[sectionOf(id)]) cue = { ...cue, level: cue.level * BAND_LOUD[sectionOf(id)] };
     const old = this.current, t = this.ctx.currentTime + (old || !cue.people || now ? .06 : .5); // from silence, leave time for somebody to breathe in
     if (id === 'inward-wing' && this.s.tape == null) this.s.tape = 0; // the tape comes off here and stays off
     if (from == null && cue.top) from = 0;

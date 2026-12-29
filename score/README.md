@@ -1,6 +1,6 @@
 # The score for Inward
 
-Generative music for "Marking". One ES module, `score.js`, with no dependencies. The organ, piano, clarinet, viola and marimba are single recorded notes (`samples/`, sources in `CREDITS.md`). The voice, footsteps and room noises are synthesised, and so is everything else if the recordings are missing. In the fiction it is Ruth Ebeling's lost score, played by seven tired professionals on an old tape, until the tape comes off.
+Generative music for "Marking". One ES module, `score.js`, with no dependencies. The band is single notes made by the outside musician's program; the tape's piano and the cues around it are single recorded notes (`samples/`, sources in `CREDITS.md`). Footsteps and room noises are synthesised, and so is everything else if the notes are missing. In the fiction it is Ruth Ebeling's lost score, played by seven tired professionals on an old tape, until the tape comes off.
 
 Try it: `cd score && python3 -m http.server`, then open `http://localhost:8000/demo.html`. Opening the file directly will not work, because browsers refuse module imports from `file://`.
 
@@ -10,7 +10,7 @@ This table is the reference for voice numbers, instruments and counts.
 
 | Index | Id | Section, carried by | Instrument | Cycle | Phrases inside it |
 |---|---|---|---|---|---|
-| 0 | `laying-out` | Laying Out, Ambrose | Ruth's piano, with the first organ under it | 11 counts of two pulses | 5, 6 (or 7, 4). Five notes rise, then the same five and one more, with a low note under each group. |
+| 0 | `laying-out` | Laying Out, Ambrose | marimba, first organ, bass clarinet, and the tune on a clarinet (in `'piano'`, on the piano) | 11 counts of two pulses | 5, 6 (or 7, 4). A half-count figure that starts again from its low note at each group. |
 | 1 | `herring` | Herring, Casimir | clarinet | 13 pulses | 3, 3, 3, 3, 1. The thirteenth is empty. |
 | 2 | `mooring-noor` | Mooring, Noor | bass clarinet | 12 pulses | 3, 3, 3, 3 |
 | 3 | `mooring-piet` | Mooring, Piet | viola | 12 pulses | 4, 4, 4. Meets Noor's line every twelfth. |
@@ -18,7 +18,7 @@ This table is the reference for voice numbers, instruments and counts.
 | 5 | `reeds` | Reeds, Hedda | marimba | none | A pulse and no count: a shake between two neighbouring bars. |
 | 6 | `the-holding` | The Holding, Emeric | second organ | 5 pulses | 5. It turns in place and never grows, one note to a pulse. |
 
-There is no flute and no separate bass. Low notes come from the first organ's pedal and the bass clarinet, and in the Holding from the second organ's pedal. Pell's half a clarinet part is Casimir's line, and Piet's exercise books hold the viola.
+There is no flute and no separate bass. Low notes come from the bass clarinet, and in the Holding from the second organ's pedal. Pell's half a clarinet part is Casimir's line, and Piet's exercise books hold the viola.
 
 ## The clock
 
@@ -112,83 +112,76 @@ The band pushes on through the first half of a harmony and eases through the sec
 
 ## The tune and the chords
 
-Eight chords, always in this order, under everything:
+The composition of Laying Out came from the outside musician's answer in `design/gemini-music/`, and the developer chose it by ear. The other six phrases follow the same answer, cut to each section's own count.
 
-**Dm7, C6, B♭maj9, F/A, Gadd9, Am7, B♭6, C6/9**, and round again.
+Four chords, always in this order, under everything:
 
-The bass walks D, C, B♭, A, G and back up A, B♭, C. The note A fits all eight. That is why the solo's one note, and the A that ends the tune, can stay still while the ground moves.
+**Am9, Fmaj7, D6/9, G6/9**, and round again.
 
-The tune is one long line cut into seven phrases, one for each section. A phrase has eight chords. A section heard alone has only its own phrase. When all seven are back, the phrases are played end to end, and that is the only time the whole tune is heard. It takes 625 pulses (4:10), the same as the solo and the wait.
+In Laying Out they take two elevens: Am9 and Fmaj7 in the first, D6/9 and G6/9 in the second. The bass plays A2, F2, D2, G2 and is struck again wherever a group of the figure starts. The note A fits all four. That is why the solo's one note can stay still while the ground moves.
 
-**Laying Out**, on the piano. Each group of five notes is one eleven. The notes fall on counts 1, 3, 4, 6 and 8, so the tune moves for seven and holds for four.
+**The figure** of Laying Out, half a count to a note. A star is a whole count.
 
-| Eleven | Notes | Chords |
+| Division | First eleven | Second eleven |
 |---|---|---|
-| 1 | D5 E5 F5 E5 C5 | Dm7, C6 |
-| 2 | B♭4 C5 D5 C5 A4 | B♭maj9, F/A |
-| 3 | B4 C5 D5 E5 G5 | Gadd9, Am7 |
-| 4 | F5 E5 D5 C5 D5 | B♭6, C6/9 |
+| `5+6` | A3 E4 B4 C5 B4 E4 A3 E4 E4\* F3 C4 A4 C5 A4 E4 F3 C4 E4 A4 E4\* | D3 A3 F♯4 A4 F♯4 E4 D3 A3 F♯4\* G3 D4 A4 B4 A4 E4 G3 D4 G4 E4 D4\* |
+| `7+4` | A3 E4 B4 C5 B4 E4 A3 E4 B4 E4 A3 E4 C5\* F3 C4 A4 E4 F3 C4 A4\* | D3 A3 F♯4 A4 F♯4 E4 D3 A3 F♯4 A3 D3 A3 F♯4\* G3 D4 B4 E4 G3 D4 G4\* |
 
-The other six, with bars between the chords:
+In `5+6` the groups are 3, 2 and 3, 3 counts. In `7+4` they are 3, 2, 2 and 2, 2.
 
-| Section | Instrument | Notes |
-|---|---|---|
-| Herring | clarinet | A4 D5 \| E5 C5 \| D5 F5 \| E5 C5 \| D5 G5 \| E5 C5 \| D5 E5 F5 \| E5 |
-| Mooring (Noor) | bass clarinet | F4 E4 \| E4 C4 \| D4 C4 \| C4 \| D4 B3 \| C4 E4 \| F4 D4 \| E4 |
-| Mooring (Piet) | viola | A4 D5 \| C5 G4 \| A4 B♭4 \| C5 \| D5 B4 \| C5 E5 \| D5 F5 \| E5 D5 |
-| Ebb | voice | A4 \| G4 \| F4 \| G4 \| B4 \| C5 \| D5 \| E5 |
-| Reeds | marimba, shaken | D5 \| E5 \| F5 \| E5 \| D5 \| C5 \| D5 \| E5 |
-| The Holding | second organ | D5 \| C5 \| B♭4 \| A4 \| A4 \| A4 \| A4 \| A4 |
+**The tune** of Laying Out, the same in both divisions. Counts 1 and 11 are empty.
 
-Noor's and Piet's phrases fit together as a duet, which is how the `mooring-…` cues play them.
+| Eleven | On count 2 | 4 | 5 | 6 | 9 |
+|---|---|---|---|---|---|
+| 1 | E5 (2 counts) | C5 (1) | B4 (1) | E5 (3) | C5 (2) |
+| 2 | F♯5 (2) | E5 (1) | D5 (1) | E5 (3) | B4 (2) |
+
+**The other six.** One round of the section's count to a chord, four rounds to a phrase. The number after a note is its length in pulses; the bars divide the chords.
+
+| Section | Instrument | Pulses to a round | Am9 \| Fmaj7 \| D6/9 \| G6/9 |
+|---|---|---|---|
+| Herring | clarinet | 13 | C5 3, D5 3, E5 3, G5 3, rest 1 \| E5 6, D5 3, C5 3, rest 1 \| D5 3, B4 3, A4 3, E5 3, rest 1 \| D5 6, B4 3, A4 3, rest 1 |
+| Mooring (Noor) | bass clarinet | 12 | E4 3, G4 3, A4 6 \| G4 6, E4 6 \| F♯4 3, D4 3, A3 3, B3 3 \| B3 3, G4 6, B4 3 |
+| Mooring (Piet) | viola | 12 | C5 4, D5 4, E5 4 \| E5 4, C5 4, A4 4 \| D5 4, F♯5 4, E5 4 \| D5 4, E5 4, G5 4 |
+| Ebb | voice | 9 | A5 3, G5 2, rest 4 \| E5 5, rest 4 \| F♯5 3, E5 2, rest 4 \| D5 3, B4 2, rest 4 |
+| Reeds | marimba | 11 | C5 1, E5 1, G5 2, E5 1, C5 1, B4 2, C5 1, E5 2 \| E5 2, C5 1, A4 1, C5 2, E5 1, C5 1, A4 2, rest 1 \| D5 1, F♯5 1, E5 2, F♯5 1, E5 1, D5 2, B4 1, D5 2 \| E5 2, D5 1, B4 1, D5 2, E5 1, D5 1, B4 2, rest 1 |
+| The Holding | second organ | 10 | E5 5, C5 3, B4 2 \| C5 5, A4 5 \| D5 5, B4 3, A4 2 \| B4 3, G4 2, A4 5 |
+
+A section heard alone has only its own phrase. `rehearsal`, `performance` and `flood` play all seven end to end, twice, and end on one pulse of Am9: 44 + 52 + 48 + 48 + 36 + 44 + 40 = 312, twice, and 1 is 625 pulses (4:10), the same as the solo and the wait. The clarinet, the viola and the voice join the second organ in the last phrase, and its last five pulses are left to that organ alone. The second time, Noor and Piet play together and the clarinet goes along under the voice. In `flood` the phrases run from the last section to the first.
 
 ### The shape of Laying Out
 
-Twelve elevens and then round again, after one eleven of figure to walk in: four with the tune, four fuller with a second line under it, two with almost nothing, and two with the tune nearly alone. In the other sections the tune is heard for eight chords and then the figure goes on without it for eight.
+Eight elevens and then round again: two full, with the viola and the voice joining; two quieter; two full, without the voice; two soft, without the tune. The tune starts at once, because the dances on the stage last 27 and 19 counts. `intro: 2` in a cue puts two soft elevens in front, as in the sketch.
 
-### Two arrangements
+### Arrangements
 
 ```js
-createScore({ arrangement: 'piano' })   // the default: the piano leads, as in preview/a-laying-out.mp3
-createScore({ arrangement: 'organ' })   // organ, with the tune on a clarinet, as in preview/b-laying-out.mp3
+createScore({ arrangement: 'band' })    // the default: the outside musician's second sketch in its own sounds
+createScore({ arrangement: 'piano' })   // the same notes, with the recorded piano on the tune
 ```
 
-In the game this is the line `const LED_BY = 'piano'` near the top of `play/src/sound.js`. The tape is a piano in both.
+In the game this is the line `const LED_BY = 'band'` near the top of `play/src/sound.js`. The shop tape is a piano in both. `'old-piano'` and `'old-organ'` play the tune and chords from before (`TUNE` and `FIELDS` in `score.js`); nothing uses them.
 
-The material was written for this game. It has not been checked against existing music by a person or a database.
+In `'band'` the marimba has the figure, the first organ plays a chord where each group starts, the bass clarinet is under it and the clarinet has the tune. Each note was made by the sketch's own program at the length it is played. If the score needs a new note or length, run `tools/need.mjs` and then `samples/make-band.py`.
 
-## Why it does not loop
+Nobody has checked the material against existing music. The four-chord loop itself is common property.
 
-The chords and the tune come back on purpose. What goes round between them changes.
+## What comes round again
 
-- `turn`: every so many pulses, each part changes one inner note of its figure. At most three are away from home at once. The order comes from the visit and never comes round.
+The chords and the tune come back on purpose. As written, Laying Out comes round every eight elevens (70 seconds); only the players' touch and timing differ. Under the other six phrases two things change:
+
+- `turn`: every so many pulses, each part changes one inner note of its figure. The order comes from the visit.
 - `rest`: in the reading cues, each player sits out for about 20 s now and then. Whoever has the tune does not.
-
-Measured on the written notes for an hour of each cue, one visit, without the looseness of the playing. "Loops" is the longest that the music equals itself a moment earlier.
-
-| Cue | Exact repeat of the whole | Loops for at most | Longest passage heard twice |
-|---|---|---|---|
-| Laying Out (`tape-`, `-certain`, `-remade`), `pulse-lost` | none in 60 min | 4 s | 73 s |
-| `short-count` | after 4:30 | 29 s | the whole climb |
-| Herring, Mooring, Ebb, Reeds (`-certain`, `-remade`) | none in 60 min | 0 s | 32 s |
-| `mooring-together` | none in 60 min | 4 s | 54 s |
-| `ebb-hum` | none in 60 min | 140 s: one person humming the same phrase | 148 s |
-| `exercise-book` | none in 60 min | 4 s | 118 s |
-| `the-five`, Holding | none in 60 min | 7 s | 19 s |
-| `inward-wing`, `inward-solo` | none in 4:10 | 11 s | 17 s |
-| `change-1` to `change-5` | none in 60 min | 26 s | 29 s |
-| `rehearsal`, `performance`, `flood` | none in 60 min | 2 s | 3 s |
-| `room-sparse`, `room-warm`, `threshold` | none in 60 min | 22 s | 45 s |
 
 ## The eleven, both ways
 
 `score.cue('laying-out-certain', { eleven: 'both' })`, or `score.setEleven(mode)` while it plays. Three things mark the division: the chord changes, a low note falls, and the figure starts again from the bottom.
 
-- `'5+6'` (default): on 1 and 6. The figure goes up five steps, then the same five and one more.
-- `'7+4'`: on 1 and 8. The figure goes up for seven and comes down for four.
-- `'both'`: the piano stays in five and six, while soft footfalls walk seven and a low tone goes down over four.
+- `'5+6'` (default): on 1 and 6.
+- `'7+4'`: on 1 and 8.
+- `'both'`: the band stays in five and six, while soft footfalls walk seven and a low tone goes down over four.
 
-The tune is the same in all three. It moves for seven counts and then holds one note for four, so somebody who follows the tune is sure of seven and four while the ground under them turns at six. The tape is always five and six.
+The tune is the same in all three, so only the ground under it tells which division it is. The tape is always five and six.
 
 `setEleven` lasts until `setEleven(null)`.
 
@@ -233,7 +226,7 @@ A hidden tab fades out at once and stops the clock; it resumes at the same pulse
 |---|---|
 | `pulse-lost` | Laying Out with most notes missing, with the tram's wheels knocking five and six |
 | `tape-laying-out` | Upright piano on the cassette |
-| `laying-out-certain`, `-remade` | Piano and first organ, or organ and clarinet |
+| `laying-out-certain`, `-remade` | Laying Out by the band. Remade: the figure stops after seven, and a chord is held for the last four |
 | `short-count` | One key: one note, rest, two notes, rest |
 | `shoal` | Casimir's version: clarinet squared to twelve, a kick drum, played by a machine |
 | `herring-certain`, `-remade` | Clarinet and one recovered voice |
@@ -263,12 +256,12 @@ To add one: `score.defineCue('kitchen', { like: 'room-sparse', voices: 3, order:
 
 ## Recordings
 
-In `samples/`, as MP3 inside two scripts so that they load from a page opened as a file:
+In `samples/`, as MP3 inside scripts so that they load from a page opened as a file:
 
-- `chapter1.js` (5.2 MB, 3.9 MB of it sound): piano, first organ, pedal, clarinet, viola. The game has this one.
-- `company.js` (0.7 MB): second organ and marimba. Add it when the later sections go in: `score.loadRecordings(COMPANY)`.
+- `chapter1.js` (5.5 MB): recorded piano, first organ, pedal, clarinet, viola and marimba. It also loads `band.js` (1.5 MB), the sketch's own notes and room. The game has this one.
+- `company.js` (0.5 MB): recorded second organ. It also loads `band-company.js` (2.2 MB), the band's notes for the other six sections. Add it when the later sections go in: `score.loadRecordings(COMPANY)`.
 
-The bass clarinet uses the clarinet's notes played lower. A recording may also be `{ data, cents }`, where `cents` says how far out of tune it is, and a list under one pitch goes from soft to loud.
+In `'piano'` the bass clarinet uses the clarinet's notes played lower. A recording may also be `{ data, cents }`, where `cents` says how far out of tune it is, and a list under one pitch goes from soft to loud.
 
 ### Still to record
 
@@ -295,40 +288,16 @@ Record as WAV, 44.1 or 48 kHz, mono, close, in a quiet room. Leave breath and cr
 
 ## Previews
 
-In `preview/`. Listen to these three first. They are the same 45 seconds, matched in loudness:
+In `preview/`, as the game plays them. BAND is the default, PIANO the other arrangement.
 
-- `a-laying-out.mp3`: led by the piano. This is the one in the game.
-- `b-laying-out.mp3`: organ, with the tune on a clarinet and a viola joining under it.
-- `old-laying-out.mp3`: what was there before.
+- `0-tram-pulse-lost-BAND`: the tram.
+- `1-shop-tape-ruths-piano-both`: the cassette in the shop.
+- `2-learning-it-BAND`, `-PIANO`: the first count, from unsure to sure. The chords move to five and six at 0:52 or soon after.
+- `3-wrong-count-BAND`, `-PIANO`: five and six, then seven and four.
+- `stage-1-restored-BAND`, `stage-2-remade-BAND`: the dances on the stage. If Laying Out is left, the stage has no music.
+- `stage-3-her-hands-short-count`: the last thing heard in chapter one.
+- `5-whole-tune-BAND`: all seven phrases, 4:10.
 
-Then:
+Kept from earlier rounds and no longer what the game plays: `g-laying-out-piano` and `g-laying-out` (the trials the choice was made from), `c-`, `a-`, `b-` and `old-laying-out`, and the numbered files without BAND or PIANO. The trials come from `pieces.js`, which is not in the game.
 
-1. `1-shop-tape`: the cassette in the shop.
-2. `2-learning-it`: the first count, from unsure to sure. The tune comes together. The chords move to five and six at the first eleven after 45 s.
-3. `3-laying-out-changed`: Ambrose's changed version.
-4. `4-mooring-two-together`: Noor's and Piet's phrases as a duet.
-5. `5-whole-tune-all-seven`: all seven phrases end to end, 4:10.
-6. `6-reading`: `room-warm` in chapter 1, one voice.
-7. `7-inward-from-the-wings`: the wait, 4:10.
-
-### Not in the game: `pieces.js`
-
-Four written-out trials, played on the same recorded notes by a separate file. `score.js` and the cues are unchanged by them.
-
-- `c-laying-out.mp3`: the present tune and chords, piano in the lead, with the half-count played. The low note is struck again for each group: 3+2 | 3+3 in five and six, 3+2+2 | 2+2 in seven and four. One eleven of figure alone, the four elevens of the tune over five and six, the first and last elevens again over seven and four (from 0:44), then the home chord.
-- `g-laying-out.mp3`: the outside musician's revised tables (`design/gemini-music/answer.md`), note for note. The tune is on the clarinet. Seven and four from 0:35.
-- `g-laying-out-piano.mp3`: the same with the piano on the tune.
-- `c-whole-tune.mp3`: seven phrases of four chords instead of eight, each still in its section's own count, all made from the first three notes of Laying Out and the fall after them. The piano leaves after its phrase and comes back in Reeds. Everybody plays in the Holding, whose last five is empty, and then the piano finishes Laying Out alone.
-
-| Phrase | Pulses | Notes |
-|---|---|---|
-| Laying Out, first half | 44 | D5 E5 F5 E5 C5 \| B♭4 C5 D5 C5 A4 |
-| Herring | 52 | D5 E5 G5 \| E5 C5 \| D5 E5 F5 \| E5 |
-| Mooring (Noor) | 48 | F4 G4 A4 \| G4 E4 \| D4 E4 F4 \| A4 |
-| Mooring (Piet) | 48 | B4 C5 D5 \| E5 C5 \| D5 E5 F5 \| G5 |
-| Ebb (voice, then clarinet) | 36 | A5, G5 F5 \| G5, E5 C5 \| F5, E5 D5 \| C5, D5 E5 |
-| Reeds | 44 | D5 E5 G5 \| E5 D5 C5 \| D5 E5 F5 \| G5 E5 |
-| The Holding | 40 | D5 E5 F5 \| E5 G5 \| F5 D5 \| C5, then nothing for five |
-| Laying Out, second half | 44 | B4 C5 D5 E5 G5 \| F5 E5 D5 C5 D5 |
-
-The six middle phrases are 268 pulses. 44 + 268 + 44 + 268 + 1 = 625, so the long cue can play the six twice and end on a single pulse. The preview plays the first 357. The second time round the six would fall on the other four chords, and those versions are not written.
+To make them again, and to measure them, see `HANDOFF.md`.
