@@ -7,15 +7,16 @@ export const HOW = {
   door: 'Press space when you reach the door to open it.',
   touch: 'Walk up to a thing and press space.',
   answer: 'Press the number beside a line, or click it. No answer is wrong.',
-  ways: 'Press a number, or walk there yourself. Any of these will work.',
-  one: 'Press 1 to do it, or walk there and hold space.',
+  ways: 'Walk to any one of these and press space. Any of them will work.',
+  one: 'Walk there, and hold space.',
   watch: 'There is nothing to press. Watch.',
   hold: 'Keep space held down here until it is done.',
   turn: 'That is one. To see its back, click the picture, or hold space.',
   put: 'Press space to put down what you are carrying.',
-  decide: 'Press space beside a choice to hear what it would mean. To decide, hold space, or the mouse on its line, until the line fills.',
+  decide: 'Walk to a choice and press space to hear what it would mean. To decide, hold space there, or the mouse on its line, until the line fills.',
   mark: 'Press M if you would rather skip the counting.',
-  back: 'Ambrose is waiting to walk with you: press space to go back to your place.', // the one line that comes back as often as it is needed
+  back: 'Walk to the tape on the floor. That is your place to begin from.', // these two come back as often as they are needed. Nothing walks her there
+  beside: 'Walk up to Ambrose and stop just to the right of him.',
   'tram-hands': { good: 2, hold: 'Hold space while your fingers walk, and let go while the last number is red: first five, then six.', press: 'Press space to start your fingers walking, and again while the last number is red: first five, then six.' },
   'laying-out-places': 'Walk to the cross where a dancer stood, and hold space until they are there.',
   // the four she walks, one after another. Each needs to say where that dancer stood

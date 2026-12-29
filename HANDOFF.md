@@ -26,12 +26,23 @@ node build.mjs
 open dist/index.html
 ```
 
-The build replaces `play/dist` only if it succeeds. Useful addresses, all listed in `play/README.md`: `?from=training`, `tram`, `street`, `shop`, `steps`, `decision`, `weighhouse`, `stage` start at one place; `?test=shop` starts at the street and never saves; `?figure=plain` draws the flat figure; `?quality=` picks the figure's level.
+On the developer's Mac `play/node_modules` was not installed and nothing was to be downloaded. There, copy `play src score story motion build.py` into a scratch folder (leave out `play/dist`); beside `play/build.mjs` in it, write a copy in which `from 'esbuild'` is replaced by the full path of an esbuild already on the machine (`/Users/jun/chesscrossing/node_modules/esbuild/lib/main.js`); run that copy with `node` from the scratch `play/`; copy the scratch `play/dist/` back over this one.
+
+The other pages are built too: `python3 build.py motion/motion.json index.html`, the same with `cg.html --cg`, and `node build.mjs` in `shell/` for `shell/dist/dance.html`.
+
+In the page, `window.MARKING` gives `world` (her body is `world.b`, Ambrose is `world.amb`, the running count is `world.bout`), `tale`, `line`, `choices` and `gate`.
+
+The build replaces `play/dist` only if it succeeds. Useful addresses, all listed in `play/README.md`: `?from=training`, `tram`, `street`, `shop`, `steps`, `decision`, `weighhouse`, `stage` start at one place; `?test=shop` starts at the street and never saves; `?figure=plain` draws the flat figure; `?quality=` picks the figure's level in the dance page (`index.html`), not in the game.
 
 Commit `d674546` is the last build of the shop slice alone. Main now holds the whole chapter; no person has played it yet.
 
 ## Rules that hold
 
+- The branch `render/gpu-quality` is merged. Main holds everything, and work goes on there.
+- Top quality only: no automatic quality choice by the game, no frame-rate watchdog, no fallback to a lower level. `?figure=plain` by address is for testing.
+- She moves only while the player holds a direction key. Nothing may walk her anywhere. The exceptions are in `play/README.md` under "Hands".
+- Do not download footage, models or programs without asking the developer. The build's one dependency, esbuild, is the exception where npm works.
+- `play/dist/`, `index.html`, `cg.html` and `shell/dist/dance.html` are built, never edited or merged by hand. Rebuild them after any change to `play/src/`, `src/`, `score/`, `story/` or `motion/`.
 - The repository stays private. The dancing comes from broadcast footage and must be replaced by the developer's own filming before anything is public.
 - No real artist, choreographer or composer is named or imitated, in the game or in any file. The music must be original.
 - Text follows the section "Plain telling" in `story/bible.md`. The player can always answer where am I, who is this, what am I trying to do. No line exists only to inform.
@@ -47,7 +58,7 @@ Commit `d674546` is the last build of the shop slice alone. Main now holds the w
 | Rooms | Done | All eight places of chapter one, from the developer's pictures. `play/src/rooms.js`, `play/src/shop-gen.js`, `tools/sets/`. |
 | Figure and motion | Done | Quality levels merged. Motion is the second tracking pass with `tools/motion/gemx/settle.py`. |
 | Handling | Done | `play/src/handling.js`. Hard actions are hidden behind a held picture. |
-| Flow of the whole chapter | Plays whole, not played by a person | Training room to a closing card with "Begin again". One scripted keyboard run on the restore ending took 17 and a half minutes with no page errors, on the flat figure. Leave and remake ran clean from `?from=stage`. `play/HANDOFF.md` |
+| Flow of the whole chapter | Plays whole, not played by a person | Training room to a closing card with "Begin again". One scripted keyboard run on the restore ending took 16 minutes with no page errors, on foot, on the flat figure. Leave and remake ran clean from `?from=stage`. `play/HANDOFF.md` |
 | Text | Done, unread by a person | All of chapter one is rewritten to the rules, about 2,500 words of story on a typical path. The ink compiles and 1,500 random walks reach the end. A transcript of one path is `story/check/transcript.txt`. `story/HANDOFF.md` |
 | Music | In the game, unheard | See below and `score/HANDOFF.md` |
 
@@ -58,6 +69,15 @@ If one of those three notes is missing, the agent ran out of time before writing
 The developer listened and chose the outside musician's piece for Laying Out (`design/gemini-music/answer.md`, parts 2 and 3). They lean to the sound of its second sketch (`design/gemini-music/sketch/laying-out-sketch-v2.mp3`) over the same notes on piano (`score/preview/g-laying-out-piano.mp3`), with some doubt. Done so far: the sketch's own sound is the game's default (`'band'` on line 5 of `play/src/sound.js`; `'piano'` gives the same notes with the piano on the tune), and the old tape in the shop stays a piano. `play/dist` is built with it and replayed through the shop without page errors. Nobody has listened to it in the game. Previews as the game plays them are in `score/preview/`, ending in BAND or PIANO. Still to do: `score/README.md` and two sentences in `story/bible.md` describe the old chords; the six other sections are written but unbalanced and never rendered with the band. The count stays as it is: 150 pulses a minute, a count is 0.8 s, Laying Out is eleven counts.
 
 Each of the other six sections has its own count (13, 12, 12, 9, a pulse with no count, 5) and the whole is 625 pulses. The outside answer writes all seven phrases in elevens, so they have to be refitted, not copied.
+
+## The branch's two checks
+
+Both were done on main with the merge, by script, on the flat figure.
+
+- **A count waits at its tape.** In the shop and on the steps she stays where she is. Space away from the tape starts nothing. Walked to the tape and let go, she settles on it, and holding space begins the count.
+- **The lean waits beside Ambrose.** Walked away from him, space and Down do nothing. Within about 70 cm of her place, `settle()` takes the last half step and turns her. In the story she is already beside him when it begins, because the held picture in which the coat goes down leaves her there.
+- **The chapter on foot.** Every place was reached with the arrow keys. On the steps the lamp and Ambrose stood 9 cm apart, so one could hardly be chosen; `apart()` in `play/src/world.js` now picks them half a metre apart. Number keys, Tab and clicks move her nowhere.
+- One exception to top quality is left in `src/figure.js` (`BASE`): a browser with no graphics chip behind it starts at `standard`. Both sides had it. A real graphics chip always gets the top level.
 
 ## To do, in order
 

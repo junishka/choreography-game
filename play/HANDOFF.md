@@ -4,7 +4,7 @@
 Chapter one, from the hospital training room to the closing card on the stage. Open `dist/index.html`.
 
 - Start part way: `?from=` `training`, `tram`, `street`, `patten`, `shop`, `steps`, `decision`, `weighhouse` or `stage`. Add `&as=restore`, `leave` or `remake` to the last two. Nothing is saved over.
-- `?test=shop` starts in the street. `?figure=plain` is the flat figure. `?figure=drawn` stops the game from dropping to the flat figure on a slow machine.
+- `?test=shop` starts in the street. `?figure=plain` is the flat figure. The game never drops to it because it is slow.
 
 ## Build
 `cd play && npm install` (once), then `node build.mjs`. If it fails, the old `dist` stays.
@@ -44,7 +44,10 @@ In order: address, folder for pictures (ending in `/`, or `-` for none), choices
 
 ## Last run
 
-Whole chapter from the plain address, restore, flat figure, 230 ms of reading per word:
+Whole chapter from the plain address, restore, flat figure, arrow keys and space, 230 ms of reading per word, after the merge of `render/gpu-quality`:
 
-    1056s end {"set":"weighhouse-stage","x":1.77,"z":1.44,"near":null,"line":null,"ch":[],"bout":null,"fin":null,"over":true} words 2547
+    957s end, closing card, 2535 words
+    walked by itself []
     errors []
+
+`walked by itself` lists every time she went further than 0.85 m with no direction key held, outside a count, a watched dance or a held picture. It should stay empty.

@@ -15,12 +15,11 @@ No server is needed, and nothing is fetched at run time.
 | `?test=shop` | from the street on, always from there, never saved. Esc shows what the player did unasked |
 | `?from=name` | starts at one place, with what the player would have by then, and saves nothing over: `training`, `tram`, `street`, `patten`, `shop`, `steps`, `decision`, `weighhouse`, `stage`. For the last two add `&as=restore`, `leave` or `remake` |
 | `?test=list` | the same text as a list of choices, nothing to walk (risk test 2) |
-| `&figure=plain` | the flat stand-in figure, for machines without WebGL2 |
-| `&figure=drawn` | never fall back to the coarser or flat figure when frames are slow |
+| `&figure=plain` | the flat stand-in figure, for quick tests. A machine that cannot draw the figure (no WebGL2, or the renderer fails) gets it too. The game does not watch its own speed: slow frames never make the drawn figure coarser or flat |
 
 ## Hands
 
-Arrows or A and D go, Shift or a double click runs, a click goes to a place. Space touches; keeping it turns a thing over, or does what has to be held. In a dance, hold and let go. Down kept for half a second kneels, longer sits; tapped, Up and Down change depth. Tab walks to the next thing. M marks it, C is Pell's card, N hides or shows the count, L looks at something optional nearby, a number key takes the choice beside it, Esc stops.
+Arrows or A and D go, and Shift runs. She goes only while a direction is held: nothing walks her anywhere, not a click, a number key, Tab, or the start of a dance. The exceptions are the last half step that stands her squarely at a thing she has just been told to touch, at the tape of a count or beside Ambrose for the lean, and what is watched and not played: the steps inside a dance, and a passage from one place to the next, where the picture holds and she is there. A held picture may also hide an action, and then she is where that action leaves her: beside the thing she lay down by, on her feet by her seat on the tram, and on the steps beside Ambrose once his coat, or the pad, is down, when his pair is set, when they sit, and wrist to wrist. Space touches; keeping it turns a thing over, or does what has to be held. In a dance, hold and let go. Down kept for half a second kneels, longer sits; tapped, Up and Down change depth. A click goes on with the text, and presses the thing she is standing at. M marks it, C is Pell's card, N hides or shows the count, L looks at something optional nearby, a number key takes an answer that has no place in the room, Esc stops.
 
 ## The counting rule
 
@@ -64,8 +63,8 @@ These six are a matter of a name. The other handling takes in `../story/dance-li
 - **The aim**, at the top of the book, always. `# aim: text` on a line sets it, `# aim: none` clears it. `# until: text` is the aim while a line waits for her to walk somewhere. Where the player is free to choose, the ink function `aim_now()` may say it from the state ("Look at two more things in the shop.").
 - **The slip**, at the top of the picture: one sentence for each kind of thing done with the hands, the first time only. The words are in `src/how.js`, and `howTo()` in `main.js` says when.
 - **The numbers**, on the same slip during a count. A number is lit for exactly as long as letting go would be judged as that number. Under them is how the last round went. N hides them.
-- **Everything that can be chosen now** is at the foot of the page, near or far. A far one is dimmer and has a number key; taking it walks her there.
-- **A decision** is held for 1.8 s and fills its line as it goes. Letting go early only tries it. A number key walks her there and tries it, and never decides.
+- **Everything that can be chosen now** is at the foot of the page, near or far. A far one is dimmer and says "arrow keys": she has to be walked there. Only an answer that has no place in the room has a number key.
+- **A decision** is held for 1.8 s and fills its line as it goes. Letting go early only tries it. It can only be held once she stands there.
 - **Too early**: the shop door, or a thing touched while Ambrose is waiting, makes him say what is still to do. That is `bark_tull_shop("shop-door" or "thing", "early")`, by `c01_stage`.
 
 - **Speech** is lettered beside whoever says it, and the page keeps the record (`letter()` and `placeStrip()` in `main.js`). Narration stays on the page.
@@ -93,9 +92,9 @@ The chapter starts where the ink does, at `training_room`. `?test=shop` and `?fr
 
 A wrong cross lets her halfway down and no further. Whoever it is shows faintly in the right place for a moment, and the first time for each person there is a bark: `off1` for Hedda, `off2` for Casimir, `off3` for Noor and Piet. Coming near the right cross makes them flicker before anything is pressed. Nothing can be failed. M fills all six. It writes `sure_laying_out`, 0.9 at most.
 
-**Asking a part of herself, on the tram.** Left and right move her attention from knee to back to chest to hands, and her own hand goes there; hold space asks. A number key asks directly. The line for it is `part` in `how.js`.
+**Asking a part of herself, on the tram.** Left and right move her attention from knee to back to chest to hands, and her own hand goes there; hold space asks. The line for it is `part` in `how.js`.
 
-**The eighth pair.** `# hold: eighth-pair` puts it in her hands (not shown). A choice at `tape-cross-home` or `tape-cross-wing` with `# do: carry` walks her to that side of the cross and she sets it down, toes that way. At `ambrose` the picture holds and it is done; it is drawn end on, so that nobody can tell.
+**The eighth pair.** `# hold: eighth-pair` puts it in her hands (not shown). A choice at `tape-cross-home` or `tape-cross-wing` with `# do: carry` is made by walking to that side of the cross: she sets it down there, toes that way. Until then it can't be put down anywhere else. At `ambrose` the picture holds and it is done; it is drawn end on, so that nobody can tell.
 
 **The dance on the stage.** `# dance: laying-out-restored`, `-left` or `-remade`, in the scene `weighhouse-stage`, plays `startFinale()`: 22, 17 and 16 seconds. The page waits for it; M ends it. `# dance: inward-marked` starts her hands and nothing else.
 
