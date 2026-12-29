@@ -138,10 +138,10 @@ export const Company = {
       else { const row = ['emeric', 'sunniva', 'hedda', 'ambrose', 'berit', 'noor', 'piet', 'casimir'], gap = .66, x0 = this.rowMid - gap * 3.5; F.row = row; row.forEach((n, i) => { const x = x0 + i * gap, b = n === 'berit' ? this.b : n === 'ambrose' ? this.amb : this.company[n].b; b.place(x, this.set.z[0] - (i % 2 ? .0 : .05), 0); b.face = .75; b.want.kneel = 0; }); } }, .5); },
   danceStage(dt) { const F = this.finale, real = dt; if (F.t >= F.len) F.over = 1; /* skipped with M (skip() in main.js puts it at its end), or done */ const its = { restore: 'laying-out-certain', remake: 'laying-out-remade' }[F.kind], m = F.over || !its ? null : this.sound.place(), shut = !m && !F.over && !!its && F.mine == null && this.sound.now().id === its; F.T = (F.T || 0) + dt;
     /* The dance keeps to its music's count (measured without this: its feet 0.63 to 1.23 of a count behind the music). Its music is the cue its line asks for with it, by name:
-       the leave ending has none, and the placing's music goes on under it, which is not followed. Nor is anything once the dance is skipped or over.
+       the leave ending has none (its line takes the placing's music off), so there is nothing to follow. Nor is anything once the dance is skipped or over.
        Until its music's first note they stand ready, and begin with it (if that takes ten seconds, something is wrong and the dance goes alone). After that the dance's clock
-       is moved to the music's, by no more than half its own speed: a pause, after which the music is up to three and a half counts on (it plays its five out, and what was
-       already scheduled), is caught up and nothing jumps. More than four and a half counts apart, the dance's own clock runs: a jump would leave walks unwalked and pairs unset.
+       is moved to the music's, by no more than half its own speed: sound the browser stopped for a while, or another tab looked at, after which the music is
+       half a count on or some counts behind, is caught up and nothing jumps (a pause needs none of this: the music's count stands still with the page). More than four and a half counts apart, the dance's own clock runs: a jump would leave walks unwalked and pairs unset.
        shut: its music is asked for and is not there at all. That is a game opened again in the dance, which plays no sound until a key is pressed or the page is clicked:
        they stand ready for that, ten seconds at most, and then begin with the music's first note like any other time. (Played without this: the dance ran in silence, and
        the music began at the first key, four and a half counts behind it to the end.) If nothing is pressed in the ten seconds the dance goes alone, and music that
