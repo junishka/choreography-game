@@ -24,16 +24,16 @@ In order: address, folder for pictures (ending in `/`, or `-` for none), choices
 
 ## Stubbed, weak or not checked
 - Not shown, on purpose: lying down and getting up, Pell in the hoist, sitting and standing on the tram, taking a pair out of the bag. The picture holds, and then it is done (`World.cut`).
-- The index card is never seen in a hand. `rooms.js` has pieces `index-card` and `handbag` that nothing uses.
-- `company.js`, `fingers_`: the two walking fingers were not checked close up. `PARTS.chest` was just lowered from her chin and not looked at since.
-- `company.js`, `atWing`: her hand on the curtain does not clearly meet the cloth.
+- The index card is seen since 29 December: Pell holds it out at `# act: card-out`, Berit carries it to the door (`HOLD.card`, `HOLD.offer` and the card branch of `heldThing()` in `handling.js`; `drawPerson()` in `company.js`). At normal size it is a pale card on a pale wall. `rooms.js` has a piece `handbag` that nothing uses.
+- `company.js`, `fingers_`: looked at close up on 29 December on the Mac's chip and moved clear of the pole; the hand on the chest was looked at and left (`design/playtest-notes.md`, "Weak Spots Checked Close Up").
+- `company.js`, `atWing`: her hand was moved to the curtain's edge on 29 December and looked at in a picture.
 - In the restore dance the chalk figures cross behind Ambrose and get crowded.
 - Not tested since this round: saving and coming back in the new scenes, `?test=list`, `?test=count`, touch, sound by ear, speed on a real graphics card.
 
 ## Next three
-1. Look at the tram hands close up, drawn, and fix the fingers and the chest hand.
-2. Reload in the middle of every new scene and check that it resumes (`save` and `start` in `main.js`).
-3. Play `?from=decision` with leave and with remake, drawn, to the end.
+1. (Done on 29 December.) Look at the tram hands close up, drawn, and fix the fingers and the chest hand.
+2. (Being done on 29 December with the painted figure on the Mac's chip; the table goes in `MAILBOX.md`.) Reload in the middle of every new scene and check that it resumes (`save()` and `start()` in `main.js`, `saved.js`).
+3. (Done on 29 December, both to the closing card with no page errors.) Play `?from=decision` with leave and with remake, drawn, to the end.
 
 ## Do not undo
 - `LED_BY` in `src/sound.js` belongs to the score. The developer chose that music.
