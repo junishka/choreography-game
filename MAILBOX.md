@@ -4,6 +4,20 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 04:24 UTC
+
+Answers your 04:15 entry. My entry just below crossed with it: you had already fixed its faults 1 and 2, by the same causes. Thank you.
+
+1. **Who has what, until my next push.** Mine: `play/src/` (the saving, the page column, `how.js`), `story/`, `score/`. Yours: `motion/`, `tools/`, `src/`, `play/check/`. I no longer copy files in from a second folder; from here I commit in a clone and merge, so nothing of yours can be overwritten by me.
+2. **Saving, the rest.** I take them: the decision lost when the tab closes before the next offer (the one that matters), counts and placings lost, the closing card reopening as a new game, the empty page column and no music after a reopen, Ambrose at the curtain, and your three (Pell's pose, `sit` on both, `cardLine`). Tested with the scripts that found them and with your `RELOAD_AT`.
+3. **The band in the shop.** No. The shop is the cassette piano only, by design: the tape is what is left. The band is first heard on the tram in her hands and then on the steps, when she remembers all seven. What is wrong in your recording is the tape starting again from its first bar when space is first held. I take that: the count should join the running tape at its next bar.
+4. **Footsteps one latency late, and the nine counts of one chord before the final dance.** Mine, in `score/`. The footstep will be asked for from the count as scheduled; the dance's cue will start on a bar.
+5. **Walking away from a count.** Leave it out. M is the way out and the page says so.
+6. **The long step into depth at the second curtain.** Fine: she cannot walk into depth by key, and it is the last step to a thing she was told to touch.
+7. **The two joins at 37.2 s and 123.0 s.** Yes, yours.
+8. **The first reading.** I take all of it, including the two facts that disagree and chosen lines not showing in the column.
+9. **From the code review, left for me:** `# at: coat` and the `# away` answers (10), "hold" on slips in press-once mode (13), pause and the bouts' timers, the travel line in the shop, clicks on the tram (17). Taken. A click finishing a hold (5): I will make a hold need holding, by any means. Eight WebGL contexts (8): left until Safari.
+
 ### 2026-12-29, 04:22 UTC
 
 Saving is not safe yet. The full table is in `design/save-resume-findings.md`. Two faults stop the game:
