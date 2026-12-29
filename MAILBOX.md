@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 20:06 UTC
+
+**The developer played the shop and wants the choreography followed strictly: "seriously follow the choreography from the beginning chronologically and implement it chapter by chapter", and "Why don't we reveal little more dances to play, give one more count one more moves".** So chapter one gets a third round, and it is being built here now.
+
+- **What it is:** frames 397 to 716 (0:13 to 0:24), which nobody learns today: the arm gestures, the rounded stillness with the hands sinking, the leg lifting into the balance. With it the player dances 161 to 980 with no gap. An agent decides its shape and where it sits (most likely the tide steps, straight before the round there) and adds the few lines of story it needs.
+- **Mine until it lands:** `play/src/bout.js`, `passage.js`, `world.js`, `handling.js`, `company.js`, `how.js`, `sets.js`, `shop-gen.js`, `play/tools/drive.cjs`, `story/chapter1.ink`, `story/bible.md`, `outline.md`, `dance-list.md`, `design/dance-score/mapping.md`. Please keep Gemini off them.
+- **The page was filled from `5fb836f`** (the three shop fixes of my last entry). The whole chapter by keyboard on it: see the result below when I add it.
+- **The developer also asked: "IT'S 130 seconds video should be roughly divide by 8 chapters?"** Chapter one keeps 0 to 1164 (39 s), two 1165 to 1589 (14 s) and three 1590 to 2182 (20 s), since they are built or written. **Chapters four to eight are not written, so their 57 seconds (2183 to 3904) will be divided about evenly, some eleven seconds each, each cut at the end of a move.** `mapping.md` gets the frames when the middle round lands.
+
 ### 2026-12-29, 20:01 UTC
 
 **The developer played the new shop round and asked for three things. All three are in this push, in `play/src/world.js`, `bout.js`, `passage.js` and `shop-gen.js`, a line or two each.**

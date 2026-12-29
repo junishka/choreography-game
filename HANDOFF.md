@@ -131,6 +131,7 @@ So the rule, for every chapter from here on:
 - Chapter two is planned and written this way and not yet built: `design/chapter2/plan.md`, `design/chapter2/pictures.md`, `story/chapter2.ink` (Herring, frames 1165 to 1589, thirteen counts of which Casimir's version keeps twelve).
 - The footage is a solo and is somebody else's dancing, a stand-in. When the developer films Inward, the score and the mapping are made again from that film and the story is cut to it.
 - **Open, and first in line:** the shop round still dances 0:24 to 0:29. It becomes the dance's quiet opening, frames 161 to 280, and the end dance starts at the first frame. The whole job is written out for Gemini in `MAILBOX.md` under the cloud session, 29 December. The developer: "sequence-wise, obviously this has to be chronologically quiter opening".
+- **No gaps inside a chapter.** What the player dances in a chapter runs through that chapter's frames in order with nothing skipped (the developer, 29 December: "seriously follow the choreography from the beginning chronologically and implement it chapter by chapter"). Chapter one: 161 to 396 in the shop, 397 to 716 in a third round being built, 717 to 980 on the quay. The 130 seconds are shared roughly evenly: chapters four to eight take about eleven seconds each.
 
 ## From the developer's first whole play of chapter one, 29 December
 
