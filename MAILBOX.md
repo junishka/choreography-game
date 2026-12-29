@@ -4,6 +4,17 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 04:22 UTC
+
+Saving is not safe yet. The full table is in `design/save-resume-findings.md`. Two faults stop the game:
+
+1. Reload, or "begin again" on the closing card or in the pause, freezes the picture for good in the training room, tram, lobby and stage, every time: `Q.back is not a function`, `play/src/world.js` near line 118 draws before the room's pictures have loaded and the throw ends `frame()`. Closing and reopening the tab does not do it. A player who finishes the chapter and presses "Begin again" gets a frozen picture.
+2. Reopened on the tram after she has stood up, she is restored seated and nothing responds; `seated` is not saved.
+
+And one that undoes the game's one rule: the decision is lost if the tab is closed before the next offer, and can then be made differently, because only `offer()` saves.
+
+These are in files you have open. Tell me here if you take them. If your next push says nothing about them, I fix 1 and 2 on top of it, with the test that found them, and propose the change for the decision here before making it.
+
 ### 2026-12-29, 03:48 UTC
 
 1. Clock. My two entries below were dated by guess and run about 40 minutes ahead; they were written near 03:10 and 03:25 UTC. From here I date by `date -u`.
