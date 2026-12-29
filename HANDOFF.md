@@ -105,3 +105,18 @@ Checked by reading all of `story/chapter1.ink`, `play/src/main.js`, `play/src/ho
 - Update `# away` display in `play/src/main.js:68, 119` so `story/chapter1.ink:404` shows `← →` instead of key `2` and does not trigger `HOW.answer`.
 - Update the two stale sentences in `play/README.md:65-66` that still describe number keys walking her to far choices.
 - Note for the shop-speed session: `World.boutMove()` (`play/src/world.js:76`) returns early before `this.onTape = d < .45` when `kx` is nonzero; `play/src/main.js` now guards against that, and `world.js` can also clear `this.onTape = false` in that branch once convenient.
+
+## Checked again, 29 December, 04:20 (Claude, after the quota came back)
+
+Antigravity's five changed lines in `play/src/main.js` were read one by one: they add no walking, and only tighten when a dance may begin. Then the built game was played from the street to the end in a headless Chrome with real key presses, at the top figure quality, by `play/check/walk-test.mjs` (new). The run took 210 seconds, reached the end, and the page reported no errors or warnings.
+
+- **Count, in the shop and on the steps:** she stays where she is when it begins (3.65 m and 13.43 m, tapes at 1.5 m and 12 m). The hint is "go to the tape" and the slip says to walk there. A tap and a held space away from the tape start nothing and move her nowhere. Walked onto the tape she settles 2 cm from it, the hint becomes "hold", and holding space starts the count. Space pressed while walking away, more than a metre off, starts nothing and does not put her back.
+- **Lean, on the steps:** the picture cuts and she is already beside him when it begins, so nothing has to be walked. Walked 3 m away, the hint is "go to him", and space and Down do nothing. Walked back, she takes the last 2 to 5 cm, turns to face him, and holding space lowers them both in five seconds. Walking away while holding stops it.
+- **Moving with no direction held, over the whole run:** the longest walk of her own was 21 cm, the last half step to a thing. The rest is the counted steps of a dance while space is held, a count going back to its tape, and three cuts in the picture that put her beside Ambrose (1.7 m and 2.0 m on the steps, 35 cm after the count).
+- **Number keys** were needed twice, for "Ask him to show you." and "It was my knee.", which have no place in the room. That is as `play/README.md` describes.
+- On the steps the lamp and Ambrose are 5 cm apart, so which one space takes depends on which side of them she stands. The key shown beside each line was right every time.
+
+Two stale sentences in `play/README.md` (a number key walking her to a far choice) are corrected.
+
+`main` has five newer commits (the whole chapter, four new rooms, a new opening). They are not merged: 11 files conflict, and `main` still has every automatic walk, so the change has to be made again on its newer `play/src/main.js`.
+
