@@ -25,7 +25,7 @@ Playtest of chapter one (`play/dist/index.html`, drawn figure, top quality) on m
 
 ## Unfixed Faults (ordered by impact on a first player)
 
-### 1. Index card is never seen
+### 1. (Fixed on 29 December, commit `27c22df`: Pell holds it out, Berit takes it and carries it to the door.) Index card is never seen
 - **Where**: `training-room` — plain address (`play/dist/index.html`) or `?from=training`
 - **What was done**: Played through `training-room` until Pell says `"She holds out a card."`, selected `"Take the card."` (`at: index-card`), and stepped through the following line tagged `# hold: index-card`.
 - **What happened**: Pell's hands stay empty when offering the card, Berit's hands stay empty after taking it, and `# hold: index-card` is ignored by `play/src/main.js`. Although `box/index-card` (and `box/handbag`) exist in `play/art/art.json`, nothing renders the card during play unless the player already knows the undocumented `C` key overlay.
@@ -53,7 +53,7 @@ Playtest of chapter one (`play/dist/index.html`, drawn figure, top quality) on m
 - **How bad**: High for tablet/phone players; no impact on desktop keyboard/mouse players.
 - **Pictures & logs**: `touch/01-tablet-training-start.jpg` through `touch/08-phone-tram.jpg`, `touch.log`.
 
-### 4. Long body-voice strips on the canvas do not wrap, overlapping faces and clipping at the edge
+### 4. (Fixed since on main: the strips wrap.) Long body-voice strips on the canvas do not wrap, overlapping faces and clipping at the edge
 - **Where**: `training-room`, `tide-steps` — plain address or `?from=steps`
 - **What was done**: Played `training-room` (1024×768) and `tide-steps` (1440×860) where body voices render on-canvas via `w.say()`.
 - **What happened**: `w.say()` draws a single unwrapped line. On `tide-steps`, `BREATH: and five and five and five, and it wasn't ten minutes, was it` spans across both figures to the canvas edge; in `training-room` at 1024 px width, `KNEE: It's Pell. Leave her there.` sits over Berit's head.
@@ -61,7 +61,7 @@ Playtest of chapter one (`play/dist/index.html`, drawn figure, top quality) on m
 - **How bad**: Medium — noticeably untidy whenever a body voice speaks a longer line or on narrower viewports.
 - **Pictures**: `full/077-choice-tide-steps-I_don_t_know_what_.jpg`, `touch/02-tablet-walked-by-tap.jpg`.
 
-### 5. Scrolled page text clips halfway under the `.aim` divider
+### 5. (Fixed since on main: the top line fades.) Scrolled page text clips halfway under the `.aim` divider
 - **Where**: All scenes once `.page` overflows — plain address
 - **What was done**: Read through `training-room`, `tide-steps`, `tull-shop`, and `weighhouse-stage` as prose accumulated in `.page`.
 - **What happened**: The top visible line in the scrolling `.page` container is cut in half horizontally against the bottom rule of `.aim` (visible in `training-room`, `tide-steps`, `tull-shop`, and `weighhouse-stage`).
