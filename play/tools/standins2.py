@@ -1,4 +1,4 @@
-# The stand-ins for chapter two's pictures: the trams, and the things looked at closely. Flat washes with the thing's name lettered on them, in the size and the layers pictures.md asks for. The three places are the developer's own pictures.
+# The stand-ins for chapter two's pictures: the things looked at closely. Flat washes with the thing's name lettered on them, in the size and the layers pictures.md asks for. The three places and the trams (trams.py) are the developer's own pictures.
 #   python3 standins2.py          writes play/art/chapter2/*.webp. It leaves alone any name for which there is a .png or .jpg
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -11,15 +11,6 @@ def words(d, xy, t, s, c): d.text(xy, t, font=font(s), fill=c, anchor='mm')
 def thing(d, box, c, label=None, ink='#4a4038'):
     d.rectangle(box, fill=c, outline=ink, width=3)
     if label: words(d, ((box[0] + box[2]) / 2, (box[1] + box[3]) / 2), label, 20, ink)
-
-for name, open_ in (('tram-shut', 0), ('tram-open', 1)):
-    im = Image.new('RGBA', (2400, 660), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle((6, 30, 2394, 610), 60, fill='#9c4a3c', outline='#2b231d', width=6)
-    for x in range(120, 2200, 330): d.rectangle((x, 110, x + 250, 330), fill='#f0d58e', outline='#2b231d', width=5)
-    for x in (640, 1620):
-        d.rectangle((x, 100, x + 260, 600), fill='#f6e3ac' if open_ else '#b9695a', outline='#2b231d', width=6)
-        if not open_: d.line((x + 130, 100, x + 130, 600), fill='#2b231d', width=5)
-    for x in (300, 1200, 2100): d.ellipse((x - 60, 550, x + 60, 658), fill='#2b231d')
-    words(d, (1260, 470), 'TRAM, ' + ('doors open' if open_ else 'doors shut'), 44, '#f0e4cc'); save(im, name)
 
 def card(name, label, draw, w=680, h=380, bg='#e2d6b6'):
     im = Image.new('RGB', (w, h), bg); d = ImageDraw.Draw(im); draw(d); words(d, (w / 2, h - 16), label + ', stand-in', 18, '#8d7a5c'); save(im, name)

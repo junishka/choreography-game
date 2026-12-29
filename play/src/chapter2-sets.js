@@ -1,7 +1,7 @@
 // The places of chapter two, each one picture walked along, as in rooms.js. Every place is given in pixels of its picture, 2000 by 1125, or any larger size of the same shape.
 // The pictures are play/art/chapter2/<name>.jpg (or .png, .webp), and build.mjs takes whatever is there. TO CHANGE A PICTURE: give the new one the same name, take the old one away, and move the numbers here if things are elsewhere in it.
 //   vold-studio, vold-store, tram-terminus        the three places: the developer's pictures
-//   tram-shut, tram-open                          one tram from the side, 12 m long, cut out (transparent round it)      stand-in
+//   tram-shut, tram-open                          one tram from the side, its nose to the left, 9.2 m long by its doors, cut out by tools/trams.py: the developer's pictures. The one at the right-hand stop is the same one turned round
 //   thirteen-shirts-a, -b   letter-a, -b, -open   shoal-poster      the things looked at closely; the game letters them  stand-ins
 // The stand-ins are made by tools/standins2.py.
 // Where the numbers came from: read off the pictures. f is the foot of the back wall. k is from the doors: in the studio a door and its frame are 373 pixels at the wall, 2.1 m, so 178 to the metre there; the floor's two
