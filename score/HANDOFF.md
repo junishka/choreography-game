@@ -5,7 +5,6 @@
   - `'band'`: the outside musician's second sketch in its own sounds. The developer leans this way ("v2's own sound than piano... I guess?"). Not yet confirmed.
   - `'piano'`: the same notes with the recorded piano on the tune. This was the developer's earlier choice.
   - `'old-piano'`, `'old-organ'`: what the game played before. Nobody chose them.
-- `play/dist` has not been rebuilt since the round below. Build it before judging anything in the game.
 - The shop tape is Ruth's piano on a cassette in both arrangements, on purpose.
 
 ## After the listening: what was mended
@@ -56,4 +55,4 @@ In `jobs.json`, `b_` is the band, `p_` the piano, `stage_` the end of chapter on
 - The cue names and the functions of `score.js`. `play/src` depends on them.
 - The notes of Laying Out (`FIGURE`, `TUNE_SEVEN[0]`, `FIELDS_SEVEN`): they are what the developer heard and chose.
 - `'piano'` as the other arrangement, one line away.
-- The recordings are CC0 and credited in `CREDITS.md`. Add nothing that is not. No real composer or piece is named, quoted or imitated anywhere. Nobody has searched whether the tune resembles an existing one; the four-chord loop itself is common property.
+- The recordings are CC0 and credited in `CREDITS.md`. Add nothing that is not. No real composer or piece is named, quoted or imitated anywhere. The tune was searched against existing music on 29 December and nothing was found that needs a change (`design/tune-check/`); the four-chord loop itself is common property.

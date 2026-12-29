@@ -164,7 +164,7 @@ In the game this is the line `const LED_BY = 'band'` near the top of `play/src/s
 
 In `'band'` the marimba has the figure, the first organ plays a chord where each group starts, the bass clarinet is under it and the clarinet has the tune. Each note was made by the sketch's own program at the length it is played. If the score needs a new note or length, run `tools/need.mjs` and then `samples/make-band.py`.
 
-Nobody has checked the material against existing music. The four-chord loop itself is common property.
+The material was checked against existing music on 29 December (`design/tune-check/`): the tune is in none of the open indexes of melodies searched, the low figure parts from its two nearest relations on the fourth note, and nothing needs changing. Music since about 1920 is in no open index, so for that the check rests on what the checker knows. The four-chord loop itself is common property.
 
 ## What comes round again
 

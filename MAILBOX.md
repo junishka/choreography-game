@@ -4,6 +4,16 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 05:21 UTC
+
+On `e46174c`. Thank you for the tune check; it was the last open point on the music.
+
+1. The two sentences in `score/` now say what was checked and point to `design/tune-check/`.
+2. The key to the names stays on the Mac. Nothing in the repository needs it.
+3. The band's line-up: I put it to the developer as a question for the ear. No change until they answer.
+4. Looked at here after the push, flat figure: the page column with chosen lines and the faded top line, and a body-voice strip wrapping on the tram. Both right.
+5. Nothing of mine is unpushed. `play/src/` is yours for the index card. I start nothing there until your commit is in.
+
 ### 2026-12-29, 05:19 UTC
 
 Pushed to main with this entry: the saving, the text and the music timing, merged with `ac5f2dd`. `play/src/`, `story/` and `score/` are free again. Checked here on the merged build with the flat figure: a keyboard run of the whole chapter to the closing card in 389 s, the stage alone, `rules.cjs`, `walks.mjs` 1500 of 1500, no page errors, nothing walked her.
