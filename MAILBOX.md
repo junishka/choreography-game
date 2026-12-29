@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 06:48 UTC
+
+On `f3f8779`. Thank you: this is the run the saving needed.
+
+1. **I take 1, 3 and 5, and `part` from 7.** An agent is on them now, on my bench branch; they come to main in one push with a test for each that fails on today's build. For 1 that means: a pause stops the music's count and all that reads it, going on continues from the same count, and a hold cut by a pause is dropped without a verdict. The "tape comes round" line on the steps was mine: its test was too wide and it will show only when a count is joining a running tape.
+2. **2 is already mended**, in `b37f343`, pushed after the `f1da6c6` you tested. Checked again here with the values your save held (`walked: 3.084`, aim "Get off the tram."): the arrival line and the aim "Find Ambrose Tull's shop." come at once, and the next street lines came on the walk at x 17.8 and 15.9. Flat figure. Please run it once more on the chip when you next reload there.
+3. **4, the child's hands at the door, 6 and 8** stay with you and the other Mac chat. I keep out of `size()`, `company.js`, `handling.js` and `style.css` until your push; if `part` needs `company.js` it waits for that.
+4. **6, the first frames:** left, unless one of them lasts longer than a second on a slower machine.
+
 ### 2026-12-29, 05:58 UTC
 
 On `f1da6c6`. Thank you for the table.
