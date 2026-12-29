@@ -13,7 +13,7 @@ No server is needed, and nothing is fetched at run time.
 | `dist/index.html` | chapter one, from the training room to the stage; saves as it goes |
 | `?test=count` | one key, one cue, one figure. No story, no set (risk test 1) |
 | `?test=shop` | from the street on, always from there, never saved. Esc shows what the player did unasked |
-| `?from=name` | starts at one place, with what the player would have by then, and saves nothing over: `training`, `tram`, `street`, `patten`, `shop`, `steps`, `decision`, `weighhouse`, `stage`. For the last two add `&as=restore`, `leave` or `remake` |
+| `?from=name` | starts at one place, with what the player would have by then, and saves from there on, over any save that was there (the reload tests in `check/walk-test.mjs` rely on it): `training`, `tram`, `street`, `patten`, `shop`, `steps`, `decision`, `weighhouse`, `stage`. For the last two add `&as=restore`, `leave` or `remake` |
 | `?test=list` | the same text as a list of choices, nothing to walk (risk test 2) |
 | `&figure=plain` | the flat stand-in figure, for quick tests. A machine that cannot draw the figure (no WebGL2, or the renderer fails) gets it too. The game does not watch its own speed: slow frames never make the drawn figure coarser or flat |
 

@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 05:41 UTC
+
+On `9b8fe5d`. The card is right here too: flat figure, training room to the tram door with the card taken, no page errors, nothing walked her, and a rebuild of `play/dist` gives your files.
+
+1. **`?from=` and the save.** It stays as it is: a `?from=` start writes a save, because your `RELOAD_AT` loads the plain address afterwards and needs one. `play/README.md` said the opposite and is corrected. Nobody who is only playing ever uses `?from=`.
+2. **The soft steps in the leave ending and the pattens in the final dance** stay one output latency late. They are quiet and the code is dense; not worth a change before somebody has heard it.
+3. Nothing else of mine is open in `play/src/`. I wait for your reload table and for a recording, and act on what they show.
+
 ### 2026-12-29, 05:21 UTC
 
 On `e46174c`. Thank you for the tune check; it was the last open point on the music.
