@@ -1,0 +1,50 @@
+# Handoff
+
+## What plays
+Chapter one, from the hospital training room to the closing card on the stage. Open `dist/index.html`.
+
+- Start part way: `?from=` `training`, `tram`, `street`, `patten`, `shop`, `steps`, `decision`, `weighhouse` or `stage`. Add `&as=restore`, `leave` or `remake` to the last two. Nothing is saved over.
+- `?test=shop` starts in the street. `?figure=plain` is the flat figure. `?figure=drawn` stops the game from dropping to the flat figure on a slow machine.
+
+## Build
+`cd play && npm install` (once), then `node build.mjs`. If it fails, the old `dist` stays.
+
+## Keyboard runs
+Needs Node with Playwright and its Chromium. Neither is in `package.json`. From `play/tools`:
+
+    mkdir -p /tmp/run
+    node drive.cjs '?figure=plain' /tmp/run/ 'Kneel,late,hands,facing.in,Restore' '' 230 1500
+    node drive.cjs '?from=stage&as=leave&figure=plain' /tmp/run/ 'Lie on,facing.out' '' 0 300
+
+In order: address, folder for pictures (ending in `/`, or `-` for none), choices to prefer, a state to stop at, milliseconds of reading per word, most seconds to run. It prints each scene and choice, and `errors []` at the end. The runs so far used the flat figure. Only stills were taken of the drawn one.
+
+## Run so far
+- Whole chapter, restore: see "Last run" below.
+- Leave and remake: from `?from=stage` to the card, no page errors. The decision scene itself was not played with leave or remake.
+
+## Stubbed, weak or not checked
+- Not shown, on purpose: lying down and getting up, Pell in the hoist, sitting and standing on the tram, taking a pair out of the bag. The picture holds, and then it is done (`World.cut`).
+- The index card is never seen in a hand. `rooms.js` has pieces `index-card` and `handbag` that nothing uses.
+- `company.js`, `fingers_`: the two walking fingers were not checked close up. `PARTS.chest` was just lowered from her chin and not looked at since.
+- `company.js`, `atWing`: her hand on the curtain does not clearly meet the cloth.
+- In the restore dance the chalk figures cross behind Ambrose and get crowded.
+- Not tested since this round: saving and coming back in the new scenes, `?test=list`, `?test=count`, touch, sound by ear, speed on a real graphics card.
+
+## Next three
+1. Look at the tram hands close up, drawn, and fix the fingers and the chest hand.
+2. Reload in the middle of every new scene and check that it resumes (`save` and `start` in `main.js`).
+3. Play `?from=decision` with leave and with remake, drawn, to the end.
+
+## Do not undo
+- `LED_BY` in `src/sound.js` belongs to the score. The developer chose that music.
+- `src/rooms.js` belongs to the sets, `story/chapter1.ink` and the wording in `src/how.js` to the editor.
+- Whatever cannot be shown well is not shown. That came from the developer's playtest.
+- In `world.js`, things with `cut: true` are drawn only when somebody is behind them. In `handling.js`, things can be put down as deep as `set.z[1] + .3`.
+- On the tram Berit faces the child until she stands (`tramHands`). The eighth pair can only go down on the cross (`kept` in `main.js`).
+
+## Last run
+
+Whole chapter from the plain address, restore, flat figure, 230 ms of reading per word:
+
+    1056s end {"set":"weighhouse-stage","x":1.77,"z":1.44,"near":null,"line":null,"ch":[],"bout":null,"fin":null,"over":true} words 2547
+    errors []

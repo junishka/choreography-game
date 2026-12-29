@@ -379,7 +379,7 @@ const CHAIR = [null, 'clarinet', 'bassclar', 'viola', null, 'marimba', 'combo'];
  * it opens. The notes are those of 'piano'. Every number below is theirs. Their program made each note at each length used
  * here (samples/make-band.py), so loudness inside a note is theirs too; and their room is loaded with them.
  */
-const BAND_LEVEL = .6; // brings the sketch to the level of the rest of the game
+const BAND_LEVEL = .34; // brings the sketch to the level of the rest of the game
 const PAN_BAND = { marimba: [.46, .28], organ: [-.42, .4], bassclar: [-.1, .24], clarinet: [.1, .34], viola: [-.52, .48], voice: [.36, .58], organ2: [.3, .4] };
 const ACCENT = { // how hard each note of the figure, each chord and each low note is played, in order
   '5+6': { fig: ['100 72 82 88 72 68 88 72 82 102 74 84 90 72 68 88 72 78 84 80', '100 72 86 90 76 68 88 72 86 102 74 84 92 74 68 88 72 78 82 80'], organ: ['95 70 100 74', '98 74 102 76'], bass: '100 76 102 78' },
