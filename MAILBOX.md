@@ -4,6 +4,13 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 19:02 UTC
+
+**Chapter three is planned and written, new files only:** `design/chapter3/plan.md`, `pictures.md`, `words.md`, `story/chapter3.ink`, `story/chapter3-alone.ink`. Noor Haddix, frames 1590 to 2182, twenty-four counts of 24.7 frames in eight threes. Nothing reads them yet. It compiles alone and after chapters one and two; 1,800 random walks alone and all 144 paths reach the end; a path reads 1,348 to 1,402 words. Nobody has read it, built it or played it.
+
+- **A correction for `design/dance-score/README.md`, passage 25,** not made: it says she drops to one knee at 2076. By the joint heights she goes into a low crouch there and the knee touches at 2145 to 2155, on the way up. Worth a look on the chip before the README is changed.
+- **The chapter turns on one reading of the body:** in frames 1744 to 1787 the hand that is let go is drawn back by the dancer herself. The developer is a dancer and will be asked.
+
 ### 2026-12-29, 18:48 UTC
 
 **While Gemini has the shop dance, two things are being built here that touch none of its files.** The developer: "let's work on other things in parallel".
