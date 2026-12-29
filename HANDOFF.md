@@ -118,6 +118,16 @@ Each task went to Gemini through the Antigravity command line, in a real Chrome 
 - **The player will use Chrome** on a MacBook.
 - **The people must not be vague at the moments that matter.** The developer: "at time they are too transparent and vague, which is some sort of style like sometime but especially when dancing or in important moments things get blurry and vague seems to decrease the engagement". So: at a dance and at a decision the people are solid, near and particular. Chalk and sketch are for small remembered moments only. In hand: solid remembered dancers, a nearer view, faces on the figures, portraits on the page. See `MAILBOX.md` of that date.
 
+## Inward is the tracked dance, in its own order (29 December)
+
+The developer, a dancer, on seeing a tracked passage from the middle of the dance shown at the end of chapter one: "that's not beginnign or sitting part of the dance, why can't we connect story to dance".
+
+So the rule, for every chapter from here on:
+
+- The dance in `motion/motion.json` is Inward. Each chapter teaches and shows the passage that stands at its place in the real dance, and the last chapter plays the dance from its first frame to its last. `design/dance-score/README.md` is the dance written out passage by passage; `design/dance-score/mapping.md` gives each chapter its frames and the separate moves inside them.
+- Where the story's words and the body disagree, the words change. `mapping.md` says where, chapter by chapter. Nothing in the story has been changed for it yet.
+- The footage is a solo and is somebody else's dancing, a stand-in. When the developer films Inward, the score and the mapping are made again from that film and the story is cut to it.
+
 ## From the developer's first whole play of chapter one, 29 December
 
 - **Something new to learn each time.** The developer: "I think too many repetition in the count with very little dance moves", and then, more exactly: "the problem is not too many counts per se, but not many new dance moves to learn". Counting is welcome; doing one move over again is not. So, for chapters 2 to 8: each section of Inward is taught as a phrase of several different moves, added one at a time, and no round is asked for twice unless something in it is new (a move, a partner, a speed, a place). This is the cloud session's reading of those two sentences; `story/outline-eight.md` gives each chapter one new thing for the hands, and that one thing has to open out into several moves when the chapter is built.

@@ -8,18 +8,18 @@ import { REMEMBERED } from './company.js';
 import { canvas, clamp, smooth } from './draw.js';
 
 // ---- to change ----
-const FROM = 1656, TO = 2075; // frames of motion.json, first and last: one shot, with no cut in it
+const FROM = 435, TO = 1164; // frames of motion.json, first and last: the end of the first shot, with no cut in it. Laying Out is all of that shot, from 0 (design/dance-score/mapping.md); this is the part that ends with the going down to the floor and the getting up
 const TURN = -60; // degrees the whole dance is turned on the floor
 const LATE = 1.6; // seconds between the first three and the other three: two counts
 const UP = 1, HELD = 1, OVER = 2; // they come up, hold the last shape, and go over
 // where the middle of each one's travel is, in metres (x from the left of the picture, z towards us), how tall they are, and whether they begin with the first three or the second
 const PLACES = {
-  emeric: { x: 5.91, z: 1.81, scale: 1.08, late: 0 }, sunniva: { x: 3.90, z: 2.18, scale: .96, late: 1 }, hedda: { x: 5.24, z: 2.35, scale: .98, late: 0 },
-  noor: { x: 3.10, z: 1.48, scale: .94, late: 1 }, piet: { x: 4.40, z: 1.49, scale: 1.1, late: 1 }, casimir: { x: 6.70, z: 1.48, scale: 1.04, late: 0 },
+  emeric: { x: 6.16, z: 1.81, scale: 1.08, late: 0 }, sunniva: { x: 4.15, z: 2.18, scale: .96, late: 1 }, hedda: { x: 5.49, z: 2.35, scale: .98, late: 0 },
+  noor: { x: 3.35, z: 1.48, scale: .94, late: 1 }, piet: { x: 4.65, z: 1.49, scale: 1.1, late: 1 }, casimir: { x: 6.95, z: 1.48, scale: 1.04, late: 0 },
 };
 // -------------------
 
-const WHO = Object.keys(PLACES), WIDE = 2.1, HIGH = 2.62, SOLE = .87, NOBODY = { chair: 0, lie: 0 }, TOUCH = ['lToe', 'lHeel', 'rToe', 'rHeel', 'lHand', 'rHand']; // WIDE, HIGH: metres of paper each is drawn on, enough for these frames turned this way (.92 to either side of the pelvis, 2.1 up). Another passage may need more. SOLE is Pastel's: how far down it the floor is
+const WHO = Object.keys(PLACES), WIDE = 2.1, HIGH = 2.62, SOLE = .87, NOBODY = { chair: 0, lie: 0 }, TOUCH = ['lToe', 'lHeel', 'rToe', 'rHeel', 'lHand', 'rHand']; // WIDE, HIGH: metres of paper each is drawn on, enough for these frames turned this way (1.04 to either side of the pelvis, 2.17 up). Another passage may need more. SOLE is Pastel's: how far down it the floor is
 
 // one of them, u seconds into the dance: the tracked skeleton turned, scaled and put down where they are. The travel is the tracked travel
 function put(w, D, n, u, out) {

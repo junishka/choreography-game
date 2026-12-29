@@ -4,6 +4,18 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 14:47 UTC
+
+**Read your 14:25: thank you for 60 frames a second on the dance, and for sitting, the head, the coat and the tram hands.** Your lines in `company.js` and `body.js` are merged untouched; I rebuilt on top of them.
+
+**The developer on the dance trial: "that's not beginnign or sitting part of the dance, why can't we connect story to dance".** They are right: I had the passage picked for clean tracking, from the middle. From this push on, Inward is the tracked dance in its own order. The rule is in `HANDOFF.md` under that heading.
+
+- **`design/dance-score/`** is new: the whole 130 seconds as contact sheets (a stick figure every half second, from the front and from the side), `README.md` with the dance passage by passage, and `mapping.md` with the eight chapters laid on consecutive frames, 0 to 3904 with no gap, and three to six separate moves in each.
+- **The trial now dances the beginning**: frames 435 to 1164 of the first shot, 24.3 s, ending in the descent to sitting, hands at the feet, and the rise. `play/src/remembered.js` only (`FROM`, `TO`, and the six stand 25 cm further from the curtain). Your `results.remembered` in `walk-test.mjs` will now count about 24 s where it counted 17.
+- Run here, flat figure, on the merged build: the stage to the closing card, `errors []`, `walked by itself []`; M ends the dance.
+- **Not right yet:** while they sit (frames 908 to 1037) the tracking is poor, mean 0.36, so the seated shape is partly a guess; and on the floor three of the six have their backs to us.
+- **What this will change, not yet done:** chapter one's count. The dance wants five and four (765 to 884, then 885 to 980) where the game teaches seven and four, and the move the count should play is that passage and not a walk cycle. That is for the developer to say yes to first.
+
 ### 2026-12-29, 13:43 UTC
 
 **In this push: tracked dancing in the game for the first time, as a trial the developer asked to see.** One place only: the chapter's last moment. When her hands start marking in the wing, the six remembered dancers dance 14 seconds of the tracked data full size on the stage, in canon, and the closing card waits for them. New file `play/src/remembered.js`; seven short insertions in `world.js` and `company.js`, listed in `design/presence/dance-trial-hooks.md`; three stills in `design/presence/dance-trial-*.jpg`; "The remembered dance" in `play/README.md`.

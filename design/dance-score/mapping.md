@@ -1,0 +1,181 @@
+# Where the story meets the dance
+
+Inward is the tracked dance, in its own order. Each chapter teaches and shows the part that stands at its place in the piece. The eight parts below follow one another without a gap, frame 0 to frame 3904, so the last chapter can play the dance from start to end and it is exactly the pieces learned. Frames are explained in `README.md`, next to this file. Directions of travel are the audience's.
+
+| Chapter | Section | Frames | Seconds | Length | Fit |
+|---|---|---|---|---|---|
+| 1 | Laying Out | 0 to 1164 | 0.0 to 38.8 | 38.8 s | good |
+| 2 | Herring | 1165 to 1589 | 38.8 to 53.0 | 14.2 s | good in shape, poor in speed |
+| 3 | Mooring, her half | 1590 to 2182 | 53.0 to 72.8 | 19.8 s | fair |
+| 4 | Mooring, his half | 2183 to 2932 | 72.8 to 97.8 | 25.0 s | fair |
+| 5 | Ebb | 2933 to 3112 | 97.8 to 103.8 | 6.0 s | good in shape, short and fast |
+| 6 | Reeds | 3113 to 3412 | 103.8 to 113.8 | 10.0 s | **poor** |
+| 7 | The Holding | 3413 to 3611 | 113.8 to 120.4 | 6.6 s | very good |
+| 8 | Inward, the solo | 3612 to 3904 | 120.4 to 130.2 | 9.8 s | right in feeling, **poor in size** |
+
+The six cuts between shots fall at 1165 (between chapters 1 and 2), 1302 (inside 2), 2183 (between 3 and 4), 2280 and 2828 (inside 4) and 2933 (between 4 and 5). Four of the six are also ends of chapters or hardly show. No frames have to be dropped, but the dancer's place has to be joined up at each cut, by moving everything after it. At 2183 and at 2933 a piece of movement is missing between the shots, and there a short fade or a change of who is dancing is better than a join.
+
+## Chapter 1: Laying Out, 0 to 1164
+
+**Why it fits.** She stands, walks on, bends towards the floor, waits, balances, turns, and goes right down to sit with both hands at her feet, which is where a pair of overshoes would be set down.
+
+**Where the words bend.** The walk on is three steps and not seven, and they are a long way from the descent; between them come the bend, the long balance and the turn. Nobody jumps over her, but she does turn over on the floor before she rises, which is close to the "You rolled away" that is already in the text.
+
+**Moves to teach**
+
+1. Three steps and close: 81 to 160.
+2. Lowering over one knee, the left hand going down: 161 to 254.
+3. The arm folding slowly over the head: 255 to 396.
+4. The long balance, right leg behind: 603 to 755.
+5. Two steps back and the turn with both arms up: 756 to 884.
+6. Down to sit, hands to the feet, and up with the arms open: 885 to 981.
+
+(The rise, 1050 to 1164, can be a seventh.)
+
+### Seven and four
+
+The game's count is 0.8 s, which is 24 frames.
+
+| | Frames | Length | Asked for | Stretch |
+|---|---|---|---|---|
+| Seven, travelling | **717 to 884** | 168 frames, 5.6 s | 5.6 s | none |
+| Four, going down | **885 to 980** | 96 frames, 3.2 s | 3.2 s | none |
+
+Count by count:
+
+| Count | Frames | What happens |
+|---|---|---|
+| 1 | 717 to 740 | the balance, held |
+| 2 | 741 to 764 | the balance, held |
+| 3 | 765 to 788 | the leg swings down and through |
+| 4 | 789 to 812 | step on to the right |
+| 5 | 813 to 836 | step on to the left, the turn begins |
+| 6 | 837 to 860 | turning, both arms high |
+| 7 | 861 to 884 | still turning, down into a bent knee and up |
+| 1 | 885 to 908 | both arms up, legs crossed, down to sitting |
+| 2 | 909 to 932 | folds over, hands at the feet: the pair is set down |
+| 3 | 933 to 956 | comes up sitting, arms open |
+| 4 | 957 to 980 | holds it |
+
+**How well this fits.** In time, exactly: the two phrases are next to each other and come to eleven counts at the dance's own speed. In meaning, less well:
+
+- The first two of the seven don't travel. The travel is 0.8 m in all, two steps and then a turn on one leg.
+- Of the four, only the first goes down. It is a drop of about half a second (893 to 910), and the other three are on the floor.
+
+**The numbers the dance wants** are **five and four**: 765 to 884 (120 frames) and 885 to 980. In five every count moves. If seven has to stay, say "two to hold, five to go, four on the floor". It is still eleven.
+
+There is a second pair at the very start, if the walk on is what the words need: three steps, 81 to 160 (3.3 counts), and then four counts of lowering, 161 to 254 (3.9 counts). It gives "three steps, then down for four". But it only bends towards the floor, with the hand still 35 cm above it. It is the first hint of the real descent and could be taught as that.
+
+## Chapter 2: Herring, 1165 to 1589
+
+**Why it fits.** It crosses the floor one way, turns, and comes back the other way: 3.3 m to the right (1225 to 1345), a turn at the far side, and 2.9 m to the left (1472 to 1557).
+
+**Where the words bend.** It isn't fast or low on the way out; it is a long upright walk of six steps, 1.2 m a second at its quickest. The way back is lower and quicker and has a hop in it. By the count it is five one way and four back, with a stop between them, and not six and seven.
+
+**Moves to teach**
+
+1. The turn in from the deep step: 1165 to 1211.
+2. The long walk across: 1225 to 1345.
+3. Small rises and sinks, arms changing: 1346 to 1406.
+4. The turn with a raised knee, down low, and the high kick: 1407 to 1471.
+5. The low way back, with the hop: 1472 to 1556.
+6. Folding sideways and coming upright (Casimir's one count more): 1557 to 1589.
+
+## Chapter 3: Mooring, her half, 1590 to 2182
+
+**Why it fits.** Its centre is a long lunge with the arms pulling to opposite ends (1720 to 1827), then a balance that tips until the hands have to catch her: it looks like somebody leaning on a person who isn't there.
+
+**Where the words bend.** Nobody holds her wrist, so the lean has to be explained as half of something. After it come fast turns and three trips to the floor that the story doesn't mention: her half is what happens when the other end lets go.
+
+**Moves to teach**
+
+1. Reach, high kick, turn: 1590 to 1659.
+2. Two low steps with a spring: 1660 to 1719.
+3. The long lean: 1720 to 1827.
+4. Balance and spin on the left leg: 1828 to 1923.
+5. Hands down, leg up behind, over the arm: 1924 to 2015.
+6. Up, spin, and down to one knee: 2016 to 2098.
+
+## Chapter 4: Mooring, his half, 2183 to 2932
+
+**Why it fits.** His part is landings, and both big jumps of the dance are here: the leap at 2409, landing on one leg, and the jump at 2891, landing on hands and one foot.
+
+**Where the words bend.** Neither lands on two feet. It starts seated on the floor, which Mooring never does in the story, and it isn't the mirror of her half: the two can't be danced side by side as one lean. Laid over each other they are two solos that sometimes look like answers.
+
+**Moves to teach**
+
+1. Seated, bow, arms round the head: 2198 to 2279. The tracking is poor, so teach it last or not at all.
+2. From sitting to standing: 2280 to 2339.
+3. The run and the leap: 2340 to 2430.
+4. Step in and spin, leg opening behind: 2490 to 2561.
+5. The low side lunge, sitting back, arm ahead: 2745 to 2790.
+6. The run back, the high jump, the landing on the hands: 2858 to 2932.
+
+## Chapter 5: Ebb, 2933 to 3112
+
+**Why it fits.** It is four emptyings and fillings on one spot: down at 2953, 2991, 3030 and 3092, up again at 2969, 3008, 3060 and 3117.
+
+**Where the words bend.** The story's breath is slow, four counts in and five out. Here a whole breath takes 1.3 to 2 seconds, so the slowness has to come from doing it slowly as an exercise and seeing it fast in the dance. It is danced standing, not lying down.
+
+**Moves to teach**
+
+1. Sideways down, and up with the right arm high: 2933 to 2976.
+2. Right over, hand to the floor, up with both arms: 2977 to 3016.
+3. Down to a crouch, up into the long lunge: 3017 to 3068.
+4. Down over the front leg and up tall: 3069 to 3117. The last few frames run into the next part.
+
+## Chapter 6: Reeds, 3113 to 3412
+
+**Why it fits.** Only its first and last thirds do: upright steps on the spot (3113 to 3183), and small bowed steps in a circle at one level (3353 to 3412). Both can carry an even pulse.
+
+**Where the words bend.** The shake that begins in the fingers and passes from one person to the next isn't in the body here, and in the middle there is a big run and a turn. The pulse would have to be something that goes on underneath, in the feet or in a cup, while the dancing above it changes.
+
+**Moves to teach**
+
+1. Steps on the spot, one knee lifting: 3113 to 3183.
+2. Drop the chest and let it hang back up, arm beside the head: 3184 to 3247.
+3. Leg up and the run with a turn, to a sudden stop: 3248 to 3323.
+4. Bow to a flat back and stay: 3324 to 3352.
+5. The small circle, still bowed: 3353 to 3412.
+
+## Chapter 7: The Holding, 3413 to 3611
+
+**Why it fits.** She goes down and then doesn't move for more than five seconds. It is the longest stillness in the dance, and it is just where the story has it, before the solo.
+
+**Where the words bend.** The seven wait folded over on the floor, not standing, and nobody can be seen looking for the eighth. The tracked wait is five seconds. The story's eighty would need the shape held on.
+
+**Moves to teach**
+
+1. Straighten and spiral down to sit: 3413 to 3430.
+2. Fold forward, forearms along the floor: 3431 to 3450.
+3. Stay: 3451 to 3611.
+
+There are three moves and no honest fourth.
+
+## Chapter 8: Inward, the solo, 3612 to 3904
+
+**Why it fits.** Out of the stillness one person raises her head, sits up and opens her arms towards the audience. For a dance called Inward, about somebody who never came out, that is the right last picture. It is also small enough to have been danced in the wing with nobody noticing.
+
+**Where the words bend.** The story's solo lasts 4:10 and is built of twenty-five movements added one at a time. This is under ten seconds, and seated. The solo has to become a small thing. After it the whole dance is played, 0 to 3904, and that is the big one.
+
+**Moves to teach**
+
+1. The head comes up, the back unrolls: 3612 to 3689.
+2. The arms come in, and lift: 3690 to 3724.
+3. The left arm high, the right one wide: 3725 to 3803.
+4. The head turns to the front, and stay: 3804 to 3904.
+
+**Another way, if the solo needs more body.** End The Holding at the standing stillness, so that it is 3184 to 3247, and give the solo 3248 to 3904 (21.9 s: the run, the turn, the bow, the descent, the long stillness, the opening). Then Reeds is only 3113 to 3183. The solo becomes a solo, but the Holding shrinks to one second of standing. I don't recommend it: the long stillness is the best match in the whole dance.
+
+## What a solo costs
+
+- **Herring** is a group. The same phrase can be given to many people one after another, and crossing the floor suits that. What it can't give is people running between each other.
+- **Mooring** is a pair, and this is the real loss. No frame has anybody's weight in somebody else's hands. If the lean is to be seen, it has to be filmed or built separately, or be played by the player as an exercise and only remembered in the dance.
+- **Reeds** passes something from one person to the next. A canon does that, but the thing passed on is a step and not a tremor.
+- **Laying Out and The Holding** are for everybody, and there a solo in unison or in canon costs nothing.
+
+## Other things to know
+
+- The parts are very unequal, from 6.0 to 38.8 seconds. The times in `story/dance-list.md` and in the outline are for other dances and no longer hold.
+- The weakest tracking is on the floor in chapter 1 (908 to 1037) and at the start of chapter 4 (2183 to 2279). Chapter 1's hands at the feet are the most important shape for the story and are partly the tracker's guess: they should be checked against the film.
+- The end of chapter one now shows 435 to 1164, not all of Laying Out. That is 24.3 seconds and it ends with the descent and the rise.
