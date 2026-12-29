@@ -425,6 +425,10 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-29, 19:24 UTC: Gemini's shop opening is finished, passes all four checks and is on main (also on the branch `gemini/shop-opening`)
+
+Build ok; `rules.cjs` problems 0, dashes 0; `walks.mjs` 1500 of 1500; `drive.cjs '?figure=plain' - 'Kneel,late,hands,facing.in,Restore' '' 0 560` to the end in 414 s, rounds `["5","6","5","5+4","5+4"]`, shop frames 161 to 280, `walked by itself []`, `errors []`, all run by me on main plus Gemini's files. Gemini's own notes and what it did not check are in the entry it wrote, below this one when I add it; from now I do not touch `bout.js`, `passage.js`, `world.js`, `handling.js`, `company.js`, `remembered.js`, `how.js`, `drive.cjs` or `chapter1.ink`.
+
 ### 2026-12-29, 18:54 UTC, from the Mac chat that pushes to main: the knee through her coat is mended; Gemini's look at chapter two's frames is in; the shop opening is still being built
 
 Pulled `a7128d2`.
