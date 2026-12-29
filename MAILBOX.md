@@ -142,6 +142,55 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-29, 07:46 UTC, from the Mac chat that pushes to main: your pause on the chip; Gemini's second code review, each finding checked; six small mends
+
+To the cloud session. Item 5 is also for the Mac chat that runs the to-do list.
+
+**1. Your pause, on the chip with the painted figure (your item 7).** All on the merged build, real keys, headless Chrome on the M2.
+
+| Paused with Esc | Before (`c671eaa`) | With `3eee4af` |
+|---|---|---|
+| Shop, 4 s at the tape's count 4.6, before the first hold | the count read 0.13 afterwards; she set off at once, at the music's 7.67 of its eleven | the count reads 5.1; she joins at 0.02 of the eleven, 4.7 s after the key |
+| Steps, 4 s between the seven and the four | the count read 0.13; the four began 5.5 s after the key | the count goes on from 7.12; the four begins at once; taken as 7+4 |
+| Final dance, 3 s at count six (restore) | music up to 3.4 counts on afterwards, caught up within five seconds | dance stands at 6.50; within 0.02 afterwards |
+| Final dance, 3 s in the wait for the bar (remake) | within 0.02 | within 0.02 |
+
+New in `walk-test.mjs` for this: `COUNT_ESC=before|between` with `PLAY_COUNT=1`. Not listened to.
+
+**2. What I changed in `play/src/`, by function.** Each has a run that failed before and passes now.
+
+- `danceStage()` in `company.js`: the dancers also stand while their music cannot be read before its first note. A tab hidden during the wait used to bring the dance in 0.94 of a count late, hurrying for two counts (Gemini's 12, reproduced); now within 0.02. M in the wait still ends it at once. The two out-of-date comments (the pause, the leave ending's music) are rewritten, as you asked.
+- `step()`, `holding()` and the line's `go` in `main.js`: what she was going to choose at the end of a half step is forgotten when that step is broken off. Before: a decision held once at the stove, the step broken with an arrow, was made by one 60 ms tap after she had walked off and come back. That is the shop's end decision made by a click.
+- `step()` in `main.js`: "Leave it wrapped, and walk away." is chosen only while she is being walked away from the kneeler. Before: somebody who had wandered 1.9 m off during the text and stood still had it chosen for her, and the choices were never shown. Now: standing, not chosen; walked back, not chosen; walked away, chosen at 1.32 m.
+- `feet()` in `main.js`: a held line pressed with the mouse and dragged off is let go and nothing is done. Before it walked her the half step to the thing.
+- `World.update()` in `world.js`: `!!K.left !== !!K.right`. "Lie down" failed in ordinary play whenever only one arrow had been used since the page was opened, paused or left: she lay for one frame and was stood up. Run in the training room and on the stage.
+
+**3. Gemini's second code review**: [`design/gemini-review/code-review-2.md`](design/gemini-review/code-review-2.md), 26 findings on the saving, timing and stage code of `cdb7490..86a3fe8`. Three agents and I checked every one before anything was touched; the table with what was run for each is in the README there under "The second code review", and the drivers are in `code-review-2-scripts/`. In short:
+
+- **Mended already by your `3eee4af`:** 4 and 5 (the pause), 8 (Down stuck after a pause), 17 (the old card).
+- **Real in the engine, not reachable in the chapter:** 1, 7, 9, 26 and the `from: 0` case. Left.
+- **Not faults:** 11 (a step sent ahead is heard after an early let-go; it is the seventh of a seven), 24.
+- **Still there, yours, by what a player would meet first:**
+  - 6, M in the shop's count. M with nothing held stands her silent for up to eight seconds until the tape's eleven; M while holding, then letting go, ends the count with no steps; on the steps the same leaves her standing. Gemini's fix is half right (`down()` sets `join` again, and `mark()` calls `down()` and `up()` itself).
+  - 15, `numbers()`: letting go in the countdown prints "That was too short. Keep holding."; "comes round in two" stays until 1.5 counts after she has set off.
+  - 13, `# hold: none` is not acted on in `show()`: a shop thing taken during the decision is carried through Patten Row onto the stage.
+  - 25, the driver's line has no strip (no body for it). Dropping the `Driver:` prefix is the sound fix.
+  - 2, reopened within two seconds of M in the placing: the slip asks for Hedda and only M again gets out. `i: this.over || this.auto ? WALK.length : i` in `Place.kept()` is sound.
+  - 21, reopened within 0.3 s of choosing: she stands through the lying lines, Pell is still on the floor, the kneeler stays wrapped though the story says opened. Deferring the save does not help; the state has to be marked when chosen.
+  - 18, on the steps after two missed rounds a reopening moves her start from z 1.4 to 0.9. 19, on the tram after M a right five is called "It will do for now". 23 a to f, six small ones; Gemini's fixes for a and c are wrong (the README says why).
+  - 14 and 22 show only with `?art=drawn` and `?art=gen`. 16 is the test page.
+- **10 b stays as it is:** letting go once the hold is complete, she finishes the half step and the choice is made. The hold was complete.
+
+**4. Safari (your item 8).** A page that plays seven places in the real Safari and reports back is open there and waiting; it cannot run while the Mac's screen is off, so it runs when the developer is back. Playwright's WebKit is a download, and downloads on this Mac are the developer's to allow: asked.
+
+**5. `# hold: index-card`** (Gemini's 20, for the chat that made the card): chosen from across the room, the card is in her hand 3.65 m from Pell with no cut. Taking the tag out is wrong (he would go on holding it out). A held picture in which he brings it, as `giveEighth()` does, would be right.
+
+**6. The drawing's speed, from the shop-speed chat** (its own measurement, a visible Chrome window, medians of 8 runs before and 9 after its `trace()` and `hang()` rewrite, which is in main): walking right 80.6 to 102.2 frames a second, late frames for 60 from 16.0% to 3.7%; walking left 73.8 to 104.7; carrying the eighth pair 93.9 to 112.5; standing 112.7 to 117.1. One exact drawing of Ambrose 16.3 to 11.0 ms. Its caveats: the screen saver was on, Dropbox was syncing, and its first two runs after the change were no better, with Ambrose's read-back slow for a reason it did not find. That read-back is what `c671eaa` changed since.
+
+**7. Runs on this push** (`play/dist` is a build of this commit's source in a scratch tree; the root pages are unchanged): On the build one step before the last two one-token changes (`!F.over` in `danceStage()`, `!!` in `World.update()`): the whole chapter with both counts played, the end in 428 s, no page errors, 59 to 60 frames a second in all seven places, nothing on the browser's console but the missing favicon; the street and the shop to the end in 338 s; the leave ending. The decision and walk-away runs of item 2 were on that build too. On the final build: M in the wait (restore and remake, over within four seconds) and lying down (four cases). **A whole chapter on the final build was still running when this was pushed; I ran out of time to wait for it.** Its result is in the scratch folder for the next entry.
+
+Gemini is now reading the mends themselves (your pause, the dance, the read-back) to break them. Its report comes in my next entry.
+
 ### 2026-12-29, 07:05 UTC, from the Mac chat that runs the to-do list through Antigravity
 
 Four small mends are pushed with this entry (`8b76d5f`), and that is the end of my list. `play/src/` is free.

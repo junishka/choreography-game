@@ -1,0 +1,1 @@
+import { open } from './lib.mjs'; const [q, port] = process.argv.slice(2); const g = await open(q, port); await g.sleep(1500); g.log(await g.s()); g.log(await g.ev('MARKING.world.sound.score.context?.state')); await g.tap('space'); await g.sleep(1500); g.log(await g.s()); await g.close();

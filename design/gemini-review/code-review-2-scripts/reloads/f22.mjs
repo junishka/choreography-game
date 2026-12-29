@@ -1,0 +1,7 @@
+import { open, sleep } from './lib.mjs'; const g = await open(9743, '');
+const A = () => g.ev(`(()=>{const W=MARKING.world,s=JSON.parse(localStorage.getItem('marking-play-6')||'{}');return{here:W.ambHere,x:+W.amb.x.toFixed(2),path:(W.ambPath||[]).map(p=>[+p.x.toFixed(2),p.then?'then':'']),width:W.set.width,saved:{leaving:s.ambLeaving,amb:!!s.place?.amb}}})()`);
+try { await g.load('?figure=plain&art=gen&from=shop'); let s = await g.play(s => s.choices.some(c => c.at === 'eighth-pair'), {}); const c = s.choices.find(c => c.at === 'eighth-pair'); await g.walk(c.x, .1); await sleep(500); await g.tap('space'); let hit = null, seen = {};
+  for (let i = 0; i < 900 && !hit; i++) { await sleep(40); const a = await A(); const k = JSON.stringify([a.here, a.path, a.saved]); if (!seen[k]) { seen[k] = 1; console.log(i, JSON.stringify(a)); } if (a.saved.leaving && a.saved.amb) hit = a; s = await g.S(); if (!hit && s.line && !s.line.held && i % 6 === 0) await g.tap('space', 30); }
+  console.log('hit', !!hit); if (hit) { await g.load('?figure=plain&art=gen'); await sleep(3000); console.log('reopened', JSON.stringify(await A()), JSON.stringify((await g.S()).line)); await g.shot('f22'); s = await g.play(s => s.set !== 'tull-shop' || s.choices.length > 0, { ms: 30000 }); console.log('later', JSON.stringify(await A()), JSON.stringify(s.choices), (await g.S()).set); }
+  console.log(g.errors);
+} finally { await g.end(); }

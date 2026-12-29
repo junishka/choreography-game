@@ -1,0 +1,5 @@
+import { open, sleep } from './lib.mjs'; const g = await open(9748, '');
+const st = () => g.ev(`(()=>{const W=MARKING.world;return{t:+W.t.toFixed(1),since:Object.fromEntries(Object.entries(W.states).filter(([k,s])=>s.on).map(([k,s])=>[k,s.since])),anim:Object.entries(W.states).filter(([k,s])=>s.on&&W.t-s.since<1.1).map(([k,s])=>k+' f='+(Math.floor((W.t-s.since)/1.1*7)/7).toFixed(1))}})()`);
+try { for (const art of ['', '&art=drawn']) { await g.load('?figure=plain&from=shop' + art); let s = await g.play(s => s.choices.some(c => c.at === 'boathook')); await sleep(20000); await g.walk(s.choices.find(c => c.at === 'eighth-pair').x, .1); await sleep(500); await g.tap('space'); await sleep(2500); s = await g.play(s => s.choices.some(c => c.at === 'boathook')); await g.walk(3.2, .1); console.log(art || 'box', 'before', JSON.stringify(await st())); await g.shot('f14' + (art ? '-drawn' : '-box') + '-before');
+  await g.load('?figure=plain' + art); for (const w of [800, 3000, 15000]) { await sleep(w); console.log('  reopened', JSON.stringify(await st())); if (w < 15000) await g.shot('f14' + (art ? '-drawn' : '-box') + '-after' + w); } }
+} finally { await g.end(); }

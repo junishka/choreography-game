@@ -1,0 +1,4 @@
+import { open, sleep } from './lib.mjs'; const g = await open(9744, '');
+const st = () => g.ev(`(()=>{const W=MARKING.world,s=JSON.parse(localStorage.getItem('marking-play-6')||'{}');return{lying:W.lying,lie:+W.b.lie.toFixed(2),want:W.b.want.lie,hold:!!W.hold,x:+W.b.x.toFixed(2),keys:W.keys,savedLying:s.place?.me?.lying,savedWant:s.place?.me?.want?.lie,line:MARKING.line&&MARKING.line.text.slice(0,40)}})()`);
+try { await g.load('?figure=plain&from=training'); let s = await g.play(s => s.choices.length > 0); const c = s.choices.find(c => c.at === 'lino'); await g.walk(c.x, .1); await sleep(600); await g.tap('space'); for (let i = 0; i < 10; i++) { await sleep(300); console.log(JSON.stringify(await st())); } await g.shot('f21b-live'); await g.load('?figure=plain'); for (let i = 0; i < 6; i++) { console.log('re', JSON.stringify(await st())); await sleep(300); } await g.shot('f21b-re');
+} finally { await g.end(); }

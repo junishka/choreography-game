@@ -58,7 +58,7 @@ export class World {
 
   // ---- the frame ----
   update(dt) {
-    this.t += dt; if (this.hold) { if ((this.hold.t -= dt) > 0) return; const h = this.hold; this.hold = null; h.fn(); } const b = this.b, K = this.keys, S = this.set, B = this.bout, sp = speeds(); this.moved = false; let want = null; b.slip = S.top != null; const locked = this.pinned && !B || this.seated || this.finale || this.lying; if (K.left !== K.right && this.lying) this.getUp(); if (this.finale) this.path = null;
+    this.t += dt; if (this.hold) { if ((this.hold.t -= dt) > 0) return; const h = this.hold; this.hold = null; h.fn(); } const b = this.b, K = this.keys, S = this.set, B = this.bout, sp = speeds(); this.moved = false; let want = null; b.slip = S.top != null; const locked = this.pinned && !B || this.seated || this.finale || this.lying; if (!!K.left !== !!K.right && this.lying) this.getUp(); /* a key that has never been pressed is undefined and one let go is false: compared as they are, one arrow used and the other never stood her up the moment she lay down */ if (this.finale) this.path = null;
     const kx = (K.right ? 1 : 0) - (K.left ? 1 : 0), any = Object.values(K).some(Boolean) || this.path || this.pointer; this.quiet = any ? 0 : this.quiet + dt;
     const laden = this.carry === 'boathook' || this.carry === 'eighth-pair' || this.carry === 'nail-pair'; b.slow = laden && !(B && B.data.kind === 'count'); // her slow walk. Not in a counting bout, which places its own steps
     if (B && B.data.kind === 'count') { want = this.boutMove(B, dt, kx); } else {

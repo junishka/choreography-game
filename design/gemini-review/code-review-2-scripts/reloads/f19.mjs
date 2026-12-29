@@ -1,0 +1,6 @@
+import { open, sleep } from './lib.mjs'; const g = await open(9741, '');
+try { await g.load('?figure=plain&from=tram'); let s = await g.play(s => s.bout?.id === 'tram-hands', {}); await sleep(1500); await g.tap('m'); await sleep(1800); const q = await g.save(); console.log('save', JSON.stringify(q.bout)); await g.load('?figure=plain'); await sleep(1500);
+  const st = () => g.ev(`(()=>{const B=MARKING.world.bout;return B?{need:B.need,log:B.log,stage:B.stage,offs:B.offs,over:B.over,layers:B.data.layers,now:B.now()}:null})()`); console.log('reopened', JSON.stringify(await st()), (await g.S()).slip); await sleep(6000); console.log('6 s with nothing pressed', JSON.stringify(await st()), (await g.S()).line);
+  for (let r = 0; r < 3 && await st(); r++) { const n = await st(); await g.press('space'); await sleep(300); let v = null; for (let i = 0; i < 200; i++) { await sleep(20); v = await g.ev(`(()=>{const B=MARKING.world.bout;return B&&B.start!=null?B.now()-B.start:null})()`); if (v >= 5.05) break; } await g.release('space'); await sleep(150); console.log('held', v, JSON.stringify(await st()), '| verdict:', (await g.S()).verdict); await sleep(2500); console.log(' then', (await g.S()).verdict, (await g.S()).line); await sleep(5000); }
+  console.log('end', JSON.stringify(await g.S()), g.errors);
+} finally { await g.end(); }
