@@ -40,6 +40,7 @@ try {
   await send('Page.enable'); await send('Runtime.enable'); if (process.env.CONSOLE) await send('Log.enable'); await send('Emulation.setFocusEmulationEnabled', { enabled: true }); if (process.env.WINDOW) { const [vw, vh] = process.env.WINDOW.split('x').map(Number); await send('Emulation.setDeviceMetricsOverride', { width: vw, height: vh, deviceScaleFactor: +process.env.SCALE || 1, mobile: false }); } /* WINDOW=1000x900 [SCALE=2]: the page's size, and its pixels to one, where the window's own will not do */ await send('Page.bringToFront'); try { await send('Page.setWebLifecycleState', { state: 'active' }); } catch {} await send('Page.navigate', { url });
   let ready = false; for (let i = 0; i < 240 && !ready; i++) { await sleep(250); try { ready = await ev('!!(window.MARKING && MARKING.world && MARKING.world.b && MARKING.world.set)'); } catch {} }
   if (!ready) throw new Error('game did not load');
+  if (await ev("!!document.getElementById('open')")) { await sleep(400); await tap('space'); await sleep(600); } /* the opening card at the plain address: nothing runs until Space */
   await ev(`window.__errs = []; addEventListener('error', e => window.__errs.push(String(e.message) + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno + ':' + e.colno)); addEventListener('unhandledrejection', e => window.__errs.push('rejection ' + String(e.reason && e.reason.stack || e.reason).slice(0, 300))); 1`);
   await ev(`(() => { const A = window.AudioContext; window.__ctxs = []; window.AudioContext = class extends A { constructor(...a) { super(...a); window.__ctxs.push(this); } }; return 1; })()`); /* every sound context the game makes is kept, for FINALE=mute and for reading its state */
   // FEET=1: every sound the game asks for on a count (the steps of a count, the patten), as [what, the count it is for, the count being heard when it was asked, milliseconds between the two, milliseconds the loudspeakers need]. Asked later than the loudspeakers need, it is heard that much late
@@ -107,7 +108,7 @@ try {
       await sleep(400); s = await st(); r.rounds.push({ pressedAtCount: began, ...(escs.length ? { esc: escs } : {}), letGoAfter: letGo, taken: s ? s.log.at(-1) : null, stage: s ? s.stage : null, sure: s ? s.sure : null, slip: s ? s.slip.slice(0, 80) : null });
       note(`  played round ${n}: let go after ${letGo.join(', ')} counts; the game took it as ${s ? s.log.at(-1) : 'the end'}`); }
     r.ended = !s || s.id !== id ? 'the story went on' : s.over || 'still going'; r.seconds = Math.round((Date.now() - t0) / 1000);
-    const t2 = Date.now(); while (Date.now() - t2 < 4000) { s = await st(); if (!s || s.id !== id) break; await sleep(200); } return r; }
+    const t2 = Date.now(); while (Date.now() - t2 < 9000) { s = await st(); if (!s || s.id !== id) break; await sleep(200); } return r; } /* 9 s: on the steps Hedda comes on for about 6.6 s after the last round, and M pressed in that time would cut her short */
 
   async function testLean(s0) {
     const r = { amb: s0.amb, ambZ: s0.ambZ, place: +(s0.amb + .92).toFixed(2), atStart: brief(s0) }; await sleep(1500); let s = await snap(); r.afterWaiting = { movedByHerself: +(s.x - s0.x).toFixed(2), ...brief(s) };

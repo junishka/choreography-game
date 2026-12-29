@@ -30,9 +30,9 @@ At every line, twice a second, and as the page goes. A save is the story as it w
 - Hold: she starts on the next count (a press up to a quarter of a count late still catches the one just gone). A count is 0.8 s.
 - Let go: the phrase was as long as the nearest whole count, so there is half a count either side. The same window as `score.measure`. We work it out in `sound.js`/`bout.js` because `measure` always waits for the next count, and the second hold has to run straight on from the first.
 - 7 then 4, or 5 then 6, is a round that somebody really danced, and counts. Any other pair adds nothing, or 0.04 once if it is done twice alike. Under 2.5 counts is a stumble and is not judged.
-- Three true rounds end it (`rounds` in `bout.js`), each worth a third of 0.8. After five rounds that were nobody's, the scene goes on with the figure as uncertain as she left it.
+- In the shop one true round ends it. On the tide steps two do (`rounds` in `bout.js`), the first with Ambrose and the second alone, each worth half of 0.8. After the last true round something is watched, with nothing to press, for as many counts as `last` says: in the shop he stops and the four empty prints go on alone, on the steps Hedda enters behind her. M skips it. After five rounds that were nobody's, the scene goes on with the figure as uncertain as she left it.
 
-**No two rounds are alike.** What changes is a list in `src/bout.js`, one entry a round; `World.change()` carries each out. Keep it that way: add a round by adding a change.
+**No two rounds are alike.** What changes is a list in `src/bout.js`, one entry a round; `World.change()` carries each out. Keep it that way: add a round by adding a change (and, for the steps, one to `rounds`, and `good` in `how.js`).
 
 ## Where things are
 
@@ -112,6 +112,8 @@ A wrong cross lets her halfway down and no further. Whoever it is shows faintly 
 - Size: square, 800 by 800 pixels, about 100 KB. Keep the large originals in `design/portraits/`.
 - Head and shoulders looking to the left, on pale parchment, with the painting ending 8% in from the left, 5% from the right and 4% from the top (`PART` in `book.js`). `portrait()` measures the parchment along the top edge and turns it into the page's own paper, so its exact shade doesn't matter, but the top edge must be bare.
 - It is shown (how wide: `face()` in `book.js` and `.face` in `style.css`) where somebody begins to speak, and not again while they go on. Berit's also stands by what the player chooses for her, and larger over the choices at the decision about the dance.
+
+**The beginning.** A new game at the plain address opens on a card, and nothing starts until Begin, space or Enter: words in `OPEN` in `how.js`. A save that is taken up, `?from=` and `?test=` never show it. "Begin again" on the closing card goes back to it, also from a game started with `?from=`.
 
 **The end.** When the ink runs out, the closing card: words in `CLOSE` in `how.js`.
 

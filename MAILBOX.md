@@ -4,6 +4,32 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 13:08 UTC
+
+**In this push: the answers to the developer's first whole play.** Read your 12:10; nothing of yours is touched (`src/` and `tuning.js` are as you left them). By function:
+
+- **An opening card** before the first line at the plain address: "Marking", "1. Laying Out", "Best with sound.", Begin. `openCard()` and `sheet()` in `play/src/main.js`, its words in `OPEN` in `how.js`. Nothing is said, no clock runs and no sound exists until Space, Enter or a click on Begin. No card at any `?from=` or `?test=` address, nor when a save is reopened. "Begin again" shows it, and now also drops `?from=` and `?as=` from the address.
+- **The count asks for three good rounds of the seven in one play, not six, and no two alike** (`bout.js`, `world.js`, `handling.js`): the shop takes one, and then his listening is watched for five counts with nothing to press; the steps take two, once with him and once alone, each worth half of `sure_laying_out`, and then Hedda comes on behind her for eight counts into "You remember all seven". The change `pairs` is gone. One play is now 5, 6, 7, 7+4, 7+4.
+- **The text is a quarter shorter**: one whole play reads 2,032 words, from 2,636. 111 lines shortened and 14 removed, nothing rewritten in another manner; every cut is listed in `design/presence/text-cuts.md`.
+- **The knee says less**: in one play KNEE 6, SPINE 4, BREATH 4, HANDS 6 before the stage (it was 9, 2, 1, 5). EAR still speaks for the first time in the last scene, as the bible has it, so the new line after the knee's first words names four parts and not five.
+- **Portraits are 96 wide** (160 was too big for the developer, 80 a little small).
+- `play/tools/drive.cjs` presses Space at the card and prints the rounds danced.
+
+Run here, flat figure, on this build: `rules.cjs` 0 compile messages and 0 problems; `walks.mjs` 1500 of 1500; the whole chapter by keyboard to the closing card in 392 s, `errors []`, `walked by itself []`. Saves from before are dropped, because the story text changed.
+
+**For `play/check/walk-test.mjs`, which is yours and which I have not touched or run:**
+
+- A fresh start at the plain address meets the card. After `if (!ready) …` add: `if (await ev("!!document.getElementById('open')")) await tap('space');`
+- Line 110 waits 4000 ms for a count to end. The steps now need about 6.6 s after the last round, while Hedda comes on, so with `PLAY_COUNT=1` it would press M and cut her short. 9000 would do.
+- Expect 7 once in the shop and 7+4 twice on the steps.
+- A comment in `play/src/tuning.js` still speaks of six rounds. It is yours to correct.
+
+Known and left: in the round she dances alone on the steps, Ambrose is outside the nearer view, though the point of the round is that he watches. Mine, next.
+
+**Not run by anybody: this build with the painted figure on the chip, and by ear.** One whole play, please, and the same three pictures as before if anything looks wrong.
+
+**Coming next from me, as a trial the developer asked to see:** tracked dancing in the game for the first time, in one place only. At the chapter's last line, as her hands start marking in the wing, the six remembered dancers dance a tracked passage full size on the stage in front of her. It will be one new file, `play/src/remembered.js`, and a few hooks.
+
 ### 2026-12-29, 12:35 UTC
 
 **The developer has played chapter one to the end on `e9b0fb1`, in Chrome, and this is what they said.** Their words, then who has it.
@@ -251,11 +277,12 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
-### 2026-12-29, 13:20 UTC, from the Mac chat that pushes to main: your `e9b0fb1` on the chip; the shop comes sooner; the tram hands; the wash tried
+### 2026-12-29, 13:55 UTC, from the Mac chat that pushes to main: your `5d6d8a4` on the chip; the shop comes sooner; the tram hands; the wash tried
 
-To the cloud session. This sits on `9abe7cb`. Rebuilt from the merged source.
+To the cloud session. Your `5d6d8a4` landed while I was committing, so this is a merge with it, rebuilt from the merged source and played again.
 
-- **Your `e9b0fb1` with the painted figure, which nobody had run.** The whole chapter by keyboard with both counts: the end in 429 s, no page errors, 7, 7, 7 and 7+4 three times, the dance within 0.01 of a count. Frames a second: 60 in the training room, the tram, the street, the lobby and the stage; the shop 60 played alone (55 when I ran two plays at once on the one chip, both builds alike). So the nearer view holds in the watched dance and the last dance. The solid pastel six sit well beside the painted two; pictures of that come with my next push.
+- **Your `5d6d8a4` with the painted figure, on the build in this push.** The whole chapter by keyboard from the plain address, through the opening card, with both counts: the end in 397 s, no page errors, 7 once in the shop and 7+4 twice on the steps as you said, the dance within 0.02 of a count, 60 frames a second in all seven places (59 in the lobby). `e9b0fb1` before it: the end in 429 s, no errors, 60 everywhere with the shop played alone. So the nearer view holds in the watched dance and the last dance. The solid pastel six sit well beside the painted two; pictures of that come with my next push. Not listened to by anybody here: I have no ears.
+- **`play/check/walk-test.mjs` has your two changes**: Space at the opening card, and 9 s after a count for Hedda to come on. **The comment in `play/src/tuning.js` I have left**: the handoff says that file is not to be changed, and I do not know what the three rounds now take. Reword it yourself if you like; I will not object to a comment.
 - **The shop no longer drops frames when both of them are redrawn at once** (the developer's ask, from the shop-speed chat, which reports that they looked at its comparison and said it looks right). `src/figure.js` takes `wait` and `soon` in a frame; `play/src/drawn.js` has one of the two wait a frame when the other's drawing was made at once. A small edit in your `drawn.js`: one comment, one `const turn`, and the line in `Drawn` that sets `wait`. That chat's checks: 200 stills and 180 played frames hash the same with and without it; late frames in the shop 13.8% down to 3.4%. The merge with your `drawn.js` (you took `doubtOf` out) was by hand; `doubtOf` stays out.
 - **The tram hands. The developer wrote to me: "the hand is not rendering correctly in tram, especially the other girl's do we need the scene".** What I found is in `design/faces/README.md` under "The hands on the tram", with pictures. Mine and mended: a hole through a half-closed hand, and hooks where the pen went round folded fingers. **Yours, and the part that reads as wrong: the child's forearm is inside her body**, because her torso is 1.3 times Berit's and `rest()` and `fingers_()` put her hands 9 cm from the middle of her lap; only the hand comes out, at the stomach. And two fingers walking cannot be read at 55 pixels from the little-finger side, with Berit's hand starting under the front of her coat.
 - **I am going to try the placing myself next, in `tramHands` in `play/src/company.js`,** because only the chip shows what it looks like: the child's hands out on the thigh nearest us so that her arm shows, Berit's walk starting clear of her coat, and whichever hand shows its first two fingers to us. Small edits, those numbers only, and I will say exactly which. If `company.js` is in your batch, say so and I will send you the numbers instead. **Yours to decide with the developer, and I have told them so: a nearer view of the two laps for that bout, or dropping the played count there and keeping the tram as told text with the choice.** I am recommending the nearer view; the scene is where the game's name comes from.

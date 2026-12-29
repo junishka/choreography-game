@@ -1,16 +1,16 @@
-A whole path through chapter one, from the training room to the end, as the text goes. Words of story read: 2636. By place: training-room 480, tram-nine 185, patten-row 60, tull-shop 815, tide-steps 518, weighhouse-lobby 37, weighhouse-stage 541.
+A whole path through chapter one, from the training room to the end, as the text goes. Words of story read: 2032. By place: training-room 390, tram-nine 144, patten-row 46, tull-shop 604, tide-steps 376, weighhouse-lobby 33, weighhouse-stage 439.
 
 ==== training-room ====
-The hospital porters go off for their break. You have spent an hour teaching them to lift people without getting hurt, and one of them is still on the floor.
+You teach hospital porters to lift people. They go off for their break, and one of them is still on the floor.
 [AIM: Find out who is still on the floor.]
-It isn't a porter. It is a woman of seventy or so, waiting to be collected.
+It is a woman of seventy or so, waiting to be collected.
 KNEE: It's Pell. Leave her there.
-That was your knee. Parts of your body talk to you, and nobody else hears them.
+That was your knee. You were a dancer once, and the parts of your body have talked to you ever since: knee, spine, breath, hands. Nobody else hears them.
 Pell: I've had a fall. I'm a dead weight and I have opinions. Carry on, Lome.
 Nobody has called you Lome since you were a dancer. Here you are Berit.
 Pell was the stage manager then, and you haven't seen her for twenty years.
 [AIM: Choose a way to get Pell up off the floor.]
-        (110 words)
+        (111 words)
   >>> Kneel beside her and ask where it hurts.
       Stand at the whiteboard, and talk her up.
       Lie down on the floor next to her.
@@ -20,46 +20,44 @@ Pell was the stage manager then, and you haven't seen her for twenty years.
 Berit: Does anything hurt?
 Pell: Only the lighting.
 HANDS: She still bites her nails. Right hand only.
-She was waiting to see if you would grab. You don't, so she gets up.
+You don't grab her, so she gets up.
 Pell: You were always good at where the weight was.
 [AIM: Find out what Pell wants.]
-Berit: You could have telephoned.
-Pell: You'd have been out. How's the knee?
-You wait for it. Your knee has a view on most things by nine in the morning. It has nothing to say to Pell.
+Pell: How's the knee?
+Your knee has a view on most things. It has nothing to say to Pell.
 Berit: It gets me to work.
-Pell: They're knocking the Weighhouse down. The flood barrier has to go somewhere, and it turns out our theatre is standing on it.
-Berit: You came to tell me that?
-Pell: I came because I've got it for six weeks first. I want to put Inward back on.
-The hoist, which you haven't locked, rolls a hand's width by itself and stops.
+Pell: They're knocking the Weighhouse down. Our theatre is standing where the flood barrier goes.
+Pell: I've got it for six weeks first. I want to put Inward back on.
+The hoist rolls a hand's width by itself and stops.
 KNEE: No.
 Berit: There isn't an Inward. Nobody wrote it down.
-Pell: We had a video camera. Odile made the dance, and then she sold the camera to pay for a better floor.
+Pell: Odile made the dance, and then she sold the video camera to pay for a better floor.
 Berit: It stopped halfway through its first night, Pell.
 Pell: I know. I was there.
-Pell: So it's in the seven people who danced it, or it's nowhere. I've got addresses.
+Pell: So it's in the seven people who danced it, or it's nowhere.
 Berit: Eight people.
+BREATH: and out it comes, we've been holding that in
 Pell: Eight. Yes. I wondered which of us would say it.
 [AIM: Ask Pell two things before you answer her.]
-        (207 words)
+        (164 words)
   >>> Why me?
       Is Odile alive?
       What did the others say?
 
 Berit: Why me?
-Pell: You stood at the back and did everybody's part with your fingers. The other dancers hated it. Casimir most of all.
+Pell: You stood at the back and did everybody's part with your fingers. The other dancers hated it.
 HANDS: We were nosy.
-        (24 words)
+        (20 words)
 [AIM: Ask Pell one more thing before you answer her.]
   >>> Is Odile alive?
       What did the others say?
 
 Berit: Is Odile alive?
-Pell: She's eighty-three, and she shouts at the radio. She says she only made the dance, so she's the last person to ask.
-Pell: Then she said, start with whoever danced first, and shut the door, there's a draught.
-She holds out a card. Seven names, seven addresses. The eighth was you. There she has ruled a line, and written nothing on it.
+Pell: She's eighty-three. She says she only made the dance, so she's the last person to ask.
+She holds out a card. Seven names, seven addresses, and an empty line for yours.
 [AIM: Give Pell some kind of answer.]
 Pell: You get me those seven. The middle was your solo. I'll ask for that last, and you can say no to my face.
-        (84 words)
+        (54 words)
   >>> Take the card.
       Say you'll look at the card. Only look.
       Ask what happens if they really have forgotten.
@@ -67,24 +65,23 @@ Pell: You get me those seven. The middle was your solo. I'll ask for that last, 
 (Take the card.)
 SPINE: It may be observed that one has not said no.
 KNEE: I said no. I said it first.
-Pell: Ambrose Tull goes first, because he went first. He's got a shop in Patten Row. The tide's big tonight, so he'll be in.
-She looks down at your feet.
+Pell: Ambrose Tull goes first, because he went first. He's got a shop in Patten Row.
 Pell: You'll want better shoes.
 [AIM: Go out of the door, and catch the tram to Patten Row.]
-        (50 words)
+        (36 words)
   >>> Go and catch the tram.
 
 (Go and catch the tram.)
 
 ==== tram-nine ====
-The wheels knock over the joints in the rails. Five, and then a gap, and then six. Your hands have joined in.
+The wheels knock on the rails. Five, and then a gap, and then six. Your hands have joined in.
 [AIM: Ride the tram to Patten Row.]
-They are doing the dance small, on your knee, with fingers for feet. Dancers call it marking. It's how you keep your place.
+They are doing the dance small, on your knee, with fingers for feet. Dancers call it marking.
 HANDS: We do this most days. You're usually reading.
-A child on the opposite seat takes a mitten out of her mouth, and gets two fingers ready on her own knee.
+A child on the opposite seat gets two fingers ready on her own knee.
 [AIM: Do it again on your knee, so the child can copy it.]
 [INSTRUCTION: Hold space while your fingers walk, and let go while the last number is red: first five, then six.]
-        (75 words)
+        (58 words)
   >>> [she does it]
 
 She has it now.
@@ -97,11 +94,11 @@ Child: Why?
       I've forgotten. I'm on my way to ask a man.
 
 Berit: For somebody who's late.
-The child does it again, more carefully, and pats the place afterwards.
+The child does it again, and pats the place afterwards.
 HANDS: It's better with the pat.
-Something happened to you the night Inward stopped, and you have never known what. But all the parts of you were there, and one of them ought to be able to say.
+You have never known what happened to you the night Inward stopped. But all the parts of you were there.
 [AIM: Ask a part of you what happened that night.]
-        (49 words)
+        (35 words)
   >>> Ask your knee.
       Ask your spine.
       Ask your breath.
@@ -110,68 +107,68 @@ Something happened to you the night Inward stopped, and you have never known wha
 (Ask your knee.)
 KNEE: Next stop's ours.
 It isn't. There are four more.
-KNEE: Then we'll stand.
-You stand, the whole way to the harbour, with empty seats all round you.
-The driver calls the harbour stop, for Patten Row, and warns the whole tram that it's wet.
+SPINE: Then one will stand.
+You stand the whole way, with empty seats all round you.
+The driver calls the harbour stop, for Patten Row.
 [AIM: Get off the tram.]
-        (43 words)
+        (33 words)
   >>> Get off at the harbour.
 
 (Get off at the harbour.)
 
 ==== patten-row ====
-The sea is coming up through the drains in Patten Row. It has done that at the biggest tides since 1611, and nobody is surprised.
+The sea is coming up through the drains in Patten Row. Nobody is surprised.
 [AIM: Find Ambrose Tull's shop.]
-Everybody here owns a pair of pattens, wooden soles for wet streets. You have come in your hospital shoes.
-KNEE: There'll be a tram back.
-        (49 words)
+Everybody here owns a pair of pattens, wooden soles for wet streets.
+BREATH: and there's always a tram back, we could just
+        (35 words)
   >>> Go into the shop with the wooden soles in the window.
 
 (Go into the shop with the wooden soles in the window.)
 
 ==== tull-shop ====
 [AIM while she walks in: Walk in to Ambrose, at the workbench.]
-A man at a workbench wipes one palm down his apron, then the other. He doesn't come to meet you. This is Ambrose.
+The man at the workbench doesn't come to meet you. This is Ambrose.
 [AIM: Get Ambrose to show you his part of the dance.]
 Ambrose: You're wearing the wrong shoes for this street.
 Berit: Hello, Ambrose. Pell sent me.
-Ambrose: Pell told us when to walk on, in every show. Twenty years later, she's still telling us.
+Ambrose: Twenty years later, and Pell's still telling us when to walk on.
 Berit: She says you had the first part. Laying Out.
 Ambrose: I told her I'd forgotten it.
-Berit: It was seven people putting out pattens, Ambrose. You make pattens.
-Ambrose: My daughter thinks I make shoes because of what happened to us on that stage. I make them because I've got a lease.
+Berit: It was seven people putting out pattens. You make pattens.
+Ambrose: I make them because I've got a lease.
 Berit: So you've forgotten it.
-Ambrose: I closed the shop last week and tried to do it.
-        (117 words)
+Ambrose: I closed the shop last week and tried it.
+        (84 words)
   >>> Ask him to show you.
 
 (Ask him to show you.)
 Ambrose: We each put a pair down for somebody who was late, so they could walk home through the water.
-Ambrose: Six minutes, it took. This is all I've got left.
+Ambrose: This is all I've got left.
 Ambrose: I'm sure of the seven steps.
 SPINE: Seven. One remembers it exactly.
 BREATH: no, the music went five and then six, a short one and a long one
-Ambrose: You don't look sure. Ruth wrote the music, and she made us a tape to practise with. Ask her.
-        (74 words)
+Ambrose: You don't look sure. Ruth wrote the music, and she made us a tape.
+        (65 words)
   >>> Play the tape.
 
 (Play the tape.)
-The label says LAYING OUT, FOR FEET. Somebody has mended the case with nail polish.
-A piano plays, in a room twenty years ago. Over it a woman calls the counts. She sounds bored.
+The label says LAYING OUT, FOR FEET.
+A piano plays. Over it a woman calls the counts. She sounds bored.
 Ambrose: That's Ruth. Walk it with me. Seven steps, then put your pair on the bench.
 [AIM: Walk the seven steps with Ambrose.]
-[INSTRUCTION: Hold space to walk: each step is one count. Let go while the 7 is red. You need three good rounds.]
-        (49 words)
+[INSTRUCTION: Hold space to walk: each step is one count. Let go while the 7 is red. Once is enough.]
+        (35 words)
   >>> [she does it]
 
 Ambrose: I've finished, and she's still playing.
-Berit: Four more. She counts to eleven. What did you all do in the last four?
+Berit: She counts to eleven. What did you all do in the last four?
 [AIM: Find out what you all did in the last four counts.]
 Ambrose: Nothing. We'd put the pair on the bench by then.
-The piano is cut off. A football crowd roars, and somebody scores.
+The piano is cut off. A football crowd roars.
 Ambrose: That's Joris, my husband. He recorded a match over the rest of it.
 Ambrose: It was a good match. I'll make us some tea. Have a look round.
-        (70 words)
+        (65 words)
 [AIM: Look at three things in the shop, while Ambrose makes the tea.]
       Look at the wooden feet on the long shelf.
   >>> Look at the pair of pattens in the window.
@@ -180,12 +177,12 @@ Ambrose: It was a good match. I'll make us some tea. Have a look round.
       Look at the long pole by the door.
 
 (Look at the pair of pattens in the window.)
-A pair of pattens. The card says NOT FOR SALE, written by a man who has been asked.
+A pair of pattens. The card says NOT FOR SALE.
 Ambrose: Those aren't for sale.
-At the end of Laying Out Ambrose put out one more pair, for the dancer who came on last. That was you. This is the eighth pair.
-On opening night you stood as near to them as this. You remember only the smell of the curtain.
-Ambrose turns his back and dries a cup. You can hear that it was dry already.
-        (84 words)
+This is the eighth pair. Ambrose put it out for the dancer who came on last. That was you.
+On opening night you stood this near to them. You remember only the curtain.
+Ambrose turns his back and dries a cup that was dry already.
+        (59 words)
 [AIM: Look at two more things in the shop.]
       Look at the wooden feet on the long shelf.
       Look at the paper in the toe of a boot.
@@ -193,41 +190,39 @@ Ambrose turns his back and dries a cup. You can hear that it was dry already.
       Look at the long pole by the door.
 
 (Look at the green thing in plastic, on a hook.)
-A green pad for kneeling on in a garden, never opened. There isn't a plant in the place.
-Ambrose: My daughter Femke gave me that, when I had my new hip. It's Swiss, the hip.
-Ambrose: The hospital said, off you go, Mr Tull, you can kneel. I hadn't asked.
-KNEE: So he can. And he doesn't.
-        (54 words)
+A green pad for kneeling on in a garden. There isn't a plant in the place.
+Ambrose: My daughter Femke gave me that, for my new hip.
+Ambrose: The hospital said I could kneel. I hadn't asked.
+SPINE: He is able to kneel, and he does not. One understands.
+        (46 words)
 [AIM: Look at two more things in the shop.]
   >>> Take the plastic off the pad.
       Leave it wrapped, and walk away.
 
 (Take the plastic off the pad.)
-The plastic makes a tremendous noise. Neither of you mentions it.
 Ambrose: Femke will think I've met someone.
-        (17 words)
+        (6 words)
 [AIM: Look at one more thing in the shop.]
       Look at the wooden feet on the long shelf.
       Look at the paper in the toe of a boot.
   >>> Look at the long pole by the door.
 
 (Look at the long pole by the door.)
-A boathook: a long pole with a brass hook, for pulling boats in.
-Ambrose: That was Joris's, off his ferry. He said they'd given it to him. I never saw a letter.
-Ambrose: He died four years ago. When the tide's this big I still put his pattens out on the harbour steps.
+A boathook, for pulling boats in.
+Ambrose: That was Joris's, off his ferry.
+Ambrose: He died four years ago. I still put his pattens out on the harbour steps.
 Ambrose: I don't think he's coming home. It's only that the row looks wrong with a gap in it.
-        (67 words)
+        (45 words)
 [AIM: Go back to Ambrose at the bench, and ask him to show you again.]
       Look at the wooden feet on the long shelf.
       Look at the paper in the toe of a boot.
   >>> Go back to the bench. Ask Ambrose to show you again.
 
 (Go back to the bench. Ask Ambrose to show you again.)
-Ambrose: I can show you again. It'll be the same as before.
+Ambrose: It'll be the same as before.
 [AIM: Choose a way to help Ambrose find the last four counts.]
-He has made you black tea, the way you used to drink it. You take milk now.
-Odile had a rule, when she was making the dance. If you forget a step, go back to the last thing you were sure of, and start from there.
-        (57 words)
+Odile had a rule. Go back to the last thing you were sure of.
+        (20 words)
       Ask Ambrose to count all eleven aloud.
       Ask Ambrose what the other dancers did in the last four.
   >>> Take a pair of pattens down, and hold it low, so that Ambrose has to reach.
@@ -235,19 +230,19 @@ Odile had a rule, when she was making the dance. If you forget a step, go back t
 (Take a pair of pattens down, and hold it low, so that Ambrose has to reach.)
 Ambrose leans over the bench for the pair, starts to fall, and grabs the edge.
 Ambrose: I know that. The moment before you catch yourself. We had that in the dance.
-He looks past the bench, at the floor, for a long time. Then a bell rings along the harbour.
-Ambrose: That's the tide. I have to put my husband's pattens out before the water comes.
+He looks past the bench, at the floor. Then a bell rings along the harbour.
+Ambrose: That's the tide. I have to put my husband's pattens out.
 Ambrose: Come and hold the lamp for me.
 [AIM: Go out of the shop door with Ambrose.]
 
 ==== tide-steps ====
-These are the tide steps. Every house with somebody still out has put out a pair of pattens.
+Every house with somebody still out has put a pair of pattens on the tide steps.
 [AIM: Follow Ambrose along to the steps.]
-Laying Out was made from this. You must have watched it a hundred times, and you have never stood here with a lamp.
+Laying Out was made from this.
 [AIM while she walks in: Follow Ambrose along to the steps.]
-The empty place at the end of the row is for Joris's pair. Ambrose doesn't want to kneel to fill it, so he is trying with the boathook.
+The empty place in the row is for Joris's pair. Ambrose doesn't want to kneel, so he is trying with the boathook.
 [AIM: Choose a way to help Ambrose set the pair down.]
-        (140 words)
+        (107 words)
       Let him do it his way.
       Tap the count for him on the lamp, seven and then four.
       Get down on the step first, to show him that it is safe.
@@ -256,54 +251,53 @@ The empty place at the end of the row is for Joris's pair. Ambrose doesn't want 
 (Put your hand on the pole, next to his.)
 He isn't steering the pole. He's leaning on it.
 HANDS: He's so tired.
-Ambrose: It'll have to be done by hand, then. If I get down there, I may not get up.
-Berit: I teach people how to lift people. I'll get you up.
-Ambrose has brought the green pad, and looks as surprised by it as you are. You put it on the stone for him.
+Ambrose: If I get down there, I may not get up.
+Berit: I'll get you up.
+Ambrose has brought the green pad, and looks as surprised by it as you are.
 KNEE: Lean on me, both of you. I've got it.
 [AIM: Help Ambrose kneel on the step.]
 [INSTRUCTION: Hold space for about five seconds, until this strip of paper has filled.]
-        (73 words)
+        (50 words)
   >>> [she does it]
 
-Ambrose: Wait. I know this. Seven steps, and then down here, for four. Get me up, and we'll do it from the start.
+Ambrose: Wait. I know this. Seven steps, and then down here, for four. Get me up.
 [AIM: Dance it with Ambrose: seven steps, then four counts down.]
-[INSTRUCTION: Hold space to walk, and let go while the 7 is red. Hold again to go down, and let go while the 4 is red. You need three good rounds.]
-        (22 words)
+[INSTRUCTION: Hold space to walk, and let go while the 7 is red. Hold again to go down, and let go while the 4 is red. Once with him, then once alone.]
+        (15 words)
   >>> [she does it]
 
-You remember all seven of them now, each with a pair for somebody else's feet. They walk on, and go down, and the hand sets the pair on the ground last.
+You remember all seven of them now, each with a pair for somebody else's feet.
 [AIM: Watch Laying Out as it used to be.]
-The feet go seven and four. The music goes five and six. On the eleventh count they come out together. Your spine and your breath were both right.
-You had thought it was a dance about shoes. You get all the way down on the floor for somebody who isn't there, and then you do it again.
+The feet go seven and four. The music goes five and six. Your spine and your breath were both right.
+You get all the way down on the floor for somebody who isn't there, and then you do it again.
 Ambrose: That's the four. There wasn't any bench. We went to the ground.
-He sets Joris's pair in the empty place at the end of the row, quickly, without looking. His hand stays on it.
+He sets Joris's pair in the empty place, without looking. His hand stays on it.
 You count how long, because somebody should. He's well past eleven.
 Ambrose: Can I ask you something about opening night, while I'm down here?
 [AIM: Hear what Ambrose wants to ask.]
 Ambrose: Was it because of the shoes?
 Berit: Which shoes?
-Ambrose: The eighth pair, the one in my window. I put it out for you, at the end of Laying Out.
-Ambrose: Then it was your solo, and we all stood and waited. You didn't come on.
-You had wondered how to tell the seven that Inward stopped because of you. Of course they know. They were there.
-Ambrose: I'd set it the wrong way round. It was pointing off the stage, as if it was for somebody leaving.
+Ambrose: The eighth pair, the one in my window. I put it out for you.
+Ambrose: Then it was your solo, and you didn't come on.
+You had wondered how to tell the seven that Inward stopped because of you. Of course they know.
+Ambrose: I'd set it the wrong way round, pointing off the stage, as if for somebody leaving.
 Berit: Ambrose.
-Ambrose: Ten minutes, the band went round the same five notes. I stood and looked at those shoes telling you to go.
+Ambrose: Ten minutes, I stood and looked at those shoes telling you to go.
 [AIM: Tell Ambrose why you didn't come on.]
 For twenty years he has thought it was his fault. You have always said it was your knee.
-You wait for your knee to say so now, and it says nothing.
-        (282 words)
+Your knee says nothing.
+        (207 words)
       It was my knee.
   >>> I don't know what it was.
       It wasn't the shoes.
 
 Berit: I don't know what it was.
-Ambrose: I thought you'd know. All this time I thought, well, at least she knows.
+Ambrose: All this time I thought, well, at least she knows.
 Berit: I thought one of you would.
-Ambrose: Well. I've asked you now.
 Ambrose: How did I use to get up from this, in the dance?
 [AIM: Help Ambrose stand up.]
-Berit: You didn't. You rolled out of the way, and the next dancer jumped over you.
-        (52 words)
+Berit: You didn't. You rolled away, and the next dancer jumped over you.
+        (40 words)
   >>> Take him wrist to wrist, and lean back.
 
 (Take him wrist to wrist, and lean back.)
@@ -311,15 +305,14 @@ For a second there's no telling which of you is being lifted.
 KNEE: Got him.
 
 ==== tull-shop ====
-You walk Ambrose back to the shop. He goes straight to his bench, and stands looking at it.
+Back in the shop, Ambrose stands looking at his bench.
 [AIM: Decide how Laying Out will be done on the stage.]
-Ambrose: So that's where the last four counts went. Down to the ground. I'd put a bench there instead.
-Ambrose: You find a part, and then what?
-Berit: Then somebody has to say how it goes on the stage. It used to be Odile.
+Ambrose: So that's where the last four counts went. I'd put a bench there instead.
+Berit: Somebody has to say how it goes on the stage. It used to be Odile.
 Ambrose: Well, she's not here. You are.
-Ambrose: I had the first pair and the eighth. So I'm down on the floor twice, every time.
+Ambrose: I had the first pair and the eighth. So I'm down on the floor twice.
 Ambrose: I can do it. I'm only telling you what it takes.
-        (107 words)
+        (85 words)
   >>> Restore it. He goes down to the floor in the last four counts, as it was made.
       Leave it empty. The pairs are already set, and nobody is seen to set them.
       Remake it. The pairs go from hand to hand, at the height of the bench.
@@ -327,10 +320,8 @@ Ambrose: I can do it. I'm only telling you what it takes.
 (Restore it. He goes down to the floor in the last four counts, as it was made.)
 Berit: We do it as it was. I'll stand next to you till you don't want me.
 Ambrose: I complained when Odile made it, and I was forty. It'll hurt.
-Berit: Yes. Some days.
-Ambrose: No, I'm agreeing with you.
-Berit: Have your weekend. Then come to the Weighhouse on Monday, and we'll try it.
-Ambrose: Then take these home, and bring them back on Monday. Size thirty-eight.
+Berit: Come to the Weighhouse on Monday, and we'll try it.
+Ambrose: Then take these pattens home. Size thirty-eight.
 
 ==== patten-row ====
 You walk home through the flood, and your feet stay dry.
@@ -338,35 +329,34 @@ You walk home through the flood, and your feet stay dry.
 
 ==== weighhouse-lobby ====
 [OVER THE PICTURE: Monday, across the bridge.]
-It is Monday morning. The city used to weigh its goods here, and it still says GOODS INWARD over the street door.
+The city used to weigh its goods here, and it still says GOODS INWARD over the street door.
 [AIM: Go through the lobby to the stage door, behind the red curtain.]
 Odile got her title from that. She let the critics think it was something deeper.
-        (110 words)
+        (89 words)
   >>> Go through to the stage.
 
 (Go through to the stage.)
 
 ==== weighhouse-stage ====
-Your feet took the steps before you could warn them. You have changed in the old dressing room, which is as cold as ever.
+Your feet took the steps before you could warn them.
 [AIM: none]
-Pell: When you're ready. Or not. Ambrose has brought eight pairs in a laundry bag, and I've brought tea.
+Pell: Ambrose has brought eight pairs in a laundry bag, and I've brought tea.
 [AIM: Warm up, or start with Ambrose.]
-        (42 words)
+        (23 words)
   >>> Lie on your back and let the floor have you.
       Start with Ambrose.
 
 (Lie on your back and let the floor have you.)
-A bone at a time. At twenty-four that took a minute. Now it takes nine, and the left shoulder won't.
-A leg goes out to the side, only to see. It goes to where it used to go. When you look, it's a good foot and a half lower than that.
+At twenty-four that took a minute. Now it takes nine, and the left shoulder won't.
+A leg goes out to where it used to go. When you look, it's a foot and a half lower.
 BREATH: and it's up, though, and it's ours, and it's up
-Ambrose: It was made for seven of us. I'm only one.
-Ambrose: Hedda danced next to me. Here, this is her pair. She's late.
+Ambrose: Hedda danced next to me. This is her pair. She's late.
 Berit: She's twenty years late.
 Ambrose: Then it'll be dark, and she'll want something on her feet.
-Berit: I'll walk where she walked, and leave it where she stopped. Then I'll do the others.
+Berit: I'll leave it where she stopped. Then I'll do the others.
 [AIM: Set a pair down for each dancer who isn't here.]
 [INSTRUCTION: Carry a pair to the cross where a dancer stood, and hold space until it is down.]
-        (114 words)
+        (82 words)
   >>> [she does it]
 
 Ambrose: And me? Somebody has to tell me how it should go.
@@ -375,46 +365,45 @@ Berit: Take it inward a bit.
 It was the only note Odile ever gave. It could mean smaller, or slower, or stop showing me your neck.
 Ambrose: Which sort?
 You haven't the least idea. There's nobody behind you to look round at.
-The first time he does it, you're beside him. The second time you have moved off a little, and he hasn't noticed.
-He goes down like a man getting into cold water, by stages, with his eyes open. It takes him three tries to get up.
+The second time he does it you have moved off a little, and he hasn't noticed.
+He goes down like a man getting into cold water. It takes him three tries to get up.
 Ambrose: Twenty years ago that was easy, and I was thinking about my supper.
-That leaves the eighth pair. He puts it in your hands. There is one tape cross left, the pale one by the curtain.
+That leaves the eighth pair, and the pale tape cross by the curtain.
 [AIM: Put the eighth pair on the pale cross by the curtain.]
 Ambrose: I got it wrong last time. Which way round?
-        (142 words)
+        (120 words)
   >>> Toes facing in, towards the stage.
       Toes facing out, towards the curtain.
       You do it. I'll look the other way.
 
 (Toes facing in, towards the stage.)
 Berit: In. So whoever it is can walk on.
-He checks them, and checks them once more.
 Pell: Ambrose, come and hold a light. I've lost a fuse.
 Pell: Lome, stand where you used to wait. Tell me if the lamp there comes on.
 [AIM: Stand where you waited that night, behind the second curtain.]
-        (41 words)
+        (33 words)
   >>> Stand behind the second curtain, and take hold of it.
 
 (Stand behind the second curtain, and take hold of it.)
 The floor has a seam here. Your left foot finds it before you do.
 HANDS: We're all right. We're only holding this.
-At the height of your hip the cloth is worn smooth, in a patch the size of a palm. Eleven weeks of somebody standing here. It fits.
+At your hip the cloth is worn smooth, in a patch the size of a palm. It fits.
 You told Ambrose on Friday that you didn't know. You said it again on Saturday, to the kettle.
-There is no lamp yet. Across the stage Pell calls what she always called, before anybody went on.
+There is no lamp yet. Pell calls what she always called, before anybody went on.
 Pell: Standing by?
 Nobody says go.
 EAR: That's nine.
 [AIM: Listen.]
 You don't know this one.
 EAR: Drips. There's a bucket up there somewhere. Carry on, don't mind me.
-You ask, without moving your lips, how long it has been there.
+You ask how long it has been there.
 EAR: I don't do how long. I do counts. There's a big one I've had going twenty years.
 EAR: And there's the little one, from that night.
 You thought you had all lost count that night.
 EAR: You might have. I didn't.
 EAR: The little one went up, and it came back down, and it finished. It's the only one I've ever got to close.
-Down at your sides, so small that Pell couldn't see it, your hands have started.
+Down at your sides, very small, your hands have started.
 EAR: One.
 EAR: One, two.
 EAR: One, two, three.
-        (202 words)
+        (181 words)

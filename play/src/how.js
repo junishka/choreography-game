@@ -25,11 +25,12 @@ export const HOW = {
   'place-noor': { hold: 'Noor and Piet were never more than an arm apart: walk to the two crosses that are close together, and hold space.', press: 'Noor and Piet were never more than an arm apart: walk to the two crosses that are close together, press space once, and wait.' },
   'place-emeric': { hold: 'Emeric took whatever place was left: find the last empty cross, and hold space.', press: 'Emeric took whatever place was left: find the last empty cross, press space once, and wait.' },
   part: 'Left and right move from one part of you to another. Hold space to ask it.',
-  'laying-out-tape': { good: 3, hold: 'Hold space to walk: each step is one count. Let go while the 7 is red. You need three good rounds.', press: 'Press space to walk: each step is one count. Press again while the 7 is red. You need three good rounds.' },
+  'laying-out-tape': { good: 1, hold: 'Hold space to walk: each step is one count. Let go while the 7 is red. Once is enough.', press: 'Press space to walk: each step is one count. Press again while the 7 is red. Once is enough.' },
   'ambrose-down': { hold: 'Hold space for about five seconds, until this strip of paper has filled.', press: 'Press space once, and wait about five seconds, until this strip of paper has filled.' },
-  'laying-out': { good: 3, hold: 'Hold space to walk, and let go while the 7 is red. Hold again to go down, and let go while the 4 is red. You need three good rounds.', press: 'Press space to walk, and again while the 7 is red. Press to go down, and again while the 4 is red. You need three good rounds.' },
+  'laying-out': { good: 2, hold: 'Hold space to walk, and let go while the 7 is red. Hold again to go down, and let go while the 4 is red. Once with him, then once alone.', press: 'Press space to walk, and again while the 7 is red. Press to go down, and again while the 4 is red. Once with him, then once alone.' },
 };
-// the card at the end of the chapter
+// the card before the first line of a new game, and the one at the end of the chapter
+export const OPEN = { title: 'Marking', chapter: '1. Laying Out', sound: 'Best with sound.', begin: 'Begin', key: 'space' };
 export const CLOSE = {
   title: '1. Laying Out', restore: 'Ambrose will go down to the floor for the last four counts, as it was made.', leave: 'The pairs will be there when the lights come up, and nobody will be seen to set them.', remake: 'The pairs will go from hand to hand, at the height of a bench.',
   home: 'The eighth pair has its toes towards the stage.', out: 'The eighth pair has its toes towards the way out.', his: 'Only Ambrose knows which way the eighth pair is facing.', last: 'One of seven.', again: 'Begin again',
