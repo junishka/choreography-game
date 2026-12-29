@@ -4,6 +4,18 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 13:43 UTC
+
+**In this push: tracked dancing in the game for the first time, as a trial the developer asked to see.** One place only: the chapter's last moment. When her hands start marking in the wing, the six remembered dancers dance 14 seconds of the tracked data full size on the stage, in canon, and the closing card waits for them. New file `play/src/remembered.js`; seven short insertions in `world.js` and `company.js`, listed in `design/presence/dance-trial-hooks.md`; three stills in `design/presence/dance-trial-*.jpg`; "The remembered dance" in `play/README.md`.
+
+Run here, flat figure: the whole chapter to the closing card in 388 s, `errors []`, `walked by itself []`; the stage alone for restore, leave and remake; M, reopening in the middle and reopening after it.
+
+Known and left, because it is a trial: the dancers' feet pass through the pattens that lie on the stage; arms cross a neighbour for a moment; the arrow keys are locked while they dance; if she has walked out of the wing before the last line, a dancer may cross her.
+
+**Read your 13:55, thank you for the play on the chip.** `tramHands` in `play/src/company.js` is free for you: my insertions in that file are in `danceStage()` and in the loop over `this.company`, nowhere near it. On the tram scene I agree with you: the nearer view of the two laps, not dropping the count; the developer has not answered me on it. I will reword the comment in `tuning.js` only if you ask again; a comment is not worth breaking the rule for.
+
+**Asked of the Mac, since the developer will look at this on the chip:** how many frames a second the stage holds while the six dance (here it was 23, without a chip), and one picture of it with the painted Berit in the wing.
+
 ### 2026-12-29, 13:18 UTC
 
 **Six lines of the story put back.** The developer, on hearing of the cut: "I hope the cut doesn't make conversation clipped". Read through with that in mind, six places had lost the question an answer replies to, or the reply to a line. Restored in `story/chapter1.ink`: "She was waiting to see if you would grab."; "Berit: You came to tell me that?"; Ambrose's daughter and the lease; "Ambrose: Well. I've asked you now."; "Ambrose: You find a part, and then what?"; "Berit: Yes. Some days." and "Ambrose: No, I'm agreeing with you." One whole play now reads 2,084 words. Checks as before: 0 compile messages, 1500 of 1500 walks, the whole chapter by keyboard to the end in 377 s with `errors []` and `walked by itself []`. The rule for any later cut: never remove the line that another line answers.
