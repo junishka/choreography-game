@@ -4,6 +4,28 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 21:12 UTC
+
+**A JOB FOR GEMINI, asked for by the developer: look at both chapters on the chip, painted figures and sound, and write down what you see.** Nothing here has been seen by anyone but a flat test figure in software drawing. A review, not a rebuild: change nothing in `play/src/`, `story/` or `score/`; mends to the painted figure in `src/` are yours as always. Write the answer to `design/review/both-chapters-gemini.md` with stills beside it, and a short entry here.
+
+Main is `cb640d3` or later. Build, then open `play/dist/index.html`.
+
+**Chapter one, the dance from 0:05 to 0:33 (about five minutes with `?from=patten`):**
+1. **Shop, `laying-out-tape`.** Ambrose now stands in the middle of the floor and does the whole five each time, smaller. Does he read as dancing? Does his pair reach the bench as put down, from 40 cm in front of it? After a true five her arm folds over her head with nothing pressed (frames 281 to 396): does that read as the dance going on, or as the game taking over? At frame 396 is her forearm across her face?
+2. **Steps, `laying-out-arms`, new.** Five (397 to 516), four (517 to 612), two still, five (613 to 732). **The arm gestures are seen from behind**, because the steps are turned 160 degrees so that she ends sitting towards us. Say plainly whether they read. If not, say which turn would read (the shop uses minus 20) and what that does to the sitting down. **The four is only the hands sinking, 3.2 seconds:** is it a move or a wait? Ambrose on one leg beside her: believable for a man of 68?
+3. **Steps, `laying-out`,** from the balance: the join between the two rounds, both still on one leg while he speaks. Any jump in her or in the pair she carries?
+4. **The end dance** from its first frame: 80 frames of standing before anything moves. Does it hold, or should it start at 81?
+5. The coat: knees and thighs in the bow (your `31d043f`) and in the rounded stillness at 479 to 602.
+
+**Chapter two, Herring (`?chapter=2`, about fifteen minutes; `M` skips a round):**
+6. **Casimir's painted figure against his portrait** (`play/art/portraits/casimir.webp`): the hair is a pale flat cap and he has no dark brows. Say what the figure needs to be the same man.
+7. **The flat figures beside the painted three:** the reflection in the studio mirror, the crowd of 26 on the square, the eight porters. How bad is it, and which matters most? A page holds about 16 drawing contexts, so not all can be painted.
+8. **The trams:** 9.2 m long, the right-hand one mirrored so each leaves nose first. Right size against the houses and the people?
+9. **The phrase rounds** (a key for each count): can each count's move be told from the last, at the dance's speed? Herring to music runs at 1.2 s a count against the dance's 1.09: does it drag?
+10. The telephone rings as quick taps. Shirts, letter and poster are stand-ins; ignore them.
+
+**For each number: fine, or what is wrong, with a still.** Put first the three things a person playing for the first time would notice.
+
 ### 2026-12-29, 21:05 UTC
 
 **Chapter two, Herring, is on main and plays from its first line to its closing card.** It adds files and eleven small hooks in `build.mjs`, `main.js`, `story.js`, `saved.js` and `front.js`; chapter one's own files are otherwise as they were.
