@@ -211,6 +211,7 @@ On a choice:
 | `# do: word` | With `# at:`, how: `touch` (what you get if you leave it out), `hold`, `carry`, `sit`, `kneel`, `lie`, `stand`, `hang`. |
 | `# near: some-id` | Taken by itself when she comes close, once, and returns to the same place. At most three in a room, and only when it matters that it was heard. |
 | `# away` | Taken by walking off from whoever is talking. Only when walking off has a consequence. |
+| `# say` | The choice is Berit's own words. The page writes it down as her line, so the next line must not say it again. Without the tag the page writes it down as something she did. |
 | `# learned` | Follows a `# learn:` line. The runtime sets the variable and then takes this. No untagged choice may sit beside it. |
 | `# voice: KNEE`, `# decision` | As in chapter 1. In a chapter whose title isn't a section, name the variable: `# decision: mooring_noor`. |
 

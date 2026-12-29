@@ -6,8 +6,8 @@ export const HOW = {
   walk: 'Hold down the left or right arrow key to walk.',
   door: 'Press space when you reach the door to open it.',
   touch: 'Walk up to a thing and press space.',
-  answer: 'Press the number beside a line, or click it. No answer is wrong.',
-  ways: 'Walk to any one of these and press space. Any of them will work.',
+  answer: 'Press the number shown beside an answer, or click the answer. None of them is wrong.',
+  ways: 'Walk to any one of these. The page shows whether to press space there or hold it. Any of them will work.',
   one: 'Walk there, and hold space.',
   watch: 'There is nothing to press. Watch.',
   hold: 'Keep space held down here until it is done.',
@@ -18,15 +18,15 @@ export const HOW = {
   back: 'Walk to the tape on the floor. That is your place to begin from.', // these two come back as often as they are needed. Nothing walks her there
   beside: 'Walk up to Ambrose and stop just to the right of him.',
   'tram-hands': { good: 2, hold: 'Hold space while your fingers walk, and let go while the last number is red: first five, then six.', press: 'Press space to start your fingers walking, and again while the last number is red: first five, then six.' },
-  'laying-out-places': 'Carry a pair to the cross where a dancer stood, and hold space until it is down.',
+  'laying-out-places': { hold: 'Carry a pair to the cross where a dancer stood, and hold space until it is down.', press: 'Carry a pair to the cross where a dancer stood, press space once, and wait until it is down.' },
   // the four she walks, one after another. Each needs to say where that dancer stood
-  'place-hedda': 'Hedda stood just to the right of Ambrose, with her back to him: walk to that cross, and hold space until she is there.',
-  'place-casimir': 'Casimir always came the furthest: walk to the cross at the far right, and hold space.',
-  'place-noor': 'Noor and Piet were never more than an arm apart: walk to the two crosses that are close together, and hold space.',
-  'place-emeric': 'Emeric took whatever place was left: find the last empty cross, and hold space.',
+  'place-hedda': { hold: 'Hedda stood just to the right of Ambrose, with her back to him: walk to that cross, and hold space until she is there.', press: 'Hedda stood just to the right of Ambrose, with her back to him: walk to that cross, press space once, and wait until she is there.' },
+  'place-casimir': { hold: 'Casimir always came the furthest: walk to the cross at the far right, and hold space.', press: 'Casimir always came the furthest: walk to the cross at the far right, press space once, and wait.' },
+  'place-noor': { hold: 'Noor and Piet were never more than an arm apart: walk to the two crosses that are close together, and hold space.', press: 'Noor and Piet were never more than an arm apart: walk to the two crosses that are close together, press space once, and wait.' },
+  'place-emeric': { hold: 'Emeric took whatever place was left: find the last empty cross, and hold space.', press: 'Emeric took whatever place was left: find the last empty cross, press space once, and wait.' },
   part: 'Left and right move from one part of you to another. Hold space to ask it.',
   'laying-out-tape': { good: 3, hold: 'Hold space to walk: each step is one count. Let go while the 7 is red. You need three good rounds.', press: 'Press space to walk: each step is one count. Press again while the 7 is red. You need three good rounds.' },
-  'ambrose-down': { hold: 'Hold space for about five seconds, until this slip has filled.', press: 'Hold space for about five seconds, until this slip has filled.' },
+  'ambrose-down': { hold: 'Hold space for about five seconds, until this strip of paper has filled.', press: 'Press space once, and wait about five seconds, until this strip of paper has filled.' },
   'laying-out': { good: 3, hold: 'Hold space to walk, and let go while the 7 is red. Hold again to go down, and let go while the 4 is red. You need three good rounds.', press: 'Press space to walk, and again while the 7 is red. Press to go down, and again while the 4 is red. You need three good rounds.' },
 };
 // the card at the end of the chapter

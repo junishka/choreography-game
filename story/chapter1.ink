@@ -24,19 +24,19 @@ VAR c01_stage = "in"
 // ------------------------------------------------------------------
 === training_room ===
 
-The porters go off for their break. You have spent an hour teaching them to lift people without getting hurt, and one of them is still on the floor. # chapter: Laying Out # scene: training-room # music: off
+The hospital porters go off for their break. You have spent an hour teaching them to lift people without getting hurt, and one of them is still on the floor. # chapter: Laying Out # scene: training-room # music: off
 
 It isn't a porter. It is a woman of seventy or so, waiting to be collected. # move: pell to=lino
-
-Pell: I've had a fall. I'm a dead weight and I have opinions. Carry on, Lome.
-
-Nobody has called you Lome since you were a dancer. # beat
 
 KNEE: It's Pell. Leave her there.
 
 That was your knee. Parts of your body talk to you, and nobody else hears them.
 
-It's right, too. Pell was the stage manager, and you haven't seen her for twenty years. # aim: Choose a way to get Pell up off the floor.
+Pell: I've had a fall. I'm a dead weight and I have opinions. Carry on, Lome.
+
+Nobody has called you Lome since you were a dancer. Here you are Berit. # beat
+
+Pell was the stage manager then, and you haven't seen her for twenty years. # aim: Choose a way to get Pell up off the floor.
 
 * [Kneel beside her and ask where it hurts. # voice: HANDS # at: pell # do: kneel]
     ~ heed_hands++
@@ -52,13 +52,13 @@ It's right, too. Pell was the stage manager, and you haven't seen her for twenty
 * [Lie down on the floor next to her. # voice: BREATH # at: lino # do: lie]
     ~ heed_breath++
     BREATH: and it's cool down here, and the ceiling's miles off
-    Berit: This is what they look at, when I lift them. Ceiling tiles, and the inside of my nose.
+    Berit: This is what the patients look at, when I lift them. Ceiling tiles, and the inside of my nose.
     Pell: You always did go down early. Up we get.
 * [Fetch the hoist. # voice: KNEE # at: hoist # do: hold]
     ~ heed_knee++
     KNEE: Hoist. That's what it's for.
     She leaves the ground with her ankles crossed, turning slightly, like a piano going out of an upstairs window.
-    Pell: I have flown scenery with less ceremony than this.
+    Pell: I have hung scenery with less ceremony than this.
 
 - Pell: You were always good at where the weight was. # aim: Find out what Pell wants. # move: pell to=whiteboard
 
@@ -68,7 +68,7 @@ Pell: You'd have been out. How's the knee?
 
 You wait for it. Your knee has a view on most things by nine in the morning. It has nothing to say to Pell. # beat
 
-Berit: It gets me about.
+Berit: It gets me to work.
 
 -> commission
 
@@ -104,26 +104,26 @@ Pell: Eight. Yes. I wondered which of us would say it. # aim: Ask Pell two thing
 = pell_questions
 { c01_questions >= 2: -> pell_list }
 
-* [Why me?]
-    Pell: You stood at the back and did everybody's part with your fingers. It drove Casimir up the wall.
+* [Why me? # say]
+    Pell: You stood at the back and did everybody's part with your fingers. The other dancers hated it. Casimir most of all.
     HANDS: We were nosy.
     ~ c01_questions++
     -> pell_questions
-* [Is Odile alive?]
-    Pell: She's eighty-three, and she shouts at the radio. She says she only made it, so she's the last person to ask.
-    Pell: Then she said, start with Ambrose, and shut the door, there's a draught.
+* [Is Odile alive? # say]
+    Pell: She's eighty-three, and she shouts at the radio. She says she only made the dance, so she's the last person to ask.
+    Pell: Then she said, start with whoever danced first, and shut the door, there's a draught.
     ~ c01_questions++
     -> pell_questions
-* [What did the others say?]
+* [What did the others say? # say]
     Pell: Six of them said they'd forgotten it. Then they said, ask Berit.
-    Pell: Emeric picked up, and I could hear water. Then he put the telephone down again, very gently.
+    Pell: Emeric was the youngest. He picked up, and I could hear water. Then he put the telephone down, very gently.
     ~ c01_questions++
     -> pell_questions
 
 = pell_list
 She holds out a card. Seven names, seven addresses. The eighth was you. There she has ruled a line, and written nothing on it. # aim: Give Pell some kind of answer.
 
-Pell: You get me those seven. The middle was yours. I'll ask you for the middle last, and you can say no to my face.
+Pell: You get me those seven. The middle was your solo. I'll ask for that last, and you can say no to my face.
 
 * [Take the card. # at: index-card]
     SPINE: It may be observed that one has not said no.
@@ -168,16 +168,14 @@ Berit: It's somebody putting some shoes down.
 
 Child: Why?
 
-* [For somebody who's late.]
-    Berit: Because somebody's late, and they'll need them.
+* [For somebody who's late. # say]
     The child does it again, more carefully, and pats the place afterwards.
     HANDS: It's better with the pat.
-* [I've forgotten. I'm on my way to ask.]
-    Berit: I've forgotten. I'm on my way to ask a man.
+* [I've forgotten. I'm on my way to ask a man. # say]
     Child: Write it down this time.
     SPINE: One has been given a note by the director.
 
-- You have never known what happened to you that night. But all the parts of you were there, and one of them ought to be able to say. # music: off # aim: Ask a part of you what happened that night.
+- Something happened to you the night Inward stopped, and you have never known what. But all the parts of you were there, and one of them ought to be able to say. # music: off # aim: Ask a part of you what happened that night.
 
 * [Ask your knee. # at: knee # do: hold]
     ~ asked = "knee"
@@ -197,7 +195,7 @@ Child: Why?
     ~ asked = "breath"
     ~ heed_breath++
     BREATH: and we lost count, that's all, it was five and five and five, and they were waiting, and it went in and in and in
-    You make it go out. There's rain in this memory, you're nearly sure. A wet coat, a street.
+    You make the breath go out. There's rain in this memory, you're nearly sure. A wet coat, a street.
 * [Ask your hands. # at: hands # do: hold]
     ~ asked = "hands"
     ~ heed_hands++
@@ -205,7 +203,7 @@ Child: Why?
     You look at them. One thumb is going round and round the other.
     HANDS: It was dark and we were holding a curtain. Ask someone who was doing something.
 
-- Harbour, the driver calls. Mind the water. # pace: walk # aim: Get off the tram.
+- Driver: Harbour, for Patten Row. Careful, it's wet. # pace: walk # aim: Get off the tram.
 
 * [Get off at the harbour. # at: tram-door]
 
@@ -239,9 +237,9 @@ So you have to ask the other seven what they remember. The first is Ambrose Tull
 
 The sea is coming up through the drains in Patten Row. It has done that at the biggest tides since 1611, and nobody is surprised. # scene: patten-row # tide: half # light: tull-shop # aim: Find Ambrose Tull's shop. # walk: 3 # auto
 
-Everybody here keeps a pair of pattens by the door, wooden soles for wet streets. You have come in your hospital shoes. # walk: 3 # auto
+Everybody here owns a pair of pattens, wooden soles for wet streets. You have come in your hospital shoes. # walk: 3 # auto
 
-KNEE: Wet street. Mind how you go. # walk: 3 # auto
+KNEE: There'll be a tram back. # walk: 3 # auto
 
 * [Go into the shop with the wooden soles in the window. # at: shop-door]
 
@@ -267,13 +265,15 @@ Ambrose: I closed the shop last week and tried to do it. # beat
 
 * [Ask him to show you.]
 
-- Ambrose: We each put a pair down for somebody who was late, so they could walk home through the water. Six minutes. This is all I've got left. # dance: laying-out-warped memory=0.85 at=bench
+- Ambrose: We each put a pair down for somebody who was late, so they could walk home through the water.
+
+Ambrose: Six minutes, it took. This is all I've got left. # dance: laying-out-warped memory=0.85 at=bench
 
 Ambrose: I'm sure of the seven steps.
 
 SPINE: Seven. One remembers it exactly.
 
-BREATH: no, the music went a short one and then a long one
+BREATH: no, the music went five and then six, a short one and a long one
 
 Ambrose: You don't look sure. Ruth wrote the music, and she made us a tape to practise with. Ask her.
 
@@ -352,6 +352,8 @@ So your foot, aged twenty-four, has been walking about this town for twenty year
 = pair
 A pair of pattens. The card says NOT FOR SALE, written by a man who has been asked. # object: eighth-pair
 
+Ambrose: Those aren't for sale. # beat
+
 At the end of Laying Out Ambrose put out one more pair, for the dancer who came on last. That was you. This is the eighth pair.
 
 {
@@ -364,9 +366,7 @@ At the end of Laying Out Ambrose put out one more pair, for the dancer who came 
     On opening night you stood as near to them as this. You remember only the smell of the curtain.
 }
 
-Ambrose: Those aren't for sale. # beat
-
-He turns his back and dries a cup. You can hear that it was dry already. # move: ambrose to=kettle-curtain
+Ambrose turns his back and dries a cup. You can hear that it was dry already. # move: ambrose to=kettle-curtain
 ~ saw_pair = true
 ~ c01_objects++
 -> shop
@@ -448,34 +448,34 @@ Odile had a rule, when she was making the dance. If you forget a step, go back t
 * [Ask Ambrose what the other dancers did in the last four. # voice: BREATH # at: eight-lasts]
     ~ heed_breath++
     ~ c01_way_in = "others"
-    Ambrose: Casimir, the fast one, left it till the last count, so we'd worry. Hedda, the oldest, did it on one hand.
+    Ambrose: Casimir, the fast one, left everything till the last count, so we'd worry. Hedda, the oldest, did it on one hand.
     Berit: And where were you?
     Ambrose: Next to Hedda. # beat
     He puts out a hand to show you where. It is lower than the bench.
-* [Take a pair of pattens down from the wall. Hold it low, so he has to reach. # voice: HANDS # at: nail-pair # do: carry]
+* [Take a pair of pattens down, and hold it low, so that Ambrose has to reach. # voice: HANDS # at: nail-pair # do: carry]
     ~ heed_hands++
     ~ c01_way_in = "pair"
-    He leans over the bench for the pair, starts to fall, and grabs the edge.
+    Ambrose leans over the bench for the pair, starts to fall, and grabs the edge.
     Ambrose: I know that. The moment before you catch yourself. We had that in the dance.
 
 - He looks past the bench, at the floor, for a long time. Then a bell rings along the harbour.
 
-Ambrose: That's the tide. I have to put my husband's pattens out before the water comes. Come and hold the lamp for me. # hold: lamp # move: ambrose to=berit # light: tide-steps # aim: Go out of the shop door with Ambrose.
+Ambrose: That's the tide. I have to put my husband's pattens out before the water comes.
+
+Ambrose: Come and hold the lamp for me. # hold: lamp # move: ambrose to=berit # light: tide-steps # aim: Go out of the shop door with Ambrose.
 
 -> tide_steps
 
 // ------------------------------------------------------------------
 === tide_steps ===
 
-These are the tide steps. Every house with somebody still out has put a pair on the top step. # scene: tide-steps # aim: Follow Ambrose along to the steps. # auto
+These are the tide steps. Every house with somebody still out has put out a pair of pattens. # scene: tide-steps # aim: Follow Ambrose along to the steps. # auto
 
-Laying Out was made from this. You have danced it, and you have never stood here with a lamp. # auto
+Laying Out was made from this. You must have watched it a hundred times, and you have never stood here with a lamp. # auto
 
-{ not saw_hook: Ambrose: These were my husband's. Joris. He died four years ago. I still put them out. # auto }
+{ not saw_hook: Ambrose: These pattens were Joris's. My husband. He died four years ago, and I still put them out. # auto }
 
-{ opened_kneeler: He has brought the green pad too, and appears to be as surprised by it as you are. # auto }
-
-There is a gap in the row for Joris's pair. Ambrose doesn't want to kneel to fill it, so he is trying with the boathook. # act: pole-out # until: Follow Ambrose along to the steps. # aim: Choose a way to help Ambrose set the pair down.
+There is a gap in the row for Joris's pair. Ambrose doesn't want to kneel to fill it, so he is trying with {saw_hook:the boathook|the long hooked pole from his shop}. # act: pole-out # until: Follow Ambrose along to the steps. # aim: Choose a way to help Ambrose set the pair down.
 
 * [Let him do it his way. # voice: KNEE # at: lamp # do: stand]
     ~ heed_knee++
@@ -501,7 +501,7 @@ Berit: I teach people how to lift people. I'll get you up.
 
 {
 - opened_kneeler:
-    You put the green pad on the stone for him. It is a ridiculous green. # act: kneeler-down
+    Ambrose has brought the green pad, and looks as surprised by it as you are. You put it on the stone for him. # act: kneeler-down
 - else:
     You put your coat on the stone for him, with the good side down. # act: coat-down
 }
@@ -516,7 +516,7 @@ KNEE: Lean on me, both of you. I've got it. # learn: ambrose-down kind=lean with
 
 - You remember all seven of them now, each with a pair for somebody else's feet. They walk on, and go down, and the hand sets the pair on the ground last. # dance: laying-out memory={sure_laying_out >= 0.4:{1 - sure_laying_out}|0.6} at=top-step # aim: Watch Laying Out as it used to be.
 
-On the eleventh count the feet and the music come out together. Your spine and your breath were both right. # music: laying-out-certain
+The feet go seven and four. The music goes five and six. On the eleventh count they come out together. Your spine and your breath were both right. # music: laying-out-certain
 
 You had thought it was a dance about shoes. You get all the way down on the floor for somebody who isn't there, and then you do it again.
 
@@ -541,7 +541,9 @@ Ambrose: Was it because of the shoes?
 
 Berit: Which shoes?
 
-Ambrose: The eighth pair, the one in my window. I put it out for you, and we stood and waited for your solo. You didn't come on.
+Ambrose: The eighth pair, the one in my window. I put it out for you, at the end of Laying Out.
+
+Ambrose: Then it was your solo, and we all stood and waited. You didn't come on.
 
 You had wondered how to tell the seven that Inward stopped because of you. Of course they know. They were there. # beat
 
@@ -551,26 +553,28 @@ Berit: Ambrose.
 
 Ambrose: Ten minutes, the band went round the same five notes. I stood and looked at those shoes telling you to go. # aim: Tell Ambrose why you didn't come on.
 
+For twenty years he has thought it was his fault. You have always said it was your knee.
+
 {
 - asked == "spine": SPINE: One did leave. One's bag was packed. It would be quite reasonable to let him blame the shoes.
 - asked == "breath": BREATH: and five and five and five, and it wasn't ten minutes, was it
 - asked == "hands": HANDS: We told you. We weren't there. We never saw any shoes.
-- else: For twenty years he has thought it was his fault. You have always said it was your knee. You wait for your knee to say so now, and it says nothing.
+- else: You wait for your knee to say so now, and it says nothing.
 }
 
-* [It was my knee.]
+* [It was my knee. # say]
     ~ told = "knee"
-    Berit: It was my knee, Ambrose. It gave way. It wasn't anything to do with you.
+    Berit: It gave way. It wasn't anything to do with you, Ambrose.
     It comes out smooth. You've said it to a husband, two doctors and a man at the bank.
     He looks at the knee. It is folded under you on the wet stone, and it has been for some minutes. # beat
-* [I don't know what it was.]
+* [I don't know what it was. # say]
     ~ told = "unknown"
-    Berit: I don't know why I didn't. I've always said it was my knee.
+    Berit: I tell people it was my knee.
     Ambrose: I thought you'd know. All this time I thought, well, at least she knows.
     Berit: I thought one of you would.
-* [It wasn't the shoes.]
+* [It wasn't the shoes. # say]
     ~ told = "shoes"
-    Berit: It wasn't the shoes. I promise you.
+    Berit: I promise you.
     Ambrose: How do you know?
     Berit: Because I never saw them.
     Ambrose: They were as near to you as that wall.
@@ -594,7 +598,9 @@ KNEE: Got him.
 === decision ===
 ~ c01_stage = "decide"
 
-Ambrose: So that's where the last four counts went. Down to the ground. I'd put a bench there instead. # scene: tull-shop # light: stove # aim: Decide how Laying Out will be done on the stage.
+You walk Ambrose back to the shop. He goes straight to his bench, and stands looking at it. # scene: tull-shop # light: stove # aim: Decide how Laying Out will be done on the stage.
+
+Ambrose: So that's where the last four counts went. Down to the ground. I'd put a bench there instead.
 
 Ambrose: You find a part, and then what?
 
@@ -602,7 +608,9 @@ Berit: Then somebody has to say how it goes on the stage. It used to be Odile.
 
 Ambrose: Well, she's not here. You are.
 
-Ambrose: I had the first pair and the eighth. So I'm down on the floor twice, every time. I can do it. I'm only telling you what it takes. # try: laying-out
+Ambrose: I had the first pair and the eighth. So I'm down on the floor twice, every time.
+
+Ambrose: I can do it. I'm only telling you what it takes. # try: laying-out
 
 * [Restore it. He goes down to the floor in the last four counts, as it was made. # decision # voice: SPINE # at: boathook # do: hang]
     ~ laying_out = "restore"
@@ -615,7 +623,7 @@ Ambrose: I had the first pair and the eighth. So I'm down on the floor twice, ev
     ~ laying_out = "leave"
     ~ heed_breath++
     Berit: The lights come up and the pairs are already there. Six minutes, and nobody comes.
-    Ambrose: So you'd see that it's been done, but not who by. That's housework, that is.
+    Ambrose: So you'd see that it's been done, but not who by. That's housework.
     Ambrose: I could carry them on, though? Before the audience comes. Then I'd know.
 * [Remake it. The pairs go from hand to hand, at the height of the bench. # decision # voice: HANDS # at: ambrose # do: carry]
     ~ laying_out = "remake"
@@ -625,22 +633,26 @@ Ambrose: I had the first pair and the eighth. So I'm down on the floor twice, ev
     Berit: She'll throw it at bench height.
     Ambrose: I did like it down there, though. Once I was there.
 
-- Ambrose lends you a pair of pattens, size thirty-eight. You walk home in them through the flood, with dry feet. # scene: patten-row # tide: slack # hold: none # aim: none
+- Berit: Have your weekend. Then come to the Weighhouse on Monday, and we'll try it.
+
+Ambrose: Then take these home, and bring them back on Monday. Size thirty-eight.
+
+You walk home through the flood in Ambrose's pattens, with dry feet. # scene: patten-row # tide: slack # hold: none # aim: Go home, and meet Ambrose at the Weighhouse on Monday.
 
 -> weighhouse
 
 // ------------------------------------------------------------------
 === weighhouse ===
 
-GOODS INWARD, it says outside, over the street door of the Weighhouse. Odile got her title from it. She let the critics think it was something deeper. # scene: weighhouse-lobby # way: Monday, across the bridge. # tide: low # light: pass-door # aim: Go through the lobby to the stage door, behind the red curtain.
+It is Monday morning. The city used to weigh its goods here, and it still says GOODS INWARD over the street door. # scene: weighhouse-lobby # way: Monday, across the bridge. # tide: low # light: pass-door # aim: Go through the lobby to the stage door, behind the red curtain.
 
-It is Monday morning. The city used to weigh its goods here, and you still have to walk over the scale to get in.
+Odile got her title from that. She let the critics think it was something deeper.
 
 * [Go through to the stage. # at: pass-door]
 
-- There are two steps down, in the dark. Your feet take them before you can warn them. # scene: weighhouse-stage
+- Your feet took the steps before you could warn them. You have changed in the old dressing room, which is as cold as ever. # scene: weighhouse-stage
 
-Pell: When you're ready. Or not. He's brought eight pairs in a laundry bag and I've got a flask. # aim: Warm up, or start with Ambrose.
+Pell: When you're ready. Or not. Ambrose has brought eight pairs in a laundry bag, and I've brought tea. # aim: Warm up, or start with Ambrose.
 
 * [Lie on your back and let the floor have you. # at: bare-stage # do: lie]
     A bone at a time. At twenty-four that took a minute. Now it takes nine, and the left shoulder won't.
@@ -651,7 +663,7 @@ Pell: When you're ready. Or not. He's brought eight pairs in a laundry bag and I
 
 - Ambrose: It was made for seven of us. I'm only one.
 
-Ambrose: Here. This is Hedda's pair. She's late.
+Ambrose: Hedda danced next to me. Here, this is her pair. She's late.
 
 Berit: She's twenty years late.
 
@@ -661,7 +673,12 @@ Berit: I'll walk where she walked, and leave it where she stopped. Then I'll do 
 
 + [Go on. # learned]
 
-- Ambrose: And me? Somebody has to tell me how it should go. # aim: Give Ambrose a note, and watch him do it.
+- {
+- laying_out == "leave":
+    Ambrose: And me? What do I do, while nobody comes? # aim: Watch the stage with the pairs set out, and nobody there.
+- else:
+    Ambrose: And me? Somebody has to tell me how it should go. # aim: Watch Ambrose try his part.
+}
 
 Berit: Take it inward a bit.
 
@@ -673,17 +690,17 @@ You haven't the least idea. There's nobody behind you to look round at. # beat
 
 {
 - laying_out == "restore":
-    For the first pair you're beside him. For the second you have moved off a little, and he hasn't noticed. # dance: laying-out-restored memory=0.1 # music: laying-out-certain
-    He goes down like a man getting into cold water, by stages, with his eyes open. It takes him three goes to get up.
+    The first time he does it, you're beside him. The second time you have moved off a little, and he hasn't noticed. # dance: laying-out-restored memory=0.1 # music: laying-out-certain
+    He goes down like a man getting into cold water, by stages, with his eyes open. It takes him three tries to get up.
     Ambrose: Twenty years ago that was easy, and I was thinking about my supper. # music: off
 - laying_out == "leave":
-    The pairs stand where he set them before you came. He waits by Pell's desk, and nobody walks on. # dance: laying-out-left memory=1
-    You could swear to one of the people. It's in the way the pairs stand, a little pigeon-toed on the left.
+    The pairs stand where the two of you set them. He waits by Pell's desk, and nobody walks on. # dance: laying-out-left memory=1
+    One pair has its left toe turned in. You'd know whose feet those are anywhere.
     Ambrose has his arms folded. His right foot is doing the walk.
 - else:
     He hands you the pair at the height of the bench. Your weight goes into his palm, and he gives it back. # dance: laying-out-remade memory=0.1 # music: laying-out-remade
-    There's nobody down on the floor. You miss them, and you do it again.
-    Ambrose: It's like doing the washing-up with a lot of people. # music: off
+    There's nobody down on the floor. You miss the floor, and you do it again.
+    Ambrose: It's like doing the dishes with a lot of people. # music: off
 }
 
 That leaves the eighth pair. He puts it in your hands. There is one tape cross left, the pale one by the curtain. # hold: eighth-pair # light: tape-cross # aim: Put the eighth pair on the pale cross by the curtain.
@@ -698,11 +715,13 @@ Ambrose: I got it wrong last time. Which way round?
     ~ facing = "out"
     Berit: Out. Whoever it is might want to leave. They ought to have shoes for that as well.
     He thinks about it, and his shoulders come down.
-* [You do it. I'll look the other way. # at: ambrose # do: carry]
+* [You do it. I'll look the other way. # say # at: ambrose # do: carry]
     ~ facing = "his"
     You turn your back. You hear the wood touch down, once, and stay down.
 
-- Pell: Ambrose. Come and hold a torch. I've lost a fuse. # move: ambrose to=off # hold: none # light: stage-right-wing # aim: Stand where you waited that night, behind the second curtain.
+- Pell: Ambrose, come and hold a light. I've lost a fuse. # move: ambrose to=off
+
+Pell: Lome, stand where you used to wait. Tell me if the lamp there comes on. # hold: none # light: stage-right-wing # aim: Stand where you waited that night, behind the second curtain.
 
 * [Stand behind the second curtain, and take hold of it. # at: stage-right-wing # do: hold]
 
@@ -718,6 +737,8 @@ At the height of your hip the cloth is worn smooth, in a patch the size of a pal
 - else: You told Ambrose on Friday that you never saw the shoes. You look now. From here you couldn't miss them.
 }
 
+There is no lamp yet. Across the stage Pell calls what she always called, before anybody went on.
+
 Pell: Standing by?
 
 Nobody says go. # beat
@@ -728,15 +749,17 @@ You don't know this one.
 
 EAR: Drips. There's a bucket up there somewhere. Carry on, don't mind me.
 
-Berit: How long have you been there?
+You ask, without moving your lips, how long it has been there.
 
-EAR: I don't do how long. I do counts. There's a big one I've had going twenty years, it's enormous. And there's the little one, from that night.
+EAR: I don't do how long. I do counts. There's a big one I've had going twenty years.
 
-Berit: I thought we lost count that night.
+EAR: And there's the little one, from that night.
+
+You thought you had all lost count that night.
 
 EAR: You might have. I didn't. # beat
 
-EAR: It went up, and it came back down, and it finished. It's the only one I've ever got to close.
+EAR: The little one went up, and it came back down, and it finished. It's the only one I've ever got to close.
 
 { facing == "his": From here you can see quite well which way he set the eighth pair. You don't say. }
 
@@ -796,7 +819,7 @@ EAR: One, two, three.
 - what == "training-door" && how == "near":
     BREATH: soup, and wet coats, and
 - what == "training-door" && how == "early":
-    Pell: I haven't finished, Lome.
+    Pell: I haven't finished, Lome. Come back here.
 - what == "thing" && how == "early":
     Pell: Leave that. I'm over here.
 - what == "room" && how == "run":
@@ -824,7 +847,7 @@ EAR: One, two, three.
 - what == "driver-door" && how == "near":
     KNEE: He takes that bend too fast.
 - what == "child" && how == "near":
-    HANDS: That mitten's been darned twice.
+    HANDS: That mitten's been mended twice.
 - what == "tram-hands" && how == "off1":
     The child does that one too.
 - what == "tram-hands" && how == "off2":
@@ -894,7 +917,7 @@ EAR: One, two, three.
 - what == "joris-pattens" && how == "name":
     Look at the big pattens by the door.
 - what == "joris-pattens" && how == "look":
-    Ambrose: Those are Joris's. Size forty-six. Mind, or you'll fall in.
+    Ambrose: Those are Joris's. Size forty-six. Careful, or you'll fall in.
 - what == "stove" && how == "name":
     Warm your hands at the stove.
 - what == "stove" && how == "look":
@@ -910,7 +933,7 @@ EAR: One, two, three.
 - what == "stove" && how == "near":
     BREATH: warm from the stove, just the one side
 - what == "bench" && how == "run":
-    KNEE: Mind the bench.
+    KNEE: Watch the bench.
 - what == "bench" && how == "near" && heed_hands >= 2:
     HANDS: Swept underneath. Who sweeps under a bench?
 - what == "bench" && how == "near":
@@ -920,7 +943,7 @@ EAR: One, two, three.
 - what == "soles" && how == "run":
     Ambrose: Those soles are all right. They've had worse.
 - what == "calendar" && how == "near":
-    SPINE: This calendar has said March for two years.
+    SPINE: This calendar has said March for four years.
 - what == "joris-pattens" && how == "near":
     HANDS: Big pattens. New straps. Nobody's walked in them.
 - what == "kettle-curtain" && how == "near":
@@ -961,6 +984,8 @@ EAR: One, two, three.
     KNEE: Wet stone. Wet stone.
 - what == "railing" && how == "touch":
     HANDS: Cold railing. There's a barnacle on it.
+- what == "thing" && how == "early":
+    Ambrose: Leave that. Come back here, next to me.
 - what == "water" && how == "near":
     BREATH: the water comes in, and it stops, and
 - what == "neighbour" && how == "near":
@@ -968,7 +993,7 @@ EAR: One, two, three.
 - what == "lamp" && how == "run":
     Ambrose: Bring the lamp back. I can't see what I'm doing.
 - what == "chip-fork" && how == "near":
-    KNEE: Someone's dropped a chip fork. Don't slip.
+    KNEE: Someone's dropped a wooden fork. Don't slip.
 - what == "ambrose-down" && how == "off1":
     Ambrose: No, go on. I was coming down with you.
 - what == "ambrose-down" && how == "off2":
@@ -987,9 +1012,11 @@ EAR: One, two, three.
 
 // The aim while the player is free to choose, when it changes with what she has done. "" leaves the last # aim: as it was.
 === function aim_now() ===
-{ c01_stage == "look":
+{
+- c01_questions == 1: Ask Pell one more thing before you answer her.
+- c01_stage == "look":
     { c01_objects:
-    - 0: Look at three things in the shop, for a clue.
+    - 0: Look at three things in the shop, while Ambrose makes the tea.
     - 1: Look at two more things in the shop.
     - 2: Look at one more thing in the shop.
     - else: Go back to Ambrose at the bench, and ask him to show you again.
@@ -1064,7 +1091,7 @@ EAR: One, two, three.
 - what == "laying-out-places" && how == "off2":
     Pell: Casimir went round that. He said it was damp.
 - what == "laying-out-places" && how == "off3":
-    Ambrose: Those two? Always within reach of each other.
+    Ambrose: Noor and Piet? Always within reach of each other.
 - what == "laying-out-places" && how == "help":
     Ambrose: There's Sunniva. You never had to look for her.
 }
