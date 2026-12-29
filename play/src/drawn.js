@@ -11,7 +11,7 @@ let ready = false; export const prepare = m => { if (!ready) { prepareClip(m); r
 export class Drawn {
   constructor(id, person) { this.id = id; this.person = person; const c = this.c = document.createElement('canvas'); c.width = c.height = 8; try { this.R = createRenderer(c, { transparent: true }); } catch (e) { console.info('no drawn figure here:', e.message); } }
   inDrawing(at) { const { q, at: a } = this.is, o = q.slice(), d = [at.x - a.x, at.y - a.y, at.z - a.z]; for (let i = 0; i < o.length; i++) o[i] += d[i % 3] * 1000; return o; }
-  ground(hex) { if (this.hex !== hex) { this.hex = hex; this.R?.setStage({ transparent: true, ground: hex, lines: [], shadow: false }); } }
+  ground(hex) { if (this.hex !== hex) { this.hex = hex; this.R?.setStage({ transparent: true, ground: hex, lines: [], shadow: false, wash: true }); } } // wash: the one tone of somebody who walks is laid as a light wash and not flat (`WASH` in ../../src/figure.js; the developer said yes to it on 29 December). Leave the word out and the tone is flat again
   // pose: joints in millimetres in the scene. at: { x, y, z } her spot. o: { time, paint, memory, doubt, alpha, line, outfit, nib, quick } (nib: how heavy her line is, 1 as designed; quick: feet are crossing, take the pose twice as often, with the same hand)
   draw(g, V, pose, at, o) {
     if (!this.R) return false; const n = pose.length, q = this.q?.length === n ? this.q : (this.q = new Float32Array(n)); for (let i = 0; i < n; i += 3) { q[i] = pose[i] / 1000 - at.x; q[i + 1] = pose[i + 1] / 1000 - at.y; q[i + 2] = pose[i + 2] / 1000 - at.z; }

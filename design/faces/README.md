@@ -31,7 +31,7 @@ Not taken from either: anything about how a head is turned in a scene (that is t
 
 ## The wash, tried twice
 
-The developer asked to try it. It is in `src/figure.js` and **off**: `setStage({ wash: true })` turns it on. Pictures in `wash/`, flat on the left.
+The developer asked to try it, saw the pictures, and on 29 December said the light one can stay on. It is in `src/figure.js`, and the game asks for it in `play/src/drawn.js` (`wash: true` in `Drawn.ground()`); without that word the tone is flat. Pictures in `wash/`, flat on the left.
 
 - **First, heavy** (`first-heavy-*.jpg`): shade away from the light, small blotches, darker towards the floor, pigment at the edge. [`gemini-third.md`](gemini-third.md) is Gemini on it, and it was right on every count I could check in the pictures: the blotches made cloth look like felt, the shade bruised faces and greyed Ambrose's white beard, the floor term turned bare shins and feet brown, and the white rehearsal suit looked soiled. Not kept.
 - **Second, light** (`second-light-sheet.jpg`, `second-light-street.jpg`): one or two broad changes down a garment, a light shade that spares skin and anything pale, nothing towards the floor or at the edge. It does no harm that I can find and takes a little of the cut-out look off a coat. It is also slight: at the game's size (the street picture is enlarged twice) a player may not notice it. And since `e9b0fb1` the two of them are in the full paint at every played moment, so the flat tone is seen only while she walks about.
@@ -49,5 +49,5 @@ The developer: "the hand is not rendering correctly in tram, especially the othe
 - The head is still small: about 120 pixels high, because a figure's picture is capped at 1500 pixels for 2.45 m. A face that carries a scene needs the view to come nearer, which is being built in `play/src/`.
 - Pell has no figure. The six dancers are chalk outlines without features; `PEOPLE.dancer` has the plain face.
 - The child on the tram and the chalk dancers are drawn in `play/src/` and still take the room's colour for skin.
-- The cloth is flat colour while she walks, unless the wash below is turned on.
+- While she walks the cloth is one tone, laid as the light wash (above); it has no folds or shading of its own.
 - Checked in Chrome on an M2 only.

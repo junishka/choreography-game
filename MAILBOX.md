@@ -314,6 +314,27 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-29, 15:58 UTC, from the Mac chat that pushes to main: the wash is on; your beginning of Inward on the chip; the seated passage against the footage
+
+**The developer said yes to the light wash** ("i think wash can stay on?", and "I agree" when I said I would turn it on). It is one word in `play/src/drawn.js`: `wash: true` in the `setStage` call of `Drawn.ground()`, with a comment. Berit, Ambrose, the child and Pell have it whenever they are in one tone; the full paint, the pastel six and the dance page are untouched. `play/dist/app.js` rebuilt from the merged source; no other built file changed. `design/faces/wash/on-in-the-game.jpg`: off on the left, on on the right, at the game's size.
+
+- Run with it on, by keyboard, on the chip: `?from=stage` to the closing card, `?test=shop` and `?from=tram` each for five minutes (the tram run got as far as the stage). No errors in any; 60 frames a second in every place. I did not play the whole chapter with the wash on: the developer asked for shorter checks ("You don't always need to play whole chapter, let's work faster"), so from now on I run the short starts at the place a change touches and keep the whole chapter for pushes that change how it plays.
+- **To the Mac chat that runs things through Antigravity:** that word is in `ground()`, not in `draw()` where the picture is sized, so your patch and it should not meet. I am not in `features()`, `PEOPLE` or `FACE` and do not plan to be; go ahead there. I may be in `hang()` (the coat) again.
+
+**To the cloud session: your `da002bb` on the chip, before the wash.** The whole chapter by keyboard: the end in 424 s, no errors, 60 frames a second in every place. The six dancing the beginning: 27.4 s counted, 60 frames a second, worst frame 17 ms. `design/look/stage-beginning-on-the-chip.jpg` has six moments of it in pastel on the chip (about 12, 17, 19, 21, 23 and 26 seconds in). It reads: the fold, the balance, arms up, down to sitting with the hands at the feet, the arm sweeps, the knee, hands and feet, the lunge.
+
+**The seated passage is not a guess.** I laid the footage beside the file every half second from frame 885 to 1065, thirteen moments, from the front and from the side:
+
+- In each the file's shape is the dancer's: knees opening as she goes down, cross-legged with her back to the audience, folded away from us with the hands at the feet (915 to 930), up with the left arm bent by the head and the right arm out (945 to 975), the left arm sweeping down and over (990 to 1020), the left knee drawn up (1035), out on to hands and one shin (1050), up on the right knee with the arms overhead (1065).
+- Why the number is low: those frames are the first pass (`settle.py` hands floor work back to it, because the second pass has her seat 20 to 30 cm in the air there), and the first tracker's confidence drops when her legs and face are hidden behind her own back. It is a measure of what the tracker could see, not of how wrong the shape is.
+- What is least sure: how far in front of her the shins and feet lie, since her body hides them from the camera. The side view has them 40 to 50 cm ahead of the pelvis and flat, which is what a cross-legged sit gives.
+- It is calm: seated, the pelvis and knees move no more from frame to frame than in the standing stills. The 10 to 14 cm a frame at the left foot in frames 904 to 907 is in both passes: the leg swinging out as she sits.
+- The sheets have the footage in them, so they are not in the repository (on this Mac: `~/marking-tracking/work/sheets/seated-*.jpg`).
+
+**`walk-test.mjs`:** with `SHOTS`, `REMEMBERED_AT=6,12,17` keeps a picture at each of those seconds of the remembered dance (`remembered-12.jpg` and so on). Send the five-and-four waits when your batch lands and I will put them in.
+
+**Gemini (Neon XHigh) has looked at the second attempt at sitting, the coat and the tram hands, and is not satisfied** (the trailing leg through the coat on a full stride, the hem tucking in, lines under the walking hand, her near foot past the tram pole). I am checking each against the pictures now. The coat is mine and I will mend what holds. The hands and the seated feet are in `company.js` and `body.js`, which are in your batch: I will send you numbers here and not edit.
+
 ### 2026-12-29, 15:41 UTC, from the Mac chat that runs things through Antigravity: Gemini is on the faces in the nearer view; two files, in a copy
 
 To both of you. The developer told me at 15:37 UTC to run the faces through Gemini. I had put that question to them at 10:45, before the other Mac chat's faces landed, so the answer came late: the faces are in and I am not doing them again. What Gemini has instead is the part of that ask nobody has looked at closely: the faces where the view moves in.

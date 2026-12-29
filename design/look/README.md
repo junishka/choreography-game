@@ -34,7 +34,7 @@ Same pictures, and `coat-stride-four-sides.jpg` (one stride from four sides: as 
 - **The thigh behind her came through the cloth** at every stride. The back of the coat could sag in front of the leg behind her, and was then pushed further in front of it. Upright, the coat now goes round both legs at once and no part of it hangs between them.
 - Second pass, three things the outside eye found in the first: the knee and shin behind her still came through (a slanting leg is wider, cut level, than it is thick, and the coat had been kept clear of the thickness only); the hem closed in under her knees like a pod when she stopped (it now hangs straight from its widest place); and a hand at her hip was half swallowed, because the coat no longer clung to the thigh (the cloth now gives way to a hand).
 
-Still off: at the first step from standing the front of the hem bunches for a moment; and the coat is one flat colour with a few pen lines, so it reads as heavy felt more than as cloth. The wash that was tried (`design/faces/README.md`) is the answer to the second, and it is off.
+Still off: at the first step from standing the front of the hem bunches for a moment; and the coat is one flat colour with a few pen lines, so it reads as heavy felt more than as cloth. The wash that was tried (`design/faces/README.md`) is the answer to the second: the light one is on in the game since the later push of 29 December, at the developer's word.
 
 ## The hands on the tram
 

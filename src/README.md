@@ -85,7 +85,7 @@ What tells one person from another is in `PEOPLE`:
 
 ### The wash
 
-Not on in the game yet: the developer is choosing from pictures (`design/faces/wash/`). `setStage({ wash: true })` turns it on, or `wash: [shade, uneven, floor, edge]` with four strengths of your own; without it the walked figure's tone is flat as before, and drawn for drawn the same.
+On in the game since 29 December: the developer chose it from pictures (`design/faces/wash/`), and `Drawn.ground()` in `play/src/drawn.js` asks for it, so Berit, Ambrose, the child and Pell have it whenever they are in one tone. `setStage({ wash: true })` turns it on, or `wash: [shade, uneven, floor, edge]` with four strengths of your own; without it the walked figure's tone is flat as before, and drawn for drawn the same. The dance page does not ask for it.
 
 With it the walked figure's one tone is laid as a wash (`WASH` in `figure.js`):
 
