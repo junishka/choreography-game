@@ -424,19 +424,24 @@ This two-bar tune sits cleanly above the figure (`B4–F#5`), leaves a 1-count b
 
 All seven phrases share the same two-bar, four-chord cycle (`Am9 → Fmaj7 | D6/9 → G6/9`, `22.0` counts = `17.6 s` per phrase). That gives `score/score.js` a major structural advantage: **any subset of recovered sections can be active in any order without ever clashing with the chords.** While sections are still missing, their two-bar slots remain open instrumental water over the repeating figure, leaving the player hearing fragments of a larger song; only when all seven sections are back do Phrases 1–7 join end-to-end into one unbroken **14-bar (`154`-count, `123.2 s`)** melody.
 
-The overall melodic arch across the seven phrases:
-1. **Phrase 1 — Laying Out** (`B4–F#5`): Sets the spacious five-note-per-bar motif (`E5–C5–B4–E5–C5`, lifted to Dorian `F#5`) and pauses open on `B4`.
-2. **Phrase 2** (`A4–G5`): Resolves `B4 → C5`, lifts to `G5`, and curves warmly down to `A4`.
-3. **Phrase 3** (`D4–B4`): Drops into intimate low water (`E4–D4`), then climbs steadily back out to `B4`.
-4. **Phrase 4** (`A4–G5`): Long bowed suspensions (`E5` and `D5` held across counts 5–7) that bridge both `5 + 6` and the misremembered `7 + 4`, opening up to `G5`.
-5. **Phrase 5** (`A4–G5`): Buoyant, dancing syncopation from the rehearsal floor, cresting at `G5`.
-6. **Phrase 6** (`B4–A5`): The **sole `A5` summit** of the entire tune — wide, luminous vocal arches descending gently to `B4`.
-7. **Phrase 7** (`G4–E5`): Recalls Phrase 1's opening (`E5–C5–B4`) and bends it homeward to `A4`, closing the circle.
+### Correction Notes (Section Order, Voice/Marimba Roles, and the Mooring Duet)
+- **Correct section order and voices:** (1) **Laying Out** — First Organ, (2) **Herring** — Clarinet, (3) **Mooring (Noor)** — Bass Clarinet, (4) **Mooring (Piet)** — Viola, (5) **Ebb** — Wordless Voice, (6) **Reeds** — Marimba, (7) **The Holding** — Second Organ.
+- **Why Phrase 5 (Ebb — Wordless Voice) was moved fifth and Phrase 6 (Reeds — Marimba) rewritten from scratch:** Simply swapping my old Phrases 5 and 6 would have given the marimba `2.0`-count held notes it cannot sustain and left the voice carrying a choppy dotted rhythm. Instead, I placed the soaring vocal `A5` summit fifth on **Ebb** — which fits both the golden-ratio peak of a 7-phrase song and the image of high tide cresting and turning back out — and **rewrote Phrase 6 (Reeds) idiomatically for marimba**: crisp `0.5`-count and `1.0`-count wooden ripples (`0.5 + 0.5 + 1.0` cells, never asking a rosewood bar to ring past `1.0` count) that shimmer downward (`G5 → B4`) like wind through harbour reeds before handing off to **The Holding**.
+- **Mooring duet check (Phrases 3 and 4 played simultaneously):** Checking my earlier Phrase 3 against Phrase 4 bar-by-bar turned up three clashes when played together: (a) Bar 6 count `6.0` (`G4`) rubbed a harsh minor 9th against Dorian `D6/9`'s `F#` whenever the duet runs in `7 + 4`, (b) Bar 5 count `3.0` (`E4` under `D5`) created an awkward static 7th, and (c) Bar 6 counts `3.0–5.0` (`F#4/F#5 → E4/E5`) moved in parallel octaves. I rewrote **Phrase 3 — Mooring (Noor)** so it stands cleanly on its own in the bass clarinet's warm singing register (`A3–B4`) AND locks with **Phrase 4 — Mooring (Piet)** in pure 3rds, 5ths, 6ths, 10ths, and 12ths with contrary/oblique motion (zero parallel octaves, zero parallel 5ths, and zero clashes in either `5 + 6` or `7 + 4`, holding `A4` under `E5` across counts `5.0–8.0` in Bar A and `B3` under `D5` across counts `5.0–8.0` in Bar B).
+
+The overall melodic arch across the seven sections:
+1. **Laying Out** (`B4–F#5`, First Organ): Sets the spacious five-note-per-bar motif (`E5–C5–B4–E5–C5`, lifted to Dorian `F#5`) and pauses open on `B4`.
+2. **Herring** (`A4–G5`, Clarinet): Resolves `B4 → C5`, lifts to `G5`, and curves warmly down to `A4`.
+3. **Mooring (Noor)** (`A3–B4`, Bass Clarinet): Dips into dark harbour water (`E4–G4–A4`, `F#4–D4–A3–B3`), then climbs in clean counterpoint up to `B4`.
+4. **Mooring (Piet)** (`A4–G5`, Viola): Long bowed suspensions (`E5` and `D5` held across counts `5–7`) built for both `5 + 6` and `7 + 4` and as a simultaneous duet with Noor, opening up to `G5`.
+5. **Ebb** (`B4–A5`, Wordless Voice): The **sole `A5` summit** of the entire tune — wide, luminous vocal arches cresting off Mooring's `G5` and ebbing gently down to `B4`.
+6. **Reeds** (`A4–G5`, Marimba): Idiomatic `0.5`- and `1.0`-count rosewood ripples catching the afterglow in wind-swept steps, never stealing Ebb's `A5` summit.
+7. **The Holding** (`G4–E5`, Second Organ): Recalls Laying Out's opening (`E5–C5–B4`), bends inward to `A4`, and brings the 14-bar song peacefully home.
 
 ---
 
-### Phrase 1 — Section 1: **Laying Out** *(LAYING OUT'S PHRASE)*
-*Identical to Section 2.4 above. Owning section: Organ 1 (sung by Clarinet in ensemble, or upper manual / solo voice when heard alone).*
+### Phrase 1 — Section 1: **Laying Out** (First Organ) *(LAYING OUT'S PHRASE)*
+*Identical to Section 2.4 above. Owning section: First Organ (sung by Clarinet in ensemble, or upper manual / solo voice when heard alone).*
 
 | Bar | Start Count | Note | Length (counts) |
 |---|---:|---|---:|
@@ -455,8 +460,8 @@ The overall melodic arch across the seven phrases:
 | Bar 2 | `9.0` | `B4` | `2.0` |
 | Bar 2 | `11.0` | `rest` | `1.0` |
 
-### Phrase 2 — Section 2 *(Clarinet's section — Answering Step)*
-*Picks up Phrase 1's open `B4` with a tender half-step resolution to `C5`, climbs to `G5`, and settles on `A4`.*
+### Phrase 2 — Section 2: **Herring** (Clarinet)
+*Picks up Laying Out's open `B4` with a tender half-step resolution to `C5`, climbs to `G5`, and settles on `A4`.*
 
 | Bar | Start Count | Note | Length (counts) |
 |---|---:|---|---:|
@@ -477,30 +482,29 @@ The overall melodic arch across the seven phrases:
 | Bar 4 | `10.0` | `A4` | `1.0` |
 | Bar 4 | `11.0` | `rest` | `1.0` |
 
-### Phrase 3 — Section 3 *(Bass Clarinet's section — Low Water)*
-*Dips warmly into the low chest register (`D4–B4`, ideal for Viola or Bass Clarinet's singing clarion/upper-chalumeau), creating vertical contrast before rising back out to `B4`.*
+### Phrase 3 — Section 3: **Mooring (Noor)** (Bass Clarinet) *(Revised for Duet with Phrase 4)*
+*Sings in the bass clarinet's velvety upper-chalumeau/clarion register (`A3–B4`). Works both solo and simultaneously underneath Phrase 4 (Piet) in `5 + 6` and `7 + 4` with zero clashes (pure m6, P5, M3, M10, P12, m10, M6, m6 intervals against Piet).*
 
 | Bar | Start Count | Note | Length (counts) |
 |---|---:|---|---:|
 | Bar 5 (`Am9 → Fmaj7`) | `1.0` | `rest` | `1.0` |
-| Bar 5 | `2.0` | `E4` | `2.0` |
-| Bar 5 | `4.0` | `G4` | `1.0` |
-| Bar 5 | `5.0` | `A4` | `1.0` |
-| Bar 5 | `6.0` | `A4` | `2.0` |
+| Bar 5 | `2.0` | `E4` | `1.0` |
+| Bar 5 | `3.0` | `G4` | `2.0` |
+| Bar 5 | `5.0` | `A4` | `3.0` |
 | Bar 5 | `8.0` | `G4` | `1.0` |
 | Bar 5 | `9.0` | `E4` | `2.0` |
 | Bar 5 | `11.0` | `rest` | `1.0` |
 | Bar 6 (`D6/9 → G6/9`) | `1.0` | `rest` | `1.0` |
-| Bar 6 | `2.0` | `F#4` | `2.0` |
-| Bar 6 | `4.0` | `E4` | `1.0` |
-| Bar 6 | `5.0` | `D4` | `1.0` |
-| Bar 6 | `6.0` | `G4` | `3.0` |
-| Bar 6 | `9.0` | `A4` | `1.0` |
+| Bar 6 | `2.0` | `F#4` | `1.0` |
+| Bar 6 | `3.0` | `D4` | `1.0` |
+| Bar 6 | `4.0` | `A3` | `1.0` |
+| Bar 6 | `5.0` | `B3` | `3.0` |
+| Bar 6 | `8.0` | `G4` | `2.0` |
 | Bar 6 | `10.0` | `B4` | `1.0` |
 | Bar 6 | `11.0` | `rest` | `1.0` |
 
-### Phrase 4 — Section 4 *(Viola's section — The Wrong Count)*
-*Long, aching bowed suspensions (`E5` and `D5` held from count 5.0 to count 8.0) built to pull across both `5 + 6` and the misremembered `7 + 4` division, lifting on `G5` at the close.*
+### Phrase 4 — Section 4: **Mooring (Piet)** (Viola) *(Duet Partner to Phrase 3)*
+*Long, aching bowed suspensions (`E5` and `D5` held from count `5.0` to `8.0`) built to pull across both `5 + 6` and the misremembered `7 + 4` division, lifting on `G5` at the close — and pairing directly above Phrase 3 (Noor) as the Mooring duet.*
 
 | Bar | Start Count | Note | Length (counts) |
 |---|---:|---|---:|
@@ -520,52 +524,66 @@ The overall melodic arch across the seven phrases:
 | Bar 8 | `10.0` | `G5` | `1.0` |
 | Bar 8 | `11.0` | `rest` | `1.0` |
 
-### Phrase 5 — Section 5 *(Marimba's section — Turning Out)*
-*Lighter, kinetic, and buoyant — springing off Phrase 4's `G5` with dancing dotted-eighth figures and returning to `G5` to launch the climax.*
+### Phrase 5 — Section 5: **Ebb** (Wordless Voice) *(Moved to 5th — Vocal Summit)*
+*The emotional summit of the entire tune: picking up off Mooring's rising `G5`, broad unhurried vocal arches crest on the piece's sole `A5` and ebb gracefully back down to `B4`.*
 
 | Bar | Start Count | Note | Length (counts) |
 |---|---:|---|---:|
-| Bar 9 (`Am9 → Fmaj7`) | `1.0` | `G5` | `1.5` |
-| Bar 9 | `2.5` | `E5` | `0.5` |
-| Bar 9 | `3.0` | `C5` | `1.0` |
-| Bar 9 | `4.0` | `D5` | `1.0` |
-| Bar 9 | `5.0` | `E5` | `1.0` |
-| Bar 9 | `6.0` | `G5` | `1.5` |
-| Bar 9 | `7.5` | `E5` | `0.5` |
-| Bar 9 | `8.0` | `C5` | `1.0` |
-| Bar 9 | `9.0` | `A4` | `2.0` |
+| Bar 9 (`Am9 → Fmaj7`) | `1.0` | `A5` | `2.5` |
+| Bar 9 | `3.5` | `G5` | `0.5` |
+| Bar 9 | `4.0` | `E5` | `2.0` |
+| Bar 9 | `6.0` | `A5` | `2.5` |
+| Bar 9 | `8.5` | `G5` | `0.5` |
+| Bar 9 | `9.0` | `E5` | `2.0` |
 | Bar 9 | `11.0` | `rest` | `1.0` |
 | Bar 10 (`D6/9 → G6/9`) | `1.0` | `F#5` | `2.0` |
 | Bar 10 | `3.0` | `E5` | `1.0` |
-| Bar 10 | `4.0` | `D5` | `1.0` |
-| Bar 10 | `5.0` | `A4` | `1.0` |
-| Bar 10 | `6.0` | `B4` | `2.0` |
-| Bar 10 | `8.0` | `E5` | `1.0` |
-| Bar 10 | `9.0` | `G5` | `2.0` |
+| Bar 10 | `4.0` | `D5` | `2.0` |
+| Bar 10 | `6.0` | `E5` | `2.0` |
+| Bar 10 | `8.0` | `D5` | `1.0` |
+| Bar 10 | `9.0` | `B4` | `2.0` |
 | Bar 10 | `11.0` | `rest` | `1.0` |
 
-### Phrase 6 — Section 6 *(Wordless Voice's section — Opening Night)*
-*The emotional summit of the entire tune: broad, unhurried vocal arches reaching the piece's only `A5`, then easing gently back down to `B4`.*
+### Phrase 6 — Section 6: **Reeds** (Marimba) *(Rewritten Idiomatically for Marimba)*
+*Written specifically for rosewood bars: every note is `0.5` or `1.0` count (`0.4 s` or `0.8 s`, well inside a marimba bar's natural singing decay — no unplayable sustained notes). Crisp `0.5 + 0.5 + 1.0` wind-ripples pick up Ebb's `B4` via `C5–E5–G5`, catch the Dorian `F#5` light in Bar 12, and settle gently on `B4` for The Holding.*
 
 | Bar | Start Count | Note | Length (counts) |
 |---|---:|---|---:|
-| Bar 11 (`Am9 → Fmaj7`) | `1.0` | `A5` | `2.5` |
-| Bar 11 | `3.5` | `G5` | `0.5` |
-| Bar 11 | `4.0` | `E5` | `2.0` |
-| Bar 11 | `6.0` | `A5` | `2.5` |
-| Bar 11 | `8.5` | `G5` | `0.5` |
-| Bar 11 | `9.0` | `E5` | `2.0` |
+| Bar 11 (`Am9 → Fmaj7`) | `1.0` | `C5` | `0.5` |
+| Bar 11 | `1.5` | `E5` | `0.5` |
+| Bar 11 | `2.0` | `G5` | `1.0` |
+| Bar 11 | `3.0` | `E5` | `0.5` |
+| Bar 11 | `3.5` | `C5` | `0.5` |
+| Bar 11 | `4.0` | `B4` | `1.0` |
+| Bar 11 | `5.0` | `C5` | `0.5` |
+| Bar 11 | `5.5` | `E5` | `0.5` |
+| Bar 11 | `6.0` | `E5` | `1.0` |
+| Bar 11 | `7.0` | `C5` | `0.5` |
+| Bar 11 | `7.5` | `A4` | `0.5` |
+| Bar 11 | `8.0` | `C5` | `1.0` |
+| Bar 11 | `9.0` | `E5` | `0.5` |
+| Bar 11 | `9.5` | `C5` | `0.5` |
+| Bar 11 | `10.0` | `A4` | `1.0` |
 | Bar 11 | `11.0` | `rest` | `1.0` |
-| Bar 12 (`D6/9 → G6/9`) | `1.0` | `F#5` | `2.0` |
-| Bar 12 | `3.0` | `E5` | `1.0` |
-| Bar 12 | `4.0` | `D5` | `2.0` |
-| Bar 12 | `6.0` | `E5` | `2.0` |
+| Bar 12 (`D6/9 → G6/9`) | `1.0` | `D5` | `0.5` |
+| Bar 12 | `1.5` | `F#5` | `0.5` |
+| Bar 12 | `2.0` | `E5` | `1.0` |
+| Bar 12 | `3.0` | `F#5` | `0.5` |
+| Bar 12 | `3.5` | `E5` | `0.5` |
+| Bar 12 | `4.0` | `D5` | `1.0` |
+| Bar 12 | `5.0` | `B4` | `0.5` |
+| Bar 12 | `5.5` | `D5` | `0.5` |
+| Bar 12 | `6.0` | `E5` | `1.0` |
+| Bar 12 | `7.0` | `D5` | `0.5` |
+| Bar 12 | `7.5` | `B4` | `0.5` |
 | Bar 12 | `8.0` | `D5` | `1.0` |
-| Bar 12 | `9.0` | `B4` | `2.0` |
+| Bar 12 | `9.0` | `E5` | `0.5` |
+| Bar 12 | `9.5` | `D5` | `0.5` |
+| Bar 12 | `10.0` | `B4` | `1.0` |
 | Bar 12 | `11.0` | `rest` | `1.0` |
 
-### Phrase 7 — Section 7 *(Organ 2's section — Clearing the Floor)*
-*Recalls Phrase 1's opening (`E5–C5–B4`), turns inward to `A4` instead of leaping away, and settles softly home.*
+### Phrase 7 — Section 7: **The Holding** (Second Organ)
+*Recalls Laying Out's opening (`E5–C5–B4`), bends inward to `A4` instead of leaping away, and settles softly home.*
 
 | Bar | Start Count | Note | Length (counts) |
 |---|---:|---|---:|
@@ -593,55 +611,66 @@ Total length: **20 full 11-count bars (`176.0 s = 2:56`) + a 4-count closing `Am
 
 ### Voice Roles and Registral Separation (Preventing Midrange Mud)
 
-| Voice | Stereo Position | Primary Register | Musical Role |
+| Section / Voice | Stereo Position | Primary Register | Musical Role |
 |---|---|---|---|
-| **Rehearsal-Tape Piano** | Center (narrow, band-limited) | `A2–E5` | Framed memory — opens the piece from the old cassette, flashes once during the `7+4` slip, and closes the final chord. |
-| **Organ 1** | Left (`-0.28`) | `D3–C5` | Warm 8'+4' wooden flute pipe stop carrying the 11-count figure when alone; un-locks from Marimba once Marimba enters, dropping to sparse sub-group chord anchors (`1, 4` / `6, 9` in `5+6`; `1, 4, 6` / `8, 10` in `7+4`) so the mix keeps real dynamic breathing room. |
-| **Bass Clarinet** | Center-left (`-0.06`) | `D2–G2` (chalumeau); `D4–B4` (clarion solo) | Velvety dancing bass (`3+2` / `3+3` in `5+6`, `3+2+2` / `2+2` in `7+4`); shadows Phrase 3 in its singing register. |
-| **Clarinet** | Center-right (`+0.08`) | `A4–G5` | Primary singing woodwind lead (Phrases 1, 2, 5, and unison with Voice on Phrase 7); warm harmony a 3rd/6th below at the summit. |
-| **Viola** | Far left (`-0.40`) | `A3–G5` | Dark bowed inner harmonies (`C4–A3–B3`), deep lyric lead on Phrase 3, and solo bowed suspensions on Phrase 4 (`7+4`). |
-| **Marimba** | Right (`+0.34`) | `D3–C5` | Tactile rosewood pulse motor; interlocks with Organ 1 on the 11-count figure and plays exposed *pianissimo* after the late stop. |
-| **Wordless Voice** | Mid-right (`+0.22`) | `A4–A5` | Airy mezzo-soprano `"oo/oh"` harmonic blooms, radiant soloist on Phrase 6's `A5` climax, and hushed solo reprise of Phrase 1. |
-| **Organ 2** | Wide stereo (`±0.45`) | `E5–B5` (soft 8'+2' flute) | High, translucent sunlit chord halos entering only for the growth into the summit so all seven voices never fight the same octave. |
+| *(Rehearsal Tape)* **Piano** | Center (narrow, band-limited) | `A2–E5` | Framed memory — opens the piece from the old cassette, touches one chord during the `7+4` slip, and closes the final chord. |
+| 1. **Laying Out — First Organ** | Left (`-0.42`) | `D3–C5` | Warm 8'+4'+2' wooden flute pipe stop carrying the 11-count figure when alone; un-locks from Marimba once Reeds enters, dropping to open, breathing sub-group chord anchors (`1, 4` / `6, 9` in `5+6`; `1, 4, 6` / `8, 10` in `7+4`). |
+| 2. **Herring — Clarinet** | Center-right (`+0.10`) | `A4–G5` | Singing woodwind lead (Laying Out's Phrase 1, Herring's Phrase 2, warm harmony below Ebb, and unison support on The Holding). |
+| 3. **Mooring (Noor) — Bass Clarinet** | Center-left (`-0.10`) | `D2–G2` (bass); `A3–B4` (duet/solo) | Velvety dancing bass (`3+2` / `3+3` in `5+6`, `3+2+2` / `2+2` in `7+4`); rises to its singing register for Phrase 3 solo and the Mooring duet with Piet. |
+| 4. **Mooring (Piet) — Viola** | Far left (`-0.52`) | `A3–G5` | Warm bowed inner harmonies (`A4–B4` Dorian swell in Bar 4), and solo/duet bowed suspensions on Phrase 4 (`7+4`). |
+| 5. **Ebb — Wordless Voice** | Mid-right (`+0.36`) | `A4–A5` | Luminous lyric mezzo-soprano `"oh/ah"` — soaring soloist on Phrase 5's `A5` climax, sustained choral halo in Reeds/The Holding, and hushed solo reprise of Laying Out. |
+| 6. **Reeds — Marimba** | Right (`+0.46`) | `D3–G5` | Tactile rosewood motor — leads the rippling `0.5`/`1.0`-count melody in Phrase 6, drives the 11-count figure beneath The Holding, and plays exposed *pianissimo* after the stop. |
+| 7. **The Holding — Second Organ** | Wide stereo (`±0.48`) | `G4–B5` (open 8'+4' flute) | Translucent upper halo entering softly through Reeds and carrying Phrase 7 (The Holding) home over all seven voices. |
 
 ### Bar-by-Bar Timeline (`0:00 – 3:02`)
 
-| Bars | Time | Division | Tune Phrase | Active Voices & Roles | Dynamic Shape |
+| Bars | Time | Division | Section & Phrase | Active Voices & Roles | Dynamic Shape |
 |---|---|---|---|---|---|
-| **1–2** | `0:00 – 0:17.6` | `5 + 6` | *(Prologue)* | **Rehearsal-Tape Piano** alone in Bar 1 (faint, warm mono chord outline of `Am9–Fmaj7`). In Bar 2, **Organ 1** fades gently in on the `5+6` figure while Piano dissolves away. | **Quiet (`pp → p`)** — stepping out of the tape into the room. |
-| **3–4** | `0:17.6 – 0:35.2` | `5 + 6` | **Phrase 1 (Laying Out)** | **Organ 1** carries the `5+6` figure cleanly. **Clarinet** enters on Bar 3 count 2 with **Phrase 1**, completely unobstructed. On Bar 4 (`0:26.4`), **Bass Clarinet** slips in softly (`D2`, `G2`) and **Viola** blooms warmly on the Dorian `D6/9` lift (`F#3–A3`, `B3`), opening the room right as Phrase 1 hits `F#5`. | **Intimate & opening (`mp`)** — the listener learns the tune immediately. |
-| **5–6** | `0:35.2 – 0:52.8` | `5 + 6` | **Phrase 2** | **Bass Clarinet** plays the full `3+2` / `3+3` bass line. **Clarinet** continues into **Phrase 2**. **Viola** sustains warm inner voices (`C4–A3`, `F#3–B3`). | **Growing (`mp → mf`)** — warmth and depth fill in. |
-| **7–8** | `0:52.8 – 1:10.4` | `5 + 6` | **Phrase 3** | **Marimba** enters crisply on the `5+6` figure, waking the 150-pulse dance motor. **Organ 1** un-locks from the `0.5`-count figure and drops back to sparse sub-group chord anchors so Marimba sparkles with real air. **Viola** takes the low-water **Phrase 3** (shadowed softly by **Bass Clarinet** in its upper register). **Clarinet rests** for two full bars. | **Buoyant & focused (`mf`)** — kinetic lift, open top register. |
-| **9–10** | `1:10.4 – 1:28.0` | **`7 + 4`** | **Phrase 4** | **QUIET TURN / MEMORY SLIP.** **Marimba drops out** cleanly at Bar 9 beat 1. **Organ 1** and **Bass Clarinet** switch unmistakably to **`7 + 4`** (chords turning late on count 8). **Viola** sings **Phrase 4** alone, its held `E5` and `D5` suspensions pulling across counts 5–7. On Bar 10 count 8, the **Rehearsal-Tape Piano** touches a single ghostly `G6/9` chord as the late turn lands. | **Quiet & suspended (`p`)** — stark contrast; the wrong count feels physical. |
-| **11–12** | `1:28.0 – 1:45.6` | **`5 + 6`** | **Phrase 5** | **RECOVERY.** **Marimba** bursts back in on Bar 11 beat 1, snapping the floor back to generous `5 + 6`. **Clarinet** returns brightly with dancing **Phrase 5**. **Wordless Voice** enters softly on warm sustained halos (`A4–C5–E5`). **Organ 2** begins a slow, distant high shimmer (`E5–B5`). | **Growing steadily (`mf → f`)** — joy and momentum return. |
-| **13–14** | `1:45.6 – 2:03.2` | `5 + 6` | **Phrase 6** | **THE SUMMIT — ALL SEVEN VOICES.** **Bass Clarinet** + **Organ 1** pedal anchor the bass; **Marimba** drives the `5+6` figure on the right while **Organ 1** answers with open sub-group chords on the left (never doubling lockstep); **Viola** plays a flowing inner counter-line; **Clarinet** shadows a 3rd/6th below the tune; **Organ 2** glows high above; **Wordless Voice** takes **Phrase 6**, hitting the piece's sole `A5` climax. | **Fullest bloom (`f`, wide dynamic headroom)** — radiant, never congested. |
-| **15–16** | `2:03.2 – 2:20.8` | `5 + 6` | **Phrase 7** | **Wordless Voice** and **Clarinet** share **Phrase 7** in warm unison, bringing the 14-bar song home to `A4`. Through Bar 16, **Organ 2** fades out and **Marimba** softens. | **Warm descent (`f → mf`)** — completion and exhale. |
-| **17–18** | `2:20.8 – 2:38.4` | `5 + 6` | **Phrase 1 Reprise** | **THE STOP.** On Bar 17 count 1, **Organ 1, Organ 2, Bass Clarinet, Viola, and Clarinet ALL STOP CLEANLY**, leaving a sudden pocket of open room air. **Marimba alone** plays the `5+6` figure *pianissimo* (footsteps on an empty stage) while **Wordless Voice** sings **Phrase 1 (Laying Out)** bare and tender. In Bar 18, **Viola** and **Bass Clarinet** steal back in *pp* for the last `D6/9 → G6/9` turn. | **Hushed & exposed (`pp → p`)** — the emotional heart of the piece. |
-| **19–20** | `2:38.4 – 2:56.0` | `5 + 6` | *(Coda echo)* | **Organ 1** rejoins softly on sparse chords for one last pass of the `5+6` figure; **Clarinet** echoes only the 3-note opening sigh (`E5–C5–B4`) in Bar 19 and falls silent. In Bar 20 voices peel away one by one: **Marimba** stops after count 5 (`D6/9`); **Viola** fades out at count 8; **Organ 1** slows and softens through count 11. | **Dissolving (`p → ppp`)** — dancers leaving the hall. |
-| **End** | `2:56.0 – 3:02.0` | — | *(Final chord)* | On Bar 21 beat 1 (`2:56.0`), **Rehearsal-Tape Piano**, **Organ 1**, and **Bass Clarinet** sound one final calm **`Am9`** (`A2, A3, E4, B4, C5`) for `4.0` counts (`3.2 s`) and let the room reverb decay cleanly to silence by `3:02`. | **Stillness (`pp → silence`)**. |
+| **1–2** | `0:00 – 0:17.6` | `5 + 6` | *(Prologue)* | **Rehearsal-Tape Piano** alone in Bar 1 (faint, warm mono chord outline of `Am9–Fmaj7`). In Bar 2, **First Organ (Laying Out)** fades gently in on the `5+6` figure while Piano dissolves away. | **Quiet (`pp → p`)** — stepping out of the tape into the room. |
+| **3–4** | `0:17.6 – 0:35.2` | `5 + 6` | **1. Laying Out** *(Phrase 1)* | **First Organ** carries the `5+6` figure cleanly. **Clarinet** enters on Bar 3 count 2 with **Phrase 1**, completely unobstructed. On Bar 4 (`0:26.4`), **Bass Clarinet** slips in softly (`D2`, `G2`) and **Viola** blooms warmly on the Dorian `D6/9` lift (`A4`, `B4`), opening the room right as Phrase 1 hits `F#5`. | **Intimate & opening (`mp`)** — the listener learns the tune immediately. |
+| **5–6** | `0:35.2 – 0:52.8` | `5 + 6` | **2. Herring** *(Phrase 2)* | **Bass Clarinet** plays the full `3+2` / `3+3` bass line. **Clarinet** continues seamlessly into **Phrase 2 (Herring)**. **Viola** sustains warm inner voices (`C4–A3`, `F#4–B4`). | **Growing (`mp → mf`)** — warmth and depth fill in. |
+| **7–8** | `0:52.8 – 1:10.4` | `5 + 6` | **3. Mooring (Noor)** *(Phrase 3)* | **Bass Clarinet (Noor)** rises into its velvety singing register (`A3–B4`) for **Phrase 3**, while **First Organ** supplies the `5+6` figure and low pedal anchor (`A2–F2`, `D2–G2`) and **Viola** holds quiet swells. **Clarinet rests** for two full bars, opening the upper air. | **Warm & focused (`mp → mf`)** — intimate low-water colour. |
+| **9–10** | `1:10.4 – 1:28.0` | **`7 + 4`** | **4. Mooring (Piet)** *(Phrase 4 + Mooring Duet)* | **QUIET TURN & MOORING DUET.** **First Organ** shifts unmistakably to **`7 + 4`** (chords turning late on count 8). **Viola (Piet)** sings **Phrase 4** with long bowed `E5` and `D5` suspensions across counts 5–7, while **Bass Clarinet (Noor)** softly weaves **Phrase 3** underneath as the **Mooring duet** (pure 3rds, 5ths, 6ths, and 10ths in `7+4`). On Bar 10 count 8, **Rehearsal-Tape Piano** touches one ghostly `G6/9` chord on the late turn. | **Quiet & suspended (`p`)** — stark contrast; the wrong count feels physical. |
+| **11–12** | `1:28.0 – 1:45.6` | **`5 + 6`** | **5. Ebb** *(Phrase 5 — Vocal Summit)* | **THE VOCAL SUMMIT.** Snaps cleanly back to generous `5 + 6`. **Bass Clarinet** returns to the deep `3+2` / `3+3` bass anchor; **First Organ** breathes on open sub-group chord anchors; **Clarinet** and **Viola** cushion warm inner harmonies; **Wordless Voice** blooms into **Phrase 5 (Ebb)**, cresting on the piece's sole **`A5`** before ebbing down to `B4`. | **Swelling to crest (`mf → f`)** — open, emotional peak. |
+| **13–14** | `1:45.6 – 2:03.2` | `5 + 6` | **6. Reeds** *(Phrase 6)* | **THE PULSE WAKES.** **Marimba** enters crisply on **Phrase 6 (Reeds)** with sparkling, wind-rippled `0.5`- and `1.0`-count rosewood melody. **First Organ** stays un-locked on sparse left-channel chord anchors so Marimba dances in wide air; **Second Organ** begins a soft, high stereo halo (`E5–B5`); **Wordless Voice**, **Clarinet**, and **Viola** hold light background chords. | **Bright & kinetic (`mf → f`)** — full dance lift without congestion. |
+| **15–16** | `2:03.2 – 2:20.8` | `5 + 6` | **7. The Holding** *(Phrase 7)* | **ALL SEVEN VOICES TOGETHER.** **Second Organ** carries **Phrase 7 (The Holding)** in warm flute-principal singing tone (softly shadowed in unison/octave by **Clarinet** and **Wordless Voice**), while **Marimba** keeps the crisp `5+6` eleven-count figure moving underneath, **First Organ** breathes on sparse left chords, **Bass Clarinet** anchors the bass, and **Viola** weaves a warm inner counter-line. Through Bar 16, **Second Organ** and **Marimba** ease gently back as the song reaches `A4`. | **Full warm glow (`f → mf`)** — completion and exhale. |
+| **17–18** | `2:20.8 – 2:38.4` | `5 + 6` | **Laying Out Reprise** *(Phrase 1)* | **THE STOP.** On Bar 17 count 1, **First Organ, Second Organ, Bass Clarinet, Viola, and Clarinet ALL STOP CLEANLY**, leaving a sudden pocket of open room air. **Marimba alone** plays the `5+6` figure *pianissimo* (footsteps on an empty stage) while **Wordless Voice** sings **Phrase 1 (Laying Out)** bare and tender. In Bar 18, **Viola** and **Bass Clarinet** steal back in *pp* for the last `D6/9 → G6/9` turn. | **Hushed & exposed (`pp → p`)** — the emotional heart of the piece. |
+| **19–20** | `2:38.4 – 2:56.0` | `5 + 6` | *(Coda echo)* | **First Organ** rejoins softly on sparse chords for one last pass of the `5+6` figure; **Clarinet** echoes only the 3-note opening sigh (`E5–C5–B4`) in Bar 19 and falls silent. In Bar 20 voices peel away one by one: **Marimba** stops after count 5 (`D6/9`); **Viola** fades out at count 8; **First Organ** slows and softens through count 11. | **Dissolving (`p → ppp`)** — dancers leaving the hall. |
+| **End** | `2:56.0 – 3:02.0` | — | *(Final chord)* | On Bar 21 beat 1 (`2:56.0`), **Rehearsal-Tape Piano**, **First Organ**, and **Bass Clarinet** sound one final calm **`Am9`** (`A2, A3, E4, B4, C5`) for `4.0` counts (`3.2 s`) and let the room reverb decay cleanly to silence by `3:02`. | **Stillness (`pp → silence`)**. |
 
 ### Practical Notes for `score/score.js`
-- **Dynamic leveling:** Never compress seven voices down to the same loudness as one voice. Allow roughly **10–12 dB of real dynamic rise** between solo Laying Out (Bars 3–4) and the seven-voice summit (Bars 13–14).
-- **Worn-down / fading state:** Because the figure and tune are cleanly separated in pitch range and rhythm, "wearing down" a recovered section works naturally in code by (a) thinning `0.5`-count off-pulses in Organ 1/Marimba while keeping counts 1 and 6 (or 1 and 8), (b) slightly narrowing the low-pass filter toward the rehearsal-tape piano colour, and (c) letting individual melody notes drop to rests while the bass cycle continues.
+- **Dynamic leveling:** Never compress seven voices down to the same loudness as one voice. Allow roughly **10–12 dB of real dynamic rise** between solo Laying Out (Bars 3–4) and the Ebb/The Holding peaks (Bars 11–16).
+- **Worn-down / fading state:** Because the figure and tune are cleanly separated in pitch range and rhythm, "wearing down" a recovered section works naturally in code by (a) thinning `0.5`-count off-pulses in Marimba/First Organ while keeping counts 1 and 6 (or 1 and 8), (b) slightly narrowing the low-pass filter toward the rehearsal-tape piano colour, and (c) letting individual melody notes drop to rests while the bass cycle continues.
 
 ---
 
-## 5. Audio Sketch (`sketch/laying-out-sketch.wav` & `.mp3`)
+## 5. Audio Sketches (`sketch/`)
 
-> *Version note:* The audio files in `sketch/` were rendered before `a-laying-out.mp3` and `b-laying-out.mp3` arrived and therefore reflect my original pre-revision Part 2 (`Dm9` in Bar 2, the 7-note-per-bar Phrase 1, and Organ 1 doubling Marimba). The revisions adopted after hearing A and B (`D6/9` with `F#`, the 5-note-per-bar Phrase 1, and Organ 1 un-locking from Marimba) are documented in Part 1 continued (point 4) and applied in Parts 2–4 above.
+Both sketches are pure offline Python (`numpy`/`scipy`) synthesis renders at `44.1 kHz` stereo (`60.8 s`, `150` pulses/minute, `0.8 s`/count, zero external samples) and follow the same one-minute plan: two bars of `5 + 6` ground (`0:00–0:17.6`), two bars of `5 + 6` with the tune over top (`0:17.6–0:35.2`), two bars of `7 + 4` with the tune over top (`0:35.2–0:52.8`), and a calm `Am9` ending (`0:52.8–1:00.8`).
 
-The synthesis script lives at `sketch/render_laying_out.py` and renders two stereo files at `44.1 kHz` with zero external samples:
-- `sketch/laying-out-sketch.wav` (`60.8 s`, 16-bit PCM stereo, peak `-1.50 dBFS`)
-- `sketch/laying-out-sketch.mp3` (`60.8 s`, 192 kbps stereo)
+- **Sketch v1 (original pre-revision Part 2 — left untouched):**
+  - Source: `sketch/render_laying_out.py`
+  - Audio: `sketch/laying-out-sketch.wav` & `sketch/laying-out-sketch.mp3`
+  - Plays my earlier `Dm9` cycle and busier 7-note Phrase 1 with Organ 1 doubling Marimba on every pulse — which produced a dark low-mid mix (`86%` below `500 Hz`) and flat dynamic contour (`3.3 dB`).
+- **Sketch v2 (matches revised Part 2 tables note-for-note):**
+  - Source: `sketch/render_laying_out_v2.py`
+  - Audio: `sketch/laying-out-sketch-v2.wav` & `sketch/laying-out-sketch-v2.mp3`
+  - Plays the revised Dorian `D6/9` (`F#`) cycle, updated `5+6` and `7+4` figures (Bar 1 Step 9 `E4`/`B4`, Bar 2 `F#4`), and spacious 5-note-per-bar Phrase 1 (`E5–C5–B4–E5–C5` / `F#5–E5–D5–E5–B4`).
+  - **Fixes applied over v1:** Organ 1 no longer doubles Marimba on every `0.5`-count pulse — Marimba carries the 11-count figure on the right (`+0.46`) while Organ 1 breathes on open 8'+4'+2' sub-group chord anchors on the left (`-0.42`); a true musical dynamic arc runs from a delicate *piano* Bar 1 (Bass Clarinet entering softly on count 6 `F2`) through the *forte* Bar 4 Dorian bloom (`F#5` on Clarinet + Viola swelling on `A4 → B4` + Voice on `E5`) to a sudden hushed *mp* drop for the `7 + 4` switch (`0:35.2`); and the filters/harmonics are opened up so midrange and upper air read cleanly without harshness or clipping.
 
-### What the Sketch Shows
-- **Exact tempo and meter:** Locked to `150` pulses/minute (`0.4 s` per pulse, `0.8 s` per count, `8.8 s` per 11-count bar).
-- **The four-chord cycle and `5 + 6` figure clearly first (`0:00 – 0:17.6`, Bars 1–2):** Organ 1 (left), Marimba (right), and Bass Clarinet (center) play the exact `5 + 6` tables from Part 2 without melody so the chord turns on count 6 and the `3+2 | 3+3` pulse motor are completely transparent.
-- **Laying Out's slow tune over `5 + 6` (`0:17.6 – 0:35.2`, Bars 3–4):** Clarinet sings the exact Phrase 1 melody from Section 2.4 clearly above the figure, warmed by low Viola inner thirds and a soft Wordless Voice bloom on the long `E5` (`Fmaj7`) and `D5` (`G6/9`) arrivals.
-- **The misremembered `7 + 4` division with the tune over top (`0:35.2 – 0:52.8`, Bars 5–6):** Organ 1, Marimba, Bass Clarinet, and Viola switch cleanly to the exact `7 + 4` tables from Section 2.3. You hear `A2`/`Am9` strike a third time at count 6 (`0:39.2`) underneath the Clarinet's held `E5` before `Fmaj7` drops late at count 8 (`0:40.8`), and the same late shift on `Dm9 → G6/9` in Bar 6 (`0:48.0` → `0:49.6`).
-- **Room space, register separation, and a real ending (`0:52.8 – 1:00.8`):** A synthesized wooden-hall stereo impulse response gives front-to-back depth, and the final `Am9` resolution (`A4` on Clarinet) tapers naturally into room decay rather than cutting off abruptly.
+### Measured Comparison: `audio/a-laying-out.mp3` vs. Sketch v1 vs. Sketch v2
 
-### What the Sketch Does Not Show
-- **Phrases 2 through 7 of the full tune:** Only Laying Out's phrase (**Phrase 1**) is rendered here, repeated once over `5 + 6` and once over `7 + 4`. The full 14-bar seven-phrase melodic arc belongs to the full piece in Part 3.
-- **The full three-minute form and dramatic stops:** The sketch does not include the Rehearsal-Tape Piano prologue/epilogue, Organ 2's upper-register shimmer, the seven-voice summit on Phrase 6's `A5`, or the exposed stop-and-reprise at Bar 17 from Part 4.
-- **Browser WebAudio engine constraints or interactive wear/thinning:** The sketch is an offline Python/SciPy reference render (`44.1 kHz` convolution reverb and additive/formant synthesis) intended as a musical target for pitch, balance, phrasing, and groove when tuning the live browser synthesis in `score/score.js`.
+*(Measured on stereo WAV/MP3 decoded at `22.05 kHz` using identical 2-second RMS windows for `DR (p90–p10)` and power spectrum band shares.)*
+
+| File | Peak | Overall RMS | Dynamic Range (`p90–p10`) | `<150 Hz` | `150–500 Hz` | Total `<500 Hz` | `500–1500 Hz` | `1.5–5 kHz` | `>1 kHz` | Stereo `S/M` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `audio/a-laying-out.mp3` | `-4.91 dBFS` | `-26.59 dBFS` | **`7.0 dB`** | `10%` | `46%` | `56%` | `43%` | `1%` | `6%` | `1.60` |
+| `sketch/laying-out-sketch.wav` (v1) | `-1.50 dBFS` | `-14.89 dBFS` | **`3.3 dB`** | `23%` | `63%` | `86%` | `14%` | `0%` | `0%` | `0.46` |
+| `sketch/laying-out-sketch-v2.wav` (v2) | `-1.50 dBFS` | `-17.57 dBFS` | **`10.0 dB`** | `9%` | `35%` | **`45%`** | **`52%`** | **`4%`** | **`5%`** | `0.50` |
+
+Listening to v2 beside `audio/a-laying-out.mp3` and v1 confirmed all three fixes: v2 sheds v1's dark, relentless chug (`<500 Hz` dropped from `86%` to `45%`; `500–1500 Hz` rose from `14%` to `52%`; `>1 kHz` rose from `0%` to `5%`), breathes dynamically (`10.0 dB` vs. v1's `3.3 dB`), makes the Bar 4 Dorian `F#5` + Viola swell genuinely moving, and snaps cleanly into the hushed `7 + 4` division at `0:35.2` (with late chord turns clearly audible at `0:40.8` and `0:49.6`). After listening to the first v2 render, I lifted Bar 1 slightly, softened the Clarinet 3rd harmonic and Viola `2.2 kHz` resonance so the Bar 4 peak (`0:27–0:34`) stays silky with zero edge, and widened the stereo stage.
+
+### What the Sketches Do Not Show
+- **Phrases 2 through 7 of the full tune:** Both sketches render only Laying Out's phrase (**Phrase 1**), heard once over `5 + 6` and once over `7 + 4`. Phrases 2–7 — including the simultaneous **Mooring (Noor + Piet) duet**, **Ebb's** vocal `A5` summit, **Reeds'** marimba ripples, and **The Holding** — belong to the full 14-bar song in Part 3.
+- **The full three-minute form and dramatic stops:** Neither sketch includes the Rehearsal-Tape Piano prologue/epilogue, Second Organ's upper halo, or the exposed Bar 17 stop-and-reprise from Part 4.
+- **Live browser WebAudio synthesis or interactive wear/thinning:** Both are offline Python/SciPy reference renders meant as pitch, groove, balance, and timbre targets when tuning `score/score.js`.

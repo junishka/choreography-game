@@ -310,3 +310,25 @@ Then:
 5. `5-whole-tune-all-seven`: all seven phrases end to end, 4:10.
 6. `6-reading`: `room-warm` in chapter 1, one voice.
 7. `7-inward-from-the-wings`: the wait, 4:10.
+
+### Not in the game: `pieces.js`
+
+Four written-out trials, played on the same recorded notes by a separate file. `score.js` and the cues are unchanged by them.
+
+- `c-laying-out.mp3`: the present tune and chords, piano in the lead, with the half-count played. The low note is struck again for each group: 3+2 | 3+3 in five and six, 3+2+2 | 2+2 in seven and four. One eleven of figure alone, the four elevens of the tune over five and six, the first and last elevens again over seven and four (from 0:44), then the home chord.
+- `g-laying-out.mp3`: the outside musician's revised tables (`design/gemini-music/answer.md`), note for note. The tune is on the clarinet. Seven and four from 0:35.
+- `g-laying-out-piano.mp3`: the same with the piano on the tune.
+- `c-whole-tune.mp3`: seven phrases of four chords instead of eight, each still in its section's own count, all made from the first three notes of Laying Out and the fall after them. The piano leaves after its phrase and comes back in Reeds. Everybody plays in the Holding, whose last five is empty, and then the piano finishes Laying Out alone.
+
+| Phrase | Pulses | Notes |
+|---|---|---|
+| Laying Out, first half | 44 | D5 E5 F5 E5 C5 \| B♭4 C5 D5 C5 A4 |
+| Herring | 52 | D5 E5 G5 \| E5 C5 \| D5 E5 F5 \| E5 |
+| Mooring (Noor) | 48 | F4 G4 A4 \| G4 E4 \| D4 E4 F4 \| A4 |
+| Mooring (Piet) | 48 | B4 C5 D5 \| E5 C5 \| D5 E5 F5 \| G5 |
+| Ebb (voice, then clarinet) | 36 | A5, G5 F5 \| G5, E5 C5 \| F5, E5 D5 \| C5, D5 E5 |
+| Reeds | 44 | D5 E5 G5 \| E5 D5 C5 \| D5 E5 F5 \| G5 E5 |
+| The Holding | 40 | D5 E5 F5 \| E5 G5 \| F5 D5 \| C5, then nothing for five |
+| Laying Out, second half | 44 | B4 C5 D5 E5 G5 \| F5 E5 D5 C5 D5 |
+
+The six middle phrases are 268 pulses. 44 + 268 + 44 + 268 + 1 = 625, so the long cue can play the six twice and end on a single pulse. The preview plays the first 357. The second time round the six would fall on the other four chords, and those versions are not written.

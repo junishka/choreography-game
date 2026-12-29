@@ -1326,3 +1326,6 @@ export async function renderOffline({ duration, sampleRate = 44100, events = [],
   arm(step);
   return { buffer: await ctx.startRendering(), notes };
 }
+
+// For pieces.js, which plays written-out previews on the same instruments.
+export { Rig as Instruments };
