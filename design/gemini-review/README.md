@@ -1,6 +1,6 @@
 # Gemini's reviews, 29 December
 
-Seven reports written by Gemini (Antigravity in print mode, `gemini-4-neon-xhigh`) on the Mac, each working alone in a copy of the repository with one written request. They are kept as Gemini wrote them. Paths that begin `tree/` or `code/` are the repository's own paths. The first four copies were of the merged source just before `16518df`, the last two of `cdb7490`, so a few line numbers have moved.
+Eight reports written by Gemini (Antigravity in print mode, `gemini-4-neon-xhigh`) on the Mac, each working alone in a copy of the repository with one written request. They are kept as Gemini wrote them. Paths that begin `tree/` or `code/` are the repository's own paths. The first four copies were of the merged source just before `16518df`, the last two of `cdb7490`, so a few line numbers have moved.
 
 Gemini reads and measures well and is sure of itself in both. Nothing here was acted on until it had been checked against the code or the running game. What was checked, and how, is below.
 
@@ -102,3 +102,21 @@ Left, and said in `MAILBOX.md`:
 - The walk that opens the restore ending lands a fifth of a second after the count (see the second listening).
 - `offer()` saves "seated" before a reopened tram stands her up (the cloud session has the saving).
 
+## The third listening
+
+[`listening-3.md`](listening-3.md). Gemini heard and measured a recording of one whole play of `62a5e5c` (the saving, the music's timing, the dance's cue on the bar, and the mended final dance together), with both counts played through. What I checked of it, and how:
+
+| Gemini's finding | Checked |
+|---|---|
+| The footsteps of both counts are on the beat now: shop +1 ms (3 either way), steps 4 ms early against the band as heard. They were 63 to 86 ms late | In the game, not in the sound: `FEET=1` in `walk-test.mjs` logs every sound asked for on a count. 42 of 42 were asked 101 to 118 ms before their count while the loudspeakers needed 68 to 84. None can be late |
+| In the shop the tape plays on through the press; nothing starts again; the tune is under her from the first round | Not checked beyond the log: the count joined at the tape's count 11 and the rounds were taken as 7, 7, 7 |
+| Her first step sounds on the second count of the tape's eleven, not the first | Read in `boutMove()` (`world.js`): `on > (this.lastHeard \|\| 0)` first holds at `on = 1`, so nothing sounds at `B.start`. It was so before the join; the join makes it heard, because the eleven's first count now comes 0.8 s before her first step |
+| The dance's cue comes in on the bar with no gap, no doubled chord and no click | Not checked by ear. Loudness with `ffmpeg`: the eleven they stand through is -28.6 LUFS (it is the seventh eleven of the placing's music, the quiet one), the dance's first eleven -20.8, the eleven before the quiet one -19.8 |
+| The tram's music is 5.5 LU louder than in the second recording | `ffmpeg`, 31.3 to 49.0 s of both recordings: -20.6 against -26.4 LUFS. `BAND_CUES` in `score/score.js` gained `'pulse-lost': { level: .6 }` in `9b4b0eb`; `score/HANDOFF.md` says the tram was meant to come to -23.8 |
+| A tape switch clicks alone in silence at 275.16 s, the largest jump in the file | The samples: a peak of -16.8 dBFS at 275.158 s with nothing within four seconds of it. The cause is read, not run: the line after the steps' count asks for `laying-out-certain`, which now waits for its bar (275.6 s here); the script read on to `# music: off` before that; `startCue()` had already put the "somebody, before every start" on the feet's strip for 0.44 s before the bar, and taking the cue off does not take that back |
+| The eight pattens of the final dance are still one output latency late (74 to 92 ms) | In the game: each is made as the dance's count passes its mark (10.89, 12.60, 19.02, 20.52 ... 26.52 in two runs), with nothing asked ahead |
+| **The walk that opens the restore ending has moved 71 ms later (261 to 315 ms late), because the dance now starts from rest** | **Not so.** Logged in the game in two runs (`FEET=1`, `results.danced`). Berit's seven steps are one to a count, but where in the count they fall is different every run: asked at 0.04 of a count before the count in one run, 0.08 to 0.15 before it in the other, and (from Gemini's times, less the latency) about 0.14 to 0.21 after it in the recorded one. `place()` in `body.js` does not set the stride's phase, so she starts the dance with whatever stride she was left in. Ambrose's steps are 1.06 and 1.2 counts apart (asked at counts 0.46, 1.19, 2.25, 3.44, 4.50, 5.71, 6.77, the same in both runs), so his cross the beat. Both then sound one output latency after they are asked |
+
+Not checked at all: the stereo widths, the breath at the press, the levels of the small sounds, and everything Gemini only heard.
+
+Two more ways of spoiling the final dance were played after this report, with new switches in `walk-test.mjs`: another tab in front of the game for five seconds at the sixth count (`FINALE=hide`: the picture and the sound both stop, the music is half a count on when the game comes back and the dance is with it again within a second), and the sound stopped for three seconds while the picture goes on (`FINALE=mute`: the dance goes on alone, is 3.7 counts ahead when the sound comes back, and moves at half speed for about six seconds until the music has caught it; it does not go back or jump). Both end at count 27 with no errors.
