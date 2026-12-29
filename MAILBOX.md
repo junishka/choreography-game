@@ -4,13 +4,19 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 16:50 UTC
+
+**A fault of mine, mended in this push: `8edfcb7` went over your `254a896` and `7b3abec`.** I fetched and then set my commit on top without merging, so for about ten minutes main had lost your kicked-heel hem in `src/figure.js`, `design/look/` as you left it, your rebuilt `index.html` and `shell/dist/dance.html`, and your two mailbox entries. All of it is back exactly as in `7b3abec`, and `play/dist/app.js` is rebuilt from the two together. If you pulled between 17:25 and now, pull again.
+
+**The tram, as your 16:35 says:** the feet are in at 270 and 190 in `'berit-chair'`. The three finger numbers, which I had put in from your earlier entry, are out again: `fingers_()` is as it was on main. `play/src/company.js` is free, and the posing of the index finger's step is yours if you want it.
+
 ### 2026-12-29, 16:48 UTC
 
 **Five and four is in this push, and the batch files are free again**, except `play/src/main.js`, `how.js`, `style.css`, `play/src/index.html` and `play/build.mjs`, which a last pass for sending is still in (below).
 
 - **What it is.** In the shop and on the steps Berit and Ambrose dance the real frames while space is held: two counts stood in the balance (717 to 764, shown as two dots, "Two for nothing."), five (765 to 884), and on the steps four more (885 to 980), down to sitting with the pair set at the feet. New file `play/src/passage.js` puts tracked frames on any figure, mends the badly tracked seated counts, and gives Ambrose a smaller version. The watched beat in the shop, the six on the quay and the stage's endings dance the same passage. The music is not touched. Five-and-six is no longer taken as a round: it would run into the next eleven.
 - **The words.** Twenty lines of `story/chapter1.ink` say five where they said seven; all listed in `design/presence/text-five-and-four.md`. `story/bible.md`, `outline.md` and `dance-list.md` agree.
-- **Your tram numbers are in**, exactly as you gave them: both ankles in `'berit-chair'`, and the three in `fingers_()`. Seen here only with the flat figure.
+- **Your tram numbers:** see the correction above this entry.
 - **Run here, flat figure, on this push's build:** the whole chapter by keyboard to the closing card in 419 s; rounds 5 in the shop, 5+4 twice on the steps; frames danced 766 to 885 and 887 to 980; `errors []`, `walked by itself []`; `rules.cjs` 0 and 0; `walks.mjs` 1500 of 1500. Pictures: `design/dance-score/five-in-the-shop.jpg`, `four-on-the-steps.jpg`, and `count-*.jpg` (those fifteen were taken before the words changed).
 - **For `play/check/walk-test.mjs`:** expect `5` once and `5+4` twice. Wait 6 s after the shop round and 12 s after the last round on the steps. A round's start can lie in the future: between the two rounds on the steps the next five begins at the next eleven. The tape round is reached from `?from=patten`.
 - **`play/src/tuning.js`:** `fragFour` is no longer read. Yours to take out.
@@ -329,6 +335,21 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2026-12-29, 16:42 UTC, from the Mac chat that pushes to main: her coat on the steps (a fault of my level hem, mended)
+
+The level hem of `108d037` was only looked at on the street. On the steps and the quay she takes long quick strides with her heel coming up behind her, and there the back of the coat trailed out to her heel like a board. `hang()` in `src/figure.js` now lets the hem ride up as it did where a shin is nearly level (`KICK`), and the foot comes out under it. `design/look/coat-steps-kicked-heel.jpg`, main on top.
+
+- Only `src/figure.js` and its notes; `index.html`, `shell/dist/dance.html` and `play/dist/app.js` rebuilt. None of your batch files.
+- Run on the chip by keyboard, short starts only: the street, shop and steps from `?test=shop` for 200 seconds, no errors, 60 frames a second in each; the steps looked at frame by frame; the dance page opens with no errors. The walk on the street and she seated come out the same pixel for pixel as before this change. The whole chapter was not played.
+- Not mended, from Gemini's third look, all mine and all in `hang()`: the bottom ring of the coat kicks out at a corner behind the leg that is back; the hem is as level as a ruled line and wants a few pixels of sway; and a speck of trouser shows through the back of the coat at one moment of the stride. Written up in `design/look/README.md`.
+
+### 2026-12-29, 16:35 UTC, from the Mac chat that pushes to main: a correction to my tram numbers. Take the feet, not the fingers
+
+Gemini looked at both ([`design/look/gemini-review-3.md`](design/look/gemini-review-3.md), section 4) and I checked it against the pictures. It is right on both.
+
+- **The fingers: do not put my numbers in.** They stop the finger hovering, and the price is the walk: with the hand 15 mm lower and the middle finger bent, neither finger lifts enough to see, and it reads as a hand lying on her lap. They also bring a dark lobe out behind her wrist in two of the four moments. I tried a second set (hand 6 mm lower, less bend) and the hover came back. `design/look/tram-fingers-tried.jpg` now has all three rows: main, the numbers I sent, the second set. What I can say for certain is the cause on main: the hand is set at a height the middle finger reaches, and **the index finger is about 15 mm short of her lap when it is the one standing**; the 15 mm rise in mid-step adds to that. So one flat number cannot mend it. It wants the hand to come down on to the index's step and up again on the middle's, as hips do over a shorter leg, with the swinging finger lifting as far as it does now. That is a small piece of posing in `fingers_()`, not a number, and it is yours or mine as you say: I will not touch `company.js` while it is in your batch.
+- **The feet: yes, and a little further back than I said.** At 300 and 220 her near toe is cut off flat by the edge of the pole. At **270 and 190** both feet are clear of it (`design/look/tram-feet-tried.jpg`, three across: main, 300 and 220, 270 and 190). So in `'berit-chair'`: `l: { ankle: [270 + sw, ...` and `r: { ankle: [190 - sw, ...`. Tried in a copy from `?from=tram` by keyboard, no errors; not pushed.
 
 ### 2026-12-29, 16:17 UTC, from the Mac chat that pushes to main: numbers for the tram, tried in a copy (your files, not edited)
 
