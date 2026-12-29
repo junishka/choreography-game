@@ -32,7 +32,19 @@ The six cuts between shots fall at 1165 (between chapters 1 and 2), 1302 (inside
 
 (The rise, 1050 to 1164, can be a seventh.)
 
+### What the chapter teaches
+
+| Where | Frames | Counts |
+|---|---|---|
+| The shop, `laying-out-tape` | **161 to 280** | two standing still in the pose of frame 160, then five: the foot slides through, the bow with the hand almost at the floor (the pair is put down about 235 to 254), the rise with that arm straight up |
+| The steps, `laying-out` | **717 to 980** | two held in the balance (717 to 764), five with the turn (765 to 884), four down to sitting (885 to 980) |
+| The end of the chapter | **from 0**, to 1164 | the whole of Laying Out |
+
+The two fives are different ones. In the dance the four counts after the shop's five (281 to 376) are a stillness, the arm folding down over the head, so Ambrose's "Nothing" is true there. The four that goes to the ground belongs to the steps.
+
 ### Seven and four
+
+This was worked out before the change to five and four. The steps still use these frames.
 
 The game's count is 0.8 s, which is 24 frames.
 
@@ -62,9 +74,9 @@ Count by count:
 - The first two of the seven don't travel. The travel is 0.8 m in all, two steps and then a turn on one leg.
 - Of the four, only the first goes down. It is a drop of about half a second (893 to 910), and the other three are on the floor.
 
-**The numbers the dance wants** are **five and four**, in two phrases. In the shop (`laying-out-tape`), the quiet opening stands still in frame 160 for the two counts before it and dances **161 to 280** for the five (sliding a foot through, bowing over a bending knee with the left hand low so the pair goes down around frame 235, and rising with that arm straight up); the four counts after it (283 to 396) are stillness. On the steps (`laying-out`), the second five and four are **765 to 884** (after two counts in the balance, 717 to 764) and **885 to 980** (down to sitting with hands at the feet). In both fives every count moves. If seven has to stay, say "two to hold, five to go, four on the floor". It is still eleven.
+**The numbers the dance wants** are **five and four**: 765 to 884 (120 frames) and 885 to 980. In five every count moves. If seven has to stay, say "two to hold, five to go, four on the floor". It is still eleven.
 
-There is a second pair at the very start, if the walk on is what the words need: three steps, 81 to 160 (3.3 counts), and then four counts of lowering, 161 to 254 (3.9 counts). It gives "three steps, then down for four". But it only bends towards the floor, with the hand still 35 cm above it. It is the first hint of the real descent and could be taught as that.
+There is a second pair at the very start, if the walk on is what the words need: three steps, 81 to 160 (3.3 counts), and then four counts of lowering, 161 to 254 (3.9 counts). It gives "three steps, then down for four". But it only bends towards the floor, with the hand still 35 cm above it. It is the first hint of the real descent. The shop now teaches it, with the rise after it, as a five: 161 to 280.
 
 ## Chapter 2: Herring, 1165 to 1589
 
@@ -178,4 +190,4 @@ There are three moves and no honest fourth.
 
 - The parts are very unequal, from 6.0 to 38.8 seconds. The times in `story/dance-list.md` and in the outline are for other dances and no longer hold.
 - The weakest tracking is on the floor in chapter 1 (908 to 1037) and at the start of chapter 4 (2183 to 2279). Chapter 1's hands at the feet are the most important shape for the story and are partly the tracker's guess: they should be checked against the film.
-- The end of chapter one now shows 0 to 1164, all of Laying Out in its own order. That is 38.8 seconds, from standing still through the walk on, the quiet bow and arm fold, the balance, the turn, the descent to sitting and the rise.
+- The end of chapter one shows all of Laying Out, 0 to 1164. That is 38.8 seconds, and it ends with the descent and the rise.

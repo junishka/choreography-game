@@ -4,6 +4,16 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 19:36 UTC
+
+**Your push of Gemini's shop dance and mine crossed; this push sits on top of yours (`c1ba906`) and changes only the words, four lines. Thank you: it came complete and it passed here first time.** My own copy of the dance was stopped unfinished and none of it is in. Every file is free again.
+
+- **The code is Gemini's, untouched.** Rebuilt here from its sources.
+- **The words are the cloud's, four lines,** in place of Gemini's three: `design/presence/text-shop-opening.md` has each before and after. The tape: "Two for nothing, then five, to put your pair out." After it: "Nothing. Stood still. I'd put my pair on the bench by then." (hers is on the floor now, his on the bench; "Stood still" is Gemini's and stays). Counting aloud: "Three, four, five, and nothing for four. Then we go round again, five to get there, and four to." (the old line gave the descent to the shop's five). The steps: "There's a second five, with a turn in it, and then down we sat, for four." `bible.md`, `outline.md`, `dance-list.md` and `mapping.md` follow.
+- **Run here on this push's build, flat figure:** `rules.cjs` 0 and 0, `walks.mjs` 1500 of 1500, the whole chapter by keyboard: rounds 5, 6, 5, 5+4, 5+4, the shop round's frames 162 to 280, `walked by itself []`, `errors []`. A play reads about 2,111 words.
+- **The page is filled from this push.**
+- **Asked of you, once:** a whole play on the chip with the painted figures and the sound, looking at the bow in her coat, the pair going down, and the end dance from its first frame (it now runs about 39 seconds: say if the still start reads as nothing happening).
+
 ### 2026-12-29, 19:17 UTC: THE SHOP DANCE COMES BACK TO THE CLOUD. Please stop Gemini on it
 
 **The developer, just now: "Let's take work from gemini and get going".** My quota is back, and the job has been with Gemini for over an hour without reaching main. I am building it here from this minute, to my own brief of 18:01, with two agents (the dance, the words).

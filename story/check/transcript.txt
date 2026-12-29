@@ -1,4 +1,4 @@
-A whole path through chapter one, from the training room to the end, as the text goes. Words of story read: 2105. By place: training-room 406, tram-nine 144, patten-row 46, tull-shop 649, tide-steps 388, weighhouse-lobby 33, weighhouse-stage 439.
+A whole path through chapter one, from the training room to the end, as the text goes. Words of story read: 2113. By place: training-room 406, tram-nine 144, patten-row 46, tull-shop 649, tide-steps 396, weighhouse-lobby 33, weighhouse-stage 439.
 
 ==== training-room ====
 You teach hospital porters to lift people. They go off for their break, and one of them is still on the floor.
@@ -156,20 +156,20 @@ Ambrose: You don't look sure. Ruth wrote the music, and she made us a tape.
 (Play the tape.)
 The label says LAYING OUT, FOR FEET.
 A piano plays. Over it a woman calls the counts. She sounds bored.
-Ambrose: That's Ruth. Do it with me. Two for nothing, then five, and put your pair on the bench.
+Ambrose: That's Ruth. Do it with me. Two for nothing, then five, to put your pair out.
 [AIM: Dance the five counts with Ambrose.]
-[INSTRUCTION: Press space to stand ready. Two counts go by first, and nothing is pressed for them. Then hold space for five, and let go while the 5 is red. Once is enough.]
-        (38 words)
+[INSTRUCTION: Press space to stand ready. Two counts pass. Then hold space for five, and let go while the 5 is red.]
+        (36 words)
   >>> [she does it]
 
 Ambrose: I've finished, and she's still playing.
 Berit: She counts to eleven. What did you all do in the last four?
 [AIM: Find out what you all did in the last four counts.]
-Ambrose: Nothing. We'd put the pair on the bench by then.
+Ambrose: Nothing. Stood still. I'd put my pair on the bench by then.
 The piano is cut off. A football crowd roars.
 Ambrose: That's Joris, my husband. He recorded a match over the rest of it.
 Ambrose: It was a good match. I'll make us some tea. Have a look round.
-        (65 words)
+        (67 words)
 [AIM: Look at three things in the shop, while Ambrose makes the tea.]
       Look at the wooden feet on the long shelf.
   >>> Look at the pair of pattens in the window.
@@ -261,10 +261,10 @@ KNEE: Lean on me, both of you. I've got it.
         (50 words)
   >>> [she does it]
 
-Ambrose: Wait. I know this. Five, and then down we sat, for four. Get me up.
+Ambrose: Wait. I know this. There's a second five, with a turn in it, and then down we sat, for four. Get me up.
 [AIM: Dance it with Ambrose: five counts, then four down.]
-[INSTRUCTION: Press space to stand ready. Two counts go by, with nothing pressed. Hold for five, and let go while the 5 is red. Hold again to go down, and let go while the 4 is red. Once with him, then once alone.]
-        (15 words)
+[INSTRUCTION: Press space to stand ready. Two counts pass. Hold for five, and let go while the 5 is red. Hold again to go down, and let go while the 4 is red. Once with him, then once alone.]
+        (23 words)
   >>> [she does it]
 
 You remember all seven of them now, each with a pair for somebody else's feet.

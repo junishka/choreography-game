@@ -286,7 +286,7 @@ The label says LAYING OUT, FOR FEET. # object: rehearsal-tape
 A piano plays. Over it a woman calls the counts. She sounds bored. # music: tape-laying-out
 
 ~ c01_stage = "dance"
-Ambrose: That's Ruth. Do it with me. Two for nothing, then five. # learn: laying-out-tape kind=count with=ambrose # aim: Dance the five counts with Ambrose.
+Ambrose: That's Ruth. Do it with me. Two for nothing, then five, to put your pair out. # learn: laying-out-tape kind=count with=ambrose # aim: Dance the five counts with Ambrose.
 
 + [Go on. # learned]
 
@@ -294,7 +294,7 @@ Ambrose: That's Ruth. Do it with me. Two for nothing, then five. # learn: laying
 
 Berit: She counts to eleven. What did you all do in the last four? # aim: Find out what you all did in the last four counts.
 
-Ambrose: Nothing. Stood still. We'd put the pair on the bench by then.
+Ambrose: Nothing. Stood still. I'd put my pair on the bench by then.
 
 {
 - heed_hands >= 2:
@@ -436,7 +436,7 @@ Odile had a rule. Go back to the last thing you were sure of.
 * [Ask Ambrose to count all eleven aloud. # voice: SPINE # at: ambrose # do: hold]
     ~ heed_spine++
     ~ c01_way_in = "count"
-    Ambrose: Three, four, five. And then there's four more. Two to wait, five to get there, and four to. # beat
+    Ambrose: Three, four, five, and nothing for four. Then we go round again, five to get there, and four to. # beat
     His hand finishes it for him, going straight down, and hits the bench.
     Ambrose: The bench is in the way. I'm still going when I get to it.
 * [Ask Ambrose what the other dancers did in the last four. # voice: BREATH # at: eight-lasts]
@@ -503,7 +503,7 @@ KNEE: Lean on me, both of you. I've got it. # learn: ambrose-down kind=lean with
 
 + [Go on. # learned]
 
-- Ambrose: Wait. I know this. There's a second five, with the turn in it, and then down we sat, for four. Get me up. # learn: laying-out kind=count writes=sure_laying_out most=0.8 with=ambrose at=top-step # aim: Dance it with Ambrose: five counts, then four down.
+- Ambrose: Wait. I know this. There's a second five, with a turn in it, and then down we sat, for four. Get me up. # learn: laying-out kind=count writes=sure_laying_out most=0.8 with=ambrose at=top-step # aim: Dance it with Ambrose: five counts, then four down.
 
 + [Go on. # learned]
 
