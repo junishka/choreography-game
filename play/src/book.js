@@ -16,6 +16,8 @@ export function createBook(root, on) {
     turn(state) { if (!card) return; back = !back; cardState = state; paintCard(); return back; }, redraw() { if (card) paintCard(); }, space() { prevWho = null; page.append(el('div', 'space')); },
     foot(items) { const key = JSON.stringify(items.map(i => [i.text, i.kind, i.key])); if (foot.dataset.k === key) return; foot.dataset.k = key; foot.replaceChildren(...items.map(i => { const b = el(i.go ? 'button' : 'div', i.kind || '', i.text); if (i.key) b.append(el('span', 'key', i.key)); if (i.go) b.onclick = i.go; if (i.hold) { b.classList.add('slow'); b.dataset.at = i.at; b.onpointerdown = e => { if (!e.button) i.hold(e.timeStamp); }; b.onpointerleave = e => i.free(e.timeStamp); } return b; })); requestAnimationFrame(down); },
     fill(at, k) { for (const b of foot.querySelectorAll('.slow')) b.style.setProperty('--k', b.dataset.at === at ? k : 0); }, // how far a held decision has got
+    dump() { return [...page.querySelectorAll('p')].slice(-16).map(p => ({ c: p.className.replace(/\bnow\b/, '').trim(), w: p.querySelector('.who')?.textContent || '', t: p.querySelector('.t')?.textContent || '' })); },
+    restore(list) { page.replaceChildren(); for (const q of list || []) { const p = el('p', q.c); if (q.w) p.append(el('span', 'who', q.w)); p.append(el('span', 't', q.t)); page.append(p); } page.lastElementChild?.classList.add('now'); requestAnimationFrame(down); },
     clear() { page.replaceChildren(); foot.replaceChildren(); foot.dataset.k = ''; card = null; },
   };
 }

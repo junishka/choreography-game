@@ -638,7 +638,7 @@ It is Monday morning. The city used to weigh its goods here, and you still have 
 
 * [Go through to the stage. # at: pass-door]
 
-- There are two steps down, in the dark. Your feet take them before you can warn them. # scene: weighhouse-stage
+- There are two steps down, in the dark. Your feet take them before you can warn them. # scene: weighhouse-stage # aim: none
 
 Pell: When you're ready. Or not. He's brought eight pairs in a laundry bag and I've got a flask. # aim: Warm up, or start with Ambrose.
 
@@ -677,7 +677,7 @@ You haven't the least idea. There's nobody behind you to look round at. # beat
     He goes down like a man getting into cold water, by stages, with his eyes open. It takes him three goes to get up.
     Ambrose: Twenty years ago that was easy, and I was thinking about my supper. # music: off
 - laying_out == "leave":
-    The pairs stand where he set them before you came. He waits by Pell's desk, and nobody walks on. # dance: laying-out-left memory=1
+    The pairs stand where he set them before you came. He waits by Pell's desk, and nobody walks on. # dance: laying-out-left memory=1 # music: off
     You could swear to one of the people. It's in the way the pairs stand, a little pigeon-toed on the left.
     Ambrose has his arms folded. His right foot is doing the walk.
 - else:
@@ -987,6 +987,7 @@ EAR: One, two, three.
 
 // The aim while the player is free to choose, when it changes with what she has done. "" leaves the last # aim: as it was.
 === function aim_now() ===
+{ c01_stage == "in" && c01_questions == 1: Ask Pell one more thing before you answer her. }
 { c01_stage == "look":
     { c01_objects:
     - 0: Look at three things in the shop, for a clue.

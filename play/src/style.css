@@ -23,6 +23,7 @@ html, body { margin: 0; height: 100%; background: #6f5b45; color: #2a2320; overf
 .SPINE .t { font: 25px/1.24 'La Belle Aurore'; color: #1d2c4a; border-bottom: 1px solid #8b93a0; } .page .SPINE { padding-left: 3%; }
 .BREATH .t { font: 20px/1.55 'Nothing You Could Do'; color: #494747; display: block; transform: rotate(-1.4deg); } .page .BREATH { padding-left: 20%; }
 .HANDS .t { font: 22px/1.3 'Over the Rainbow'; color: #8a1c18; -webkit-text-stroke: .4px #8a1c18; display: block; transform: rotate(-.6deg); } .page .HANDS { padding-left: 12%; }
+.EAR .t { font: 17px/1.45 'Special Elite', monospace; color: #3d3a3a; } .page .EAR { padding-left: 8%; }
 .card { width: 100%; display: block; margin: 4px 0 14px; cursor: pointer; } .space { height: 22px; }
 .foot { padding: 8px 26px 26px 28px; min-height: 112px; }
 .foot > * { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 7px 0; color: inherit; font: 19px/1.3 'IM Fell DW Pica', Georgia, serif; }

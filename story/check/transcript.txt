@@ -46,6 +46,7 @@ Pell: Eight. Yes. I wondered which of us would say it.
 Pell: You stood at the back and did everybody's part with your fingers. It drove Casimir up the wall.
 HANDS: We were nosy.
         (21 words)
+[AIM: Ask Pell one more thing before you answer her.]
   >>> Is Odile alive?
       What did the others say?
 
@@ -318,6 +319,7 @@ It is Monday morning. The city used to weigh its goods here, and you still have 
 
 ==== weighhouse-stage ====
 There are two steps down, in the dark. Your feet take them before you can warn them.
+[AIM: none]
 Pell: When you're ready. Or not. He's brought eight pairs in a laundry bag and I've got a flask.
 [AIM: Warm up, or start with Ambrose.]
         (35 words)
