@@ -103,7 +103,7 @@ Each task went to Gemini through the Antigravity command line, in a real Chrome 
 - **Found by the reload run and mended by the cloud session** (`MAILBOX.md`, 29 December 06:55 UTC, and the answer of the same morning): a pause now stops the music's count and it goes on from there, and a hold cut by a pause is dropped without a verdict; an old picture card no longer comes back at the foot of the page; a reloaded closing card shows the painted pair; the part chosen on the tram is kept; the arrival line in Patten Row is said at once. Tested with the flat figure only. Still open from that run: the child's hands at the tram door, and the first frames after a reopening.
 - **Open, in the pictures:** the chalk figures crowd in the restore ending (`design/playtest-notes.md`, fault 8: the cause is known, the first mend was refused because of the story); cloth and arm faults of the drawn figure (fault 7).
 - **Needs a person:** the sound by ear (nobody has listened in any of these runs; the browser was muted), the band's line-up against the family of one well-known ensemble work (`design/tune-check/README.md`), band or piano.
-- **Not done:** Safari (it cannot be driven this way), touch (left on purpose: the player has a keyboard), `?test=list` and `?test=count`.
+- **Not done:** Safari (it cannot be driven this way; the developer dropped the Safari check on 29 December, so nobody is to run or wait for one), touch (left on purpose: the player has a keyboard), `?test=list` and `?test=count`.
 
 ## Added from the cloud on 29 December
 

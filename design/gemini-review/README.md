@@ -164,3 +164,23 @@ Found by the checking, not by Gemini:
 - Under `?test=list` the choices show number keys that do nothing.
 
 Not checked at all: anything by ear (the pause's last notes, the join after a pause), a touch screen, and the two findings that need other art than the default beyond what the table says.
+
+## The review of the mends
+
+[`mends-review.md`](mends-review.md). Gemini was given its own 26 findings back with the code as it stood at `170a4b1` (the pause rewritten in `3eee4af`, the dance's wait, the renderer's read-back) and asked which were mended and how the mends could be broken. Its table of the 26 is of that morning's code: most of what it calls "still there" has been mended since, in `56288b2` and `9453ab3`. Its eleven attempts on the mends:
+
+| | Gemini's attempt | Checked | Now |
+|---|---|---|---|
+| B1 | While paused, a line clicked in the page's column still acts on the game | Browser, on `9453ab3`: paused beside the stove, the "Leave it empty" line clicked: a walk is set, and 1.5 s after going on she has walked 0.38 m to the stove with nothing pressed | **Mended here** (`pause()`): the picture and the page are `inert` while stopped. Same run: nothing happens |
+| B2 | Down held, M, then Esc on the lean, the tram's hands or the steps' count: the pause lets Down go and that cuts the marked count short | Not run. Its numbers are from the bout code on a stub, before `9453ab3` changed what M does | For the cloud session |
+| B3 | Esc pressed again before the sound has come back: the gate opens while paused | Not run (engine on a stub, 30 to 80 ms resume) | For the cloud session |
+| B4 | Esc and another tab within 50 ms: the music runs on about 1.3 counts while paused | Not run | For the cloud session |
+| B5 | The first frames after going on: a pause shorter than a quarter of a second reads a count 0.3 ahead, then back | Not run | For the cloud session |
+| B6 | Paused in the middle of the shop's first walk, the next hold waits for the tape again; a pause while the child's hands answer wipes the verdict; a footstep already sent sounds after going on | Not run | For the cloud session |
+| B7 | M in the dance's wait hangs for ten seconds | True of `170a4b1`, which was never pushed: the reload agent had found it the same hour | Mended before the push (`!F.over`) |
+| B8 | The music taken off during the wait: the dancers stand ten seconds | Needs a console call; the story's line stands through the wait | Mended anyway: they stand only while their cue is still the one asked for |
+| B9 | No sound at all on the machine: a reopened dance stands ten seconds for nothing; a cue that never starts after that, twenty | Read: `shut` did not ask whether there is a score | The first half mended (`!!this.sound.score`). The second left: a cue asked for starts |
+| B10 | A new store of a different size for every drawing may churn memory on other graphics drivers | A guess, as it says. Measured only in Chrome on the M2: no warnings, 60 frames a second, reading back 0.85 ms. It is right that the test page tried a store of one size and the game uses the rectangle's | Left. Not measured on any other browser or card |
+| B11 | The sync object is not deleted when the wait fails; a canvas 0 pixels wide; a context handed in from outside | Read | The first mended. The other two cannot happen in the game |
+
+What it found clean, by running the code on stubs: the leave ending does not wait; a key within ten seconds of reopening brings the dance in with the music; no state of `danceStage()` stands for ever; a rectangle of no area cannot come out of `sit()`; a window resized between the read and the read-back drops the pending read.
