@@ -36,7 +36,7 @@ try {
   const press = async k => { const [key, code, vk] = KEYS[k]; await send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk }); };
   const release = async k => { const [key, code, vk] = KEYS[k]; await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk }); };
   const tap = async (k, ms = 90) => { await press(k); await sleep(ms); await release(k); };
-  await send('Page.enable'); await send('Runtime.enable'); await send('Emulation.setFocusEmulationEnabled', { enabled: true }); await send('Page.bringToFront'); try { await send('Page.setWebLifecycleState', { state: 'active' }); } catch {} await send('Page.navigate', { url });
+  await send('Page.enable'); await send('Runtime.enable'); await send('Emulation.setFocusEmulationEnabled', { enabled: true }); if (process.env.WINDOW) { const [vw, vh] = process.env.WINDOW.split('x').map(Number); await send('Emulation.setDeviceMetricsOverride', { width: vw, height: vh, deviceScaleFactor: +process.env.SCALE || 1, mobile: false }); } /* WINDOW=1000x900 [SCALE=2]: the page's size, and its pixels to one, where the window's own will not do */ await send('Page.bringToFront'); try { await send('Page.setWebLifecycleState', { state: 'active' }); } catch {} await send('Page.navigate', { url });
   let ready = false; for (let i = 0; i < 240 && !ready; i++) { await sleep(250); try { ready = await ev('!!(window.MARKING && MARKING.world && MARKING.world.b && MARKING.world.set)'); } catch {} }
   if (!ready) throw new Error('game did not load');
   await ev(`window.__errs = []; addEventListener('error', e => window.__errs.push(String(e.message) + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno + ':' + e.colno)); addEventListener('unhandledrejection', e => window.__errs.push('rejection ' + String(e.reason && e.reason.stack || e.reason).slice(0, 300))); 1`);
@@ -78,7 +78,9 @@ try {
     // walk off again and press space while still walking, more than a metre away
     await press(dir > 0 ? 'right' : 'left'); const t0 = Date.now(); while (Date.now() - t0 < 4000) { await sleep(40); s = await snap(); if (Math.abs(s.x - x0) > 1.2) break; } await tap('space', 120); await sleep(300); s = await snap(); r.spaceWhileWalkingAway = brief(s); await release(dir > 0 ? 'right' : 'left'); await sleep(800); s = await snap(); r.afterLettingGoAway = brief(s);
     await walkToX(x0, .2, 8000, null, true); await sleep(900); s = await snap(); r.backOnTape = brief(s);
-    await press('space'); await sleep(2600); s = await snap(); r.holdSpaceOnTape = brief(s); await release('space'); await sleep(900); return r; }
+    await press('space'); await sleep(2600); s = await snap(); r.holdSpaceOnTape = brief(s); await release('space'); await sleep(900);
+    if (process.env.COUNT_TAP) { const before = await snap(); await tap(dir > 0 ? 'left' : 'right', 110); await sleep(700); const after = await snap(); r.arrowTapAfterStart = { boutBefore: before.bout && before.bout.id, boutAfter: after.bout && after.bout.id, lineBefore: before.line && before.line.text, lineAfter: after.line && after.line.text, moved: +(after.x - before.x).toFixed(2) }; } // COUNT_TAP=1: one tap of an arrow once a count has begun. Does the count survive it?
+    return r; }
 
   async function testLean(s0) {
     const r = { amb: s0.amb, ambZ: s0.ambZ, place: +(s0.amb + .92).toFixed(2), atStart: brief(s0) }; await sleep(1500); let s = await snap(); r.afterWaiting = { movedByHerself: +(s.x - s0.x).toFixed(2), ...brief(s) };
@@ -134,11 +136,16 @@ try {
     if (s.waiting) { await tap('space'); await sleep(380); continue; }
     if (s.gate && s.gate.to != null) { note(`asked to walk to x=${s.gate.to} in ${s.set} (she is at ${s.x}); foot: ${s.foot.join(' | ')}`); await walkToX(s.gate.to, .1, 40000, q => !q.gate || q.gate.to !== s.gate.to); continue; }
     if (s.gate && s.gate.door) { const d = await ev(`MARKING.world.spot('shop-door').x`); note(`asked to go out by the door at x=${d}; foot: ${s.foot.join(' | ')}`); await walkToX(d, .2); const q = await snap(); await tap('space'); await waitChange(q, 4000); continue; }
+    if (process.env.RELOAD_AT && s.choices.some(c => c.at === process.env.RELOAD_AT)) { // RELOAD_AT=<a place's id>: when a choice there is offered, load the plain address again as a player closing and opening the tab would, and see whether she can still go on
+      const before = { set: s.set, x: s.x, seated: s.seated, foot: s.foot }; await sleep(1200); await send('Page.navigate', { url: url.split('?')[0] }); let ok = false; for (let i = 0; i < 120 && !ok; i++) { await sleep(250); try { ok = await ev('!!(window.MARKING && MARKING.world && MARKING.world.b && MARKING.world.set && MARKING.choices)'); } catch {} } await sleep(2500);
+      const a = await snap(); await press('right'); await sleep(2500); await release('right'); const b = await snap(); await tap('space'); await sleep(800); await tap(1); await sleep(800); const c = await snap();
+      results.reload = { at: process.env.RELOAD_AT, before, afterLoad: { set: a.set, x: a.x, seated: a.seated, foot: a.foot, choices: a.choices.map(q => q.text + ' @' + q.at) }, afterHoldingRight: { x: b.x, moved: +(b.x - a.x).toFixed(2), seated: b.seated }, afterSpaceAndOne: { x: c.x, line: c.line && c.line.text, choices: c.choices.map(q => q.text) } }; final = c; await finish('reload test'); }
     if (s.choices.length) { await handleChoices(s); continue; }
     await sleep(300);
   }
   final = await snap(); mon = await ev(`(() => { const M = window.__mon; const rooms = {}; for (const [k, R] of Object.entries(M.rooms)) rooms[k] = { seconds: Math.round(R.ms / 1000), fps: R.ms ? Math.round(R.frames / (R.ms / 1000)) : null, over20ms: R.over20, over34ms: R.over34, worstMs: R.worst, walkingFps: R.walkMs ? Math.round(R.walkFrames / (R.walkMs / 1000)) : null, walkingOver20ms: R.walkOver20, walkingFrames: R.walkFrames }; return { fps: Math.round(M.frames / ((M.t1 - M.t0) / 1000)), rooms, episodes: M.eps, sync: M.sync, finale: M.finale || [] }; })()`);
   if (process.env.AUDIO) try { await saveAudio(); } catch (e) { results.audio = 'not saved: ' + e.message; }
   results.figure = await ev(`(() => { const W = MARKING.world; try { return { quality: W.figA && W.figA.R && W.figA.R.quality, canvas: [document.getElementById('stage').width, document.getElementById('stage').height] }; } catch (e) { return String(e); } })()`);
+  if (process.env.END_SPACE && final.over) { await sleep(3600); const E = `(() => { const c = document.getElementById('close'), a = document.activeElement; return { card: !!c && !c.hidden, focus: a ? a.tagName + ':' + (a.textContent || '').trim().slice(0, 30) : null, over: !!MARKING.over, born: Math.round(performance.timeOrigin) }; })()`; const b = await ev(E); await shot('closing-card'); await tap('space'); await sleep(2500); let a = null; try { a = await ev(E); } catch (e) { a = String(e.message); } results.spaceOnClosingCard = { before: b, after: a, restarted: !!(a && b && a.born !== b.born) }; } // END_SPACE=1: one tap of space once the closing card is up. Is the card still there?
   await finish(final.over ? 'the end' : 'stopped');
 } catch (e) { note('ERROR ' + (e.stack || e.message)); try { mon = null; } catch {} await finish('error'); }

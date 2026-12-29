@@ -31,7 +31,7 @@ export class Tint {
   // fig: the canvas her picture is on. W, H: the size of the picture wanted, in pixels. box: where hers lies in it, [x, y, w, h] from the top left.
   // o: { ink, light, much, wash (an image, or nothing), washA, washAt: [x, y, pixels to one of the wash's own] }. The picture is in the top left corner of the canvas this returns
   draw(fig, W, H, box, o) {
-    const gl = this.gl, c = this.c, u = this.u; if (c.width < W || c.height < H || c.width * c.height > W * H * 4) { c.width = Math.ceil(W / 256) * 256; c.height = Math.ceil(H / 256) * 256; } // it is kept a little large: while the view closes in it would otherwise be made anew every frame
+    const gl = this.gl, c = this.c, u = this.u; const cw = Math.max(256, Math.ceil(W / 256) * 256), ch = Math.max(256, Math.ceil(H / 256) * 256); if (c.width < W || c.height < H || c.width * c.height > W * H * 4 && (c.width !== cw || c.height !== ch)) { c.width = cw; c.height = ch; } // it is kept a little large: while the view closes in it would otherwise be made anew every frame
     gl.clear(gl.COLOR_BUFFER_BIT); gl.viewport(0, c.height - H, W, H); gl.uniform1f(u.uTop, c.height); gl.uniform4f(u.uBox, ...box); // cleared whole: a bigger picture from before, left beside this one, shows as a line along its edge when it is laid in between pixels
     gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, fig);
     if (this.wash !== o.wash) { this.wash = o.wash; gl.activeTexture(gl.TEXTURE1); if (o.wash) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, o.wash); gl.uniform2f(u.uWashSize, o.wash?.naturalWidth || 1, o.wash?.naturalHeight || 1); }

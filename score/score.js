@@ -759,8 +759,8 @@ class Rig {
   }
   bandRoom() { // the room arrives with the notes
     const B = this.band, take = this.takes['band-room']?.[0]; if (!B || B.room.buffer || !take) return;
-    const sr = take.buffer.sampleRate, out = this.ctx.sampleRate, r = sr / out, i = Math.round(take.from * sr), n = take.buffer.length - i, N = Math.max(1, Math.floor((n - 1) / r) + 1), b = this.ctx.createBuffer(2, N, out), end = take.buffer.length - 1; // a convolver takes a room only at the rate the machine is playing at. The take is at 44100 and most laptops play at 48000: there this threw at every note, and the band was silent
-    for (const c of [0, 1]) { const from = take.buffer.getChannelData(c), to = b.getChannelData(c); for (let k = 0; k < N; k++) { const p = i + k * r, j = Math.floor(p), a = from[j], z = from[Math.min(end, j + 1)]; to[k] = (a + (z - a) * (p - j)) * take.gain; } } B.room.buffer = b;
+    const sr = take.buffer.sampleRate, out = this.ctx.sampleRate, r = sr / out, i = Math.round(take.from * sr), n = take.buffer.length - i; if (n < 1) return; const N = Math.max(1, Math.floor((n - 1) / r) + 1), b = this.ctx.createBuffer(2, N, out), end = take.buffer.length - 1, chans = take.buffer.numberOfChannels; // a convolver takes a room only at the rate the machine is playing at. The take is at 44100 and most laptops play at 48000: there this threw at every note, and the band was silent
+    for (const c of [0, 1]) { const from = take.buffer.getChannelData(Math.min(c, chans - 1)), to = b.getChannelData(c); for (let k = 0; k < N; k++) { const p = i + k * r, j = Math.floor(p), a = from[j], z = from[Math.min(end, j + 1)]; to[k] = (a + (z - a) * (p - j)) * take.gain * r; } } B.room.buffer = b; // times r: the convolver is not normalised, and a room made of more samples a second adds up to more by just that much (0.7 dB at 48000)
   }
   /** A note made for its length: played whole unless it has to stop sooner. */
   playBand(inst, dest, n) {
