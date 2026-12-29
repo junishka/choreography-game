@@ -514,7 +514,7 @@ KNEE: Lean on me, both of you. I've got it. # learn: ambrose-down kind=lean with
 
 + [Go on. # learned]
 
-- You remember all seven of them now. They walk on, and go down, and the hand sets the pair on the ground last. # dance: laying-out memory={sure_laying_out >= 0.4:{1 - sure_laying_out}|0.6} at=top-step # aim: Watch Laying Out as it used to be.
+- You remember all seven of them now, each with a pair for somebody else's feet. They walk on, and go down, and the hand sets the pair on the ground last. # dance: laying-out memory={sure_laying_out >= 0.4:{1 - sure_laying_out}|0.6} at=top-step # aim: Watch Laying Out as it used to be.
 
 On the eleventh count the feet and the music come out together. Your spine and your breath were both right. # music: laying-out-certain
 
@@ -651,7 +651,13 @@ Pell: When you're ready. Or not. He's brought eight pairs in a laundry bag and I
 
 - Ambrose: It was made for seven of us. I'm only one.
 
-Berit: Then I'll be the others. I'll walk where they walked, and put a pair down where each of them stopped. # learn: laying-out-places kind=place writes=sure_laying_out most=0.9 with=ambrose # aim: Stand in for the missing dancers, one place at a time.
+Ambrose: Here. This is Hedda's pair. She's late.
+
+Berit: She's twenty years late.
+
+Ambrose: Then it'll be dark, and she'll want something on her feet.
+
+Berit: I'll walk where she walked, and leave it where she stopped. Then I'll do the others. # learn: laying-out-places kind=place writes=sure_laying_out most=0.9 with=ambrose # aim: Set a pair down for each dancer who isn't here.
 
 + [Go on. # learned]
 

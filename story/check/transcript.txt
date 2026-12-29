@@ -1,4 +1,4 @@
-A whole path through chapter one, from the training room to the end, as the text goes. Words of story read: 2497. By place: training-room 465, tram-nine 174, patten-row 73, tull-shop 766, tide-steps 500, weighhouse-lobby 51, weighhouse-stage 468.
+A whole path through chapter one, from the training room to the end, as the text goes. Words of story read: 2523. By place: training-room 465, tram-nine 174, patten-row 73, tull-shop 766, tide-steps 508, weighhouse-lobby 51, weighhouse-stage 486.
 
 ==== training-room ====
 The porters go off for their break. You have spent an hour teaching them to lift people without getting hurt, and one of them is still on the floor.
@@ -251,7 +251,7 @@ Ambrose: Wait. I know this. Seven steps, and then down here, for four. Get me up
         (22 words)
   >>> [she does it]
 
-You remember all seven of them now. They walk on, and go down, and the hand sets the pair on the ground last.
+You remember all seven of them now, each with a pair for somebody else's feet. They walk on, and go down, and the hand sets the pair on the ground last.
 [AIM: Watch Laying Out as it used to be.]
 On the eleventh count the feet and the music come out together. Your spine and your breath were both right.
 You had thought it was a dance about shoes. You get all the way down on the floor for somebody who isn't there, and then you do it again.
@@ -269,7 +269,7 @@ Berit: Ambrose.
 Ambrose: Ten minutes, the band went round the same five notes. I stood and looked at those shoes telling you to go.
 [AIM: Tell Ambrose why you didn't come on.]
 For twenty years he has thought it was his fault. You have always said it was your knee. You wait for your knee to say so now, and it says nothing.
-        (253 words)
+        (261 words)
       It was my knee.
   >>> I don't know what it was.
       It wasn't the shoes.
@@ -328,10 +328,13 @@ A bone at a time. At twenty-four that took a minute. Now it takes nine, and the 
 A leg goes out to the side, only to see. It goes to where it used to go. When you look, it's a good foot and a half lower than that.
 BREATH: and it's up, though, and it's ours, and it's up
 Ambrose: It was made for seven of us. I'm only one.
-Berit: Then I'll be the others. I'll walk where they walked, and put a pair down where each of them stopped.
-[AIM: Stand in for the missing dancers, one place at a time.]
-[INSTRUCTION: Walk to the cross where a dancer stood, and hold space until they are there.]
-        (91 words)
+Ambrose: Here. This is Hedda's pair. She's late.
+Berit: She's twenty years late.
+Ambrose: Then it'll be dark, and she'll want something on her feet.
+Berit: I'll walk where she walked, and leave it where she stopped. Then I'll do the others.
+[AIM: Set a pair down for each dancer who isn't here.]
+[INSTRUCTION: Carry a pair to the cross where a dancer stood, and hold space until it is down.]
+        (109 words)
   >>> [she does it]
 
 Ambrose: And me? Somebody has to tell me how it should go.

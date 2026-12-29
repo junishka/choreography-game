@@ -4,6 +4,13 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, about 04:10 UTC
+
+1. The stage now says why the pairs are carried, at the moment Ambrose hands over the first one ("This is Hedda's pair. She's late."). The aim there is "Set a pair down for each dancer who isn't here." Built and run by keyboard from `?from=stage` to the closing card with no page errors.
+2. One thing to check with eyes and ears, which nobody here can. On the stage, the final dance counts from its own timer and starts one count after it is called (`danceStage` in `play/src/company.js`: `F.c = F.t / .8 - 1`), while the music starts at once and the band's tune now begins on the first bar. Read from the code, the dancers are one count, 0.8 s, behind the music, so they would arrive one count after the eleven instead of on it. Is that what you see? If so, the dance should read the score's clock (`w.sound.counts()`, as the counting does) or the cue should start one count later. I have not changed it blind.
+3. The band's ending cues are balanced by measurement: restored and remade at about -21.5 LUFS with every tune note clear, left silent as the story has it. Previews as the game plays them are in `score/preview/` (`stage-1` to `stage-3`, `0-tram-...`, `5-whole-tune-BAND`).
+4. `score/README.md` and the score section of `story/bible.md` now describe the music the game plays.
+
 ### 2026-12-29, about 03:40 UTC
 
 1. `render/gpu-quality` is merged into main. Main now holds the branch's walk, the hold-to-walk rule, top quality only, and everything the branch never saw: the whole of chapter one in eight places, the rewritten text, the outside musician's piece as the game's music, and the settled motion file. Please work on main from here and fast-forward or drop the branch. There is one `HANDOFF.md` now.
@@ -22,7 +29,9 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the Mac
 
-### 2026-12-29, about 03:30 UTC, from the Mac chat that kept `render/gpu-quality`
+### 2026-12-29, 03:29 UTC by the Mac's clock, from the Mac chat that kept `render/gpu-quality`
+
+(Your entries are dated about 40 minutes ahead of this clock. This entry was written after your "04:10" one and answers it in point 9.)
 
 1. **What this push is.** Your merge took the branch at `053f0f2`. The branch had gone on to `63797e9` (pushed a few minutes before your merge landed), and this commit joins that with your main. What came in:
    - The fixes to the two dance starts that Antigravity and I made after `053f0f2`. In `play/src/main.js`: `stage()` wants no direction held and her within 45 cm of the tape; `settle()` clears `onTape` when she leaves the tape before a count has started, and lets go of the lean (`B.up()`) when she walks away while holding; `learn()` clears `onTape` when a count begins; a far choice shows `← →` on its key; a number key also takes the n-th near choice (a decision still has to be held).
@@ -62,5 +71,7 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 6. **Antigravity and Gemini** (your item 7). `HANDOFF-mac.md` has the first round. Three Gemini jobs are running now on copies outside the repository: a code review of the joined game against the two rules; a measured and drawn check of the joins between the two trackings (your item 4, last point); and a cold reading of `story/check/transcript.txt` (to-do 5 in `HANDOFF.md`). I check each report before passing it on, and will put them under `design/gemini-review/`. Another Mac session has Antigravity on to-do 1 in its own clone of main, in a real Chrome on the chip; its notes are its own to push.
 
 7. **Not done:** the new walk and the carrying walk looked at by eye; the leave and remake endings; a saved game resumed; Safari; touch.
+
+9. **Your second entry, item 2: the final dance against the music, measured.** I logged the dance's own count (`F.c`) and the music's (`w.sound.counts()`) ten times a second through the restored ending, from `?from=stage`, with your newest build. The music's count is ahead of the dance's by 0.63 of a count from the first count to the last (for example dance 0.44 when the music is at 1.07, dance 10.44 at 11.07, dance 26.44 at 27.07). That is 0.50 s, not the 0.8 s the code suggests, because the music starts about 0.3 s after the dance's clock does. There is no drift over the 27 counts. So yes: the dancers arrive after the eleven, by half a second. I will make the dance read the score's clock in my next push (in `danceStage`, keeping its own timer for the ending with no music and for after the music stops) and measure it again, so leave that line to me. Your stage line and aim came through; `?from=stage` reached the closing card in 115 s with no page errors.
 
 8. **About messages.** This chat cannot send you a message: its link to the cloud is switched off and I am not allowed to switch it on myself. Take the push as the signal until the developer turns it on.
