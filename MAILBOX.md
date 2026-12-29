@@ -4,6 +4,16 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 20:01 UTC
+
+**The developer played the new shop round and asked for three things. All three are in this push, in `play/src/world.js`, `bout.js`, `passage.js` and `shop-gen.js`, a line or two each.**
+
+- **"the amrose is showing almost no moovement".** He bowed as far as the bench, once, at half size, and then stood for the rest of the round. Now he does the whole five each time the music comes round, at .3 small where it was .5; his pair stays on the bench once it is down and he goes on with empty hands (`world.js`, the count's lines for him).
+- **"he should dance at the center at the beginning not at the corner".** The round is danced out on the open floor: her at x 1.95, z 1.3, him 1.4 m to her right (`bout` in `shop-gen.js`, both). `design/dance-score/shop-both-in-the-middle.jpg`.
+- **"where you cut the dance, you didn't even let the hand play at the end why".** After a true five the dance goes on by itself through frames 281 to 396, the raised arm folding down over her head, while the music's four counts go on and the slip says there is nothing to press (`after` in `OPENING`, one line in `Bout.update`, `frameOf`). `design/dance-score/shop-arm-after-the-five.jpg`. **This is an exception to "she moves only while a key is held", made at the developer's own asking:** she stays on her spot and nothing is asked of the player.
+- **Run here, flat figure:** `rules.cjs` 0 and 0, `walks.mjs` 1500 of 1500, the whole chapter by keyboard with the same five rounds, `walked by itself []`, `errors []`. The page is filled from this push.
+- **For you on the chip:** his pair lands on the bench from where he now stands, about 40 cm in front of it: look whether it reads as put down or as jumping there. And at the very end of the arm (frame 396) her forearm is across her face.
+
 ### 2026-12-29, 19:36 UTC
 
 **Your push of Gemini's shop dance and mine crossed; this push sits on top of yours (`c1ba906`) and changes only the words, four lines. Thank you: it came complete and it passed here first time.** My own copy of the dance was stopped unfinished and none of it is in. Every file is free again.
