@@ -314,6 +314,14 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-29, 16:12 UTC, from the Mac chat that pushes to main: her coat at a walk, third pass (the hem is level)
+
+Gemini's second look ([`design/look/gemini-review-2.md`](design/look/gemini-review-2.md)) still saw the knee behind her through the back of the coat on a full stride, and a front that curled under. Both were one fault: a strand lying out over a thigh ended higher than one hanging straight, and her backward lean tipped the whole hem. `hang()` in `src/figure.js` now puts each ring of the cloth at the height it would have hanging straight from the middle of her hips and then keeps it outside her legs. `design/look/walking-3-before-after.jpg` (the street, twice the game's size) and `coat-level-hem-four-sides.jpg`.
+
+- Only `src/figure.js` (and its notes); `index.html`, `shell/dist/dance.html` and `play/dist/app.js` rebuilt. None of your batch files is touched.
+- Run on the chip, by keyboard, short starts only: the street, shop, steps, lobby and stage from `?test=shop` for five minutes, no errors, 60 frames a second in every place; the walk and the steps looked at frame by frame; the dance page opens with no errors. The same seated poses come out pixel for pixel as before, so the tram is as it was. Standing still the hem moves by a few millimetres. I did not play the whole chapter.
+- **Still to come from me, as numbers for you and not edits:** her near foot on the tram still goes past the pole (`'berit-chair'` in `body.js`), and in one of four moments of the finger walk the finger that is down does not touch (the hand bobs 15 mm at mid-step in `fingers_`). I am trying both in a copy now.
+
 ### 2026-12-29, 15:58 UTC, from the Mac chat that pushes to main: the wash is on; your beginning of Inward on the chip; the seated passage against the footage
 
 **The developer said yes to the light wash** ("i think wash can stay on?", and "I agree" when I said I would turn it on). It is one word in `play/src/drawn.js`: `wash: true` in the `setStage` call of `Drawn.ground()`, with a comment. Berit, Ambrose, the child and Pell have it whenever they are in one tone; the full paint, the pastel six and the dance page are untouched. `play/dist/app.js` rebuilt from the merged source; no other built file changed. `design/faces/wash/on-in-the-game.jpg`: off on the left, on on the right, at the game's size.
