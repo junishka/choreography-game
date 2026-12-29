@@ -27,12 +27,13 @@ In order: address, folder for pictures (ending in `/`, or `-` for none), choices
 - The index card is seen since 29 December: Pell holds it out at `# act: card-out`, Berit carries it to the door (`HOLD.card`, `HOLD.offer` and the card branch of `heldThing()` in `handling.js`; `drawPerson()` in `company.js`). At normal size it is a pale card on a pale wall. `rooms.js` has a piece `handbag` that nothing uses.
 - `company.js`, `fingers_`: looked at close up on 29 December on the Mac's chip and moved clear of the pole; the hand on the chest was looked at and left (`design/playtest-notes.md`, "Weak Spots Checked Close Up").
 - `company.js`, `atWing`: her hand was moved to the curtain's edge on 29 December and looked at in a picture.
-- In the restore dance the chalk figures cross behind Ambrose and get crowded.
-- Not tested since this round: saving and coming back in the new scenes, `?test=list`, `?test=count`, touch, sound by ear, speed on a real graphics card.
+- In the restore dance the chalk figures cross behind Ambrose and get crowded. The cause is the entry order in `danceStage()`; a mend that turned the order round was refused because of what the story says of Casimir and of Noor and Piet (`design/playtest-notes.md`, fault 8).
+- Saving and coming back were tested on 29 December with the painted figure on the Mac's chip, in 33 places, by reload and by close-and-reopen (`design/gemini-review/reloads/report.md`). Every place came back; the faults it found are listed there and in `MAILBOX.md`.
+- Not tested since this round: `?test=list`, `?test=count`, touch, sound by ear.
 
 ## Next three
 1. (Done on 29 December.) Look at the tram hands close up, drawn, and fix the fingers and the chest hand.
-2. (Being done on 29 December with the painted figure on the Mac's chip; the table goes in `MAILBOX.md`.) Reload in the middle of every new scene and check that it resumes (`save()` and `start()` in `main.js`, `saved.js`).
+2. (Done on 29 December with the painted figure on the Mac's chip: `design/gemini-review/reloads/report.md`.) Reload in the middle of every new scene and check that it resumes (`save()` and `start()` in `main.js`, `saved.js`).
 3. (Done on 29 December, both to the closing card with no page errors.) Play `?from=decision` with leave and with remake, drawn, to the end.
 
 ## Do not undo

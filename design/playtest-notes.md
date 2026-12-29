@@ -88,13 +88,14 @@ Playtest of chapter one (`play/dist/index.html`, drawn figure, top quality) on m
 - **How bad**: Medium–Low — noticeable in close-ups and the `remake` ending, does not block understanding.
 - **Pictures**: `closeups/02-tram-fingers-step3-crop.jpg`, `verify/06-fix-tram-child-copy-crop.jpg`, `closeups/07-index-card-offered-crop.jpg`, `full/022-held-cut-tram-nine.jpg`, `endings/remake/05-finale-c3.jpg`.
 
-### 8. Chalk figures crowd tightly behind Ambrose in the `restore` finale
+### 8. (Cause found on 29 December, not mended; see the end of this entry.) Chalk figures crowd tightly behind Ambrose in the `restore` finale
 - **Where**: `weighhouse-stage` — plain address or `?from=stage&as=restore`
 - **What was done**: Watched the `laying-out-restored` finale across counts 0–24.
 - **What happened**: Several chalk figures cluster directly behind Ambrose while he kneels, overlapping into a dense tangle of outlines rather than reading as separate company members.
 - **What should have happened**: Slightly wider horizontal or depth spacing between the chalk figures during the kneeling counts so each dancer reads clearly.
 - **How bad**: Low–Medium — muddies the finale staging slightly on the `restore` route.
 - **Pictures**: `full/109-finale-laying-out-restored-c12.jpg`, `full/111-finale-laying-out-restored-c18.jpg`, `full/113-finale-laying-out-restored-c24.jpg`.
+- **Cause, and a mend that was refused**: in `danceStage()` in `play/src/company.js` the six who are gone come on one after another from the left, each 1.5 counts after the one on her left (`k = c - 8 - i * 1.5`), and walk 0.3 m a count. So each walks 0.45 m nearer to her left-hand neighbour than she will stand, which puts Noor and Piet on the same spot and Hedda, Noor and Piet over Ambrose. Gemini turned the order round (the right-hand one first), which spreads them well in pictures at counts 10 to 24. It was not taken: it brings Casimir on first, and the story has him leave everything till the last count; and it walks Noor and Piet 0.9 m apart, when the story has them always within reach of each other. A mend has to keep the order from the left. The entry times belong to whoever has the final dance.
 
 ### 9. Opening six lines of `training-room` have no aim line
 - **Where**: `training-room` — plain address (`play/dist/index.html`)

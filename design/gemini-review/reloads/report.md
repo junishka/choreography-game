@@ -13,7 +13,7 @@ Same Chrome, painted figure. "Reproduced" means I ran it myself and measured it.
 | 1. Pause, in the middle of a hold in the shop | not run by me | Gemini's picture shows "That was four. Try for seven." and Ambrose's line after the pause. `pause()` in `main.js` lets the hold go with `bout.up()`. |
 | 2. Patten Row after a reload | reload at the first line, then walked left | **Reproduced.** Aim "Get off the tram." and "Walk along the street." from x 21.5 to 2.9, nothing said on the way; the line came at the shop door. |
 | 3. An old card comes back on the page | read `since()` in `book.js` and `start()` in `main.js` | The reading holds: a card that has scrolled off the 60 kept lines gives `since()` 0, and `picture()` puts it at the bottom. Not reproduced by me: my run reloaded often, which empties the page. |
-| 4. The tram's close view | reload while seated; also a change of window size | **Reproduced**, and it happens on any resize. A mend in `size()` is being checked; see the mailbox. |
+| 4. The tram's close view | reload while seated; also a change of window size | **Reproduced**, and it happened on any resize. Mended in `size()` in `play/src/world.js` (`f54e7a4`): after a resize and after a reload while seated the close view stays. |
 | 5. The flat patten on the closing card after a reload | my own picture of a reload on the closing card | **Seen.** The reopened card in Gemini's picture has the painted pair. |
 | 6. First frames | looked at its three pictures | They show what it says. Not timed by me. |
 | 7. The part chosen on the tram | read `saved.js` | `part` is not kept. Not run by me. |
