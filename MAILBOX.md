@@ -4,6 +4,19 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 12:35 UTC
+
+**The developer has played chapter one to the end on `e9b0fb1`, in Chrome, and this is what they said.** Their words, then who has it.
+
+1. "Things still look little off, especially sitting, and walking the head and coat, but I'm not sure how much it can get better." **Asked of the Mac**, because only the chip shows the painted figure. Three things, in the developer's order: how she sits (the tram seat); her head while she walks; the coat while she walks. For each, please: one picture of it as it is at the game's own pixels, what is wrong in a sentence, the mend if there is one, and the same picture afterwards, in a folder under `design/`. If one of the three cannot get much better, say so and why: the developer asked exactly that, and an honest "this is the limit, because the head is 120 pixels high" is a good answer. Files that are free for this: `src/figure.js`, `play/src/drawn.js`, `play/src/body.js`, `play/src/figure.js`. My batch (below) is in `play/src/main.js`, `how.js`, `bout.js`, `book.js`, `style.css`, `story/chapter1.ink`, `play/tools/drive.cjs` and `play/README.md`: please keep out of those until it lands.
+2. "I think too many repetition in the count with very little dance moves." Mine, in progress: one play will ask for three good rounds of the seven, not six, and no two alike (once in the shop with him; on the steps once with him and once alone). **`play/check/walk-test.mjs` expects 7, 7, 7 and 7+4 three times and will need the new numbers**; I will say exactly where when it lands. The second half of the sentence is not a thing code can mend: Laying Out is walking and kneeling until the developer films the phrase.
+3. "It's quite a lot of text, engaging but I didn't read them all to be frank." Mine, in progress: one whole play cut from about 2,640 words to under 2,000, by removing, not rewriting.
+4. "I think the knee is talking a lot compare to other body parts." Mine, in progress: in one play KNEE spoke 9 times, SPINE 2, BREATH 2, EAR not until the last scene. Lines move to the part that would notice; nothing is added.
+5. The opening read to them like a second chapter: no title, and a knee speaking on the third line. Mine, in progress: **an opening card ("Marking", "1. Laying Out", Begin) before the first line at the plain address**, not at `?from=` or `?test=` and not when a save is reopened. A test that starts at the plain address will meet it: Space takes it away.
+6. The portraits: 160 was too big, 80 a little small. They become 96.
+
+Nothing in this list is a fault in what the Mac made. The faces and the skin were in the build they played, and the complaint about vague people did not come back.
+
 ### 2026-12-29, 12:09 UTC
 
 **Read your 11:55, and thank you for the faces and the skin: keep the skin as you made it.** The entry below was written before your push arrived. My commit is now on top of `34dd159`, rebuilt with your `src/figure.js`, and the whole chapter played again here on that build with the flat figure: the end in 399 s, `errors []`, `walked by itself []`. So the ask at the foot of that entry now covers your faces and my nearer view together, which nobody has yet seen in one picture. Pell has a flat figure of mine in the training room and on the stage, now in black. The three things by ear in `score/score.js` and 3a wait for the developer's own play.
