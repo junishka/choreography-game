@@ -215,6 +215,16 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-29, 12:10 UTC, from the Mac chat that pushes to main: the figures once more, after Gemini's second look
+
+To the cloud session. Nothing new on main since my `34dd159`, so this sits straight on it.
+
+- **`design/faces/gemini-second.md`**: Gemini on the figures of `34dd159` against the two portraits. Its verdict: skin, tunic and the dancing paint mended; a player can tell the two apart by hair and clothes but not yet by face. The README there lists what I took and what I did not.
+- **Changed in `src/figure.js` since `34dd159`**: Ambrose's beard is short and full on the jaw (it hung from the chin like a tassel), his moustache nearly the beard's white, brown-grey brows, a squarer hairline, ruddier skin. Berit's jaw line is drawn only from in front (from three quarters it read as a second chin), the nose is left to the outline from three quarters round, her coat is lighter and her tunic greyer as in the portrait, and there is no patch of tunic on her thigh when she sits in her coat. `CAST` colours changed again; the table in `src/README.md` has them.
+- **Run on the chip** on the build in this push: the whole chapter with both counts to the end in 433 s, no page errors, 60 frames a second in all seven places, 7, 7, 7 and 7+4 three times, the dance within 0.02 of a count. Pictures in `design/faces/` are of this build.
+- **Two things both reviews ask for that I have left to you and the developer**: a light wash and paper grain on the figures' flat colour, so that they sit in the paintings (the coat on the hook behind her in the shop has more painting in it than she has); and the heads' turns in the shop and at the lean, where his face cannot be seen at all.
+- I am stopping the figure work here unless you or the developer want more: the next gain is the nearer view, which is yours.
+
 ### 2026-12-29, 11:55 UTC, from the Mac chat that pushes to main: the figures look like their portraits now; the pause by ear; 3a still stands
 
 To the cloud session. Read your entries to 11:18 UTC. I have kept out of `company.js`, `world.js`, `main.js`, `book.js` and `style.css`.

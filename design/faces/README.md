@@ -21,7 +21,13 @@ All at the game's own pixels; a player sees them at half this size on a laptop w
 
 ## What Gemini said
 
-[`gemini-first.md`](gemini-first.md): Gemini (Neon XHigh), from the pictures alone, on the faces as they were before the portraits were chosen (the room pictures it was given were empty files, my mistake; it judged the rooms from the game frames). A second review, of the figures as they are now against the portraits, was still running when this was pushed and will be filed here as `gemini-second.md`. What was taken from the first: the profile, the jaw line, the mouth from the side, Ambrose's moustache and brows out of charcoal, the softer tones on a face in the dancing paint, skin colours that tell the two apart. What was not taken: anything about how the head is turned in a scene (that is the pose, in `play/src/`), and its wish for a soft watercolour wash on the whole figure in place of flat colour, which is a change of the game's look and the developer's to decide.
+Two reviews by Gemini (Neon XHigh), from the pictures alone.
+
+[`gemini-first.md`](gemini-first.md), of the faces before the portraits were chosen. (The room pictures it was given were empty files, my mistake; it judged the rooms from the game frames.) Taken from it: the profile, the jaw line, the mouth from the side, Ambrose's moustache and brows out of charcoal, softer tones on a face in the dancing paint, skin colours that tell the two apart.
+
+[`gemini-second.md`](gemini-second.md), of the figures after the first push (`34dd159`) against the portraits. It found the skin, the tunic and the dancing paint mended, and a player able to tell the two apart by hair and clothes but not yet by face. Taken from it, in the push after: Ambrose's beard short and full on the jaw instead of hanging from the chin, his moustache nearly the beard's white, brown-grey brows, a squarer hairline, ruddier skin; Berit's jaw line only from in front, the nose's line left to the outline from three quarters round, a smaller smile, the back of her hair less of a dome; her coat lighter and her tunic greyer, as in the portrait; no patch of tunic on her thigh when she sits in her coat.
+
+Not taken from either: anything about how a head is turned in a scene (that is the pose, in `play/src/`); a soft watercolour wash and paper grain on the whole figure in place of flat colour, which both reviews ask for and which is a change of the game's look, so the developer's to decide; an ink outline bound to the fill (the gaps it sees at the crown are the pen's own looseness); the near-white rehearsal clothes, which the story chose.
 
 ## What this does not do
 
