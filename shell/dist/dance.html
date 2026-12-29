@@ -90,7 +90,10 @@ vec3 normal(vec3 p){vec2 e=vec2(1,-1)*nE;
  return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}`,
 
 guide: String.raw`uniform float uZ; uniform vec4 uWear; // sleeve, trouser leg (0..1 of the limb), hairline, beard
- uniform vec4 uCoat,uDress; // coat: neckline, sleeve from, sleeve to, on ; dress: a shirt of its own, waist, shoes
+ uniform vec4 uFringe; // a fringe: how high it lies on the brow in the middle, how much higher towards her left ; the height below which an ear shows ; how much higher the hair stops in front of the ear than behind it
+ uniform float uTemple; // how far round the side of the head the bare brow goes: 1 leaves hair from the corner of the eye to the ear, and from the side that hides the face
+ uniform vec2 uOpen; // the coat open at the throat: half its width at the collar, how far down it goes
+ uniform vec4 uCoat,uDress; // coat: neckline, sleeve from, sleeve to, on ; dress: a shirt of its own, where it ends (above or below the hips), shoes, how deep the V of its neck is
 void main(){
  vec2 s=(uv*2.-1.)*vec2(uView.x,1.)*uCam.w; s.y+=uView.y; vec3 ro=uCam.xyz, rd=vec3(s,-1.); float rl=length(rd),t0=1e3,t1=0.;
  o=vec4(0,1,1,0); o1=vec4(0); o2=vec4(0); gl_FragDepth=1.; vec3 wG=vec3(0); // shirt, coat or apron, shoes
@@ -107,17 +110,18 @@ void main(){
   return;}
  vec3 p=ro+rd*t; float wS=0.,wC=0.,wH=0.,bd=1e3; int bs=0;
  for(int k=0;k<nA;k++){int i=act[k];float e=prim(i,p);int m=int(LR[i].w);if(e<bd){bd=e;bs=i;}m=m&7;bool hd=LR[i].z>5.5&&LR[i].z<7.5;float w=exp(-e*(m==2||hd?700.:200.));
-  if(m==2)wH+=w;else if(m==0&&hd){vec3 q=p-hP;float x=dot(q,hL),y=dot(q,hU),z=dot(q,hF);vec2 ov=vec2(x/.060,(y+.016-.12*abs(x-.012))/.074)/uWear.z;
-    float fc=step(length(ov),1.02)*step(.012,z);fc=max(fc,step(y-.35*min(z,0.),-.037));fc=max(fc,step(6.5,LR[i].z));fc*=1.-uWear.w*step(y+.10*abs(x),-.034)*step(-.030,z)*step(LR[i].z,6.5)*(1.-step(length(vec2(x/.022,(y+.053)/.0065)),1.));wH+=w*(1.-fc);wS+=w*fc;}
+  if(m==2)wH+=w;else if(m==0&&hd){vec3 q=p-hP;float x=dot(q,hL),y=dot(q,hU),z=dot(q,hF);vec2 ov=vec2(x/(.060*uTemple),(y+.016-.12*abs(x-.012))/.074)/uWear.z;
+    float fc=step(length(ov),1.02)*step(.012,z)*step(y,uFringe.x+uFringe.y*x);fc=max(fc,step(y-.35*min(z,0.)-uFringe.w*smoothstep(-.025,.03,z),-.037));fc=max(fc,step(6.5,LR[i].z)*step(y,uFringe.z));fc*=1.-uWear.w*step(y+.10*abs(x),-.034)*step(-.030,z)*step(LR[i].z,6.5)*(1.-step(length(vec2(x/.022,(y+.053)/.0065)),1.));wH+=w*(1.-fc);wS+=w*fc;}
   else if(m==1){vec3 q=p-cP;float qx=dot(q,cL),qy=dot(q,cU),qz=dot(q,cF);
     float line=qz<-.01?-.175+.10*smoothstep(.02,.10,abs(qx))+.35*max(abs(qx)-.09,0.):-.055+.55*max(abs(qx)-.055,0.);
-    if(uWear.x>.02)line=.12;
+    if(uWear.x>.02)line=.12-uDress.w*smoothstep(.0,.04,qz)*max(0.,1.-abs(qx)/.075);
     if(uWear.x<=.02)line=min(line,-.03-3.*max(abs(qx)-.10,0.));
-    float c=step(qy,line);if(uWear.x<=.02)c=max(c,step(abs(abs(qx)-.082+(qz<0.?.18*(qy+.02):0.)),.0095)*step(qy,.2));c=max(c,step(13.5,LR[i].z)); if(uCoat.w>.5&&(qy<uCoat.x||LR[i].z>13.5)){c=1.;wG.y+=w;} else wG.x+=w*c*uDress.x*step(uDress.y,dot(p-pP,cross(pF,pL))); wC+=w*c;wS+=w*(1.-c);}
+    float op=qz>.0?uOpen.y*max(0.,1.-abs(qx)/uOpen.x):0.; float c=step(qy,line);if(uWear.x<=.02)c=max(c,step(abs(abs(qx)-.082+(qz<0.?.18*(qy+.02):0.)),.0095)*step(qy,.2));c=max(c,step(13.5,LR[i].z)*(uCoat.w>.5&&op>=.19?0.:1.)); if(uCoat.w>.5&&(LR[i].z>13.5?op<.19:qy<uCoat.x-op)){c=1.;wG.y+=w;} else wG.x+=w*c*uDress.x*step(uDress.y,dot(p-pP,cross(pF,pL))); wC+=w*c;wS+=w*(1.-c);}
   else{int g=int(SR[i].w),k=i-GR[g].x; float c=0.; if(g==0&&uWear.x>.8){c=step(dot(p-cP,cU),.082);wG.x+=w*c*uDress.x;} // a plain round neck
+   if(g==0&&uDress.w>0.&&uWear.x<=.8){c=step(dot(p-cP,cU),.078)*step(dot(p-cP,cF),.004);wG.x+=w*c*uDress.x;} // a V in front: the cloth still goes round the back of the neck
    if(LR[i].z<9.5||LR[i].z>11.5){ // cloth to the length it is worn
     if(g==2||g==4){int u=GR[g].x+(k<5?1:5);c=step((dot(p-A[u].xyz,B[u].xyz)*B[u].w+(k<5?0.:1.))*.5,uWear.x-.001)*step(.01,uWear.x);wG.x+=w*c*uDress.x; float t=(dot(p-A[u].xyz,B[u].xyz)*B[u].w+(k<5?0.:1.))*.5; if(uCoat.w>.5&&t>=uCoat.y-(uCoat.y<.01?1.:0.)&&t<uCoat.z){wG.x-=w*c*uDress.x;c=1.;wG.y+=w;}}
-    else if(g>5&&k<10){int u=GR[g].x+(k<3?0:3);c=step((dot(p-A[u].xyz,B[u].xyz)*B[u].w+(k<3?0.:1.))*.5,uWear.y);}}
+    else if(g>5&&k<10){int u=GR[g].x+(k<3?0:3);c=step((dot(p-A[u].xyz,B[u].xyz)*B[u].w+(k<3?0.:1.))*.5,uWear.y);if(uDress.y<0.&&k<3)wG.x+=w*c*uDress.x*step(dot(p-A[u].xyz,B[u].xyz)*B[u].w,-uDress.y*2.2);}} // a tunic's hem lies on the thigh and goes with it: seated, it is still a hand's breadth from the hip
    if(g>5&&uDress.z>.5&&k>2){int u=GR[g].x+3;if(LR[i].z>9.5&&LR[i].z<11.5||k>11||dot(p-A[u].xyz,B[u].xyz)*B[u].w>.93){c=1.;wG.z+=w;}}
    wC+=w*c;wS+=w*(1.-c);}}
  float ws=wS+wC+wH+1e-6;wS/=ws;wC/=ws;wH/=ws;
@@ -158,11 +162,11 @@ void main(){vec2 a=vec2(uView.x,1.),q=(uv*2.-1.)*a,w=q-uAnchor,px=gl_FragCoord.x
  float all=(1.-un)*(1.-smoothstep(-.02,.02,pt.x*1.1-.04-(vn(w*vec2(6.,9.)+3.)*.55+br*.45)));
  float edge=smoothstep(.42,.58,cov+(br-.5)*.35+(gr-.5)*.25); float sk=step(max(m.g,m.b),m.r),cl=step(m.r,m.g)*step(m.b,m.g),hr=1.-max(sk,cl); vec4 kk=bsp(uK,u); int ki=0; {float b=m.g-kk.x-kk.y-kk.z;if(kk.x>b){ki=3;b=kk.x;}if(kk.y>b){ki=6;b=kk.y;}if(kk.z>b)ki=9;} vec3 uCloth[3]=vec3[3](uGarm[ki],uGarm[ki+1],uGarm[ki+2]); // which garment
  float gone=pi<10?uGone[pi]:0.; gone=smoothstep(-.02,.02,gone*1.1-.04-(vn(w*vec2(6.,9.)+3.)*.55+br*.45));
- o=over(o,sk>.5?uPaper:cl>.5?uCloth[1]:uHair,edge*uTone*(1.-gone)); // before the paint: the same outline with one flat tone laid in
+ o=over(o,sk>.5?mix(uFlesh[2],uFlesh[1],.35):cl>.5?uCloth[1]:uHair,edge*uTone*(1.-gone)); // before the paint: the same outline with one flat tone laid in
  if(lk<.5){ // three flat tones of flesh, two of cloth, one of hair
-  float li=smoothstep(.0,.03,tone-.52+n),dk=smoothstep(.0,.03,.24-tone+n); dk=max(dk,uMem*smoothstep(.42,.60,br*.5+vn(w*8.)*.5)*.8);
-  o=over(o,uFlesh[1],edge*all*(1.-cl)*(1.-hr)); o=over(o,uFlesh[0],edge*sk*dk*smoothstep(.12,.30,gr+br*.4)*all);
-  o=over(o,uFlesh[2],edge*sk*li*(1.-dk)*smoothstep(.40,.60,br*.75+gr*.62)*.97*all);
+  float fh=gc==1?1.:0.,li=smoothstep(.0,.03,tone-.52+.13*fh+n),dk=smoothstep(.0,.03,.24-.14*fh-tone+n*(1.-.5*fh)); dk=max(dk,uMem*smoothstep(.42,.60,br*.5+vn(w*8.)*.5)*.8);
+  o=over(o,uFlesh[1],edge*all*(1.-cl)*(1.-hr)); o=over(o,mix(uFlesh[0],uFlesh[1],.4*fh),edge*sk*dk*smoothstep(.12,.30,gr+br*.4)*all);
+  o=over(o,mix(uFlesh[2],uFlesh[1],.3*fh),edge*sk*li*(1.-dk)*smoothstep(.40,.60,br*.75+gr*.62)*.97*all);
   float ce=edge*cl; o=over(o,mix(uCloth[1],uCloth[0],dk),ce*smoothstep(.20,.38,br*.7+gr*.55)*.97*all); o=over(o,uCloth[2],ce*smoothstep(.0,.05,tone-.60+n)*smoothstep(.38,.6,br)*.85*all);
   o=over(o,uHair,edge*hr*smoothstep(.20,.46,br*.6+gr*.5)*.96*all);
  }else if(lk<1.5){ // a thin ground under the oil
@@ -354,17 +358,21 @@ const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),pal=a=>a.map(hex);
 // CAST is the one place that says who has what on. Colours are [dark, flat, light]; `flat` is the tone the walked figure and
 // any other drawing of the same person should use. The words are in README.md.
 const CAST={
- berit:{hair:'#2a211f',cut:'crop',beard:false,flesh:['#6d4a45','#a98374','#e6d6bd'],under:['#23262e','#3b4250','#5b6474'],over:['#38262f','#5e404b','#83606b'],garment:'coat',shoes:['#1d1816','#352c27','#54483f'],hem:.10,
+ berit:{hair:'#35281f',cut:'crop',beard:false,flesh:['#8a5740','#cf9f7c','#ecd0b2'],under:['#23262e','#3b4250','#5b6474'],shirt:['#4c5868','#748497','#9eabb8'],over:['#472e35','#74505a','#987177'],garment:'coat',shoes:['#1d1816','#352c27','#54483f'],hem:.10,
   rehearsal:{under:['#ecebe4','#f3f1eb','#faf8f3'],shirt:['#efefea','#f6f5f1','#fdfcf9'],wear:[.86,.97]}}, // for dark boards: old long sleeves and long trousers, washed nearly white
- ambrose:{hair:'#dcd3c1',cut:'thick',beard:true,flesh:['#704640','#b28272','#e8d3bd'],under:['#25241f','#434036','#66614f'],shirt:['#9a8d74','#c9bb9c','#e0d5ba'],over:['#3f4643','#5d6460','#7e857e'],garment:'apron',shoes:['#1d1816','#352c27','#54483f'],hem:.06}};
+ ambrose:{hair:'#e8e1d2',cut:'thick',beard:true,flesh:['#8f5d48','#cb8f6f','#ecc8a8'],under:['#25241f','#434036','#66614f'],shirt:['#9a8d74','#c9bb9c','#e0d5ba'],over:['#4c4f43','#737564','#969885'],garment:'apron',shoes:['#1d1816','#352c27','#54483f'],hem:.06}};
 const OUTFITS={berit:{street:{coat:1,shoes:1},steps:{coat:0,shoes:1},dance:{coat:0,shoes:0},rehearsal:{coat:0,shoes:0,dress:'rehearsal'}},ambrose:{shop:{apron:1,shoes:1},dance:{apron:0,shoes:0}}};
 const dressed=k=>{const c=CAST[k];return{cloth:pal(c.under),flesh:pal(c.flesh),hair:hex(c.hair),shirt:pal(c.shirt??c.under),over:pal(c.over),shoe:pal(c.shoes),beard:c.beard,hem:c.hem};};
 // the same person in another set of clothes: outfit.dress names an entry in CAST
-const changed={},clothed=f=>{const w=typeof f.person==='object'?f.person:PEOPLE[f.person]??PEOPLE.berit,d=wearing(f).dress,c=d&&CAST[f.person]?.[d];return c?changed[f.person+d]??={...w,cloth:pal(c.under),shirt:pal(c.shirt??c.under),wear:[...c.wear,w.wear[2]]}:w;};
+const changed={},clothed=f=>{const w=typeof f.person==='object'?f.person:PEOPLE[f.person]??PEOPLE.berit,d=wearing(f).dress,c=d&&CAST[f.person]?.[d];return c?changed[f.person+d]??={...w,cloth:pal(c.under),shirt:pal(c.shirt??c.under),wear:[...c.wear,w.wear[2]],tunic:null,open:null}:w;};
 const wearing=f=>{const w=typeof f.person==='object'?f.person:PEOPLE[f.person]??PEOPLE.berit,o=typeof f.outfit==='string'?OUTFITS[f.person]?.[f.outfit]:f.outfit;return{coat:0,apron:0,shoes:0,...(o??w.outfit)};};
+// a face: the brow (three points on one side: across, up, forward, in metres from the middle of the skull) and its weight ; the iris and where it looks ;
+// the mouth from her right to her left ; the line under the eye and the one between the brows (0: none) ; a moustache ; pale: brows the colour of the hair, not of the ink. fringe: see uFringe in the guide
+const FACE={brow:[[.014,.027,.086],[.032,.034,.079],[.052,.024,.058]],browW:.6,pale:0,arch:1,lid:.62,iris:.0052,gaze:[0,0],mouth:[[-.020,-.050,.083],[-.003,-.0475,.091],[.021,-.051,.083]],under:0,frown:0,tache:0};
+const FRINGE=[[[.052,.098,.030],[.020,.084,.070],[-.020,.060,.086],[-.044,.040,.076]],[[.058,.092,.020],[.030,.070,.074],[-.004,.056,.090],[-.030,.044,.085]],[[.060,.090,.010],[.078,.060,.020],[.082,.030,.004],[.080,.008,-.004]],[[.040,.104,-.010],[-.030,.106,-.010],[-.070,.080,.000],[-.084,.040,-.004],[-.082,.010,-.008]]];
 const PEOPLE={
- berit:{girth:[1.04,1.03],belly:.0,bun:0,crop:1,wear:[0,.74,1],line:1,...dressed('berit'),outfit:OUTFITS.berit.dance},
- ambrose:{girth:[1.40,1.22],belly:1,bun:0,crop:1,wear:[.54,.99,1.28],line:1.35,...dressed('ambrose'),outfit:OUTFITS.ambrose.shop},
+ berit:{girth:[1.04,1.03],belly:.0,bun:0,crop:1,wear:[.29,.74,1],tunic:[.17,-.10],open:[.085,.30],line:1,fringe:[.046,.30,.004,.034],temple:1.3,face:{brow:[[.013,.0245,.087],[.031,.0285,.080],[.051,.0235,.059]],browW:.68,iris:.0054,gaze:[-.0015,-.0008],mouth:[[-.021,-.0512,.082],[-.002,-.0486,.091],[.0215,-.0482,.0825],[.0255,-.0455,.0790]],under:.4,frown:.35},...dressed('berit'),outfit:OUTFITS.berit.dance},
+ ambrose:{girth:[1.40,1.22],belly:1,bun:0,crop:1,wear:[.54,.99,1.14],line:1.35,fringe:[1,0,1,.030],temple:1.2,face:{brow:[[.012,.0250,.088],[.030,.0265,.082],[.053,.0170,.057]],browW:1.0,pale:.62,arch:.7,lid:.6,iris:.0044,gaze:[0,-.0012],under:.35,tache:1},...dressed('ambrose'),outfit:OUTFITS.ambrose.shop},
  dancer:{girth:[1,1],belly:0,bun:1,crop:0,wear:[0,.17,1],line:1,cloth:pal(['#2d3a44','#4b606b','#7d929a']),flesh:pal(['#6b4744','#ab8375','#e8d8c0']),hair:hex('#2b2020')}};
 const GROUNDS={'laying-out':'#6f5140',herring:'#8b968f',mooring:['#3c3029','#6d5745'],ebb:'#93a898',reeds:'#a0935c',holding:'#24252a',inward:'#46352a',flood:'#5a5c55',plain:'#858f8c'};
 const PARTS=['torso','head','lArm','lHand','rArm','rHand','lLeg','rLeg','lFoot','rFoot'];
@@ -453,14 +461,14 @@ function buildBody(q){np=0;const g=n=>{const i=J[n]*3;return[q[i],q[i+1],q[i+2]]
     addPrim(T,B,add(mix3(ch,S,.48),cF,-.066).map((v,i)=>v-cU[i]*.030),c(s*.060,-.150,-.078),.030,.014,.022,cF,{s:1.5,region:R_TORSO,minor:1});} // shoulder blade
   const hF=nrm(sub(g('nose'),hd)),hU=twist(CROWN,hF),hL=cross(hU,hF),h=(x,y,z)=>at(hd,hL,hU,hF,x,y,z);
   addPrim(T,SKIN,nb,at(nk,hL,hU,hF,0,.012,-.004),.048,.043,.05,cF,{region:R_TORSO});
-  {const cc=ON.coat>0&&off_<.06,sc=WHO.wear[0]>0,k=cc||sc;addPrim(T,k?B:SKIN,k?c(0,.030,-.012):nb,k?mix3(c(0,.052+.022*cw,-.004),nk,.35):nb,k?(cc?.061:.056):.004,k?(cc?.063:.054):.004,k?.012:.002,cF,k?{region:R_COLLAR,s:1.04}:{region:R_COLLAR,minor:1});}
+  {const cc=ON.coat>0&&off_<.06,sc=WHO.wear[0]>0&&!WHO.tunic,k=cc||sc;addPrim(T,k?B:SKIN,k?c(0,.030,-.012):nb,k?mix3(c(0,.052+.022*cw,-.004),nk,.35):nb,k?(cc?.061:.056):.004,k?(cc?.063:.054):.004,k?.012:.002,cF,k?{region:R_COLLAR,s:1.04}:{region:R_COLLAR,minor:1});}
   for(const s of[1,-1])addPrim(T,SKIN,h(s*.056,-.030,-.018),c(s*.012,.004,.050),.0100,.0075,.016,cF,Tm);     // the two cords of the neck
   close();
   Object.assign(head,{P:hd,L:hL,U:hU,F:hF}); const HR=s=>({s,region:R_HEAD});
   addPrim(1,SKIN,h(0,.026,-.022),h(0,.030,.018),.083,.077,.03,hL,HR(1.13));
-  addPrim(1,SKIN,h(0,.004,.030),h(0,-.068,.050),.058,.026,.045,hL,HR(1.08));
+  addPrim(1,SKIN,h(0,.004,.030),h(0,-.071,.054),.058,.027,.045,hL,HR(1.08));
   addPrim(1,SKIN,h(.024,-.044,.014),h(-.024,-.044,.014),.034,.034,.03,hF,HR(1));
-  addPrim(1,SKIN,h(0,.016,.088),h(0,-.018,.099),.0070,.0100,.020,hL,HR(1));
+  addPrim(1,SKIN,h(0,.015,.089),h(0,-.020,.1035),.0064,.0112,.012,hL,HR(1));
   addPrim(1,HAIR,h(0,.036,-.036),h(0,.050,-.006),.092,.080,.014,hL,HR(1.1));
   for(const s of[1,-1])addPrim(1,SKIN,h(s*.073,.006,-.010),h(s*.070,-.018,-.002),.010,.007,.008,hF,{region:R_EAR});
   addPrim(1,HAIR,WHO.bun?h(0,.060,-.118):h(0,.020,-.066),WHO.bun?h(0,.078,-.134):h(0,-.030,-.058),WHO.bun?.042:WHO.crop?.072:.05,WHO.bun?.038:WHO.crop?.050:.04,.03,hL);
@@ -508,7 +516,7 @@ const packBody=()=>[uA,uB,uC,uD,uS,uSR,uL,uLR].forEach((a,k)=>BODY.set(a.subarra
 // A tube or a sheet of strands, pinned to the body from chest to hip and free below. It falls, lies over the thighs and shins
 // and never through the floor. With no memory (a still) it is let down from scratch, so a still is always the same.
 const CA=27,CR=10,CV=new Float32Array((CA-1)*(CR-1)*36),CN=new Float64Array(CA*CR*3); // the mesh that is drawn, and its normals on the way there
-const cover=()=>{const u=1-ON.coat,c=ON.coat>0;return{uCoat:[.13-.42*sstep(.02,.40,u),sstep(.05,.45,u)*1.0,.975,c&&u<.6?1:0],uDress:[WHO.wear[0]>0&&WHO.shirt!==WHO.cloth?1:0,.02,ON.shoes?1:0,0]};};
+const cover=()=>{const u=1-ON.coat,c=ON.coat>0;return{uCoat:[.13-.42*sstep(.02,.40,u),sstep(.05,.45,u)*1.0,.975,c&&u<.6?1:0],uDress:[WHO.wear[0]>0&&WHO.shirt!==WHO.cloth?1:0,WHO.tunic?.[1]??.02,ON.shoes?1:0,WHO.tunic?.[0]??0],uOpen:WHO.open??[1,0]};};
 function hang(S){const coat=ON.coat>0,apron=ON.apron>.5;if(!coat&&!apron||!WHO.over){if(S)S.cloth=null;return null;}
   const u=coat?1-ON.coat:0,held=sstep(.42,.66,u),gt=WHO.girth[0],bl=WHO.belly,pt=(o,U,L,F,y,x,z)=>at(o.P,L,U,F,x,y,z),C=chest,H=hips,mU=nrm(add(C.U,H.U)),mL=off(add(C.L,H.L),mU),mF=cross(mL,mU),mid={P:mix3(H.P,C.P,.47)};
   const legs=[6,7].map(G=>{const g=GR[G][0],a=pA_(g),k=pB_(g),n=pB_(g+3);return{a,k,n,u:nrm(sub(k,a)),c:nrm(sub(n,k)),ra:uA[g*4+3],rk:uD[g*4+3]};}),lt=len(sub(legs[0].k,legs[0].a)),M=apron?.010:.013;
@@ -629,7 +637,7 @@ function trace(){const W=RW,H=RH,px=T.px,V=W+1,NV=V*(H+1),out=[];if(!T.E||T.E.le
     return{s,g,kind,loop};});}
 
 // --- what a hand does with an outline ---
-function contour(o){const{chains,seed,an,ab,ow}=o,S=o.style;
+function contour(o){const{chains,seed,an,ab,ow}=o,S=o.style,lt=lum(o.who.hair)>.5;
   chains.forEach((ch,ci)=>{const{s,g,kind}=ch;let st=[],id=0,len_=0;const minP=S.lift??.24;
     const end=()=>{if(st.length>3)emit(st);st=[];len_=0;id++;};
     const emit=q=>{const n=q.length,m0=q[n>>1],key=jh(Math.round((m0.x-an[0])*9)+m0.gr*17,Math.round((m0.y-an[1])*9));const mem=ow[m0.gr];if(S.only&&!S.only(m0.gr,key))return;
@@ -643,7 +651,7 @@ function contour(o){const{chains,seed,an,ab,ow}=o,S=o.style;
     for(let i=0;i<s.length;i++){const[nx,ny,gr,mt,,bg]=g[i];const x=s[i][0],y=s[i][1],rx=x-an[0],ry=y-an[1];
       const mem=ow[gr]??0,lit=nx*-.62+ny*.70,shade=clamp(.5-.62*lit,0,1);let p=(S.base??.30)+.62*shade+(jn(rx*4.2+gr*7,ry*4.2+gr*3)-.5)*(1.1+mem*.9)+(bg?0:.16);if(kind)p=.42+(jn(rx*6,ry*6)-.5)*.7;p+=mem*.16;
       let turn=0;if(i>2&&i<s.length-3){const a=[s[i][0]-s[i-3][0],s[i][1]-s[i-3][1]],b=[s[i+3][0]-s[i][0],s[i+3][1]-s[i][1]];turn=Math.acos(clamp((a[0]*b[0]+a[1]*b[1])/((Math.hypot(...a)*Math.hypot(...b))||1),-1,1));}
-      if(gr===3||gr===5||mt===2&&kind){end();continue;}                                     // hands and hair get their own marks
+      if(gr===3||gr===5||(kind?(gr===1?lt:mt===2):lt&&gr===1&&mt===2&&!bg)){end();continue;}                                     // hands and hair get their own marks
       if(p<minP||ab[gr]>0&&(ab[gr]>.95||jn(rx*9+3,ry*9+gr)<ab[gr]*1.2-.08)){end();continue;} st.push({x,y,nx,ny,p:Math.min(1,p),gr,bg});len_++;
       if(turn>.95&&st.length>5||len_>34+60*jh(ci,id)){const k=st.slice(-3);end();st=k;}}
     end();});}
@@ -662,6 +670,9 @@ function line3(o,pts,n,S,p0=1){if(n){const m=pts[pts.length>>1],v=nrm(sub([cam.x
   const c=[];for(let i=0;i<q.length-1;i++)for(let k=0;k<4;k++){const u=k/4,I=[i-1,i,i+1,i+2].map(j=>q[clamp(j,0,q.length-1)]),u2=u*u,u3=u2*u,w=[-.5*u3+u2-.5*u,1.5*u3-2.5*u2+1,-1.5*u3+2*u2+.5*u,.5*u3-.5*u2];c.push([0,1,2].map(j=>w[0]*I[0][j]+w[1]*I[1][j]+w[2]*I[2][j]+w[3]*I[3][j]));}c.push(q[q.length-1]);
   const end=()=>{if(r.length>1)mark(r,{k:S.k,w:S.w*U*(S.scale??1),c:S.c,a:S.a,seed:sd*60,taper:S.taper});r=[];};
   const again=mem>.35&&!S.once&&jh(S.id??1,o.seed>>1)<mem;c.forEach((v,i)=>{if(!seen(v,S.tol,S.on)){end();return;}const w=(jn(i*.6+o.seed*2.3,S.id??1)-.5)*amp;r.push([v[0]+sx+w,v[1]+sy+w*.7,p0*(S.press?S.press(i/(c.length-1)):1)]);});end();if(again)line3({...o,seed:o.seed+17},pts,n,{...S,once:1},p0*.7);}
+// a dot known in the body, r metres to its edge: the iris of an eye. Drawn as one turn of the pen
+function dot3(o,p,r,n,S){if(n&&dot(n,nrm(sub([cam.x,cam.y,cam.z],p)))<(S.face??.12))return;const g_=S.g??0;if(jh(S.id??1,3)<o.ab[g_]*1.05)return;const q=pj(p);if(!seen(q,S.tol,S.on))return;
+  const R=r/(q[2]*cam.tan)/1.5,pts=[];for(let i=0;i<=8;i++){const a=i*.7854;pts.push([q[0]+Math.cos(a)*R,q[1]+Math.sin(a)*R,1]);}mark(pts,{k:S.k,w:R,c:S.c,a:S.a,seed:(S.id??1)*7,flat:1,taper:0});}
 const pA_=i=>[uA[i*4],uA[i*4+1],uA[i*4+2]],pB_=i=>[uA[i*4]+uB[i*4],uA[i*4+1]+uB[i*4+1],uA[i*4+2]+uB[i*4+2]],pC_=i=>[uC[i*4],uC[i*4+1],uC[i*4+2]];
 const EYE=()=>[cam.x,cam.y,cam.z];
 function hands(o,S0,fill){for(const G of[3,5]){if(o.ab[G]>.9)continue;const S={...S0,g:G};const g=GR[G][0],w=pA_(g),k=pB_(g),pn=pC_(g),hx=nrm(sub(k,w)),v=nrm(sub(EYE(),k)),palm=dot(pn,v),zs=1/((cam.z-k[2])*cam.tan);
@@ -678,16 +689,23 @@ function hands(o,S0,fill){for(const G of[3,5]){if(o.ab[G]>.9)continue;const S={.
     const amp=1.1*U*(1+o.ow[G]*4),sx=(jh(o.seed+rr_*9,i+G)-.5)*amp,sy=(jh(o.seed+rr_*9,i+G+20)-.5)*amp,go=(P,p0)=>{let r=[];const e=()=>{if(r.length>1)mark(r,{k:S.k,w:S.w*U*.62,c:S.c,a:S.a,seed:i+G*7});r=[];};P.forEach((v,j)=>{if(!seen(v,.03)){e();return;}r.push([v[0]+sx,v[1]+sy,p0*(1-.10*j)]);});e();};
     go([...L,tip,R[3]],.85);if(jh(i,G+Math.floor(o.seed/5))>.35)go([R[2],R[1],R[0]],.42);}}}}
 function features(o,S,W){const h=(x,y,z)=>at(head.P,head.L,head.U,head.F,x,y,z),F=head.F,v=nrm(sub(EYE(),head.P)),fc=dot(F,v),sL=dot(head.L,v)>0?1:-1;const big=(o.who.girth[0]-1)*.2,E=(id,w)=>({...S,id,w:S.w*w,on:1,g:id<60?1:id<70?0:id<90?(id&1?7:6):id>=140?(id===142?2:4):0,tol:.035+(id>=60?big:0)});if(o.ab[1]<.95){
-  if(fc>-.25&&o.small>.30){ // a face is five or six strokes
-   for(const s of[1,-1]){const n=nrm(add(F,head.L,s*.75));line3(o,[h(s*.014,.027,.086),h(s*.032,.034,.079),h(s*.052,.024,.058)],n,E(30+s,.75),.62);
-    line3(o,[h(s*.017,.007,.082),h(s*.031,.004,.077),h(s*.045,.009,.064)],n,{...E(33+s,1.25),face:.2},.55);}
-   line3(o,[h(-sL*.009,.022,.090),h(-sL*.009,-.004,.104),h(-sL*.013,-.020,.100),h(sL*.003,-.026,.103)],null,E(36,.6),.6);
-   line3(o,[h(-.020,-.050,.083),h(-.003,-.0475,.091),h(.021,-.051,.083)],F,E(37,.85),.72);line3(o,[h(-.010,-.063,.084),h(.011,-.0635,.084)],F,E(38,.7),.38);}
-  if(fc>-.25&&o.small>.5&&o.who.crop&&!o.who.beard)for(const s of[1,-1]){const n=nrm(add(F,head.L,s*.75)); // she is forty-four: where she is looking, and the line under the eye. More than this and she is somebody older
-    line3(o,[h(s*.029,.0035,.079),h(s*.031,-.0005,.079),h(s*.032,-.004,.078)],n,{...E(100+s,1.5),g:1,face:.25},.8);line3(o,[h(s*.020,-.006,.081),h(s*.033,-.010,.077),h(s*.043,-.006,.068)],n,{...E(103+s,.5),g:1,face:.3},.4);}
-  if(o.small>.45)for(const s of[1,-1])line3(o,[h(s*.079,.018,-.008),h(s*.082,.006,-.020),h(s*.077,-.020,-.008)],mul(head.L,s),E(40+s,.6),.6); // ear
-  if(o.who.wear[2]<1.2&&o.small>.45)for(let i=0;i<5;i++){const a=(i/4-.5)*2.1,sx=Math.sin(a),cz=Math.cos(a);line3(o,[h(sx*.078,.058+.032*cz,.055*cz-.010),h(sx*.080,.092+.018*cz,-.030),h(sx*.045,.098,-.086),h(sx*.012,.074,-.118)],nrm(add(add(mul(head.L,sx),head.U,.8),F,-.25)),{...E(50+i,.6),c:W.hair,face:.05,tol:.05},.7);} // pulled back to the knot
-  if(o.who.beard&&o.small>.3)for(const[i,x]of[-.030,-.012,.008,.027].entries())line3(o,[h(x*1.1,-.070,.092-Math.abs(x)*.5),h(x*.9,-.100,.084-Math.abs(x)*.4),h(x*.5,-.132,.068)],null,{...E(43+i,.6),c:W.hair,tol:.05},.6); // beard
+  const near=.25/((cam.z-head.P[2])*cam.tan)*T.h/2>190,fa={...FACE,...o.who.face},P=a=>h(a[0],a[1],a[2]),fr=o.who.fringe?.[0]<1;
+  const nM=nrm(add(F,head.L,sL*.8)),soft=k=>o.who.hair.map(v=>Math.min(1,v*k));
+  if(fc>-.25&&o.small>.30){ // a face is a few strokes of the pen: the brow, an open eye, the far side of the nose, the mouth
+   for(const s of[1,-1]){const n=nrm(add(F,head.L,s*.75));line3(o,fa.brow.map(a=>h(s*a[0],a[1],a[2])),n,{...E(30+s,fa.browW),...(fa.pale&&{c:soft(fa.pale)})},.8);
+    line3(o,[h(s*.016,.0030,.0830),h(s*.024,.003+.007*fa.arch,.0820),h(s*.035,.003+.0075*fa.arch,.0775),h(s*.0475,.0040-.004*(1-fa.arch),.0650)],n,{...E(33+s,fa.lid),face:.2},.85);
+    dot3(o,h(s*.0305+fa.gaze[0],.0050+fa.gaze[1],.0805),fa.iris,n,{...E(100+s,1),g:1,face:.2,tol:.05});
+    if(fa.under&&near)line3(o,[h(s*.029,-.0095,.0785),h(s*.037,-.0095,.0745),h(s*.0445,-.0060,.0680)],n,{...E(103+s,.45),g:1,face:.3},fa.under);}
+   line3(o,[h(-sL*.0085,.012,.094),h(-sL*.0095,-.004,.104),h(-sL*.013,-.020,.100),h(sL*.003,-.026,.103)],null,E(36,.5),.7);
+   if(near)line3(o,[h(sL*.012,-.017,.094),h(sL*.0165,-.022,.090),h(sL*.011,-.027,.093)],F,E(39,.5),.45); // the wing of the nostril on our side
+   if(fa.tache){for(const s of[1,-1])line3(o,[h(s*.002,-.0350,.0985),h(s*.013,-.0390,.0935),h(s*.024,-.0465,.0840)],F,{...E(37+s*.25,1.3),c:soft(.72)},.8);line3(o,[h(-.011,-.0525,.086),h(0,-.0515,.090),h(.011,-.0525,.086)],nM,E(37,.6),.7);} else line3(o,fa.mouth.map(P),nM,E(37,.62),.8); // under a moustache only the middle of the mouth shows
+   line3(o,[h(-.010,-.063,.084),h(.011,-.0635,.084)],F,E(38,.5),fa.tache?.5:.38);
+   if(!o.who.beard)line3(o,[h(-.031,-.078,.055),h(-.014,-.089,.064),h(.014,-.089,.064),h(.031,-.078,.055)],nrm(add(F,head.U,-.8)),{...E(109,.5),g:1,face:.25},.42);
+   if(fa.frown&&near)line3(o,[h(.0045,.031,.0905),h(.0035,.021,.0915)],F,{...E(108,.5),g:1},fa.frown);}
+  if(o.small>.45)for(const s of[1,-1])line3(o,fr?[h(s*.082,.002,-.020),h(s*.080,-.010,-.016),h(s*.077,-.020,-.008)]:[h(s*.079,.018,-.008),h(s*.082,.006,-.020),h(s*.077,-.020,-.008)],mul(head.L,s),E(40+s,.6),.6); // ear
+  if(fr&&o.small>.45)for(const[i,q]of FRINGE.entries())line3(o,q.map(P),nrm(add(add(mul(head.L,q[1][0]*8),head.U,.8),F,.3)),{...E(50+i,.5),c:soft(1.45).map(v=>Math.min(1,v+.05)),face:.05,tol:.05},.7); // the fringe, from the parting on her left across the brow
+  else if(o.who.bun&&o.small>.45)for(let i=0;i<5;i++){const a=(i/4-.5)*2.1,sx=Math.sin(a),cz=Math.cos(a);line3(o,[h(sx*.078,.058+.032*cz,.055*cz-.010),h(sx*.080,.092+.018*cz,-.030),h(sx*.045,.098,-.086),h(sx*.012,.074,-.118)],nrm(add(add(mul(head.L,sx),head.U,.8),F,-.25)),{...E(50+i,.6),c:W.hair,face:.05,tol:.05},.7);} // pulled back to the knot
+  if(o.who.beard&&o.small>.3)for(const[i,x]of[-.022,0,.022].entries()){const q=[h(x,-.078,.090-Math.abs(x)*.5),h(x*.95,-.092,.086-Math.abs(x)*.4),h(x*.8,-.106,.078)],m=pj(q[1]),k=look(m[0],m[1]);if(k>=0&&T.px[k+3]>127&&T.px[k+1]>>4===2)line3(o,q,nrm(add(F,head.U,-.6)),{...E(46+i,.45),c:soft(.76),face:.2},.4);} // beard: only where there is beard to draw on. With his head bowed it is against his chest, and the strokes would land on his neck
   if(o.who.bun)line3(o,[h(.030,.080,-.150),h(-.012,.103,-.150),h(-.034,.066,-.156)],mul(F,-1),{...E(58,.6),c:W.hair,face:-.6,tol:.06},.7);}
   const C=(x,y,z)=>at(chest.P,chest.L,chest.U,chest.F,x,y,z),H=(x,y,z)=>at(hips.P,hips.L,hips.U,hips.F,x,y,z),cB=mul(chest.F,-1);
   if(CLOTH&&o.small>.3)garment(o,E);if(o.who.wear[0]>.3&&o.who.wear[0]<.8&&o.small>.3){const F=chest.F,C=(x,y,z)=>at(chest.P,chest.L,chest.U,F,x,y,z);for(const s of[1,-1])line3(o,[C(s*.050,.068,.020),C(s*.026,.044,.060),C(0,.020,.082)],nrm(add(F,chest.U,.4)),{...E(174+s,.85),tol:.09,g:0},.7);line3(o,[C(0,.022,.080),C(0,-.06,.108)],F,{...E(176,.6),tol:.09,g:0},.55);} // a collar, and where it buttons
@@ -766,7 +784,7 @@ const FRr=[.10,.09,.05,.05,.07,.09,.045,.035,.03,.045,.035,.03,.07,.05,.04,.07,.
 const swap=s=>{T.g=s.g;T.m=s.m;T.px=s.px;[RX,RY,RW,RH]=s.r;};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function sit(pose,who,set,on,mem){const t0=now();WHO=who;ON=on;ROLL=pose.roll;FING=pose.fingers;V2=pose.q.length>=96;buildBody(pose.q);packBody();CLOTH=hang(mem);gl.bindBuffer(gl.UNIFORM_BUFFER,ubo);gl.bindBufferBase(gl.UNIFORM_BUFFER,0,ubo);gl.bufferSubData(gl.UNIFORM_BUFFER,0,BODY);const zr=cam.z-hips.P[2];
-  gl.disable(gl.BLEND);use(D.guide,{uGV,uGL,JN:uJN,uCam:[cam.x,cam.y,cam.z,cam.tan],uView:[cam.aspect,cam.shift,0,0],uH:GH,uKey:KEY,uKX:KX,uKY:KY,hP:head.P,hL:head.L,hU:head.U,hF:head.F,cP:chest.P,cL:chest.L,cU:chest.U,cF:chest.F,pP:hips.P,pL:hips.L,pF:hips.F,uZ:zr,uWear:[...who.wear,who.beard?1:0],...cover()});gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.ALWAYS);draw(set.g);if(CLOTH)drape(set.g,zr);gl.disable(gl.DEPTH_TEST);
+  gl.disable(gl.BLEND);use(D.guide,{uGV,uGL,JN:uJN,uCam:[cam.x,cam.y,cam.z,cam.tan],uView:[cam.aspect,cam.shift,0,0],uH:GH,uKey:KEY,uKX:KX,uKY:KY,hP:head.P,hL:head.L,hU:head.U,hF:head.F,cP:chest.P,cL:chest.L,cU:chest.U,cF:chest.F,pP:hips.P,pL:hips.L,pF:hips.F,uZ:zr,uWear:[...who.wear,who.beard?1:0],uFringe:who.fringe??[1,0,1,0],uTemple:who.temple??1,...cover()});gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.ALWAYS);draw(set.g);if(CLOTH)drape(set.g,zr);gl.disable(gl.DEPTH_TEST);
   gl.bindFramebuffer(gl.FRAMEBUFFER,set.g.fb);gl.readBuffer(gl.COLOR_ATTACHMENT0);
   // the shader leaves everything outside the groups' boxes bare, and what hangs is a mesh whose corners are known, so that rectangle (and two pixels round it) is all there is to read back
   let x0=9,x1=-9,y0=9,y1=-9;for(let g=0;g<NG;g++){x0=Math.min(x0,uGV[g*4]-uGV[g*4+2]);x1=Math.max(x1,uGV[g*4]+uGV[g*4+2]);y0=Math.min(y0,uGV[g*4+1]-uGV[g*4+3]);y1=Math.max(y1,uGV[g*4+1]+uGV[g*4+3]);}if(CLOTH)for(const row of CLOTH.Q)for(const p of row){const z=cam.z-p[2];if(z>1e-3){const x=(p[0]-cam.x)/z,y=(p[1]-cam.y)/z;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}}
