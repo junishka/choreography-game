@@ -2,7 +2,7 @@
  * score.js: the generative score for "Marking" (in the fiction, Ruth Ebeling's
  * score for Inward: two organs, clarinet, bass clarinet, viola, marimba, voice).
  *
- * One dependency-free ES module. Everything is synthesised; no audio files.
+ * One dependency-free ES module. Every sound has a synthesised version; recordings replace them when given.
  *
  *   const score = createScore();
  *   await score.unlock();            // inside a click/keydown handler
@@ -12,7 +12,7 @@
  * Units
  *   pulse   one count at 150 to the minute (0.4 s). The whole game has one clock.
  *   step    half a pulse; the smallest written division
- *   field   one harmony, 180 pulses (72 s) in the ensemble
+ *   chord   FIELDS below; where they fall is placeAt()
  *
  * See README.md for the composition and for how to add a cue.
  */
@@ -24,20 +24,26 @@ export const STEPS = 2;                 // steps per pulse
 export const FIELD_STEPS = 360;         // 180 pulses: 36 fives, 20 nines, 15 twelves
 export const SOLO_PULSES = 625;         // 1+2+…+25+…+2+1 = 25² = 125 fives = 4:10
 
-/** A, D and E sound in every field. Only two colour notes and the low note move. */
+/**
+ * The harmony: eight chords, always in this order, under everything. The bass walks down five steps and back up
+ * three, each chord keeps at least one note of the one before, and A belongs to all eight, which is why the
+ * soloist's single note and the held note of the Holding can sit still while the ground moves.
+ * fig: six rising notes the figures are drawn from.
+ */
 export const FIELDS = [
-  { name: 'D',  pcs: [2, 9, 4, 6, 11],     label: 'D · A D E with F♯ B' },
-  { name: 'C',  pcs: [0, 9, 2, 4, 6],      label: 'C · A D E with F♯ C' },
-  { name: 'G',  pcs: [7, 9, 2, 4, 10],     label: 'G · A D E with G B♭' },
-  { name: 'B♭', pcs: [10, 9, 2, 4, 0],     label: 'B♭ · A D E with B♭ C' },
-  { name: 'F',  pcs: [5, 9, 2, 4, 0],      label: 'F · A D E with F C' },
-  { name: 'A',  pcs: [9, 2, 4, 7, 11],     label: 'A · A D E with G B' },
-];
-const HOLDING_FIELD = 5; // the wait and the solo hang on A, unresolved; the Flood opens on D
+  { name: 'Dm7',     bass: 50, fig: [53, 57, 60, 62, 65, 69] },
+  { name: 'C6',      bass: 48, fig: [52, 55, 60, 64, 67, 69] },
+  { name: 'B♭maj9',  bass: 46, fig: [53, 58, 60, 62, 65, 69] },
+  { name: 'F/A',     bass: 45, fig: [53, 57, 60, 65, 67, 69] },
+  { name: 'Gadd9',   bass: 43, fig: [55, 59, 62, 67, 69, 71] },
+  { name: 'Am7',     bass: 45, fig: [52, 57, 60, 64, 67, 72] },
+  { name: 'B♭6',     bass: 46, fig: [53, 55, 58, 62, 65, 67] },
+  { name: 'C6/9',    bass: 48, fig: [52, 55, 60, 62, 64, 69] },
+].map((c) => ({ ...c, pcs: [...new Set([c.bass, ...c.fig].map((m) => m % 12))], label: c.name }));
 
 /** The seven, in the bible's order. `counts` is in pulses unless it says otherwise. */
 export const VOICES = [
-  { id: 'laying-out',   who: 'Ambrose', name: 'Laying Out',      role: 'first organ',    counts: 'elevens at 75: five and six' },
+  { id: 'laying-out',   who: 'Ambrose', name: 'Laying Out',      role: 'keyboard: Ruth’s piano, first organ', counts: 'elevens at 75: five and six, or seven and four' },
   { id: 'herring',      who: 'Casimir', name: 'Herring',         role: 'clarinet',       counts: 'thirteens, entries three apart' },
   { id: 'mooring-noor', who: 'Noor',    name: 'Mooring (Noor)',  role: 'bass clarinet',  counts: 'threes, twelve to meet' },
   { id: 'mooring-piet', who: 'Piet',    name: 'Mooring (Piet)',  role: 'viola',          counts: 'fours, twelve to meet' },
@@ -51,20 +57,24 @@ const PART_NAMES = { tape: TAPE, solo: SOLO, feet: FEET, kick: KICK, rail: RAIL 
 const CYCLE = [44, 26, 24, 24, 18, 0, 10, 44, 0, 44, 4, 44];            // steps
 const STILL_SPAN = 360, STILL_LEN = [44, 26, 24, 24, 18, 20, 20]; // a stillness lasts that voice's own count
 
-// Pitch ladders, low to high, one row per field (MIDI numbers).
-const LOW = [38, 36, 43, 34, 41, 33];
-const LADDER = {
-  organ: [[57, 62, 64, 66, 69, 71], [57, 60, 64, 66, 69, 72], [55, 58, 62, 64, 67, 69],
-          [60, 62, 64, 69, 72, 74], [57, 60, 62, 65, 69, 72], [55, 59, 62, 64, 69, 71]],
-  clarinet: [[62, 64, 66, 69, 71, 74, 76, 78], [62, 64, 66, 69, 72, 74, 76, 78], [62, 64, 67, 69, 74, 76, 79, 81],
-             [60, 62, 64, 69, 72, 74, 76, 81], [60, 62, 65, 69, 72, 74, 76, 81], [62, 64, 67, 69, 71, 74, 76, 79]],
-  bass: [[38, 45, 50, 54, 57], [36, 45, 50, 54, 57], [43, 50, 55, 58, 62], [34, 46, 50, 58, 62], [41, 48, 53, 57, 60], [45, 50, 52, 55, 59]],
-  viola: [[62, 64, 66, 69, 74], [60, 64, 66, 69, 74], [62, 67, 69, 74, 76], [60, 64, 69, 72, 74], [60, 65, 69, 72, 76], [62, 64, 67, 71, 74]],
-  marimba: [[50, 57, 62, 66, 69, 74], [48, 57, 62, 66, 69, 72], [50, 55, 62, 67, 69, 74],
-            [46, 58, 62, 64, 69, 74], [48, 53, 60, 65, 69, 72], [50, 55, 59, 64, 67, 71]],
-  holding: [[62, 66, 69, 71, 74], [60, 66, 69, 72, 74], [62, 67, 69, 74, 76], [64, 69, 72, 74, 76], [65, 69, 72, 74, 76], [64, 67, 71, 74, 76]],
-  voice: [[69, 71, 69, 66], [69, 66, 64, 66], [67, 69, 74, 69], [72, 69, 74, 72], [72, 76, 72, 69], [71, 69, 67, 69]],
-};
+/**
+ * The tune. Seven phrases over the same eight chords, one for each section, each in its own count. End to end they
+ * are 625 pulses, which is also the length of the solo and of the wait. [note, length in pulses], a row per chord;
+ * Laying Out is written by the eleven instead: five notes at counts 1, 3, 4, 6 and 8, so that it moves for seven
+ * and holds for four. 0 is a rest.
+ */
+export const TUNE = [
+  [[74, 76, 77, 76, 72], [70, 72, 74, 72, 69], [71, 72, 74, 76, 79], [77, 76, 74, 72, 74]],
+  [[[69, 6], [74, 7]], [[76, 6], [72, 7]], [[74, 6], [77, 7]], [[76, 6], [72, 7]], [[74, 6], [79, 7]], [[76, 6], [72, 7]], [[74, 3], [76, 3], [77, 7]], [[76, 13]]],
+  [[[65, 9], [64, 3]], [[64, 9], [60, 3]], [[62, 9], [60, 3]], [[60, 12]], [[62, 9], [59, 3]], [[60, 9], [64, 3]], [[65, 9], [62, 3]], [[64, 12]]],
+  [[[69, 8], [74, 4]], [[72, 8], [67, 4]], [[69, 8], [70, 4]], [[72, 12]], [[74, 8], [71, 4]], [[72, 8], [76, 4]], [[74, 8], [77, 4]], [[76, 4], [74, 8]]],
+  [[[69, 5]], [[67, 5]], [[65, 5]], [[67, 5]], [[71, 5]], [[72, 5]], [[74, 5]], [[76, 5]]],
+  [[[74, 11]], [[76, 11]], [[77, 11]], [[76, 11]], [[74, 11]], [[72, 11]], [[74, 11]], [[76, 12]]],
+  [[[74, 10]], [[72, 10]], [[70, 10]], [[69, 10]], [[69, 10]], [[69, 10]], [[69, 10]], [[69, 10]]],
+];
+const BARS = [null, 13, 12, 12, 9, 11, 10]; // pulses to a chord while that section has the tune
+const PART_LEN = [88, 104, 96, 96, 72, 89, 80], PART_AT = PART_LEN.map((_, i) => PART_LEN.slice(0, i).reduce((a, b) => a + b, 0)), PART_AT_BACK = PART_LEN.map((_, i) => PART_LEN.slice(i + 1).reduce((a, b) => a + b, 0)); // 625, and the Flood's order, last section first
+const NOTE_AT = [0, 2, 3, 5, 7], NOTE_LEN = [2, 1, 2, 2, 4], NOTE_KEEP = [1.2, .5, .72, .6, 1.1]; // counts; keep: how sure memory must be to lose it
 
 /** Where pulse n (0-based) of the solo falls: group g of 1…25…1, place k of g. */
 export function soloAt(n) {
@@ -78,17 +88,8 @@ const SHORT = []; for (const g of [...Array(25).keys()].map((i) => i + 1).concat
 }
 
 /**
- * One thing at a time. Each field brings one change of harmony, and half way through it one of the
- * clarinet, bass clarinet and viola gains (or gives back) one note, in rotation. Returns how many
- * changes voice v has had by step P.
- */
-const changes = (v, P, F) => Math.max(0, Math.floor((Math.floor((P - F / 2) / F) - (v - 1)) / 3) + 1);
-
-/**
- * No round is a copy. Every `turn` pulses, at the start of its own cycle, a part changes exactly one inner thing:
- * a note goes to its neighbour, a figure gains or loses a note, an accent moves. At most three things are away from
- * home at once, so the figure stays itself, and the first note and the length of the count never change. The walk is
- * seeded by the visit and does not come round again.
+ * No round is a copy. Every `turn` pulses a part changes one inner note of its figure and keeps the change for a while.
+ * The walk is seeded by the visit and does not come round again.
  */
 const SLOTS = [8, 4, 4, 3, 4, 2, 3], walks = new Map();
 function walk(v, n, seed) {
@@ -100,88 +101,101 @@ function walk(v, n, seed) {
   }
   return w[Math.max(0, n)];
 }
-/** The voice's neighbouring note in this harmony, within its range, keeping off the note that rubs. */
-function neighbour(f, midi, dir) {
-  const rub = [[], [], [10], [10], [5, 4], []][f];
-  for (const way of [dir, -dir]) for (let m = midi + way; m >= 64 && m <= 76; m += way) if (FIELDS[f].pcs.includes(m % 12) && !rub.includes(m % 12)) return m;
-  return midi;
+
+/**
+ * Where step P is in the piece. Returns { c chord 0..7, a, b its first step and the step after its last, pass how many
+ * times the tune has come round, bar, arc 0..1.2 how full the music is, sing: does the tune sound, bare: how much of the figure }.
+ *   'laying'  chords turn inside the eleven, on 1 and 6 (five and six) or on 1 and 8 (seven and four). The form is
+ *             one eleven to walk in, four with the tune, four fuller, two thin ones, and two with the tune left almost alone
+ *   1…6       that section's own phrase: two chords to walk in, eight with the tune, eight with only the figure
+ *   'round'   all seven phrases in order, 625 pulses
+ *   a number of pulses in `each`: the chords at that pace, for the wait and the solo
+ */
+function placeAt(P, o) {
+  if (o.moveTo && P >= o.moveTo.at * STEPS) return { c: o.moveTo.field, a: o.moveTo.at * STEPS, b: Infinity, pass: 0, bar: 1, arc: .9, sing: false, bare: 0, frozen: true };
+  if (o.freeze != null) return { c: o.freeze, a: 0, b: o.moveTo ? o.moveTo.at * STEPS : Infinity, pass: 0, bar: 0, arc: .85, sing: false, bare: 0, frozen: true };
+  if (o.each) { const n = Math.floor(P / (o.each * STEPS)); return { c: n % 8, a: n * o.each * STEPS, b: (n + 1) * o.each * STEPS, pass: Math.floor(n / 8), bar: n % 8, arc: .85, sing: false, bare: 0 }; }
+  let plan = o.plan ?? 'laying', base = 0, round = 0, own = 0;
+  if (plan === 'round') {
+    const R = SOLO_PULSES * STEPS; round = Math.floor(P / R); base = round * R; const starts = o.backwards ? PART_AT_BACK : PART_AT, R0 = (P - base) / STEPS; own = PART_LEN.findIndex((n, i) => R0 >= starts[i] && R0 < starts[i] + n); base += starts[own] * STEPS; plan = own || 'laying';
+    if (plan !== 'laying') { const bar = BARS[own] * STEPS, k = Math.min(7, Math.floor((P - base) / bar)); return { c: k, a: base + k * bar, b: k === 7 ? base + PART_LEN[own] * STEPS : base + (k + 1) * bar, pass: round, bar: k, own, base, sing: true, bare: 0, arc: [0, .9, .84, .95, .72, 1, 1.1][own] * [.92, .96, 1, .96, 1.02, 1.1, 1, .9][k] }; }
+  }
+  const mode = o.eleven === '7+4' ? 7 : 5;
+  if (plan === 'laying') {
+    const e = Math.floor((P - base) / 44), a = base + e * 44, late = P - a >= mode * 4, k = o.plan === 'round' ? e + (round % 2 ? 4 : 0) : e - (o.intro ?? 1);
+    const at = { a: late ? a + mode * 4 : a, b: late ? a + 44 : a + mode * 4, bar: a, own: 0, base, split: mode };
+    if (k < 0) return { ...at, c: 6 + late, pass: 0, arc: .62, sing: false, bare: 2, part: -1 };
+    const j = k % 12, pair = k % 4;
+    return { ...at, c: pair * 2 + late, pass: o.plan === 'round' ? round : Math.floor(k / 12) * 2 + (j > 3), part: j, eleven: pair, sing: j < 8 || j > 9, full: j > 3 && j < 8, bare: j === 0 ? 2 : j < 3 ? 1 : j < 8 ? 0 : j === 8 ? 2 : j === 9 && !late ? 2 : 3,
+      arc: [.72, .78, .92, .8, .9, .96, 1.14, .98, .66, .54, .64, .58][j] };
+  }
+  const bar = (o.square ? 12 : BARS[plan]) * STEPS, n = Math.floor(P / bar), k = n - (o.intro ?? 2), at = { a: n * bar, b: (n + 1) * bar, own: plan };
+  if (k < 0) return { ...at, c: 8 + k, bar: 0, pass: 0, arc: .7, sing: false, bare: 1 };
+  return { ...at, c: k % 8, bar: k % 8, pass: Math.floor(k / 16), sing: k % 16 < 8, bare: 0, arc: [.84, .86, .92, .88, 1, 1.1, .98, .84][k % 8] * (k % 16 < 8 ? 1 : .8) };
 }
+const fieldAt = (P, o) => placeAt(P, o).c;
+/** The step inside voice v's own cycle. In the round everybody's count starts again from where their own phrase begins. */
+function cycleAt(v, P, L, o) { const x = o.plan === 'round' ? (P % (SOLO_PULSES * STEPS)) - (v < 7 ? (o.backwards ? PART_AT_BACK : PART_AT)[v] * STEPS : 0) : P; return ((x % L) + L) % L; }
+/** The nearest note of the chord at least three semitones under the tune: somebody joining in. */
+function under(c, midi, gap = 3) { for (let m = midi - gap; m > midi - 12; m--) if (FIELDS[c].pcs.includes(m % 12)) return m; return midi - 12; }
 
 /**
  * The written notes of part v at absolute step P. Pure function of its inputs.
- * o: { F field length in steps, freeze field index or null, moveTo, state per-voice, eleven, short, square, hold, gap }
- * Event: { d steps, midi, w structural weight, vel, start phrase start, inst?, late? steps of swing }
+ * o: { plan, each, intro, freeze, moveTo, state per-voice, eleven, short, square, hold, gap, tunes: which voices have their phrase, piano: Laying Out on the piano, turn, seed }
+ * Event: { d steps, midi, w structural weight, vel, keep how much forgetting it survives (over 1: all of it), start phrase start, inst?, tune?, after? steps later }
  */
-const fieldAt = (P, o) => (o.moveTo && P >= o.moveTo.at * STEPS ? o.moveTo.field : o.freeze ?? Math.floor(P / (o.F || FIELD_STEPS)) % 6);
 export function writtenAt(v, P, o = {}) {
-  const F = o.F || FIELD_STEPS, f = fieldAt(P, o), L = v === 1 && o.square ? 24 : CYCLE[v], q = L ? P % L : 0, cyc = L ? Math.floor(P / L) : 0;
-  const remade = o.state?.[v] === 'remade', out = [];
-  const w8 = v === TAPE ? 0 : v, turned = w8 < 7 && o.turn ? walk(w8, Math.floor((P - (L ? q : P % 40)) / ((v === 6 ? Math.min(o.turn, 45) : o.turn) * STEPS)), o.seed || 0) : [0, 0, 0, 0, 0, 0, 0, 0];
-  const add = (d, midi, w, vel, x) => out.push({ d, midi, w, vel, start: false, ...x });
+  const at = placeAt(P, o), C = FIELDS[at.c], L = v === 1 && o.square ? 24 : CYCLE[v], q = L ? cycleAt(v, P, L, o) : 0;
+  const remade = o.state?.[v] === 'remade', out = [], left = at.b - P, sing = at.sing && !!o.tunes?.includes(v === TAPE ? 0 : v) && at.own != null && (o.plan !== 'round' || at.own === v);
+  const w8 = v === TAPE ? 0 : v, turned = w8 < 7 && o.turn ? walk(w8, Math.floor((P - q) / ((v === 6 ? Math.min(o.turn, 45) : o.turn) * STEPS)), o.seed || 0) : [0, 0, 0, 0, 0, 0, 0, 0];
+  const add = (d, midi, w, vel, x) => out.push({ d, midi, w, vel: vel * (x?.inst === 'pedal' ? .5 + .5 * at.arc : at.arc), start: false, ...x });
+  const quiet = at.own != null && at.own !== v && o.plan === 'round' ? .58 : 1; // somebody else is singing
   switch (v) {
-    case 0: case TAPE: { // eleven slow counts: five notes rising, then the same five and one more
-      const tape = v === TAPE, Q = P % 44, c = Math.floor(Q / 4), idx = c < 5 ? c : c - 5, mode = remade ? '7+4' : o.eleven === '7+4' ? '7+4' : '5+6';
-      const second = mode === '7+4' ? 7 : 5, len = c < second ? second : 11 - second, lad = LADDER.organ[f];
-      if (Q % 4 === 0) {
-        const lead = c === 0 || c === second, last = c === second - 1 || c === 10;
-        // the pitches never change with the reading; weight, articulation and the low note do
-        const x = [0, 1, 2, 3, 4, 0, 5, 0, 6, 7, 8][c], y = x ? turned[x - 1] : 0, at = y === 1 ? idx - 1 : y === 2 ? (idx < 5 ? idx + 1 : 3) : idx;
-        if (y === 3) add(1.9, lad[idx < 5 ? idx + 1 : 4], .5, .6, { after: 2 });
-        add(y === 3 ? 2 : last ? 3 : 4, lad[Math.max(0, at)], lead ? 1 : .82, lead ? 1 : .7, { start: lead, late: remade && c % 2 ? .3 : 0 });
-        if (lead) add(len * 4 - (tape ? 6 : 1), LOW[f], 1, c === 0 ? 1 : .8, { inst: tape ? 'piano' : 'pedal' });
-        if (remade && c === 7) add(15, lad[2], .9, .55, { inst: 'organ' });
-        if (tape && lead) add(4, 57, 1, .8, { inst: c ? 'call-six' : 'call-five', optional: true });
+    case 0: case TAPE: {
+      const tape = v === TAPE, key = tape || o.piano ? 'piano' : 'organ', lead = key === 'piano' ? 'piano' : 'clarinet', seven = o.eleven === '7+4' && !tape, second = seven || remade ? 7 : 5;
+      const c = Math.floor(q / 4), r = q % 4, group = c < (seven ? 7 : 5) ? 0 : 1, k = group ? c - (seven ? 7 : 5) : c, len = group ? 11 - (seven ? 7 : 5) : seven ? 7 : 5;
+      // the figure. Five and six: five steps up, then the same five and one more. Seven and four: seven up, four down
+      const stair = seven ? (group ? [3, 2, 1, 0] : [0, 1, 2, 2, 3, 4, 5])[k] : k, head = k === 0;
+      const ring = (d) => (key === 'piano' ? Math.max(d, Math.min(left, 9)) : d); // the pedal is down until the harmony moves
+      if (r === 0 && at.bare < 3) add(ring(k === len - 1 ? 3 : 4), C.fig[stair], head ? 1 : .8, (head ? .62 : .44 + .02 * stair) * quiet, { start: head && c === 0, keep: head ? 1.2 : .62 + .04 * stair, inst: key });
+      if (r === 2 && at.bare < 2 && !(at.bare === 1 && k % 2)) { // between the steps, a foot going back for the last one
+        const y = turned[c % 8], back = Math.max(0, stair - 2 + (y === 1 ? 1 : 0)), n = seven && group ? Math.min(5, stair + 1 + (y === 1 ? 1 : 0)) : y === 2 ? Math.min(5, stair + 1) : k === 0 ? 2 : back;
+        if (y !== 3) add(ring(2), C.fig[n], .4, .28 * quiet, { keep: .3, inst: key });
       }
-      // the harmony turned in mid-count: the low note moves at once, everything above is re-lit
-      if (!tape && o.freeze == null && P % F === 0 && !(Q === 0 || Q === second * 4)) {
-        const end = Q < second * 4 ? second * 4 : 44; add(end - Q - 1, LOW[f], 1, 1, { inst: 'pedal' });
+      // the ground: a low note where the harmony turns, on 1 and 6, or on 1 and 8
+      if (P === at.a) {
+        const n = at.b - at.a; if (tape || o.piano) { add(n - 1, C.bass - 12, 1, tape ? .42 : .3, { inst: key, keep: 1.3 }); add(n - 1, C.bass, .9, tape ? .55 : .5, { inst: key, keep: 1.3 }); }
+        if (!tape) { add(n - .6, C.bass - 12, 1, o.piano ? .3 : .5, { inst: 'pedal', keep: 1.3 }); if (at.full || (o.plan === 'round' && at.pass) || key === 'organ') { add(n - .4, C.fig[1], .5, .3, { inst: 'organ', keep: .5 }); add(n - .4, C.fig[3], .5, .3, { inst: 'organ', keep: .45 }); } }
       }
-      break; }
-    case 1: { // thirteen: the same rising figure enters on 1, 4, 7 and 10; nothing on the thirteenth
-      const n = o.square ? 5 : [3, 4, 5, 6, 5, 4][changes(1, P - q, F) % 6], lad = LADDER.clarinet[f];
-      if (remade) { // half the notes, for older bodies; the thirteenth count is a stop
-        for (const [e, base] of [[0, 0], [12, 2]]) { const y = turned[e ? 2 : 0] || turned[e ? 3 : 1], k = (q - e) / 2; if (k >= 0 && k < (y === 1 ? 3 : y === 2 ? 5 : 4) && Number.isInteger(k)) add(2, lad[base + k + (y === 3 ? 1 : 0)], k ? .6 : .9, .8, { start: q === 0 }); }
-        break;
+      if (remade && c === 7 && r === 0) { add(15, C.bass, 1, .6, { inst: tape ? key : 'pedal', keep: 1.2 }); add(15, C.fig[4], .9, .4, { inst: 'organ', keep: 1 }); } // his weight in a palm: the last four, held
+      // the tune: moves for seven, holds for four
+      if (sing && r === 0) {
+        const i = NOTE_AT.indexOf(c), row = TUNE[0][at.eleven]; if (i >= 0) {
+          const m = row[i], long = i === 4, d = NOTE_LEN[i] * 4, vel = (long ? .98 : [1, .84, .96, .94][i]) * (at.bare === 3 ? 1.15 : 1);
+          add(d - (long ? 1.5 : key === 'piano' ? -.6 : .15), m, 1, vel * (lead === 'piano' ? 1.32 : 1.2), { inst: lead, keep: NOTE_KEEP[i], tune: true, free: true, start: i === 0 });
+          if (lead === 'piano' && !tape) add(d - (long ? 1 : .1), m, .9, vel * .5, { inst: 'organ', keep: NOTE_KEEP[i] - .05, free: true }); // the organ holds what the piano has struck
+          if (lead === 'piano' && !tape) add(d - (long ? 4 : 0), m + 12, .9, vel * (at.full ? .44 : .32), { inst: lead, keep: NOTE_KEEP[i] - .1, free: true }); // the octave above, touched, so that it carries
+          if (at.full || remade || (lead !== 'piano' && at.eleven > 1)) add(d - (long ? 2 : 0), under(at.c, m), .6, vel * .5, { inst: lead === 'piano' ? 'piano' : 'viola', keep: .4, free: true }); // second time round, somebody joins in below
+        }
+        if (at.full && c > 7 && (at.pass + at.eleven) % 2 && at.eleven < 3) add(4, C.fig[c - 6] + 12 > 76 ? C.fig[c - 6] : C.fig[c - 6] + 12, .5, .42, { inst: lead === 'piano' ? 'piano' : 'viola', keep: .35 }); // and answers in the four
       }
-      [0, 6, 12, 18].forEach((e, i) => {
-        const y = turned[i], m = y === 1 || (y === 2 && n === 6) ? n - 1 : y === 2 ? n + 1 : n, k = q - e; if (k < 0 || k >= m || k >= 6) return;
-        add(k === m - 1 ? Math.max(1, 6 - m) : 1, lad[Math.min(7, [0, 1, 2, 1][i] + k + (y === 3 ? 1 : 0))], k ? .45 : i ? .85 : 1, (k ? .74 : 1) * (1 - i * .09), { start: q === 0 });
-      });
-      break; }
-    case 2: { // threes
-      const g = Math.floor(q / 6), r = q % 6, lad = LADDER.bass[f], more = [0, 1, 2, 3, 2, 1][changes(2, P - q, F) % 6];
-      let [a, b] = [[0, 2], [1, 3], [0, 3], [2, 4]][g]; const y = turned[g] === 2 && !g ? 1 : turned[g]; if (y === 1) b--; if (y === 2) a++; // never the first low note
-      if (r === 0) add(y === 3 || (remade && g % 2) ? 6 : more > g ? 3 : 4, lad[a], g ? .85 : 1, remade ? .85 : g ? .88 : 1, { start: g === 0 });
-      if (r === 4 && y !== 3 && !(remade && g % 2)) add(2, lad[b], .7, remade ? 1 : .7);
-      if (r === 3 && y !== 3 && more > g) add(1, lad[Math.min(4, a + 1)], .3, .55);
-      break; }
-    case 3: { // fours
-      const g = Math.floor(q / 8), r = q % 8, lad = LADDER.viola[f], more = [0, 1, 2, 3, 2, 1][changes(3, P - q, F) % 6];
-      let [a, b] = [[0, 2], [1, 3], [2, 4]][g]; const y = turned[g]; if (y === 1) b--; if (y === 2) a++;
-      if (y === 3 && !remade) { if (r === 0) add(7.5, lad[a], g ? .85 : 1, g ? .88 : 1, { start: g === 0 }); break; }
-      if (remade) { if (r === 0) add(2, lad[y === 3 ? a : b], .7, .6, { start: g === 0 }); if (r === 2) add(6, lad[a], 1, 1); break; }
-      if (r === 0) add(6 - (more > g ? 2 : 0), lad[a], g ? .85 : 1, g ? .88 : 1, { start: g === 0 });
-      if (r === 4 && more > g) { add(1, lad[Math.min(4, a + 1)], .35, .6); } if (r === 5 && more > g) add(1, lad[a], .3, .55);
-      if (r === 6) add(2, lad[b], .7, .74);
-      break; }
-    case 4: { // nine: the tone goes out over five, four counts bring the breath back
-      const y = turned[cyc % 4], own = LADDER.voice[f][cyc % 4], m = y === 1 ? neighbour(f, own, -1) : y === 2 ? neighbour(f, own, 1) : own;
-      if (q === 0) add(y === 3 ? 6 : 10, m, 1, .95, { start: true });
-      if (q === 6 && y === 3) add(4, neighbour(f, own, own > 69 ? -1 : 1), 1, .7); // two notes on the one breath
-      if (q === 10 && remade) add(7, m !== 69 && f !== 3 ? 69 : f === 4 || f === 3 ? (m === 72 ? 64 : 72) : 64, .9, .5, { from: 5 }); // someone answers inside the in-breath
-      else if (q === 10) add(6, m, .9, .5, { inst: 'inbreath' });
+      if (tape && q === 0) add(4, 57, 1, .8, { inst: 'call-five', optional: true });
+      if (tape && q === 20) add(4, 57, 1, .8, { inst: 'call-six', optional: true });
       break; }
     case 5: { // a pulse and no counts: a shake between two neighbouring bars, weight falling where it falls
-      const lad = LADDER.marimba[f], fi = Math.floor(P / F), x = hash(P, 55, 3 + (o.seed || 0) * 16), i = (fi * 2 + 1) % 5;
-      const spread = remade ? 1 + Math.floor((P % F) / F * 5) : 2, home = i + P % 2, move = [0, 1, -1, P % 2 ? 1 : -1][turned[P % 2]], at = remade ? Math.floor(hash(P, 55, 9) * spread) : clamp(home + move, 0, 5); // remade: from one note, spreading
-      add(1, lad[at], .2 + .8 * x, .5 + .3 * (x > .84) - .12 * (x < .3), { start: true });
+      const x = hash(P, 55, 3 + (o.seed || 0) * 16);
+      if (sing) { const m = TUNE[5][at.bar][0][0], t = P - at.a; add(1, t % 2 ? under(at.c, m) : m, t % 2 ? .3 : .9, (t % 2 ? .45 : .95) * (t < 2 ? 1.15 : .86 + .1 * x), { start: t === 0, tune: t % 2 === 0, keep: t ? .6 : 1.1 }); break; }
+      const i = remade ? Math.floor(hash(P, 55, 9) * (1 + Math.min(5, Math.floor(P / 160)))) : clamp(1 + turned[0] + (P % 2) * (turned[1] === 2 ? 2 : 1), 0, 5);
+      add(1, C.fig[i], .2 + .8 * x, (.42 + .3 * (x > .84) - .1 * (x < .3)) * quiet, { start: true });
       break; }
     case 6: { // five that turns in place and never grows: one note to a pulse
-      const lad = LADDER.holding[f], k = q >> 1, head = remade && !o.hold ? 4 : 0;
-      if (o.hold && P % 50 === 0) add(49, 33, 1, remade ? .04 + .9 * Math.min(1, P / 1250) ** 1.6 : .8, { inst: 'pedal' });
+      const k = q >> 1, head = remade && !o.hold ? 4 : 0, cyc = Math.floor((P - q) / 10);
+      if (o.hold && P === at.a) add(Math.min(50, at.b - at.a) - 1, C.bass - 12, 1, remade ? .04 + .9 * Math.min(1, P / 1250) ** 1.6 : .8, { inst: 'pedal' });
+      else if (o.hold && at.frozen && P % 50 === 0) add(49, C.bass - 12, 1, .8, { inst: 'pedal' });
+      if (sing && P === at.a) add(at.b - at.a - .4, TUNE[6][at.bar][0][0], 1, 1, { tune: true, keep: 1.1, inst: 'combo' });
       if (q % 2 || (o.gap && cyc % 5 === 4)) break; // the scene changes leave every fifth five empty, for a count or for none
-      const j = [0, 2, 4, 3, 1][k], y = k && k < 4 ? turned[k - 1] : 0, to = y === 1 ? j - 1 : y === 2 ? (j < 4 ? j + 1 : 2) : j; // a second weight can move about inside the five
-      add(2, lad[to], k === head ? 1 : .8, k === head ? 1 : y === 3 ? .93 : .76, { start: k === 0 });
+      const j = [0, 2, 4, 3, 1][k], y = k && k < 4 ? turned[k - 1] : 0, to = y === 1 ? j - 1 : y === 2 ? j + 1 : j;
+      add(2, C.fig[to], k === head ? 1 : .8, (k === head ? .74 : y === 3 ? .6 : .5) * quiet, { start: k === 0 });
       break; }
     case KICK: if (P % 4 === 0) add(1, 33, 1, P % 8 ? .8 : 1, { start: P % 24 === 0 }); break;
     case RAIL: { const Q = P % 44; if (Q % 4 === 0) add(1, 36, 1, Q === 0 || Q === 20 ? 1 : .35, { start: Q === 0 || Q === 20 }); break; }
@@ -190,13 +204,39 @@ export function writtenAt(v, P, o = {}) {
       if (o.short) { const [g, k] = SHORT[n % SHORT.length]; if (k) add(1.3, 69, 1, k === 1 ? 1 : .86, { start: k === 1 }); break; }
       if (n >= SOLO_PULSES) break;
       const s = soloAt(n); // no accent on the very first count: you have to be inside it already
-      add(1.5, 69, 1, .82, { start: s.place === 1 });
-      if (s.place === 1 && n > 0) add(1.7, 57, .9, .5, { inst: 'solo' });
+      add(1.5, 69, 1, .95, { start: s.place === 1 });
+      if (s.place === 1 && n > 0) add(1.7, 57, .9, .58, { inst: 'solo' });
       break; }
     case FEET: { // what the dancers do over five and six: walk seven, go down in four
-      const Q = P % 44, c = Q / 4; if (Q % 4) break;
+      const c = q / 4; if (q % 4) break;
       if (c < 7) add(1, 45, c ? .8 : 1, c ? .5 : 1, { start: c === 0 });
-      if (c === 7) { add(1, 40, 1, 1); add(15, LOW[f] + 12, 1, .6, { inst: 'descent' }); }
+      if (c === 7) { add(1, 40, 1, 1); add(15, C.bass, 1, .5, { inst: 'descent' }); }
+      break; }
+    default: { // clarinet, bass clarinet, viola, voice: one breath or one bow each, so whoever has the tune puts the figure down
+      if (sing) {
+        const row = TUNE[v][at.bar]; let t = P - at.a, s = 0;
+        for (const [m, d] of row) { if (t === s * 2) { const fits = Math.min(d * 2, at.b - P); add(fits - (d > 8 ? 1.2 : .25), m, 1, (at.own === v && o.plan !== 'round' ? 1.1 : 1.4) - (s ? .08 : 0), { tune: true, start: s === 0, keep: s ? .6 : 1.1 }); if (remade) add(fits - .6, under(at.c, m), .7, .5, { keep: .4 }); } s += d; }
+        if (v === 4 && t === 10) add(6, 69, .9, .5, { inst: 'inbreath' });
+        break;
+      }
+      if (v === 1) { // thirteen: the same rising figure enters on 1, 4, 7 and 10; nothing on the thirteenth
+        [0, 6, 12, 18].forEach((e, i) => {
+          if (remade && i % 2) return; const y = turned[i], n = remade ? 3 : 4 - (y === 1), k = (q - e) / (remade ? 2 : 1); if (k < 0 || k >= n || !Number.isInteger(k)) return;
+          add(k === n - 1 ? 3 : remade ? 2 : 1, C.fig[Math.min(5, [1, 2, 2, 1][i] + k + (y === 2 ? 1 : 0))], k ? .5 : .9, (k ? .5 : .72) * quiet, { start: q === 0 });
+        });
+      } else if (v === 2) { // threes: low, and the answer
+        const g = Math.floor(q / 6), r = q % 6, y = turned[g];
+        if (r === 0) add(y === 3 || (remade && g % 2) ? 6 : 4, g === 0 || P === at.a ? C.bass : [0, C.fig[0], C.bass, C.fig[1]][g], g ? .85 : 1, (g ? .7 : .9) * quiet, { start: g === 0 });
+        if (r === 4 && y !== 3 && !(remade && g % 2)) add(2, C.fig[(g % 2) + (y === 1 ? 1 : 0)], .7, .55 * quiet);
+      } else if (v === 3) { // fours
+        const g = Math.floor(q / 8), r = q % 8, y = turned[g], a = C.fig[1 + g], b = C.fig[Math.min(5, 3 + g - (y === 1 ? 1 : 0))];
+        if (remade) { if (r === 0) add(2, b, .7, .45, { start: g === 0 }); if (r === 2) add(6, a, 1, .72); break; }
+        if (r === 0) add(y === 3 ? 7.5 : 6, a, g ? .85 : 1, (g ? .62 : .74) * quiet, { start: g === 0 });
+        if (r === 6 && y !== 3) add(2, b, .7, .5 * quiet);
+      } else if (v === 4) { // nine: a tone goes out over five, four counts bring the breath back
+        if (q === 0) add(10, turned[0] ? C.fig[4] : 69, 1, .66 * quiet, { start: true });
+        if (q === 10 && remade) add(7, C.fig[3], .9, .4); else if (q === 10) add(6, 69, .9, .45, { inst: 'inbreath' });
+      }
     }
   }
   return out;
@@ -285,6 +325,8 @@ function stillHoles(states) {
  * bed       very quiet held A and D · tram  a tram's motion
  * top       start from pulse 0 · length  in pulses, then stop · freeze  hold one field · field  its length in pulses
  * moveTo    { at: pulse, field } the one change in an otherwise frozen harmony
+ * plan, each, intro   where the harmony comes from (see placeAt): the section of whoever has the tune unless told otherwise; bars before the tune
+ * tunes     voices that have their phrase of the tune in this cue. Absent = the one in focus, or the first that sounds; [] = nobody
  * turn      pulses between one small change in a part and its next (0 = never) · rest  0..1, how often a player sits out
  * rotate    pulses until one player hands over to another, when more are recovered than `voices` allows
  * enter, leave   per-voice, in pulses after the cue starts
@@ -295,50 +337,50 @@ function stillHoles(states) {
 const ALL = [0, 1, 2, 3, 4, 5, 6];
 const BASE = { voices: 7, order: ALL, add: [], only: null, extra: [], play: {}, focus: null, remade: [], memory: null, density: 1, levels: [1, 1, 1, 1, 1, 1, 1],
   octave: [0, 0, 0, 0, 0, 0, 0], sustain: 1, bright: 1, room: 1, level: 1, bed: 0, tram: 0, tape: .25, human: 1, people: .7, top: false, length: 0,
-  freeze: null, field: 180, moveTo: null, turn: 125, rest: 0, rotate: 0, enter: null, leave: null, settle: null, hold: false, gap: false, square: false, shift: null, flat: false, eleven: '5+6', short: false, fade: 2.5 };
-const A = HOLDING_FIELD, CUE_TABLE = {
+  freeze: null, field: 180, moveTo: null, plan: null, each: null, intro: null, tunes: null, backwards: false, turn: 125, rest: 0, rotate: 0, enter: null, leave: null, settle: null, hold: false, gap: false, square: false, shift: null, flat: false, eleven: '5+6', short: false, fade: 2.5 };
+const CUE_TABLE = {
   // nobody playing: a section left as stillness. The room is still on
   'left': { only: [], tape: 0, people: 1, fade: 1 },
   // chapter 1
-  'pulse-lost': { only: [0, 'rail'], memory: .8, density: .6, sustain: 1.3, bright: .3, room: 1.3, level: .62, tram: 1, tape: .75, people: .4, top: true, field: 176, fade: 5 },
-  'tape-laying-out': { only: ['tape'], memory: 0, room: .35, tape: 1, people: 1, top: true, field: 88, fade: 1 },
-  'laying-out-certain': { only: [0], memory: 0, bright: .75, room: .9, tape: .35, top: true, field: 176 },
-  'laying-out-remade': { only: [0], remade: [0], memory: 0, bright: .85, room: .8, tape: .08, top: true, field: 176 },
-  'short-count': { only: ['solo'], short: true, memory: 0, bright: .6, room: .3, level: .7, tape: .15, top: true, freeze: A, fade: 1.5 },
+  'pulse-lost': { only: [0, 'rail'], memory: .8, density: .6, sustain: 1.3, bright: .3, room: 1.3, level: .62, tram: 1, tape: .75, people: .4, top: true, fade: 5 },
+  'tape-laying-out': { only: ['tape'], level: .8, memory: 0, room: .35, tape: 1, people: 1, top: true, fade: 1 },
+  'laying-out-certain': { only: [0], level: .64, memory: 0, bright: .95, room: 1.05, tape: .08, top: true },
+  'laying-out-remade': { only: [0], level: .64, remade: [0], memory: 0, bright: 1, room: 1.05, tape: .03, top: true },
+  'short-count': { only: ['solo'], short: true, memory: 0, bright: .6, room: .3, level: .7, tape: .15, top: true, freeze: 0, fade: 1.5 },
   // Herring
-  'shoal': { only: [1, 'kick'], square: true, memory: 0, human: 0, people: .15, bright: 1.2, room: .5, tape: .04, freeze: 0, top: true, fade: 1 },
+  'shoal': { only: [1, 'kick'], square: true, memory: 0, human: 0, people: .15, bright: 1.2, room: .5, tape: .04, top: true, fade: 1 },
   'herring-certain': { add: [1], focus: 1, voices: 2, memory: 0 },
-  'count-lost': { memory: .3, human: 1.6, shift: [6, 3, 8, 14, 5, 0, 4], flat: true, level: .72, room: 1.1, tape: .3, freeze: A, fade: 3 },
+  'count-lost': { memory: .3, human: 1.6, shift: [6, 3, 8, 14, 5, 0, 4], flat: true, level: .72, room: 1.1, tape: .3, freeze: 0, fade: 3 },
   // Mooring
-  'table-tap': { only: [2], play: { 2: 'knuckle' }, memory: 0, room: .3, tape: .2, freeze: 0, top: true, fade: .6 },
-  'exercise-book': { only: [3], play: { 3: 'chime' }, memory: 0, human: 2.2, bright: .8, room: .5, tape: .2, freeze: 0, top: true, level: .8, fade: 1 },
+  'table-tap': { only: [2], play: { 2: 'knuckle' }, memory: 0, room: .3, tape: .2, tunes: [], top: true, fade: .6 },
+  'exercise-book': { only: [3], play: { 3: 'chime' }, memory: 0, human: 2.2, bright: .8, room: .5, tape: .2, intro: 0, top: true, level: .8, fade: 1 },
   'mooring-noor-certain': { add: [2], focus: 2, voices: 2, memory: 0 },
   'mooring-piet-certain': { add: [3], focus: 3, voices: 2, memory: 0 },
-  'mooring-certain': { add: [2, 3], voices: 3, memory: 0 },
-  'mooring-together': { only: [2, 3], settle: { from: .55, to: 0, over: 120 }, tape: .15, top: true },
+  'mooring-certain': { add: [2, 3], tunes: [2, 3], voices: 3, memory: 0, level: .72 },
+  'mooring-together': { only: [2, 3], tunes: [2, 3], settle: { from: .55, to: 0, over: 120 }, tape: .15, top: true },
   // Ebb
-  'ebb-hum': { only: [4], turn: 9, play: { 4: 'hum' }, memory: .06, room: 1.7, level: .6, people: .5, freeze: 2, top: true, fade: 4 },
+  'ebb-hum': { only: [4], turn: 9, play: { 4: 'hum' }, memory: .06, room: 1.7, level: .6, people: .5, intro: 0, top: true, fade: 4 },
   'ebb-certain': { add: [4], focus: 4, voices: 3, memory: 0 },
   // Reeds
-  'table-keys': { only: [0], play: { 0: 'fingertip' }, memory: 0, room: .25, tape: .2, freeze: 0, top: true, fade: .6 },
+  'table-keys': { only: [0], play: { 0: 'fingertip' }, memory: 0, room: .25, tape: .2, tunes: [], top: true, fade: .6 },
   'reeds-certain': { add: [5], focus: 5, voices: 3, memory: 0, level: .85 },
   // the Holding, the wing, the solo
-  'the-five': { only: [6], memory: 0, bright: .8, room: .9, tape: .3, top: true, freeze: A },
-  'holding-certain': { only: [6], hold: true, memory: 0, bright: .8, tape: .2, top: true, freeze: A },
-  'holding-remade': { only: [6], hold: true, remade: [6], memory: 0, bright: .8, tape: .08, top: true, freeze: A },
-  'inward-wing': { only: [6, 'solo'], memory: 0, tape: 0, people: 1, bright: .8, room: .9, levels: [1, 1, 1, 1, 1, 1, .8], top: true, length: SOLO_PULSES, freeze: A },
-  'inward-solo': { extra: ['solo'], memory: 0, tape: 0, bright: .8, room: .8, level: .9, top: true, length: SOLO_PULSES, freeze: A,
+  'the-five': { only: [6], level: 1.2, memory: 0, bright: .8, room: .9, tape: .3, top: true, each: 20 },
+  'holding-certain': { only: [6], hold: true, memory: 0, bright: .8, tape: .2, top: true },
+  'holding-remade': { only: [6], hold: true, remade: [6], memory: 0, bright: .8, tape: .08, top: true },
+  'inward-wing': { only: [6, 'solo'], memory: 0, tape: 0, people: 1, bright: .8, room: .9, levels: [1, 1, 1, 1, 1, 1, .8], top: true, length: SOLO_PULSES, each: 25 },
+  'inward-solo': { extra: ['solo'], memory: 0, tape: 0, bright: .8, room: .8, level: .9, top: true, length: SOLO_PULSES, each: 25,
     enter: [136, 153, 171, 190, 210, 231, 253], leave: [489, 472, 454, 435, 415, 394, 372] }, // in at the tops of 17…23, out the same way
   // the five scene changes: one organ, one harmony, and in the last it moves once
-  ...Object.fromEntries([1, 2, 3, 4, 5].map((n) => [`change-${n}`, { only: [6], gap: true, memory: 0, density: 1, bright: .65, room: .7, level: .75, tape: .3, people: 1, top: true, freeze: A, moveTo: n === 5 ? { at: 75, field: 0 } : null, fade: 1.5 }])),
+  ...Object.fromEntries([1, 2, 3, 4, 5].map((n) => [`change-${n}`, { only: [6], gap: true, memory: 0, density: 1, bright: .8, room: .9, level: 1.2, tape: .2, people: 1, top: true, freeze: 0, moveTo: n === 5 ? { at: 75, field: 4 } : null, fade: 1.5 }])),
   // the company
-  'rehearsal': { density: .9, sustain: .9, bright: .85, room: .5, level: .9, tape: .3, people: 1, human: 1.3 },
-  'performance': { tape: 0, people: 1 },
-  'flood': { tape: 0, people: 1, top: true, enter: [540, 432, 324, 324, 216, 108, 0], room: 1.05, fade: 3 },
+  'rehearsal': { density: .9, sustain: .9, bright: .85, room: .5, level: .9, tape: .15, people: 1, human: 1.3, plan: 'round', top: true },
+  'performance': { tape: 0, people: 1, plan: 'round', top: true },
+  'flood': { tape: 0, people: 1, plan: 'round', backwards: true, top: true, enter: [530, 430, 330, 235, 165, 78, 0], room: 1.05, fade: 3 },
   // reading
-  'room-sparse': { turn: 30, rest: .24, rotate: 360, voices: 2, order: [0, 4, 6, 3, 2, 5, 1], density: .38, sustain: 1.8, bright: .6, room: 1.1, level: .8, bed: .4, tape: .5, fade: 5 },
-  'room-warm': { turn: 30, rest: .24, rotate: 360, voices: 3, order: [0, 4, 3, 2, 6, 5, 1], density: .62, sustain: 1.5, bright: .7, room: 1, level: .85, bed: .3, tape: .4, fade: 4.5 },
-  'threshold': { turn: 30, rest: .24, rotate: 360, voices: 2, order: [4, 2, 3, 0, 6, 5, 1], density: .3, sustain: 2.2, bright: .45, room: 1.4, level: .75, bed: .6, tape: 0, people: 1, fade: 6 },
+  'room-sparse': { turn: 30, rest: .24, top: true, voices: 2, order: [0, 4, 6, 3, 2, 5, 1], density: .38, sustain: 1.8, bright: .8, room: 1.15, level: .58, bed: .15, tape: .18, fade: 5 },
+  'room-warm': { turn: 30, rest: .24, top: true, voices: 3, order: [0, 4, 3, 2, 6, 5, 1], density: .62, sustain: 1.5, bright: .85, room: 1.1, level: .56, bed: .1, tape: .15, fade: 4.5 },
+  'threshold': { turn: 30, rest: .24, top: true, voices: 2, order: [4, 2, 3, 0, 6, 5, 1], density: .3, sustain: 2.2, bright: .45, room: 1.4, level: .75, bed: .2, tape: 0, people: 1, fade: 6 },
   'ground': { voices: 0, bed: 1, room: 1.1, bright: .5, fade: 5 },
 };
 for (const id of ['herring', 'mooring-noor', 'mooring-piet', 'mooring', 'ebb', 'reeds']) {
@@ -346,7 +388,7 @@ for (const id of ['herring', 'mooring-noor', 'mooring-piet', 'mooring', 'ebb', '
 }
 // for learning: the same music, but it follows setMemory while it plays
 for (const [id, from] of [['laying-out', 'laying-out-certain'], ['herring', 'herring-certain'], ['mooring-noor', 'mooring-noor-certain'], ['mooring-piet', 'mooring-piet-certain'], ['mooring', 'mooring-certain'],
-  ['ebb', 'ebb-certain'], ['reeds', 'reeds-certain'], ['holding', 'holding-certain'], ['inward', 'inward-solo']]) CUE_TABLE[`learn-${id}`] = { ...CUE_TABLE[from], memory: null, top: true };
+  ['ebb', 'ebb-certain'], ['reeds', 'reeds-certain'], ['holding', 'holding-certain'], ['inward', 'inward-solo']]) CUE_TABLE[`learn-${id}`] = { ...CUE_TABLE[from], memory: null, top: true, intro: 0 };
 const DEFAULT_CUES = Object.fromEntries(Object.entries(CUE_TABLE).map(([k, c]) => [k, { ...BASE, turn: c.only?.length < 3 ? 22 : c.voices < 4 ? 60 : 125, ...c }]));
 const FALLBACK_CUE = 'room-sparse';
 const ALIASES = { 'inward-wait': 'inward-wing', 'the-holding-certain': 'holding-certain', 'the-holding-remade': 'holding-remade' };
@@ -373,12 +415,15 @@ function glide(param, value, t, tau) {
 // ───────────────────────────── instruments ─────────────────────────────
 
 //            organ I clar  b.cl  viola voice marimba organ II tape solo feet
-const PAN =  [-.34,   .56,  -.18, .3,   .03,  -.6,    .3,     0,   0,   .08, 0,    -.1];
+const PAN =  [-.06,   .56,  -.18, .3,   .03,  -.6,    .3,     0,   0,   .08, 0,    -.1];
 const SEND = [.8,     .95,  .6,   1,    1.35, .75,    .6,     .3,  .5,  .7,  .25,  .4];
-const CHORUS = [1,    0,    0,    0,    0,    0,      1,      0,   0,   0,   0,    0];
+const CHORUS = [0,    0,    0,    0,    0,    0,      0,      0,   0,   0,   0,    0];
 const INST = ['organ', 'clarinet', 'bassclar', 'viola', 'voice', 'marimba', 'combo', 'piano', 'solo', 'foot', 'kick', 'rail'];
-const TRIM = { organ: .125, clarinet: .135, bassclar: .165, viola: .108, voice: .14, marimba: .23, combo: .14, piano: .22, solo: .2, foot: .16,
+const TRIM = { organ: .125, clarinet: .135, bassclar: .165, viola: .108, voice: .14, marimba: .23, combo: .22, piano: .22, solo: .2, foot: .16,
   pedal: .15, inbreath: .05, gasp: .035, bow: .03, thump: .05, chair: .03, page: .02, knuckle: .3, fingertip: .13, chime: .12, hum: .13, kick: .3, rail: .2, patten: .2, switch: .06, 'call-five': .2, 'call-six': .2, descent: .12 };
+
+/** Recordings that will do for an instrument that has none of its own. */
+const STAND_IN = { bassclar: 'clarinet', solo: 'organ', descent: 'pedal' }, STRUCK = ['piano', 'marimba', 'solo'];
 
 class Rig {
   constructor(ctx) {
@@ -414,7 +459,7 @@ class Rig {
 
     // output: sum → DC/rumble filter → level → hidden-tab gate → mute → safety curve
     this.sum = g(1); this.level = g(1.6); this.gate = g(1); this.volume = g(0);
-    const hp = bq('highpass', 26, .7), air = bq('highshelf', 6500, .7, -2.5);
+    const hp = bq('highpass', 26, .7), air = bq('highshelf', 1700, .7, 5);
     const safe = ctx.createWaveShaper(), curve = new Float32Array(4097);
     for (let i = 0; i < curve.length; i++) { // identity to ±0.75, then bends; cannot pass ±0.96
       const x = (i / 2048 - 1), a = Math.abs(x);
@@ -427,8 +472,8 @@ class Rig {
     // room
     this.dry = g(1); this.dry.connect(this.sum);
     this.wetIn = g(1); this.wet = g(.3);
-    const conv = ctx.createConvolver(); conv.buffer = this.makeRoom(1.9);
-    const wlp = this.wetTone = bq('lowpass', 5200, .5), whp = bq('highpass', 150, .5);
+    const conv = ctx.createConvolver(); conv.buffer = this.makeRoom(2.4);
+    const wlp = this.wetTone = bq('lowpass', 6200, .5), whp = bq('highpass', 150, .5);
     this.wetIn.connect(whp).connect(wlp).connect(conv).connect(this.wet).connect(this.sum);
 
     this.lfos = [5.05, 4.62, 5.43, .19].map((f) => { const o = ctx.createOscillator(); o.frequency.value = f; o.start(); return o; });
@@ -471,7 +516,7 @@ class Rig {
         lo += k * (x - lo); lo2 += k * (lo - lo2);
         const build = 1 - Math.exp(-t / .022);
         const tail = Math.min(1, (n - i) / (sr * .4));
-        d[i] = lo2 * (1 / Math.sqrt(k)) * build * Math.exp(-t * 6.9 / 1.45) * (1 + .35 * Math.sin(t * 61 + ch) * Math.sin(t * 23.7)) * tail;
+        d[i] = lo2 * (1 / Math.sqrt(k)) * build * Math.exp(-t * 6.9 / 1.9) * (1 + .35 * Math.sin(t * 61 + ch) * Math.sin(t * 23.7)) * tail;
       }
       [.011, .017, .023, .031, .041, .053].forEach((tap, i) => {
         d[Math.floor((tap + ch * .0023 * (i % 2 ? 1 : -1)) * sr)] += .9 / (i + 1.5) * (i % 2 ? -1 : 1);
@@ -514,17 +559,20 @@ class Rig {
 
   /** Which take to use, if this sound has been recorded. Never the same one twice running. */
   recording(inst, n) {
-    const slot = inst === 'foot' ? `step-${n.surface || 'boards'}` : inst === 'gasp' ? 'breath' : inst, takes = this.takes[slot]; if (!takes?.length) return null;
-    if (takes[0].midi != null) return takes.reduce((a, b) => (Math.abs(b.midi - n.midi) < Math.abs(a.midi - n.midi) ? b : a));
+    const slot = inst === 'foot' ? `step-${n.surface || 'boards'}` : inst === 'gasp' ? 'breath' : inst, takes = this.takes[slot] || this.takes[STAND_IN[inst]]; if (!takes?.length) return null;
+    if (takes[0].midi != null) { // the nearest note; and of its soft and loud takes, the one that fits the touch
+      const best = takes.reduce((a, b) => (Math.abs(b.midi - n.midi) < Math.abs(a.midi - n.midi) ? b : a)), same = takes.filter((x) => x.midi === best.midi);
+      return same[same.length > 1 && n.vel > .62 ? same.length - 1 : 0];
+    }
     const last = this.lastTake[slot] ?? -1, i = takes.length === 1 ? 0 : (last + 1 + Math.floor(n.seed * (takes.length - 1))) % takes.length;
     this.lastTake[slot] = i; return takes[i];
   }
   playRecording(take, inst, dest, n) {
     const { ctx } = this, s = ctx.createBufferSource(), out = ctx.createGain(), pitched = take.midi != null, rate = pitched ? 2 ** ((n.midi - take.midi) / 12) : .98 + .04 * n.seed;
-    s.buffer = take.buffer; s.playbackRate.value = rate; if (pitched && s.detune) { s.detune.setValueAtTime(n.det, n.t); s.detune.linearRampToValueAtTime(n.detEnd, n.t + n.dur); }
-    const peak = TRIM[inst] * 1.6 * n.vel * n.gain / take.peak, whole = take.buffer.duration / rate, dur = pitched ? Math.min(n.dur, whole - .3) : whole;
-    out.gain.value = 0; out.gain.setValueAtTime(0, n.t); out.gain.setTargetAtTime(peak, n.t, pitched ? .02 + .1 * n.m : .001); out.gain.setTargetAtTime(0, n.t + dur - (pitched ? 0 : .03), pitched ? .1 : .008);
-    s.connect(out).connect(dest); const end = n.t + dur + (pitched ? .5 : .05); s.start(n.t); s.stop(end);
+    s.buffer = take.buffer; s.playbackRate.value = rate; if (pitched && s.detune) { const own = -(take.cents || 0); s.detune.setValueAtTime(n.det + own, n.t); s.detune.linearRampToValueAtTime(n.detEnd + own, n.t + n.dur); }
+    const peak = TRIM[inst] * 1.6 * n.vel * n.gain / take.peak, whole = (take.buffer.duration - take.from) / rate, struck = STRUCK.includes(inst), open = !pitched ? .001 : struck ? .0015 + .02 * n.m : .025 + .08 * n.m, shut = !pitched ? .008 : struck ? .11 : inst === 'pedal' ? .16 : .1, dur = pitched ? Math.min(n.dur, whole - .3) : whole;
+    out.gain.value = 0; out.gain.setValueAtTime(0, n.t); out.gain.setTargetAtTime(peak, n.t, open); out.gain.setTargetAtTime(0, n.t + dur - (pitched ? 0 : .03), shut);
+    s.connect(out).connect(dest); const end = n.t + dur + (pitched ? Math.min(.3 + shut * 5, .8) : .05); s.start(n.t, take.from); s.stop(end);
     const note = { end, done: false, stop: (at) => { try { s.stop(at); } catch {} } }; s.onended = () => { out.disconnect(); note.done = true; }; return note;
   }
 
@@ -685,9 +733,9 @@ class Rig {
   }
 
   setMemoryTone(m, room, bright, t, tau) {
-    glide(this.dry.gain, lerp(1, .42, m ** 1.2), t, tau);
-    glide(this.wet.gain, lerp(.48, 1.15, m) * room, t, tau);
-    this.strips.forEach((s, v) => glide(s.tone.frequency, lerp(2400, 8200, bright) * lerp(1, v === 2 ? .4 : .24, m), t, tau));
+    glide(this.dry.gain, lerp(1, .55, m ** 1.2), t, tau);
+    glide(this.wet.gain, lerp(.72, 1.15, m) * room, t, tau);
+    this.strips.forEach((s, v) => glide(s.tone.frequency, lerp(2400, 8200, bright) * lerp(1, v === 2 ? .5 : .4, m), t, tau));
   }
   dispose() { [...this.lfos, ...(this.extra || [])].forEach((o) => { try { o.stop(); } catch {} }); }
 }
@@ -715,7 +763,7 @@ class Engine {
   }
   reindex() { this.holes = stillHoles(this.s.voices); }
   holesFor(l) { return l.cue.only ? [] : this.holes; }
-  tapeFor(l, m) { const x = this.s.tape ?? l?.tape ?? 0; return this.s.tape === 0 ? 0 : x + .35 * m * (1 - x); }
+  tapeFor(l, m) { const x = this.s.tape ?? l?.tape ?? 0; return this.s.tape === 0 ? 0 : x + .2 * m * (1 - x); }
   memoryFor(l) {
     if (!l) return this.m; if (l.memory !== undefined) return l.memory ?? this.m;
     const w = l.cue.settle; if (w) return lerp(w.from, w.to, clamp((this.pulseAt(l, this.ctx.currentTime) - l.p0) / STEPS / w.over));
@@ -789,7 +837,8 @@ class Engine {
     this.applyTone(Math.max(t, at - .05), old ? cue.fade / 4 : .2);
   }
   compose(l) {
-    l.score = { F: l.cue.field * STEPS, freeze: l.cue.freeze, eleven: l.eleven, short: l.cue.short, square: l.cue.square, hold: l.cue.hold, gap: l.cue.gap, moveTo: l.cue.moveTo, turn: l.cue.turn, seed: this.s.visit,
+    const c = l.cue, tunes = c.tunes ?? (c.plan === 'round' ? ALL : [c.focus ?? (c.only ? (c.only.includes('tape') ? 0 : c.only.find((x) => x < 7)) : l.on.findIndex((x) => x))]), first = tunes[0] ?? c.focus ?? c.only?.find((x) => x < 7) ?? 0;
+    l.score = { plan: c.plan ?? (first > 0 && first < 7 ? first : 'laying'), each: c.each, intro: c.intro ?? undefined, backwards: c.backwards, tunes, piano: this.s.arrangement !== 'organ', F: l.cue.field * STEPS, freeze: l.cue.freeze, eleven: l.eleven, short: l.cue.short, square: l.cue.square, hold: l.cue.hold, gap: l.cue.gap, moveTo: l.cue.moveTo, turn: l.cue.turn, seed: this.s.visit,
       state: ALL.map((v) => (l.cue.remade.includes(v) || (!l.cue.only && !l.cue.add.includes(v) && this.s.voices[v] === 'remade') ? 'remade' : true)) };
   }
   setEleven(mode) {
@@ -851,7 +900,7 @@ class Engine {
       counts: VOICES.map((_, v) => this.countOf(l, v, P)) };
   }
   countOf(l, v, P) {
-    const Q = P + (l?.cue.shift?.[v] || 0), L = v === 1 && l?.cue.square ? 24 : CYCLE[v], unit = v === 0 ? 4 : STEPS; if (!L) return { count: null, of: null, begins: false, phrase: null };
+    const L = v === 1 && l?.cue.square ? 24 : CYCLE[v], Q = L ? cycleAt(v, P + (l?.cue.shift?.[v] || 0), L, l?.score || {}) : 0, unit = v === 0 ? 4 : STEPS; if (!L) return { count: null, of: null, begins: false, phrase: null };
     const split = v === 0 && (l?.eleven === '7+4' || l?.score.state[0] === 'remade') ? [7, 4] : v === 1 && l?.cue.square ? [3, 3, 3, 3] : PHRASES[v];
     return { count: Math.floor(Q % L / unit) + 1, of: L / unit, begins: Q % unit === 0, phrase: inPhrases(Q, split, unit) };
   }
@@ -900,7 +949,7 @@ class Engine {
   voicesChanged() {
     this.reindex(); const t = this.ctx.currentTime;
     for (const l of this.layers) {
-      const on = this.pick(l.cue, l.eleven, l.next); this.compose(l);
+      const on = this.pick(l.cue, l.eleven, l.next), was = l.on; l.on = on; this.compose(l); l.on = was;
       on.forEach((x, v) => {
         if (!x && l.on[v]) { l.joined[v] = false; glide(l.gains[v].gate.gain, 0, t + .01, .55); }
       });
@@ -948,7 +997,7 @@ class Engine {
     for (const [a, b] of holes) if (sp >= a && sp < b) return;
     for (let v = 0; v < PARTS; v++) {
       const c = l.cue, n = P - l.p0; if (!l.on[v] || (c.enter && n < (c.enter[v] || 0) * STEPS) || (c.leave && n >= (c.leave[v] ?? Infinity) * STEPS)) continue;
-      if (c.rest && n >= 100 && resting(v, P, c.rest, this.s.visit)) continue;
+      if (c.rest && n >= 100 && !l.score.tunes.includes(v) && resting(v, P, c.rest, this.s.visit)) continue;
       const list = writtenAt(v, P + (c.shift?.[v] || 0), l.score);
       if (!l.joined[v]) {
         // a voice comes in when its own count comes round
@@ -978,14 +1027,11 @@ class Engine {
     const r1 = this.h(P, v, 1 + k * 16), r2 = this.h(P, v, 2), r3 = this.h(P, v, 3);
     // thinning for quiet cues: structural notes stay; which others speak changes each round
     if (!long && e.w < 1 && e.w * .75 + r3 * .25 < (1 - cue.density) * .95) return;
-    // forgetting: ornaments go first, then the frame
-    const pDrop = (long ? .34 : .86 - .42 * e.w) * (v !== 5 && e.start ? .55 : 1) * m ** 1.15;
-    if (r1 < pDrop) return;
-    // drifting off the pulse: each part wanders on its own slow curve, plus a stumble per note
-    const c = P / 2, reach = pd * (v === 0 || long ? 1.7 : 1.25);
-    const wander = Math.sin(c * (.071 + v * .0113) + v * 2.1) * .65 + Math.sin(c * (.173 + v * .017) + v * 4.4) * .35;
-    const shift = m === 0 ? 0 : m ** 1.35 * reach * (v !== 5 && (e.start || inst === 'pedal') ? .15 : v === 5 ? .6 : 1) // the "one" is what people lose last
-       * (wander + (r2 - .5) * .7);
+    // forgetting wears the piece down to its ground: first the notes between, then the figure, then the tune's
+    // passing notes. The low notes and the first and last note of each phrase stay, so that the count can always be found
+    if (m > 0 && m + (r1 - .5) * .16 > (e.keep ?? .3 + .5 * e.w)) return;
+    const c = P / 2, wander = Math.sin(c * (.071 + v * .0113) + v * 2.1) * .65 + Math.sin(c * (.173 + v * .017) + v * 4.4) * .35;
+    const shift = m ** 1.5 * pd * (e.start || e.keep > 1 ? .12 : .4) * (wander + (r2 - .5) * .7); // unsure hands hesitate; they do not lose the pulse
     // and before any of that, people (see PLAYERS)
     const who = PLAYERS[v], H = cue.human * 1.6, F = l.score.F, own = !e.inst || v === 0, leap = own && this.lastMidi[v] ? e.midi - this.lastMidi[v] : 0;
     const [ms, bent] = habit(v, P, F, e.midi, leap, this.ruth, e.inst); if (own && e.inst !== 'pedal') this.lastMidi[v] = e.midi;
@@ -995,7 +1041,7 @@ class Engine {
     if (['marimba', 'foot', 'knuckle', 'fingertip', 'kick', 'rail'].includes(inst)) dur = .2;
     if (!long && cue.sustain > 1) dur = Math.min(dur, e.d * pd + 2.2);
     // no written note may ring across a change of harmony, or into a stillness
-    let wall = l.score.freeze == null ? (Math.floor(P / l.score.F) + 1) * l.score.F : l.stopAt;
+    let wall = Math.min(e.free ? Infinity : placeAt(P + (cue.shift?.[v] || 0), l.score).b - (cue.shift?.[v] || 0), l.stopAt);
     const base = P - (P % STILL_SPAN);
     for (const [a] of this.holesFor(l)) for (const w of [base + a, base + a + STILL_SPAN]) if (w > P && w < wall) wall = w;
     dur = Math.min(dur, Math.max(pd * .5, (wall - P) * pd - .02 - Math.max(0, body)));
@@ -1004,8 +1050,8 @@ class Engine {
       dur -= Math.max(0, now + .004 - at); at = now + .004;
     }
     // drifting out of tune
-    const pitch = Math.sin(c * (.047 + v * .009) + v * 1.3) * 30 + (this.h(P, v, 4) - .5) * 26;
-    const det = pitch * m ** 1.5 + H * (who.tune + bent), detEnd = det + (this.h(P, v, 5) - .62) * 34 * m ** 1.7;
+    const pitch = Math.sin(c * (.047 + v * .009) + v * 1.3) * 9 + (this.h(P, v, 4) - .5) * 8;
+    const det = pitch * m ** 1.5 + H * (who.tune + bent), detEnd = det + (this.h(P, v, 5) - .62) * 8 * m ** 1.7;
     const midi = e.midi + 12 * (cue.octave[v] || 0);
     // weight: a figure fades a little as it turns to wallpaper and is played afresh when something changes; arms tire
     const half = (P % (F / 2)) / (F / 2), arms = v === 5 ? 1 - .14 * (P % 80) / 80 : 1;
@@ -1016,7 +1062,7 @@ class Engine {
       const lead = v === 3 ? .09 : .3 + .08 * this.h(P, v, 40), from = at - lead;
       if (from > now + .01 && this.h(P, v, 41) < .75) l.notes.add(this.rig.play(v === 3 ? 'bow' : 'gasp', l.gains[v].gate, { t: from, dur: lead - .05, midi: v === 1 ? 86 : 78, vel: cue.people * (.5 + .5 * this.h(P, v, 42)), gain: 1, m: 0, bright: 1, det: 0, detEnd: 0, seed: this.h(P, v, 43) }));
     }
-    const rec = { voice: v, midi, t0: at, t1: at + dur, grid: t, cents: det, step: P, pulse: P / STEPS, inst, start: e.start, cue: l.id, m, vel };
+    const rec = { voice: v, midi, t0: at, t1: at + dur, grid: t, cents: det, step: P, pulse: P / STEPS, inst, start: e.start, cue: l.id, m, vel, tune: !!e.tune };
     if (v < 7) this.recent[v].push(rec); this.onNote?.(rec);
   }
   dispose() { this.layers.forEach((l) => l.notes.forEach((n) => n.stop(0))); this.rig.dispose(); }
@@ -1030,6 +1076,8 @@ class Engine {
  *   muted (false)          cues { id: cue }            pauseWhenHidden (true)
  *   memorySeconds (1.2)    time constant of setMemory
  *   visit                  a number; the playing differs from visit to visit (random by default)
+ *   recordings             { slot: … } as for loadRecordings, decoded at once, before the first key press
+ *   arrangement            'piano' (Ruth's piano leads Laying Out) or 'organ' (organ, with the tune on a clarinet)
  *   onEnd(cueId)           a cue with a written length has finished (inward-solo, inward-wing); the room stays on
  *   onNote(note)           called as each note is scheduled (ahead of sounding)
  *   warn(message)          defaults to console.warn, used once per unknown cue id
@@ -1040,10 +1088,10 @@ function makeScore(options, offlineCtx) {
   const cues = {}; for (const [k, c] of Object.entries(DEFAULT_CUES)) cues[k] = { ...c };
   const s = {
     volume: clamp(options.volume ?? .8), muted: !!options.muted, voices: VOICES.map(() => true),
-    memory: clamp(options.memory ?? 0), memoryTau: Math.max(.01, options.memorySeconds ?? 1.2), focus: null, eleven: null, tape: null, paused: false, offline: !!offlineCtx, visit: Math.floor(options.visit ?? (offlineCtx ? 1 : Math.random() * 1e5)), cues, position: 0,
+    memory: clamp(options.memory ?? 0), memoryTau: Math.max(.01, options.memorySeconds ?? 1.2), focus: null, eleven: null, tape: null, paused: false, offline: !!offlineCtx, arrangement: options.arrangement === 'organ' ? 'organ' : 'piano', visit: Math.floor(options.visit ?? (offlineCtx ? 1 : Math.random() * 1e5)), cues, position: 0,
   };
   const warned = new Set(), warn = options.warn || ((m) => console.warn(m));
-  let ctx = offlineCtx, eng = null, timer = null, wanted = null, disposed = false, unlocking = null, visToken = 0, ended = null, recordings = null, pauseToken = 0;
+  let ctx = offlineCtx, eng = null, timer = null, wanted = null, disposed = false, unlocking = null, visToken = 0, ended = null, loading = null, pauseToken = 0;
   const early = new Set();
 
   const normVoices = (a) => VOICES.map((_, i) => (a?.[i] === 'still' || a?.[i] === 'remade' ? a[i] : !!a?.[i]));
@@ -1097,32 +1145,41 @@ function makeScore(options, offlineCtx) {
       timer = () => { w.terminate(); URL.revokeObjectURL(url); clearInterval(iv); };
     } catch { const iv = setInterval(wake, 60); timer = () => clearInterval(iv); }
   }
+  const ready = {}; // decoded before the first key press if they were given to createScore, so the first note is already real
   /** Fetch and decode recordings; anything that fails keeps its synthesised stand-in. */
+  const bytesOf = async (src) => {
+    if (typeof src !== 'string') return src.slice(0);
+    if (src.startsWith('data:')) { const b = atob(src.slice(src.indexOf(',') + 1)), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; } // works from a file:// page
+    const r = await fetch(src); if (!r.ok) throw new Error(r.status); return r.arrayBuffer();
+  };
+  let decoder = null; const decode = (bytes) => (ctx || (decoder ||= new OfflineAudioContext(1, 1, 44100))).decodeAudioData(bytes);
   async function loadInto(map) {
     const loaded = [], failed = [];
     await Promise.all(Object.entries(map).map(async ([slot, v]) => {
-      const list = typeof v === 'string' || v instanceof ArrayBuffer ? [[null, v]] : Array.isArray(v) ? v.map((x) => [null, x]) : Object.entries(v).map(([k, x]) => [+k, x]);
-      const takes = (await Promise.all(list.map(async ([midi, src]) => {
+      const list = typeof v === 'string' || v instanceof ArrayBuffer ? [[null, v]] : Array.isArray(v) ? v.map((x) => [null, x]) : Object.entries(v).flatMap(([k, x]) => (Array.isArray(x) ? x : [x]).map((y) => [+k, y])); // { midi: one, or [softest … loudest], each a url, data: url, ArrayBuffer or { data, cents } }
+      const takes = (await Promise.all(list.map(async ([midi, given]) => {
+        const src = given?.data ?? given, cents = given?.cents || 0;
         try {
-          const bytes = typeof src === 'string' ? await fetch(src).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }) : src.slice(0);
-          const buffer = await ctx.decodeAudioData(bytes); let peak = .001;
+          const buffer = await decode(await bytesOf(src)); let peak = .001, from = 0;
           for (let c = 0; c < buffer.numberOfChannels; c++) for (const x of buffer.getChannelData(c)) peak = Math.max(peak, Math.abs(x));
           if (midi != null) { // held tones are matched by the loudest third of a second, not by peak: it is what the ear goes by
             const d = buffer.getChannelData(0), w = Math.floor(buffer.sampleRate / 3); let top = 0;
             for (let i = 0; i < d.length; i += w) { let e = 0; const n = Math.min(w, d.length - i); for (let k = 0; k < n; k++) e += d[i + k] ** 2; top = Math.max(top, e / w); }
             peak = Math.max(.001, Math.sqrt(top) * 5.4);
           }
-          return { buffer, peak, midi };
+          { const d = buffer.getChannelData(0); let top = 0, i = 0; for (const x of d) top = Math.max(top, Math.abs(x)); while (i < d.length && Math.abs(d[i]) < top * .012) i++; from = Math.max(0, i / buffer.sampleRate - .004); } // some browsers leave the encoder's silence in front
+          return { buffer, peak, midi, cents, from };
         } catch (e) { failed.push(slot); warn(`[score] recording for "${slot}" not used: ${e.message || e}`); return null; }
       }))).filter(Boolean);
-      if (takes.length) { eng.rig.takes[slot] = takes; loaded.push(slot); }
+      if (takes.length) { ready[slot] = takes; loaded.push(slot); }
     }));
     return { loaded, failed };
   }
+  if (options.recordings) loading = loadInto(options.recordings).catch(() => {});
   const boot = () => {
     eng = new Engine(ctx, s, options.onNote);
     for (const x of early) eng.subs.add(x);
-    if (recordings) loadInto(recordings);
+    eng.rig.takes = ready;
     eng.onEnd = (id, at) => { ended = id; setTimeout(() => { if (!disposed) options.onEnd?.(id); }, offlineCtx ? 0 : Math.max(0, (at - ctx.currentTime) * 1000)); };
     if (wanted) { eng.startCue(wanted.id, cues[wanted.id], wanted.opts); eng.tick(); }
   };
@@ -1131,7 +1188,7 @@ function makeScore(options, offlineCtx) {
     /** Create or resume the AudioContext. Call from a user gesture. Safe to call repeatedly. */
     unlock() {
       if (disposed) return Promise.resolve(false);
-      if (offlineCtx) { if (!eng) boot(); return Promise.resolve(true); }
+      if (offlineCtx) return (async () => { await loading; if (!eng) boot(); return true; })();
       return unlocking ||= (async () => {
         try {
           if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'playback' }); }
@@ -1215,7 +1272,7 @@ function makeScore(options, offlineCtx) {
       eng.rig.play(inst, eng.rig.strips[FEET].input, { t: ctx.currentTime + .005 + delay, dur: .28, midi: inst === 'gasp' ? 82 : 45, vel: level, gain: 1, m: 0, bright: 1, det: 0, detEnd: 0, surface, seed: Math.random() }); return true;
     },
     /** { slot: url | [urls] | { midi: url } }, see README. Safe before unlock. Resolves to { loaded, failed }. */
-    async loadRecordings(map) { recordings = { ...recordings, ...map }; return eng ? loadInto(map) : { loaded: [], failed: [], waiting: true }; },
+    loadRecordings(map) { return loadInto(map); },
     /** Bring one voice forward (0..6), or null for an even ensemble. */
     setFocus(v) { s.focus = v == null ? null : Math.round(clamp(v, 0, 6)); eng?.voicesChanged(); },
     /** Stop playing over fadeSeconds. The room rings on naturally after that. */
@@ -1227,11 +1284,11 @@ function makeScore(options, offlineCtx) {
     /** Snapshot for readouts: cheap enough to call every frame. */
     getState() {
       const l = eng?.current, live = eng && !offlineCtx, t = live ? eng.toAudio(performance.now()) : eng ? ctx.currentTime : 0;
-      const P = l ? Math.max(l.p0, eng.pulseAt(l, t)) : (eng?.position || 0), whole = Math.floor(P / STEPS) * STEPS, F = l?.score.F || FIELD_STEPS;
-      const d = l ? eng.describe(l, whole) : { pulse: whole / STEPS, sinceCue: 0, placeInFive: 1, fives: 0, solo: null, accents: [], inStillness: false, field: Math.floor(P / F) % 6, counts: VOICES.map(() => ({ count: null, of: null })) };
+      const P = l ? Math.max(l.p0, eng.pulseAt(l, t)) : (eng?.position || 0), whole = Math.floor(P / STEPS) * STEPS, at = placeAt(whole, l?.score || {});
+      const d = l ? eng.describe(l, whole) : { pulse: whole / STEPS, sinceCue: 0, placeInFive: 1, fives: 0, solo: null, accents: [], inStillness: false, field: at.c, counts: VOICES.map(() => ({ count: null, of: null })) };
       return {
         ...d, context: ctx?.state || 'none', paused: s.paused, cue: wanted?.id ?? null, ended, memory: l ? eng.memoryFor(l) : s.memory, tape: l ? eng.tapeFor(l, eng.memoryFor(l)) : 0,
-        bpm: PULSE_PER_MINUTE, phase: (P - whole) / STEPS, fieldPosition: (P % F) / F, eleven: l?.eleven ?? '5+6', lean: l ? eng.leanFor(l) : 0,
+        bpm: PULSE_PER_MINUTE, phase: (P - whole) / STEPS, fieldPosition: at.b === Infinity ? 0 : (P - at.a) / (at.b - at.a), chord: FIELDS[at.c].name, singing: l && at.sing && l.score.tunes.length ? VOICES[at.own ?? 0].id : null, eleven: l?.eleven ?? '5+6', lean: l ? eng.leanFor(l) : 0,
         voices: VOICES.map((x, v) => ({ id: x.id, state: s.voices[v], playing: !!(l && l.joined[v] && !l.finished), ...(l ? d.counts[v] : eng ? eng.countOf(null, v, whole) : { count: null, of: null }),
           notes: eng ? eng.recent[v].filter((n) => n.t0 <= t && n.t1 > t).map((n) => n.midi) : [] })),
       };

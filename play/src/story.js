@@ -1,13 +1,15 @@
 // Ink owns what is said, the choices, and the order of things. This turns lines and tags into events and nothing else.
 import { Story } from '../vendor/inkjs/ink.mjs';
-export function parseTags(tags) { const o = {}; for (const t of tags || []) { const m = t.match(/^\s*([\w-]+)\s*(?::\s*(.*))?$/); if (!m) continue; const [head, ...rest] = (m[2] || '').trim().split(/\s+/); o[m[1]] = head || true; for (const r of rest) { const [k, v] = r.split('='); if (v !== undefined) (o[m[1] + '.'] ||= {})[k] = v; } } return o; }
+export function parseTags(tags) { const o = {}; for (const t of tags || []) { const m = t.match(/^\s*([\w-]+)\s*(?::\s*(.*))?$/); if (!m) continue; if (m[1] === 'aim' || m[1] === 'until') { o[m[1]] = (m[2] || '').trim(); continue; } const [head, ...rest] = (m[2] || '').trim().split(/\s+/); o[m[1]] = head || true; for (const r of rest) { const [k, v] = r.split('='); if (v !== undefined) (o[m[1] + '.'] ||= {})[k] = v; } } return o; }
 export function createTale(json, saved) {
-  const ink = new Story(json); ink.onError = m => console.warn('ink:', m); if (saved) ink.state.LoadJson(saved); else ink.ChoosePathString('patten_row');
+  const ink = new Story(json); ink.onError = m => console.warn('ink:', m); if (saved) ink.state.LoadJson(saved); else ink.ChoosePathString('slice_opening');
   return {
     ink, get more() { return ink.canContinue; },
     next() { while (ink.canContinue) { const raw = ink.Continue().trim(), tags = parseTags(ink.currentTags); if (!raw && !Object.keys(tags).length) continue; const m = raw.match(/^([A-Z][\w' ]{0,18}):\s+(.*)$/); return { who: m ? m[1] : null, voice: !!m && /^[A-Z]{2,}$/.test(m[1]), text: m ? m[2] : raw, tags }; } return null; },
     choices: () => ink.currentChoices.map((c, i) => { let text = c.text; const tags = parseTags(c.tags); return { i, text: text.trim(), at: tags.at, do: tags.do || 'touch', near: tags.near, away: tags.away, learned: tags.learned, decision: tags.decision, voice: tags.voice }; }),
     choose: i => ink.ChooseChoiceIndex(i), set(k, v) { try { ink.variablesState[k] = v; } catch (e) { console.warn(e.message); } }, get: k => ink.variablesState[k],
-    bark(scene, what, how) { const f = 'bark_' + scene.replace(/-/g, '_'); if (!ink.HasFunction(f)) return undefined; const r = ink.EvaluateFunction(f, [what, how], true); return (r.output || '').trim(); }, save: () => ink.state.ToJson(),
+    bark(scene, what, how) { const f = 'bark_' + scene.replace(/-/g, '_'); if (!ink.HasFunction(f)) return undefined; const r = ink.EvaluateFunction(f, [what, how], true); return (r.output || '').trim(); },
+    say(f) { return ink.HasFunction(f) ? (ink.EvaluateFunction(f, [], true).output || '').trim() : ''; },
+    save: () => ink.state.ToJson(),
   };
 }

@@ -51,7 +51,8 @@ export const PEOPLE = {
   ambrose: { ...flat(CAST.ambrose), cuff: 1, bulk: 1.42, neck: 1.3, apron: true },
 };
 // the same person in what they have on now. skin is the paper itself on the walked figure, as it is on the drawn one
-export const dressed = (who, coat, paper) => ({ ...PEOPLE[who], coat: PEOPLE[who].coat ? coat : 0, flesh: paper || PEOPLE[who].flesh });
+const spare = c => ({ under: c.under[1], top: c.shirt[1], cuff: c.wear[1], paint: [CAST.berit.flesh[2], CAST.berit.flesh[1], c.shirt[1], c.shirt[0], c.under[1], c.under[0]] });
+export const dressed = (who, coat, paper, dress) => { const p = { ...PEOPLE[who], ...(CAST[who][dress] && spare(CAST[who][dress])) }; return { ...p, coat: p.coat ? coat : 0, flesh: paper || p.flesh }; };
 // the walked figure: contour, and one flat tone for what she has on
 export function drawWalker(g, pose, m, view, st, drawing = 0, o = {}) {
   const R = rig(pose, m, view), { P, mm } = R, seed = 100 + drawing * 17, lw = o.lw || Math.max(1.3, 7.5 * mm), ink = INK, K = st.bulk || 1, coat = st.coat > .55, bare = !coat && !st.top, opt = { seed, lw, ink, view, fat: K > 1 ? 1.2 : 1 }, parts = [];

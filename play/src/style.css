@@ -9,12 +9,16 @@
 html, body { margin: 0; height: 100%; background: #6f5b45; color: #2a2320; overflow: hidden; }
 #desk { display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 27vw, 400px); grid-template-rows: minmax(0, 1fr); height: 100vh; }
 #desk.alone { grid-template-columns: 1fr; } #desk.alone #book { display: none; }
-#stage { min-width: 0; min-height: 0; width: 100%; height: 100%; display: block; outline: none; cursor: default; touch-action: none; }
-#book { display: flex; flex-direction: column; min-height: 0; background: #e3d6b8; border-left: 2px solid #3b2f26; font: 19px/1.42 'IM Fell DW Pica', Georgia, serif; }
+#stage { grid-area: 1 / 1; min-width: 0; min-height: 0; width: 100%; height: 100%; display: block; outline: none; cursor: default; touch-action: none; }
+#book { grid-area: 1 / 2; display: flex; flex-direction: column; min-height: 0; background: #e3d6b8; border-left: 2px solid #3b2f26; font: 19px/1.42 'IM Fell DW Pica', Georgia, serif; }
 .page { flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 34px 26px 10px 28px; scrollbar-width: none; } .page::-webkit-scrollbar { display: none; }
 .page > * { flex: none; } .page > :first-child { margin-top: auto; } .page p { margin: 0 0 .72em; opacity: .66; } .page p.now, .page p.aside { opacity: 1; }
 .speech .who { display: block; font: 13px/1.5 'Special Elite', monospace; margin-bottom: 1px; }
-.voice .who { display: none; }
+.voice .who { display: block; font: 12px/1.5 'Special Elite', monospace; color: #5d5145; } .voice .who:empty { display: none; }
+.page .met { font-style: italic; }
+.aim { flex: none; margin: 0 26px 0 28px; padding: 20px 0 10px; border-bottom: 1.5px solid #8d7a5c; font: 15px/1.35 'Special Elite', monospace; color: #2a2320; } .aim { font-size: 17px; } .aim .now { font: 21px/1 'Covered By Your Grace'; margin-right: 8px; color: #8a1c18; } .aim .t { display: inline; animation: settle .9s ease-out; } @keyframes settle { from { opacity: 0; } }
+#how { grid-area: 1 / 1; align-self: start; justify-self: center; z-index: 1; margin: 16px 20px 0; max-width: min(620px, 92%); padding: 9px 16px 7px; background: linear-gradient(#8a1c1855, #8a1c1855) no-repeat 0 0 / calc(var(--k, 0) * 100%) 100% #ece2c6; border: 1.5px solid #3b2f26; font: 17px/1.4 'Special Elite', monospace; transform: rotate(-.4deg); pointer-events: none; animation: settle .5s ease-out; }
+#desk { position: relative; } #said { position: absolute; left: 0; top: 0; z-index: 1; width: max-content; max-width: 330px; padding: 5px 13px 7px; background: #ece2c6; border: 1px solid #3b2f26; font: 20px/1.28 'IM Fell DW Pica', Georgia, serif; pointer-events: none; } #said .who { display: block; font: 12px/1.5 'Special Elite', monospace; color: #5d5145; }
 .KNEE .t { font: 27px/1.08 'Covered By Your Grace'; text-transform: uppercase; color: #2b2725; } .page .KNEE { padding-left: 34%; }
 .SPINE .t { font: 25px/1.24 'La Belle Aurore'; color: #1d2c4a; border-bottom: 1px solid #8b93a0; } .page .SPINE { padding-left: 3%; }
 .BREATH .t { font: 20px/1.55 'Nothing You Could Do'; color: #494747; display: block; transform: rotate(-1.4deg); } .page .BREATH { padding-left: 20%; }
@@ -23,9 +27,12 @@ html, body { margin: 0; height: 100%; background: #6f5b45; color: #2a2320; overf
 .foot { padding: 8px 26px 26px 28px; min-height: 112px; }
 .foot > * { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 7px 0; color: inherit; font: 19px/1.3 'IM Fell DW Pica', Georgia, serif; }
 .foot button { cursor: pointer; } .foot button.choice::before { content: '– '; } .foot button:hover, .foot button:focus-visible { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; outline: none; }
+#how p { margin: 0; } #how p:empty { display: none; } #counts { display: flex; justify-content: center; align-items: baseline; gap: 4px; height: 44px; padding-top: 6px; font: 26px/34px 'Covered By Your Grace'; } #counts b { font-weight: 400; width: 32px; text-align: center; color: #85755f; } #counts b.last { color: #2a2320; border: 1.5px solid #8d7a5c; } #counts b.was { color: #2a2320; } #counts b.lit { background: #2b2725; color: #f2e9d0; } #counts b.last.lit { background: #8a1c18; border-color: #8a1c18; } #counts i { width: 22px; } #verdict { text-align: center; }
+.foot .slow { background: linear-gradient(#8a1c1855, #8a1c1855) no-repeat 0 0 / calc(var(--k, 0) * 100%) 100%; touch-action: none; user-select: none; }
+.foot .far { font-size: 17px; color: #5d5145; }
 .foot .quiet { font: 24px/1.1 'Covered By Your Grace'; } .foot .key { font: 12px 'Special Elite'; background: #cdbb8c; padding: 4px 7px 2px; margin-left: 10px; display: inline-block; transform: rotate(1.2deg); }
 #card, #pause { position: fixed; left: 34px; bottom: 30px; width: 430px; max-width: calc(100vw - 60px); background: #ece2c6; border: 1.5px solid #3b2f26; padding: 22px 26px; font: 17px/26px 'Special Elite', monospace; transform: rotate(-1.1deg); background-image: repeating-linear-gradient(transparent 0 25px, #b9c0bd 25px 26px); }
 #card h2, #pause h2 { font: 20px/26px 'Special Elite'; margin: 0 0 6px; } #card p { margin: 0; } #card .hand { font: 25px/26px 'Covered By Your Grace'; margin-top: 6px; }
 #pause { left: 50%; bottom: auto; top: 18%; transform: translateX(-50%) rotate(.5deg); background-image: none; } #pause label, #pause button { display: block; margin: 9px 0; font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; } #pause button { text-decoration: underline; cursor: pointer; } #pause input { accent-color: #6d5038; vertical-align: middle; }
 #live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-@media (max-width: 760px) { #desk { grid-template-columns: 1fr; grid-template-rows: 58% 42%; } #book { border-left: 0; border-top: 2px solid #3b2f26; } .page { padding-top: 14px; } .foot { min-height: 60px; padding-bottom: 12px; } }
+@media (max-width: 760px) { #desk { grid-template-columns: 1fr; grid-template-rows: 58% 42%; } #book { grid-area: 2 / 1; border-left: 0; border-top: 2px solid #3b2f26; } .page { padding-top: 14px; } .foot { min-height: 60px; padding-bottom: 12px; } }

@@ -8,11 +8,11 @@ Four sets.
 
 | Set | Takes | Length |
 |---|---|---|
-| Berit walking about, 24 to begin with and 17 that the game design added | 41 | 7:03 |
+| Berit walking about, 24 to begin with, 17 that the game design added and 12 of handling things | 53 | 8:41 |
 | Other people, standing about and walking | 9 | 2:53 |
 | The dances | 28 | 19:46 |
 | Pieces of the dances, for the player to learn with | 11 | 5:20 |
-| Together | 89 | 35:02 |
+| Together | 101 | 36:40 |
 
 That is finished footage. With three takes, a slow one, and the calibration each time, expect to be filming for five or six times as long.
 
@@ -85,6 +85,29 @@ These are the ones the game design asked for. If you only have an hour, do `beri
 | `berit-wheel` | 0:10 | winds a heavy wheel, and pushes a beam with her back. A wall will do | lock |
 | `berit-door` | 0:06 | opens, goes through, closes behind her | everywhere |
 | `berit-wade-turn` | 0:08 | in water or pattens: turn, stop, one step up | 1, 11, 17 |
+
+### Handling things
+
+Everyday actions, five to ten seconds each, done once and plainly. Real things with real weight: a pair of heavy shoes, a broom, your own coat, a cushion with a handle. Film them like the rest (`motion/FILMING.md`): side on, whole body, both hands in sight, still for two seconds before and after.
+
+Don't show us that you're picking it up. Look at it, go and get it, have it. If your weight goes somewhere we didn't write down, keep that. The game works these out by itself for now, and hides what it can't do. In the first six, say aloud the moment that the hand closes or lets go; that is the one number we need.
+
+| Id | Length | How | In the game |
+|---|---|---|---|
+| `berit-take-waist` | 0:08 | a pair of shoes from a table or a sill, a hand to each, and let the arms hang | sill |
+| `berit-take-high` | 0:06 | one thing from a shelf or a nail above the head | nail, shelf |
+| `berit-take-floor` | 0:08 | a pair from the floor, from standing, a hand to each. All the way up | floor, step |
+| `berit-set-waist` | 0:08 | the same pair on to a table, side by side, let go, hands away | bench |
+| `berit-turn-over` | 0:08 | standing, a pair in the hands: one shoe up, turned, the sole looked at, and down again | everything she carries |
+| `berit-take-hook` | 0:06 | the cushion by its handle, up and off a hook, down to the side | kneeler |
+| `berit-boots` | 0:08 | down to a boot on the floor, two fingers in the toe, a bit of paper out, and look at it | boots |
+| `berit-boathook` | 0:10 | a broom from against the wall with both hands, stood upright, three steps, leaned back | boathook |
+| `berit-coat-off` | 0:10 | your coat off, shoulders first, held by the collar so that it hangs. Then once more with your back to the camera | steps |
+| `berit-coat-lay` | 0:08 | the coat laid on the floor for somebody to kneel on, and smoothed once | steps |
+| `berit-help-down` | 0:10 | facing somebody, wrist to wrist, down on one knee as they go down. Your side only; pull on a door handle if you're alone | steps |
+| `berit-help-up` | 0:08 | the same grip, them kneeling, you leaning back until they are up. Your side only | steps |
+
+`berit-set-floor`, above, belongs with these. So do `berit-carry` and `berit-pole`. If you only have ten minutes, do the first three, `berit-set-floor` and `berit-turn-over`.
 
 If anything else is asked for, add it here and change the totals at the top.
 

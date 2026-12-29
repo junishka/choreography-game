@@ -226,8 +226,13 @@ On a line:
 | `# tide: word` | `low`, `half`, `high`, `slack`. Slack only at the ends of 1, 6 and 13. |
 | `# light: some-id` | Which lamp is lit, and so where to go next. |
 | `# dance: id memory=n at=some-id` | As before, and danced at that tape. |
+| `# aim: text` | What the player is trying to do from here on, one short sentence. `none` clears it. Needed wherever it changes. |
+| `# until: text` | The aim while this line waits for her to walk somewhere. |
+| `# auto` | The line goes on by itself after time to read it, and she can walk meanwhile. Only where nothing depends on its being read at that instant. The last line before a choice does this without the tag. |
+| `# walk: n` | In the street: the line waits until she has gone n metres since the last one that waited, or has reached the door. |
+| `# act: word` | A gesture that goes with this line: `pole-out`, `pole-down`, `coat-down`, `kneeler-down`, `joris-set`, `sit`, `stand`. Never let the walking game match the words. |
 
-Remarks in passing are one Ink function for each scene, at the end of the chapter's file. It is named after the scene id: `# scene: tide-steps` is `bark_tide_steps(what, how)`. Look at the end of `chapter1.ink`. The world calls it with a thing and a way (`near`, `pass`, `touch`, `run`, `back`, `try`, `help`, `off1`, `off2`, `off3`) and shows what comes back. No choices or diverts inside. The two voices for each act of a decision are there too, under `try`.
+Remarks in passing are one Ink function for each scene, at the end of the chapter's file. It is named after the scene id: `# scene: tide-steps` is `bark_tide_steps(what, how)`. Look at the end of `chapter1.ink`. The world calls it with a thing and a way (`near`, `pass`, `look`, `name`, `touch`, `run`, `back`, `try`, `help`, `off1`, `off2`, `off3`) and shows what comes back. No choices or diverts inside. The two voices for each act of a decision are there too, under `try`.
 
 An interaction reports before the choice is taken, because the story decides the next line at that moment. Values in tags can come from variables, so how sure she is drives the picture:
 

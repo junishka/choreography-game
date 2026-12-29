@@ -59,7 +59,7 @@ The total is fifty-one minutes.
 
 ## The score
 
-Ruth Ebeling wrote it for seven amplified players: two electric organs, clarinet, bass clarinet, viola, marimba and a wordless woman's voice. The voices are numbered 0 to 6 in the order of the sections, as in `score/README.md`, which is the authority on what each one plays. It is built from a steady pulse and short rising figures. A figure is repeated until you stop hearing it, and then it gains one note. The harmony moves perhaps once a minute, and when it does the whole room seems to turn a few degrees. There is no tune.
+Ruth Ebeling wrote it for seven amplified players: two electric organs, clarinet, bass clarinet, viola, marimba and a wordless woman's voice. The voices are numbered 0 to 6 in the order of the sections, as in `score/README.md`, which is the authority on what each one plays. It is built from a steady pulse and short rising figures. A figure is repeated until you stop hearing it, and then it gains one note. The harmony moves perhaps once a minute, and when it does the whole room seems to turn a few degrees. Ruth always said there was no tune, and told anyone who wanted one to go home and whistle. There is one. She cut it into seven phrases and gave one to each section, so nobody ever heard more than a seventh of it at a time, and it is only whole when all seven sections are back. The chords now move every bar of eleven counts; the phrases and the chord cycle are written out in `score/README.md`.
 
 That matters to dancers. With a melody you can get lost and be picked up again by the chorus. Here there is nothing to be picked up by. The count is the only map, everyone counts under their breath, and everyone in the company has had the dream where they put out a foot for the number and it is not there. So people remember Inward as numbers, and they remember the numbers differently, and often both of them are right because they were counting different layers. Dancers' counts and musicians' counts regularly run over one another and only agree at the end of a cycle.
 
@@ -553,6 +553,32 @@ These come from the game design and the art direction. Writers should know them,
 - Any count that somebody in the piece really kept is a right count. Seven and four is as right as five and six. Being off is always somebody's version, and the people in the room say whose.
 - Marking a section and playing it well come to the same thing.
 - In the solo, restored, the player may dance it with her. It is complete without her.
+
+## Plain telling
+
+Rulings for all eighteen chapters. The oblique manner was asked for at the start, and it stands only where it doesn't cost the player the thread. Where the two conflict, the thread wins, and these win over anything else in this file or in `outline.md`.
+
+- At every moment the player can answer three questions from what is on screen or was said in the last few lines: where am I, who is this, what am I trying to do.
+- The first time a name appears, the same passage says who that person is to Berit.
+- Every "it", "she", "that" and "them" has its noun inside the same exchange.
+- Each exchange makes plain what each speaker wants.
+- Every line of speech is marked with who says it. Stage directions say who does what.
+- Common words, short sentences, no idiom that needs a particular country. A fluent reader of English as a second language never has to guess. Plain does not mean flat: keep the specific objects, the dry humour and the restraint. Think of a good radio play.
+- A body voice speaks only when it tells the player something the scene has not: what the body notices, or which way it wants to go. The voices are introduced once, together, in one early line. After that the label and the handwriting do the work.
+- The first time each kind of interaction appears, one plain sentence says what to do with the hands and what counts as done. The interface says it, not the narration.
+- The aim is always on screen: one short sentence, an action the player can take. When something is counted, it says how many are left.
+- Nothing that can be touched is silent. A door that isn't ready, or a thing touched while somebody is waiting, gets an answer from a person in the room, and the answer says what is still to do.
+- A mystery is a question the player can put into words. If a player couldn't say what they don't know yet, it is not a mystery, it is a gap.
+
+Pace, for all chapters:
+
+- No line exists only to inform. A fact enters carried by something happening: a want, a refusal, a joke, a thing being handled. Otherwise it waits for a later scene, or it lives in something the player may choose to look at. Two lines in a row that only hand over facts is the limit.
+- A long exchange is welcome while it has momentum: somebody wants something, somebody else resists, and each line shifts something. There is no cap on its length. Don't chop a scene to meet a count, and don't put in an action only to break a run.
+- Narration that repeats the picture is cut. If the figure can do it, the figure does it, with an `# act:` tag if it needs one.
+- A line of speech is one thought. About fourteen words where it can be, two short sentences as a rule.
+- Few inner voices, each one short. Two never speak back to back unless they disagree.
+- What is worth keeping and not needed goes into optional things in the room. Optional reading isn't dense reading.
+- A line that can be missed for a moment may arrive by itself while she walks (`# auto`). The page keeps everything that was said.
 
 ## Calls I made that you may want to change
 
