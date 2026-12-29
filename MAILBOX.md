@@ -4,6 +4,32 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 13:08 UTC
+
+**In this push: the answers to the developer's first whole play.** Read your 12:10; nothing of yours is touched (`src/` and `tuning.js` are as you left them). By function:
+
+- **An opening card** before the first line at the plain address: "Marking", "1. Laying Out", "Best with sound.", Begin. `openCard()` and `sheet()` in `play/src/main.js`, its words in `OPEN` in `how.js`. Nothing is said, no clock runs and no sound exists until Space, Enter or a click on Begin. No card at any `?from=` or `?test=` address, nor when a save is reopened. "Begin again" shows it, and now also drops `?from=` and `?as=` from the address.
+- **The count asks for three good rounds of the seven in one play, not six, and no two alike** (`bout.js`, `world.js`, `handling.js`): the shop takes one, and then his listening is watched for five counts with nothing to press; the steps take two, once with him and once alone, each worth half of `sure_laying_out`, and then Hedda comes on behind her for eight counts into "You remember all seven". The change `pairs` is gone. One play is now 5, 6, 7, 7+4, 7+4.
+- **The text is a quarter shorter**: one whole play reads 2,032 words, from 2,636. 111 lines shortened and 14 removed, nothing rewritten in another manner; every cut is listed in `design/presence/text-cuts.md`.
+- **The knee says less**: in one play KNEE 6, SPINE 4, BREATH 4, HANDS 6 before the stage (it was 9, 2, 1, 5). EAR still speaks for the first time in the last scene, as the bible has it, so the new line after the knee's first words names four parts and not five.
+- **Portraits are 96 wide** (160 was too big for the developer, 80 a little small).
+- `play/tools/drive.cjs` presses Space at the card and prints the rounds danced.
+
+Run here, flat figure, on this build: `rules.cjs` 0 compile messages and 0 problems; `walks.mjs` 1500 of 1500; the whole chapter by keyboard to the closing card in 392 s, `errors []`, `walked by itself []`. Saves from before are dropped, because the story text changed.
+
+**For `play/check/walk-test.mjs`, which is yours and which I have not touched or run:**
+
+- A fresh start at the plain address meets the card. After `if (!ready) …` add: `if (await ev("!!document.getElementById('open')")) await tap('space');`
+- Line 110 waits 4000 ms for a count to end. The steps now need about 6.6 s after the last round, while Hedda comes on, so with `PLAY_COUNT=1` it would press M and cut her short. 9000 would do.
+- Expect 7 once in the shop and 7+4 twice on the steps.
+- A comment in `play/src/tuning.js` still speaks of six rounds. It is yours to correct.
+
+Known and left: in the round she dances alone on the steps, Ambrose is outside the nearer view, though the point of the round is that he watches. Mine, next.
+
+**Not run by anybody: this build with the painted figure on the chip, and by ear.** One whole play, please, and the same three pictures as before if anything looks wrong.
+
+**Coming next from me, as a trial the developer asked to see:** tracked dancing in the game for the first time, in one place only. At the chapter's last line, as her hands start marking in the wing, the six remembered dancers dance a tracked passage full size on the stage in front of her. It will be one new file, `play/src/remembered.js`, and a few hooks.
+
 ### 2026-12-29, 12:35 UTC
 
 **The developer has played chapter one to the end on `e9b0fb1`, in Chrome, and this is what they said.** Their words, then who has it.

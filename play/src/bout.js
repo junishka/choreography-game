@@ -6,14 +6,13 @@ import { Fingers, Place } from './company.js';
 
 // NO ROUND IS EVER THE SAME AS THE ONE BEFORE. Each entry is the one thing that has changed when she takes hold again.
 // `match` is walked by rounds that somebody really danced, `off` by rounds that nobody did. When `off` runs out the story goes on
-// with the figure as uncertain as she left it. Add a round by adding a line; world.change() is where each word is carried out.
+// with the figure as uncertain as she left it. `last` is watched after the last true round, for so many counts. Add a round by adding a line; world.change() is where each word is carried out.
 export const BOUTS = { // the numbers live here, under the id in the tag, and not in the tag
-  'laying-out': { kind: 'count', cue: 'learn-laying-out', layers: [[7, 4], [5, 6]], second: 'down', music: 11, rounds: 3, // three true rounds and it is learned, each worth a third of the most it may write
-
+  'laying-out': { kind: 'count', cue: 'learn-laying-out', layers: [[7, 4], [5, 6]], second: 'down', music: 11, rounds: 2, // two true rounds and it is learned, once with him and once alone, each worth half of the most it may write
+    last: { change: 'behind', counts: 8, note: 'after the last true round, with nothing to press: somebody enters behind her, one phrase late, in line, and walks the seven' },
     match: [
       { change: 'alone', note: 'he stops going with her and watches; her knee remarks on it' },
-      { change: 'behind', note: 'somebody enters behind her, one phrase late, in line; the count is kept in strokes' },
-      // for a longer bout: with three rounds these two are not reached
+      // for a longer bout: with two rounds these two are not reached
       { change: 'lamp', note: 'the lamp is brought nearer: the ground she dances on is lit further along' },
       { change: 'both', note: 'the music leans on five and six while the feet go on in seven and four; the water comes up; the count is in figures' }],
     off: [
@@ -22,9 +21,8 @@ export const BOUTS = { // the numbers live here, under the id in the tag, and no
       { change: 'accent', note: 'a neighbour says seven; the weight in the music moves from seven and four to five and six' },
       { change: 'water', note: 'the water comes up a mark; he tells her to go when he goes' }] },
   'laying-out-tape': { kind: 'count', cue: 'tape-laying-out', layers: [[7]], second: 'wait', music: 11, plain: true,
-    match: [
-      { change: 'pairs', note: 'two pairs on the bench, and he only does the first of them' },
-      { change: 'listen', note: 'he stops and listens; the light goes to the stove; the four empty prints go on alone' }],
+    match: [], // one true round, walked with him, and it is done
+    last: { change: 'listen', counts: 5, note: 'after it, with nothing to press: he stops and listens, and the four empty prints go on alone' },
     off: [{ change: 'said', note: 'he says whose count that was, and she starts nearer the front' }, { change: 'said', note: 'he says another, and she starts further back' }, { change: 'lead', note: 'he puts his foot down next to hers' }] },
   'ambrose-down': { kind: 'lean' },
   'tram-hands': { kind: 'fingers', as: 'count', plain: true }, // company.js, both of these
@@ -32,7 +30,7 @@ export const BOUTS = { // the numbers live here, under the id in the tag, and no
 };
 
 export class Count {
-  constructor(w, id, data, o) { Object.assign(this, { w, id, data, o }); this.sure = o.sure || 0; this.most = o.most ?? .8; this.start = null; this.seq = []; this.last = null; this.end = null; this.stage = 0; this.good = 0; this.offs = 0; this.prev = ''; this.steadied = {}; this.pull = 0; this.memory = 1 - this.sure; this.paint = 0; this.pairs = []; this.prints = []; this.taught = 0; this.idle = 0; this.dry = 0; this.help = !!o.with; this.changed = []; this.q = 0; this.steps = 0; this.log = []; this.rec = []; this.ghost = null; this.over = null; this.started = false; this.emptied = 0; this.fresh = true; this.setDown = 0; this.auto = null; this.doubt = 0; this.show = null; this.enter = null; this.changes = ['with him, one pair']; }
+  constructor(w, id, data, o) { Object.assign(this, { w, id, data, o }); this.sure = o.sure || 0; this.most = o.most ?? .8; this.start = null; this.seq = []; this.last = null; this.end = null; this.stage = 0; this.good = 0; this.offs = 0; this.prev = ''; this.steadied = {}; this.pull = 0; this.memory = 1 - this.sure; this.paint = 0; this.pairs = []; this.prints = []; this.taught = 0; this.idle = 0; this.dry = 0; this.help = !!o.with; this.changed = []; this.q = 0; this.steps = 0; this.log = []; this.rec = []; this.tail = 0; this.over = null; this.started = false; this.emptied = 0; this.fresh = true; this.setDown = 0; this.auto = null; this.doubt = 0; this.show = null; this.enter = null; this.changes = ['with him, one pair']; }
   now(t) { return this.w.sound.counts(t); }
   get holding() { return this.start != null; }
   get mode() { return this.seq.length === 0 ? 'walk' : this.data.second; }
@@ -46,9 +44,9 @@ export class Count {
     this.setDown = 1; this.w.setPair(this); const k = this.seq.join(','), match = this.data.layers.some(l => l.join() === k); this.log.push({ seq: this.seq.slice(), match, sure: this.sure });
     if (match) { const D = this.data; this.stage++; this.dry = 0; this.doubt = 0; if (D.plain ? this.stage > D.match.length : D.rounds ? this.stage >= D.rounds : this.sure >= .8 - 1e-6 && this.prev === 'match') this.over = 'done'; if (!D.plain) this.sure = Math.min(this.most, +(this.sure + (D.rounds ? this.most / D.rounds + .001 : TUNE.trueGain)).toFixed(3)); this.prev = 'match'; this.enter = D.match[this.stage - 1] || null; }
     else { this.dry++; this.doubt = TUNE.doubt; if (this.prev === k && !this.steadied[k]) { this.steadied[k] = 1; if (!this.data.plain) this.sure = Math.min(this.most, this.sure + TUNE.steadyGain); } this.prev = k; const o = this.data.off[this.offs++]; if (o) { this.enter = o; if (this.offs <= 3) this.w.remark(this.id, 'off' + this.offs); else this.w.remark(this.id, 'help'); } else this.over = 'done'; } // nobody is kept here: the scene goes on
-    if (this.over) this.enter = null; else if (match && this.enter) this.w.change(this, this.enter.change, 'now');
+    if (this.over) { this.enter = null; const L = match && this.data.last; if (L) { this.tail = L.counts; this.w.change(this, L.change, 'next'); this.changes.push(L.note); } } else if (match && this.enter) this.w.change(this, this.enter.change, 'now');
     this.w.sound.make('patten', { level: .7 }); }
-  again(stumble) { if (!stumble) { if (this.enter) { this.w.change(this, this.enter.change, 'next'); this.changed.push(this.enter.change); this.changes.push(this.enter.note); this.enter = null; }  this.ghost = this.rec.length ? this.rec : this.ghost; this.prints.forEach(p => p.age++); this.prints = this.prints.filter(p => p.age < 3); } this.rec = []; this.seq = []; this.end = null; this.q = 0; this.steps = 0; this.setDown = 0; this.emptied = 0; this.fresh = true; }
+  again(stumble) { if (!stumble) { if (this.enter) { this.w.change(this, this.enter.change, 'next'); this.changed.push(this.enter.change); this.changes.push(this.enter.note); this.enter = null; }  this.prints.forEach(p => p.age++); this.prints = this.prints.filter(p => p.age < 3); } this.rec = []; this.seq = []; this.end = null; this.q = 0; this.steps = 0; this.setDown = 0; this.emptied = 0; this.fresh = true; }
   floor(on, t) { // the Down key. On the steps it is the second hold. In the shop it finds something nobody has mentioned
     if (this.data.second === 'down') { if (on && this.seq.length && !this.holding && !this.setDown) { this.down(t); this.byDown = true; } else if (!on && this.byDown) { this.byDown = false; this.up(t); } } else if (on) { this.w.b.want.kneel = 1; if (!this.found) { this.found = true; this.w.remark('floor', 'kneel'); } } else this.w.b.want.kneel = 0; }
   update(dt) {
@@ -58,11 +56,11 @@ export class Count {
     if (this.holding) { const g = c - this.start; if (this.phrase === 'walk') { this.steps = clamp(g, 0, 9); this.taught = Math.max(this.taught, g > 5.4 ? 1 : 0); } else if (this.phrase === 'down') this.q = clamp(g / 4); }
     else if (this.seq.length && this.q > 0 && !this.setDown) this.q = Math.max(0, this.q - dt * .5); else if (this.setDown && this.q > 0) this.q = Math.min(1, this.q + dt * .8);
     if (this.seq.length === 1 && !this.holding && this.emptied < this.data.music - this.seq[0] && this.q < .1) { const k = Math.floor(c - this.end) + 1; while (this.emptied < Math.min(k, this.data.music - this.seq[0])) { this.emptied++; this.w.emptyPrint(this, this.emptied); } } // the music goes on, with nobody in it
-    if (this.over === 'done' && !this.closing) { this.closing = true; this.w.after_(1.5, () => this.o.finish(this.data.plain ? null : this.sure)); } }
+    if (this.over === 'done' && !this.closing && !(this.tail && c < this.end + this.tail)) { this.closing = true; this.w.after_(this.data.last && this.prev === 'match' ? .2 : 1.5, () => this.o.finish(this.data.plain ? null : this.sure)); } }
   // the rounds already danced, for a saved game, and taking them up again: she walks back to the tape and goes on from there
   kept() { const { stage, offs, prev, steadied, dry, changed, enter } = this, M = this.auto && !this.over, rise = enter && /^(both|water)$/.test(enter.change) ? 1 : 0; return { log: M ? [...this.log, { seq: this.data.layers[0], match: true, sure: this.sure }] : this.log, stage, offs, sure: M ? Math.max(this.sure, this.most) : this.sure, prev, steadied, dry, changed: enter ? [...changed, enter.change] : changed, tide: Math.min(3, (this.w.tide || 0) + rise), over: M || this.over && this.over !== 'left' }; } // being marked counts as marked
   take({ changed, over, tide, ...k }) { Object.assign(this, k, { changed }); this.offs = 0; for (const c of changed) { if (this.data.off.some(o => o.change === c)) this.offs++; this.w.change(this, c, 'next'); } this.offs = k.offs; if (tide != null) this.w.tide = tide; /* each change as it was the first time, by how many rounds had been missed then, and the water no higher than it was */ this.memory = 1 - this.sure; if (over) { this.over = 'done'; this.closing = true; this.w.after_(.6, () => this.o.finish(this.data.plain ? null : this.sure)); } }
-  mark() { if (this.auto || this.over) return; this.half = true; let st = 0; this.start = null; this.join = this.byDown = false; this.again(true); const go = on => { this.byM = 1; this[on ? 'down' : 'up'](performance.now()); this.byM = 0; }; this.auto = c => { if (st === 0) { go(1); st = 1; } else if (st === 1 && c - this.start >= 7) { go(0); if (this.data.second !== 'down') st = 9; else { go(1); st = 2; } } else if (st === 2 && c - this.start >= 4) { go(0); st = 9; } if (st === 9 && !this.over) { this.over = 'marked'; this.sure = Math.max(this.sure, this.most); this.w.after_(.9, () => this.o.finish(this.data.plain ? null : this.sure)); } }; }
+  mark() { if (this.over) this.tail = 0; /* what is only watched is over */ if (this.auto || this.over) return; this.half = true; let st = 0; this.start = null; this.join = this.byDown = false; this.again(true); const go = on => { this.byM = 1; this[on ? 'down' : 'up'](performance.now()); this.byM = 0; }; this.auto = c => { if (st === 0) { go(1); st = 1; } else if (st === 1 && c - this.start >= 7) { go(0); if (this.data.second !== 'down') st = 9; else { go(1); st = 2; } } else if (st === 2 && c - this.start >= 4) { go(0); st = 9; } if (st === 9 && !this.over) { this.over = 'marked'; this.sure = Math.max(this.sure, this.most); this.w.after_(.9, () => this.o.finish(this.data.plain ? null : this.sure)); } }; }
   leave() { if (!this.over) { this.over = 'left'; this.o.finish(null); } }
 }
 export class Lean { // a stand-in with the right shape: hold and they go down together, take it back and he stops where he is
