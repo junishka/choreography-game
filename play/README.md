@@ -38,6 +38,26 @@ A set with a `look` draws her with a line a third thinner; `look: { nib: 1 }` gi
 
 `main.js` no longer matches any story line by its text. A gesture that belongs to a line is an `# act:` tag on it: `pole-out`, `pole-down`, `coat-down`, `kneeler-down`, `joris-set`, `sit`, `stand`. Rewrite the words as you like and keep the tag.
 
+## Handling things, and putting a filmed take in
+
+`src/handling.js` is everything she does with her hands: where she stands for a thing (`STAND`), where it is gripped in the picture (`GRIP`), how it is carried (`HOLD`), and `lift`, `drop`, `turnOver`. A thing changes place at one moment only, when the hand closes or opens. What couldn't be made convincing is not shown: `cut()` holds the picture for a moment, and then it has been done (the coat, the pad, sitting down, the pole leaned away).
+
+To use filmed movement instead, put the footage through `../motion` as usual and add a line to `TAKES` at the top of `src/handling.js`:
+
+    export const TAKES = {
+      'berit-set-floor': { from: 131.2, grip: 132.1, to: 133.4, turn: 90 },
+    };
+
+Seconds of `motion.json`. `grip` is when the hand closes or lets go, `turn` the degrees that make her face the thing. The hands are still led to the thing itself, so the take needn't match its height exactly. Take the line out and the coded action is back.
+
+| Name | Replaces |
+|---|---|
+| `berit-take-waist`, `berit-take-high`, `berit-take-floor` | `lift()`, by how high the thing is |
+| `berit-set-waist`, `berit-set-floor` | `drop()` |
+| `berit-turn-over` | `turnOver()`, for a pair |
+
+These six are a matter of a name. The other handling takes in `../story/dance-list.md` need a few lines each: call `this.take_('berit-boots')` where the action is built, and hand its `clip` and `len` to `b.do()`, as `lift()` does. The coat also needs the figure to be able to draw it half off.
+
 ## What tells the player what to do
 
 - **The aim**, at the top of the book, always. `# aim: text` on a line sets it, `# aim: none` clears it. `# until: text` is the aim while a line waits for her to walk somewhere. Where the player is free to choose, the ink function `aim_now()` may say it from the state ("Look at two more things in the shop.").
