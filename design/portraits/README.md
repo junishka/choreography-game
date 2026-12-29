@@ -10,8 +10,9 @@ So from Pell on: say who the person is, what their life has been and how they ca
 
 ## Made so far
 
-- Pell is still to make in this style: the one made so far has the wash and is in `candidates/`.
-- `berit.jpg` and `ambrose.jpg`, 2000 pixels square, made by the developer's machine on 29 December from the requests below. The walking figures are to be brought into line with them (Berit's hair is a short brown crop here, not a blunt black one).
+- **The set in use: `berit.jpg`, `pell.jpg`, `ambrose.jpg`,** 2000 pixels square, made on the developer's machine on 29 December. Each keeps the clean ink line of the first drawings and has a loose wash of one colour behind the head (violet for Berit, slate for Pell, ochre for Ambrose) that fades to parchment before the edges. The wording that produced this third round is the developer's and is not recorded here yet: whoever has it, please add it under "Shared paragraph", because the six dancers must match these three.
+- In `candidates/`: the first Berit and Ambrose on a flat parchment background, and the second round's Pell and Berit, which were softer and which the developer liked less.
+- The walking figures are to be brought into line with the portraits: Berit's hair is a short dark-brown crop, Pell's is grey and tied back in a knot, and she has the stopwatch's cord round her neck.
 
 ## How to use this
 
@@ -26,7 +27,7 @@ So from Pell on: say who the person is, what their life has been and how they ca
 
 A character portrait for a hand-drawn story game set in the present day in a rainy port city in northern Europe. Match the attached room pictures exactly: even hand-inked outlines, flat muted colour with a light watercolour wash and visible paper grain, soft overcast daylight from the left, a palette of sand, ochre, brick red, slate blue and plum. Head and shoulders down to the middle of the chest, three-quarter view, the face turned towards the left of the picture. A plain flat pale parchment background, colour #E3D6B8, with no scenery, no vignette, no frame, no text and no signature. Square. This is a real, particular face with its own bones and its age shown honestly: not glamorous, not a cartoon, not a caricature, no fashion lighting.
 
-(This is the first wording, put back on 29 December. A looser wording with a wash of colour behind the head was tried; the developer saw the results, `candidates/pell-with-wash.jpg` and `candidates/berit-with-wash.jpg`, and said "I like the previous version better". So: the flat parchment background and the clean even line stay. Do not loosen this paragraph again. The descriptions of the people stay loose.)
+(This is the first wording, put back on 29 December. A looser wording with a wash of colour behind the head was tried; the developer saw the results, `candidates/pell-with-wash.jpg` and `candidates/berit-with-wash.jpg`, and said "I like the previous version better". Then a third round came back with the first drawings' clean line and a wash behind the head, and that is the set in use. So what must not be lost is the clean even line and the particular face; the wash is welcome. The descriptions of the people stay loose.)
 
 ## Berit Lome
 

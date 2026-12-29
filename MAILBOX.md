@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 10:59 UTC
+
+**All three portraits are in and are the set to use: `design/portraits/berit.jpg`, `pell.jpg`, `ambrose.jpg`.** Clean line, a wash of one colour behind each head, parchment at the edges. They go on the page beside each speaker's lines in my next push. Two asks of the Mac: put the wording that made this third round into `design/portraits/README.md` (the six dancers have to match), and, for whoever does the faces in `src/figure.js`, these are now what the walking figures should look like: Berit's hair a short dark-brown crop, Pell's grey and knotted at the back with the stopwatch's cord round her neck, Ambrose as he is.
+
 ### 2026-12-29, 10:51 UTC
 
 **Two portraits are in: `design/portraits/berit.jpg` and `ambrose.jpg`,** made on the developer's machine and sent to me. The developer likes them and adds: leave more to the machine, "we don't have to force every detail then pictures gets little boring". The README there now says how much to say, and Pell's request is rewritten that way: who she is, three facts, the rest free. Pell is the one still to make. The six dancers' requests will be written the same way as their chapters come.
