@@ -10,7 +10,7 @@ import { SETS } from './sets.js';
 import { loadArt, which } from './art.js';
 import { genShop, boxShop, quay } from './shop-gen.js';
 const sets = which.split(/[+ ]/); if (sets.includes('gen')) SETS['tull-shop'] = genShop; if (sets.includes('box')) { SETS['tull-shop'] = boxShop; SETS['tide-steps'] = quay; }
-import { prepare, effort } from './drawn.js';
+import { prepare } from './drawn.js';
 const $ = id => document.getElementById(id), test = new URLSearchParams(location.search).get('test'), KEY = 'marking-play-1', cv = $('stage');
 const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private window */ } }, clear() { try { localStorage.removeItem(KEY); } catch { /* same */ } } };
 const art = loadArt(window.MARKING_ART, () => { w.layers = {}; w.sized = null; w.size(); book.redraw(); });
@@ -90,8 +90,7 @@ function hints() { const h = [], B = w.bout, n = w.nearest(), hold = TUNE.pressM
   if (w.touching) knows.touched = 1; if (w.b.runW > .6) { if (!knows.running) { log.runs++; knows.running = 1; } knows.ran = 1; } else knows.running = 0; w.hints = h.map(x => ({ at: 'feet', ...x })); }
 let last = performance.now(), nearWas = null; const been = {};
 function step(dt, now) { if ($('pause').hidden) { holding(now); w.way = gate?.way || (choices.length ? choices.filter(spotOf).map(c => w.spot(c.at)).sort((a, b) => Math.abs(a.x - w.b.x) - Math.abs(b.x - w.b.x))[0]?.look || w.set.way : null); w.update(dt); log.seconds += dt; if (gate?.test?.()) show(line); const c = choices.find(q => q.away); if (c && !listMode && cardLine && Math.abs(w.spot(cardLine).x - w.b.x) > 1.3) choose(c); const n = w.nearest(); if (n !== nearWas) { nearWas = n; if (n && (been[n] = (been[n] || 0) + 1) > 2) log.wentBack++; } hints(); if (w.t - (step.f || 0) > .1) { step.f = w.t; feet(); } } w.render(); }
-const pace = []; function watch(ms) { if (document.hidden || figure || pace.push(ms) < 50) return; const m = pace.sort((a, b) => a - b)[25]; pace.length = 0; if (m < 55) return; if (effort.k > .5) effort.k *= .7; else for (const f of [w.figA, w.figB, w.figC]) f.R = null; } // coarser figure first, then the flat one
-function frame(now) { watch(now - last); const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; step(dt, performance.now()); requestAnimationFrame(frame); }
+function frame(now) { const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; step(dt, performance.now()); requestAnimationFrame(frame); }
 
 // ---- begin ----
 async function start() {

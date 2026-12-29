@@ -14,8 +14,7 @@ No server is needed, and nothing is fetched at run time.
 | `?test=count` | one key, one cue, one figure. No story, no set (risk test 1) |
 | `?test=shop` | the slice, always from the beginning, never saved. Esc shows what the player did unasked |
 | `?test=list` | the same text as a list of choices, nothing to walk (risk test 2) |
-| `&figure=plain` | the flat stand-in figure, for machines without WebGL2 |
-| `&figure=drawn` | never fall back to the coarser or flat figure when frames are slow |
+| `&figure=plain` | the flat stand-in figure, for quick tests. A machine that cannot draw the figure (no WebGL2, or the renderer fails) gets it too. The game does not watch its own speed: slow frames never make the drawn figure coarser or flat |
 
 ## Hands
 
