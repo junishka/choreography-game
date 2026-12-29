@@ -24,7 +24,7 @@ VAR c01_stage = "in"
 // ------------------------------------------------------------------
 === training_room ===
 
-The hospital porters go off for their break. You have spent an hour teaching them to lift people without getting hurt, and one of them is still on the floor. # chapter: Laying Out # scene: training-room # music: off
+The hospital porters go off for their break. You have spent an hour teaching them to lift people without getting hurt, and one of them is still on the floor. # chapter: Laying Out # scene: training-room # music: off # aim: Find out who is still on the floor.
 
 It isn't a porter. It is a woman of seventy or so, waiting to be collected. # move: pell to=lino
 
@@ -87,7 +87,7 @@ KNEE: No.
 
 Berit: There isn't an Inward. Nobody wrote it down.
 
-Pell: We had a video camera. Odile made the dance, and then she sold the camera to pay for the wood.
+Pell: We had a video camera. Odile made the dance, and then she sold the camera to pay for a better floor.
 
 Berit: It stopped halfway through its first night, Pell.
 
@@ -475,7 +475,7 @@ Laying Out was made from this. You must have watched it a hundred times, and you
 
 { not saw_hook: Ambrose: These pattens were Joris's. My husband. He died four years ago, and I still put them out. # auto }
 
-There is a gap in the row for Joris's pair. Ambrose doesn't want to kneel to fill it, so he is trying with {saw_hook:the boathook|the long hooked pole from his shop}. # act: pole-out # until: Follow Ambrose along to the steps. # aim: Choose a way to help Ambrose set the pair down.
+The empty place at the end of the row is for Joris's pair. Ambrose doesn't want to kneel to fill it, so he is trying with {saw_hook:the boathook|the long hooked pole from his shop}. # act: pole-out # until: Follow Ambrose along to the steps. # aim: Choose a way to help Ambrose set the pair down.
 
 * [Let him do it his way. # voice: KNEE # at: lamp # do: stand]
     ~ heed_knee++
@@ -526,7 +526,7 @@ You had thought it was a dance about shoes. You get all the way down on the floo
 - else: Ambrose: That's the four. There wasn't any bench. We went to the ground.
 }
 
-He sets Joris's pair in the gap in the row, quickly, without looking. His hand stays on it. # act: joris-set
+He sets Joris's pair in the empty place at the end of the row, quickly, without looking. His hand stays on it. # act: joris-set
 
 You count how long, because somebody should. He's well past eleven. # music: off
 
@@ -569,7 +569,6 @@ For twenty years he has thought it was his fault. You have always said it was yo
     He looks at the knee. It is folded under you on the wet stone, and it has been for some minutes. # beat
 * [I don't know what it was. # say]
     ~ told = "unknown"
-    Berit: I tell people it was my knee.
     Ambrose: I thought you'd know. All this time I thought, well, at least she knows.
     Berit: I thought one of you would.
 * [It wasn't the shoes. # say]
@@ -637,7 +636,7 @@ Ambrose: I can do it. I'm only telling you what it takes. # try: laying-out
 
 Ambrose: Then take these home, and bring them back on Monday. Size thirty-eight.
 
-You walk home through the flood in Ambrose's pattens, with dry feet. # scene: patten-row # tide: slack # hold: none # aim: Go home, and meet Ambrose at the Weighhouse on Monday.
+You walk home through the flood, and your feet stay dry. # scene: patten-row # tide: slack # hold: none # aim: Go home, and meet Ambrose at the Weighhouse on Monday.
 
 -> weighhouse
 
@@ -650,7 +649,7 @@ Odile got her title from that. She let the critics think it was something deeper
 
 * [Go through to the stage. # at: pass-door]
 
-- Your feet took the steps before you could warn them. You have changed in the old dressing room, which is as cold as ever. # scene: weighhouse-stage
+- Your feet took the steps before you could warn them. You have changed in the old dressing room, which is as cold as ever. # scene: weighhouse-stage # aim: none
 
 Pell: When you're ready. Or not. Ambrose has brought eight pairs in a laundry bag, and I've brought tea. # aim: Warm up, or start with Ambrose.
 
@@ -694,7 +693,7 @@ You haven't the least idea. There's nobody behind you to look round at. # beat
     He goes down like a man getting into cold water, by stages, with his eyes open. It takes him three tries to get up.
     Ambrose: Twenty years ago that was easy, and I was thinking about my supper. # music: off
 - laying_out == "leave":
-    The pairs stand where the two of you set them. He waits by Pell's desk, and nobody walks on. # dance: laying-out-left memory=1
+    The pairs stand where the two of you set them. He waits by Pell's desk, and nobody walks on. # dance: laying-out-left memory=1 # music: off
     One pair has its left toe turned in. You'd know whose feet those are anywhere.
     Ambrose has his arms folded. His right foot is doing the walk.
 - else:
@@ -1012,9 +1011,8 @@ EAR: One, two, three.
 
 // The aim while the player is free to choose, when it changes with what she has done. "" leaves the last # aim: as it was.
 === function aim_now() ===
-{
-- c01_questions == 1: Ask Pell one more thing before you answer her.
-- c01_stage == "look":
+{ c01_stage == "in" && c01_questions == 1: Ask Pell one more thing before you answer her. }
+{ c01_stage == "look":
     { c01_objects:
     - 0: Look at three things in the shop, while Ambrose makes the tea.
     - 1: Look at two more things in the shop.

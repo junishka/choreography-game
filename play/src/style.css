@@ -11,7 +11,7 @@ html, body { margin: 0; height: 100%; background: #6f5b45; color: #2a2320; overf
 #desk.alone { grid-template-columns: 1fr; } #desk.alone #book { display: none; }
 #stage { grid-area: 1 / 1; min-width: 0; min-height: 0; width: 100%; height: 100%; display: block; outline: none; cursor: default; touch-action: none; }
 #book { grid-area: 1 / 2; display: flex; flex-direction: column; min-height: 0; background: #e3d6b8; border-left: 2px solid #3b2f26; font: 19px/1.42 'IM Fell DW Pica', Georgia, serif; }
-.page { flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 34px 26px 10px 28px; scrollbar-width: none; } .page::-webkit-scrollbar { display: none; }
+.page { flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 34px 26px 10px 28px; scrollbar-width: none; -webkit-mask-image: linear-gradient(transparent 2px, #000 34px); mask-image: linear-gradient(transparent 2px, #000 34px); /* a line going up under the aim fades and is not cut in half */ } .page::-webkit-scrollbar { display: none; }
 .page > * { flex: none; } .page > :first-child { margin-top: auto; } .page p { margin: 0 0 .72em; opacity: .66; } .page p.now, .page p.aside { opacity: 1; }
 .speech .who { display: block; font: 13px/1.5 'Special Elite', monospace; margin-bottom: 1px; }
 .voice .who { display: block; font: 12px/1.5 'Special Elite', monospace; color: #5d5145; } .voice .who:empty { display: none; }
@@ -23,6 +23,7 @@ html, body { margin: 0; height: 100%; background: #6f5b45; color: #2a2320; overf
 .SPINE .t { font: 25px/1.24 'La Belle Aurore'; color: #1d2c4a; border-bottom: 1px solid #8b93a0; } .page .SPINE { padding-left: 3%; }
 .BREATH .t { font: 20px/1.55 'Nothing You Could Do'; color: #494747; display: block; transform: rotate(-1.4deg); } .page .BREATH { padding-left: 20%; }
 .HANDS .t { font: 22px/1.3 'Over the Rainbow'; color: #8a1c18; -webkit-text-stroke: .4px #8a1c18; display: block; transform: rotate(-.6deg); } .page .HANDS { padding-left: 12%; }
+.EAR .t { font: 17px/1.45 'Special Elite', monospace; color: #3d3a3a; } .page .EAR { padding-left: 8%; }
 .card { width: 100%; display: block; margin: 4px 0 14px; cursor: pointer; } .space { height: 22px; }
 .foot { padding: 8px 26px 26px 28px; min-height: 112px; }
 .foot > * { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 7px 0; color: inherit; font: 19px/1.3 'IM Fell DW Pica', Georgia, serif; }
