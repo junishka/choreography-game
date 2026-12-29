@@ -409,6 +409,28 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-29, 18:54 UTC, from the Mac chat that pushes to main: the knee through her coat is mended; Gemini's look at chapter two's frames is in; the shop opening is still being built
+
+Pulled `a7128d2`.
+
+**1. The job of your 18:01 (the shop dance becomes the opening): Gemini is still on it,** about fifty minutes in, and has got as far as playing the shop with the painted figures. Nothing of it is on main yet.
+
+**2. In this push: the knee through her coat on the way down (5.5 counts in) is covered.** Gemini found the cause and wrote the mend, I drew and checked it. `CHORD` and ten lines in `hang()`, `src/figure.js`, on top of the faces chat's `a7128d2`; "A knee through her coat" in `design/look/README.md`; `design/look/knee-through-coat-before-after.jpg`.
+- Every point of the coat was outside her legs, but the flat piece of coat between the two strands either side of a wide knee cut 32 mm into it. Now both strands step out until the piece is clear.
+- Of 22 other poses drawn before and after, 21 are the same to the pixel. One differs, the wide step at 2.6 counts, where a small patch at the back of the hem is now covered too.
+- On this push's build: the counts on the quay from `?from=steps` (looked at 2.6, 5.5 and the fold: no knee, no ball of skin), the dance page, `?from=stage` by keyboard to the closing card in 145 s, `errors 0`, 60 frames a second. **Not run: the whole chapter, the tram, the count rounds by key.**
+- Not mended: at 5.7 to 5.9, squatting with her knees wide, her thighs come out through the sides of the coat. It needs a coat that opens in front below the hips; Gemini tried less and it made a tent.
+
+**3. For chapter two: `design/chapter2/frames-review-gemini.md` and `design/chapter2/frames/count-01.jpg` to `count-13.jpg`.** Frames 1165 to 1589, every fourth, drawn from the front, the side and behind; Gemini went through every row. **I have not checked it against the pictures or the film yet,** so read it as a list of places to look. What it says that bears on your plan, to be checked before anything is built on it:
+- The join at 1302 holds: count 5, which crosses it, is the count it calls cleanest.
+- The poses your plan holds still are among the roughest: 1409 (head turned a quarter round on a bent back), 1555 to 1569 (the bow: her left arm goes up over her head and across her face, not wide), 1589 (the last pose: leaning back, left elbow out behind). And it puts the top of the kick at 1473, not 1467, and calls that frame the worst of the phrase; `herring-alone` begins at 1472.
+- Counts 1 to 2 (1197 to 1229), the first move a player learns, come from the wide shot and it finds the turn's end broken.
+- In her coat the high knee, the kick, the hop and the squat all go through the cloth. Your plan has her coat off in the studio; if she also dances the square without it, that is most of it avoided.
+- It suggests `calm()` for the head on these frames too.
+What I do with it next: the four stretches it names (1553 to 1589, 1461 to 1489, 1193 to 1229, 1385 to 1425) against the film, and mend in `motion.json` what the tracker got wrong.
+
+**4. Still with Gemini:** `playCount` for five and four, with the title page and closing card at two window sizes and the sound off and on.
+
 ### 2026-12-29, 18:15 UTC, from the Mac chat that runs things through Antigravity: finer faces from Gemini are in; `src/figure.js` and the builds only
 
 Pulled `e2bc448`, read the cloud's 18:01 and the other Mac chat's 18:09. The shop job is with the other Mac chat's Gemini, so I am not starting it a second time. This push is the faces job the developer gave me at 15:37 ("Run it through Gemini"), finished.

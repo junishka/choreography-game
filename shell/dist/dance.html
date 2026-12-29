@@ -532,6 +532,7 @@ const packBody=()=>[uA,uB,uC,uD,uS,uSR,uL,uLR].forEach((a,k)=>BODY.set(a.subarra
 // and never through the floor. With no memory (a still) it is let down from scratch, so a still is always the same.
 const CA=27,CR=10,CV=new Float32Array((CA-1)*(CR-1)*36),CN=new Float64Array(CA*CR*3); // the mesh that is drawn, and its normals on the way there
 const KICK=[-.45,-.2]; // the shin of a heel kicked up behind her: from the first the hem of her coat stops being level, at the second it is as it rides
+const CHORD=[.007,.15,.45,6]; // a knee poking through the straight chord between two adjacent strands: how far the chord must clear each leg capsule, the range of lv over which the outward push comes in (off when a heel is kicked up or a thigh is raised), and the most steps outward per chord
 const cover=()=>{const u=1-ON.coat,c=ON.coat>0;return{uCoat:[.13-.42*sstep(.02,.40,u),sstep(.05,.45,u)*1.0,.975,c&&u<.6?1:0],uDress:[WHO.wear[0]>0&&WHO.shirt!==WHO.cloth?1:0,WHO.tunic?.[1]??.02,ON.shoes?1:0,WHO.tunic?.[0]??0],uOpen:WHO.open??[1,0]};};
 function hang(S){const coat=ON.coat>0,apron=ON.apron>.5;if(!coat&&!apron||!WHO.over){if(S)S.cloth=null;return null;}
   const u=coat?1-ON.coat:0,held=sstep(.42,.66,u),gt=WHO.girth[0],bl=WHO.belly,pt=(o,U,L,F,y,x,z)=>at(o.P,L,U,F,x,y,z),C=chest,H=hips,mU=nrm(add(C.U,H.U)),mL=off(add(C.L,H.L),mU),mF=cross(mL,mU),mid={P:mix3(H.P,C.P,.47)};
@@ -572,6 +573,16 @@ function hang(S){const coat=ON.coat>0,apron=ON.apron>.5;if(!coat&&!apron||!WHO.o
     for(let r=3;r<CR;r++)for(let j=0;j<CA;j++)round2(P[r][j],col[j].c,.012);
     if(NT)clear();}
   if(both>.02){const face=j=>{const c=col[j].c,l=Math.hypot(c[0],c[2])||1;return[c[0]/l,c[2]/l];};
+    // clear() and round2() keep every strand vertex outside the legs, yet two strands straddling a wide knee leave a straight chord that cuts through it: push any cutting chord outward the way its two strands face
+    if(NT&&lv>CHORD[1]){const w=sstep(CHORD[1],CHORD[2],lv);for(let r=3;r<CR;r++)for(let j=0;j<CA-1;j++){
+      const a=P[r][j],b=P[r][j+1],ex=b[0]-a[0],ey=b[1]-a[1],ez=b[2]-a[2],ee=ex*ex+ey*ey+ez*ez||1e-8,cx=col[j].c[0]+col[j+1].c[0],cz=col[j].c[2]+col[j+1].c[2],cl=Math.hypot(cx,cz)||1,ox=cx/cl,oz=cz/cl;
+      let sx=0,sz=0;for(let n=0;n<CHORD[3];n++){let mv=0;for(let t=0;t<NT;t++){const tq=tp[t],o=tq.a,ax=a[0]+sx,ay=a[1],az=a[2]+sz;
+        let h=clamp(((ax+ex*.5-o[0])*tq.bx+(ay+ey*.5-o[1])*tq.by+(az+ez*.5-o[2])*tq.bz)/tq.bb,0,1);
+        const q=clamp(((o[0]+tq.bx*h-ax)*ex+(o[1]+tq.by*h-ay)*ey+(o[2]+tq.bz*h-az)*ez)/ee,0,1),px=ax+ex*q,py=ay+ey*q,pz=az+ez*q;
+        h=clamp(((px-o[0])*tq.bx+(py-o[1])*tq.by+(pz-o[2])*tq.bz)/tq.bb,0,1);
+        const R=lerp(tq.r1,tq.r2,h)+CHORD[0],vx=px-o[0]-tq.bx*h,vy=py-o[1]-tq.by*h,vz=pz-o[2]-tq.bz*h;if(vx>R||vx<-R||vy>R||vy<-R||vz>R||vz<-R)continue;
+        const d=Math.hypot(vx,vy,vz);if(d<R)mv=Math.max(mv,R-d);}if(!mv)break;sx+=ox*mv;sz+=oz*mv;}
+      if(sx||sz){a[0]+=sx*w;a[2]+=sz*w;b[0]+=sx*w;b[2]+=sz*w;if(!j){P[r][CA-1][0]=a[0];P[r][CA-1][2]=a[2];}if(j===CA-2){P[r][0][0]=b[0];P[r][0][2]=b[2];}}}}
     // it does not tuck in under itself: below the widest place it hangs straight down. Without this the hem closed in under her knees like a pod
     for(let r=3;r<CR;r++)for(let j=0;j<CA;j++){const p=P[r][j],q=P[r-1][j],f=face(j),d=(p[0]-q[0])*f[0]+(p[2]-q[2])*f[1];if(d<0){p[0]-=f[0]*d*both;p[2]-=f[1]*d*both;}}
     // a hand hanging at her side is outside the coat: the cloth gives way to it, as far as her legs let it
