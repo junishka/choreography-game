@@ -132,14 +132,14 @@ void main(){
   float st=.03;for(int k=0;k<16;k++){float e=map(p+n*.008+uKey*st);sh=min(sh,.5+.5*e/.014);if(sh<.02||st>1.1)break;st+=clamp(e,.014,.12);}}
  float tone=clamp(max(0.,ndl*.92+.08)*clamp(sh,0.,1.)*.92+.05+.05*max(n.z,0.),0.,1.);
  int mt=wC>.5?1:wH>.5?2:0; if(gr>5&&LR[bs].z>9.5&&LR[bs].z<11.5)gr+=2; // feet are a part of their own
- o=vec4(tone,float(gr+16*mt)/255.,clamp((t-uZ)/2.2+.5,0.,.98),1.); o1=vec4(wS,wC,wH,0.); o2=vec4(wG/ws,0.); if(mt==1&&max(wG.x,max(wG.y,wG.z))/ws>wC*.5){mt=wG.y>wG.x&&wG.y>wG.z?4:wG.z>wG.x?5:3;o.g=float(gr+16*mt)/255.;} gl_FragDepth=clamp((t-uZ)/2.2+.5,0.,.999);
+ o=vec4(tone,float(gr+16*mt)/255.,clamp((t-uZ)/2.2+.5,0.,.98),1.); o1=vec4(wS,wC,wH,0.); o2=vec4(wG/ws,clamp(p.y*.5,0.,1.)); if(mt==1&&max(wG.x,max(wG.y,wG.z))/ws>wC*.5){mt=wG.y>wG.x&&wG.y>wG.z?4:wG.z>wG.x?5:3;o.g=float(gr+16*mt)/255.;} gl_FragDepth=clamp((t-uZ)/2.2+.5,0.,.999);
 }`,
 
 clothV: String.raw`layout(location=0) in vec3 a0; layout(location=1) in vec3 a1; uniform vec4 uCam,uView; uniform float uZ; out vec3 nn,wp; out float dz;
 void main(){vec3 d=a0-uCam.xyz;float z=-d.z;nn=a1;wp=a0;dz=(z-uZ)/2.2+.5;gl_Position=vec4(d.x/(uCam.w*uView.x),(d.y-uView.y*z)/uCam.w,0.,z);}`,
 
 clothF: String.raw`in vec3 nn,wp; in float dz; layout(location=0) out vec4 o; layout(location=1) out vec4 o1; layout(location=2) out vec4 o2; uniform vec4 uCam; uniform vec3 uKey;
-void main(){vec3 n=normalize(nn);bool in_=dot(n,uCam.xyz-wp)<0.;float l=max(0.,dot(n,uKey));float tone=in_?.06:clamp(l*.80+.14,0.,1.);o=vec4(tone,64./255.,clamp(dz,0.,.98),1.);o1=vec4(0,1,0,0);o2=vec4(0,1,0,0);gl_FragDepth=clamp(dz-.007,0.,.998);}`,
+void main(){vec3 n=normalize(nn);bool in_=dot(n,uCam.xyz-wp)<0.;float l=max(0.,dot(n,uKey));float tone=in_?.06:clamp(l*.80+.14,0.,1.);o=vec4(tone,64./255.,clamp(dz,0.,.98),1.);o1=vec4(0,1,0,0);o2=vec4(0,1,0,clamp(wp.y*.5,0.,1.));gl_FragDepth=clamp(dz-.007,0.,.998);}`,
 
 paper: String.raw`uniform float uUnit; // pixels per 1/900 of the page height
 float paper(vec2 px){vec2 p=px/uUnit;return clamp(vn(p*.42)*.34+vn(p*.95+9.)*.36+vn(p*vec2(.05,.6)+3.)*.15+vn(p*vec2(.6,.05)+5.)*.15,0.,1.);}
@@ -147,7 +147,7 @@ vec4 bsp(sampler2D t,vec2 u){vec2 z=vec2(textureSize(t,0)),p=u*z-.5,f=fract(p),i
  return (texture(t,a)*g0.x+texture(t,vec2(b.x,a.y))*g1.x)*g0.y+(texture(t,vec2(a.x,b.y))*g0.x+texture(t,b)*g1.x)*g1.y;}
 vec4 over(vec4 a,vec3 c,float k){return a*(1.-k)+vec4(c*k,k);}`,
 
-block: String.raw`in vec2 uv; out vec4 o; uniform sampler2D uG,uM,uK,uSoft; uniform vec3 uGarm[12]; uniform vec4 uView; uniform float uLook,uSeed; uniform vec2 uAnchor; uniform vec2 uPart[10]; uniform vec3 uFlesh[3],uHair; uniform float uTone,uSmall,uGS,uGone[10]; uniform vec3 uPaper; // uPart: absent, overworked ; uGS: how much finer the guide is than the 440 rows this was tuned on
+block: String.raw`in vec2 uv; out vec4 o; uniform sampler2D uG,uM,uK,uSoft; uniform vec3 uGarm[12]; uniform vec4 uView; uniform float uLook,uSeed; uniform vec2 uAnchor; uniform vec2 uPart[10]; uniform vec3 uFlesh[3],uHair; uniform float uTone,uSmall,uGS,uGone[10]; uniform vec3 uPaper; uniform vec4 uWash; // uPart: absent, overworked ; uGS: how much finer the guide is than the 440 rows this was tuned on
 void main(){vec2 a=vec2(uView.x,1.),q=(uv*2.-1.)*a,w=q-uAnchor,px=gl_FragCoord.xy; o=vec4(0);
  vec2 wob=vec2(vn(w*7.+uSeed*1.7),vn(w*7.+31.+uSeed*1.7))-.5, slow=vec2(vn(w*2.3+4.),vn(w*2.3+17.))-.5;
  float lk=uLook; ivec2 gz=textureSize(uG,0),g0=ivec2(uv*vec2(gz)); vec4 ga=texelFetch(uG,g0,0); for(int i=0;i<16&&ga.a<.5;i++){float t=float(i)*.785;ga=texelFetch(uG,clamp(g0+ivec2(vec2(cos(t),sin(t))*(i<8?2.:5.)*uGS),ivec2(0),gz-1),0);} int gc=int(ga.g*255.+.5)&15; // just outside the edge belongs to whoever is nearest
@@ -162,7 +162,14 @@ void main(){vec2 a=vec2(uView.x,1.),q=(uv*2.-1.)*a,w=q-uAnchor,px=gl_FragCoord.x
  float all=(1.-un)*(1.-smoothstep(-.02,.02,pt.x*1.1-.04-(vn(w*vec2(6.,9.)+3.)*.55+br*.45)));
  float edge=smoothstep(.42,.58,cov+(br-.5)*.35+(gr-.5)*.25); float sk=step(max(m.g,m.b),m.r),cl=step(m.r,m.g)*step(m.b,m.g),hr=1.-max(sk,cl); vec4 kk=bsp(uK,u); int ki=0; {float b=m.g-kk.x-kk.y-kk.z;if(kk.x>b){ki=3;b=kk.x;}if(kk.y>b){ki=6;b=kk.y;}if(kk.z>b)ki=9;} vec3 uCloth[3]=vec3[3](uGarm[ki],uGarm[ki+1],uGarm[ki+2]); // which garment
  float gone=pi<10?uGone[pi]:0.; gone=smoothstep(-.02,.02,gone*1.1-.04-(vn(w*vec2(6.,9.)+3.)*.55+br*.45));
- o=over(o,sk>.5?mix(uFlesh[2],uFlesh[1],.6):cl>.5?uCloth[1]:uHair,edge*uTone*(1.-gone)); // before the paint: the same outline with one flat tone laid in
+ vec3 fl=sk>.5?mix(uFlesh[2],uFlesh[1],.6):cl>.5?uCloth[1]:uHair; // before the paint: the same outline with one tone laid in
+ if(uTone>.5&&dot(uWash,vec4(1.))>0.){ // laid in as a wash and not flat: darker away from the light and towards the floor, uneven the way water leaves it, the paper's grain in it
+  float wb=vn(w*vec2(1.25,.62)+3.)*.62+vn(w*vec2(2.9,1.3)+9.)*.38,wsd=1.-smoothstep(.14,.58,tone+(wb-.5)*.30),wlo=1.-smoothstep(.02,.30,kk.a/max(cov,.25)*2.+(wb-.5)*.08),
+   wrm=1.-smoothstep(.50,.92,dot(texture(uSoft,u).rgb,vec3(1.))+(wb-.5)*.3),lm=dot(fl,vec3(.30,.59,.11)),pale=smoothstep(.50,.85,lm);
+  vec3 dkc=sk>.5?mix(uFlesh[1],uFlesh[0],.55):mix(cl>.5?uCloth[0]:uHair*vec3(.60,.61,.66),fl*vec3(.83,.85,.90),pale);
+  fl=mix(fl,dkc,min(1.,(uWash.x*wsd*(sk>.5?(gc==1?.42:.6):1.)*(1.-.35*pale)+uWash.z*wlo+uWash.w*wrm)*2.1));
+  fl*=1.+uWash.y*(1.+.7*(1.-lm))*mix(.4,1.,wsd)*((wb-.5)*2.+(gr-.5)*.16);}
+ o=over(o,fl,edge*uTone*(1.-gone));
  if(lk<.5){ // three flat tones of flesh, two of cloth, one of hair
   float fh=gc==1?1.:0.,li=smoothstep(.0,.03,tone-.52+.13*fh+n),dk=smoothstep(.0,.03,.24-.14*fh-tone+n*(1.-.5*fh)); dk=max(dk,uMem*smoothstep(.42,.60,br*.5+vn(w*8.)*.5)*.8);
   o=over(o,uFlesh[1],edge*all*(1.-cl)*(1.-hr)); o=over(o,mix(uFlesh[0],uFlesh[1],.4*fh),edge*sk*dk*smoothstep(.12,.30,gr+br*.4)*all);
@@ -417,17 +424,21 @@ function buildHand(G,g,S,si,w,hd,pn){const sg=si?-1:1,sd=mul(cross(hd,pn),-sg),[
   addPrim(G,SKIN,p(.010,0,0),p(.076,-.001,0),.0215,.0365,.012,pn,{s:2.5,region:R_PALM});
   addPrim(G,SKIN,p(.020,.013,.007),p(.056,.024,.008),.0145,.0125,.014,pn,{region:R_PALM});
   addPrim(G,SKIN,p(.018,-.014,.006),p(.064,-.025,.005),.0125,.0110,.012,pn,{region:R_PALM});
-  [[.087,.0255,.105,.040,.024,.019,1],[.091,.0075,.02,.044,.028,.020,1.02],[.086,-.0105,-.06,.041,.026,.020,.98],[.077,-.0265,-.16,.032,.019,.017,.87]].forEach(([x,y,sp,l1,l2,l3,q],i)=>{
+  const FJ=[];[[.087,.0255,.105,.040,.024,.019,1],[.091,.0075,.02,.044,.028,.020,1.02],[.086,-.0105,-.06,.041,.026,.020,.98],[.077,-.0265,-.16,.032,.019,.017,.87]].forEach(([x,y,sp,l1,l2,l3,q],i)=>{
     const c=clamp(C[i],-.14,1.05),d0=nrm(add(hd,sd,sp*(.45+1.5*spr+low*.3+Math.max(0,.2-c)*.6)*(1-.7*clamp(c,0,1))+lat)); let m=c*1.05-.05,pi=c*1.45+.06,di=c*.85+.04;
     if(low>.01){const fl=clamp(Math.atan2(d0[1],-pn[1]),-1.3,.5);m=lerp(m,fl,low);pi=lerp(pi,.05,low);di=lerp(di,.02,low);}
     const a=p(x,y,-.003),b=add(a,toward(d0,pn,m),l1),e=add(b,toward(d0,pn,m+pi),l2),f=add(e,toward(d0,pn,m+pi+di),l3),nn=t=>toward(pn,d0,-t);
     addPrim(G,SKIN,a,b,.0108*q,.0086*q,.0065,nn(m),{region:R_FINGER});
     addPrim(G,SKIN,b,e,.0089*q,.0075*q,.004,nn(m+pi),{region:R_FINGER});
-    addPrim(G,SKIN,e,f,.0077*q,.0062*q,.004,nn(m+pi+di),{region:R_TIP});});
+    addPrim(G,SKIN,e,f,.0077*q,.0062*q,.004,nn(m+pi+di),{region:R_TIP});FJ.push({a,b,e,f,c});});
   // thumb: swings out from the wrist, opposes a little
   const o=clamp(th,-.1,.9),d1=nrm(at([0,0,0],hd,sd,pn,.70,.66-.25*o,.22+.5*o*(1-low))),d2=nrm(at([0,0,0],hd,sd,pn,.88,.44-.45*o,(.12+.45*o)*(1-low))),d3=nrm(at([0,0,0],hd,sd,pn,.95,.22-.55*o,(.12+.55*o)*(1-low)));
   const t0=p(.022,.019,.005),t1=add(t0,d1,.040),t2=add(t1,d2,.031),t3=add(t2,d3,.024),tn=nrm(add(mul(sd,-.75),pn,.65));
-  addPrim(G,SKIN,t0,t1,.0125,.0105,.010,tn,{region:R_FINGER});addPrim(G,SKIN,t1,t2,.0104,.0090,.004,tn,{region:R_FINGER});addPrim(G,SKIN,t2,t3,.0094,.0070,.004,tn,{region:R_TIP});}
+  addPrim(G,SKIN,t0,t1,.0125,.0105,.010,tn,{region:R_FINGER});addPrim(G,SKIN,t1,t2,.0104,.0090,.004,tn,{region:R_FINGER});addPrim(G,SKIN,t2,t3,.0094,.0070,.004,tn,{region:R_TIP});
+  // a hand half closed is not a ring to look through: flesh fills the hollow inside folded fingers, and the gap between the thumb and the first finger when they meet. Always these two shapes, next to nothing when the hand is open
+  const mid=(...v)=>mul(v.reduce((s,x)=>add(s,x,1)),1/v.length),sm=(a,b,x)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u);},hol=j=>{const J=FJ[j];return{p:mid(J.a,J.b,J.e,J.f),r:Math.max(.0012,(Math.min(len(sub(J.e,J.a)),len(sub(J.f,J.b)))*.5-.004)*sm(.5,.82,J.c))};};
+  const hA=hol(FJ[0].c>FJ[1].c?0:1),hB=hol(FJ[2].c>FJ[3].c?2:3);addPrim(G,SKIN,hA.p,hB.p,hA.r,hB.r,.006,pn,{region:R_PALM});
+  const J0=FJ[0],near=Math.min(len(sub(t3,J0.f)),len(sub(t3,J0.e)),len(sub(t3,FJ[1].f))),wp=mid(t1,t2,J0.b,J0.e);addPrim(G,SKIN,wp,add(wp,pn,.002),Math.max(.0012,Math.min(.021,len(sub(t2,J0.e))*.5-.002)*(1-sm(.045,.090,near))),.0012,.006,pn,{region:R_PALM});}
 function buildFoot(G,sg,n,c,he,to,cFr){const fd=nrm(sub(to,he)),q=len(sub(to,he))/.2,fU=twist(STEP+(sg>0?0:1),fd),med=mul(cross(fU,fd),-sg);
   // rising onto the ball of the foot, the toes stay down
   const rise=sstep(.05,.11,he[1])*sstep(.075,.03,to[1])*(1-sstep(.80,.95,Math.abs(fd[1])))*sstep(.0,.3,fU[1]),drop=Math.max(0,at(he,fd,med,fU,.145*q,0,.016)[1]-.016)*rise,td=nrm(mix3(fd,nrm([fd[0],Math.min(0,fd[1])*.05,fd[2]]),rise)),tU=off(mix3(fU,[0,1,0],rise),td);
@@ -683,11 +694,12 @@ function hands(o,S0,fill){for(const G of[3,5]){if(o.ab[G]>.9)continue;const S={.
   if(fill){const q=[add(w,hx,-.012),mix3(w,k,.55),add(k,hx,.012)].map(pj);if(seen(q[1],.05)){const t=T.px[Math.max(0,look(q[1][0],q[1][1]))]/255,wd=lerp(.017,.040,Math.abs(palm))*zs;mark(q.map(p=>[p[0],p[1],1]),{k:1,w:wd,c:fill.pick(clamp(t||.5,0,1),1),a:.97,seed:G,flat:1});mark(q.map((p,j)=>[p[0]-wd*.3,p[1]+wd*.3,1]),{k:1,w:wd*.45,c:fill.pick(clamp((t||.5)+.25,0,1),0),a:.9,seed:G+3,flat:1});}}
   // each finger is one stroke that goes round its tip; the shaded side is pressed
   for(let i=0;i<5;i++){const a=g+3+i*3,J4=[pA_(a),pA_(a+1),pA_(a+2),pB_(a+2)],rr=[uA[a*4+3],uA[a*4+7],uA[a*4+11],uD[a*4+11]];if(jh(i+G,3)<o.ab[G])continue;
+    const folded=!fill&&i<4&&dot(nrm(sub(J4[1],J4[0])),nrm(sub(J4[3],J4[2])))<-.38;if(folded&&(i===1||i===2))continue;
     if(fill){const q=J4.map(pj);if(!seen(q[2],.05))continue;const t=T.px[Math.max(0,look(q[2][0],q[2][1]))]/255;const c=fill.pick(clamp(t||.5,0,1),i);mark([...q.map((p,j)=>[p[0],p[1],1-j*.05])],{k:1,w:rr[1]*zs*1.15,c,a:.96,seed:i*3+G,taper:0});continue;}
     for(let rr_=0;rr_<1+(o.ow[G]>.25?1:0)+(o.ow[G]>.6?1:0);rr_++){const s2=off2(J4[1],J4[3],1,1),side=(s2[0]*.62-s2[1]*.70)>0?1:-1,q=J4.map(pj),L=[],R=[];for(let j=0;j<4;j++){const a_=J4[Math.max(0,j-1)],b_=J4[Math.min(3,j+1)],e=off2(a_,b_,rr[j]*1.05,side);L.push([q[j][0]+e[0],q[j][1]+e[1],q[j][2]]);R.push([q[j][0]-e[0],q[j][1]-e[1],q[j][2]]);}
     const tp=q[3],pv=q[2],l=Math.hypot(tp[0]-pv[0],tp[1]-pv[1])||1,tip=[tp[0]+(tp[0]-pv[0])/l*rr[3]*zs*1.1,tp[1]+(tp[1]-pv[1])/l*rr[3]*zs*1.1,tp[2]];
     const amp=1.1*U*(1+o.ow[G]*4),sx=(jh(o.seed+rr_*9,i+G)-.5)*amp,sy=(jh(o.seed+rr_*9,i+G+20)-.5)*amp,go=(P,p0)=>{let r=[];const e=()=>{if(r.length>1)mark(r,{k:S.k,w:S.w*U*.62,c:S.c,a:S.a,seed:i+G*7});r=[];};P.forEach((v,j)=>{if(!seen(v,.03)){e();return;}r.push([v[0]+sx,v[1]+sy,p0*(1-.10*j)]);});e();};
-    go([...L,tip,R[3]],.85);if(jh(i,G+Math.floor(o.seed/5))>.35)go([R[2],R[1],R[0]],.42);}}}}
+    go([...L,tip,R[3]],folded?.6:.85);if(!folded&&jh(i,G+Math.floor(o.seed/5))>.35)go([R[2],R[1],R[0]],.42);}}}}
 function features(o,S,W){const h=(x,y,z)=>at(head.P,head.L,head.U,head.F,x,y,z),F=head.F,v=nrm(sub(EYE(),head.P)),fc=dot(F,v),sL=dot(head.L,v)>0?1:-1;const big=(o.who.girth[0]-1)*.2,E=(id,w)=>({...S,id,w:S.w*w,on:1,g:id<60?1:id<70?0:id<90?(id&1?7:6):id>=140?(id===142?2:4):0,tol:.035+(id>=60?big:0)});if(o.ab[1]<.95){
   const near=.25/((cam.z-head.P[2])*cam.tan)*T.h/2>190,fa={...FACE,...o.who.face},P=a=>h(a[0],a[1],a[2]),fr=o.who.fringe?.[0]<1;
   const nM=nrm(add(F,head.L,sL*.8)),soft=k=>o.who.hair.map((v,i)=>Math.min(1,v*(k[i]??k)));
@@ -760,6 +772,8 @@ function lineOnly(o,f){const wl=o.who.line*(.6+.4*o.small)*(f.weight??1),S={k:0,
 
 
 // ---------- the stage ----------
+// the walked figure's wash: how much darker away from the light, how uneven, how much darker towards the floor, how much pigment at the edge (the last two are off: they muddied bare feet and outlined nothing). It is laid only where the stage asks for it: setStage({wash:true}), or four numbers of its own; without it the tone is flat
+const WASH=[.13,.11,0,0];
 let stage={},stageKey='';const setStage=s=>{stage=s||{};stageKey='';};
 // what a stage manager would rule, in pencil, and carry past the corners; and pieces of pink tape
 function ruleStage(view){const g=stage.ground??GROUNDS.plain,a=Array.isArray(g)?g:[g,g],key=JSON.stringify([stage,cam]);D.field=a.map(hex);D.split=0;if(key===stageKey)return;stageKey=key;wipeClean(T.gnd);nv=0;batches=[];
@@ -805,7 +819,7 @@ function soften(){let src=T.m;if(T.sh){use(D.blur,{uT0:T.m,uD:[0,0]});draw(T.sh)
 function put_(S,h,seed,f,cad){const set=S.set??T.line,save={...cam};Object.assign(cam,h.cam);recall(h);swap(set);const d=doubts(f),lk=Math.max(0,LOOKS.indexOf(f.look??'drawn')),view=[cam.aspect,cam.shift,0,0],o=info(h,seed,f,d);nv=0;batches=[];count=0;stats.redrawn++;
   if(f.style==='line'){ // contour only
     lineOnly(o,f);const r=S.rib;gl.bindBuffer(gl.ARRAY_BUFFER,r.b);gl.bufferSubData(gl.ARRAY_BUFFER,0,D.buf.subarray(0,Math.min(nv,r.cap)*12));r.batches=batches;S.marks=count;nv=0;batches=[];S.held=h;Object.assign(cam,save);return;}
-  const who=h.who,oil=lk===1,u={uG:set.g,uM:set.m,uK:set.k,uSoft:T.s1,uView:view,uLook:lk,uSeed:seed,uAnchor:o.an,uUnit:T.h/900,uPart:Float32Array.from({length:20},(_,i)=>i%2?d.ow[i>>1]:Math.max(d.ab[i>>1],1-(f.paint??1))),uFlesh:who.flesh.flat(),uGarm:[who.cloth,who.shirt??who.cloth,who.over??who.cloth,who.shoe??who.cloth].flat(2),uHair:who.hair,uTone:(f.paint??1)<1?1:0,uGone:d.ab,uPaper:D.field?.[0]??[.5,.5,.5],uSmall:o.small,uGS:GS};
+  const who=h.who,oil=lk===1,u={uG:set.g,uM:set.m,uK:set.k,uSoft:T.s1,uView:view,uLook:lk,uSeed:seed,uAnchor:o.an,uUnit:T.h/900,uPart:Float32Array.from({length:20},(_,i)=>i%2?d.ow[i>>1]:Math.max(d.ab[i>>1],1-(f.paint??1))),uFlesh:who.flesh.flat(),uGarm:[who.cloth,who.shirt??who.cloth,who.over??who.cloth,who.shoe??who.cloth].flat(2),uHair:who.hair,uTone:(f.paint??1)<1?1:0,uGone:d.ab,uPaper:D.field?.[0]??[.5,.5,.5],uWash:Array.isArray(stage.wash)?stage.wash:stage.wash?WASH:[0,0,0,0],uSmall:o.small,uGS:GS};
   bones(h.q,h.cam,FA);wipeClean(S.f1);
   // an earlier try stays as its outline, under this one: seen where the part has moved on, and through what is left unpainted
   const mo=Math.max(...d.ow),old=S.old??=[];if(jumped(S,h))old.length=0;if(mo>.12)for(const[k,n]of[[1,.12],[3,.5]])if(old[k]&&mo>n){const near=new Float32Array(10);for(let i=0;i<NF;i++)near[BPART[i]]=Math.max(near[BPART[i]],Math.hypot(FA[i*4+2]-old[k].b[i*4+2],FA[i*4+3]-old[k].b[i*4+3]));const st={k:0,w:1.7*who.line*o.nib*(.55+.45*o.small),c:o.ink,a:.9,base:.40,lift:.34,wob:1.2,only:g=>d.ow[g]>n&&((f.memory??0)>.12||near[g]<.13)};contour({...o,...old[k],seed:seed+40+k,ab:d.ab,ow:new Float32Array(10),style:st});}
@@ -821,18 +835,20 @@ function put_(S,h,seed,f,cad){const set=S.set??T.line,save={...cam};Object.assig
     use(D.wipe,{uT0:S.f0,uView:view,uWipe:[cx,cy,Math.cos(a),Math.sin(a)],uWipeB:[R*2.5*k,R*1.15*k,w.l,w.i*3+1]});draw(S.f1);[S.f0,S.f1]=[S.f1,S.f0];}
   S.drawn=true;S.held=h;Object.assign(cam,save);}
 // time is the caller's; the same time and pose always give the same picture
+// wait: a caller with several renderers says so to the one whose turn it is not. What this one had asked of the card is then taken up at the next call, and a drawing that would be made at once (sync) is made at the next call. A first drawing, and the one after a cut or a long gap (jump), are never put off, nor is anything that stands before them
+// soon (beside sync): the drawing is of this very time, as sync makes it, but it is read back like the others and shown a call or two later, so the call does not wait for the card. The drawing before it stands until then
 function render(fr){if(lost||gl.isContextLost())return stats;if(!D)init();size();if(fr.camera)Object.assign(cam,fr.camera);const view=[cam.aspect,cam.shift,0,0],t=fr.time??0,cad=fr.cadence??12.5,list=fr.figures??[],out=fr.framebuffer??null;stats.redrawn=0;stats.marks=0;ms.sit=ms.read=ms.trace=ms.put=0;
   ruleStage(view);const dim=stage.dim??1;
   const seenIds=new Set(),N=list.length;list.forEach((f,fi)=>{const id=f.id??fi;seenIds.add(id);let S=figs.get(id);const line=f.style==='line';if(S&&S.line!==line){drop(S);S=null;}
     if(!S){S={line,key:'',held:null,pb:null,still:0,prev:null,pt:t,roll:null};if(line)S.rib=ribbon(9000);else{S.set=guideSet();S.f0=target_(T.w,T.h);S.f1=target_(T.w,T.h);S.n0=target_(T.w,T.h);}figs.set(id,S);}
     if(S.take!==f.take)S.roll=null;const p=S.pose=f.pose.roll?f.pose:live(f.pose,S,t),q=p.q;let mv=0;if(S.prev&&S.prev.length===q.length&&t>S.pt){for(let i=0;i<q.length;i++)mv=Math.max(mv,Math.abs(q[i]-S.prev[i]));S.still=mv/(t-S.pt)<.05?S.still+t-S.pt:0;}if(!S.prev||t!==S.pt){S.prev=q.slice();S.pt=t;}
-    if(S.pending){const s=S.pending.fence?gl.clientWaitSync(S.pending.fence,0,0):gl.WAIT_FAILED;if(s===gl.WAIT_FAILED){if(S.pending.fence)gl.deleteSync(S.pending.fence);S.pending=null;S.key='';}else if(s===gl.ALREADY_SIGNALED||s===gl.CONDITION_SATISFIED){const set=S.set??T.line,r=S.pending.h.rect,t0=now();set.r=r;gl.bindBuffer(gl.PIXEL_PACK_BUFFER,S.pb);gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,0,set.px,0,r[2]*r[3]*4);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);ms.read+=now()-t0;gl.deleteSync(S.pending.fence);const w=S.pending;S.pending=null;put(S,w.h,w.seed,w.f,cad);}}
     const still=S.still>.4&&!fr.sync,beat=still?Math.floor(t/2):Math.floor(t*cad+(line?fi/Math.max(1,N):0)+1e-3),jump=!S.held||S.take!==f.take||Math.abs((S.at??t)-t)>(still?2.6:.35),key=(still?'r':'')+beat+'|'+[f.look,f.memory?.toFixed(2),f.paint?.toFixed(2),f.take,f.style].join()+JSON.stringify([f.doubt??0,f.outfit??0,f.nib??1])+(fr.sync?t:'')+T.w+(jump?t:'');
+    if(S.pending&&!(fr.wait&&!jump)){const s=S.pending.fence?gl.clientWaitSync(S.pending.fence,0,0):gl.WAIT_FAILED;if(s===gl.WAIT_FAILED){if(S.pending.fence)gl.deleteSync(S.pending.fence);S.pending=null;S.key='';}else if(s===gl.ALREADY_SIGNALED||s===gl.CONDITION_SATISFIED){const set=S.set??T.line,r=S.pending.h.rect,t0=now();set.r=r;gl.bindBuffer(gl.PIXEL_PACK_BUFFER,S.pb);gl.getBufferSubData(gl.PIXEL_PACK_BUFFER,0,set.px,0,r[2]*r[3]*4);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);ms.read+=now()-t0;gl.deleteSync(S.pending.fence);const w=S.pending;S.pending=null;put(S,w.h,w.seed,w.f,cad);}}
     // legs that pass each other: one drawing cannot be carried from crossed to apart, so they get a new one sooner
     const gap=q[J.lAnkle*3]-q[J.rAnkle*3],passing=!line&&!fr.stepped&&S.gap!=null&&Math.abs(gap-S.gap)>.05&&Math.min(Math.abs(gap),Math.abs(S.gap),gap*S.gap<0?0:9)<.26&&t-S.at>.03;
     const cameraMoved=S.held&&!same(S.held.cam,{...cam});
-    if((key!==S.key||passing||cameraMoved&&f.style!=='line'&&Math.abs(S.held.cam.tan-cam.tan)>1e-4)&&!(f.hold&&S.held)&&!S.pending){const sb=still||!fr.marks?beat:Math.floor(t*fr.marks+1e-3),seed=(sb%997+997)%997;if(jump||S.take!==f.take)S.drawn=false;S.key=key;S.take=f.take;S.at=t;S.gap=gap;const set=S.set??T.line,h=sit(p,clothed(f),set,wearing(f),fr.sync||jump?null:S);
-      if(fr.sync||jump||opts.sync){readNow(set,h.rect);put(S,h,seed,f,cad);}else{S.pb??=gl.createBuffer();gl.bindBuffer(gl.PIXEL_PACK_BUFFER,S.pb);gl.bufferData(gl.PIXEL_PACK_BUFFER,h.rect[2]*h.rect[3]*4,gl.STREAM_READ);/* a new store for every reading, the size of what is read. Chrome keeps a copy of a buffer that is read back, and when the same store is written a second time it throws that copy away and says so on the console ("READ-usage buffer was written, then fenced, but written again"), once for every drawing, until it stops reporting anything for the context. Measured on the M2: no warnings this way, and the reading back 0.85 ms against 1.0 to 1.3 */gl.readPixels(h.rect[0],h.rect[1],h.rect[2],h.rect[3],gl.RGBA,gl.UNSIGNED_BYTE,0);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);S.pending={fence:gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0),h,seed,f};gl.flush();}}
+    if((key!==S.key||passing||cameraMoved&&f.style!=='line'&&Math.abs(S.held.cam.tan-cam.tan)>1e-4)&&!(f.hold&&S.held)&&!S.pending&&!(fr.wait&&!jump&&(fr.sync&&!fr.soon||opts.sync))){const sb=still||!fr.marks?beat:Math.floor(t*fr.marks+1e-3),seed=(sb%997+997)%997;if(jump||S.take!==f.take)S.drawn=false;S.key=key;S.take=f.take;S.at=t;S.gap=gap;const set=S.set??T.line,h=sit(p,clothed(f),set,wearing(f),fr.sync||jump?null:S);
+      if(fr.sync&&!fr.soon||jump||opts.sync){readNow(set,h.rect);put(S,h,seed,f,cad);}else{S.pb??=gl.createBuffer();gl.bindBuffer(gl.PIXEL_PACK_BUFFER,S.pb);gl.bufferData(gl.PIXEL_PACK_BUFFER,h.rect[2]*h.rect[3]*4,gl.STREAM_READ);/* a new store for every reading, the size of what is read. Chrome keeps a copy of a buffer that is read back, and when the same store is written a second time it throws that copy away and says so on the console ("READ-usage buffer was written, then fenced, but written again"), once for every drawing, until it stops reporting anything for the context. Measured on the M2: no warnings this way, and the reading back 0.85 ms against 1.0 to 1.3 */gl.readPixels(h.rect[0],h.rect[1],h.rect[2],h.rect[3],gl.RGBA,gl.UNSIGNED_BYTE,0);gl.bindBuffer(gl.PIXEL_PACK_BUFFER,null);S.pending={fence:gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0),h,seed,f};gl.flush();}}
     stats.marks+=S.marks??0;});
   for(const[id,S]of figs)if(!seenIds.has(id)){drop(S);figs.delete(id);}
   // put it together: the ground, then everyone from the back

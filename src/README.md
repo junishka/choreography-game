@@ -14,9 +14,9 @@
     R.setStage({ ground: '#6f5140', lines: ['floor', 'centre', 'wings'], tape: [{ x: 0, z: .2, turn: 8 }], dim: 1 });
     R.render({ time, camera, figures: [{ id: 'berit', pose: clip.sample(time), person: 'berit', look: 'drawn', memory: 0 }] });
 
-Call `render` every frame with your own time. Marks are renewed `cadence` times a second (12.5), and the drawing in between is carried by the bones, so movement stays smooth. At a walk the feet cross faster than that: pass `cadence: 25, marks: 12.5` to take the pose twice as often without the line trembling twice as often. Add `stepped: true` to hold each drawing still instead. A body that has not moved for .4 s is redrawn every two seconds. `sync: true` gives a finished still and is slow. The return value counts marks, figures and redraws.
+Call `render` every frame with your own time. Marks are renewed `cadence` times a second (12.5), and the drawing in between is carried by the bones, so movement stays smooth. At a walk the feet cross faster than that: pass `cadence: 25, marks: 12.5` to take the pose twice as often without the line trembling twice as often. Add `stepped: true` to hold each drawing still instead. A body that has not moved for .4 s is redrawn every two seconds. `sync: true` gives a finished still and is slow. `wait: true` puts off to the next call whatever this call would have finished or made at once, for a page that has several renderers and does not want two new drawings in one frame; a first drawing, and the one after a cut or a long gap, are made all the same. `soon: true` beside `sync: true` gives the same drawing without waiting for the card: it is shown a call or two later, and the one before it stands until then. The return value counts marks, figures and redraws.
 
-`setStage`: `ground` is one colour, or two that meet at an edge; `lines` any of floor, centre, wings; `tape`; `board` (the border colour); `shadow: false`; `dim` 0 to 1; `transparent: true`.
+`setStage`: `ground` is one colour, or two that meet at an edge; `lines` any of floor, centre, wings; `tape`; `board` (the border colour); `shadow: false`; `dim` 0 to 1; `transparent: true`; `wash: true` (see The wash, below).
 
 ### A figure
 
@@ -82,6 +82,23 @@ What tells one person from another is in `PEOPLE`:
 - `tunic`: `[how deep the V of the neck is, where the hem lies]`, for a top with a colour of its own (`shirt` in `CAST`) that has no collar and is worn outside the trousers. The hem is measured along the thigh, so it stays put when she sits. `open`: `[half the width, the depth]` of the coat's opening at the throat, where the tunic and the skin show.
 
 `design/faces/` has the pictures from before and after, and what was judged from them.
+
+### The wash
+
+Not on in the game yet: the developer is choosing from pictures (`design/faces/wash/`). `setStage({ wash: true })` turns it on, or `wash: [shade, uneven, floor, edge]` with four strengths of your own; without it the walked figure's tone is flat as before, and drawn for drawn the same.
+
+With it the walked figure's one tone is laid as a wash (`WASH` in `figure.js`):
+
+- a little darker on the side turned from the light, with that person's own darker tone, and less on skin, on a face least of all, and on anything pale (white hair, the rehearsal clothes), which only cool slightly;
+- uneven the way a broad wet brush leaves it: one or two slow changes down the length of a garment, which stay put on the figure, and a trace of the paper's grain. Less of it on the lit side.
+
+Two more strengths exist and are at nothing: darker towards the floor (the guide keeps each point's height above the floor for it, in a channel that was spare) and pigment at the edge. A first, heavier wash had all four and small blotches; in the pictures it made cloth look like felt, faces bruised, bare feet muddy and white clothes dirty, so it was cut back to this.
+
+Nothing in it changes from frame to frame except with the pose. The dancing paint is untouched. Played side by side with the flat tone in the game it costs no frames.
+
+### Hands
+
+A hand is a palm, four fingers of three joints and a thumb, closed by `pose.fingers`. Two more shapes fill what would otherwise be holes to look through: the hollow inside folded fingers, and the gap between the thumb and the first finger when they meet. Both are next to nothing in an open hand. The pen goes round each finger and its tip. Of fingers folded right in, only the outer two get a line (the first and the little finger, which are the outline of the fist), and a lighter one; before, all the folded fingers of a half-closed hand were gone round, and came out as nested hooks.
 
 ## Added in this round
 
