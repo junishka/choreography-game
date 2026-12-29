@@ -43,7 +43,7 @@ Pell was the stage manager then, and you haven't seen her for twenty years. # ai
     Berit: Does anything hurt?
     Pell: Only the lighting.
     HANDS: She still bites her nails. Right hand only.
-    You don't grab her, so she gets up.
+    She was waiting to see if you would grab. You don't, so she gets up.
 * [Stand at the whiteboard, and talk her up. # voice: SPINE # at: whiteboard # do: stand]
     ~ heed_spine++
     Berit: This lady is going to get up, and I am going to stand here and be in favour of it.
@@ -75,7 +75,9 @@ Berit: It gets me to work.
 
 Pell: They're knocking the Weighhouse down. Our theatre is standing where the flood barrier goes.
 
-Pell: I've got it for six weeks first. I want to put Inward back on.
+Berit: You came to tell me that?
+
+Pell: I came because I've got it for six weeks first. I want to put Inward back on.
 
 The hoist rolls a hand's width by itself and stops. # beat
 
@@ -252,7 +254,7 @@ Ambrose: I told her I'd forgotten it.
 
 Berit: It was seven people putting out pattens. You make pattens.
 
-Ambrose: I make them because I've got a lease.
+Ambrose: My daughter thinks I make shoes because of what happened to us on that stage. I make them because I've got a lease.
 
 Berit: So you've forgotten it.
 
@@ -569,7 +571,9 @@ For twenty years he has thought it was his fault. You have always said it was yo
     Ambrose: They were as near to you as that wall.
     HANDS: Change the subject.
 
-- Ambrose: How did I use to get up from this, in the dance? # aim: Help Ambrose stand up.
+- Ambrose: Well. I've asked you now.
+
+Ambrose: How did I use to get up from this, in the dance? # aim: Help Ambrose stand up.
 
 Berit: You didn't. You rolled away, and the next dancer jumped over you.
 
@@ -589,7 +593,9 @@ Back in the shop, Ambrose stands looking at his bench. # scene: tull-shop # ligh
 
 Ambrose: So that's where the last four counts went. I'd put a bench there instead.
 
-Berit: Somebody has to say how it goes on the stage. It used to be Odile.
+Ambrose: You find a part, and then what?
+
+Berit: Then somebody has to say how it goes on the stage. It used to be Odile.
 
 Ambrose: Well, she's not here. You are.
 
@@ -602,6 +608,8 @@ Ambrose: I can do it. I'm only telling you what it takes. # try: laying-out
     ~ heed_spine++
     Berit: We do it as it was. I'll stand next to you till you don't want me.
     Ambrose: I complained when Odile made it, and I was forty. It'll hurt.
+    Berit: Yes. Some days.
+    Ambrose: No, I'm agreeing with you.
 * [Leave it empty. The pairs are already set, and nobody is seen to set them. # decision # voice: BREATH # at: stove # do: sit]
     ~ laying_out = "leave"
     ~ heed_breath++

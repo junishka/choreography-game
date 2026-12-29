@@ -1,4 +1,4 @@
-A whole path through chapter one, from the training room to the end, as the text goes. Words of story read: 2032. By place: training-room 390, tram-nine 144, patten-row 46, tull-shop 604, tide-steps 376, weighhouse-lobby 33, weighhouse-stage 439.
+A whole path through chapter one, from the training room to the end, as the text goes. Words of story read: 2084. By place: training-room 406, tram-nine 144, patten-row 46, tull-shop 635, tide-steps 381, weighhouse-lobby 33, weighhouse-stage 439.
 
 ==== training-room ====
 You teach hospital porters to lift people. They go off for their break, and one of them is still on the floor.
@@ -20,14 +20,15 @@ Pell was the stage manager then, and you haven't seen her for twenty years.
 Berit: Does anything hurt?
 Pell: Only the lighting.
 HANDS: She still bites her nails. Right hand only.
-You don't grab her, so she gets up.
+She was waiting to see if you would grab. You don't, so she gets up.
 Pell: You were always good at where the weight was.
 [AIM: Find out what Pell wants.]
 Pell: How's the knee?
 Your knee has a view on most things. It has nothing to say to Pell.
 Berit: It gets me to work.
 Pell: They're knocking the Weighhouse down. Our theatre is standing where the flood barrier goes.
-Pell: I've got it for six weeks first. I want to put Inward back on.
+Berit: You came to tell me that?
+Pell: I came because I've got it for six weeks first. I want to put Inward back on.
 The hoist rolls a hand's width by itself and stops.
 KNEE: No.
 Berit: There isn't an Inward. Nobody wrote it down.
@@ -39,7 +40,7 @@ Berit: Eight people.
 BREATH: and out it comes, we've been holding that in
 Pell: Eight. Yes. I wondered which of us would say it.
 [AIM: Ask Pell two things before you answer her.]
-        (164 words)
+        (180 words)
   >>> Why me?
       Is Odile alive?
       What did the others say?
@@ -136,10 +137,10 @@ Ambrose: Twenty years later, and Pell's still telling us when to walk on.
 Berit: She says you had the first part. Laying Out.
 Ambrose: I told her I'd forgotten it.
 Berit: It was seven people putting out pattens. You make pattens.
-Ambrose: I make them because I've got a lease.
+Ambrose: My daughter thinks I make shoes because of what happened to us on that stage. I make them because I've got a lease.
 Berit: So you've forgotten it.
 Ambrose: I closed the shop last week and tried it.
-        (84 words)
+        (99 words)
   >>> Ask him to show you.
 
 (Ask him to show you.)
@@ -294,10 +295,11 @@ Your knee says nothing.
 Berit: I don't know what it was.
 Ambrose: All this time I thought, well, at least she knows.
 Berit: I thought one of you would.
+Ambrose: Well. I've asked you now.
 Ambrose: How did I use to get up from this, in the dance?
 [AIM: Help Ambrose stand up.]
 Berit: You didn't. You rolled away, and the next dancer jumped over you.
-        (40 words)
+        (45 words)
   >>> Take him wrist to wrist, and lean back.
 
 (Take him wrist to wrist, and lean back.)
@@ -308,11 +310,12 @@ KNEE: Got him.
 Back in the shop, Ambrose stands looking at his bench.
 [AIM: Decide how Laying Out will be done on the stage.]
 Ambrose: So that's where the last four counts went. I'd put a bench there instead.
-Berit: Somebody has to say how it goes on the stage. It used to be Odile.
+Ambrose: You find a part, and then what?
+Berit: Then somebody has to say how it goes on the stage. It used to be Odile.
 Ambrose: Well, she's not here. You are.
 Ambrose: I had the first pair and the eighth. So I'm down on the floor twice.
 Ambrose: I can do it. I'm only telling you what it takes.
-        (85 words)
+        (93 words)
   >>> Restore it. He goes down to the floor in the last four counts, as it was made.
       Leave it empty. The pairs are already set, and nobody is seen to set them.
       Remake it. The pairs go from hand to hand, at the height of the bench.
@@ -320,6 +323,8 @@ Ambrose: I can do it. I'm only telling you what it takes.
 (Restore it. He goes down to the floor in the last four counts, as it was made.)
 Berit: We do it as it was. I'll stand next to you till you don't want me.
 Ambrose: I complained when Odile made it, and I was forty. It'll hurt.
+Berit: Yes. Some days.
+Ambrose: No, I'm agreeing with you.
 Berit: Come to the Weighhouse on Monday, and we'll try it.
 Ambrose: Then take these pattens home. Size thirty-eight.
 
@@ -332,7 +337,7 @@ You walk home through the flood, and your feet stay dry.
 The city used to weigh its goods here, and it still says GOODS INWARD over the street door.
 [AIM: Go through the lobby to the stage door, behind the red curtain.]
 Odile got her title from that. She let the critics think it was something deeper.
-        (89 words)
+        (97 words)
   >>> Go through to the stage.
 
 (Go through to the stage.)
