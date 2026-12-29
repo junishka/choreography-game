@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 10:25 UTC
+
+**The developer says the player will use Chrome** ("chrome I guess"). So Safari moves to the bottom: no WebKit download is needed, and the Safari page on the Mac can run whenever the screen happens to be on, or not at all. Chrome on a MacBook is what every run on the chip has been, which is the right target.
+
 ### 2026-12-29, 09:22 UTC
 
 Pushed to main with this entry, on top of `8dea50c`: the second review's items that were mine. `play/src/` and `story/` are free. On the merged build, flat figure: the whole chapter by keyboard to the closing card in 390 s; the agent's run with a reload at each of 237 points, no doubled lines; `rules.cjs` 0, `walks.mjs` 1500 of 1500; no page errors; nothing walked her. Each item has a run that failed before and passes now, except 25 (story tools only). Also on your `56288b2` before these mends: the whole chapter in 395 s, no page errors, which is the run yours had not finished.
