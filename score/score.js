@@ -1451,9 +1451,10 @@ function makeScore(options, offlineCtx) {
     setEleven(mode) { s.eleven = ['5+6', '7+4', 'both'].includes(mode) ? mode : null; eng?.setEleven(s.eleven); },
     /** 0..1 forces the tape character over any cue's own; null gives it back to the cue. */
     setTape(x) { s.tape = x == null ? null : clamp(x); },
-    /** Finish the round of five, let the room go quiet, then stop the clock. resume() picks up on the next one. */
-    async pause() {
-      if (!eng || s.paused) return; s.paused = true; const token = ++pauseToken, until = eng.pause();
+    /** Finish the round of five, let the room go quiet, then stop the clock. resume() picks up on the next one.
+     *  With now: stop where it is, in the middle of a note if need be, and resume() goes on from the same place. For a game that counts by it. */
+    async pause({ now = false } = {}) {
+      if (!eng || s.paused) return; s.paused = true; const token = ++pauseToken; let until; if (now) { glide(eng.rig.gate.gain, 0, ctx.currentTime, .012); until = ctx.currentTime + .05; } else until = eng.pause();
       await new Promise((r) => setTimeout(r, Math.max(0, until - ctx.currentTime) * 1000)); if (token === pauseToken && !disposed) await ctx.suspend();
     },
     async resume() {

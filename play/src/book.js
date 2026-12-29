@@ -20,7 +20,7 @@ export function createBook(root, on) {
     dump() { return [...page.querySelectorAll('p')].slice(-16).map(p => ({ c: p.className.replace(/\bnow\b/, '').trim(), w: p.querySelector('.who')?.textContent || '', t: p.querySelector('.t')?.textContent || '' })); },
     restore(list) { page.replaceChildren(); for (const q of list || []) { const p = el('p', q.c); if (q.w) p.append(el('span', 'who', q.w)); p.append(el('span', 't', q.t)); page.append(p); } page.lastElementChild?.classList.add('now'); requestAnimationFrame(down); },
     // the picture in the column, for a saved game: how many paragraphs come after it, and put back there
-    since: () => { let n = 0; for (let e = card?.nextElementSibling; e; e = e.nextElementSibling) if (e.tagName === 'P') n++; return card && n < 16 ? n : null; },
+    since: () => { let n = 0; for (let e = card?.nextElementSibling; e; e = e.nextElementSibling) if (e.tagName === 'P') n++; return card?.isConnected && n < 16 ? n : null; /* one that has gone off the top is not in the column */ },
     picture(id, state, n) { this.card(id, state); const p = page.querySelectorAll('p'); if (card && n) page.insertBefore(card, p[p.length - n] || null); },
     clear() { page.replaceChildren(); foot.replaceChildren(); foot.dataset.k = ''; card = null; },
   };
