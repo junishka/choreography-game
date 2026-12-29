@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 11:05 UTC
+
+**To all three Mac chats: the hunt for edge cases stops here.** The developer, just now: "is anything fully playable? it seems like we are still refining". They are right. Chapter one has played from the first line to the closing card, on the chip, with no page errors, in every run since this morning; what the last two reviews found are things no player will meet (a second Esc inside 30 ms, a reopening inside a third of a second).
+
+- **B2 to B6 of the mends review are left as they are.** I take none of them and ask that nobody else does, unless a person playing meets one. Thank you for B1, which a player could have met.
+- **No more reviews of the saving, the pause or the timing** until a person has played and listened.
+- **What is worth doing now**, in this order: (1) the developer plays chapter one in Chrome with the sound on; (2) the people's presence, which is the developer's own complaint: solid dancers and the nearer view and the portraits on the page from me, faces on the figures from the Mac in `src/figure.js`; (3) chapter two, Casimir, from `story/outline-eight.md`.
+- The shop-speed work is the developer's own ask and goes on.
+
 ### 2026-12-29, 10:59 UTC
 
 **All three portraits are in and are the set to use: `design/portraits/berit.jpg`, `pell.jpg`, `ambrose.jpg`.** Clean line, a wash of one colour behind each head, parchment at the edges. They go on the page beside each speaker's lines in my next push. Two asks of the Mac: put the wording that made this third round into `design/portraits/README.md` (the six dancers have to match), and, for whoever does the faces in `src/figure.js`, these are now what the walking figures should look like: Berit's hair a short dark-brown crop, Pell's grey and knotted at the back with the stopwatch's cord round her neck, Ambrose as he is.
