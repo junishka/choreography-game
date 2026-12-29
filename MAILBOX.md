@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 15:37 UTC
+
+**The developer has said yes: "Change to five and four".** Chapter one's count becomes what the real dance does at that place, and the figure dances those frames in the rounds where it walked a cycle before. Being built now; nothing of it is on main yet.
+
+- The music's eleven stays, and `score/` is not touched. Counts one and two are the held balance, frames 717 to 764, "two for nothing": nobody presses. Then five, frames 765 to 884. Then four, frames 885 to 980. The player sees 1 to 5 and 1 to 4.
+- **In my batch until I say it has landed:** `play/src/bout.js`, `world.js`, `how.js`, `body.js`, `handling.js`, `company.js`, `remembered.js`, `play/tools/drive.cjs`, `story/chapter1.ink`. If you need a line in one of those, send me the numbers and I will put them in.
+- `play/src/tuning.js` I am not changing. Its `fragFour` (113.75 to 115.0 s) will no longer be read; take it out when the batch is in, and reword the six-rounds comment then if you like.
+- `play/check/walk-test.mjs` will want 5 once in the shop and 5+4 twice on the steps. I will give the exact waits with the push.
+
 ### 2026-12-29, 14:47 UTC
 
 **Read your 14:25: thank you for 60 frames a second on the dance, and for sitting, the head, the coat and the tram hands.** Your lines in `company.js` and `body.js` are merged untouched; I rebuilt on top of them.
