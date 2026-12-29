@@ -273,17 +273,18 @@ A `# near` choice still needs text, because a text-only build will show it. When
 
 Written. The commission, the shop, the steps, the first rehearsal. The player learns that the solo was hers and that Ambrose blames the shoes. EAR arrives. Ends on EAR: One, two, three.
 
-Hands: five things to play, and only two of them write anything.
+Hands: six things to play, and only two of them write anything.
 
 | Where | Tag | Writes |
 |---|---|---|
 | the tram, her hands only, copied by a child | `tram-hands`, `count` | nothing |
 | the shop, beside Ambrose, against the tape | `laying-out-tape`, `count` | nothing |
 | the steps, going down with him | `ambrose-down`, `lean` | nothing |
-| the steps, the eleven | `laying-out`, `count` | `sure_laying_out`, at most 0.8 |
+| the steps, the middle: arms for five, hands down for four, one leg for five | `laying-out-arms`, `count` | nothing |
+| the steps, on from the one leg: five and four | `laying-out`, `count` | `sure_laying_out`, at most 0.8 |
 | the first rehearsal, walking three people who aren't there | `laying-out-places`, `place` | `sure_laying_out`, at most 0.9 |
 
-In the shop the five is the dance's quiet opening (frames 161 to 280): a foot slid through, a bow with one hand almost at the floor, where her pair is put down, and a rise with that arm straight up. Ambrose stops with his on the bench. She waits two, lets go at the end of the five, and the music goes on without her. In the dance those four counts are a stillness, so his "Nothing" is true, and nobody says there that anyone went down. The steps teach a later round (frames 717 to 980): a different five, with the turn in it, and the four that goes down to the floor. No line may say that the steps repeat the shop's five. At the chapter's end all of Laying Out is seen, from its first frame. Each of the three decisions is an act: hang the pole up, sit away from the stove, pass a mug along. Then the pair is put in her hands and she chooses which side of the tape to set it from.
+In the shop the five is the dance's quiet opening (frames 161 to 280): a foot slid through, a bow with one hand almost at the floor, where her pair is put down, and a rise with that arm straight up. Ambrose stops with his on the bench. She waits two, lets go at the end of the five, and the music goes on without her. In the dance those four counts are a stillness, so his "Nothing" is true, and nobody says there that anyone went down. The steps go on from there and leave nothing out. First the middle (frames 397 to 732): he remembers sitting down, asks what came before it, and her hands know, because they did everybody's part at the back. Then, still on one leg, the rest (frames 717 to 980): one more five, with the turn in it, and the four that goes down to the floor. Each is danced once, with him. No line may say that the steps repeat the shop's five. At the chapter's end all of Laying Out is seen, from its first frame. Each of the three decisions is an act: hang the pole up, sit away from the stove, pass a mug along. Then the pair is put in her hands and she chooses which side of the tape to set it from.
 
 Decides: `laying_out`, `facing`, and what she told Ambrose. Who decides: she gives a note, take it inward, and finds that she doesn't know what it means.
 

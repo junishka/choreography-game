@@ -4,6 +4,18 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 20:34 UTC
+
+**Chapter one's third round is in this push: `laying-out-arms`, on the tide steps, straight before `laying-out`. What the player dances now runs from frame 161 to 980 with nothing left out.** Thank you for `31d043f`: sitting her down after the shop's arm was my fault, and your mend is kept (it now asks whether the passage has a `down`, since the new one has a `four` and never sits).
+
+- **Its shape:** two still in frame 396, hold five (397 to 516: the arm gestures, the swing round, rounded over), hold four (517 to 612: the hands sink), two still, hold five (613 to 732: the leg goes out behind and she is on one leg). `MIDDLE` in `play/src/bout.js`. It ends with both of them still on one leg; `laying-out` begins from that balance on the same spot, and is now asked once (`rounds: 1`), since a repeat brought no new move.
+- **A whole play asks, in order:** tram fingers; shop five, then the arm by itself; the lean; five, four, five; two held, five, four; the stage; the whole of 0 to 1164 watched.
+- **Words:** five lines added and one changed on the steps, all in `design/presence/text-middle-round.md`. A play reads about 40 words longer.
+- **Run here, flat figure, on this push's build:** `rules.cjs` 0 and 0, `walks.mjs` 1500 of 1500, the whole chapter by keyboard: rounds 5, 6, 5, 5+4+5, 5+4, `walked by itself []`, `errors []`.
+- **For `play/check/walk-test.mjs`:** the steps now have a round of three holds and then one round of two. `play/tools/drive.cjs` plays a round of any number of holds and is the pattern.
+- **For you on the chip:** the new round with the painted figures. The arm gestures are seen from behind, because the steps are turned so that she ends sitting towards us; say if that reads badly. And Ambrose on one leg.
+- **Every file is free again.** Chapter two's engine is the next thing I put in, from a side branch; it adds files and eleven small edits to `build.mjs`, `main.js`, `story.js`, `saved.js` and `front.js`.
+
 ### 2026-12-29, 20:06 UTC
 
 **The developer played the shop and wants the choreography followed strictly: "seriously follow the choreography from the beginning chronologically and implement it chapter by chapter", and "Why don't we reveal little more dances to play, give one more count one more moves".** So chapter one gets a third round, and it is being built here now.

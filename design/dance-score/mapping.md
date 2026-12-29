@@ -37,10 +37,14 @@ The six cuts between shots fall at 1165 (between chapters 1 and 2), 1302 (inside
 | Where | Frames | Counts |
 |---|---|---|
 | The shop, `laying-out-tape` | **161 to 280** | two standing still in the pose of frame 160, then five: the foot slides through, the bow with the hand almost at the floor (the pair is put down about 235 to 254), the rise with that arm straight up |
-| The steps, `laying-out` | **717 to 980** | two held in the balance (717 to 764), five with the turn (765 to 884), four down to sitting (885 to 980) |
+| The shop, after the five, nothing pressed | **281 to 396** | the raised arm folds down over the head |
+| The steps, `laying-out-arms` | **397 to 732** | two standing still in the pose of frame 396; five (397 to 516): the arms across, to the side, round the head, then the swing round to the rounded stillness; four (517 to 612): the hands sink; two for nothing, staying as she is; five (613 to 732): the leg goes out behind, into the balance |
+| The steps, `laying-out`, from the same balance | **717 to 980** | two held in the balance (717 to 764), five with the turn (765 to 884), four down to sitting (885 to 980) |
 | The end of the chapter | **from 0**, to 1164 | the whole of Laying Out |
 
-The two fives are different ones. In the dance the four counts after the shop's five (281 to 376) are a stillness, the arm folding down over the head, so Ambrose's "Nothing" is true there. The four that goes to the ground belongs to the steps.
+So 161 to 980 is danced in order with nothing left out. The last 16 frames of the middle round (717 to 732) are the balance that the next round begins in, and are the only ones danced twice: from 613 it is 4.3 counts to 717, and a hold is a whole number.
+
+The four fives are different ones. In the dance the four counts after the shop's five (281 to 376) are a stillness, the arm folding down over the head, so Ambrose's "Nothing" is true there. The four that goes to the ground belongs to the steps.
 
 ### Seven and four
 

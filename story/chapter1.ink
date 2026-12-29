@@ -503,7 +503,17 @@ KNEE: Lean on me, both of you. I've got it. # learn: ambrose-down kind=lean with
 
 + [Go on. # learned]
 
-- Ambrose: Wait. I know this. There's a second five, with a turn in it, and then down we sat, for four. Get me up. # learn: laying-out kind=count writes=sure_laying_out most=0.8 with=ambrose at=top-step # aim: Dance it with Ambrose: five counts, then four down.
+- Ambrose: Wait. I know this. We sat down here, for four. Get me up. What came before it?
+
+HANDS: Arms. We did everybody's, at the back.
+
+Berit: Arms. Then your hands came down, and you stood on one leg.
+
+Ambrose: On one leg. With these knees. # learn: laying-out-arms kind=count with=ambrose at=top-step # aim: Dance the middle with Ambrose: arms for five, hands down for four, one leg for five.
+
++ [Go on. # learned]
+
+- Ambrose: Stay up there. There's one more five, with a turn in it, and then down we sat, for four. # learn: laying-out kind=count writes=sure_laying_out most=0.8 with=ambrose at=top-step # aim: Go on from the one leg with Ambrose: five counts, then four down.
 
 + [Go on. # learned]
 
@@ -988,6 +998,8 @@ EAR: One, two, three.
     KNEE: He goes down when we go down.
 - what == "ambrose-down" && how == "off3":
     Ambrose gets a good hold of your belt.
+- what == "laying-out-arms" && how == "off1":
+    Ambrose: Not quite. Five, four, and then five on the one leg.
 - what == "laying-out" && how == "off1":
     Ambrose: One of the others danced it that way. Mine's five, then four down.
 - what == "laying-out" && how == "off2":
