@@ -7,6 +7,10 @@ export function createSound() {
   let score = null, own = null, cueing = null; try { score = createScore({ volume: TUNE.volume, memorySeconds: .6, arrangement: LED_BY, recordings: SAMPLES, warn() {} }); } catch (e) { console.warn('no score', e); }
   const safe = f => { try { return f(); } catch { return null; } };
   return {
+    // Where the music is, as heard: { id, count, since, started }. id is the cue asked for. count is the music's own running count, which goes on through a pause and into
+    // a cue that follows on (one that begins from its top starts it at nought again); since is counts from the beginning of the cue that is sounding (a pause begins it
+    // again: do not follow it); started is false until that cue's first note. Null with no music or with the sound blocked. For the watched dance (danceStage() in company.js)
+    place() { const c = score && safe(() => score.clock()); return !c || !cueing || score.context?.state !== 'running' ? null : { id: cueing, count: (c.pulse + c.phase) / 2, since: (c.sinceCue + c.phase) / 2, started: !!c.started }; },
     unlock: () => score && safe(() => score.unlock()), get score() { return score; },
     cue(id, o) { cueing = id === 'off' ? null : id; own = null; if (score) safe(() => score.cue(id, o)); if (o?.now) own = performance.now() + 60; },
     memory(m) { score && safe(() => score.setMemory(m)); }, eleven(x) { score && safe(() => score.setEleven(x)); },

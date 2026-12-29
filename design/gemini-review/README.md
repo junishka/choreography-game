@@ -1,6 +1,6 @@
 # Gemini's reviews, 29 December
 
-Four reports written by Gemini (Antigravity in print mode, `gemini-4-neon-xhigh`) on the Mac, each working alone in a copy of the repository with one written request. They are kept as Gemini wrote them. Paths that begin `tree/` are the repository's own paths. The copies were of the merged source just before `16518df`, so a few line numbers have moved.
+Seven reports written by Gemini (Antigravity in print mode, `gemini-4-neon-xhigh`) on the Mac, each working alone in a copy of the repository with one written request. They are kept as Gemini wrote them. Paths that begin `tree/` or `code/` are the repository's own paths. The first four copies were of the merged source just before `16518df`, the last two of `cdb7490`, so a few line numbers have moved.
 
 Gemini reads and measures well and is sure of itself in both. Nothing here was acted on until it had been checked against the code or the running game. What was checked, and how, is below.
 
@@ -10,6 +10,9 @@ Gemini reads and measures well and is sure of itself in both. Nothing here was a
 | [first-reading.md](first-reading.md) | A cold first reading of chapter one from `story/check/transcript.txt` and twelve pictures of the game, then again with `bible.md` "Plain telling" and the ink open | you work on the text |
 | [motion-joins.md](motion-joins.md) | Where the two trackings of the dance are joined in `motion/motion.json`, and whether any join shows | you work on the motion |
 | [listening.md](listening.md) | Listening to, and measuring, a recording of everything the game played during one scripted run of the chapter, against the previews in `score/preview/` and a log of the game's clocks | you work on the music |
+| [listening-2.md](listening-2.md) | The same on a second recording, from `cdb7490`, in which both counts are played through for three rounds each (`PLAY_COUNT=1`) | you work on the music |
+| [fix-review.md](fix-review.md) | An attempt to refute the fixes pushed at `cdb7490`, patch in hand | you touch the final dance, the stage or saving |
+| [dance-review.md](dance-review.md) | The same on the patch that answers it, before that was pushed, with the cloud session's coming change to the dance's cue beside it | you touch the final dance or its music |
 
 ## The code review: what held up
 
@@ -45,6 +48,13 @@ Not checked line by line: it is a reader's report, and that is its use. Two caut
 
 Spot-checked three of its measurements against `motion/motion.json`, all three right: the forearm, hand and neck are at their shortest of the whole dance at frames 92 and 93 (J01); the hip line turns about 90 degrees in five frames at 1112 to 1117 (J05); and the left toe moves 18 cm in depth across frames 3684 to 3696 while the pelvis moves under 4 cm (J15; Gemini says 22.5 cm). Its verdict: eleven of fifteen joins cannot be seen, and two are worth repairing, J15 at 123.0 s and J05 at 37.2 s. Neither is in a part of the dance the walking game takes from the capture (her two walks, frames 103 to 138 and 1260 to 1296 in `body.js`, and by the report a sit at 3810 to 3858); they show only where the whole dance is played. Five of the fifteen picture strips are kept in `joins/`; `joins/analyze_joins.py` makes them all.
 
+**Both are repaired** (`tools/motion/gemx/settle.py`, the three tables at its top; `tools/motion/gemx/README.md` says what each does). Before and after, from the front and from above: [`joins/repair_37.20s.png`](joins/repair_37.20s.png), [`joins/repair_123.00s.png`](joins/repair_123.00s.png).
+
+- **J05, 37.2 s.** Gemini's reading was that the two passes disagree about a turn. Frame by frame it is narrower than that: inside the stretch the first pass holds, its hips stand still for four frames (1108 to 1111) and then turn 130 degrees in seven, and its ears turn the other way from her body from frame 1103; the second pass turns steadily, 8 to 13 degrees a frame. The rule handed back exactly across the snap. Now she is handed back at frames 1105 to 1115 and her head at 1099 to 1105. Most turn in one frame, before and after: hips 21 and 14 degrees, ear line 39 and 12 (the second pass alone: 13 and 13). Her left hand, which the first pass has on the floor, stays within 5 cm of it through the hand-back.
+- **J15, 123.0 s.** She sits still to the end, and the passes put her crossed left foot 20 cm apart, so the rule's third of a second slid it at a metre a second. The first try handed all of her back over three seconds; that mixed two different timings of her arms rising, so only the legs are handed back slowly (frames 3706 to 3796) and everything above the hips is as it was, to the tenth of a millimetre. Left toe, most speed: 103 cm/s before, 28 after (the first pass alone: 23).
+
+With the tables empty the script writes the earlier file byte for byte. Frames changed: 1095 to 1130 and 3679 to 3801. The three stretches the walking game takes are identical. Not repaired: J03 at 35.3 s, where the ear line also turns fast (Gemini passed it; it is noted for whoever looks next).
+
 ## The listening
 
 The recording was made by `walk-test.mjs` with `AUDIO=1` from the build of `16518df`: after the band's room was mended, before its level was scaled and before the final dance was put on the music's count. The script does not read and marks each count with M after three steps, so scenes are short and no count is played through.
@@ -56,3 +66,39 @@ Checked here:
 - **Footsteps in a count sound 75 to 105 ms after the music's beat.** Read in `score/score.js`: `clock()` gives the count as it leaves the loudspeakers (`heard()` takes the output latency off), and `sound()` starts a footstep at `ctx.currentTime + .005`. So a footstep asked for when the heard count crosses a beat sounds one output latency after that beat, and the picture is with the beat. The lag is the machine's output latency: about 80 ms in this recording, more on wireless headphones. Not changed: it is a decision about the score.
 - **The final dance's footsteps 270 to 308 ms late.** That was the dance on its own clock. The dance now follows the music's count to within 0.02 of a count, which leaves it the same one-latency lag as the counts.
 - **In the shop nothing but the cassette piano is heard**, and holding space to begin the count starts the tape again from its first bar, cutting the tune off. True of this recording. Whether the band is heard in the shop after a count played through was not covered, because the script does not play one through.
+
+## The second listening
+
+The recording is `walk-test.mjs` with `AUDIO=1 PLAY_COUNT=1` on the build of `cdb7490`: 411 seconds, the shop's count played for three rounds (space let go after 7.10 to 7.12 counts each time) and the steps' count for three (7 and 4), the restore ending. Gemini was given the log of the game's own clocks beside it.
+
+What it found, in short. The shop is one piano on a cassette from switch to fade, and the tune does come in under her second and third rounds; nothing of the band is heard there (the cloud session says that is the design). On the steps it is the band, and it clears round by round: hiss down 11 dB, 4 LU louder, 5 dB more bass from the first round to the third. Every footstep in both counts is 63 to 86 ms after the music's beat, the same for all 42 of them, which is the machine's output latency. In the final dance all eight patten landings are now 62 to 97 ms after their count (they were 261 to 291). Nothing clips, clicks or drops out. The room on the band is within a tenth of a decibel of the preview's.
+
+Checked here:
+
+- **The walk that opens the final dance is still 190 to 250 ms late**, while the landings are right. Read in `danceStage()`: the two of them are walked by `clamp((target - x) * 6, -1, 1)`, a pull toward a place that moves with the count, and a pull of that strength trails a steadily moving target by about a sixth of a second. The landings are set off by the count itself. Not changed: it is the dance's making, and the cloud session has the file.
+- **A cassette switch sounds outdoors on the tide steps** (264.8 s in the recording). It is the "somebody, before every start" of `startCue()` in `score/score.js`: one of gasp, chair, thump, switch or page by a hash, and here the hash chose the switch for `laying-out-certain` on the steps. The cue then lasted 1.4 s only because the script reads ten lines in that time.
+- **Footsteps keep the last cue's room and tape after the music stops.** `applyTone()` says so on purpose ("after a stop, the room and the tape stay as they were"). The effect Gemini measured: seventy seconds of walking in the shop and out on the stone steps sound boxed in the cassette's filter, and the walk from the tram to the shop keeps the tram's long room.
+- **The shop tape is 2.3 LU quieter in the game than in its preview**, the final dance 0.4. Not traced.
+- Its one change: make the cassette one-speaker narrow. Measured, the shop's cassette piano is 8 dB wider in stereo than the band in its room, so leaving the shop for the band does not open out. A matter for the score's author.
+
+Not checked: its bar-by-bar table for the steps, the wow and flutter figures, the reverb time.
+
+## The review of the fixes, and the review of the answer
+
+`fix-review.md` found three faults in the change that put the final dance on the music's count, which had been pushed after the restore ending alone was played: the leave ending ended at once (it has no music of its own and followed the placing's), M no longer skipped, and Esc sent the dance back to its start. All three were true and are answered in `danceStage()` (`play/src/company.js`) with `place()` (`play/src/sound.js`). `dance-review.md` then read that answer before it was pushed and found five more things, all true, all changed before the push:
+
+- the dance's music was told from the placing's by how long ago it was asked for, which a pause or a slow frame could fool: it is now told by its name;
+- a pause can leave the music three and a half counts on, not two and a half (what was already scheduled is played too), which was past the point where the dance jumped to the music; and a jump in the restore ending leaves walks unwalked and pairs set down in the wrong place: the dance now never jumps, and catches up over up to four and a half counts;
+- if the music began inside the half-second picture cut, by more than four tenths of a count, the dance started a count late and hurried: the allowance is now one and two tenths;
+- on the stage, space pressed while still walking up to the pair that two of them share was dropped when she crossed from one's cross to the other's;
+- Down held at a cross when the window lost its focus: she finished the step and set the pair down with nothing held (`blur` in `play/src/main.js` cleared the keys but no key-up came for Down).
+
+Played after the changes, by `walk-test.mjs` on the Mac's chip, two at a time: restore twice (the dance waits 0.8 to 1.0 s for its music's first note, then is within 0.02 of a count of it to the end, count 27.01), remake (waits 1.3 s, within 0.02, ends at 19.01), leave (follows nothing, 17.3 s, ends at 20.02), M at the sixth count of restore and of leave (over on the next frame), Esc for three seconds at the sixth count of restore (the count stands still, the music comes back 1.0 to 1.2 counts on, the dance has caught it two seconds later and never goes back), space pressed a tenth of a second before the arrow is let go at three crosses (all placed, the shared pair too), Down held and the focus lost (not placed; on the build before, placed), the tram closed and opened at its door (standing, walks). No errors, 60 frames a second.
+
+Left, and said in `MAILBOX.md`:
+
+- **After M the stage is wrong** ([watched](stage/after-the-dance-watched.jpg), [skipped](stage/after-the-dance-skipped.jpg)). `skip()` puts the dance at its end in one frame, and the restore ending moves its people by walking: skipped, the six chalk figures kneel two metres left of their crosses, one of them behind the curtain, and Ambrose's and Berit's pairs are never set down. It was so before any of this.
+- With the dance's cue made to wait for the end of the eleven (the cloud session's work in progress), the dance, which now waits for its music, would stand still for up to 8.4 seconds, 4 on average.
+- The walk that opens the restore ending lands a fifth of a second after the count (see the second listening).
+- `offer()` saves "seated" before a reopened tram stands her up (the cloud session has the saving).
+

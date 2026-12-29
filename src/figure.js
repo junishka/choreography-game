@@ -337,7 +337,7 @@ export const PEOPLE={
 export const GROUNDS={'laying-out':'#6f5140',herring:'#8b968f',mooring:['#3c3029','#6d5745'],ebb:'#93a898',reeds:'#a0935c',holding:'#24252a',inward:'#46352a',flood:'#5a5c55',plain:'#858f8c'};
 export const PARTS=['torso','head','lArm','lHand','rArm','rHand','lLeg','rLeg','lFoot','rFoot'];
 export const LOOKS=['drawn','oil','red'];
-// How much of the machine to use. `standard` is the picture all of this was tuned on, and what a renderer starts at.
+// How much of the machine to use. `standard` is the picture all of this was tuned on. A renderer starts at the top level (BASE, below).
 // rows, cols: the largest canvas worth drawing ; guide: how finely the body is seen before it is drawn (3 = 440 rows, 6 = 880) ;
 // prims: how many pieces of the body may overlap in one spot ; steps: how far the eye looks for a surface
 export const QUALITY=[{name:'low',rows:1080,cols:1920,guide:3,prims:44,steps:56},{name:'standard',rows:1440,cols:2560,guide:3,prims:44,steps:56},
