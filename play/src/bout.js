@@ -71,5 +71,8 @@ export class Lean { // a stand-in with the right shape: hold and they go down to
   update(dt) { if (this.over) return; if (this.held) { this.p += dt / 5; this.taught = 2; } const b = this.w.b, a = this.w.amb; b.want.kneel = smooth(0, .8, this.p); a.want.kneel = smooth(.15, 1, this.p); if (this.p >= 1.05) { this.over = 'done'; this.o.finish(null); } }
   mark() { this.p = 1; this.held = true; } leave() { this.over = 'left'; this.o.finish(null); }
 }
+// A hold that was broken off by a pause: it is as if it had not begun. Nothing is judged, and the rounds before it stand
+export function drop(B) { if (!B.holding || B.auto || B.over) return; const k = B.data.kind;
+  if (k === 'count') { const walk = B.phrase === 'walk'; B.start = null; B.idle = 0; B.byDown = false; if (walk) B.again(true); } else if (k === 'fingers') Object.assign(B, { start: null, seq: [], steps: 0, home: 1 }); else if (k !== 'lean' || B.p < 1) B.up(); } // a lean that was marked goes on
 export const KINDS = { count: Count, lean: Lean, fingers: Fingers, place: Place };
 export const startBout = (w, id, args, o) => { const data = BOUTS[id], K = data && KINDS[data.kind]; return K && (!args.kind || args.kind === (data.as || data.kind)) ? new K(w, id, data, o) : null; };

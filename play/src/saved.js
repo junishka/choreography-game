@@ -8,13 +8,14 @@ export const KEY = 'marking-play-6', OLD = ['marking-play-5']; // a save from be
 export const print = story => { const t = JSON.stringify(story); let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return t.length + '.' + h; }; // which story it was made with. In another one the same address may be another line
 export function pack(w) {
   const shop = w.set.id === 'tull-shop', a = w.amb, P = w.ambPath.at(-1), busy = shop && (!w.ambHere || P?.then || w.show), setting = !w.eighth && w.setting, carry = setting ? null : w.taking || w.carry, states = Object.fromEntries(Object.entries(w.states).map(([k, v]) => [k, { ...v, gone: carry === k ? 1 : v.gone }]));
-  return { set: w.set.id, me: { ...stance(w.b), lying: w.lying && { leg: w.lying.leg } }, seated: !!w.seated, amb: busy ? null : { ...stance(a, P), here: w.ambHere }, follow: w.follow, // on his way somewhere: he has got there
+  return { set: w.set.id, me: { ...stance(w.b), lying: w.lying && { leg: w.lying.leg } }, seated: !!w.seated, part: w.seated && w.part || null, amb: busy ? null : { ...stance(a, P), here: w.ambHere }, follow: w.follow, // on his way somewhere: he has got there
     states, shown: w.shown, loose: w.loose, carry, lamp: w.lamp, tide: w.tide, feeding: w.feeding, coat: w.coat, props: w.props, handOn: w.handOn, drape: w.drape, marking: w.marking ? .001 : 0, seen: w.seen,
     stage: w.company && { eighth: w.eighth || setting || null, pairs: w.stagePairs, away: w.away || (w.finale?.end ? 1 : 0), on: Object.keys(w.company).filter(n => w.company[n].on) } };
 }
 export function unpack(w, s) {
   if (!SETS[s.set]) throw new Error('no such place'); w.go(s.set, s.me.x, s.me.face); w.edge = 1;
   if (w.seated && !s.seated) w.standOnTram(true, s.me.x); if (!w.seated) { stand(w.b, s.me); if (s.me.lying) w.lying = { t: 14, ...s.me.lying }; }
+  if (w.seated && s.part) w.part = s.part; // the part of her that has her attention, on the tram
   for (const k in s.loose) s.loose[k].at = 0;
   Object.assign(w.states, s.states); Object.assign(w, { shown: s.shown, loose: s.loose || {}, carry: s.carry, lamp: s.lamp, tide: s.tide || 0, feeding: s.feeding, props: s.props || {}, handOn: s.handOn, marking: s.marking, seen: s.seen || {} }); if (s.coat?.on) w.coat = { ...s.coat, t: 9 };
   if (s.stage) { w.lay_(); Object.assign(w, { eighth: s.stage.eighth, stagePairs: s.stage.pairs, away: s.stage.away }); for (const n in w.company) { const c = w.company[n]; c.on = s.stage.on.includes(n) ? 1 : 0; c.a = c.on && !w.away ? .92 : 0; } }

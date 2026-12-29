@@ -198,7 +198,7 @@ The tune is the same in all three, so only the ground under it tells which divis
 | `setFocus(i or null)` | Brings one voice forward. |
 | `onPulse`, `onCount`, `clock`, `measure`, `lead`, `leadEnd` | See "The clock". |
 | `latency()` | Seconds between asking for a sound and hearing it. Ask for a sound that belongs on a beat at least this long before the beat, with `heardAt`. |
-| `pause()`, `resume()` | Finishes the round of five, lets the room go quiet, then stops. Resumes on the next one. |
+| `pause()`, `resume()` | Finishes the round of five, lets the room go quiet, then stops. Resumes on the next one. `pause({ now: true })` stops where it is and resumes from the same place: the game uses this. |
 | `sound(kind, { surface, level, delay, heardAt })` | `heardAt` (on `performance.now()`) is when it should be heard; without it, as soon as possible, which is one output delay late against the picture and the music. One sound: `foot` (`lino`, `stone`, `boards`, `wet`), `patten`, `knuckle`, `chair`, `breath`, `switch`. |
 | `loadRecordings(map)` | See below. |
 | `silence(seconds)`, `setMuted(bool)`, `setVolume(0..1)`, `dispose()` | |

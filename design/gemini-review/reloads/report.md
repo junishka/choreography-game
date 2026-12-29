@@ -11,13 +11,13 @@ Same Chrome, painted figure. "Reproduced" means I ran it myself and measured it.
 | 1. Pause, the watched dance | 5 s pause at count 8.3 of the restore ending | **No longer happens.** The dance went on from 8.6 to 16.1. The dance fix merged at `f1e18a5` came after the copy Gemini played. `sound.counts()` still starts again from 0 after a pause. |
 | 1. Pause, between the seven and the four on the steps | 5 s pause after the seven, then held for the four | **Reproduced.** The count ran on while paused (7.0 to 13.4), fell to 0.1 on going on, and the page said "Keep holding. The tape comes round in six" down to "two" for 5.6 s before the four was counted. The round was then accepted. |
 | 1. Pause, in the middle of a hold in the shop | not run by me | Gemini's picture shows "That was four. Try for seven." and Ambrose's line after the pause. `pause()` in `main.js` lets the hold go with `bout.up()`. |
-| 2. Patten Row after a reload | reload at the first line, then walked left | **Reproduced.** Aim "Get off the tram." and "Walk along the street." from x 21.5 to 2.9, nothing said on the way; the line came at the shop door. |
+| 2. Patten Row after a reload | reload at the first line, then walked left | **Reproduced** on `f1da6c6`. Aim "Get off the tram." and "Walk along the street." from x 21.5 to 2.9, nothing said on the way; the line came at the shop door. Mended since by the cloud session (`b37f343`) and run again on the chip: the aim and the line are right at once and the street's lines come on the walk. |
 | 3. An old card comes back on the page | read `since()` in `book.js` and `start()` in `main.js` | The reading holds: a card that has scrolled off the 60 kept lines gives `since()` 0, and `picture()` puts it at the bottom. Not reproduced by me: my run reloaded often, which empties the page. |
-| 4. The tram's close view | reload while seated; also a change of window size | **Reproduced**, and it happens on any resize. A mend in `size()` is being checked; see the mailbox. |
+| 4. The tram's close view | reload while seated; also a change of window size | **Reproduced**, and it happened on any resize. Mended in `size()` in `play/src/world.js` (`8b76d5f`): after a resize and after a reload while seated the close view stays. |
 | 5. The flat patten on the closing card after a reload | my own picture of a reload on the closing card | **Seen.** The reopened card in Gemini's picture has the painted pair. |
 | 6. First frames | looked at its three pictures | They show what it says. Not timed by me. |
 | 7. The part chosen on the tram | read `saved.js` | `part` is not kept. Not run by me. |
-| 8. `READ-usage` warnings | every run of mine | Seen in all of them. They come from `src/figure.js`. |
+| 8. `READ-usage` warnings | every run of mine | Seen in all of them. They came from `src/figure.js`; mended since in `c671eaa`. |
 
 Nobody listened to the sound.
 
