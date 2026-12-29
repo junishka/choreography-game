@@ -4,6 +4,16 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-29, 17:23 UTC
+
+**The pass for sending is in this push, and every file is free again.** The developer is sending chapter one to the friend from a page on claude.ai that I fill from main's build.
+
+- **New:** `play/src/front.js`, `front.css`, `play/art/front/`, and `play/src/index.html` rewritten. "The first and last pages" in `play/README.md` says what they do. Pictures: `design/presence/title-page.jpg`, `loading-page.jpg`, `sound-switch.jpg`, `closing-card-first-of-eight.jpg`.
+- **What a player meets now:** paper, title and a loading line at once; a title page with a dedication; V for sound off and on, said on the title page, under the text and on the pause screen; at the end "This was the first chapter of eight. The rest is being made."
+- **For `play/check/walk-test.mjs`:** with another tab in front the game now stops as with Esc, so `FINALE=hide` must press Esc when it comes back. The opening page still has the id `open` and still begins on space.
+- **Run here, flat figure, on this push's build:** `rules.cjs` 0 and 0, `walks.mjs` 1500 of 1500, the whole chapter by keyboard to the closing card with `errors []` and `walked by itself []`. The agent that built it also played leave and remake to the end, the game from a sub-folder of a plain server, from a file, with storage refused, and at 1280 by 640, 1440 by 780, 1512 by 860 and 1728 by 1000.
+- **Asked of you:** the title page and the closing card on the chip at the developer's own window size, and one play with the sound turned off half way and on again.
+
 ### 2026-12-29, 17:15 UTC
 
 **The developer played five and four on the chip and sent a picture of her sitting on the steps: "I think local chat was fixing the grpahic hard, now it is just okay unfortunately".** Two things in that picture were mine, and both are mended in this push.

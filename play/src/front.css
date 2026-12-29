@@ -1,0 +1,20 @@
+/* The title page, the sound's words, and the eight pairs of the closing card. front.js puts them there; the sheet itself is in index.html. --u is a 64th of the height or a 128th of the width, whichever is less */
+#front { background: #ece2c6 url('../art/front/grain.webp') 0 0 / 260px; background-blend-mode: multiply; transition: opacity .8s ease-out; } #front.gone { opacity: 0; pointer-events: none; }
+#front > .pairs, #front > .berit, #front > .ruled, #open { opacity: 0; } #front.laid > .pairs, #front.laid > .berit, #front.laid > .ruled, #front.laid > #open { opacity: 1; transition: opacity 1.1s ease-out; }
+.pairs { position: relative; } .pairs .rail { position: absolute; left: 0; top: 0; width: 100%; height: 100%; } .pairs .pair { position: absolute; top: 40%; left: var(--x); transform: translateX(-50%) rotate(var(--r)); transform-origin: 50% 0; }
+#front .pairs { position: absolute; left: 0; right: 0; top: calc(1.2 * var(--u)); height: calc(2.6 * var(--u)); } #front .pair { height: calc(var(--h) * var(--u)); }
+#front .ruled { position: absolute; inset: 0; } .ruled i { position: absolute; background: #6b5c4a; opacity: .34; } .ruled .a { left: calc(7.4 * var(--u)); top: calc(17 * var(--u)); bottom: 0; width: 1px; } .ruled .b { left: 0; width: calc(68 * var(--u)); top: calc(50vh - .55 * var(--u)); height: 1px; } /* a pencil's lines, left in as they are in the pictures */
+#front .berit { position: absolute; right: calc(5 * var(--u)); bottom: calc(-.6 * var(--u)); height: min(100vh - 14.5 * var(--u), 62 * var(--u)); mix-blend-mode: multiply; }
+#open { position: absolute; left: calc(9.6 * var(--u)); top: calc(50vh + 5.2 * var(--u)); width: calc(58 * var(--u)); outline: none; font: calc(2.1 * var(--u))/1.4 'IM Fell DW Pica', Georgia, serif; } #open p { margin: 0; }
+#open .whom { font: calc(3.4 * var(--u))/1.25 'La Belle Aurore', cursive; color: #1d2c4a; transform: rotate(-1deg); margin: 0 0 calc(.6 * var(--u)); } #open .chapter { font-size: calc(4.1 * var(--u)); line-height: 1.15; }
+#open .begin { display: block; margin: calc(2 * var(--u)) 0 calc(1.9 * var(--u)); padding: calc(1 * var(--u)) calc(2.6 * var(--u)) calc(.8 * var(--u)); background: none; border: 1.5px solid #3b2f26; color: inherit; font: max(17px, calc(1.9 * var(--u)))/1.3 'Special Elite', monospace; transform: rotate(-.5deg); cursor: pointer; } #open .begin:hover { background: #cdbb8c55; } #open .begin:focus-visible, .hush:focus-visible { outline: 2px solid #8a1c18; outline-offset: 3px; }
+#open .say { display: inline; font: max(14px, calc(1.45 * var(--u)))/1.5 'Special Elite', monospace; color: #5d5145; }
+:is(#open, #corner, #pause) .key { font: 12px 'Special Elite', monospace; background: #cdbb8c; padding: 4px 7px 2px; margin-left: 9px; display: inline-block; transform: rotate(1.2deg); color: #2a2320; text-decoration: none; }
+.hush { background: none; border: 0; padding: 0; color: #2a2320; font: 15px/1.5 'Special Elite', monospace; cursor: pointer; } #open .hush { margin-left: 14px; font-size: max(14px, calc(1.45 * var(--u))); } .hush:hover { text-decoration: underline; text-underline-offset: 4px; }
+#corner { flex: none; margin: 0 26px 0 28px; padding: 7px 0 8px; display: flex; gap: 22px; border-top: 1.5px solid #8d7a5c; } #corner .hush { font-size: 14px; color: #5d5145; } #corner .key { margin-left: 7px; font-size: 11px; } #book:has(#corner) .foot { padding-bottom: 10px; min-height: 96px; }
+#close .pairs { height: 9px; margin: 14px -8px 58px; opacity: 0; } #close .pairs.laid { opacity: 1; transition: opacity 1.1s ease-out; } #close .pair { height: 58px; } #close .later { filter: grayscale(1) brightness(1.25); opacity: .3; }
+#pause .hush .key { transform: rotate(1.2deg); }
+/* a small screen: the slip is wider and so a line shorter, and a key stays on the line it belongs to */
+#desk #how { max-width: min(780px, 92%); } @media (max-width: 1420px) { #book .foot .quiet { font-size: 21.5px; white-space: nowrap; } #book .foot .quiet .key { margin-left: 7px; } }
+#close .last { text-wrap: balance; }
+#pause { z-index: 5; } /* over the slip */

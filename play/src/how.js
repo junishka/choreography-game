@@ -30,8 +30,8 @@ export const HOW = {
   'laying-out': { good: 2, hold: 'Press space to stand ready. Two counts pass. Hold for five, and let go while the 5 is red. Hold again to go down, and let go while the 4 is red. Once with him, then once alone.', press: 'Press space to stand ready. Two counts go by, with nothing pressed. Press again while the 5 is red. Press to go down, and again while the 4 is red. Once with him, then once alone.' },
 };
 // the card before the first line of a new game, and the one at the end of the chapter
-export const OPEN = { title: 'Marking', chapter: '1. Laying Out', sound: 'Best with sound.', begin: 'Begin', key: 'space' };
+export const OPEN = { title: 'Marking', forWhom: 'for Valeriia', /* a dedication, in handwriting under the title. Empty: nothing is shown */ chapter: '1. Laying Out', sound: 'Best with sound. All of it can be played without.', begin: 'Begin', key: 'space' };
 export const CLOSE = {
   title: '1. Laying Out', restore: 'Ambrose will go down to the floor for the last four counts, as it was made.', leave: 'The pairs will be there when the lights come up, and nobody will be seen to set them.', remake: 'The pairs will go from hand to hand, at the height of a bench.',
-  home: 'The eighth pair has its toes towards the stage.', out: 'The eighth pair has its toes towards the way out.', his: 'Only Ambrose knows which way the eighth pair is facing.', last: 'One of seven.', again: 'Begin again',
+  home: 'The eighth pair has its toes towards the stage.', out: 'The eighth pair has its toes towards the way out.', his: 'Only Ambrose knows which way the eighth pair is facing.', last: 'This was the first chapter of eight. The rest is being made.', again: 'Begin again',
 };
