@@ -1,0 +1,3 @@
+{"note": "picture numbers on the recording's 25-a-second grid; recording time = picture / 25; motion time = recording time + 1.85",
+ "shots": [{"id": 1, "a": 27, "b": 925}, {"id": 2, "a": 925, "b": 1039}, {"id": 3, "a": 1039, "b": 1773}, {"id": 4, "a": 1773, "b": 1854},
+           {"id": 5, "a": 1854, "b": 2311}, {"id": 6, "a": 2311, "b": 2398}, {"id": 7, "a": 2398, "b": 3250}]}
