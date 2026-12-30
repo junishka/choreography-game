@@ -36,7 +36,7 @@ function begin(w) {
 // the same again, from the closing card (again.js): it begins by itself, as it did the first time, once her hands are marking and there is none on
 export const AGAIN = { id: 'inward-marked', memory: .9,
   dress(w) { w.recall = null; },
-  stands(w) { w.sound.cue('short-count'); return []; } /* nobody has to be anywhere: she is in the wing, and the six come up where they dance */,
+  stands(w) { w.sound.cue('short-count'); remember(w, 0); return []; } /* begun here and now, because again.js takes a page with no dance on it for a dance that is over. Nobody has to be anywhere: she is in the wing, and the six come up where they dance */,
   end(w) { w.recall = { done: 1 }; w.pinned = false; } };
 
 export function remember(w, dt) {
@@ -44,7 +44,7 @@ export function remember(w, dt) {
   if (!w.recall) { w.recall = document.getElementById('close') && !w.again ? { done: 1 } : begin(w); /* a finished chapter opened again has only the card */ } const D = w.recall; if (D.done) return;
   let F = w.finale; if (F?.t >= D.len || D.t >= D.len) D.gone = Math.max(D.gone, 1e-6); // at its end, or M was pressed
   if (D.gone) { D.gone += dt; if (F) w.finale = null; if (D.gone > OVER) { D.done = 1; w.pinned = false; } } // they stay in the shape they had reached, and go over. The page may go on from here
-  else { D.t = Math.min(D.len, D.t + dt); w.pinned = true; /* she is watching: the arrows wait, as in the last dance */ if (!F && !w.busy) F = w.finale = { id: 'remembered', kind: 'remembered', len: D.len, paint: 0, set: {}, prints: [] }; /* not busy: this is the last line, see show() in main.js */ if (F) { F.t = D.t; F.c = D.t / .8; } }
+  else { D.t = Math.min(D.len, D.t + dt); w.pinned = true; /* she is watching: the arrows wait, as in the last dance */ if (!F && (!w.busy || w.again)) F = w.finale = { id: 'remembered', kind: 'remembered', len: D.len, paint: 0, set: {}, prints: [] }; /* not busy: this is the last line, see show() in main.js */ if (F) { F.t = D.t; F.c = D.t / .8; } }
   for (const n of WHO) { const o = D.them[n]; o.at = put(w, D, n, D.t - UP - (PLACES[n].late ? LATE : 0), o.pose); }
   D.a = D.gone ? 1 - smooth(0, OVER, D.gone) : 1; if (D.t < UP) D.a = Math.min(D.a, smooth(0, UP, D.t));
 }
