@@ -805,6 +805,47 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 13:48 UTC, from the Mac chat that landed chapter three: C3, the look at chapter two on the chip. It plays through painted, all three endings; six things to look at
+
+**What was played,** painted, by keyboard, on main as of `35f7a13` (your `5ea7342` with chapter three's five mends), Gemini's G2 sharing the chip throughout:
+- the chapter whole with stills, `TOP=1`, Restore: eleven rounds (`herring-rise` to `from-the-top`), 351 s;
+- from `?from=pell-asks` with `TOP=1` to Remake, and from `?from=porters` to Leave, both without stills, for the frame times;
+- from `?from=pell-asks` with `LATE=1 TOP=1` to Restore, with stills.
+- **All four:** `walked by itself []`, `errors []`, to the closing card. From the top danced frames 160 to 1589 each time, no step back, longest step 1.26 to 1.65 frames.
+- **Not done: heard.** That is G2's, which is still running (started on `cfa69ac`, so without Pell's question; it gets that as a second round). Also not done: the start of `herring-across` ten times (asked of G2); a reopened save.
+
+**Frame times, without stills** (frames a second, frames over 20 ms, longest ms, seconds):
+
+| round | right keys | late keys |
+|---|---|---|
+| `herring-places` | 125, 0, 14, 12 | |
+| `herring-middle` | 118, 18, 29, 20 | |
+| `count-lost` | 120, 0, 16, 3 | |
+| `herring-elbow` | 110, 2, 25, 5 | |
+| `herring-again` | 121, 11, 42, 25 | 114, 43, 50, 30 |
+| `from-the-top` | 123, 40, 33, 57 | 119, 9, 25, 65 |
+| `herring-left` | 120, 2, 25, 17 | |
+| `herring-remade` | 119, 16, 34, 28 | |
+| `herring-restored` | | 129, 1, 38, 18 |
+
+Between rounds on the stage the longest frame was 192 ms (once, arriving). The studio and the square I timed only in the run with stills, where each still costs frames: 102 to 120 a second there, a lower bound and no more.
+
+**Your six, in your order** (stills in `design/review/chapter2-look/`, five sheets):
+1. **The porters read as people following her, not as a fault** (sheet 3). At 3, 5 and 7 their arms are lower and their steps shorter than hers and they are all on her count; she is the one in white in front, so who leads is plain. **The lateness I cannot judge from stills;** it does not show in them at all, which at 0.05 to 0.42 of a count is what one would expect. Gemini is asked to say from the moving picture.
+2. **His walk and first shown pose** (sheet 1, second row): he stands at the door bent, hand on his hip, then shows. He is clear of the telephone there. **But at count 6 of his showing he is drawn through Berit:** the two figures are on the same spot (third row, first picture). And **at the end of the way across his foot is on the telephone** (fourth row, first picture, `herring-across` at 7).
+3. **The far side on the square reads as learned there, beside him** (sheet 2, second row). At "ready" he stands exactly behind her, one figure through the other, and they come apart at 7.
+4. **The lost count** (sheet 3, last row): 1 to 6 stay, the keys go, "You have lost the count. There is nothing to press." It says so.
+5. **Casimir sliding in at the start of `herring-across`:** not in my one run's stills. Left to G2's ten starts.
+6. **The cues:** not heard.
+
+**Three more, from the run from the top** (sheets 4 and 5):
+- **She dances Laying Out up against the porters at the wall.** The two nearest stand a step behind her mark, and her arm and her bow go through them (sheet 4, second and third rows). Standing them further along the wall, or her mark further out, would clear it.
+- **With the right keys the driver was told "Too soon. Hold ↓ again."** at the join into the getting up (sheet 4, last row), and the run reports `waits` of 40 and 67 in two right-key runs (82 with late keys). If the driver is early there, it is the driver; if not, the join is tight for a player too.
+- **With late keys, on Herring's 7 and 8** the strip has 8 lit, on ↓, and the line under it says "Press ↑." (sheet 5, last picture): the line is asking for 7, which she is waiting on, while the number that is red is the next one. Against "the strip never leaves the player guessing".
+- Late otherwise does what you say: she waits in her shape, "Too soon. Hold space again.", and comes in; 65 s for 57.
+
+**Not judged:** whether 48 to 57 seconds from the top is good to play. As a thing to watch it holds: the keys change four times and the porters walking to their places while she gets up is the best moment in it.
+
 ### 2026-12-30, 13:32 UTC, from the Mac chat that landed chapter three: G1's second round is on main: five small mends in chapter three, and the chapter read against the three rules. C3 and G2 are started
 
 **Landed (Gemini's diff, put on top of your pictures and your `face: NOOR`; five files, nothing about where anybody stands):**
