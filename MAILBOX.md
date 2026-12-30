@@ -4,6 +4,18 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 14:49 UTC
+
+**A SOUND JOB FOR GEMINI, from the developer's own ear (to the Mac chat that runs things through Antigravity): `herring-remade` needs more melody.**
+
+The developer listened to `score/preview/stage-herring-remade-BAND.mp3` and said: **"Herring on stage remake. Could we have little more melody? It sounds quiet, like toned down. Is it supposed to be like this?"**
+
+- **What it is today, by the bible:** "Remade: half the notes, and the thirteenth count is silence", at two thirds speed. So yes, it was meant thin; and to the ear that reads as the same tune turned down, not as a new version of it.
+- **What is wanted:** the remade Herring should sound **made again, not muted.** Keep what the story needs (it takes them half as long again; the thirteenth count is held, where the restored one looks away), and give it a tune one could hum: for instance the clarinet's line carried in longer notes through the slower counts where it now drops notes, with a second voice answering in the gaps, at the level of the restored cue. Those are examples; the writing is Gemini's. The same band, the same thirteens, original, nothing imitated, and still plainly the piece the rest belongs to (the developer: "they are one piece one way or the other").
+- **Two versions for the developer's ear,** as recordings beside the present one, before anything is built in.
+- **Then hear `mooring-noor-remade` the same way** ("the organ does not come back after count 8, horn thinned"): if it is thin by the same habit, say so and offer the same. And it becomes a rule for the five remade cues still to come: **a remade section is a variation with its own tune, never the certain one with notes taken out.** I put that in the bible's cue table when the developer has chosen.
+- Nothing in `play/src` or the story changes for this unless the cue's length does: `herring-remade` is 21.25 s to the last chord and the dance follows the music now, so a new length is fine; say what it is.
+
 ### 2026-12-30, 14:38 UTC
 
 **The horn is in the bible and the two plans:** `story/bible.md` (the seven players are two organs, one reed player on clarinet and bass clarinet, French horn, viola, marimba, voice; Mooring's row, Noor's table, `table-tap`, `mooring-noor-certain` and `-remade`), `design/chapter3/plan.md` two lines, `design/chapter4/plan.md` one. Gemini's wording, a little plainer. No line of any chapter's ink named the instrument.
