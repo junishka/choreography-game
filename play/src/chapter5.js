@@ -1,0 +1,284 @@
+// Chapter five, Ebb, on the same engine and in the manner of chapter3.js: its own save, ?chapter=5, and ?from= hall | corridor | room | held | night-floor | talk | six | asks | ebb-decision | lifts-again.
+// The story is story/chapter5.ink. What is danced and how is in design/chapter5/plan.md. The files: chapter5-clip (the tracked passage), -air (the breath and the other sounds), -phrase (the rounds and their slip), -bed (the two rounds without a dance), -top (from the top), -watched, -move, -people, -sets.
+// It touches nothing while another chapter is open. TO LET PLAYERS IN set SHUT5 to false: there is then a button for it on chapter four's closing card
+import { World } from './world.js';
+import { SETS, CARDS } from './sets.js';
+import { rooms } from './rooms.js';
+import { BOUTS, KINDS } from './bout.js';
+import { OTHERS } from './company.js';
+import { Drawn } from './drawn.js';
+import { HOLD } from './handling.js';
+import { HOW, OPEN } from './how.js';
+import { saveAs } from './saved.js';
+import { eightPairs } from './front.js';
+import { line, shape, clamp, lerp, smooth } from './draw.js';
+import { ART } from './art.js';
+import { ENDINGS5, CLOSE5 } from './chapter5-words.js';
+import { SETS5, CARDS5, liftHall, ward, midwives, morning, hole, inHole, drawLift, drawDoor, wardOut, redLamp, pool, drawBed, inesHead, wheelchair, BED } from './chapter5-sets.js';
+import { PEOPLE5, PORTERS5, details5 } from './chapter5-people.js';
+import { flat } from './chapter2-people.js';
+import { wear5, breathe5, begins5 } from './chapter5-clip.js';
+import { Phrase5, PHRASES5, strip5 as slip5, fits5, breathAt } from './chapter5-phrase.js';
+import { Bed5, Held5, BEDS5 } from './chapter5-bed.js';
+import { Top5, TopHeart5 } from './chapter5-top.js';
+import { listen3 } from './chapter3-phrase.js';
+import { BY_HEART } from './heart.js';
+import { joinBeside } from './beside.js';
+import { offerAgain } from './again.js';
+import { waits } from './walks.js';
+import { walk5, go5, soft5, step5, at5 } from './chapter5-move.js';
+import { begin5, watch5On, watch5View, endWatch5, WATCHED5 } from './chapter5-watched.js';
+import { sound5, stale, breathOf } from './chapter5-air.js';
+
+const Q = new URLSearchParams(location.search), KEY5 = 'marking-play-5-1', SHUT5 = true;
+const shelf = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* private window */ } } };
+const alone5 = { laying_out: 'restore', herring: 'restore', letter: 'taken', mooring_noor: 'restore', envelope: 'taken', mooring_piet: 'restore', report_early: true, theory: 'knee' };
+let the5 = null; const was5 = o => () => { the5.shown = { ...the5.shown, ...o }; }, late = { ...alone5, c05_objects: 2, c05_tin: true, saw_wall: true };
+export const FROM5 = {
+  hall: ['lift_hall', 'blank', alone5],
+  corridor: ['maternity', 'lift-hall', alone5],
+  room: ['midwives_room', 'maternity-corridor', { ...alone5, c05_stage: 'bed' }],
+  held: ['midwives_room.back_again', 'midwives-room', { ...late, c05_stage: 'things' }, was5({ room: 'back' })],
+  'night-floor': ['corridor', 'midwives-room', { ...late, c05_stage: 'learn' }],
+  talk: ['corridor', 'midwives-room', { ...late, c05_stage: 'learn', sure_ebb: .7 }],
+  six: ['six', 'maternity-corridor', { ...late, c05_stage: 'talk', sure_ebb: .7, theory: 'count' }],
+  asks: ['sunniva_asks', 'lift-hall', { ...late, c05_stage: 'six', sure_ebb: .9, theory: 'count', ebb_backs: 'ring' }, was5({ hall: 'six', stood: 1 })],
+  'ebb-decision': ['odile', 'lift-hall', { ...late, c05_stage: 'asks', sure_ebb: .9, theory: 'count', ebb_backs: 'ring' }, was5({ hall: 'six', stood: 1 })],
+  'lifts-again': ['ten_o_clock', 'lift-hall', { ...late, c05_stage: 'decide', sure_ebb: .9, theory: 'count', ebb_backs: 'ring', ebb: 'restore' }, was5({ hall: 'six', stood: 1 })],
+};
+const test = Q.get('test'), asked = Q.get('chapter');
+export const FIVE = !test && !!window.MARKING_STORY_5 && (asked === '5' || Q.get('from') in FROM5);
+const first = () => { const u = new URL(location.href); for (const k of ['from', 'as', 'chapter', 'ch']) u.searchParams.delete(k); u.searchParams.set('ch', '1'); location.replace(u); };
+
+// ---- the closing card ----
+const showing = (id, memory, music) => ({ id, memory,
+  dress(w) { endWatch5(w); for (const b of [w.b, ...Object.values(w.people || {}).map(P => P.b)]) { b.clip5 = b.clip5Was = b.clip5Fade = null; b.clip5Cut = true; if (b.soft3) b.soft3.cut = null; } w.walks5 = {}; Object.assign(w.shown ||= {}, { hall: 'six' }); w.dance5 = music; const o = w.lifts5; if (o) for (const L of o) L.want = L.open = 0; for (const n of ['Sunniva', ...PORTERS5]) if (w.people[n]) { w.people[n].gone = 0; w.people[n].in5 = null; } backs(w, w.shown.backs || 'ring'); },
+  stands(w) { const S = w.watch5, L = Object.entries(S.on).map(([n, s]) => [n === 'Berit' ? w.b : w.people[n].b, s]); for (const [n, s] of Object.entries(w.backs5?.spots || {})) L.push([w.people[n].b, s]); if (!S.on.Berit) L.push([w.b, { x: w.set.pixel[0](470), z: w.set.z[1] - .1, face: .2 }]); return L; },
+  end(w) { endWatch5(w); w.dance5 = null; w.walks5 = {}; w.backs5 = null; for (const P of Object.values(w.people)) P.b.air5 = null; } });
+const SHOWINGS = { restore: showing('ebb-restored', .1, 'ebb-certain'), leave: showing('ebb-left', 1, null), remake: showing('ebb-remade', .1, 'ebb-remade') };
+export function closing5(tale, sheet, again) {
+  if (!FIVE) return false; if (the5) the5.said = null; const { c, el } = sheet('close', '5. Ebb'), way = tale.get('ebb'); el('p', '', ENDINGS5[way] || ''); el('p', '', CLOSE5.knee); c.append(eightPairs(5)); el('p', 'last', CLOSE5.last);
+  const b = el('button', '', 'Begin it again'); b.onclick = again; if (the5?.set === liftHall && SHOWINGS[way]) offerAgain(the5, c, b, SHOWINGS[way]); const f = el('button', '', 'Back to the first chapter'); f.onclick = first; f.style.marginLeft = '8px'; c.tabIndex = -1; c.focus({ preventScroll: true }); return true;
+}
+export function onward5() { // a button on chapter four's closing card
+  if (SHUT5 || !window.MARKING_STORY_5) return; const card = document.getElementById('close'); if (!card) return; const b = document.createElement('button'); b.textContent = 'Go on to the fifth chapter'; b.style.marginRight = '8px'; b.onclick = () => { const u = new URL(location.href); for (const k of ['from', 'as', 'ch']) u.searchParams.delete(k); u.searchParams.set('chapter', '5'); location.replace(u); }; card.insertBefore(b, card.querySelector('button'));
+}
+
+// ---- before a line is said: which of its two visits a place is having, and what a line waits for ----
+export function before5(l, w) {
+  if (!FIVE) return null; const t = l.tags, X = w.shown ||= {}; if (t.scene === 'lift-hall') X.hall = t.act === 'lift-opens' ? 'night' : 'six'; if (t.scene === 'maternity-corridor') { X.ward = t.auto ? 'one' : 'three'; X.bare = X.ward === 'three' ? 1 : 0; } if (t.scene === 'midwives-room') X.room = 'in';
+  if (t.by) { const G = waits(l, w); if (G) return G; }
+  if (t.act && /^(porters-stairs)$/.test(t.act)) return null; return null;
+}
+
+// ---- six people with their backs to her ----
+// how: 'ring' round her, or 'line' in front of the lifts. spots: where each of them stands. there(): they have all got there. breathe(): they breathe when she does, a moment late, and as she goes low they go a little low
+const RING = [['Wen', -1.55, -1.15, -1.7], ['Oskar', -.2, -1.45, -1.55], ['Porter1', 1.1, -1.2, -1.4], ['Mags', -3.95, 1.05, 2.5], ['Porter2', -4.25, -.35, Math.PI], ['Porter3', 2.45, .15, 0]];
+function backs(w, how) {
+  const D = w.set.dance, line = w.set.line, spots = {}; (w.shown ||= {}).backs = how; if (how === 'line') PORTERS5.map(n => [n, w.people[n].b.x]).sort((a, b) => a[1] - b[1]).forEach(([n], i) => { spots[n] = line[i]; }); else for (const [n, x, z, face] of RING) spots[n] = { x: D.x + x, z: D.z + z, face };
+  const G = w.backs5 = { how, spots, air: .5, wait: 0,
+    there(dt = .016) { let all = true; G.wait += dt; for (const n in spots) { const P = w.people[n]; if (!P || P.gone) continue; P.path = null; P.b.look = null; if (Math.hypot(P.b.x - spots[n].x, P.b.z - spots[n].z) < .12) { P.b.face = spots[n].face; continue; } all = false; if (!w.walks5?.[n]) go5(w, n, { ...spots[n], v: 1.25 }); } return all || G.wait > 14; },
+    breathe(full, shrug, p, live, B, round) { G.air += (full - G.air) * .09; PORTERS5.forEach((n, i) => { const P = w.people[n]; if (!P || P.gone || w.walks5?.[n]) return; const k = P.air = (P.air ?? .5) + (full - (P.air ?? .5)) * (.07 + i % 3 * .025); P.b.air5 = { k, shrug: shrug * .5, big: 1.5 }; P.b.want.drop = live ? .055 * (1 - k) : 0; P.b.want.lean = 0; }); if (round && live) breathOf(w, 'six').at(B.way, B.u, round.speed > .05 ? Math.min(1, round.speed) : 0, .7); } };
+  return G;
+}
+
+// ---- before every line from show() in main.js ----
+export function tell5(l, { tale }) {
+  if (!FIVE || !the5) return; const t = l.tags, w = the5, act = t.act, X = w.shown ||= {}, A = w.set.at, P = n => w.people?.[n], text = l.text || '', S = P('Sunniva'), go = (n, s, o = {}) => w.goes5(n, { ...s, v: 1.3, ...o });
+  X.stage = tale.get('c05_stage'); w.dance5 = null; if (t.dance && t.music && t.music !== 'off') { w.dance5 = t.music; delete t.music; } else if (t.music && t.music !== 'off' && t.music !== 'ebb-hum' && !fits5(w, t.music)) delete t.music;
+  if (w.watch5?.done && (t.learn || t.act || t.scene || t.dance || /Berit: It was a pity/.test(text) || t.aim === 'Ask Odile why she stopped Inward.')) endWatch5(w);
+  if (S && S.sits && /Mind the lamp|Get up\. Get up/.test(text)) S.sits = null;
+  // the hall
+  if (act === 'lift-opens') { const L = w.lifts5[0]; L.want = 1; sound5(w, 'lift'); }
+  if (act === 'lift-shuts') w.after_(.5, () => { sound5(w, 'click'); w.lifts5[0].want = 0; sound5(w, 'doors'); w.after_(1.2, () => { if (S && X.hall === 'night') S.gone = 1; }); });
+  if (act === 'backs') backs(w, tale.get('ebb_backs') || 'ring');
+  if (/One lift's stuck/.test(text) || t.scene === 'lift-hall' && X.hall === 'six') X.brake = 1;
+  if (t.learn === 'ebb-six') w.after_(3, () => comesDown(w)); if (/^I'm off shift|^Again\?|^You've gone/.test(text) && S?.gone) comesDown(w, 1);
+  if (act === 'odile-speaks') { const O = P('Odile'); X.odile = 1; if (O) O.b.look = { x: w.b.x, y: 1.4, z: w.b.z }; if (w.backs5 && !w.bout) w.backs5 = null; for (const n of PORTERS5) if (P(n)) { P(n).b.air5 = null; P(n).b.want.drop = 0; } }
+  if (act === 'places-ebb') backs(w, tale.get('ebb_backs') || X.backs || 'ring');
+  if (act === 'lift-for-odile') { w.backs5 = null; const O = P('Oskar'), C = w.chair5; w.lifts5[1].want = 1; sound5(w, 'lift'); go('Oskar', { x: C.x + Math.cos(C.turn + Math.PI) * .72, z: C.z + Math.sin(C.turn + Math.PI) * .72, face: C.turn }, { then: () => { w.wheel5 = { t: 0, turn: C.turn, x: C.x, z: C.z }; } }); if (!O) w.wheel5 = { t: 0, turn: C.turn, x: C.x, z: C.z }; }
+  if (act === 'lift-goes') { w.wheel5 && (w.wheel5.last = 1); w.after_(.9, function shut() { if (w.wheel5 && w.wheel5.t < WHEEL) return w.after_(.3, shut); w.lifts5[1].want = 0; sound5(w, 'doors'); w.after_(1.3, () => { X.odileGone = 1; for (const n of ['Odile', 'Oskar']) if (P(n)) P(n).gone = 1; w.chair5 = null; }); }); }
+  if (act === 'sunniva-to-door' && S) { S.b.want.chair = S.b.chair = 0; go('Sunniva', A.door, { through: 0 }); X.atDoor = 1; }
+  if (act === 'porters-stairs') PORTERS5.filter(n => P(n) && !P(n).gone && !(n === 'Oskar' && w.wheel5)).sort((a, b) => P(b).b.x - P(a).b.x).forEach((n, i) => w.after_(i * .7, () => go(n, { x: A.stairs.x - .1, z: .7, face: -1.4 }, { v: 1.5, then: () => go(n, { x: A.stairs.x + .25, z: -.55, face: -1.4 }, { v: 1.2, through: 1, then: () => { P(n).gone = 1; } }) })));
+  // the ward
+  if (act === 'bed-out') bedOut(w);
+  if (act === 'ines-in') bedIn(w);
+  if (act === 'shoulder') w.arm5 = { t: 0 };
+  if (act === 'baby-cries') sound5(w, 'cry');
+  if (/Sit down a minute/.test(text) && S) { sits(w, 'Sunniva', A.sit); } if (/What was "hm"\?/.test(text)) { X.sitting = 1; if (S && !S.sits) sits(w, 'Sunniva', A.sit); }
+  if (act === 'tin-out') { w.tin5 = { t: 0 }; } if (t.object === 'tin-open') { sound5(w, 'tape'); if (w.tin5) w.tin5.open = 1; } if (/try Ebb with six people/.test(text)) { X.sitting = 0; w.tin5 = null; }
+  // the midwives' room
+  if (act === 'sideways') sits(w, 'Sunniva', A.chair, 1);
+  if (/puts her hand flat on the wall/.test(text) || act === 'palm-wall') { if (S) { S.sits = null; const lies = w.lies5; go('Sunniva', lies ? A.palm : { ...A.palm }, { then: () => { w.palm5 = { t: 0 }; } }); } }
+  if (act === 'sunniva-up' && S) { S.sits = null; go('Sunniva', A.sunniva); }
+  if (act === 'call-bell') { w.bell5 = 5; sound5(w, 'buzz'); }
+  if (act === 'sunniva-out' && S) { S.sits = null; X.out = 1; go('Sunniva', { x: A.door.x + .35, z: .5, face: -1.6 }, { v: 1.6, then: () => go('Sunniva', { ...A.door, face: -1.6 }, { v: 1.3, through: 1, then: () => { S.gone = 1; } }) }); }
+  if (act === 'sunniva-back' && S) { X.out = 0; S.gone = 0; S.b.place(A.door.x, A.door.z, Math.PI / 2); go('Sunniva', { x: A.door.x + .35, z: .6, face: .4 }, { through: 1, then: () => go('Sunniva', A.sunniva) }); }
+  if (/You're holding yourself up/.test(text)) lies(w); if (/One of her hands has gone to your knee/.test(text) && w.lies5) w.lies5.knee = 0; if (/You sit up, take a big breath/.test(text) && w.lies5) w.lies5.curl = 0; if (/Get up\. Get up/.test(text)) gets(w);
+}
+const WHEEL = 4.6;
+function sits(w, n, s, sideways) { const P = w.people[n]; P.on5 = 0; w.goes5(n, { ...s, v: 1.25, then: () => { P.sits = { ...s, sideways }; P.on5 = 1; P.b.seatY = s.y || .43; } }); }
+function lies(w) { const A = w.set.at; if (w.lies5) return; w.path = null; w.lies5 = { k: 0, tight: 1, head: 0, air: .5, x: A.bed.x, z: A.bed.z, y: A.bed.y, from: null }; sits(w, 'Sunniva', A.sit); w.people.Sunniva.b.seatY = A.sit.y; }
+function gets(w) { if (w.lies5) w.lies5.up = 1; const S = w.people.Sunniva; S.sits = null; S.on5 = 0; w.palm5 = null; w.goes5('Sunniva', { ...w.set.at.sunniva, v: 1.3 }); }
+function comesDown(w, quick) { // out of the lift, with her coat over one arm, and along behind them to the desk
+  const S = w.people?.Sunniva, A = w.set.at; if (!S || !S.gone && !S.in5 || w.shown.hall !== 'six') return; S.gone = 0; S.in5 = 0; S.coat = 1; w.shown.down = 1; S.b.place(A.sunniva.x, A.sunniva.z, Math.PI / 2); w.lifts5[0].want = 1; sound5(w, 'lift');
+  w.after_(quick ? .7 : 1.3, () => { S.in5 = null; w.goes5('Sunniva', { x: A.sunniva.x - .3, z: .62, face: Math.PI, v: 1.2, through: 1, then: () => { w.lifts5[0].want = 0; w.goes5('Sunniva', { x: A.desk.x + .4, z: .62, face: Math.PI, v: 1.25, then: () => w.goes5('Sunniva', { ...A.desk, v: 1.1 }) }); } }); });
+}
+function bedOut(w) { const A = w.set.at, S = w.people.Sunniva; S.gone = 0; S.in5 = null; w.door5.ward = 1; w.bed5 = { x: A.out.x, z: -1.5, turn: Math.PI / 2, breath: .5 }; w.bedOut = { t: 0, way: 1 }; S.b.place(A.out.x, -1.5 + BED.half + .42, -Math.PI / 2); S.b.face = -Math.PI / 2; S.b.handW = { l: 1, r: 1 }; w.shown.bed = 1; }
+function bedIn(w) { w.door5.far = 1; w.bedOut = { t: 0, way: -1, x: w.bed5.x, z: w.bed5.z }; w.shown.bed = 2; const M = w.people.Marit; if (M) { M.gone = 0; M.b.place(w.set.at.away.x + .42, -.5, Math.PI / 2); M.b.face = Math.PI / 2; } w.goes5('Sunniva', { ...w.set.at.sunniva, v: 1.1 }); }
+
+// where a thing is that is seen in the middle of a doorway while it goes deeper in: what is farther off is drawn nearer to the middle of the picture
+const deep = (w, s, z) => { const S = w.set, m = S.middle; return z >= s.z ? s.x + (m + (s.x - m) * S.size(s.z) / S.size(0) - s.x) * smooth(s.z, 0, z) : m + (s.x - m) * S.size(s.z) / S.size(z); };
+// the bed comes out of a door foot first, turns, and stands along the wall. At the last door it turns the other way and goes in, and there is somebody inside who has got it
+function rolls(w, dt) {
+  const R = w.bedOut, B = w.bed5; if (!R || !B) return; R.t += dt; const A = w.set.at, S = w.people.Sunniva, b = S.b, x0 = B.x, z0 = B.z, turn0 = B.turn; let done = 0;
+  if (R.way > 0) { const a = smooth(0, 2.6, R.t), c = smooth(2.4, 5.2, R.t); B.z = lerp(lerp(-1.5, 1.75, a), A.bed.z, c); B.x = lerp(deep(w, A.out, Math.min(0, B.z)), A.bed.x, c); B.turn = Math.PI / 2 * (1 - c); if (R.t > 3.2) w.door5.ward = 0; const f = [Math.cos(B.turn), Math.sin(B.turn)], X = B.x + f[0] * (BED.half + .42), Z = B.z + f[1] * (BED.half + .42), d = Math.hypot(X - b.x, Z - b.z); w.back5?.(b, dt, d, X, Z, B.turn + Math.PI); b.hands = { l: { p: [.42, .9, -.24], dir: [1, -.2, 0], palm: [0, -1, 0], curl: .85 }, r: { p: [.42, .9, .24], dir: [1, -.2, 0], palm: [0, -1, 0], curl: .85 } }; if (R.t > 5.3) { done = 1; b.hands = { l: null, r: null }; } }
+  else { const a = smooth(.6, 3.2, R.t), c = smooth(2.6, 5.4, R.t); B.turn = -Math.PI / 2 * a; B.z = lerp(lerp(R.z, 2.1, a), -1.5, c); B.x = lerp(R.x, deep(w, A.away, Math.min(0, B.z)), a); const M = w.people.Marit; if (M) { M.b.z = lerp(-.5, -.75, c); M.b.x = A.away.x + .42; } if (R.t > 5.4) { w.door5.far = 0; if (R.t > 6.6) { done = 1; w.bed5 = null; if (M) M.gone = 1; } } }
+  const v = Math.hypot(B.x - x0, B.z - z0) / Math.max(dt, 1e-3) + Math.abs(B.turn - turn0) / Math.max(dt, 1e-3) * .5; w.wheelsAt = v; if (done) { w.bedOut = null; w.wheelsAt = 0; }
+}
+
+export const strip5 = (B, counting) => { if (FIVE) slip5(B?.inner5 && !B.over ? B.inner5 : B, counting); };
+
+if (FIVE) {
+  window.MARKING_STORY = window.MARKING_STORY_5; saveAs(KEY5); if (asked === '5') shelf.set(KEY5, null);
+  Object.assign(OPEN, { chapter: '5. Ebb', other: { label: 'or go back to the first chapter', go: first } }); Object.assign(CARDS, CARDS5); Object.assign(OTHERS, PEOPLE5); Object.assign(rooms, SETS5); Object.assign(SETS, SETS5);
+  Object.assign(HOW, {
+    'ebb-bed': { hold: 'Hold → and breathe with space: hold it to breathe in, let go to breathe out. The bed rolls when you let go.', press: 'Press → once, and breathe with space: press to breathe in, press again to breathe out. The bed rolls on the breath out.' },
+    'ebb-held': { hold: 'Hold space to breathe in for four. Let go to breathe out for five.', press: 'Press space to breathe in for four. Press again to breathe out for five.' },
+    'ebb-one': { hold: 'Let go of space to breathe out, hold it to breathe in. The arrows say where you go.', press: 'Press space to breathe in, press again to breathe out. The arrows say where you go.' },
+    'ebb-two': { hold: 'Keep ← down for the whole breath out, and press ↑ in the middle of it.', press: 'Press ← once, and ↑ in the middle of the breath out.' },
+    'ebb-three': { hold: 'You come in on the breath that you know. Then ←, then ↓, then → while the air comes back.', press: 'You come in on the breath that you know. Then ←, then ↓, then →.' },
+    'ebb-four': { hold: 'At the top of the jump, let go of every key.', press: 'At the top of the jump, press space to let go. Then nothing until the air comes back.' },
+    ebb: { hold: 'All five breaths, at their own speed.', press: 'All five breaths, at their own speed.' }, 'ebb-six': { hold: 'All five breaths. They breathe when you breathe.', press: 'All five breaths. They breathe when you breathe.' }, 'ebb-again': { hold: 'All five breaths. They breathe when you breathe.', press: 'All five breaths. They breathe when you breathe.' },
+    'ebb-top': { hold: 'Each part has the keys you learned it with.', press: 'Each part has the keys you learned it with.' }, 'ebb-heart': BY_HEART, 'ebb-top-heart': BY_HEART,
+  });
+  Object.assign(KINDS, { phrase5: Phrase5, bed5: Bed5, held5: Held5, top: Top5, heart: function (w, id, data, o) { return id === 'ebb-heart' ? new Phrase5(w, id, data, o) : new TopHeart5(w, id, data, o); } }); for (const k in PHRASES5) BOUTS[k] = { kind: 'phrase5', as: 'phrase', ...PHRASES5[k] }; for (const k in BEDS5) BOUTS[k] = BEDS5[k];
+  BOUTS['ebb-top'] = { kind: 'top' }; BOUTS['ebb-heart'] = { ...PHRASES5['ebb-six'], kind: 'heart', heart: 1, off: {} }; BOUTS['ebb-top-heart'] = { kind: 'heart' };
+
+  const W = World.prototype, over = (name, f) => { const was = W[name]; W[name] = function (...a) { return f.call(this, (...b) => was.apply(this, b), ...a); }; }, ours = w => w.set.id in SETS5; let heard = false;
+  const DECIDE = { 'hall-floor': 'restore', 'hall-rail': 'leave', sunniva: 'remake' };
+  over('remark', function (was, what, how, n) { return was(ours(this) && how === 'try' && DECIDE[what] || what, how, n); });
+  over('go', function (was, ...a) { the5 = this; if (!heard) { heard = true; listen3(this); } was(...a); });
+  over('size', function (was) { const S = this.set, A = S.wide && ART[S.id + '-ground']; if (ours(this) && A?.ready && A.x0 == null) Object.assign(A, { px: A.img.width / S.wide * S.k, x0: -79 / S.k, top: S.f / S.k }); was(); });
+  over('at', function (was, z) { const S = this.set; if (!ours(this)) return was(z); const V = this.view(), s = V.S * S.size(z), c = V.x(S.middle); return { S: s, x: x => c + (x - S.middle) * s, y: (y, w) => this.F - y * s + z * V.S * .28 + (w - z) * s * .28 }; });
+  over('aim', function (was, V) { const A = was(V); if (A && ours(this) && !this.lies5) A.y = Math.max(A.y - this.H * .05 * this.zk, this.H - (this.H - A.zy) * A.z); return A; });
+  over('wearing', function (was) { const o = was(); if (ours(this)) { o.coat = 0; o.shoes = this.shown?.bare ? 0 : 1; } return o; });
+  W.goes5 = function (n, to) { go5(this, n, to); }; W.sits5 = function (n, s) { const P = this.people[n]; if (!P.on5 && !this.walks5?.[n]) sits(this, n, s); }; W.six5 = function (B) { if (B.data.from) return this.backs5; const how = this.shown?.backs || 'ring'; return this.backs5?.how === how ? Object.assign(this.backs5, { wait: 0 }) : backs(this, how); };
+  W.line5 = function () { const how = this.shown?.backs; backs(this, 'line'); if (how) this.shown.backs = how; };
+  if (!W.toward) W.toward = function (kx, v) { const B = this.bout, z = B?.stand?.z ?? this.set.box?.[3]; if (!ours(this) || z == null) return { x: kx * v, z: 0 }; return { x: kx * v, z: clamp((z - this.b.z) * 1.4, -.5, .5) }; };
+  W.back5 = function (b, dt, d, X, Z, face) { const v = Math.min(2.2, d / Math.max(dt, 1e-3)); b.phase = (b.phase - v * dt / 1.25 + 1) % 1; b.x = X; b.z = Z; b.heading = b.face = face; b.vx = b.vz = 0; b.lock = { l: null, r: null }; b.off = { l: [0, 0], r: [0, 0] }; b.walk5 = v; };
+
+  // ---- arriving: who is there, and what has already happened ----
+  function arrive(w) {
+    const S = w.set, A = S.at, X = w.shown ||= {}; w.shownWas = w.shown; w.ambHere = false; w.walks5 = {}; w.watch5 = w.watch3 = w.backs5 = w.bed5 = w.bedOut = w.lies5 = w.palm5 = w.arm5 = w.tin5 = w.wheel5 = w.chair5 = null; w.bell5 = 0; w.lifts5 = [{ open: 0, want: 0 }, { open: 0, want: 0 }]; w.door5 = { ward: 0, wardO: 0, far: 0, farO: 0 }; w.b.air5 = null; w.b.clip5 = null;
+    const P = (n, s, o) => Object.assign(w.person(n, s), o);
+    if (S === liftHall) {
+      if (X.hall !== 'six') P('Sunniva', A.sunniva, { cups: 1 }).in5 = 0;
+      else {
+        S.line.forEach((s, i) => P(PORTERS5[i], PORTERS5[i] === 'Oskar' ? A.oskar : s)); const O = P('Odile', A.odile); O.b.seatY = .5; O.b.chair = O.b.want.chair = 1; w.chair5 = { x: A.odile.x, z: A.odile.z, turn: A.odile.face }; const N = P('Sunniva', X.stood ? A.desk : A.sunniva, { coat: 1 }); if (!X.stood && !X.down) N.gone = 1; else if (X.down) { N.b.place(A.desk.x, A.desk.z, A.desk.face); N.b.face = A.desk.face; }
+        if (X.odileGone) { O.gone = 1; w.people.Oskar.gone = 1; w.chair5 = null; }
+      }
+    } else if (S === ward) {
+      const N = P('Sunniva', A.sunniva); P('Marit', A.away).gone = 1; if (X.ward !== 'three') { if (X.bed === 1) { w.bed5 = { ...A.bed, turn: 0, breath: .5 }; N.b.place(A.bed.x + 1.44, A.bed.z, Math.PI); N.b.face = Math.PI; } else if (!X.bed) N.gone = 1; } else { w.b.place(X.fromRoom === 0 ? S.start.x : S.spots['midwives-door'].x, S.start.z, Math.PI); w.b.face = Math.PI; w.cam = w.camAt(); }
+    } else { const N = P('Sunniva', X.room === 'back' ? A.door : A.chair); if (X.room === 'back') { if (X.out === 0) w.goes5('Sunniva', { x: A.door.x + .35, z: .6, face: .4, through: 1, then: () => w.goes5('Sunniva', { ...A.sunniva, v: 1.3 }) }); else N.gone = 1; } else { N.b.seatY = A.chair.y; N.sits = { ...A.chair, sideways: 1 }; N.on5 = 1; N.b.chair = N.b.want.chair = 1; } }
+  }
+  over('enter_', function (was, id) { was(id); if (ours(this)) arrive(this); });
+
+  // ---- every frame ----
+  const taken = w => w.bout?.owns?.() || w.bout?.inner5 || !!w.watch5 && !w.watch5.done || !!w.lies5;
+  over('update', function (was, dt) { const K = this.keys; this.dt5 = dt; if (ours(this) && taken(this)) this.keys = {}; try { was(dt); } finally { if (this.keys !== K) this.keys = K; } });
+  over('zones', function (was, dt) { if (!this.finale && !this.watch5 && !this.lies5) was(dt); });
+  over('dancing', function (was, dt) {
+    was(dt); if (!ours(this)) return; if (this.shownWas !== this.shown) { const at = [this.b.x, this.b.z, this.b.heading]; if (!this.bout) { arrive(this); if (S0(this)) this.b.place(...at); } this.shownWas = this.shown; } const X = this.shown, S = this.set, b = this.b, N = this.people?.Sunniva, nb = N && !N.gone ? N.b : null;
+    for (const L of this.lifts5) L.open += clamp(L.want - L.open, -dt / .9, dt / .9); { const D = this.door5; D.wardO += clamp(D.ward - D.wardO, -dt / .7, dt / .7); D.farO += clamp(D.far - D.farO, -dt / .7, dt / .7); } this.bell5 = Math.max(0, this.bell5 - dt);
+    watch5On(this, dt); rolls(this, dt); wheelIn(this, dt); aside(this); walk5(this, dt); seats(this, dt); stale(this);
+    if (nb) gestures(this, N, nb, dt);
+    if (nb && N.b.walk5 && this.bedOut?.way > 0) { /* backwards, pulling */ N.b.walkW += (Math.min(1, N.b.walk5 * 1.4) - N.b.walkW) * (1 - Math.exp(-8 * dt)); }
+    if (X.sitting && !this.bout) { const moves = !!this.keys.left !== !!this.keys.right || this.path; if (moves) X.up5 = 1; else if (!X.up5 || Math.abs(b.x - S.spots['corridor-wall'].x) < .3) { X.up5 = 0; b.want.sit = 1; b.face = 1.25; b.look = nb ? { x: nb.x, y: .9, z: nb.z } : null; } }
+    if (this.shown.atDoor && nb && !this.walks5.Sunniva && !this.watch5) nb.face = .3;
+    for (const q of [b, ...Object.values(this.people || {}).map(P => P.b)]) { const own = q.clip5?.own; if (own && (own instanceof Phrase5 || own instanceof Top5) && this.bout !== own && this.bout?.inner5 !== own) q.clip5 = null; wear5(this, q, dt); }
+    if (this.bout === null && b.air5 && !this.watch5) { b.air5.k *= Math.exp(-dt); b.air5.shrug *= Math.exp(-4 * dt); if (b.air5.k < .02) b.air5 = null; }
+    if (this.lies5) bedside(this, dt);
+    for (const [n, q] of [['', b], ...Object.entries(this.people || {}).map(([n, P]) => [n, P.b])]) { const A = q.air5; if (A) { const c = q.airNow ||= { k: 0, shrug: 0 }; for (const k of ['k', 'shrug']) c[k] += (A[k] - c[k]) * (1 - Math.exp(-14 * dt)); breathe5(this, q, c.k, c.shrug, A.big || 1); } else q.airNow = null; }
+    soft5(this, b, dt); if (nb) soft5(this, nb, dt);
+  });
+  function aside(w) { // Berit is walked at somebody who only stands there: they step back out of the way
+    const b = w.b, K = w.keys, dir = (K.right ? 1 : 0) - (K.left ? 1 : 0) || Math.sign(w.path ? w.path.x - b.x : 0); if (!dir || w.watch5 || w.bout?.owns?.()) return; for (const [n, P] of Object.entries(w.people || {})) { const q = P.b, dx = q.x - b.x; if (P.gone || P.sits || P.in5 != null || n === 'Odile' || n === 'Marit' || w.walks5[n] || q.clip5 || w.bedOut || w.bed5 && n === 'Sunniva' || dx * dir < 0 || Math.abs(dx) > 1.3 || Math.abs(q.z - b.z) > .55) continue; if (w.path && Math.abs(w.path.x - b.x) < Math.abs(dx) - .5) continue; go5(w, n, { x: q.x, z: b.z - .85, face: dx > 0 ? Math.PI : 0, v: 1.1 }); }
+  }
+  function seats(w, dt) { for (const P of Object.values(w.people || {})) { const s = P.sits; if (!s) continue; const b = P.b; if (s.y) { b.seatY = s.y; b.want.chair = 1; } else { b.want.sit = 1; if (!w.arm5 && !w.tin5) b.hands = { l: { p: [.34, .4, -.2], dir: [1, -.2, .2], palm: [0, -1, 0], curl: .3 }, r: { p: [.34, .4, .2], dir: [1, -.2, -.2], palm: [0, -1, 0], curl: .3 } }; } b.face = s.face ?? 1.2; const k = 1 - Math.exp(-5 * dt); b.x += (s.x - b.x) * k; b.z += (s.z - b.z) * k; } if (w.set === midwives) { const P = w.people.Sunniva; if (P && !P.sits && P.b.want.chair) P.b.want.chair = 0; } }
+  function gestures(w, P, b, dt) {
+    const idle = !b.clip5 && !w.walks5.Sunniva && !w.bout?.bed; if (w.arm5) { w.arm5.t += dt; const t = w.arm5.t; if (t > 4) w.arm5 = null; b.hands = t > 3.4 ? { l: null, r: null } : { l: null, r: { p: [.14, 1.34 + .12 * smooth(0, .6, t) + (t > 1.4 ? .012 * Math.sin(t * 20) : 0), .3], dir: [.2, 1, .1], palm: [0, 0, -1], curl: .2 } }; b.air5 = null; return; }
+    if (w.palm5) { w.palm5.t += dt; const t = w.palm5.t; b.hands = t > 5 ? { l: null, r: null } : { l: null, r: { x: b.x + .42, y: 1.28, z: .02, dir: [.4, .9, -.2], palm: [.2, 0, -1], curl: .03 } }; b.want.fold = t > 5 ? 0 : .1; b.look = t < 4.4 ? { x: b.x + .6, y: .5, z: 0 } : null; if (t > 5.6) w.palm5 = null; return; }
+    if (w.tin5) { w.tin5.t += dt; b.look = { x: b.x + .2, y: .5, z: b.z + .4 }; b.hands = { l: { p: [.3, .5, -.06], dir: [1, .1, .3], palm: [0, 1, 0], curl: .4 }, r: { p: [.32, .52, .1], dir: [1, .1, -.3], palm: [0, .4, -1], curl: .5 } }; P.hold = w.tin5.t > .8 ? w.tin5.open ? 'tin5-open' : 'tin5' : null; return; }
+    if (P.hold === 'tin5' || P.hold === 'tin5-open') P.hold = null;
+    if (P.cups) { b.hands = { l: { p: [.3, 1.0, -.2], dir: [1, .1, 0], palm: [0, 0, 1], curl: .8 }, r: { p: [.3, 1.0, .2], dir: [1, .1, 0], palm: [0, 0, -1], curl: .8 } }; P.hold = 'cups5'; return; }
+    if (P.coat && idle && !w.watch5) { b.hands = { l: { p: [.24, .98, -.12], dir: [.6, .1, .6], palm: [0, 1, 0], curl: .4 }, r: null }; P.hold = 'coat5'; } else if (P.hold === 'coat5') { P.hold = w.walks5.Sunniva && !w.watch5 ? 'coat5' : null; if (!w.walks5.Sunniva && !(w.watch5?.id === 'ebb-remade')) b.hands = { l: null, r: null }; }
+    if (w.set.id === 'maternity-corridor' && !w.bout && idle && !P.sits && !w.bedOut && b.hands.l && !w.arm5) b.hands = { l: null, r: null };
+  }
+
+  // ---- lying on the bed, on her side with her back to us. The body's own lying is on its back: it is turned about its length ----
+  const SIDE = {}; function sidePose(w, L) {
+    const m = w.m, I = m.i, q = SIDE.q ||= new Float32Array(m.n * 3), b = w.b, was = [b.x, b.z, b.heading], t = b.t, set = (n, x, y, z) => { const i = I[n] * 3; q[i] = (L.x + x) * 1000; q[i + 1] = (L.y + y) * 1000; q[i + 2] = (L.z + z) * 1000; }; void was; void t;
+    // along x, her head to the left. y up from the mattress, z towards us: her back is on our side
+    const T = L.tight, a = L.air, up = .035 * T + .012 * a, hd = .055 * (1 - L.head) * 1, br = .012 * a, k = L.kneeK || 0; set('pelvis', 0, .17, 0); set('spine', -.225, .15 + .02 * T, .02 + br); set('chest', -.45, .165 + up * .5, .03 + br * 1.5); set('neck', -.6, .17 + hd * .7, .01); set('head', -.69, .165 + hd, -.03); set('nose', -.68, .16 + hd, -.145); set('lEar', -.685, .092 + hd, -.035); set('rEar', -.695, .238 + hd, -.03);
+    for (const [c, s] of [['l', -1], ['r', 1]]) { const y = s > 0 ? 1 : 0, sh = [-.46 - (y ? .045 * T : 0), y ? .33 + up * 1.4 : .035, y ? .02 + .045 * T : -.02]; set(c + 'Shoulder', ...sh); const el = y ? [-.28, .27 + up, -.2] : [-.3, .04, -.24], wr = y ? [-.4, .1, -.36] : [-.52, .05, -.3]; set(c + 'Elbow', ...el); set(c + 'Wrist', ...wr); set(c + 'Hand', wr[0] - .06, wr[1] - .02, wr[2] - .05); set(c + 'Index', wr[0] - .07, wr[1], wr[2] - .06); set(c + 'Pinky', wr[0] - .05, wr[1] - .035, wr[2] - .04); set(c + 'Thumb', wr[0] - .03, wr[1] + .02, wr[2] - .06);
+      const h = [0, y ? .27 : .085, 0], f = y ? .34 + .3 * k : .28, th = .4, sn = .4, kn = [h[0] + Math.cos(f + .2) * th, y ? .235 + .05 * k : .06, -Math.sin(f + .2) * th], an = [kn[0] + Math.cos(y ? .45 + .9 * k : .4) * sn, y ? .14 : .045, kn[2] + Math.sin(y ? .45 + .9 * k : .4) * sn]; set(c + 'Hip', ...h); set(c + 'Knee', ...kn); set(c + 'Ankle', ...an); set(c + 'Heel', an[0] + .04, an[1], an[2] + .04); set(c + 'Toe', an[0] + .1, an[1] - .01, an[2] - .1); }
+    return q;
+  }
+  function bedside(w, dt) {
+    const L = w.lies5, b = w.b, N = w.people.Sunniva, n = b.pose.length; if (L.k === 0 && !L.up) L.from = null; L.k = clamp(L.k + (L.up ? -1 : 1) * dt / 1.5); if (!w.bout) L.air = .5 + .5 * Math.sin(w.t * 1.2);
+    if (L.knee != null) { L.knee += dt; const t = L.knee; L.kneeK = smooth(.6, 1.8, t) - smooth(2.2, 3.4, t); if (t > 4.4) { L.knee = null; L.kneeK = 0; } } if (L.curl != null) { L.curl += dt; if (L.curl > 5) L.curl = null; } const curl = L.curl == null ? 0 : smooth(0, 1, L.curl) - smooth(3.6, 4.8, L.curl);
+    if (L.up && L.k <= 0) { w.lies5 = null; b.want.chair = b.chair = 0; b.face = .5; return; }
+    // first she sits on the edge, and then she is down
+    b.vx = b.vz = 0; const sit = smooth(0, .42, L.k), down = smooth(.4, 1, L.k) * (1 - curl); b.seatY = L.y; b.face = 1.45; b.want.chair = b.chair = Math.max(sit, curl); b.x += (L.x - b.x) * Math.min(1, dt * 4); if (down > 0) { const q = sidePose(w, L); b.pose.set(down >= 1 ? q : w.passage.mix(b.pose, q, down, L.mix ||= new Float32Array(n))); } if (down > .5) b.air5 = null; b.stir = true; if (!w.bout && curl) b.air5 = { k: smooth(0, 1.2, L.curl), shrug: .4 * smooth(1, 2, L.curl) };
+    if (N.on5 && N.sits && down > .8) { const a = N.b, h = (x, y, s) => ({ x: L.x + x, y: L.y + y, z: L.z + .1, dir: [.6, .7, 0], palm: [.4, -.2, s], curl: .06 }), kn = b.joint('rKnee'); a.hands = { l: h(-.36, .24, 0), r: L.knee != null && L.knee < 3.7 ? { x: kn[0], y: kn[1] + .05, z: kn[2] + .06, dir: [.7, -.4, 0], palm: [0, -1, 0], curl: .4 } : h(-.16, .22, 0) }; a.look = { x: L.x - .3, y: L.y + .3, z: L.z }; a.want.fold = .12; } else if (N.on5) { N.b.hands = { l: null, r: null }; N.b.want.fold = 0; }
+  }
+  function wheelIn(w, dt) { // she is turned round, and goes into the lift backwards with Oskar behind her
+    const C = w.chair5, O = w.people?.Odile, R = w.wheel5; if (!C || !O || O.gone) return; if (R && R.t < WHEEL) { R.t += dt; const L = w.set.at, a = smooth(0, 1.8, R.t), c = smooth(1.7, WHEEL, R.t), gap = .72; C.turn = lerp(R.turn, Math.PI / 2, a); C.x = lerp(R.x, w.set.at.odile.x - .02, c); const z = lerp(R.z, -.42, c); C.roll = (C.roll || 0) + (z - C.z) / .31; C.z = z; const k = w.people.Oskar; if (k && !k.gone) { const X = C.x - Math.cos(C.turn) * gap, Z = C.z - Math.sin(C.turn) * (gap - .25 * c), d = Math.hypot(X - k.b.x, Z - k.b.z); w.back5(k.b, dt, d, X, Z, C.turn); k.b.hands = { l: { p: [.4, .97, -.24], dir: [1, 0, 0], palm: [0, -1, 0], curl: .8 }, r: { p: [.4, .97, .24], dir: [1, 0, 0], palm: [0, -1, 0], curl: .8 } }; } void L; }
+    O.b.x = C.x - Math.cos(C.turn) * .05; O.b.z = C.z - Math.sin(C.turn) * .05; O.b.heading = O.b.face = C.turn; O.b.chair = O.b.want.chair = 1; O.b.seatY = .5; O.b.hands = { l: { p: [.3, .72, -.2], dir: [1, 0, .2], palm: [0, -1, 0], curl: .3 }, r: { p: [.3, .72, .2], dir: [1, 0, -.2], palm: [0, -1, 0], curl: .3 } };
+  }
+
+  over('startBout', function (was, id, args, fn) { if (this.watch5) endWatch5(this); this.touching = null; if (this.lies5 && id !== 'ebb-held') gets(this); const S = this.shown; if (S) S.sitting = 0; if (ours(this) && id !== 'ebb-held' && this.people.Sunniva) this.people.Sunniva.sits = null; return was(id, args, fn); });
+  over('endBout', function (was, v, fn) { for (const P of Object.values(this.people || {})) { if (!this.backs5?.spots[P.name]) P.b.air5 = null; P.b.want.drop = 0; if (P.name === 'Sunniva' && !this.lies5) P.b.want.fold = 0; } was(v, fn); });
+  over('playDance', function (was, id, memory) { if (!begin5(this, id, memory, this.dance5)) was(id, memory); });
+
+  // ---- how near we are ----
+  over('near', function (was) {
+    const v = this.bout?.view?.() || this.watch5 && watch5View(this); if (v) return v; if (this.finale?.kind === 'watched5') return null; if (!ours(this)) return was(); const P = this.people || {}, z = this.set.z[1];
+    if (this.lies5) return this.hold_([[{ x: this.lies5.x, z }, .95, 1.1]], .7); if (this.tin5 || this.shown.sitting && !this.shown.up5 && this.b.sit > .5) return this.hold_([[this.b, .7, .4], [P.Sunniva.b, .4, .8]], .8); if (this.arm5 || this.palm5) return this.hold_([[P.Sunniva.b, .8, .8], [this.b, .5, .5]], .55); if (this.bedOut || this.bed5) return this.hold_([[{ x: this.bed5?.x ?? this.set.at.away.x, z }, 2.2, 2.2]], .42);
+    if (this.shown.odile && this.chair5 && !this.bout && Math.abs(this.b.x - this.chair5.x) < 6.5 && !Object.values(this.hot).some(c => c.decision)) return this.hold_([[this.b, .6, .6], [P.Odile.b, .7, .7]], .5); return was();
+  });
+  over('bodySpot', function (was, id) { const s = was(id); if (s || !ours(this)) return s; if (id !== 'sunniva') return null; const P = this.people?.Sunniva; if (!P || P.gone) return null; const x = clamp(P.b.x + (this.b.x <= P.b.x ? -.85 : .85), ...this.set.bounds); return { x, z: this.set.box[3], face: x < P.b.x ? 0 : Math.PI, look: [P.b.x, 1.4, P.b.z] }; });
+
+  // ---- drawing ----
+  over('drawPerson', function (was, g, V, P) {
+    if (!ours(this)) return was(g, V, P); const b = P.b, look = PEOPLE5[P.name]?.look; if (P.in5 != null && !this.inside5) return; if (b.z < .05 && this.holes5?.has(P.name) && !this.inside5) return; /* drawn in the doorway */
+    if (P.name === 'Odile' && this.chair5) wheelchair(this, g, this.chair5, 'under'); if (look) { if (!b.chair) this.stand(g, V, b, { x: b.x, y: b.gy, z: b.z }); flat(this, g, P.name, b, look, V); }
+    else { const F = this.figs5 ||= {}; F[P.name] ||= new Drawn(P.name, PEOPLE5[P.name].person); this.figD = F[P.name]; was(g, V, { ...P, name: P.name === 'Sunniva' && this.shown?.bare ? 'SunnivaBare' : P.name }); const pose = this.figD?.is && !this.plainFigure ? this.figD.inDrawing({ x: b.x, y: b.gy, z: b.z }) : b.pose; details5(this, g, V, P, pose); if (P.hold) this.heldThing(g, V, b, pose, P.hold, 1); }
+    if (P.name === 'Odile' && this.chair5) wheelchair(this, g, this.chair5, 'over');
+  });
+  over('peopleAt', function (was, front, g, V, B) {
+    if (!ours(this)) return was(front, g, V, B); const S = this.set, P = this.people || {}, X = this.shown || {}, H = this.holes5 = new Set(), inn = n => { const q = P[n]; if (!q || q.gone) return; this.inside5 = 1; try { this.drawPerson(g, this.at(q.b.z), q); } finally { this.inside5 = 0; } }, behind = Object.values(P).filter(q => !q.gone && (q.b.z < .05 || q.in5 != null)).sort((a, b) => a.b.z - b.b.z).map(q => q.name); for (const n of behind) H.add(n); const near = (n, x, r) => Math.abs(P[n].b.x - x) < r;
+    if (S === liftHall) {
+      if (X.hall === 'six') front.push([-9.5, () => morning(this, g, V)]); if (this.watch5?.light) front.push([-9, () => pool(this, g, V, S.dance.x, S.dance.z, this.watch5.light)]);
+      S.lifts.forEach((L, i) => front.push([-8 + i * .1, () => drawLift(this, g, V, i, this.lifts5[i].open, () => behind.filter(n => near(n, S.at[i ? 'odile' : 'sunniva'].x, .7)).forEach(inn))])); front.push([-7.7, () => { const at = hole(this, V); inHole(g, at, [1704, 1806], 462, () => behind.filter(n => near(n, S.at.stairs.x, .8)).forEach(inn)); }]);
+    } else if (S === ward) {
+      const bedIn = this.bed5 && this.bed5.z < 1.15, bed = () => { drawBed(this, g, this.bed5); inesHead(this, g, this.bed5, { shut: Math.sin(this.t * .9) > .97 }); };
+      front.push([-8, () => wardOut(this, g, V, this.door5.wardO, () => { behind.filter(n => near(n, S.at.out.x, .9)).forEach(inn); if (bedIn && near5(this.bed5.x, S.at.out.x)) bed(); })]); front.push([-7.9, () => drawDoor(this, g, V, this.door5.farO, () => { behind.filter(n => near(n, S.at.away.x, .9)).forEach(inn); if (bedIn && near5(this.bed5.x, S.at.away.x)) bed(); })]);
+      if (this.bed5) front.push([Math.max(this.bed5.z, .02), () => { if (!bedIn) return bed(); const at = hole(this, V), y = at(0, 751)[1]; g.save(); g.beginPath(); g.rect(-50, y, this.W + 100, this.H); g.clip(); bed(); g.restore(); }]); if (this.bell5 > 0) front.push([-7, () => redLamp(this, g, V, smooth(0, .4, this.bell5))]);
+    } else { front.push([-8, () => { const at = hole(this, V); inHole(g, at, [124, 256], 370, () => behind.filter(n => near(n, S.at.door.x, .9)).forEach(inn)); }]); if (this.bell5 > 0) front.push([-7, () => redLamp(this, g, V, smooth(0, .4, this.bell5) * (.6 + .4 * Math.sin(this.t * 9)))]); }
+    was(front, g, V, B);
+  });
+  const S0 = w => w.set !== ward || w.shown.ward !== 'three';
+  const near5 = (a, b) => Math.abs(a - b) < .6;
+  over('floorMarks', function (was, g, V, B, D, pt) { was(g, V, B, D, pt); if (!ours(this) || !B || B.over || B.state !== 'place' || !B.startAt) return; const pos = B.startAt, A = this.at(pos.z), x = A.x(pos.x), y = A.y(0, pos.z), u = A.S * .14; g.save(); g.lineCap = 'butt'; for (const c of [1, -1]) { g.strokeStyle = '#b4532f'; g.lineWidth = u * .3; g.beginPath(); g.moveTo(x - u, y - c * u * .5); g.lineTo(x + u, y + c * u * .5); g.stroke(); } g.restore(); });
+  over('heldThing', function (was, g, V, b, pose, what, when) {
+    if (!/5(-open)?$/.test(what || '')) return was(g, V, b, pose, what, when); if (!when) return; const J = n => this.seen_(V, b, b.joint(n, pose)), u = V.S * (b.scale || 1), el = (x, y, rx, ry, c) => { const P = Array.from({ length: 15 }, (_, i) => [x + Math.cos(i / 7 * Math.PI) * rx * u, y + Math.sin(i / 7 * Math.PI) * ry * u]); shape(g, P, c); line(g, P, { w: 1.3, seed: Math.round(rx * 700) }); };
+    if (what === 'cups5') for (const n of ['lHand', 'rHand']) { const [x, y] = J(n), q = [[x - .035 * u, y - .07 * u], [x + .035 * u, y - .07 * u], [x + .027 * u, y + .02 * u], [x - .027 * u, y + .02 * u]]; shape(g, q, '#ece5d0', { straight: true }); line(g, [...q, q[0]], { w: 1.4, seed: 8, straight: true }); for (const d of [-.01, .014]) line(g, [[x + d * u, y - .09 * u], [x + (d + .012 * Math.sin(this.t * 2 + d * 90)) * u, y - .13 * u], [x + d * u, y - .17 * u]], { w: 1, color: '#8c8778', a: .5, seed: 5 }); }
+    if (what === 'coat5') { const [x, y] = J('lWrist'), q = [[x - .1 * u, y - .05 * u], [x + .06 * u, y - .06 * u], [x + .12 * u, y + .1 * u], [x + .1 * u, y + .42 * u], [x - .02 * u, y + .45 * u], [x - .13 * u, y + .4 * u], [x - .12 * u, y + .1 * u]]; shape(g, q, '#7b6a4e'); line(g, [...q, q[0]], { w: 1.7, seed: 14 }); line(g, [[x - .02 * u, y - .02 * u], [x, y + .4 * u]], { w: 1, seed: 15, a: .6 }); }
+    if (/^tin5/.test(what)) { const [a, b2] = [J('lHand'), J('rHand')], x = (a[0] + b2[0]) / 2, y = (a[1] + b2[1]) / 2 - .01 * u; el(x, y + .008 * u, .058, .026, '#87a58c'); el(x, y - .006 * u, .058, .026, what === 'tin5' ? '#a9c5a6' : '#f1ead6'); if (what === 'tin5') { const q = [[x - .058 * u, y - .012 * u], [x + .058 * u, y - .016 * u], [x + .058 * u, y], [x - .058 * u, y + .004 * u]]; shape(g, q, '#e4ddc9', { straight: true }); } else for (const [dx, dy] of [[-.026, -.008], [0, -.014], [.024, -.006], [-.008, .002]]) el(x + dx * u, y + dy * u, .012, .006, '#fbf5e2'); }
+  });
+  // what isn't a choice yet, and is asked for all the same
+  addEventListener('keydown', e => { const w = the5; if (e.key !== ' ' || e.repeat || !w || !ours(w) || w.bout || w.finale || w.watch5 && !w.watch5.done || w.nearest() || !Object.keys(w.hot).length) return; const S = w.set.spots, id = ['front-door', 'corridor-end', 'midwives-out'].find(n => S[n] && Math.abs(S[n].x - w.b.x) < .6) || Object.keys(S).find(n => Math.abs(S[n].x - w.b.x) < .45) && 'thing'; if (id && w.t - (w.early5 || -9) > 2) { w.early5 = w.t; w.remark(id, 'early'); } }, true);
+  joinBeside(W); void HOLD; void begins5; void breathAt; void midwives; void step5; void at5; void WATCHED5;
+}
