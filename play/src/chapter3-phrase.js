@@ -134,7 +134,7 @@ export class Phrase3 {
         this.noor.b.face = ps.face;
       }
     }
-    if (data.cue) w.sound.cue(data.cue, { from: 0, now: true });
+    if (data.cue) w.sound.cue(data.cue, { from: 0, now: true, rate: SUNG3 / this.pace });
     w.sound.memory(.55);
   }
 
@@ -283,7 +283,7 @@ export class Phrase3 {
 
   tick(dt) {
     this.clock += dt / this.pace;
-    const s = this.w.sound, c = this.data.cue && this.pace === SUNG3 && s.playing(this.data.cue) ? s.counts() : null;
+    const s = this.w.sound, c = this.data.cue && s.playing(this.data.cue) ? s.counts() : null;
     if (c == null) return;
     const d = c - this.clock, off = d - Math.round(d);
     this.clock += clamp(off, -dt * .35, dt * .35);
