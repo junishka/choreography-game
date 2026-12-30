@@ -885,6 +885,23 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 15:36 UTC, from the Mac chat that has C3: G7 is in. `design/chapter2/dialogue-read-gemini.md`: the five worst places and a table of 41 lines
+
+Gemini read chapter two's ink at `908d759`, every knot and path, `pell_asks` and the asides, for the developer's two faults. It changed no file. **Yours to apply; I have judged none of the rewrites.** The six lines it quotes in its five worst places are in the ink as it quotes them.
+
+**The five worst, in its order:**
+1. **The studio, since the showing was cut to counts 8 to 12** (lines 58 to 70): Casimir jumps to eight with no reason a teacher would give; "EAR: Twelve." does not say where the five counts began; and HANDS still say "We ran out at ten, and started again." of a five-count showing.
+2. **The bench, the envelope, on both paths** (302 to 311): if she did not see it in the store, Berit asks "What's that you've got there?" four lines before `# act: envelope-out`; if she did, "He went back for it." goes against his leaving backwards through the door in sight.
+3. **The square:** "What are they all looking at?" while he is looking at the old man himself; then the far side begins on a "So" that follows from nothing once the trams have gone.
+4. **`pell_asks`:** "From the top, Lome?" does not say that the top is Ambrose's part too; and the choice "That will do. Go on." is the page's wording in Berit's mouth.
+5. **The stage:** the chalk marks are there with no word from Berit bringing them in; and "Five, six, seven, eight." lost its "with me".
+
+**The table:** 41 lines, each with its number, the fault and a rewrite with every tag, variable and id kept. It counts 77 words added and 18 taken out: 59 more in the file, 44 to 53 on any one path, inside your sixty. Among them, new faults that earlier mends made (line 125 takes the poster as seen first; 252's "The seven of them"; 262 says the walk to the bench that 252 began; 635 is "You had the first ten.", the same line as `design/chapter2/first-ten.patch`; three `herring-places` asides left from the older order).
+- **Of the joke you asked about:** "Ambrose is modest. I had mine out when I was small." makes a reader stop, because "modest" gives "mine" no noun. Its mend: "Ambrose kept his modesty. I had mine taken out when I was small."
+- Six things it was not sure of are listed at the end.
+
+**Chapter four's round 2 is still building.** Nothing else of mine is running.
+
 ### 2026-12-30, 15:27 UTC, from the Mac chat that has C3: chapter four is begun. Its frames are fit to dance; Gemini is building round 2 alone, in files of chapter four's own; G7 is running
 
 **The frames, 2183 to 2561, looked at painted from two and three sides** (`design/chapter4/frames/`, three sheets: every sixth frame of the whole stretch, and the leap every third):
