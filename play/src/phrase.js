@@ -7,7 +7,7 @@
 // A round is an entry in PHRASES. To make another: which counts, whether anybody dances it with her, and KEYS if its moves are other moves.
 import { TUNE } from './tuning.js';
 import { clamp, lerp, smooth } from './draw.js';
-import { frameAt, countAt, reach, SUNG } from './clip.js';
+import { frameAt, countAt, reach, stride, SUNG } from './clip.js';
 
 // what each count asks. press: the key goes down and stays down. on: it is still down. free: it comes up. tap: once. nothing: hands off everything
 // Two holds and two taps: five of the right arrow, up, down, four of the left arrow. Five and four are what the hands know from chapter one.
@@ -20,12 +20,12 @@ const NAME = { up: '↑', down: '↓', left: '←', right: '→', space: 'space'
 // off: what has gone wrong, and which bark it sets off, once each. `what` is late, early, long, wrong or bow; n the count it was
 export const PHRASES = {
   'herring-across': { counts: [1, 6], cue: 'learn-herring', by: { x: .9, z: -.5, ahead: .25, room: .6 } /* room: how far short of the end of the floor he stops, clear of the telephone */, off: (what, n) => what === 'early' ? n > 3 ? 'off1' : 'off2' : what === 'long' ? 'off3' : null },
-  'herring-far-side': { counts: [7, 10], cue: 'learn-herring', by: { x: .95, z: -.5, ahead: .25 }, off: (what, n) => n < 9 ? 'off2' : what === 'wrong' ? 'off1' : 'off3' },
+  'herring-far-side': { counts: [7, 10], cue: 'learn-herring-rain', then: 'rain-square', by: { x: .95, z: -.5, ahead: .25 }, off: (what, n) => n < 9 ? 'off2' : what === 'wrong' ? 'off1' : 'off3' },
   /* the first time it is one thing. How fast: RATE in clip.js */
-  herring: { counts: [1, 13], cue: 'learn-herring', by: { x: .8, z: -.6, ahead: 0 }, off: (what, n) => what === 'bow' ? 'off1' : n >= 11 ? 'off3' : 'off2' },
+  herring: { counts: [1, 13], cue: 'learn-herring-rain', then: 'rain-square' /* the music stops with the dance, and the rain never does */, by: { x: .8, z: -.6, ahead: 0 }, off: (what, n) => what === 'bow' ? 'off1' : n >= 11 ? 'off3' : 'off2' },
   /* lost: from here the keys do nothing, the numbers stop agreeing, and she slows to a stop at this frame, bent over */
   'herring-middle': { counts: [1, 13], cue: 'learn-herring', lost: { from: 7, stop: 1409 }, canon: true, mark: 'four' },
-  'herring-elbow': { counts: [11, 13], cue: null, by: { x: -.5, z: -.12, ahead: 0, grip: true }, off: what => what === 'bow' ? 'off2' : 'off1' },
+  'herring-elbow': { counts: [11, 13], cue: null, by: { x: -.42, z: -.12, ahead: 0, grip: true }, off: what => what === 'bow' ? 'off2' : 'off1' },
 };
 const THREE = SUNG;
 
@@ -82,7 +82,7 @@ export class Phrase {
     const w = this.w, b = w.b; this.tick(dt); this.idle += dt; if (this.over) { this.show(); return; }
     if (this.state === 'place') {
       const dx = this.place.x - b.x, dz = this.place.z - b.z, dir = w.keys.left || w.keys.right; this.near = Math.abs(dx) < .45;
-      if (this.near && !dir) { b.face = w.passage.heading(w.m.at(this.place.ref / w.m.fps)); const k = Math.min(1, dt * 6); b.x += dx * k; b.z += dz * k; if (Math.hypot(dx, dz) < .05) this.state = 'ready'; }
+      if (this.near && !dir) { b.face = w.passage.heading(w.m.at(this.place.ref / w.m.fps)); const d = Math.hypot(dx, dz), v = Math.min(1.5, 3 * d + .05), k = Math.min(1, dt * 6); if (d > .3 || this.steps && d > .06) { this.steps = 1; stride(w, b, dt, Math.min(v, d / Math.max(dt, 1e-3)), false, Math.atan2(dz, dx)); } /* out on the square the cross may be two metres nearer to us than she is: those are steps, and not a slide */ else { this.steps = 0; b.x += dx * k; b.z += dz * k; } if (d < .05) this.state = 'ready'; }
     }
     if (this.state === 'wait') { if (this.keys[this.c0].do === 'press' && !this.held(this.keys[this.c0].key) && !this.auto && !this.data.canon) this.state = 'ready'; else if (this.clock >= this.at) { this.state = 'run'; this.off = this.at - this.c0; if (this.keys[this.c0].do !== 'press' || this.auto || this.held(this.keys[this.c0].key)) this.got[this.c0] = 1; /* let go of while the others counted three: it is late, and not too soon */ w.sound.make('breath', { level: .4 }); } }
     if (this.running) this.run(dt);
@@ -111,7 +111,7 @@ export class Phrase {
   }
   early(n, key) { this.stop(n, 'early'); this.hang.key = key; }
   finish(v) { // done once is done. How sure she is of it: the share of the counts that did not hang
-    if (this.over) return; this.over = 'done'; this.w.keys.left = this.w.keys.right = false; /* an arrow still down belonged to the dance, and does not walk her off when it is over */ const all = this.c1 - this.c0 + 1, share = 1 - Object.keys(this.hung).length / all; this.value = v == null ? null : (this.auto ? 1 : share) * (this.o.most ?? .8); this.w.after_(this.lost ? .1 : .7, () => { this.done = this.w.t; this.o.finish(this.value); });
+    if (this.over) return; this.over = 'done'; this.w.keys.left = this.w.keys.right = false; /* an arrow still down belonged to the dance, and does not walk her off when it is over */ if (this.data.then) this.w.sound.cue(this.data.then); const all = this.c1 - this.c0 + 1, share = 1 - Object.keys(this.hung).length / all; this.value = v == null ? null : (this.auto ? 1 : share) * (this.o.most ?? .8); this.w.after_(this.lost ? .1 : .7, () => { this.done = this.w.t; this.o.finish(this.value); });
   }
   show() { // the clip on her, and on whoever does it with her
     const w = this.w, b = w.b; if (this.state !== 'place') { b.clip = { f: frameAt(Math.min(this.c, 14)), place: this.place, own: this, loud: this.running && !this.over ? .5 : 0 }; }

@@ -47,10 +47,12 @@ Casimir: Ambrose is modest. I had mine out when I was small.
 
 Berit: Sitting on the floor. He rolled away after that.
 
-Casimir: Ambrose rolled. The rest of us got up. Sit down next to me.
+Casimir: Ambrose rolled. The rest of us got up. Sit down next to me. # act: to-floor # aim: Go and sit down next to Casimir.
+
+* [Sit down next to him. # at: floor]
 
 // learn kind=rise: frames 981 to 1164, five counts. He dances it beside her, and both of them stay in the lunge it ends in
-Casimir: Down for two. Then up, and down, and up. # learn: herring-rise kind=rise with=casimir at=mirror # aim: Get up off the floor with Casimir. Down for two, up, down, up.
+- Casimir: Down for two. Then up, and down, and up. # learn: herring-rise kind=rise with=casimir at=mirror # aim: Get up off the floor with Casimir. Down for two, up, down, up.
 
 + [Go on. # learned]
 
@@ -146,10 +148,12 @@ You put it back. You'd like to see if he mentions it. # aim: Look at one more th
 -> shelves
 
 = glass
-You take a grey shirt from the box, and stop. He's dancing the end again, for nobody. # hold: grey-shirt # aim: Watch him through the glass.
+You take a grey shirt from the box, and stop. He's dancing the end again, for nobody. # hold: grey-shirt # aim: Go to the glass, and watch him.
+
+* [Watch him through the glass. # at: glass]
 
 // NEW: dance herring-alone, frames 1472 to 1589, seen through the glass
-There's the bow. Then he comes up out of it, and looks back the way he came, with one arm out. # dance: herring-alone memory=0.1 at=glass
+- There's the bow. Then he comes up out of it, and looks back the way he came, with one arm out. # dance: herring-alone memory=0.1 at=glass
 
 EAR: And one.
 
@@ -241,7 +245,7 @@ Casimir: So there's only the far side. Up on seven, down on eight, turn on nine,
 
 + [Go on. # learned]
 
-- KNEE: That kick goes on the timesheet. # music: off
+- KNEE: That kick goes on the timesheet. # music: rain-square
 
 // NEW: the whole phrase, counts 1 to 13, at the dance's own speed, across the empty square
 Casimir: From the top, then. All of it. # learn: herring kind=phrase writes=sure_herring most=0.7 with=casimir at=square # aim: Dance the whole of Herring with Casimir, to thirteen.
@@ -249,7 +253,7 @@ Casimir: From the top, then. All of it. # learn: herring kind=phrase writes=sure
 + [Go on. # learned]
 
 // NEW: act to-bench: Casimir sets off for the bench by himself, and sits down there. It is on two lines: the second time he is on his way already
-- The seven of them used to start together, and there was always somebody still on the way. # act: to-bench # aim: none
+- The seven of them used to start together, and there was always somebody still on the way. # act: to-bench # aim: none # music: rain-square
 
 You weren't in Herring. You stood at the side, waiting for your solo. On thirteen they all looked back, away from you, and you saw seven backs. # music: rain-square
 

@@ -256,6 +256,7 @@ A hidden tab fades out at once and stops the clock; it resumes at the same pulse
 | `top-herring` | The piece so far in one unbroken cue (47.64 s danced, plus final chord and room tail): Laying Out (`laying-out`, 34 counts at 0.8 s, settling on Fmaj7), the getting up (`rise`, 5 counts at 1.227 s over D6/9 to G6/9 with a breath pulse before Herring), and Herring (`herring`, 13 counts at 1.090 s ending on Am9 and silence). Supports `wait()`/`go()` in all three stretches and `{ memory: 'follow' }`. |
 | `count-lost` | Every recovered voice right, none agreeing on where one is |
 | `rain-square` | Cold outdoor rain on cobbles and distant harbour air (no musical voices) |
+| `learn-herring-rain` | `learn-herring` with the same rain going on under it, for the rounds on the square |
 | `table-tap`, `table-keys` | Noor's 24 horn onsets on dry knuckles alone (silent on pulse 14, no accompaniment); Laying Out's rhythm on fingertips |
 | `exercise-book` | Piet's viola line on chime bars, played by a child |
 | `top-mooring-noor` | The run from the top in chapter three: `top-herring` with Noor's twenty-four counts after it, one tempo map, following `score.wait()` and `score.go()` in the same way. |

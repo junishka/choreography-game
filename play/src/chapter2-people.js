@@ -320,7 +320,7 @@ export function mirror(w, g, V, who) {
       for (const [key, body, look] of who) {
         const qm = mirrorPose(body.pose, w.m, body.behind ||= new Float32Array(body.pose.length));
         const at = { x: qm[0] / 1000, y: body.gy, z: qm[2] / 1000 }, V2 = w.at(at.z), id = 'm-' + key;
-        const isC = key === 'c', moving = !!(body.clip || body.walkW > .05 || body.going || body.dancing);
+        const isC = key === 'c', moving = !!(body.clip || body.walkW > .05 || body.going || body.dancing || body.clipFade || body.strode === w.t);
         const beat = moving ? Math.floor((w.t + (isC ? .04 : 0)) * 12.5) : Math.floor((w.t + (isC ? .5 : 0)) * .5);
         const outfit = isC ? PEOPLE2.Casimir.person.outfit : (look === inGlass.beritCoat ? { coat: 1, apron: 0, shoes: 1 } : w.wearing());
         const want = (moving ? 'm' : 's') + beat + '|' + pt.toFixed(2) + '|' + (outfit.coat ? 1 : 0) + '|' + (w.cuts || 0);

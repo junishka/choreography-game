@@ -26,9 +26,9 @@ export const studio = make('vold-studio', { k: 250, f: 853, rows: [930, 968], en
 
 // The same glass from behind, with its sill above the floor. pane: what is seen through it; there: where he stands in it, in the picture, and his size beside somebody's in this room (the floor in the window is at rows 660 to 718)
 export const storeRoom = make('vold-store', { k: 250, f: 853, rows: [935, 968], ends: [330, 1665], ref: 955 }, ({ X, Y, spot, walk }) => ({
-  at: {}, floorOf: 'boards', start: { x: X(1610), z: walk, heading: Math.PI }, way: [X(545), .8, 0], look: { ink: '#2d2826', light: '#d9cdb6', much: .7 }, pane: [X(537), X(1127), Y(717), Y(462)], there: { x: X(965), y: Y(706), k: .45 }, watch: X(1225),
+  at: {}, floorOf: 'boards', start: { x: X(1610), z: walk, heading: Math.PI }, way: [X(545), .8, 0], look: { ink: '#2d2826', light: '#d9cdb6', much: .7 }, pane: [X(537), X(1127), Y(717), Y(462)], there: { x: X(965), y: Y(706), k: .45 },
   zones: [['costumes', X(350), .3], ['glass', X(900), .5]],
-  spots: { 'thirteen-shirts': spot(545, [545, 700]), glass: spot(1000, [840, 590]), 'shoal-poster': spot(1262, [1262, 580]), letter: spot(1500, [1516, 630]), awards: spot(1640, [1780, 880], { face: .3 }), 'store-door': spot(1660, [1695, 640], { face: -.7 }) } }));
+  spots: { 'thirteen-shirts': spot(545, [545, 700]), glass: spot(1225, [840, 590], { face: Math.PI + .5 }) /* where she watches from, a step to the side of what is seen in it */, 'shoal-poster': spot(1262, [1262, 580]), letter: spot(1500, [1516, 630]), awards: spot(1640, [1780, 880], { face: .3 }), 'store-door': spot(1660, [1695, 640], { face: -.7 }) } }));
 
 // Left is the stop they all end at; right is the other one, and its post is drawn by the game. The trams are separate, on the rails at row 875. size: how large somebody is at a depth, beside where she walks. lanes: the crowd's, back to front
 const HORIZON = 656;

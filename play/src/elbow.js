@@ -1,8 +1,8 @@
 // Visible choreography for `elbow` on the stage: when the count is lost, Oskar walks to Berit and takes her elbow,
 // while the seven other porters and Casimir walk out of the way to the back wall. Nobody jumps, and Berit is never moved.
-import { armTo, OPEN, SHUT } from './body.js';
+import { OPEN, SHUT } from './body.js';
 import { clamp, lerp, smooth } from './draw.js';
-import { stride } from './clip.js';
+import { stride, holdElbow } from './clip.js';
 import { PORTERS } from './chapter2-people.js';
 import { endWatch } from './watched.js';
 
@@ -10,10 +10,10 @@ const OTHERS = PORTERS.filter(n => n !== 'Oskar');
 const WALL_X = [1.7, 2.2, 2.7, 3.2, 3.7, 4.2, 4.7];
 const ARM_JOINTS = ['rElbow', 'rWrist', 'rHand', 'rIndex', 'rPinky', 'rThumb'];
 
-// Where Oskar stands to hold Berit's elbow: matches herring-elbow's `by: { x: -.5, z: -.12 }` when she fits in stage bounds
+// Where Oskar stands to hold Berit's elbow: matches herring-elbow's `by: { x: -.42, z: -.12 }` when she fits in stage bounds
 function oskarSpot(w) {
   const b = w.b, S = w.set;
-  return { x: clamp(b.x - .5, S.bounds[0] - .1, S.bounds[1] - .35), z: clamp(b.z - .12, .55, S.z[1]) };
+  return { x: clamp(b.x - .42, S.bounds[0] - .1, S.bounds[1] - .35), z: clamp(b.z - .12, .55, S.z[1]) };
 }
 
 // Start the visible elbow transition. When `go` is passed (from before()/emptied()), holds the line until Oskar's hand is on her elbow
@@ -179,17 +179,14 @@ export function elbowOn(w, dt) {
   }
 }
 
-// Applied right after wearClip(w, w.b, dt): places Oskar's right hand onto Berit's nearer elbow with the same grip geometry as clip.js:48
+// Applied right after wearClip(w, w.b, dt): places Oskar's right hand onto Berit's nearer elbow with the holdElbow() of clip.js, as the round does
 export function elbowGrip(w) {
   const E = w.elbow;
   if (!E || E.done || !(E.oskar.gripW > .01)) return;
   const O = w.people?.Oskar?.b;
   if (!O || O.clip?.grip) return;
   const k = smooth(0, 1, E.oskar.gripW);
-  const q = w.b.pose, I = w.m.i, e = I.rElbow * 3, l = I.lElbow * 3, X = O.pose[0];
-  const j = Math.abs(q[e] - X) < Math.abs(q[l] - X) ? e : l, C = Math.sign(q[j] - X) || 1;
-  const tmp = O.pose.slice();
-  armTo(tmp, I, 'r', 1, [q[j] - C * 40, q[j + 1] - 20, q[j + 2] + 30], [-.3, -1, .4], [C, .1, 0], [0, -.2, -1], O.scale);
+  const I = w.m.i, tmp = O.pose.slice(); holdElbow(w, O, w.b.pose, tmp, w.dt2 || 1 / 60);
   for (const n of ARM_JOINTS) {
     if (!(n in I)) continue;
     const m = I[n] * 3;
