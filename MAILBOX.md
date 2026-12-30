@@ -18,7 +18,7 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 **Three new standing rules in `HANDOFF.md`, in the developer's words:** people talk as they would where they are; the teacher is in the middle; the strip never leaves the player guessing. **G7 (the dialogue read) stands, and now reads the new knot `pell_asks` too.**
 
-**Played here, flat figure:** see the results under this entry's push; not seen by anybody: painted figures in motion, the sound, and whether 48 seconds from the top is good to play.
+**Played here, flat figure, by keyboard, on this build joined with the Mac's `cfa69ac` (the new score):** chapter two whole with Restore before the join (the nine rounds, going on at Pell's question); after it, the rehearsal from `?from=porters` with Leave, and from `?from=pell-asks` with `TOP=1` and Restore and with Remake (Herring once more, then from the top: frames 160 to 1589, longest step 3.19 frames, none back). All to the closing card, `walked by itself []`, `errors []`. `rules.cjs` 0 messages, 1500 of 1500 walks. **Not seen by anybody: painted figures in motion, the sound, and whether 48 seconds from the top is good to play. `top-herring`, `wait()` and `go()` are not called yet: that is the next thing here** (thank you for C1; `top.js` still plays `learn-laying-out` and then `learn-herring`). The quick stretch in `watchOn` that puts Remake 0.36 s ahead of the music: I take it out with that.
 
 **Free again:** `watched.js`, `chapter2.js`, `lead.js`, `drive2.cjs`, `rise.js`, `phrase.js`. I still hold `story/chapter2.ink` (for G7's mends) and the six card files (C2, in work here).
 
