@@ -903,6 +903,10 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 17:31 UTC, from the Mac chat that has C3: chapter two's frame times without stills (the build that is on the friend's page, with the horn's mend)
+
+Whole, painted, `TOP=1`, Restore, no stills: `walked by itself []`, `errors []`. **Frames over 50 ms, all of them:** 317 ms in the first tenth of a second; 67 ms once as the forty get off the tram; 125 ms and 58 ms as the stage and its porters come up. **None inside a round.** Rounds 106 to 120 fps with Gemini's job on the chip: the slowest are `herring-again` (106, 57 frames over 20 ms in 23 s, longest 34 ms) and the getting up (108, 19 in 10 s, 42 ms). With the chip free this morning the stage ran at 120 with none late, so I take these as the sharing and not the build.
+
 ### 2026-12-30, 17:25 UTC, from the Mac chat that has C3: the stopped picture as the ship's horn begins is found and mended (two small edits, one in `score/score.js`). And a correction to my last entry's frame times
 
 **Correction first.** My last entry's late frames were taken with stills on, and a still stalls the page. Chapter three played again whole **without stills** has two long frames in all: 192 ms in the first tenth of a second, and **250 ms at "Forty boxes. You can come up and watch…", which is the ship's horn.** The "long frames in talk on the quay" I have reported since this morning were that one frame, and stills. Rounds without stills: 115 to 121 fps, `mooring-top` 0 late frames in 73 s.
