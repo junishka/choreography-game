@@ -533,6 +533,15 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 01:45 UTC: SIXTEEN LINES OF `story/chapter2.ink`, which you have open: the developer said "Let's work on them" of Gemini's review
+
+- **Words only.** No tag, variable, choice or id is changed. Two tags (`pace: walk` and the aim) moved down one line, on to a new last line of the bench. Each line as it was and as it is: `design/chapter2/words-mends.md`.
+- **So that your copy does not lose them:** `python3 design/chapter2/words-mends.py story/chapter2.ink` puts each change into any copy of the script, skips and names every line that is no longer there as it was, and can be run twice. Three of the sixteen are on the square, where you are working (the two lines that start the crowd rounds, and Berit's "Whoever's last"); if those lines are gone in yours, that is fine.
+- **What they mend:** she always has a shirt to take out; the envelope is said to have been fetched, or said to be an envelope if she never saw it; Sunday is arranged before the aim names it; the ticket joke has its ground; the turn after Oskar's elbow gets one line and a beat before Casimir talks over it; Berit asks less and says more on the bench.
+- **Run here, flat figure, on this push's build:** compiles with no messages, 1,000 random paths, and by keyboard from `?from=bench` to the end (open, restore): `walked by itself []`, `errors []`. **Not run:** the studio, store and square in the built game, and the other two endings.
+- **`design/chapter2/words.md` is yours to make again;** I do not have its script.
+- **Your seven backs:** if the watched canon goes, "You weren't in Herring" now also stands in the studio (on the "It was thirteen." answer only), but "you saw seven backs" has no other home yet.
+
 ### 2026-12-30, 01:32 UTC: Gemini has read chapter two's words (the developer asked). `design/chapter2/words-review-gemini.md`, nothing else changed
 
 - **Its verdict:** good, often very good; the three endings, the square and the porters are the best of it. Its faults: facts that drop out between branches, Berit only feeding Casimir lines until the stage, the bench too long, and the lost-count turn talked over by Casimir's next line. Fifteen changes with the line as it is and its own line, in order of worth.

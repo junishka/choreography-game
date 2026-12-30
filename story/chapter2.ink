@@ -53,12 +53,12 @@ EAR: Twelve.
 Your ear is the newest of the parts that talk to you. It only counts.
 
 * [It was thirteen. # say]
-    Casimir: Did you buy a ticket?
+    Casimir: You weren't in Herring. Did you buy a ticket?
 * [Count it again on your fingers, where he can see. # voice: HANDS # at: casimir # do: hold]
     ~ heed_hands++
     HANDS: Twelve. We ran out at ten, and started again.
     Casimir: You used to do that behind me. I could see you in the mirror.
-    Berit: Then you know it was thirteen.
+    Berit: Then you saw me get to thirteen.
 
 - Casimir: I put Herring into Shoal, the one I'm famous for. It's been twelve in eleven countries.
 
@@ -118,7 +118,7 @@ Thirteen grey shirts, all the same. One of them still has the pins in. # object:
 
 HANDS: Twelve washed soft. One never worn.
 
-So he bought thirteen, and then he cut somebody. # aim: Look at one more thing.
+So he bought for thirteen dancers, and then he cut one. # aim: Look at one more thing.
 ~ saw_shirt = true
 ~ c02_objects++
 -> shelves
@@ -142,7 +142,7 @@ You put it back. You'd like to see if he mentions it. # aim: Look at one more th
 -> shelves
 
 = glass
-You take a shirt out to him, and stop. He's dancing the end again, for nobody. # hold: grey-shirt # aim: Watch him through the glass.
+You take a grey shirt from the box, and stop. He's dancing the end again, for nobody. # hold: grey-shirt # aim: Watch him through the glass.
 
 // NEW: dance herring-alone, frames 1472 to 1589, seen through the glass
 There's the bow. Then he comes up out of it, and looks back the way he came, with one arm out. # dance: herring-alone memory=0.1 at=glass
@@ -182,7 +182,7 @@ Berit: Aren't you going to answer that?
 Casimir: It's my mother. Get your coat. I'll walk you to your tram, and you can be wrong on the way.
 
 // NEW: act out-backwards
-He goes to the door backwards, so as not to turn his back on the mirror. # act: out-backwards
+He goes to the door backwards. He has had practice. # act: out-backwards
 
 * [Go down to the square with him. # at: studio-door]
 
@@ -202,7 +202,7 @@ Berit: Did you watch them?
 Casimir: There was a very good shop window.
 
 // NEW: learn kind=flock. She runs among the crowd
-Berit: Come on. You're in the middle, with me. # learn: herring-over kind=flock with=casimir # aim: Cross the square with the crowd. Stay in among them.
+Berit: Then watch them now. In the middle, with me. # learn: herring-over kind=flock with=casimir # aim: Cross the square with the crowd. Stay in among them.
 
 + [Go on. # learned]
 ~ c02_stage = "back"
@@ -212,7 +212,7 @@ Berit: Come on. You're in the middle, with me. # learn: herring-over kind=flock 
 BREATH: and they've all turned, did you feel it, nobody said go
 
 // NEW: the same, going back, backwards, and ending with nothing pressed on thirteen
-Casimir: Backwards, Berit! That's the way back! You run home, and you keep looking at where you've been! # learn: herring-back kind=flock with=casimir # aim: Run back with the crowd. When they all stop, take your hands off the keys.
+Casimir: Backwards, Berit! That's how the way back goes. You look at where you've been. # learn: herring-back kind=flock with=casimir # aim: Run back with the crowd. When they all stop, take your hands off the keys.
 
 + [Go on. # learned]
 ~ c02_stage = "whole"
@@ -224,7 +224,7 @@ EAR: There's thirteen.
 
 Casimir: What are they all looking at?
 
-Berit: Whoever's last. That's the thirteenth count. In the dance you all got across, and then you looked back for the one who hadn't.
+Berit: Whoever's last. That's your thirteenth count, Casimir. You all got across, and then you looked back for the one who hadn't.
 
 Casimir: I put a bow there.
 
@@ -263,15 +263,13 @@ The last tram has gone without you both. Casimir sits down, out of breath, and l
     Casimir: Ambrose was looking at shoes. It feels longer.
 }
 
-Berit: Why would I have been nervous?
+Berit: Nervous of what?
 
-Casimir: That was me, I'm afraid. I told you there was a famous director in row F, who'd come to look at you.
+Casimir: That was me, I'm afraid. Just before we started, I told you a famous director was in row F. He'd come to look at you.
 
-Berit: When did you tell me that?
+Casimir: I meant it as a present. It was too much for you.
 
-Casimir: Just before we started. I meant it as a present. It was too much for you.
-
-Berit: What did I say?
+Berit: What did I say to my present?
 
 Casimir: You said, "That's nice." Then you asked me if I'd seen your other sock. # beat
 
@@ -279,7 +277,7 @@ Berit: That doesn't sound like nerves.
 
 Casimir: I've always thought it was very brave, about the sock.
 
-Berit: Ambrose thinks it was his fault. He thinks the pair of shoes he put out for you was pointing the wrong way.
+Berit: Ambrose thinks it was his fault. He thinks he put my shoes out pointing the wrong way.
 
 Casimir: They were pointing in, at the stage. Straight at me. I took it personally.
 
@@ -293,6 +291,12 @@ So Ambrose had it right that night. {facing == "home":You set them the same way 
 
 // NEW: act envelope-out
 Casimir: A year's work abroad. The director gave it to me for you, the morning after. # act: envelope-out
+
+{ c02_saw_envelope:
+    HANDS: Ours. He went back for it.
+- else:
+    It's an envelope, gone yellow and still stuck down. Your name is on it.
+}
 
 Berit: Why didn't you pass it on?
 
@@ -319,7 +323,9 @@ Casimir: Mama. Yes. No, I've put the last count back. # act: phone-up # beat
 
 Berit: What does she say?
 
-Casimir: She says she noticed. # pace: walk # aim: Go home, and get some people for Sunday.
+Casimir: She says she wondered where it had gone.
+
+Berit: Sunday, at the Weighhouse. Bring a dry shirt. # pace: walk # aim: Go home, and get some people for Sunday.
 
 * [Walk home. # at: square-edge]
 
@@ -348,7 +354,7 @@ Berit: That's Wen. Wen writes things down.
     ~ heed_spine++
     Berit: Odile made this dance. She used to say that eight counts are for people who want to get home.
     Mags: What time does it finish, then?
-    SPINE: That did not settle it.
+    SPINE: One had hoped for more.
 * [Let Wen read it out. # voice: EAR # at: wen]
     ~ heed_ear++
     Wen: Twelve, arms out, everybody's down. Thirteen, up you get, and look who's missing.
@@ -394,7 +400,9 @@ Oskar: You'd stopped looking at anybody. You told us that's when a patient falls
 
 BREATH: and that's how it was, that night, we lost count, and nobody had our elbow
 
-EAR: I still had it. I couldn't tell you where you were.
+EAR: I had the count. I couldn't tell you where you were in it.
+
+Oskar still has your elbow. You let him keep it for a count. # beat
 
 -> herring_decision
 
@@ -456,7 +464,7 @@ Casimir: You could at least pretend to think about it. # try: herring
     Casimir: It's beautiful. I'd hoped that it would be worse.
 - else:
     // NEW: dance herring-remade
-    It takes them half as long again. On thirteen they all look back, and nobody lets them stop looking. # dance: herring-remade memory=0.1 # music: herring-remade # aim: Watch Casimir's new Herring.
+    It takes them half as long again. On thirteen they all look back, and Casimir doesn't let them stop. # dance: herring-remade memory=0.1 # music: herring-remade # aim: Watch Casimir's new Herring.
     Mags: Is that the end?
     Casimir: Not yet. # beat
     Casimir: It's the best thing I've made for six years, and one of them has a hole in his sock. # music: off
@@ -467,7 +475,7 @@ Casimir: You could at least pretend to think about it. # try: herring
 // ------------------------------------------------------------------
 === after ===
 
-Pell: Noor Haddix is next. She drives a crane in the harbour. # move: casimir to=off # aim: Ask Pell about Noor.
+Pell: That's two. Noor Haddix is next. She drives a crane in the harbour. # move: casimir to=off # aim: Ask Pell about Noor.
 
 * [Where was Noor that night? # say]
 
