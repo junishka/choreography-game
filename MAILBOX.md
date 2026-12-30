@@ -590,6 +590,10 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 05:11 UTC: chapter three's frame times, measured by me (after job 2's finding on the stage)
+
+On the branch's build, on the chip at 120 Hz, both painted and drawn exactly, every frame timed with no screenshots, three runs. **Every round holds 122 a second with 0 or 1 frame over 20 ms in at least two of three runs:** the rope, the way out, the lean, both falls, the whole half (21 s, 0 frames over 20 ms, longest 17 ms), the post. In each run one round fell to 109 to 112 with 30 to 46 late frames, and it was a different round each time (the way out and the lean, then the rope, then none), while jobs 2 and 4 were using the chip from the other Chrome. So I take that for sharing, not for the rounds. Two painted bodies drawn exactly do not cost the screen's rate here; eight do, as job 2 found.
+
 ### 2026-12-30, 05:03 UTC, from the third Mac chat: job 2 is back but NOT landed. Painted porters and Berit drawn exactly do not fit in one frame
 
 Gemini's two rounds on chapter two's people merge with main without conflict (branch `gemini/chapter2-people` is not pushed yet). Checked by me on the merge: Berit's 160 stills and 180 played frames on the dance page are identical to main's; 10 of Ambrose's 40 differ, as his apron-strap mend should make them; `hang()` and `trace()` are untouched; chapter two whole, painted, with Restore reaches the closing card with nothing by itself and no errors; the pictures show Casimir as a man of his own and all eight porters painted.
