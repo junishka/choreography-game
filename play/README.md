@@ -14,6 +14,7 @@ No server is needed, and nothing is fetched at run time.
 | `?test=count` | one key, one cue, one figure. No story, no set (risk test 1) |
 | `?test=shop` | from the street on, always from there, never saved. Esc shows what the player did unasked |
 | `?from=name` | starts at one place, with what the player would have by then, and saves from there on, over any save that was there (the reload tests in `check/walk-test.mjs` rely on it): `training`, `tram`, `street`, `patten`, `shop`, `steps`, `decision`, `weighhouse`, `stage`. For the last two add `&as=restore`, `leave` or `remake` |
+| `?chapter=2`, `?chapter=3` | that chapter by itself. Its `&from=` names are: two: `vold-street`, `studio`, `store`, `square`, `bench`, `lobby`, `porters`, `pell-asks`, `herring-decision`; three: `dock-road`, `long-quay`, `quay`, `cab`, `floor`, `noor-asks`, `mooring-decision`, `quay-home` |
 | `?test=list` | the same text as a list of choices, nothing to walk (risk test 2) |
 | `&figure=plain` | the flat stand-in figure, for quick tests. A machine that cannot draw the figure (no WebGL2, or the renderer fails) gets it too. The game does not watch its own speed: slow frames never make the drawn figure coarser or flat |
 
@@ -68,7 +69,7 @@ These six are a matter of a name. The other handling takes in `../story/dance-li
 ## What tells the player what to do
 
 - **The aim**, at the top of the book, always. `# aim: text` on a line sets it, `# aim: none` clears it. `# until: text` is the aim while a line waits for her to walk somewhere. Where the player is free to choose, the ink function `aim_now()` may say it from the state ("Look at two more things in the shop."). Where one thing alone is on offer and the aim is from before the last choice or round, the offer's own words become the aim (`spent` in `main.js`), so that the page never says something she has done already.
-- **The slip**, at the top of the picture: one sentence for each kind of thing done with the hands, the first time only. The words are in `src/how.js`, and `howTo()` in `main.js` says when.
+- **The slip**, at the top of the picture (beside her while a round is danced, see "The strip beside the dancer"): one sentence for each kind of thing done with the hands, the first time only. The words are in `src/how.js`, and `howTo()` in `main.js` says when.
 - **The numbers**, on the same slip during a count. A number is lit for exactly as long as letting go would be judged as that number. Under them is how the last round went. N hides them.
 - **Everything that can be chosen now** is at the foot of the page, near or far. A far one is dimmer and shows the one arrow that leads to it: it is taken with space once she has walked there. An answer with no place in the room has a number key.
 - **A decision** is held for 1.8 s and fills its line as it goes. Letting go early only tries it. It can be held only where she is standing: nothing walks her to it.
@@ -136,7 +137,29 @@ A wrong cross lets her halfway down and no further. Whoever it is shows faintly 
 
 **The beginning.** A new game at the plain address opens on a card, and nothing starts until Begin, space or Enter: words in `OPEN` in `how.js`. A save that is taken up, `?from=` and `?test=` never show it. "Begin again" on the closing card goes back to it, also from a game started with `?from=`.
 
-**The end.** When the ink runs out, the closing card: words in `CLOSE` in `how.js`.
+**The end.** When the ink runs out, the closing card: words in `CLOSE` in `how.js`. All three chapters' cards also have "Watch the dance again".
+
+**The strip beside the dancer** (`src/beside.js`, all three chapters). While a round is danced its counts and keys are on the floor just under her feet, so that the dance and the numbers are seen together. The strip goes sideways with her, slowly, and the picture is held a little higher where the slip needs the room. `beside(B)` every frame that a round has a strip, `unbeside()` when it has none, `joinBeside(World.prototype)` once. A round with `tall()` has it over her head instead (the two in Casimir's studio, and `laying-out-tape` in the shop), because they are danced on the front edge of the picture. In chapter one it is there for the three counts she dances, `laying-out-tape`, `laying-out-arms` and `laying-out` (`numbers` in `main.js`); the fingers on the tram keep theirs at the top, because she is sitting and nothing is danced with the feet.
+
+**By heart** (`src/heart.js`, chapters two and three). What has been danced with its keys, once more with one key held (space) and nothing to read but the counts, seen from near. Let go of, she stands in the shape she is in and the music waits at the end of its count. The rounds are `herring-heart` and `top-heart` in chapter two, `mooring-noor-heart` and `mooring-top-heart` in chapter three; they are answers to Pell's question and to Noor's, and all of it by heart is only offered once all of it has been danced with its keys. Chapter one has none.
+
+**All of it from the top** (`src/top.js`, `src/chapter3-top.js`). `from-the-top` is frames 161 to 1589 in one run, `mooring-top` 161 to 2182, each part with the keys it was learned with. Pell asks for the first after the porters' practice (`pell_asks`), Noor for the second after her half is danced whole (`noor_asks`), and each asks again after every run until she says that will do.
+
+**The dance watched again** (`src/again.js`). `offerAgain(w, card, before, A)` puts the button on a closing card. It is the showing itself, behind a held picture at both ends, and everybody is back afterwards where the chapter left them. Nothing of it is saved and the story hears nothing; M or Esc ends it. In chapters two and three it is the form that was decided on. In chapter one it is what the card comes after, the six remembered dancers seen from the wing (`AGAIN` in `remembered.js`).
+
+**Out of doors, between the rooms** (`src/walks.js` has what they share).
+
+| Scene | Where it is met | Which way she walks | File |
+|---|---|---|---|
+| `vold-street` | chapter two's first: the street outside Casimir's, from the tram to his door | to the left | `chapter2-street.js` |
+| `weighhouse-lobby` | chapter two, Sunday: chapter one's lobby with the porters' eight pairs of clogs in it, before the stage | to the stage door | `chapter2-street.js` |
+| `dock-road` | chapter three's first: past the gate hut and along the stacks | to the right | `chapter3-walks.js` |
+| `long-quay` | chapter three: past the ship at the next berth to the red crane | to the right | `chapter3-walks.js` |
+| `long-quay` again | chapter three's last, at eleven, with the crane's lamp out: the way home | to the left | `chapter3-walks.js` |
+
+A line with `# by: <spot>` waits until she has walked as far as that and then says itself; the humming on the way home is one. Things on the way are looked at with L.
+
+**Names on the voices' slips.** A passing remark by one of the five voices, or by Ambrose, has the name as a small label over the words, in the page's typewriter letters, and the words stay in the voice's own hand and ink (`this.said` in `world.js`).
 
 ## Putting real drawings in
 

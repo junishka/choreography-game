@@ -4,6 +4,21 @@ Everything here is a spoiler. The script is `story/chapter2.ink`, a path as it i
 
 **The chapter in one line.** Casimir dances Herring in twelve counts and ends in a bow. In a square full of people going home Berit finds the thirteenth count, where you come up out of the bow and look back for whoever is still on the way.
 
+## What the game now does that this plan did not have (30 December)
+
+The script and `words.md` are right where this file differs.
+
+- **It begins in the street.** `vold-street`: the tram goes off in the rain, and she walks along to the door under Casimir's lit window. The studio is one flight up.
+- **Sunday begins in the lobby.** `weighhouse-lobby`: the porters' eight pairs of clogs by the radiator, and then two steps down to the stage.
+- **Up and down, the turn and the kick (`herring-far-side`) are learned on the square**, after the crowd has gone, and not in the studio.
+- **After the practice Pell asks**: from the top, or Herring once more? The answers are `from-the-top` (frames 161 to 1589, everything learned so far), `herring-again` (with the porters), `herring-heart`, and, once she has been from the top, `top-heart`. By heart is one key held and nothing to read. Pell asks again after every run; "That will do. Go on." leads to the decision.
+- **She watches from the side.** After the decision everybody walks to their places while she is walked to the side by the player. In Leave the porters stand along the back as an unlit crowd, with the seven lamps' pools on the empty floor in front of them.
+- **The strip is under her feet** while she dances, over her head in the studio, and not at the top of the picture.
+- **The closing card has "Watch the dance again"**: the form that was decided on.
+- **The way to go is marked** in every place: named on the slip, a ring on the floor, a paper arrow at the edge when the place is out of the picture.
+
+The tables of scenes below keep the plan's own numbering and estimates. The words of a path are now about 1,500 to 1,560, not 1,400.
+
 ## 0. Before Herring: getting up off the floor
 
 The chapter's frames are **981 to 1589**. The first of them, 981 to 1164, are the round `herring-rise` in the studio, before he shows her anything: five counts of 36.8 frames, hold down for two, up, down, up. Chapter one leaves her sitting beside Ambrose, and this is how the company got up. It ends in the lunge that Herring starts in, and Casimir goes straight on from there into `herring-warped`. The counts are in `../dance-score/mapping.md`, the code is `play/src/rise.js`. **Since 30 December the porters no longer dance in canon, the far side is learned on the square, and the watched dances are shorter: `watched-and-danced.md` is right where this file differs.** Everything below is about the rest, 1165 to 1589, whose numbers stay 1 to 13.
@@ -83,9 +98,9 @@ Minutes are estimates by adding up, not timed. Reading is reckoned at 200 words 
 
 ### 1. The studio, Tuesday evening
 
-- **Place:** `vold-studio`, fourth floor, one wall of mirror. **There:** Casimir.
-- **She does:** walks in along the mirror. Watches him dance to twelve (13 s). Answers aloud, or counts on her fingers. Learns the way across, counts 1 to 6. Learns the far side, counts 7 to 10. Walks to the store.
-- **She comes out knowing:** four moves of the six; that he ends it in a bow; that he uses it in Shoal, the dance he is famous for; that EAR makes it one short of what she remembers.
+- **Place:** `vold-studio`, one flight up from the street, one wall of mirror. **There:** Casimir.
+- **She does:** walks in along the mirror. Watches him dance to twelve (13 s). Answers aloud, or counts on her fingers. Learns the way across, counts 1 to 6. Walks to the store.
+- **She comes out knowing:** the first two moves of the six; that he ends it in a bow; that he uses it in Shoal, the dance he is famous for; that EAR makes it one short of what she remembers.
 - **Answers chapter one's end:** one clause depends on `laying_out`.
 
 ### 2. Behind the mirror
@@ -102,7 +117,7 @@ Minutes are estimates by adding up, not timed. Reading is reckoned at 200 words 
 ### 4. The square
 
 - **Place:** `tram-terminus`, night, wet stone. **There:** Casimir, forty people, a driver, an old man with a cake box.
-- **She does:** runs over in the crowd. Runs back in it, backwards, and lets go of everything on thirteen. Then the square is empty and she dances all thirteen counts with Casimir at full speed. Before that the crowd is seen to get on, and both trams go. That the seven started three counts apart is told in one line; the canon is first seen on the stage, at the end.
+- **She does:** runs over in the crowd. Runs back in it, backwards, and lets go of everything on thirteen. Then the crowd is seen to get on, and both trams go. On the empty square she learns the far side, counts 7 to 10, and dances all thirteen counts with Casimir at full speed.
 - **She comes out knowing:** the whole section, and what its last count is for. Also that on that count seven people always had their backs to the place where she stood. The game says so once and draws no conclusion. (It is true of the frames: they end at the audience's left, facing right, and she waited at the left.)
 
 ### 5. The bench
@@ -134,8 +149,8 @@ Six moves, two holds and two taps. The first two moves are one hold of five and 
 |---|---|---|---|---|---|
 | 1. The turn in | 1165 to 1229 | 1, 2 | studio | Casimir | hold **right** from 1 |
 | 2. The long walk | 1230 to 1359 | 3 to 6 | studio | Casimir | the same hold; let go on 6 |
-| 3. Up and down | 1360 to 1425 | 7, 8 | studio | Casimir | tap **Up**, tap **Down** |
-| 4. The turn and the kick | 1426 to 1490 | 9, 10 | studio | Casimir | hold **left** from 9 |
+| 3. Up and down | 1360 to 1425 | 7, 8 | square, empty | Casimir | tap **Up**, tap **Down** |
+| 4. The turn and the kick | 1426 to 1490 | 9, 10 | square, empty | Casimir | hold **left** from 9 |
 | 5. The way back, backwards | 1491 to 1555 | 11, 12 | square | the crowd, then Casimir | the same hold (pressed on 11 when the round begins there); she goes left and keeps facing right; the hop comes by itself |
 | 6. Up, and look back | 1556 to 1589 | 13 | seen through the glass; done in the square | Casimir when alone; the crowd | **nothing**. Hands off the keys for one count |
 
@@ -143,9 +158,9 @@ Six moves, two holds and two taps. The first two moves are one hold of five and 
 |---|---|---|---|
 | `herring-rise` | studio | getting up, its own 1 to 5 | the floor; two keys, one of them always held |
 | `herring-across` | studio | 1 to 6 | moves 1 and 2, beside Casimir |
-| `herring-far-side` | studio | 7 to 10, from the far side where the last round ended | moves 3 and 4 |
 | `herring-over` | square | cross in the crowd | people; keeping their pace |
 | `herring-back` | square | back in the crowd, and stop | moves 5 and 6; the middle; Casimir trying to get past |
+| `herring-far-side` | square, empty | 7 to 10 | moves 3 and 4 |
 | `herring` | square, empty | 1 to 13 | the first time it is one thing; full speed; no mirror |
 | `herring-places` | stage | lead three porters to their marks | she is the one who places people; it shows what "three counts apart" looks like |
 | `herring-middle` | stage | the phrase from the second mark | everybody near her is on another number; then it falls apart |

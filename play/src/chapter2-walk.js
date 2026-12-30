@@ -24,7 +24,7 @@ const send = (w, n, to, i = 0) => { const P = w.people?.[n]; if (!P || P.gone) r
 const turns = w => { if (w.watch && !w.watch.gone && w.b.x > SIDE.x - 1.2) w.b.face = Math.PI - .35; }; /* from the side she turns round to them */
 export const start = (w, cast) => { turns(w); cast.forEach((o, i) => o.who && o.who !== 'Berit' && send(w, o.who, { x: o.x, z: o.z, face: .3 }, i)); }; /* each to where they stand on the first count */
 
-export function row(w, x0 = 1.6, dx = .9, z = .6) { turns(w); PORTERS.filter(n => w.people?.[n] && !w.people[n].gone).sort((a, b) => (w.walks[a]?.x ?? w.people[a].b.x) - (w.walks[b]?.x ?? w.people[b].b.x)).forEach((n, i) => send(w, n, { x: x0 + i * dx, z, face: 1.2, v: 1.15 }, i)); } /* along the back, nobody across anybody */
+export function row(w, x0 = 2.2, dx = .78, z = .42) { turns(w); PORTERS.filter(n => w.people?.[n] && !w.people[n].gone).sort((a, b) => (w.walks[a]?.x ?? w.people[a].b.x) - (w.walks[b]?.x ?? w.people[b].b.x)).forEach((n, i) => send(w, n, { x: x0 + i * dx, z: z + i % 2 * .26, face: 1.2, v: 1.15 }, i)); } /* along the back, nobody across anybody */
 export const beside = w => send(w, 'Casimir', { x: 8.4, z: w.set.z[0], face: Math.PI - .4, v: 1.15 });
 export function places(w, way) { if (w.set.id !== 'weighhouse-stage' || !w.people?.Casimir) return; const id = { restore: 'herring-restored', remake: 'herring-remade' }[way]; w.canon = null; if (id) start(w, castOf(w, id)); else { row(w); beside(w); } }
 

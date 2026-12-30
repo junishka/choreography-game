@@ -8,6 +8,8 @@ import { clamp, smooth, letter } from './draw.js';
 import { come3, step3, at3, back3 } from './chapter3-move.js';
 import { FROM3, frame3, postSpot, SUNG3, WRIST_GO } from './chapter3-clip.js';
 
+const remadeCount = t => 1 + (t < 8 * SUNG3 ? t / SUNG3 : t < 21.5 * SUNG3 ? 8 + (t / SUNG3 - 8) * 2 / 3 : 17 + t / SUNG3 - 21.5);
+
 export const WATCHED3 = {
   'mooring-short': {
     len: 9.2,
@@ -104,14 +106,13 @@ export const WATCHED3 = {
     },
     frame(w, S, dt) {
       const N = w.people.Noor, nb = N.b, O = w.set.belt.origin;
-      // Counts 9..18 run at two-thirds speed, otherwise full speed (0.8 s/count)
-      const rate = S.c >= 9 && S.c < 18 ? 2 / 3 : 1;
-      S.c = clamp(S.c + dt / SUNG3 * rate, 1, 25);
+      // Counts 9..18 run at two-thirds speed, otherwise full speed (0.8 s/count). Read off S.t, which watch3On() keeps on the music: counted up here by itself it never heard of that, and she was a tenth of a count ahead of the band all the way
+      S.c = clamp(remadeCount(S.t), 1, 25);
       const f = frame3(S.c);
       nb.clip3 = { f, place: S.noorPlace, own: S, loud: S.c < 24.9 ? .42 : 0 };
       w.b.look = { x: nb.x, y: 1.2, z: nb.z };
       // Rope tied to the bollard: held in Noor's right hand until frame 1762, then dropped where it lies
-      S.rope ||= {}; const R = S.rope; R.f = f; R.gone = f > 1762 ? (R.gone || 0) + dt : 0;
+      S.rope ||= {}; const R = S.rope; R.f = f; R.gone = f > 1762 ? (R.gone || 0) + (S.t >= S.D.len ? 9 : dt) : 0; /* skipped with M: it is on the ground already, and does not hang where her hand was */
       if (!R.gone) { const h = nb.joint('rHand'); R.h = [h[0], h[1], h[2]]; } /* let go of on eight, it falls and lies where it falls */
     },
   },

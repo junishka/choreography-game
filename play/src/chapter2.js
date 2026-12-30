@@ -25,7 +25,7 @@ import CASIMIR from '../art/front/casimir.webp'; /* the first page of this chapt
 import { Lead, LEAD, NUMBER } from './lead.js';
 import { Rise, RISES, risen, toFloor, joinFloor, floorOn } from './rise.js';
 import { offerAgain } from './again.js';
-import { begin, watchOn, watchView, watchAt, endWatch, crowd as porters, theirs, learnt, lateOf, wayOf, WATCHED } from './watched.js';
+import { begin, watchOn, watchView, watchAt, endWatch, crowd as porters, theirs, learnt, lateOf, wayOf, WATCHED, DARK } from './watched.js';
 import { startElbow, elbowOn, elbowGrip } from './elbow.js';
 import { roam, places, shoes, off, teach, SIDE } from './chapter2-walk.js'; /* and on the stage nobody vanishes */
 import { joinBench, toBench, atBench } from './chapter2-bench.js'; /* after Herring they go and sit down, in sight */
@@ -116,7 +116,8 @@ if (TWO) {
   let heard = false;
 
   // ---- coming into a place ----
-  over('go', function (was, ...a) { the = this; if (!heard) { heard = true; listen(this); } was(...a); });
+  over('camAt', function (was) { const o = this.walks?.Casimir; if (this.set.id !== 'vold-studio' || Math.abs(this.b.vx) > .1) this.sees = null; else if (o?.back) this.sees = this.people.Casimir.b.x; if (this.sees == null) return was(); const x = this.b.x, v = this.b.vx; this.b.x = this.sees; this.b.vx = 0; const c = was(); this.b.x = x; this.b.vx = v; return c; }); /* he goes out backwards at the far end of the room, and the picture goes with him; when she walks it is hers again */
+  over('go', function (was, ...a) { the = this; if (!heard) { heard = true; listen(this); } const back = a[0] === 'vold-studio' && this.set.id === 'vold-store' && a[1] == null; if (back) { a[1] = SETS2['vold-studio'].spots['store-door'].x - .3; a[2] = Math.PI; } was(...a); if (back) { const C = this.people.Casimir.b; C.heading = C.face = .5; } }); /* from the store she comes in by the store's door, and he has turned to it. She was put at the street end of the room, and the telephone that rings by that door was out of the picture */
   over('size', function (was) { fit(this.set); was(); });
   over('enter_', function (was, id) {
     was(id); if (!ours(this)) return; const S = this.set, A = S.at; this.ambHere = false; if (this.ringing) this.sound.make('phone', { stop: true }); this.watch = this.canon = this.crowd = this.leaving = this.elbow = this.ringing = this.curtain = null; this.walks = {}; forget(); const C = this.shown ||= {}; C.shirt = 0; C.phone = 0; C.env = 0;
@@ -176,7 +177,7 @@ if (TWO) {
     if (S.pane && this.behind) front.push([-9, () => this.through(g, V)]);
     if (S.size) this.squareAt(front, g, V);
     if (X.wing && S.marks) front.push([-1, () => { const x = V.x(S.at.wing.x), y = V.y(0, S.at.wing.z), r = V.S * .9, c = g.createRadialGradient(0, 0, 0, 0, 0, r); c.addColorStop(0, 'rgba(255,220,150,.55)'); c.addColorStop(1, 'rgba(255,220,150,0)'); g.save(); g.translate(x, y); g.scale(1, .35); g.fillStyle = c; g.fillRect(-r, -r, r * 2, r * 2); g.restore(); }]);
-    if (S.marks && this.watch?.D.dark) front.push([-3, () => { g.fillStyle = `rgba(14,11,16,${.6 * this.watch.a})`; g.fillRect(V.x(0), -200, S.width * V.S, this.H + 400); }]);
+    if (S.marks && this.watch?.D.dark) front.push([DARK, () => { g.fillStyle = `rgba(14,11,16,${.6 * this.watch.a})`; g.fillRect(V.x(0), -200, S.width * V.S, this.H + 400); }]);
   });
   // the crowd, the trams, and a post where the picture has none
   W.squareAt = function (front, g, V) {
