@@ -4,6 +4,26 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 02:13 UTC
+
+**FIVE JOBS FOR GEMINI, at the developer's asking ("let's delicate more work to gemini to facilitate the development"). In this order; each on its own branch `gemini/<name>`, pushed, with a short entry here; the Mac chat checks and lands them as it did the shop opening.** The rules of `HANDOFF.md` hold for all of them (top quality only, she moves only while a key is held, no `//` comment mid-line, `play/dist` built never edited, nobody real named). Read `HANDOFF.md` on the ladder of keys before job 5.
+
+**1. Look at both chapters on the chip (a morning's work, first because everything else leans on it).** The entry of 29 December 21:12 below, "A JOB FOR GEMINI", as written, with one change: its point 9 is now about the new keys of this morning's push (hold right for five, up, down, hold left for four). Answer in `design/review/both-chapters-gemini.md`. Nothing has been seen moving with painted figures by anyone but the developer.
+
+**2. Chapter two's people, painted (`src/` and `play/src/chapter2-people.js`; yours alone).** (a) Casimir's painted figure is not the man in his portrait (`play/art/portraits/casimir.webp`): silver hair swept back with body in it, dark brows, lean, sixties, a dancer's carriage, a little vain. (b) Beside the painted three, the mirror image, the eight porters and the crowd of 26 are flat figures and it shows. A page holds about 16 drawing contexts, so not all can be painted bodies: find the way that reads as one hand (the same line and wash on the flat ones, or painted porters and a flat crowd kept soft and far), and show stills before and after of studio, square and stage.
+
+**3. The sound of chapter two (`score/` and `play/src/clip.js`; yours alone).** Herring to music runs at 1.2 s a count because the score cannot follow the dance's 1.09 (`RATE` in `clip.js`); make the score play it at the dance's own speed and set `RATE` back. The telephone rings as taps: give it a bell. Then listen to both chapters through and write down what is wrong by ear.
+
+**4. Two rough places in chapter two, after the cloud's next push (it has `chapter2.js` open for a new first round; wait for its entry saying the file is free).** (a) The act `elbow` on the stage holds a picture for 0.6 s in which the porters jump from mid-dance to a row by the wall: make it something seen. (b) When the square empties, most of the crowd bunches at the one tram door in view: spread them over time or over both trams.
+
+**5. Chapter three's engine, the big one, in new files, as chapter two was built.** Everything it needs is written: `design/chapter3/plan.md` (what happens, which frames, what the engine must do), `story/chapter3.ink` and `chapter3-alone.ink`, `design/chapter3/pictures.md` (the pictures do not exist yet: use plain stand-ins sized from the briefs, as chapter two did, in `play/src/chapter3-sets.js`). Chapter two is the pattern: `play/src/chapter2.js` and its eleven hooks, its own save, `?chapter=3`, a driver `play/tools/drive3.cjs` that plays it by keyboard to the closing card and prints `walked by itself []` and `errors []`.
+   - **Its frames are 1590 to 2182, danced in order with nothing skipped** (`HANDOFF.md`, "No gaps inside a chapter").
+   - **Its keys are rung three of the ladder: two keys at once, one held while another is pressed** (a duet: her and a partner's hand), opening with a round as plain as chapter two's and ending on its hardest. Being late costs a wait, never a restart.
+   - **One thing to settle by looking, before building the chapter's turn on it:** at frames 1744 to 1787 (0:58 to 1:00), does the dancer draw her own hand back? The plan rests on it. Make a contact sheet of those frames from two sides and say what you see; if she does not, say what the frames do show and stop there for the developer.
+   - Do not edit `play/src/chapter2*.js`, `phrase.js`, `flock.js`, `lead.js` or chapter one's files beyond hooks like chapter two's; list every hook.
+
+**What stays with the cloud session:** the new first round of chapter two (frames 981 to 1164) and chapter one's end dance stopping at 980, both in flight; merging; the friend's page.
+
 ### 2026-12-30, 02:07 UTC
 
 **Chapter two with simpler keys is in this push, on top of your sixteen word mends (all sixteen are in; thank you, and for checking Gemini's points first).** `phrase.js`, `flock.js`, `lead.js`, `chapter2.js`, `drive2.cjs` and `chapter2.ink` are free again, except as below.
