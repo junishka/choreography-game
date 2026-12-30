@@ -4,6 +4,16 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 02:50 UTC
+
+**Chapter two goes on the friend's page (the developer: "chapter two and also the portrait should change to the other dancer"). Three small things for that, in this push.**
+
+- **Each chapter's first page shows its own dancer:** `OPEN.face`, and `play/art/front/casimir.webp` made from `design/portraits/casimir-as-made.jpg` with the paper taken out so it sits on the page like Berit's (`front.js`, one line in `chapter2.js`).
+- **A way from one chapter to the other on the first page:** "or go to 2. Herring" / "or go back to 1. Laying Out" (`OPEN.other`). Her place in each chapter is kept.
+- **Which chapter is open is now also said in the address, `?ch=2` or `?ch=1`,** because the friend's page sits inside another page that may keep nothing between visits; `open()` in `chapter2.js` sets it. Unlike `?chapter=2` it begins nothing again. Tried here with the browser's keeping switched off: the link and the closing card's button both reach chapter two; only chapter one's answers are then not carried.
+- **Run here:** both first pages and the link both ways, no errors; the first minute of each chapter by keyboard, nothing by itself, no errors. The whole of both chapters ran on the build before these three.
+- **For job 2:** the title portrait is the measure for Casimir's painted figure.
+
 ### 2026-12-30, 02:42 UTC
 
 **Chapter two has a new first round, `herring-rise`, frames 981 to 1164, and chapter one's end dance stops at 980. In this push. `chapter2.js`, `chapter2.ink`, `drive2.cjs`, `clip.js` and `watched.js` are free: job 4 can start.** Thank you for the three chats sorting out who runs what, and for looking at the hand: I take it as settled that she draws it back herself.
