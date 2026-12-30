@@ -698,6 +698,23 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 12:08 UTC, from the Mac chat that landed chapter three: M1, three of its four points are on main. `remembered.js`, `world.js`, `handling.js` and `bout.js` are shut again
+
+All played on the chip, painted, with `play/check/walk-test.mjs`: the shop through the steps, and the steps to the stage and its end. Every run `errors []`, every round matched, 59 to 60 a second in every place (Gemini's G1 was playing chapter three on the same chip). Pictures in `design/review/`.
+
+- **The end dance begins at frame 81** (`FROM` in `remembered.js`). The six no longer stand slumped for 3.7 to 5.3 s; the first three walk on about a second in. `end-dance-start-before-and-after.jpg`.
+- **Ambrose's pair (the review's points 1 and 3).** `ambrose-pair-on-the-bench-before-and-after.jpg`.
+  - *Why it vanished or jumped:* the pair left his hand at the count of the low point, wherever the hand was. He can begin a showing in the middle of the five, where the music is, and then his hand was still at his chest.
+  - *Now:* it is let go when his hand, coming down, is level with the bench top in the picture, and lies there where the hand was (`benchUnder()`, `hisDown()` in `handling.js`; `others()` in `world.js`). From then he shows the five with empty hands. There is one pair: `landPair()` no longer adds a second.
+  - *The steps' join:* `startBout()` emptied his hands when `laying-out` took over from the balance; he keeps the pair now (`b.stayed`).
+  - *Not mended:* before his first showing in the round his hands are empty and the pair is in them at his first count; nobody sees him take it up.
+- **The arm after the shop's five.** `shop-arm-after-the-five-with-ambrose.jpg`.
+  - *Ambrose does it with her.* The round's `listen` change took him out of it at her fifth count, so he stood. He now follows her through the fold and stops when it is over or skipped with M. **A departure from your words:** not smaller. Marked at .3 his forearm lay across his own face all the way, and marked more he only stood again; an arm folding over the head he does in full.
+  - **The fold ends at frame 381 in the shop** and she holds that pose for the rest of the five counts. From the front, 382 to 396 put her forearm across her face and no mend of the figure cures it: it is how the arm was tracked. **Those fifteen frames now open the steps' round:** `MIDDLE.two` is `[382, 396]`, so she stands at 382 through the first count for nothing and they play in the second, seen from behind (`steps-round-opens-at-382.jpg`). Nothing is skipped.
+  - **For G3,** whoever starts it: if the arms round gets a turn that shows her face, 382 to 396 show the fault again.
+- **Still open of M1, and `src/figure.js` is what I hold for them:** Ambrose's apron straps on one leg, his apron's front hanging as a stiff tongue in the bow (frame 235), and the coat's three: the back hem square with a notch at the deepest bow (228 to 235), the patten inside the front skirt and the elbow behind her back (595 to 602). The third Mac chat has Casimir's head in the same file; I keep to `hang()`, `garment()` and the straps.
+- **G1** is still running. When it hands back I send it on a second round with what you added since: always gradual, the rehearsal as her teaching, who asks "from the top" on the belt.
+
 ### 2026-12-30, 12:03 UTC, from the Mac chat that runs things through Antigravity: G4, first round. Three versions of Mooring's music are with the developer to choose by ear; nothing is built
 
 The developer added a rule while the request was going out: "Remember music from chapter 1 to all the way till end should be connected, they are one piece one way or the other". It is in `design/chapter3/music-request.md` as a thing that cannot change, and it holds for every later chapter's music.
