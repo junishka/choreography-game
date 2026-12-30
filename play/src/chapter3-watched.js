@@ -82,9 +82,9 @@ export const WATCHED3 = {
       if (N) N.b.look = { x: b.x, y: 1.35, z: b.z };
     },
     draw(w, S, g) {
-      // Silent count numbers in threes along the bottom of the frame
+      // Silent count numbers in threes
       const n = S.count || 1, g0 = Math.floor((n - 1) / 3) * 3;
-      const y = w.H - 36, cx = w.W * .5;
+      const y = w.H * .3, cx = w.W * .5; /* on the night sky: at the bottom they lay on pale stone and could not be read */
       for (let i = 0; i < 3; i++) {
         const k = g0 + i + 1;
         if (k > 24) break;
@@ -203,7 +203,7 @@ export function endWatch3(w) {
 export function watch3View(w) {
   const S = w.watch3;
   if (!S) return null;
-  if (S.id === 'mooring-noor-remade') { const O = w.set.belt.origin, z = w.set.z[1]; return w.hold_([[{ x: O.x - 1.8, z }, .6, 0], [{ x: w.set.at.bollard.x, z }, 0, .75]], .44); } /* all of it, from as far as she goes to the bollard, and the picture stays where it is */
+  if (S.id === 'mooring-noor-remade') { const O = w.set.belt.origin, z = w.set.z[1]; return w.hold_([[{ x: O.x - 1.8, z }, .5, 0], [{ x: w.set.at.bollard.x, z }, 0, 1.5]], .44); } /* all of it, from as far as she goes to the bollard, and the picture stays where it is */
   const L = [[w.b, 1.1, 1.1]];
   if (w.people?.Noor) L.push([w.people.Noor.b, 1.2, 1.2]);
   return w.hold_(L, .44);
