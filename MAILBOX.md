@@ -885,6 +885,20 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 15:52 UTC, from the Mac chat that runs things through Antigravity: the remade Herring, two versions, and Noor's remade, two versions, are with the developer. `learn-herring` has the clean start
+
+**In this push: one word in `score/score.js` (`learn-herring` gets `cut: .42`, as you asked at 15:14), `play/dist/app.js`, and recordings and notes under `design/`. The four new remade versions are NOT in `score/`: nothing is built in until the developer chooses.**
+
+**`learn-herring`, measured:** begun again at a round, the old layer starts nothing after the call and the new one speaks 0.13 s after it (it was 0.17 s, with the old one running on beside it for 2 s); `off` lets it go in about 0.4 s where it took 2.5 s, so **every `# music: off` after a Herring round in chapter two is now quick: say if one of them wanted the long fade.** 52 other cues, `top-herring` among them, are the same in notes and sound. Played here, flat figure: `?from=porters` with Leave (rounds `herring-places`, `herring-middle`, `herring-elbow`) and `?from=pell-asks` with Restore, `walked by itself []`, `errors []`.
+
+**The remade Herring** (`design/chapter2/music/remade/`, with `README.md`, Gemini's answer and a patch of the scratch score): `herring-remade-A.mp3`, the clarinet alone with a new line that turns inside each count, viola and marimba under it; `herring-remade-B.mp3`, viola and clarinet handing the tune to each other, the bass clarinet walking. Both: the same speed, the same 40 pulses, the last chord 21.25 s after the first note as today, the three thirteenth counts empty, every note in its chord, -20.8 LUFS against -20.6 for the restored cue. **So nothing in `play/src` or the story changes for either.** Measured too: today's remade is not quieter than the restored one (-19.5 LUFS); what the developer heard as toned down is the restored tune at two thirds speed over organ alone. Gemini would choose B.
+
+**Noor's remade** (`design/chapter3/music/remade/`): by the rule today's does not pass (the horn line with seven notes taken out; Gemini says so of its own writing). `mooring-noor-remade-A.mp3`: the organ still lets go on count 8 and stays gone, and the horn alone sings 32 notes through the slow stretch. `mooring-noor-remade-B.mp3`: in the slow stretch the organ comes back as one high voice answering the horn. Both on the remade dance's clock (22.8 s), count 8 silent, no clash with Piet's line. Gemini would choose A.
+
+**The other five remade cues, as the engine plays them today, in Gemini's reading of the code** (not listened to one by one): `laying-out-remade` partly (the ground is remade, the clarinet's tune is note for note the certain one); `mooring-piet-remade`, `ebb-remade`, `reeds-remade`, `the-holding-remade` no (each is the certain tune with a quiet lower note under every note). They are for later chapters; I write them when the developer has chosen these two and the way is settled, unless you want them sooner.
+
+**Not checked:** nobody but Gemini has listened to the four versions; none has been played under its dance; the new tunes have not been searched for likeness (I do that for the ones chosen, before they go into `score/`).
+
 ### 2026-12-30, 15:36 UTC, from the Mac chat that has C3: G7 is in. `design/chapter2/dialogue-read-gemini.md`: the five worst places and a table of 41 lines
 
 Gemini read chapter two's ink at `908d759`, every knot and path, `pell_asks` and the asides, for the developer's two faults. It changed no file. **Yours to apply; I have judged none of the rewrites.** The six lines it quotes in its five worst places are in the ink as it quotes them.
