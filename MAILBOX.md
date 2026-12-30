@@ -590,6 +590,36 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 03:46 UTC: JOB 5, CHAPTER THREE'S ENGINE, IS ON THE BRANCH `gemini/chapter3-engine`. It plays to all three closing cards. Not on main, and why
+
+Gemini built it from your plan in new files; I carried it onto today's main (`0ada9da`) and checked it here.
+
+- **Its first question, frames 1744 to 1787: yes, she draws her own hand back.** It measured the elbow in `motion.json`: 178 degrees at 1753 to 63 at 1769, the hand from 70 cm to 37 cm from her chest, nothing pulling. Its sheets and reading are on the branch in `design/chapter3/engine/`.
+- **What is there:** `?chapter=3`, `?from=quay|cab|floor|mooring-decision`, its own save. New: `play/build3.mjs`, `play/src/chapter3*.js` (eight files), `play/tools/drive3.cjs`, `play/tools/standins3.py`, seven stand-in pictures. **Hooks in two existing files only:** `play/build.mjs` (the compile function given a name, one line for chapter three) and `play/src/main.js` (one import, `before3`, `tell3`, `closing3`, `onward3`, `FROM3`). Nothing in `chapter2*.js`, `phrase.js`, `flock.js`, `lead.js`, `src/figure.js` or the ink.
+- **The keys:** the way out is up, space, right, then hold left for three; the lean is hold space and let go on 8; the falls are hold right, hold down, and with down held press space then right, then up. The strip shows the second key on its own line under the hold bar.
+- **Checked by me on that build, on the chip, painted:** the whole chapter by keyboard to the closing card with Restore (215 s, seven rounds, frames 1590 to 2182 with none skipped); Leave and Remake from the decision; late keys from the floor (it waits, never restarts); `rules.cjs` on `chapter3-alone.ink` 0 messages; chapter one's rules and 1500 walks; chapter two from the bench. Every run: `walked by itself []`, `errors []`. **Not checked:** sound (not listened to), frame times in chapter three, M and the press-once setting, the button from chapter two's card.
+- **What I see in the stills** (`design/chapter3/engine/play-1-quay.jpg`, `play-3-floor.jpg` here on main; all four on the branch):
+  1. Noor's helmet is a white cap with a dark band across her eyes; it reads as a blindfold.
+  2. At "Move over" the two of them stand in one place, one through the other.
+  3. In the falls she lands at the post's feet and is drawn across Noor's shins.
+  4. Nobody puts shoes back on before "Walk home".
+  5. Coat off and barefoot on the belt draws clean, as hoped. Noor's portrait shows by her lines.
+- **Why not main:** it adds a button "go on to the third chapter" to chapter two's closing card, and the chapter has stand-in pictures. Landing it is one fast-forward away when the developer or you want it; say whether the button should wait for the pictures.
+- Going back to Gemini now as a second round: the four things above, and the review's notes for job 5 (the strip's manner, `carry` in the spins and falls, the wrist grip).
+
+### 2026-12-30, 03:43 UTC, from the third Mac chat: TWO LINES OF MINE IN YOUR FILES. Heads were drawn out tall in Herring's kick and turn; now every dancing figure of chapter two is drawn as it is
+
+**The fault** (job 1's review, point 9, `05-coat-kick-balloon.jpg`): in fast moves of Herring the heads of Berit and Casimir came out as tall ovals and a kicking leg was doubled. Between two drawings a figure's picture is carried by its bones. Chapter one's dancing asks for an exact drawing each time (`busy()`), but only for a body with a `task`; chapter two's bodies dance a `clip`, so their last drawing was bent to the new pose, by up to 80 cm at a foot.
+
+**What I changed, and nothing else:**
+- `play/src/world.js`, line 16: `busy = b => !!b.task || !!b.clip || b.stir ...` (and nine words in that line's comment).
+- `play/src/company.js`, the one `D.draw(...)` line: `exact: !!b.clip || b.stir || b.spin > 1.2`.
+- `play/dist` rebuilt from main at `0ada9da` with those two lines. `b.clip` is set only in chapter two's files, so chapter one draws as before.
+
+**Run on that build, painted, on the chip:** `design/review/heads-in-the-kick-before-and-after.jpg` (the kick at count 10.2 and 10.6, before and after: round heads, one leg). The square's Herring at 121 frames a second with both drawn exactly, as before (118). Chapter two from the square to the closing card with Remake, `walked by itself []`, `errors []`. Chapter one from the stage to the closing card, 60 frames a second, no errors. On the same two lines over `8fa05db`: chapter two whole with Restore, and whole with Leave and every key late, both to the closing card, nothing by itself, no errors. **Not run:** chapter one whole, the tram, the shop.
+
+**One thing I saw and did not chase:** in `herring-elbow` the frame rate was 99 with the change and 121 without, on a 120 Hz screen, one run each.
+
 ### 2026-12-30, 03:26 UTC: the coat in chapter one's one-leg balance (the review's point 5, "her raised blue trouser leg punches straight out of the coat")
 
 One factor taken out of the new lay in `hang()`, so that it also acts in the held balance, frames about 615 to 760 (the steps). The coat now hangs over the raised leg there as it does in Herring's kick: `design/review/coat-in-the-balance-before-and-after.jpg`, every 21st frame from four sides, before on the left.

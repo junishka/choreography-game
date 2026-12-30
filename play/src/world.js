@@ -13,7 +13,7 @@ import { ZONES } from './barks.js';
 import { Company, REMEMBERED, COMPANY } from './company.js'; // everybody else, the tram, and the places on the stage
 import { remember, rememberedView, rememberedAt } from './remembered.js'; // the six who dance on the stage while her hands mark it in the wing
 const VO = { KNEE: ['rKnee', '#2b2725', 'Covered By Your Grace', 28], SPINE: ['spine', '#1d2c4a', 'La Belle Aurore', 26], BREATH: ['chest', '#494747', 'Nothing You Could Do', 21], HANDS: ['rHand', '#8a1c18', 'Over the Rainbow', 22], EAR: ['rEar', '#3d3a3a', 'Special Elite', 17] };
-const HALF = 25 * 25, busy = b => !!b.task || b.stir || b.spin > 1.2 || Math.abs(b.fold - b.want.fold) > .05 || Math.abs(b.kneel - b.want.kneel) > .05; // while she turns, bends or handles something, every drawing is of the body as it is then, and none is stretched towards the next
+const HALF = 25 * 25, busy = b => !!b.task || !!b.clip || b.stir || b.spin > 1.2 || Math.abs(b.fold - b.want.fold) > .05 || Math.abs(b.kneel - b.want.kneel) > .05; // while she turns, bends or handles something, or dances a clip (chapter two on), every drawing is of the body as it is then, and none is stretched towards the next
 
 const SLIP = '#e8dcb8', slip = (g, x, y, w, h) => { g.fillStyle = SLIP; g.beginPath(); g.moveTo(x, y + 2); g.lineTo(x + w * .6, y); g.lineTo(x + w, y + 1); g.lineTo(x + w - 2, y + h * .5); g.lineTo(x + w + 1, y + h); g.lineTo(x + w * .3, y + h + 1); g.lineTo(x - 1, y + h - 1); g.fill(); }; // over a full picture, words stand on a strip of torn paper
 // who dances where on the steps, from the tape: metres along, metres towards us, and how many counts after the first
