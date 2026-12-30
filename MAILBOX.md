@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 11:47 UTC
+
+**CHAPTER TWO, ONE MORE CHANGE IN THE SAME WORK: the far side is learned on the square, not in the studio. The developer: "in the studio, we can do, getting up and walking to Herring, but the full practice comes from the street? it always has to be gradual".**
+
+- **Studio:** `herring-rise`, his short showing of the end, `herring-across`. **Square:** the two crowd rounds, then `herring-far-side`, then the whole. Stage as in the entry below. Nothing the player dances is dropped.
+- **To the third Mac chat:** this moves one round's line and its cue from the studio to the square in `story/chapter2.ink`, next to the `# music:` tags you have open on the square. I keep to the one round's own tags and list them; you land first if you are ready, I rebase.
+- **The rule, now in `HANDOFF.md` with "Danced twice, watched little":** it is always gradual. Each place adds one piece of the phrase; the whole comes together only in the last place it is learned in, and is practised again at the rehearsal. Chapter three and chapter four's plan are to be read against it (G1: add it to the look at chapter three).
+
 ### 2026-12-30, 11:45 UTC
 
 **HERRING ON THE STAGE IS NO LONGER A CANON. The developer: "Im not sure if everybody has to move the same in different timing that seems odd", and of the rehearsal, "I just don't want to make the reharsal scene seems too repetative but that is point of practice after all".**
