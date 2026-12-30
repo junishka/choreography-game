@@ -14,7 +14,7 @@
     R.setStage({ ground: '#6f5140', lines: ['floor', 'centre', 'wings'], tape: [{ x: 0, z: .2, turn: 8 }], dim: 1 });
     R.render({ time, camera, figures: [{ id: 'berit', pose: clip.sample(time), person: 'berit', look: 'drawn', memory: 0 }] });
 
-Call `render` every frame with your own time. Marks are renewed `cadence` times a second (12.5), and the drawing in between is carried by the bones, so movement stays smooth. At a walk the feet cross faster than that: pass `cadence: 25, marks: 12.5` to take the pose twice as often without the line trembling twice as often. Add `stepped: true` to hold each drawing still instead. A body that has not moved for .4 s is redrawn every two seconds. `sync: true` gives a finished still and is slow. `wait: true` puts off to the next call whatever this call would have finished or made at once, for a page that has several renderers and does not want two new drawings in one frame; a first drawing, and the one after a cut or a long gap, are made all the same. `soon: true` beside `sync: true` gives the same drawing without waiting for the card: it is shown a call or two later, and the one before it stands until then. The return value counts marks, figures and redraws.
+Call `render` every frame with your own time. Marks are renewed `cadence` times a second (12.5), and the drawing in between is carried by the bones, so movement stays smooth. At a walk the feet cross faster than that: pass `cadence: 25, marks: 12.5` to take the pose twice as often without the line trembling twice as often. Add `stepped: true` to hold each drawing still instead. A body that has not moved for .4 s is redrawn every two seconds. `sync: true` gives a finished still and is slow. `wait: true` puts off to the next call whatever this call would have finished or made at once, for a page that has several renderers and does not want two new drawings in one frame; a first drawing, and the one after a cut or a long gap, are made all the same. `soon: true` beside `sync: true` gives the same drawing without waiting for the card: it is shown a call or two later, and the one before it stands until then. `keep: true` holds cached figures whose ids are not in this call's `figures` list, so one shared renderer can draw several people one at a time without throwing the others away. The return value counts marks, figures and redraws.
 
 `setStage`: `ground` is one colour, or two that meet at an edge; `lines` any of floor, centre, wings; `tape`; `board` (the border colour); `shadow: false`; `dim` 0 to 1; `transparent: true`; `wash: true` (see The wash, below).
 
@@ -34,7 +34,7 @@ Call `render` every frame with your own time. Marks are renewed `cadence` times 
 | `take` | change it at a camera cut, so nothing is carried over |
 | `hold` | keep the last drawing as it is |
 | `nib` | how heavy the contour and every line in it are, 1 as designed. The illustrated rooms use .66 |
-| `outfit` | `'street'`, `'steps'`, `'dance'`, `'rehearsal'` (Berit), `'shop'`, `'dance'` (Ambrose), or `{ coat, apron, shoes }`. `coat` runs from 1 (on) through off the shoulders, off the arms and hanging from the nearer hand, to 0 (gone: put a coat where it went). Left out, Berit is in `dance` and Ambrose in `shop` |
+| `outfit` | `'street'`, `'steps'`, `'dance'`, `'rehearsal'` (Berit), `'shop'`, `'dance'` (Ambrose), `'dance'`, `'street'` (Casimir), or `{ coat, apron, shoes }`. `coat` runs from 1 (on) through off the shoulders, off the arms and hanging from the nearer hand, to 0 (gone: put a coat where it went). Left out, Berit is in `dance`, Ambrose in `shop`, Casimir in `dance` |
 
 `contradicted`, `wiped` and `overworked` are drawn, not filtered: where the part was a few drawings ago, as an outline; the contour gone over again; a stroke of rag with a hard edge; a patch left as bare ground. Nothing fades out. At `paint` 0 skin is the colour of the ground, so whatever stands behind a walking figure does not show through it.
 
@@ -50,15 +50,15 @@ To take over from a walking figure: `clip.at` with its spot and facing, `place` 
 
 `CAST` in `figure.js` holds every colour, and `OUTFITS` what is on. The flat figure in `play/` and any drawing by hand take theirs from there. Since 29 December the painted portraits in `design/portraits/` decide how the two of them look, and where a portrait and a figure differ the figure is changed. The colours below were taken from the portraits:
 
-| | Berit | Ambrose |
-|---|---|---|
-| Body | 44, narrow, long arms | 60, large, a head taller |
-| Hair | a short dark-brown crop with a heavy fringe pushed to her right, the tops of the ears covered, the nape clear, `#40312a`. It was up that night twenty years ago and has not been since: no bun | white and thick, short white beard and a moustache, `#e8e1d2` |
-| Skin | warm light brown, `#cf9f7c`, lit `#ecd0b2` | ruddy, `#c48466`, lit `#e6bb9b` |
-| Face | level brows, dark eyes looking a little down and to one side, one corner of the mouth lifted | heavy grey-brown brows, small eyes under low lids, the mouth under the moustache |
-| Over | plum coat to just below the knee, open at the throat, two pockets, `#8a6166`, lining `#a98188` | grey-green apron, bib and one pocket, tied behind, `#837e67` |
-| Under | a hospital's grey-blue tunic, `#8a949d`: short sleeves, a V at the neck, worn over the hips; navy trousers that stop at the shin, `#3b4250`. What she works in and what she dances in | oatmeal shirt rolled to the elbow, `#c9bb9c`; dark trousers, `#434036` |
-| Feet | plain dark shoes, `#352c27` | the same |
+| | Berit | Ambrose | Casimir |
+|---|---|---|---|
+| Body | 44, narrow, long arms | 60, large, a head taller | sixties, lean, upright dancer's carriage (`carriage: 1`, `flat: 1`) |
+| Hair | a short dark-brown crop with a heavy fringe pushed to her right, the tops of the ears covered, the nape clear, `#40312a`. It was up that night twenty years ago and has not been since: no bun | white and thick, short white beard and a moustache, `#e8e1d2` | silver hair swept back with body and a left parting (`sweep: 1`, `SWEEP`), `#c7c6c2` |
+| Skin | warm light brown, `#cf9f7c`, lit `#ecd0b2` | ruddy, `#c48466`, lit `#e6bb9b` | weathered warm tan, `#c49674`, lit `#e6c7ab` |
+| Face | level brows, dark eyes looking a little down and to one side, one corner of the mouth lifted | heavy grey-brown brows, small eyes under low lids, the mouth under the moustache | thick dark straight brows (`browW: 2.05`, `pale: 0`) against silver hair, hooded eyes, long straight nose, wry composed mouth, subtle forehead and cheek lines (`lines: .55`) |
+| Over | plum coat to just below the knee, open at the throat, two pockets, `#8a6166`, lining `#a98188` | grey-green apron, bib and one pocket, tied behind, `#837e67` | long dark tailored coat out of doors (`OUTFITS.casimir.street`), `#2b303a` |
+| Under | a hospital's grey-blue tunic, `#8a949d`: short sleeves, a V at the neck, worn over the hips; navy trousers that stop at the shin, `#3b4250`. What she works in and what she dances in | oatmeal shirt rolled to the elbow, `#c9bb9c`; dark trousers, `#434036` | soft light heather-grey short-sleeved scoop-neck practice shirt (`tunic: [-.088, -.03]`, `wear[0] = .34`), `#b0b3b0`; dark slate practice trousers to the ankle, `#555a60` |
+| Feet | plain dark shoes, `#352c27` | the same | barefoot indoors; dark shoes `#332d29` out of doors |
 
 - Street and shop: coat and shoes. She keeps them on for whatever she dances there.
 - Tide steps: the coat comes off when it goes down on the stone, and stays off until she leaves. If the kneeler goes down instead, she hangs it on the railing. Shoes stay on: it is wet stone.
@@ -79,7 +79,8 @@ What tells one person from another is in `PEOPLE`:
 - `face`: `brow` (three points on one side), `browW` (its weight), `pale` (for white hair: brows this much of the hair's colour, one number or one for each of red, green and blue, and not ink), `lid` (weight of the upper lid) and `arch` (how high it arches: under 1 for heavy lids), `iris` (its radius) and `gaze` (how far it is off centre), `mouth` (from her right to her left), `under` and `frown` (0 for none; Berit has no `frown`, since at these sizes it read as a mole), `tache`. Anything left out comes from `FACE`.
 - `fringe`: `[height on the brow in the middle, how much higher towards her left, the height below which an ear shows, how much higher the hair stops in front of the ear than behind it]`. The guide paints hair or skin by these, so the fringe is a change of colour on the skull and not a shape of its own. `temple` says how far round the side of the head the bare brow goes: at 1 there is hair from the corner of the eye to the ear, and seen from the side that hides the whole face.
 - White hair gets no ink line where it meets the skin inside the head (it read as a headband); dark hair does. With white hair the moustache and the strokes of the beard are a shade of the hair too.
-- `tunic`: `[how deep the V of the neck is, where the hem lies]`, for a top with a colour of its own (`shirt` in `CAST`) that has no collar and is worn outside the trousers. The hem is measured along the thigh, so it stays put when she sits. `open`: `[half the width, the depth]` of the coat's opening at the throat, where the tunic and the skin show.
+- `tunic`: `[how deep the neck is, where the hem lies]`, for a top with a colour of its own (`shirt` in `CAST`) that has no collar and is worn outside the trousers. Positive depth is a V-neck; negative depth is a rounded scoop or crew neckline (`SH.guide` `uDress.w < 0`), which also shows subtle collarbones in `features()`. The hem is measured along the thigh, so it stays put when sitting. `open`: `[half the width, the depth]` of the coat's opening at the throat, where the tunic and the skin show.
+- `sweep`, `flat`, `carriage`, `lines`: added for Casimir (and `flat` reused for male porters). `sweep` sculpts a leaner face, straighter nose, tapered nape, and swept-back silver hair volume with diagonal wave strokes (`SWEEP`) drawn on hair pixels; `flat` removes the female chest shapes, narrows the pelvis/seat, straightens the waist, and squares the upper shoulders; `carriage` lifts chest, shoulders and chin slightly and straightens bent standing knees in `render()` when upright; `lines` draws subtle forehead and nasolabial lines at close range and holds the mouth line solid.
 
 `design/faces/` has the pictures from before and after, and what was judged from them.
 
