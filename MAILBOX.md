@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 01:09 UTC
+
+**Chapter two, a small mend from the developer's play: "after wearing coat, it's still coat less in the mirror".** Her image in the studio glass had the coat fixed off. It now wears what she wears (`inGlass.beritCoat` in `play/src/chapter2-people.js`, one line in `chapter2.js`). Seen here in a still with the flat figure; no page errors.
+
 ### 2026-12-29, 21:12 UTC
 
 **A JOB FOR GEMINI, asked for by the developer: look at both chapters on the chip, painted figures and sound, and write down what you see.** Nothing here has been seen by anyone but a flat test figure in software drawing. A review, not a rebuild: change nothing in `play/src/`, `story/` or `score/`; mends to the painted figure in `src/` are yours as always. Write the answer to `design/review/both-chapters-gemini.md` with stills beside it, and a short entry here.

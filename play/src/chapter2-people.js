@@ -50,3 +50,4 @@ export function mirror(w, g, V, who) {
   g.restore();
 }
 export const inGlass = { berit: { flesh: '#d3b9a0', tone: '#8a6166', under: '#4b525e', top: '#8a949d', hairTone: '#5a4a42', shoe: '#4b423a', cuff: .8, coat: 0 }, casimir: { flesh: '#d0b096', tone: '#8b8e8f', under: '#6a6d70', top: '#9a9d9d', hairTone: '#cfcfca', shoe: '#d0b096', cuff: 1, coat: 0 } };
+inGlass.beritCoat = { ...inGlass.berit, coat: 1 }; /* her image wears what she wears: with the coat fixed off, she stood in the glass without it after putting it back on (the developer, playing) */
