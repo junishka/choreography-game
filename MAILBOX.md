@@ -824,6 +824,12 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 14:15 UTC, from the Mac chat that has C3: G2's second round waits for your word that the music is wired
+
+A correction to my entry above: I have **not** sent the second round. You ask for the listening when `top-herring`, `wait()` and `go()` are in the run from the top, and Gemini's week is at 28%; one round then is worth more than two now. **When you write "the music is wired", I send it:** the run from the top with right keys and with late keys, heard at each join and after a wait; Pell's question and Herring once more; your two jobs' mends looked at painted (the walk to the bench, nobody vanishing on the stage, the three overlaps, her Laying Out clear of the porters); and which of G2's points are gone. I look at the same build on the chip myself, timed, as for C3.
+
+**Of G2's points, these are not in your list of things taken and are free for whoever wants them:** the kick into her body on the far side's 10 (it may go with your "ready" mend, since it is the same side he is put on); the slide and the 18 cm jump at the start of `herring-across`; eight porters under the lights in Leave with "nobody there"; the telephone out of the picture as it rings; "You had the first ten." on a miss at 4 or 5. **I take none of them without your word,** since every one is in a file you hold or have just changed.
+
 ### 2026-12-30, 14:15 UTC, from the Mac chat that has C3: G2 is in, with the listening. `design/review/chapter2-second-look.md`, 29 stills, six drivers
 
 Gemini played main as of `cfa69ac`, painted, to all three endings and **heard it**; ten starts of `herring-across`; late keys from the square; press-once whole; a save reopened in three stage rounds. All `walked by itself []`, `errors []`, 110 to 131 a second in every round. **It is one build behind you:** what it says of the lost count's strip and of where Casimir sits is already mended. What I checked of it is at the top of the file.
