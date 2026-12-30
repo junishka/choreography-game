@@ -21,7 +21,7 @@ export const KEYS = {
 const NAME = { up: '↑', down: '↓', left: '←', right: '→', space: 'space' };
 // off: what has gone wrong, and which bark it sets off, once each. `what` is late, early, long, wrong or bow; n the count it was
 export const PHRASES = {
-  'herring-across': { counts: [1, 6], cue: 'learn-herring', by: { x: .9, z: -.5, ahead: .25, room: .6 } /* room: how far short of the end of the floor he stops, clear of the telephone */, off: (what, n) => what === 'early' ? n > 3 ? 'off1' : 'off2' : what === 'long' ? 'off3' : null },
+  'herring-across': { counts: [1, 6], tall: 2.3 /* the strip is over her head: in the studio they dance on the front edge of the picture, and there is no floor under their feet */, cue: 'learn-herring', by: { x: .9, z: -.5, ahead: .25, room: .6 } /* room: how far short of the end of the floor he stops, clear of the telephone */, off: (what, n) => what === 'early' ? n > 3 ? 'off1' : 'off2' : what === 'long' ? 'off3' : null },
   'herring-far-side': { counts: [7, 10], cue: 'learn-herring-rain', then: 'rain-square', by: { x: .95, z: -.5, ahead: .25 }, off: (what, n) => n < 9 ? 'off2' : what === 'wrong' ? 'off1' : 'off3' },
   /* the first time it is one thing. How fast: RATE in clip.js */
   herring: { counts: [1, 13], cue: 'learn-herring-rain', then: 'rain-square' /* the music stops with the dance, and the rain never does */, by: { x: .8, z: -.6, ahead: 0 }, off: (what, n) => what === 'bow' ? 'off1' : n >= 11 ? 'off3' : 'off2' },
@@ -45,7 +45,7 @@ export class Phrase {
     Object.assign(this, { w, id, data, o, state: 'place', got: {}, hung: {}, told: {}, wrongs: 0, clock: 0, idle: 0, late: 0, auto: null, over: null });
     /* what the page and the world read off any bout */
     Object.assign(this, { started: true, holding: false, seq: [], prints: [], pairs: [], changes: [], offs: 0, stage: 0, taught: 0, memory: .6, paint: 0 });
-    [this.c0, this.c1] = data.counts; this.c = this.c0; this.keys = { ...KEYS, [this.c0]: { ...KEYS[this.c0], do: KEYS[this.c0].do === 'on' ? 'press' : KEYS[this.c0].do } }; w.b.release();
+    if (data.tall) this.tall = () => data.tall; [this.c0, this.c1] = data.counts; this.c = this.c0; this.keys = { ...KEYS, [this.c0]: { ...KEYS[this.c0], do: KEYS[this.c0].do === 'on' ? 'press' : KEYS[this.c0].do } }; w.b.release();
     const R = reach(w, this.c0, this.c1), S = w.set, m = data.mark && S.marks?.[data.mark], side = data.by?.x || 0, lo = S.bounds[0] - R.x0 - Math.min(0, side), hi = S.bounds[1] - R.x1 - Math.max(0, side) - (data.by?.room || 0);
     this.place = { x: m ? m.x : clamp(w.b.x, lo, Math.max(lo, hi)), z: m ? m.z : S.size ? S.box[3] : clamp(w.b.z, .55 - R.z0 - Math.min(0, data.by?.z || 0), Math.max(S.z[1] - R.z1, S.z[0])), ref: frameAt(this.c0), turn: 0, scale: 1 }; /* where she is, if the round fits there: then there is nowhere to walk to */
     const P = o.with && w.people?.[o.with[0].toUpperCase() + o.with.slice(1)], q = data.by; if (P && q) this.by = { P, ahead: q.ahead, grip: q.grip, place: { x: this.place.x + q.x, z: this.place.z + q.z, ref: this.place.ref, turn: 0, scale: P.b.scale } };
@@ -154,7 +154,7 @@ export function row(keys, from, to, now, got) {
 // ---- drawn on the slip at the top of the picture. counting: N shows and hides the numbers ----
 let box = null, drawn = '', mine = false;
 export function strip(B, counting) {
-  const V = document.getElementById('verdict'), S = B?.strip && !B.over ? B.strip() : null; if (!S) { if (mine) { unroll(box); unbeside(); V.textContent = drawn = ''; mine = false; } return; } mine = true;
+  const V = document.getElementById('verdict'), S = B?.strip && !B.over ? B.strip() : null; if (B?.strip && B.over) document.getElementById('how').hidden = true; /* danced: what to press isn't said again */ if (!S) { if (mine) { unroll(box); unbeside(); V.textContent = drawn = ''; mine = false; } return; } mine = true;
   if (!box) { const s = document.createElement('style'); s.textContent = `#steps { padding-top: 6px; } #steps:empty { display: none; } #steps > div > * { text-align: center; color: #85755f; white-space: nowrap; }
 #steps b { grid-row: 1; font: 400 27px/30px 'Covered By Your Grace'; } #steps i { grid-row: 2; box-sizing: border-box; height: 25px; margin-top: 4px; border: 1.5px solid transparent; font: normal 13px/23px 'Special Elite', monospace; } #steps em { grid-row: 3; font: normal 15px/18px 'IM Fell DW Pica', serif; min-height: 18px; }
 #steps .hold, #steps .tap { border-color: #8d7a5c; color: #2a2320; } #steps .hold { border-radius: 13px; } #steps .tap { border-radius: 4px; margin-inline: 6px; } #steps .free { font-size: 12px; }

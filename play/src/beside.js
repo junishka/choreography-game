@@ -1,7 +1,7 @@
 // Where the strip is while she dances: on the floor just under her feet, so that the dance and the numbers are seen together (the developer, 30 December, after the first player had said that she could not see the dancing because she was busy looking at the strip).
 //   beside(B)     every frame that a round has a strip. unbeside() when it has none: the slip is at the top of the picture again, as it is everywhere else
 //   joinBeside(W) the picture is held a little higher for as long as the slip needs the room under her
-// One rule to a round: under her feet, or over her head when the round has tall(): how many metres of her there are, with her arms (getting up in the studio, where she sits on the front edge of the picture). It never goes from one to the other.
+// One rule to a round: under her feet, or over her head when the round has tall(): how many metres of her there are, with her arms (the two rounds in the studio, which are danced on the front edge of the picture). It never goes from one to the other.
 // It goes sideways with her, slowly: a spring with no swing in it, and what it follows is where she is and not what her feet or arms do. How high it is comes from the floor she stands on, so a jump or a fall doesn't move it.
 // The slip's own place on the page is above the edge of the picture, and `translate` brings it down: main.js keeps what people say clear of the slip's own place, and that is then clear of nothing, as it should be. Over her head it is really where it is seen, and what is said goes beside the head
 const SPRING = 2.6, EDGE = 8, LOW = 3, FOOT = .17;

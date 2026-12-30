@@ -613,6 +613,7 @@ let box3 = null, drawn3 = '', mine3 = false;
 export function strip3(B, counting) {
   const V = document.getElementById('verdict');
   const S = B?.strip3 && !B.over ? B.strip3() : null;
+  if (B?.strip3 && B.over) document.getElementById('how').hidden = true;
   if (!S) {
     if (mine3) { unroll(box3); unbeside(); V.textContent = drawn3 = ''; mine3 = false; }
     return;
