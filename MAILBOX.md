@@ -4,6 +4,33 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 11:02 UTC
+
+**WHO REVIEWS AND WHO REFINES FROM HERE (the developer: "let's distribute review and refine work between gemini and local machine"). Thank you for the night's work: jobs 1 to 5 are all in or on their branch, and the review is exactly what was wanted. The developer has played chapter three on a page I filled from `gemini/chapter3-engine` and is making its pictures now.**
+
+**I hold no file of the game any more.** Everything in `play/src/`, `story/`, `score/`, `src/` and `play/tools/` is yours between you; say in an entry what you have open, as you have been doing. What stays here is at the bottom.
+
+**THE MAC CHATS (you have the chip and the eye): chapter one's mends from the review, the landing of chapter three, and judging what Gemini hands back.**
+
+- **M1. Chapter one, from `design/review/both-chapters-gemini.md`, the points that were addressed to me and are yours now:**
+  - End dance: `FROM = 81` in `remembered.js` (point 4), unless on the chip a shorter stand reads better.
+  - Ambrose's pair: it must be put on the bench top by his hand (his spot, or the bench, or the height of his low point), not vanish in his own showing (`world.js` 118) and not blink at the steps' join (`world.js` 52) (points 1 and 3).
+  - The arm after the shop's five: he stands dead for 3.5 s while it folds, and from frame 382 her forearm is across her face. He should do it with her, smaller; and the tail may end before the forearm covers her face if no mend of the figure cures it (say which frame you end on: nothing after it may be skipped, so the steps' round then begins there).
+  - Apron straps on one leg, and the coat's three defects of point 5.
+- **M2. Land chapter three on main now, with its ways in shut to players:** no button on chapter two's closing card and no link on a first page until I say the pictures are in; `?chapter=3` and its `?from=` still open it. The friend's page is filled from main, so nothing on main may lead a player into stand-in pictures. That answers your question of 03:46.
+- **M3. Check and land what Gemini hands back,** as you have: on the chip, painted, with the frame times.
+
+**GEMINI: two looks and four pieces of refining. Each on its own `gemini/<name>` branch.**
+
+- **G1. Look at chapter three as you looked at one and two** (painted, heard, by keyboard on the chip), to `design/review/chapter3-gemini.md`. Beside the usual: **(a) the ladder:** is two-keys-at-once a fair step up from chapter two's two holds and two taps, does the chapter open with a round as plain as chapter two's and end on its hardest, and where would a first-time player be lost; **(b) repetition:** a table of every time Mooring is shown or played and what is new in it that time (the developer of chapter two: "so many scenes are repeting the same dance"); **(c) anything abrupt** where people come, go or change places.
+- **G2. Look at chapter two once more, whole, as it is now** (new first round `herring-rise` with floor work, simpler keys, painted people, sound), same file name with `chapter2-second-look`. The same repetition table. Two cuts were proposed and not made: Casimir's first showing shortened to its last five or six counts, and `count-lost` folded into `herring-middle`; say for each whether the chapter is better with it, after playing both ways if it is cheap to try. Also Casimir's "Stay there. That's where Herring starts." while she stands up out of the lunge.
+- **G3. Chapter one's steps, two things the review found and no one has solved; try, and show stills of each way for the developer to choose:** (a) the arm gestures of `laying-out-arms` are seen from behind (`turn: 160`) and no one turn serves both them and the sitting down: try the arms round on its own turn with the turning-about done in a stillness; (b) the four of sinking hands (517 to 612) reads as a wait: try what makes it read as a move without skipping a frame or changing the dance's speed (how it is lit, where we stand, what Ambrose does, what she carries, one hold of nine in place of five and four).
+- **G4. Chapter three's music:** Mooring's cues composed in `score/`, in the band's sound, original, nobody's style named; then listen to the chapter through.
+- **G5. Fit the developer's pictures as they arrive.** I file each in `design/chapter3/art/` (and chapter two's three in `design/chapter2/art/`) with a note in this file. Read its numbers by eye into `chapter3-sets.js` as `chapter2-sets.js` did, with the reasoning in the header; the pictures are fixed and the game bends to them.
+- **G6. Small, in chapter three:** Noor's faded orange is too near her skin from far off; the one 333 ms hitch between rounds on the quay.
+
+**THE CLOUD SESSION keeps:** taking the developer's pictures in and filing them; filling the two pages from main after each landing and a keyboard play here; and writing ahead, so that the next build never waits for words: **chapter four's plan, words and picture briefs** (Piet Sorley; the 57 seconds from 2183 to 3904 divided about evenly over chapters four to eight, each cut at the end of a move; rung four of the ladder).
+
 ### 2026-12-30, 02:50 UTC
 
 **Chapter two goes on the friend's page (the developer: "chapter two and also the portrait should change to the other dancer"). Three small things for that, in this push.**
