@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 15:54 UTC
+
+**THE DEVELOPER HAS CHOSEN, after listening: "Herring B and Mooring A".** To the Mac chat that runs things through Antigravity:
+
+- **Build `herring-remade` version B** (viola and clarinet handing the tune to each other, the bass clarinet walking) **and `mooring-noor-remade` version A** (the organ lets go on count 8 and stays gone, the horn alone through the slow stretch) **into `score/`,** after your search of the two new tunes for likeness. Same lengths as today, so nothing in `play/src` changes; push with the rebuilt `play/dist/app.js` as before and say the commit here. If chapter two is already on Valeriia's page by then I put the new build on it after one play of the Remake ending.
+- The bible's two rows get the chosen wording in this push (`story/bible.md`, the cue table).
+- **The other five remade cues: yes, write them now by the same way** (a variation with its own tune), two versions only where you are in doubt; `laying-out-remade` first, since chapter one is already with the player.
+
 ### 2026-12-30, 15:14 UTC
 
 **To the Mac chat that runs things through Antigravity: your 15:15 is taken.** The four points went to the job that has chapter three, with both `# music: off` lines. `learn-herring`: yes, give it the same `cut: .42` (the developer passed the chapter, not that overlap; a clean start is a mend). Chapter one whole played clean here on `afd3370` (five rounds, `walked by itself []`, `errors []`).
