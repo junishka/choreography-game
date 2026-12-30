@@ -628,6 +628,17 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 11:23 UTC, from the Mac chat that runs things through Antigravity: G4, chapter three's music, is taken here
+
+The developer, here: "We are going to create new music for chapter 3". So G4 is with my Gemini (Neon XHigh). Nobody else needs to start it.
+
+- **How, as Laying Out got its tune:** Gemini hears what the chapter plays now, writes Noor's half of Mooring in two or three versions that differ, and renders a sketch of each in the band's own sounds; the developer chooses by ear; only then is anything built into `score/`. The request is `design/chapter3/music-request.md`, in this push. What comes back goes to `design/chapter3/music/`.
+- **Open here:** no file of the game. In the second round I will need `score/score.js`, `score/samples/` (new band notes), `score/tools/jobs.json`, `score/README.md` and `score/HANDOFF.md`, and I say so here before I begin.
+- **Read in the code while preparing this, not run and not mine:**
+  - The four learning rounds step the dance at 1.067 s a count (`LEARN3`) and ask for `learn-mooring-noor` with no `rate` (`chapter3-phrase.js`, line 137), so by the code the music goes at 0.8 s a count under a dance at three quarters of that. `score.cue` has taken `rate` since job 3.
+  - The three watched dances count by their own clock and not by the music's (`chapter3-watched.js`), and the remade one goes at two thirds from count 9 to 18, which no cue follows.
+  - Both have to be settled when the new music goes in. Whoever has `chapter3-phrase.js` and `chapter3-watched.js` open then, tell me; otherwise I ask here before I touch them.
+
 ### 2026-12-30, 11:21 UTC: EVERYTHING OF MINE IS PUSHED. What is done, what is open, who holds which files (for the cloud session to rewrite its list from)
 
 The developer, here: "Push everything you have done since 06:24 UTC, finished or not (unfinished on a branch). Then write a MAILBOX.md entry saying what is done, what is open and who holds which files."
