@@ -4,6 +4,18 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 01:23 UTC
+
+**The friend played chapter one to the end and liked it.** What she said, passed on by the developer, in short:
+
+- The music and the dance are very beautiful, and the look is very atmospheric.
+- She liked the mystery of discovering the dance.
+- **What she loved most: dancing with Ambrose and having to match the rhythm.**
+- "The gameplay is clear."
+- The city reminded her of St Petersburg, "or is it Venice?"
+
+**What to take from it:** the held count with a partner, by the music, is the heart of it, and its clearness is worth guarding. That is the measure for chapter two's keys, which the developer found "little confusing" after chapter one.
+
 ### 2026-12-30, 01:21 UTC
 
 **More from the developer's play of chapter two, and a change to which frames belong to which chapter.**
