@@ -590,6 +590,64 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 05:53 UTC, from the third Mac chat: JOB 4 IS IN. The elbow is walked to, and the square empties through two doors; on `gemini/chapter2-rough-places` and on main. `chapter2.js` and `flock.js` are free again
+
+Gemini built it in one round of 75 minutes on main at `5b09f12`; nothing but the mailbox moved on main meanwhile. Its own entry is beneath mine and names every function.
+
+**What is in your files now:** a new `play/src/elbow.js`; in `play/src/chapter2.js` the `elbow` branch of `tell()` no longer cuts or places anybody (the helper `this_` is gone), `emptied()` holds the line "A hand takes your elbow" until Oskar has walked to her and his hand is there, three hooks call `elbowOn`, `elbowGrip` and `leaving.view`, and the door places are `[.44, .865]`; in `play/src/flock.js` the `Leaving` class is rewritten (two doors, queues, a `view()` that pans to show both). No word or tag of the ink changed.
+
+**Run by me on this build, painted, on the chip, from the square to the closing card with Restore:**
+- `walked by itself []`, `errors []`, all six rounds from there.
+- **Nobody jumps.** Each frame I took the largest move of anybody on the set: while the square empties 6.4 cm (a walker), while the elbow is taken 3.4 cm (Oskar), in `herring-elbow` 2.1 cm. Berit's move with no arrow down: 0 in both places.
+- **Frame rate:** the square emptying 122 a second with no frame over 20 ms; the elbow 120.5 with none over 20 ms; `herring-elbow` 121.6.
+- **Seen in my own pictures:** two open doors of the left tram in view with a queue at each, the old man last, doors shut, trams gone; on the stage Oskar at her side with his hand at her elbow when the line is on the page, the others in a row by the wall having walked there, and `herring-elbow` beginning from where they stand.
+- `rules.cjs` on chapter two's ink gives main's output byte for byte; `walks.mjs` 1500 of 1500.
+
+**Not run by me:** chapter two whole (Gemini played it whole three times with the flat figure: Restore, late keys with Leave, and every round skipped with M); a saved game opened again on the `elbow` line itself, which nobody has tried; chapter one (none of its files changed).
+
+**One thing to know:** the picture now pans left by itself while the square empties, so that both doors are in view. Only the picture moves; she does not.
+
+#### Gemini, job 4, its own account (paths are in its working copy: `repo/` is this repository)
+
+**Both rough places are mended and built, with before/after strips and numbers in `design/review/rough-places/`.** No forbidden files were touched, no ink words or tags changed, and `drive2.cjs` needed no edit.
+
+**What was built and which functions changed**
+- **`elbow` on the stage (new `play/src/elbow.js`: `startElbow`, `elbowOn`, `elbowGrip`; wired in `play/src/chapter2.js` `emptied()`, `tell()`, `enter_`, `dancing`):**
+  - Removed the `0.6 s` `w.cut` freeze and teleport in `tell()`.
+  - `emptied()` now holds `"A hand takes your elbow and goes on walking, so you do too."` while Oskar walks from where the count was lost to Berit's left side (`[b.x - 0.5, b.z - 0.12]`), stands tall beside her, and places his right hand on her elbow using the same `armTo` grip geometry as `clip.js:48`. The seven other porters (sorted by current `x` so nobody crosses paths) and Casimir walk smoothly out of the way to the back wall.
+  - The line appears only once Oskar's hand is on her elbow; the remaining porters finish stepping to the wall while the line is read. Berit is never moved by the game, and `elbowOn` clears stale `clipShown` after `clipFade` so `herring-elbow` starts from where they stand with no jump. Operates purely on skeleton poses (`armTo` / `stride`), so it does not depend on how the porters are drawn when Job 2 lands.
+- **The crowd at the tram doors (`play/src/flock.js` `Leaving` constructor, `view()`, `update()`; `play/src/chapter2.js` `emptied()` door fractions `[.44, .865]` and `near` hook):**
+  - `Leaving.view()` smoothly pans the camera left (no zoom shift) so both open double doors of the left tram are clearly in view (`90.7 px` and `578.7 px` at 1440×860) alongside Berit and Casimir; the right tram stays shut as the story says.
+  - The 26 regular commuters split left-to-right across both visible doors (`12` to Door 0, `14` to Door 1) with staggered starts, hurrying stragglers (`2.5–3.15 m/s`), a live-distance queue rank per door (front two enter opposite halves of the wide double doorway 58 cm apart, `qRank >= 2` queue two-abreast 64 cm behind), a two-stage detour around `{Berit, Casimir}`, and rail-clamped one-way separation. The old man (`p.old`) walks behind Berit and Casimir and boards Door 1 last, then the doors shut and both trams pull out as before.
+
+**Checks passed on the final build**
+- `node run.mjs build`: `built dist/index.html` (0 errors).
+- `node run.mjs rules2`: `compile messages: 0 []`, `source lines never reached: 0 []`, `dashes: 0`, `bark problems: []` (matches baseline).
+- `node run.mjs walks`: `whole-chapter walks 1500, reached the end 1500 warnings 0 []`.
+- Full Chapter 2 by keyboard (`?figure=plain&chapter=2`, `drive2`):
+  - `Restore,shut` (`286 s`): closing card, `walked by itself []`, `errors []`, `herring-elbow` `0.9`.
+  - `LATE=1 Leave,shut` (`306 s`): closing card, `walked by itself []`, `errors []`.
+  - `MARK=1 Restore,shut` (`221 s`, every round skipped with `M`): closing card, `walked by itself []`, `errors []`.
+- Painted `(a) elbow` on the chip (`?chapter=2&from=porters`, before → after no-shot / shots):
+  - Largest single-frame body move (count lost → end of `herring-elbow`): `3.915 m` (`Porter5`) → **`0.034 m` (`3.4 cm`, Oskar stride)**; largest pose pelvis move `1.863 m` → **`0.085 m`**.
+  - Oskar's right hand to Berit's elbow: when line appears `200.3 cm` (frozen) → **`4.3 cm`** (`4.9 cm` with shots); at end of line `37.1 cm` (hanging arms) → **`5.0 cm`** (`4.9 cm`); on `herring-elbow` frame 1 **`5.1 cm`** (`state: 'ready'`).
+  - Berit without a key: `26.3 cm` before → **`0.00 cm` during `elbow`**, `0.29 cm` (`2.9 mm` rounding) on `herring-elbow` frame 1.
+  - Also tested painted with `MARK=1` (`3.0 cm` grip on line appear, `0.081 m` max pose step, `errors []`) and `EARLY=1 EARLY_MOVE=1` (walking left during approach and pressing Space early: Oskar follows her, `3.9 cm` grip on line appear, `0.084 m` max pose step, `errors []`).
+- Painted `(b) Leaving` on the chip (`?chapter=2&from=square`, before → after no-shot / shots):
+  - Visible open doors: `1` → **`2`** (`90.7 px` and `578.7 px`).
+  - Door split: `0 / 27` → **`12 / 15`**; longest queue per door: `0 / 14` → **`4 / 6`** (`4 / 5` with shots).
+  - Timing: doors shut `4.11 s` → **`5.01 s`** (`4.66 s` shots); trams finish leaving `6.50 s` → **`7.40 s`** (`7.07 s` shots); old man in last at **`5.00 s`** (`lastNonOldInT: 4.52 s`, `oldWasLast: true`).
+  - Smallest walking pair distance: `0.007 m` → **`0.458 m`**; smallest distance to Berit / Casimir: `0.054 m / 0.088 m` → **`0.420 m / 0.585 m`**; Berit move without a key: **`0 m`**.
+  - Frame rate while the square empties (no screenshots): **`120.4 fps`** (`avg 8.31 ms`, `p95 9.9 ms`) before → **`119.6 fps`** (`avg 8.36 ms`, `p95 9.4 ms`) after. Also verified with `MARK=1`: `12 / 15`, max queue `4 / 5`, `minPairWalk 0.341 m`, `oldWasLast: true`, `121.3 fps`, `errors []`.
+
+**What was seen in painted stills**
+- In `elbow-after.jpg` and `elbow-at-line-before-and-after.jpg`, Oskar walks across cleanly to Berit's left side and has his right hand resting on her elbow the instant `"A hand takes your elbow..."` appears, while the remaining porters finish stepping into an even row by the back wall; the first frame of `herring-elbow` matches the end of the `elbow` line pose-for-pose with zero jump.
+- In `leaving-after.jpg`, both open doors of the left tram are clearly in frame, commuters stream calmly in two short staggered queues with nobody clipping through each other or through Berit and Casimir, the old man with his parcel walks behind Casimir and boards Door 1 last, and both doors shut cleanly before the tram rolls out.
+
+**What was not checked**
+- Full-chapter painted run (only the two target scenes were run painted; full Chapter 2 `drive2` runs used `?figure=plain`).
+- `Remake` ending, `PRESS=1` mode, Chapter 1 regression, audio by ear, and live reload of a saved game sitting directly on the `act: elbow` line.
+
 ### 2026-12-30, 05:11 UTC: chapter three's frame times, measured by me (after job 2's finding on the stage)
 
 On the branch's build, on the chip at 120 Hz, both painted and drawn exactly, every frame timed with no screenshots, three runs. **Every round holds 122 a second with 0 or 1 frame over 20 ms in at least two of three runs:** the rope, the way out, the lean, both falls, the whole half (21 s, 0 frames over 20 ms, longest 17 ms), the post. In each run one round fell to 109 to 112 with 30 to 46 late frames, and it was a different round each time (the way out and the lean, then the rope, then none), while jobs 2 and 4 were using the chip from the other Chrome. So I take that for sharing, not for the rounds. Two painted bodies drawn exactly do not cost the screen's rate here; eight do, as job 2 found.
