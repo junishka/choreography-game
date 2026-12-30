@@ -66,11 +66,11 @@ const openCh = n => {
 };
 
 // ---- closing card for chapter three ----
-const showing3 = (id, memory, music) => ({ id, memory, music, waits: 1 /* its music begins when they are in their places */,
-  dress(w) { Object.assign(w.shown ||= {}, { lightsOut: 0, bare: 1, coatOff: 1 }); w.humming = null; w.walks3 = {}; w.people.Noor.gone = 0; w.dance3 = music === 'off' ? null : music; },
+const showing3 = (id, memory, music) => ({ id, memory,
+  dress(w) { Object.assign(w.shown ||= {}, { lightsOut: 0, bare: 1, coatOff: 1 }); w.humming = null; w.walks3 = {}; w.people.Noor.gone = 0; w.dance3 = music; },
   stands(w) { const S = w.watch3; return [[w.people.Noor.b, S.stop || S.noorStand || begins3(w, FIRST3, S.noorPlace)], [w.b, S.berit]]; },
   end(w) { endWatch3(w); w.dance3 = null; w.walks3 = {}; } });
-const SHOWINGS3 = { restore: showing3('mooring-noor-restored', .1, 'mooring-noor-certain'), leave: showing3('mooring-noor-left', 1, 'off'), remake: showing3('mooring-noor-remade', .1, 'mooring-noor-remade') };
+const SHOWINGS3 = { restore: showing3('mooring-noor-restored', .1, 'mooring-noor-certain'), leave: showing3('mooring-noor-left', 1, null), remake: showing3('mooring-noor-remade', .1, 'mooring-noor-remade') };
 export function closing3(tale, sheet, again) {
   if (!THREE) return false;
   if (the3) the3.said = null;
@@ -343,6 +343,7 @@ if (THREE) {
       if ([Phrase3, Rope, Post, Top3].some(K => b.clip3?.own instanceof K) && this.bout !== b.clip3.own) b.clip3 = null;
       wear3(this, b, dt);
     }
+    { const R = this.watch3?.rope; if (R && R.f != null && !R.gone && N && !N.gone) { const h = N.b.joint('rHand'); R.h = [h[0], h[1], h[2]]; } } /* the remake's rope end is taken from her hand as the dance has just put it. Taken in watch3On, before the dance was worn, it was where her hand hangs when she stands: 40 to 80 cm from the hand that was dancing */
 
     // What the hands and the backs do comes after the walking and the dancing have made the bodies: a hand meets a wrist or a rope with no frame of delay
     const B = this.bout, nb = N && !N.gone ? N.b : null;

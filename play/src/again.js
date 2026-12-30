@@ -1,6 +1,6 @@
 // "Watch the dance again", on a chapter's closing card (the first player, 30 December: she wants to see the dance again).
 //   offerAgain(w, card, before, A)   puts the button on the card, in front of the button `before`. In closing2() and closing3(); a chapter four gives its own in the same way
-//   A: { id: the dance as the story names it, memory, music: its cue or 'off', dress(w): what is put on and lit first, stands(w): where each of them begins, from what the dance has laid out: [[body, { x, z, face }], ...], held(w): what is still being danced under the card, end(w, held): the dance let go of, and that taken up again }
+//   A: { id: the dance as the story names it, memory, dress(w): what is put on and lit first, and its music kept ready for when they are in their places, stands(w): where each of them begins, from what the dance has laid out: [[body, { x, z, face }], ...], held(w): what is still being danced under the card, end(w, held): the dance let go of, and that taken up again }
 // Behind a held picture everybody is put where the showing begins, with nothing to press, and it is the showing itself: the same dance, music and near view. When it is over the picture is held again, everybody is back where the chapter left them, and the card is there as it was.
 // Nothing of it is saved (w.again: main.js) and the story hears nothing. M or Esc ends it as M does the first time: they stop dancing and walk to the end of it
 import { HOW } from './how.js';
@@ -18,7 +18,7 @@ function play(w, card, A) {
   const key = e => { const k = e.key.toLowerCase(); if (e.metaKey || e.ctrlKey || e.altKey || k === 'tab') return; e.stopImmediatePropagation(); e.preventDefault(); if (!e.repeat && (k === 'm' || k === 'escape')) skip(); }, touch = e => { if (e.target === w.cv) { e.stopImmediatePropagation(); e.preventDefault(); } };
   addEventListener('keydown', key, true); addEventListener('pointerdown', touch, true);
   w.cut(() => {
-    for (const [n] of people) w.people[n].hold = null; A.dress?.(w); w.sound.cue('off'); if (A.music !== 'off' && !A.waits) w.sound.cue(A.music, { from: 0, now: true });
+    for (const [n] of people) w.people[n].hold = null; A.dress?.(w); w.sound.cue('off');
     w.playDance(A.id, A.memory); for (const [b, s] of A.stands(w)) { b.path = null; b.place(s.x, s.z, s.face ?? 0); b.face = s.face ?? 0; } w.straight = .4; w.cam = w.camAt(); on = 1;
   }, .5);
   const look = () => {

@@ -41,11 +41,11 @@ export const TWO = !test && !!window.MARKING_STORY_2 && (asked === '2' || Q.get(
 let the = null; // the world, once it goes anywhere
 
 // ---- the closing cards. First in closing() in main.js: true when it has made the card itself ----
-const showing = (id, memory, music) => ({ id, memory, music,
-  dress(w) { Object.assign(w.shown ||= {}, { wing: 0 }); w.walks = {}; w.canon = w.topped = null; for (const n of [...PORTERS, 'Casimir']) if (w.people[n]) w.people[n].gone = 0; w.b.place(SIDE.x, w.set.z[1], Math.PI - .35); w.b.face = Math.PI - .35; },
+const showing = (id, memory, music) => ({ id, memory,
+  dress(w) { w.dance2 = music; Object.assign(w.shown ||= {}, { wing: 0 }); w.walks = {}; w.canon = w.topped = null; for (const n of [...PORTERS, 'Casimir']) if (w.people[n]) w.people[n].gone = 0; w.b.place(SIDE.x, w.set.z[1], Math.PI - .35); w.b.face = Math.PI - .35; },
   stands(w) { const L = Object.entries(w.walks || {}).map(([n, o]) => [w.people[n].b, { x: o.x, z: o.z, face: o.face }]); w.walks = {}; return L; } /* they are where they would have walked to */,
   held: w => w.watch, end(w, held) { endWatch(w); w.watch = w.canon = null; w.walks = {}; if (held) { held.gone = 0; held.a = 1; w.watch = held; } } /* she stands under the card in the last of her own thirteen */ });
-const SHOWINGS = { restore: showing('herring-restored', .1, 'herring-certain'), leave: showing('herring-left', 1, 'off'), remake: showing('herring-remade', .1, 'herring-remade') }; /* as the story has them, after the decision */
+const SHOWINGS = { restore: showing('herring-restored', .1, 'herring-certain'), leave: showing('herring-left', 1, null), remake: showing('herring-remade', .1, 'herring-remade') }; /* as the story has them, after the decision */
 export function closing2(tale, sheet, again) {
   if (!TWO) return false; const { c, el } = sheet('close', '2. Herring'), way = tale.get('herring'), L = tale.get('letter');
   el('p', '', { restore: 'Casimir will dance it in the middle, to thirteen, and the programme says where Shoal came from.', leave: 'Seven lights will go over and come back, and nobody will be under them.', remake: 'It will be danced slower, by the people who are here, and nobody stops looking.' }[way] || ''); if (L) el('p', '', { read: 'You have read the letter.', taken: 'The letter is in your pocket, shut.', left: 'Casimir still has the letter.' }[L]);
@@ -74,6 +74,7 @@ function shoal(w) { const B = w.bout; if (B?.id !== 'herring-elbow' || B.state =
 // ---- before every line, from show() in main.js: what this chapter's tags do that the engine does not know ----
 export function tell(l, { tale, book, card, bout }) {
   if (!TWO) return; const t = l.tags, w = the, act = t.act, C = w.people?.Casimir, P = w.people || {}, S = w.shown ||= {};
+  { const D = t.dance && WATCHED[t.dance]; if (D?.walk && (D.sung || D.pace === WATCHED['herring-restored'].pace) && t.music && t.music !== 'off') { w.dance2 = t.music; delete t.music; } else w.dance2 = null; } /* a dance they walk to their places for: its music begins when they are there (watchOn in watched.js) */
   if (t.chapter && !Q.get('from')) { let v = null; try { v = JSON.parse(shelf.get(CARRY)); } catch { /* none */ } if (v && asked !== '2') for (const k in v) tale.set(k, v[k]); } // what was decided in chapter one. The first line does not depend on it, and the second does
   if (w.watch?.done && (t.learn || t.act || t.scene || t.move) && !/curtain/.test(act)) endWatch(w);
   if (act === 'coat-off') w.cut(() => { S.coat = 1; }, .7);
