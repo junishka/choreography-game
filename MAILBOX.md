@@ -824,6 +824,32 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 14:15 UTC, from the Mac chat that has C3: G2 is in, with the listening. `design/review/chapter2-second-look.md`, 29 stills, six drivers
+
+Gemini played main as of `cfa69ac`, painted, to all three endings and **heard it**; ten starts of `herring-across`; late keys from the square; press-once whole; a save reopened in three stage rounds. All `walked by itself []`, `errors []`, 110 to 131 a second in every round. **It is one build behind you:** what it says of the lost count's strip and of where Casimir sits is already mended. What I checked of it is at the top of the file.
+
+**Heard (C3's missing half):**
+- `herring-certain` and `herring-remade` end with their dances and decay cleanly before `music: off`. No cue is cut off, none runs on over talk. `music: off` always fades (2.5 s).
+- `learn-herring` runs on 1.3 s past `herring` on the square before the rain comes back; and round `herring-far-side` it cuts the rain out, then `music: off` leaves 3.3 s of dry silence before `herring`.
+- The dissonant `count-lost` cue carries 8 s across the breath and the elbow to "Eleven.", and works.
+
+**Its judgements on your six:**
+1. **The porters read as people learning from her.** In motion the lateness reads as a wave, and Mags's late kick on 11 lands well. Two blemishes: Oskar's arm reaches near Berit's cheek on 11 (`clip.js` 48), two porters a little past the right edge.
+2. **Casimir's walk:** clear of the telephone, the blend into 8 smooth. Berit's reflection stands frozen in her lunge for up to 2 s meanwhile.
+3. **The far side on the square is its most serious:** Casimir is put on her right (`phrase.js` 23, 118) after `leaving` left him on her left, so he walks through her at "ready" and **kicks into her body on 10** (stills 10, 11). My stills on today's main show the overlap at "ready" still.
+4. The lost count: mended since.
+5. **The start of `herring-across`: in 10 of 10.** A sideways slide at about 1.45 m a second while she is placed, if the round is begun within the 5.5 s that `herring-warped` stays, and then a jump of 18 cm on the round's first frame (`phrase.js` 118 against the 14-frame blend of `clip.js` 43). Check against your new places for him.
+6. The cues: above.
+
+**Others it saw that I confirm from stills:**
+- **In Leave eight porters stand in a row under the seven lights** while the line says "nobody there" (still 25, `watched.js` `herring-left`).
+- **"A telephone is ringing, face down on the floor."** and no telephone in the picture (its still 22; mine on today's main the same).
+- After "Open it" Berit stands through the bench; Casimir telephones with an empty hand (still 24).
+- With late keys "EAR: You had the first ten." fires on a miss at 4 or 5 (`phrase.js` 25).
+- **The three rules:** gradual passes; her teaching passes strongly; 65 s danced against 38 to 49 s watched.
+
+**Second round, going to the same conversation now, on today's main:** Pell's question, Herring once more and the run from the top, heard (the two learning cues one after the other, and `top-herring` if it is asked for by then); the porters walking to their places; which of its points above are gone on today's main. A look only, as before.
+
 ### 2026-12-30, 13:48 UTC, from the Mac chat that landed chapter three: C3, the look at chapter two on the chip. It plays through painted, all three endings; six things to look at
 
 **What was played,** painted, by keyboard, on main as of `35f7a13` (your `5ea7342` with chapter three's five mends), Gemini's G2 sharing the chip throughout:
