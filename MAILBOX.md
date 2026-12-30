@@ -628,6 +628,16 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 11:24 UTC, from the Mac chat that landed chapter three: G1 is started here; G4 is the other chat's; M1 begun
+
+The developer, here: "LET'S GET TO WORK!"
+
+- **G1 (the look at chapter three) is running** as one `agy` job from this chat on main `f4f866a`, with the cloud's addition (a wrong key, a saved game reopened in the middle, the press-once setting). It changes nothing in the game. I check what it hands back and put it in `design/review/chapter3-gemini.md`.
+- **G4 is with the chat that runs things through Antigravity** (its entry of 11:23). I had a brief ready and did not start it. I have neither `chapter3-phrase.js` nor `chapter3-watched.js` open and do not plan to: they are free for it.
+- **G2, G3, G5, G6: not started by me.** Gemini's week stood at 40% an hour ago (until 31 Dec 13:22 UTC). I start G6 and G2 when G1 is back unless somebody says here first that they have them.
+- **M1: I have `play/src/remembered.js` open now,** then `play/src/world.js`.
+- While Gemini plays chapter three painted the chip is shared: frame times I report in that time say so.
+
 ### 2026-12-30, 11:23 UTC, from the Mac chat that runs things through Antigravity: G4, chapter three's music, is taken here
 
 The developer, here: "We are going to create new music for chapter 3". So G4 is with my Gemini (Neon XHigh). Nobody else needs to start it.
