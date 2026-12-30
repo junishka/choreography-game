@@ -22,6 +22,7 @@ import { wear3, reachPost } from './chapter3-clip.js';
 import { Phrase3, PHRASES3, listen3, strip3 } from './chapter3-phrase.js';
 import { Rope } from './chapter3-rope.js';
 import { Post } from './chapter3-post.js';
+import { Top3 } from './chapter3-top.js';
 import { begin3, watch3On, watch3View, endWatch3 } from './chapter3-watched.js';
 
 // ---- which chapter ----
@@ -38,6 +39,10 @@ export const FROM3 = {
   quay: ['crane_quay', 'blank', alone3],
   cab: ['cab', 'crane-quay', { ...alone3, c03_stage: 'ship' }],
   floor: ['floor', 'crane-cab', { ...alone3, c03_stage: 'talk', c03_objects: 2, saw_eggcup: true, c03_saw_envelope: true }],
+  'noor-asks': ['noor_asks', 'crane-quay', { ...alone3, c03_stage: 'floor', c03_objects: 2, saw_eggcup: true, c03_saw_envelope: true, sure_mooring_noor: .6 }, () => {
+    const S = (the3.shown ||= {});
+    S.visit2 = 1; S.bare = 1; S.helmetOff = 1;
+  }],
   'mooring-decision': ['mooring_decision', 'crane-quay', { ...alone3, c03_stage: 'post', c03_objects: 2, saw_eggcup: true, c03_saw_envelope: true, sure_mooring_noor: .9, envelope: 'taken' }, () => {
     const S = (the3.shown ||= {});
     S.visit2 = 1; S.bare = 1; S.helmetOff = 1;
@@ -184,11 +189,13 @@ if (THREE) {
     'mooring-down': { hold: 'Hold ← to wind in. Hold → to spin, hold ↓ to drop, and while holding ↓ press space then →. Then ↑.', press: 'Press ← to wind in. Press →, then ↓, then space and → while down, then ↑.' },
     'mooring-again': { hold: 'Hold → to spin, hold ↓ and press space then →, stay on the knee, then ↑.', press: 'Press →, then ↓, press space then → while down, stay on the knee, then ↑.' },
     'mooring-noor': { hold: 'All eight threes at full speed. One three at a time, with the next beside it.', press: 'All eight threes at full speed, pressing once to begin and end each hold.' },
+    'mooring-top': { hold: 'All of it, from the beginning. Each part has the keys you learned it with.', press: 'All of it, from the beginning. Each part has the keys you learned it with.' },
     'mooring-post': { hold: 'Press space to put your arm out. Hold space on 7: your hand closes.', press: 'Press space to put your arm out. Press space on 7: your hand closes.' },
   });
 
-  Object.assign(KINDS, { phrase3: Phrase3, rope: Rope, post: Post });
+  Object.assign(KINDS, { phrase3: Phrase3, rope: Rope, post: Post, top: Top3 });
   for (const k in PHRASES3) BOUTS[k] = { kind: 'phrase3', as: 'phrase', ...PHRASES3[k] };
+  BOUTS['mooring-top'] = { kind: 'top' };
   BOUTS['mooring-rope'] = { kind: 'rope' };
   BOUTS['mooring-post'] = { kind: 'post', cue: 'learn-mooring-noor' };
 
@@ -246,7 +253,7 @@ if (THREE) {
   over('at', function (was, z) { const S = this.set; if (!ours(this)) return was(z); const V = this.view(), s = V.S * S.size(z), c = V.x(S.middle); return { S: s, x: x => c + (x - S.middle) * s, y: (y, w) => this.F - y * s + z * V.S * .28 + (w - z) * s * .28 }; });
 
   // the near view stands a little lower here: her hands go down on the near side of the belt, and they have to be in the picture
-  over('aim', function (was, V) { const A = was(V); if (A && ours(this) && this.set.belt) A.y = Math.max(A.y - this.H * .075 * this.zk, this.H - (this.H - A.zy) * A.z); return A; });
+  over('aim', function (was, V) { const A = was(V); if (A && ours(this) && this.set.belt) A.y = Math.max(A.y - this.H * .075 * this.zk, this.H - (this.H - A.zy) * A.z); if (A && this.set.panes && this.fingersFall) { this.sillK = Math.min(1, (this.sillK || 0) + (this.dt3 || .016) * 1.2); const k = smooth(0, 1, this.sillK), want = this.H * .56 - (V.y(SILL.y, 0) - A.zy) * A.z; A.y = lerp(A.y, clamp(want, this.H - (this.H - A.zy) * A.z, A.zy * A.z), k); } else this.sillK = 0; /* up to her hand on the sill */ return A; });
 
   // Coat off during belt rounds on visit 1; coat off + barefoot from "Boots off, then." onward
   over('wearing', function (was) {
@@ -323,9 +330,7 @@ if (THREE) {
 
     // Apply chapter three clips to Berit and Noor
     for (const b of [this.b, ...(N ? [N.b] : [])]) {
-      if (b.clip3?.own instanceof Phrase3 && this.bout !== b.clip3.own) b.clip3 = null;
-      if (b.clip3?.own instanceof Rope && this.bout !== b.clip3.own) b.clip3 = null;
-      if (b.clip3?.own instanceof Post && this.bout !== b.clip3.own) b.clip3 = null;
+      if ([Phrase3, Rope, Post, Top3].some(K => b.clip3?.own instanceof K) && this.bout !== b.clip3.own) b.clip3 = null;
       wear3(this, b, dt);
     }
 
@@ -427,7 +432,7 @@ if (THREE) {
   const envelope3 = (g, x, y, u) => { const q = [[x - .08 * u, y - .07 * u], [x + .1 * u, y - .08 * u], [x + .11 * u, y + .05 * u], [x - .07 * u, y + .06 * u]]; shape(g, q, '#dfd3b4', { straight: true }); line(g, [...q, q[0]], { w: 1.3, seed: 28, straight: true }); };
   over('floorMarks', function (was, g, V, B, D, pt) {
     was(g, V, B, D, pt);
-    if ((B instanceof Phrase3 || B instanceof Post) && B.state === 'place' && !B.over) {
+    if ((B instanceof Phrase3 || B instanceof Post || B instanceof Top3) && B.state === 'place' && !B.over) {
       const pos = B instanceof Post ? B.ps : B.startAt;
       const A = this.at(pos.z), x = A.x(pos.x), y = A.y(0, pos.z), u = A.S * .14;
       g.save();

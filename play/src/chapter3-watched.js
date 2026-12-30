@@ -203,8 +203,8 @@ export function endWatch3(w) {
 export function watch3View(w) {
   const S = w.watch3;
   if (!S) return null;
+  if (S.id === 'mooring-noor-remade') { const O = w.set.belt.origin, z = w.set.z[1]; return w.hold_([[{ x: O.x - 1.8, z }, .6, 0], [{ x: w.set.at.bollard.x, z }, 0, .75]], .44); } /* all of it, from as far as she goes to the bollard, and the picture stays where it is */
   const L = [[w.b, 1.1, 1.1]];
   if (w.people?.Noor) L.push([w.people.Noor.b, 1.2, 1.2]);
-  if (S.id === 'mooring-noor-remade') L.push([{ x: w.set.at.bollard.x, z: w.set.z[1] }, .5, .9]);
   return w.hold_(L, .44);
 }

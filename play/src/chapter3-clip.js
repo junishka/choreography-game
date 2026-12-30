@@ -19,7 +19,7 @@ export function pose3(w, f, place, out) {
   const m = w.m, p = m.i.pelvis * 3, q = m.at(f / m.fps, w.clip3Raw ||= new Float32Array(m.n * 3));
   const k = m.n * 3, D = m.data, r = Math.round(place.ref ?? FROM3), ox = D[r * k + p], oz = D[r * k + p + 2];
   if (place.small > .01) q.set(w.passage.smaller(q, place.small, w.clip3Small ||= new Float32Array(m.n * 3), place.leg)); /* only marked, by whoever is still learning it: see smaller() in passage.js */
-  w.passage.calm(q, HEAD);
+  w.passage.calm(q, HEAD); place.own?.(w, q, f);
   const a = (place.turn || 0) * Math.PI / 180, C = Math.cos(a), S = Math.sin(a), K = place.scale || 1, y = w.set.ground(place.x) * 1000;
   for (let i = 0; i < q.length; i += 3) {
     const x = q[i] - ox, z = q[i + 2] - oz;

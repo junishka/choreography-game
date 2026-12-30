@@ -14,7 +14,8 @@
 VAR c03_objects = 0
 VAR c03_saw_envelope = false
 VAR c03_oskar = false
-// Where the chapter has got to, for the doors: "rope", "learn", "ship", "cab", "talk", "floor", "post", "decide", "end"
+VAR c03_tops = 0
+// Where the chapter has got to, for the doors: "rope", "learn", "ship", "cab", "talk", "floor", "asks", "post", "decide", "end"
 VAR c03_stage = "rope"
 
 -> crane_quay ->
@@ -300,9 +301,36 @@ Berit: Getting up.
 Noor: I'll be Piet. You do the lot. # learn: mooring-noor kind=phrase writes=sure_mooring_noor most=0.7 with=noor at=belt # aim: Dance all of Noor's half, eight threes, with Noor for the post.
 
 + [Go on. # learned]
+- -> noor_asks
+
+// ------------------------------------------------------------------
+// Noor asks what Pell asks in chapter two, and again after every run. "mooring-top" is in play/src/chapter3-top.js. Going on leads to the arm held out, as it always did
+=== noor_asks ===
+~ c03_stage = "asks"
+Noor: {That's all of mine. What comes before it? I only ever saw it from the wings.|Again? I've got no ship till six.|You don't get tired, do you? Again?|Again?} # music: off # aim: Answer Noor.
+
++ [{I'll show you. From the top.|From the top.} # say]
+    Noor: {All of it? Mind the crane, then.|Mind the crane.} # learn: mooring-top kind=top with=noor at=belt # aim: Dance all of it, from the beginning to the end of Noor's half.
+    ++ [Go on. # learned]
+    ~ c03_tops++
+    { c03_tops:
+    - 1: Noor: I'd forgotten Casimir's bit. Does he still kick like that?
+        Berit: Lower.
+    - 2: Noor: It's longer than I thought. I was always waiting for my turn.
+    }
++ [{Let me do yours again first.|Your half once more.} # say]
+    Noor: {Go on, then. I'll be Piet.|Same post. Off you go.} # learn: mooring-noor kind=phrase writes=sure_mooring_noor most=0.7 with=noor at=belt # aim: Dance Noor's half once more, eight threes.
+    ++ [Go on. # learned]
++ [{Another night.|That'll do.} # say]
+    -> post_
+
+- -> noor_asks
+
+// ------------------------------------------------------------------
+=== post_ ===
 ~ c03_stage = "post"
 
-- Noor: Now let me lean. Stand here, put your arm out, and be Piet. You let go on eight.
+Noor: Now let me lean. Stand here, put your arm out, and be Piet. You let go on eight.
 
 // NEW: learn kind=post. Noor dances counts 1 to 12. The player holds her wrist, and it goes before the player can let go
 Berit: I'm not very good at letting go. # learn: mooring-post kind=post writes=sure_mooring_noor most=0.9 with=noor at=belt # aim: Hold Noor's wrist when she gives it to you. Let go on eight.

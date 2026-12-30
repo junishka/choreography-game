@@ -66,7 +66,7 @@ export const PHRASES3 = {
   'mooring-again': {
     counts: [19, 24], pace: LEARN3, cue: 'learn-mooring-noor',
     shiftX: -.5,
-    pupil: { dx: 1.65, dz: -.55, behind: .8 },
+    pupil: { dx: 1.65, dz: -.55, behind: 1.1, small: .42, leg: .62 },
     off: (what, n) => n >= 24 ? 'off3' : 'off1',
   },
   'mooring-noor': {
@@ -124,12 +124,12 @@ export class Phrase3 {
       } else if (data.pupil) {
         this.pupil = {
           P: this.noor, behind: data.pupil.behind || .8,
-          place: { x: this.place.x + data.pupil.dx, z: this.place.z + data.pupil.dz, ref: FROM3, turn: 0, scale: this.noor.b.scale },
+          place: { x: this.place.x + data.pupil.dx, z: this.place.z + data.pupil.dz, ref: FROM3, turn: 0, scale: this.noor.b.scale, small: data.pupil.small, leg: data.pupil.leg }, /* she only marks it: it is her first time in twenty years */
         };
       } else if (data.post) {
         const ps = postSpot(this.place, 1);
         this.postPos = ps;
-        const tx = data.postBack ? ps.backX : ps.x, tz = data.postBack ? ps.backZ : ps.z;
+        const far = data.postBack || this.c0 < 4, tx = far ? ps.backX : ps.x, tz = far ? ps.backZ : ps.z; /* when Berit comes all the way from the first count, Noor stands clear of it and walks in for the hand */
         this.standAt = { x: tx, z: tz, face: ps.face }; /* she walks there: here() */
       }
     }
@@ -465,11 +465,15 @@ export class Phrase3 {
       if (this.came) a.clip3 = { f: frame3(c), place: q.place, own: this, loud: this.running ? .18 : 0 };
     }
 
-    // Noor as the post (mooring-lean, mooring-down, mooring-noor)
-    if (this.postPos && this.noor) {
+    if (this.postPos && this.noor) this.post();
+  }
+
+  // Noor as the post (mooring-lean, mooring-down, mooring-noor, and the last part of the run from the top)
+  post() {
+    const w = this.w, b = w.b; {
       const nb = this.noor.b, ps = this.postPos;
       nb.clip3 = null;
-      const back = this.data.postBack || (this.running && this.c >= 9.0);
+      const back = this.data.postBack || (this.running ? this.c >= 9 || this.c < 3.4 : this.c0 < 4);
       const tx = back ? ps.backX : ps.x, tz = back ? ps.backZ : ps.z;
       if (this.came && Math.hypot(tx - nb.x, tz - nb.z) > .06 && !w.walks3?.Noor) w.goes3?.('Noor', { x: tx, z: tz, face: ps.face, v: this.running ? .95 : 1.3, back: this.running && tx > nb.x }); /* she backs away from it, watching */
       else if (this.came && !w.walks3?.Noor) nb.face = ps.face;

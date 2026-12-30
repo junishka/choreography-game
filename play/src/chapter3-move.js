@@ -10,7 +10,7 @@ import { clamp, smooth } from './draw.js';
 import { stride } from './clip.js';
 import { pose3 } from './chapter3-clip.js';
 
-const APART = .8, SOFT = .32, turn = a => Math.atan2(Math.sin(a), Math.cos(a));
+const APART = 1, SOFT = .32, turn = a => Math.atan2(Math.sin(a), Math.cos(a));
 
 export function step3(w, b, o, dt) {
   const other = b === w.b ? w.people?.Noor : null, near = b === w.b ? other && !other.gone && other.b : w.b;
@@ -26,7 +26,7 @@ export function step3(w, b, o, dt) {
   const s = Math.hypot(o.vx, o.vz);
   if (d < .03) { b.going = 0; b.look = null; b.vx = b.vz = 0; b.lock = { l: null, r: null }; b.off = { l: [0, 0], r: [0, 0] }; if (o.face != null) b.face = o.face; return true; }
   stride(w, b, dt, Math.min(s, d / Math.max(dt, 1e-3)), false, s > .05 ? Math.atan2(o.vz, o.vx) : b.heading);
-  const [lo, hi] = w.set.z; b.going = s; b.z = clamp(b.z, Math.min(lo, 1.85), Math.max(hi + .3, o.z)); b.lock = { l: null, r: null }; b.off = { l: [0, 0], r: [0, 0] };
+  const [lo, hi] = w.set.z; b.going = s; b.z = clamp(b.z, Math.min(lo, 1.85, o.z, o.z0 ??= b.z), Math.max(hi + .3, o.z)); /* from behind the belt too, where Noor watches from */ b.lock = { l: null, r: null }; b.off = { l: [0, 0], r: [0, 0] };
   return false;
 }
 
@@ -76,7 +76,7 @@ export function soft3(w, b, dt) {
   const p = I.pelvis * 3, move = Math.hypot(q[p] - S.raw[p], q[p + 1] - S.raw[p + 1], q[p + 2] - S.raw[p + 2]) / 1000; let most = 0;
   for (const n of ENDS) { const i = I[n] * 3; most = Math.max(most, Math.hypot(q[i] - q[p] - S.raw[i] + S.raw[p], q[i + 1] - q[p + 1] - S.raw[i + 1] + S.raw[p + 1], q[i + 2] - q[p + 2] - S.raw[i + 2] + S.raw[p + 2]) / 1000); }
   const v = Math.max(dt, .008); S.raw.set(q);
-  if (most > .1 && most / v > 9.5 || move > .08 && move / v > 5) { S.from.set(S.shown); S.t = 0; S.len = clamp(SOFT + move * .3, SOFT, .6); }
+  if (most > .16 && most / v > 12.5 || move > .08 && move / v > 5) { S.from.set(S.shown); S.t = 0; S.len = clamp(SOFT + move * .3, SOFT, .6); }
   if (S.t < S.len) { S.t += dt; if (S.t < S.len) { b.stir = true; q.set(w.passage.mix(S.from, q, smooth(0, S.len, S.t), S.mix)); } }
   S.shown.set(q);
 }
