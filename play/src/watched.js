@@ -35,7 +35,7 @@ export const WATCHED = {
 };
 // the porters while she dances it in the middle of them. c is her count, and it is theirs, until she loses it on seven: then they go on by themselves, slowly, because that is how it is to be lost, and they are on ten when she stops
 export const theirs = c => c < 7 ? c : 7 + (c - 7) * 3.5;
-export function crowd(w, c) { const m = w.set.marks, t = theirs(c), k = learnt(t); return LEAD.flatMap(L => [L.who, ...L.with].map(who => ({ who, x: m[L.mark].x + (BESIDE[who]?.[0] || 0), z: m[L.mark].z + (BESIDE[who]?.[1] || 0), late: 1 - t + lateOf(who, k), much: k, from: 1, to: 10.98 }))); }
+export function crowd(w, c) { const m = w.set.marks, t = w.canon?.whole ? c : theirs(c) /* whole: a run in which the count is not lost (top.js), so they go with her to thirteen */, k = learnt(t); return LEAD.flatMap(L => [L.who, ...L.with].map(who => ({ who, x: m[L.mark].x + (BESIDE[who]?.[0] || 0), z: m[L.mark].z + (BESIDE[who]?.[1] || 0), late: 1 - t + lateOf(who, k), much: k, from: 1, to: w.canon?.whole ? 13.98 : 10.98 }))); }
 
 export function begin(w, id, memory) {
   const D = WATCHED[id]; if (!D) return false; endWatch(w); w.touching = null; w.path = null; w.lit2 = null; const S = w.watch = { id, D, c: D.lost ? 1e-3 : -(D.lead || 0), /* the lost count goes straight on from the round, and waits for no music */ wait: 0, a: 0, cast: null, memory, done: 0 }; w.sound.memory(memory ?? .1); w.finale = { id, kind: 'watched', t: 0, len: 1e3, c: 0, paint: 0, me: { q: 0, started: true, prints: [] }, set: {}, prints: [], passed: [] };
@@ -64,7 +64,7 @@ export function watchOn(w, dt) {
   if (S.gone && S.a <= 0) w.watch = null;
 }
 export function endWatch(w) { const S = w.watch; if (!S || S.gone) return; S.gone = 1; for (const o of S.cast || []) { const b = body(w, o); if (b?.clip?.own === S) b.clip = null; } if (w.finale?.kind === 'watched') w.finale = null; }
-export const watchView = w => { const S = w.watch; if (S?.D.follow && !S.gone && S.cast) { const b = body(w, S.cast[0]); return w.hold_([[b, 1.1, 1.1]], .46); } return S && !S.gone && S.ends?.length ? w.hold_(S.ends, .46) : null; };
+export const watchView = w => { const S = w.watch; if (S?.D.follow && !S.gone && S.cast) { const b = body(w, S.cast[0]), near = Math.abs(w.b.x - b.x) < 3.4; /* she is kept in the picture while she watches from close by, and is not cut in half by its edge */ return w.hold_(near ? [[b, 1.1, 1.1], [w.b, .5, .5]] : [[b, 1.1, 1.1]], .46); } return S && !S.gone && S.ends?.length ? w.hold_(S.ends, .46) : null; };
 export function watchAt(w, front, g) {
   const S = w.watch; if (!S?.cast) return; S.cast.forEach((o, i) => { if (!o.at || !(o.a > .01)) return; const V = w.at(o.at.z);
     if (o.ghost) front.push([o.at.z, () => { const who = { chair: 0, lie: 0 }; if (o.a > .5) w.stand(g, V, who, o.at); w.pastel.draw(g, 'seven-' + o.ghost, o.pose, o.at, V, REMEMBERED[o.ghost] || YOUNG_AMBROSE, o.a, { t: w.t + i * .0067, res: w.res(), tall: 2.62 }); }]);

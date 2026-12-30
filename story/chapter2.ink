@@ -47,7 +47,7 @@ Casimir: Ambrose is modest. I had mine out when I was small.
 
 Berit: Sitting on the floor. He rolled away after that.
 
-Casimir: Ambrose rolled. The rest of us got up. Sit down next to me, and face the glass.
+Casimir: Ambrose rolled. The rest of us got up. Sit down next to me.
 
 // learn kind=rise: frames 981 to 1164, five counts. He dances it beside her, and both of them stay in the lunge it ends in
 Casimir: Down for two. Then up, and down, and up. # learn: herring-rise kind=rise with=casimir at=mirror # aim: Get up off the floor with Casimir. Down for two, up, down, up.
@@ -386,7 +386,7 @@ Oskar is the size of a door, and he's afraid of being in the way. # learn: herri
 * [Stand on the mark that's left, in the middle of them. # at: bare-stage]
 
 // NEW: the phrase, in the middle of the porters. She counts three and they do it with her, not well. It goes wrong by itself after count six, and they go on without her
-- Berit: One, two, three. Now with me. # learn: herring-middle kind=phrase with=wen at=bare-stage # aim: Hold the count for the porters. Dance Herring in the middle of them.
+- Berit: Five, six, seven, eight. # learn: herring-middle kind=phrase with=wen at=bare-stage # aim: Hold the count for the porters. Dance Herring in the middle of them.
 
 + [Go on. # learned]
 
@@ -414,7 +414,24 @@ EAR: I had the count. I couldn't tell you where you were in it.
 
 Oskar still has your elbow. You let him keep it for a count. # beat
 
--> herring_decision
+-> pell_asks
+
+// ------------------------------------------------------------------
+// NEW: Pell asks after the practice, and again after every run. "herring-again" and "from-the-top" are in play/src/top.js. Going on leads to the decision, as it always did
+=== pell_asks ===
+Pell: {From the top, Lome? Or Herring once more?|Again? From the top, or Herring?|The tea's cold. From the top, or Herring?|From the top, or Herring?} # music: off # aim: Answer Pell.
+
++ [From the top. # say]
+    {The porters stand back to the wall and look at you.|The porters stand back to the wall. Wen has a pencil.|The porters stand back to the wall.} # learn: from-the-top kind=top at=bare-stage # aim: Dance all of it, from the beginning to the end of Herring.
+    ++ [Go on. # learned]
++ [Herring once more. # say]
+    Wen: {Places. I've written them down.|Same places.} # learn: herring-again kind=phrase at=bare-stage # aim: Dance Herring once more, with the porters round you.
+    ++ [Go on. # learned]
++ [That will do. Go on. # say]
+    -> herring_decision
+
+- -> pell_asks
+
 
 // ------------------------------------------------------------------
 === herring_decision ===

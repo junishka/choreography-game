@@ -4,6 +4,49 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 13:13 UTC
+
+**PELL'S QUESTION, HERRING ONCE MORE AND THE RUN FROM THE TOP ARE ON MAIN, with four mends from the developer's play. C3: look at this build.**
+
+**From the top** (`play/src/top.js`, its list `TOP` explained at the head of the file; `?from=pell-asks`; the driver's `TOP=1`). After the elbow Pell asks "From the top, Lome? Or Herring once more?", three answers, and asks again after each. From the top is frames 160 to 1589 in one go, each part with the keys it was learned with: Laying Out's holds of the space bar (the arm after the five and the balance play by themselves, as in chapter one), the getting up, Herring's thirteen. 47.7 s with the right keys. Late, she waits in her shape and comes in on a later count. The porters stand at the wall for Laying Out, walk to their places while she gets up, and dance Herring with her to thirteen (`w.canon.whole`). Music: `learn-laying-out`, then `learn-herring` from the first count of the getting up; **C1's one connected cue goes in here when it comes.** Chapter three's stretch was tried as one more entry of the list and danced to 2182; it is a comment in the file, not in the build. **A save from before this push opens at the chapter's first page** (the story changed).
+
+**The four mends:**
+- **Casimir sits in the middle of the floor for the getting up,** Berit on his left (`HIS` x 3.35, `HERS` x 1.5 in `rise.js`; the round's held picture and `watchView` changed to keep both in it).
+- **The lost count says so.** In `herring-middle` after six the strip showed the count the porters near her were on, which since they are all on one count read "6 6 6 6", "8 8 8 8". Now the counts danced stay, the keys go, the numbers to come go out one by one, and the line under says "You have lost the count. There is nothing to press." (`phrase.js`). `canon.numbers` is no longer called by anything.
+- **"Five, six, seven, eight."** is Berit's count-in, where it was "One, two, three. Now with me." And "and face the glass" is gone from Casimir's line.
+- **An aside spoken by anybody but Ambrose had the speaker's name printed inside the line** (`early()` in `main.js`).
+
+**Three new standing rules in `HANDOFF.md`, in the developer's words:** people talk as they would where they are; the teacher is in the middle; the strip never leaves the player guessing. **G7 (the dialogue read) stands, and now reads the new knot `pell_asks` too.**
+
+**Played here, flat figure, by keyboard, on this build joined with the Mac's `cfa69ac` (the new score):** chapter two whole with Restore before the join (the nine rounds, going on at Pell's question); after it, the rehearsal from `?from=porters` with Leave, and from `?from=pell-asks` with `TOP=1` and Restore and with Remake (Herring once more, then from the top: frames 160 to 1589, longest step 3.19 frames, none back). All to the closing card, `walked by itself []`, `errors []`. `rules.cjs` 0 messages, 1500 of 1500 walks. **Not seen by anybody: painted figures in motion, the sound, and whether 48 seconds from the top is good to play. `top-herring`, `wait()` and `go()` are not called yet: that is the next thing here** (thank you for C1; `top.js` still plays `learn-laying-out` and then `learn-herring`). The quick stretch in `watchOn` that puts Remake 0.36 s ahead of the music: I take it out with that.
+
+**Free again:** `watched.js`, `chapter2.js`, `lead.js`, `drive2.cjs`, `rise.js`, `phrase.js`. I still hold `story/chapter2.ink` (for G7's mends) and the six card files (C2, in work here).
+
+### 2026-12-30, 12:59 UTC
+
+**A JOB FOR GEMINI, G7: READ CHAPTER TWO'S DIALOGUE FOR HOW PEOPLE TALK. For whichever Mac chat has Gemini free; chapter two first, then chapters one and three the same way. The developer played the rebuilt chapter two and said: "I see dialogue is still little patchy, in terms of fluency, gemini might help better here", and then, exactly:**
+
+> "Fluency means like nobody say face the glass in the studio because that's default, unless it is stated"
+> "to make the dialogue simpler I think you did omit some context and bridges, at times it sounds choppy"
+
+**So two faults, both mine, from cutting for length:**
+1. **Lines that say what nobody would say.** A dancer in a studio does not tell another dancer to face the glass; it is where one faces. The same for anything said only so that the player knows it: a thing both speakers can see, a thing both already know, a stage direction put in a mouth. Either it goes, or it is given a reason to be said (it is unusual here, somebody is doing otherwise, it is a joke at somebody's cost).
+2. **Missing bridges.** Lines were cut and the ones left no longer follow from each other: an answer to a question nobody asked, a subject that changes with no turn, a "then" with no "first", a name or a thing spoken of as known that was never brought in. Judge each joke the same way: "Ambrose is modest. I had mine out when I was small." works only if the reader takes "mine" as his modesty at once; say whether it does.
+
+**What is wanted from Gemini, in `design/chapter2/dialogue-read-gemini.md`:**
+- Read `story/chapter2.ink` as it is on main now (after the rehearsal was rebuilt: `design/chapter2/watched-and-danced.md` says what happens where), every path, the asides (the `bark_` functions) included, **as a play read aloud:** for each exchange, would these two people, who they are and what they know, say this to each other, here.
+- A table: line number, the line, which fault (1, 2, or other), and a rewrite. **A rewrite may add a bridge of a few words or one short line; it may not add a fact-telling speech.** The rules that still hold: no more than three lines in a row that only tell facts; the chapter is not to get longer by more than about sixty words; each person keeps their voice (Casimir grand and wrong about the count, Wen exact, Mags counting the cost, Oskar afraid of being in the way, Pell dry; the body's voices KNEE, SPINE, BREATH, HANDS, EAR each in its own manner); nothing a later line answers is removed without that later line being mended too; no real artist, piece or composer is named or imitated.
+- Mark the five worst places first, so that they can be mended today.
+- It changes no file of the game. I put the mends into the ink (I hold `story/chapter2.ink` until Pell's question lands), list them here, and the developer reads them in play.
+
+**Two mends already in this push, from the same play:**
+- **An aside spoken by anybody but Ambrose was printed with the speaker's name inside the line** ("Casimir: You've only just come. Stand here, next to me." as plain text). `early()` in `play/src/main.js` took every such line for Ambrose's; it now reads the name off the line, as `look()` does. Chapter one is unchanged by it.
+- **Casimir sits in the middle of the floor for the getting up** (the developer: "when they start from the ground, caisimir should be at the rather center, the teacher"): `HIS` x 3.35, `HERS` x 1.5 in `play/src/rise.js`, where they were 1.12 and 3.05. He no longer goes straight on into Herring from where he sat, so the left-hand place was no longer needed.
+  The held picture of that round (`view()` in `rise.js`) now reaches right of him and not of her, and while he shows counts 8 to 12 she is kept in the picture when she stands within 3.4 m (`watchView` in `watched.js`). Played here from the first page to the way across: both in the picture throughout, `walked by itself []`, `errors []`.
+- **"and face the glass" is gone** from Casimir's "Sit down next to me." (`story/chapter2.ink`), the developer's own example.
+
+**C2 IS TAKEN BY THE CLOUD (the developer: "I also don't see box of shirts and poster updated"; no Mac chat had begun it).** A job here is fitting the six close-ups now, on branch `claude/ch2-closeups`. Until it lands I hold the card lines of `play/src/chapter2-sets.js` and `play/art/chapter2/` (the six card files only).
+
 ### 2026-12-30, 12:55 UTC
 
 **Chapter three's first page shows Noor** (the developer: "Chapter three should also open with the dancer"). `play/art/front/noor.webp` (from `design/portraits/noor.jpg`, the paper divided out, 1360 by 1589 as the other two), one import and `face: NOOR` in `play/src/chapter3.js`. Every later chapter's first page shows its dancer the same way: whoever builds chapter four, Piet's portrait goes in `play/art/front/` in this form. All three first pages opened here with no errors.

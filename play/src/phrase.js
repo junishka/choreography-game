@@ -126,11 +126,11 @@ export class Phrase {
   // ---- the strip: the numbers of this round, and under each the key for it ----
   strip() {
     const now = !this.running || this.lost || this.over ? 0 : this.hang ? this.hang.n : Math.round(this.c), list = row(this.keys, this.c0, this.c1, now, n => !!this.got[n]);
-    if (this.lost && this.w.canon) { const near = this.w.canon.numbers(this.w.b.x), gone = this.lost > 3.6; list.forEach((q, i) => { q.lit = !gone && i % 3 === Math.floor(this.lost * 2) % 3; q.bar = null; q.word = ''; q.was = false; q.n = gone ? '' : String(near[i % near.length]); }); }
+    if (this.lost) { const from = this.data.lost.from; list.forEach((q, i) => { const n = this.c0 + i; q.lit = false; q.bar = null; q.word = ''; if (n >= from && this.lost > (n - from) * .3) q.n = ''; }); } /* the count is lost: what she has danced stays, the keys go, and the numbers still to come go out one after the other. It showed the numbers the porters near her were on, which made sense while each of them was on another count; now that they are all on one it read "6 6 6 6", and the developer: "the strip changes to just numbers 7777 8888 whatever and I cannot follow anymore" */
     return { list, say: this.saying() };
   }
   saying() {
-    const press = TUNE.pressMode; if (this.over || this.lost || this.auto) return ''; if (this.state === 'place') return this.near ? '' : 'Walk to the cross on the floor.'; const f = this.keys[this.c0];
+    const press = TUNE.pressMode; if (this.lost && !this.over) return 'You have lost the count. There is nothing to press.'; /* said, so that nobody goes on trying to follow */ if (this.over || this.lost || this.auto) return ''; if (this.state === 'place') return this.near ? '' : 'Walk to the cross on the floor.'; const f = this.keys[this.c0];
     if (this.state === 'ready') return `${f.do === 'press' && !press ? 'Hold' : 'Press'} ${NAME[f.key]} to begin.`; if (this.state === 'wait') return this.data.canon ? ['One.', 'Two.', 'Three.'][clamp(Math.floor(3 - this.at + this.clock), 0, 2)] : 'With the music.';
     const n = this.hang ? this.hang.n : this.next(), e = this.keys[n], k = NAME[e?.key]; if (!e || n > this.c1) return '';
     if (this.hang?.what === 'early') return `Too soon. ${press ? 'Press' : 'Hold'} ${NAME[this.hang.key]} again.`;
