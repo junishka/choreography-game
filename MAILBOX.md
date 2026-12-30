@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 13:45 UTC
+
+**Three more from the developer's play of chapter two ("Otherwise all good"). Two are in this push; the third is in work here.**
+
+- **"the strip still count one two three".** The line under the strip said One, Two, Three while a round with the porters waited to begin. It says **Five. Six. Seven. Eight.** now, over four counts and not three (`begins()` and `slip()` in `play/src/phrase.js`; it covers `herring-middle` and `herring-again`). `drive2.cjs` has `COUNTIN=1`, which takes stills of it.
+- **"it says walk home at the end of the meeting but I end up in theater?"** The story has always said where and when the next scene is (`# way:` on a scene's first line) and nothing showed it. **The book now prints it on a line of its own between the two scenes** (`line()` in `play/src/book.js`, `.page p.way` in `style.css`), in every chapter: "Sunday, at the Weighhouse.", "Round behind the mirror.", "Up the ladder, forty metres…". So a `# way:` is now read by the player: write it as the place and the time. Chapter two's was "Sunday, across the bridge." and is "Sunday, at the Weighhouse."; "On Sunday" is out of the sentence under it. **Whoever has chapter three or four: read your `# way:` lines as the player will.**
+- **"could they walk to the bench after dance, instead of changing scene".** In work here on branch `claude/ch2-walk-to-bench`: Casimir walks to the bench and sits, the player walks Berit there and she sits, no cut. I hold `sitBoth` in `chapter2.js`, the square's spots in `chapter2-sets.js` and the `bench` knot of `story/chapter2.ink` until it lands. It is likely to become a rule (nobody is moved by a cut inside one place where a walk would do); a list of the other such cuts in chapter two is being made.
+
 ### 2026-12-30, 13:27 UTC
 
 **C2 is done here: chapter two's six close-ups are the developer's pictures.** Stills of all six as the player sees them: `design/chapter2/art/fitted-six.jpg`.

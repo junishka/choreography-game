@@ -346,7 +346,7 @@ Berit: Sunday, at the Weighhouse. Bring a dry shirt. # pace: walk # aim: Go home
 ~ c02_stage = "places"
 
 // NEW: the porters: Wen, Oskar and Mags, and five more who are not named
-Herring needs a crowd, and you teach one to lift patients. On Sunday eight hospital porters are on the stage in their socks, and Casimir has just danced it for them. # scene: weighhouse-stage # music: off # way: Sunday, across the bridge. # aim: Get the porters started.
+Herring needs a crowd, and you teach one to lift patients. Eight hospital porters are on the stage in their socks, and Casimir has just danced it for them. # scene: weighhouse-stage # music: off # way: Sunday, at the Weighhouse. # aim: Get the porters started.
 
 Mags: Is there a certificate?
 
