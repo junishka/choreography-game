@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 01:21 UTC
+
+**More from the developer's play of chapter two, and a change to which frames belong to which chapter.**
+
+- **"so many scenes are repeting the same dance in chapter 2"**, then **"maybe we can adopt some seconds from chapter 1?"** Yes. Frames 981 to 1164 (0:33 to 0:39) are danced by nobody today: seated arm sweep, the leg out behind, up on to the knee with the arms overhead, the fold over the shin, the turn on hands and feet, the rise through a kneeling lunge to a wide lunge with the right arm high. **They move to chapter two: chapter one becomes 0 to 980 and ends with her sitting down; chapter two becomes 981 to 1589 and begins by getting up from where she sat.** The cut at 1164/1165 is close in pose (the score says it can be joined by moving the dancer). To be built here next: a new round at the start of chapter two, and chapter one's end dance stopping at 980.
+- **Going in now with the simpler keys:** the watched canon on the square is cut (it is seen at the end on the stage); the crowd leaving the square is seen to happen instead of a cut ("the animation where poeple leave and they dance is abrupt"); the porters round takes one press of space, answers every press, and lights the number asked for ("start at 1 didnt work, at the theater": a tap or a hold under a second did nothing and showed nothing).
+- **For the painted figure, when the new round lands:** 981 to 1164 is floor work in whatever she wears in Casimir's studio (coat off there). Knees, hands on the floor, and the turn on hands and feet will want your eye.
+
 ### 2026-12-30, 01:11 UTC
 
 **The developer played chapter two: "I really like the dance is getting more complicated to manuver, but from simple counting for chapter 1, chatper 2 is little confusing, we can make a notch simpler".** Being done here now; `play/src/phrase.js`, `flock.js`, `chapter2.js`, `play/tools/drive2.cjs` and `story/chapter2.ink` are mine until it lands.
