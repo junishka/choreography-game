@@ -24,6 +24,7 @@ import { Flock, FLOCKS, crowd, oldMan, flockOn, Leaving } from './flock.js';
 import CASIMIR from '../art/front/casimir.webp'; /* the first page of this chapter is his */
 import { Lead, LEAD, NUMBER } from './lead.js';
 import { Rise, RISES, risen, toFloor, joinFloor, floorOn } from './rise.js';
+import { offerAgain } from './again.js';
 import { begin, watchOn, watchView, watchAt, endWatch, crowd as porters, theirs, learnt, lateOf, wayOf, WATCHED } from './watched.js';
 import { startElbow, elbowOn, elbowGrip } from './elbow.js';
 import { roam, places, shoes, off, teach, SIDE } from './chapter2-walk.js'; /* and on the stage nobody vanishes */
@@ -40,10 +41,15 @@ export const TWO = !test && !!window.MARKING_STORY_2 && (asked === '2' || Q.get(
 let the = null; // the world, once it goes anywhere
 
 // ---- the closing cards. First in closing() in main.js: true when it has made the card itself ----
+const showing = (id, memory, music) => ({ id, memory, music,
+  dress(w) { Object.assign(w.shown ||= {}, { wing: 0 }); w.walks = {}; w.canon = w.topped = null; for (const n of [...PORTERS, 'Casimir']) if (w.people[n]) w.people[n].gone = 0; w.b.place(SIDE.x, w.set.z[1], Math.PI - .35); w.b.face = Math.PI - .35; },
+  stands(w) { const L = Object.entries(w.walks || {}).map(([n, o]) => [w.people[n].b, { x: o.x, z: o.z, face: o.face }]); w.walks = {}; return L; } /* they are where they would have walked to */,
+  held: w => w.watch, end(w, held) { endWatch(w); w.watch = w.canon = null; w.walks = {}; if (held) { held.gone = 0; held.a = 1; w.watch = held; } } /* she stands under the card in the last of her own thirteen */ });
+const SHOWINGS = { restore: showing('herring-restored', .1, 'herring-certain'), leave: showing('herring-left', 1, 'off'), remake: showing('herring-remade', .1, 'herring-remade') }; /* as the story has them, after the decision */
 export function closing2(tale, sheet, again) {
   if (!TWO) return false; const { c, el } = sheet('close', '2. Herring'), way = tale.get('herring'), L = tale.get('letter');
   el('p', '', { restore: 'Casimir will dance it in the middle, to thirteen, and the programme says where Shoal came from.', leave: 'Seven lights will go over and come back, and nobody will be under them.', remake: 'It will be danced slower, by the people who are here, and nobody stops looking.' }[way] || ''); if (L) el('p', '', { read: 'You have read the letter.', taken: 'The letter is in your pocket, shut.', left: 'Casimir still has the letter.' }[L]);
-  c.append(eightPairs(2)); el('p', 'last', 'This was the second chapter of eight. The rest is being made.'); const b = el('button', '', 'Begin it again'); b.onclick = again; const a = el('button', '', 'Back to the first chapter'); a.onclick = () => { shelf.set(OPENED, null); open('1'); }; a.style.marginLeft = '8px'; c.tabIndex = -1; c.focus({ preventScroll: true }); return true;
+  c.append(eightPairs(2)); el('p', 'last', 'This was the second chapter of eight. The rest is being made.'); const b = el('button', '', 'Begin it again'); b.onclick = again; if (the && SHOWINGS[way] && the.set.id === 'weighhouse-stage') offerAgain(the, c, b, SHOWINGS[way]); const a = el('button', '', 'Back to the first chapter'); a.onclick = () => { shelf.set(OPENED, null); open('1'); }; a.style.marginLeft = '8px'; c.tabIndex = -1; c.focus({ preventScroll: true }); return true;
 }
 const open = (n, keep) => { const u = new URL(location.href); for (const k of ['from', 'as', 'chapter', 'ch']) u.searchParams.delete(k); u.searchParams.set('ch', n); if (n === '2') { shelf.set(OPENED, '2'); if (!keep) shelf.set(KEY2, null); } location.replace(u); };
 if (window.MARKING_STORY_2 && !test) OPEN.other = TWO ? { label: 'or go back to 1. Laying Out', go: () => { shelf.set(OPENED, null); open('1'); } } : { label: 'or go to 2. Herring', go: () => open('2', true) }; /* on each chapter's first page, the way to the other: her place in each is kept */

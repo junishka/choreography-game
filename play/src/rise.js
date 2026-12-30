@@ -68,6 +68,7 @@ export class Rise {
   kept() { return { over: !!this.over || !!this.auto, value: this.auto ? this.o.most ?? .8 : this.value ?? null }; } // for a saved game: a round broken off begins again from the floor
   take({ over, value }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(value); }); }
   view() { return floorView(this.w); }
+  tall() { return 1.4 + .9 * smooth(2.6, 4.8, this.running || this.over ? this.c : 1); } /* the strip is over her head, and goes up as she does */
   strip() { // the five numbers, and under them one bar for each time a key is held
     const run = this.running && !this.over, now = run ? clamp(Math.floor(this.c), 1, FIVE) : 0, p = PARTS[this.i], word = TUNE.pressMode ? '' : 'hold ';
     return { say: this.saying(), list: WORDS.map((w, j) => { const n = j + 1, k = PARTS.findIndex(q => n >= q.from && n < q.to), q = PARTS[k], first = n === q.from, on = run && q === p, was = run && k < this.i; return { n: String(n), word: w, mark: NAME[q.key], hold: !first, lit: now === n, was: run && n < now, bar: first ? { kind: 'hold', span: q.to - q.from, text: (q.to - q.from > 1 ? word : '') + NAME[q.key], on, was } : null }; }) };

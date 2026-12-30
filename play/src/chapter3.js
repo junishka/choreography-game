@@ -15,15 +15,17 @@ import { saveAs } from './saved.js';
 import { eightPairs } from './front.js';
 import { line, shape, clamp, lerp, smooth } from './draw.js';
 import { armTo } from './body.js';
-import { walk3, aside3, soft3, arms3, tilt3, holds3 } from './chapter3-move.js';
+import { walk3, aside3, soft3, arms3, tilt3, holds3, begins3 } from './chapter3-move.js';
 import { SETS3, CARDS3, fit3, drawQuaySky, drawCabBox, drawRope, drawTurns, sillFingers, SILL } from './chapter3-sets.js';
 import { PEOPLE3, PAINTED3, drawNoorDetails } from './chapter3-people.js';
-import { wear3, reachPost } from './chapter3-clip.js';
+import { wear3, reachPost, FROM3 as FIRST3 } from './chapter3-clip.js';
 import { Phrase3, PHRASES3, listen3, strip3 } from './chapter3-phrase.js';
 import { Rope } from './chapter3-rope.js';
 import { Post } from './chapter3-post.js';
 import { Top3, HALF } from './chapter3-top.js';
 import { heart, BY_HEART } from './heart.js';
+import { joinBeside } from './beside.js';
+import { offerAgain } from './again.js';
 import { hatOff, hatOn, hatHand, drawHat } from './chapter3-hat.js';
 import { begin3, watch3On, watch3View, endWatch3 } from './chapter3-watched.js';
 
@@ -64,6 +66,11 @@ const openCh = n => {
 };
 
 // ---- closing card for chapter three ----
+const showing3 = (id, memory, music) => ({ id, memory, music, waits: 1 /* its music begins when they are in their places */,
+  dress(w) { Object.assign(w.shown ||= {}, { lightsOut: 0, bare: 1, coatOff: 1 }); w.humming = null; w.walks3 = {}; w.people.Noor.gone = 0; w.dance3 = music === 'off' ? null : music; },
+  stands(w) { const S = w.watch3; return [[w.people.Noor.b, S.stop || S.noorStand || begins3(w, FIRST3, S.noorPlace)], [w.b, S.berit]]; },
+  end(w) { endWatch3(w); w.dance3 = null; w.walks3 = {}; } });
+const SHOWINGS3 = { restore: showing3('mooring-noor-restored', .1, 'mooring-noor-certain'), leave: showing3('mooring-noor-left', 1, 'off'), remake: showing3('mooring-noor-remade', .1, 'mooring-noor-remade') };
 export function closing3(tale, sheet, again) {
   if (!THREE) return false;
   if (the3) the3.said = null;
@@ -78,7 +85,7 @@ export function closing3(tale, sheet, again) {
   if (env) el('p', '', { taken: 'Her letter to Piet is in your pocket.', left: 'She is writing Piet a shorter letter.' }[env] || '');
   c.append(eightPairs(3));
   el('p', 'last', 'This was the third chapter of eight. The rest is being made.');
-  const b = el('button', '', 'Begin it again'); b.onclick = again;
+  const b = el('button', '', 'Begin it again'); b.onclick = again; if (the3?.set.belt && SHOWINGS3[way]) offerAgain(the3, c, b, SHOWINGS3[way]);
   const prev = el('button', '', 'Back to the second chapter'); prev.onclick = () => openCh('2'); prev.style.marginLeft = '8px';
   c.tabIndex = -1;
   c.focus({ preventScroll: true });
@@ -189,11 +196,12 @@ if (THREE) {
     'mooring-lean': { hold: 'Hold space to lean on Noor, let go on 8, then keep your hands off the keys.', press: 'Press space to lean, press again on 8, then keep your hands off the keys.' },
     'mooring-down': { hold: 'Hold ← to wind in. Hold → to spin, hold ↓ to drop, and while holding ↓ press space then →. Then ↑.', press: 'Press ← to wind in. Press →, then ↓, then space and → while down, then ↑.' },
     'mooring-again': { hold: 'Hold → to spin, hold ↓ and press space then →, stay on the knee, then ↑.', press: 'Press →, then ↓, press space then → while down, stay on the knee, then ↑.' },
-    'mooring-noor': { hold: 'All eight threes at full speed. One three at a time, with the next beside it.', press: 'All eight threes at full speed, pressing once to begin and end each hold.' },
-    'mooring-top': { hold: 'All of it, from the beginning. Each part has the keys you learned it with.', press: 'All of it, from the beginning. Each part has the keys you learned it with.' },
+    'mooring-noor': { hold: 'All eight threes at full speed.', press: 'All eight threes at full speed, pressing once to begin and end each hold.' },
+    'mooring-top': { hold: 'Each part has the keys you learned it with.', press: 'Each part has the keys you learned it with.' },
     'mooring-post': { hold: 'Press space to put your arm out. Hold space on 7: your hand closes.', press: 'Press space to put your arm out. Press space on 7: your hand closes.' },
   });
 
+  joinBeside(W);
   Object.assign(KINDS, { phrase3: Phrase3, rope: Rope, post: Post, top: Top3, heart: heart(Top3) });
   for (const k in PHRASES3) BOUTS[k] = { kind: 'phrase3', as: 'phrase', ...PHRASES3[k] };
   BOUTS['mooring-top'] = { kind: 'top' };

@@ -5,6 +5,8 @@
 //   Not pressed, or let go too soon, or held too long: the clip slows to a tenth and she hangs in the shape she is in, while the music goes on. When the hands are right she goes on, and is back
 //   on the music by its next group. So being late costs a wait and never a restart, and the round is over when it has been done once.
 // A round is an entry in PHRASES. To make another: which counts, whether anybody dances it with her, and KEYS if its moves are other moves.
+import { roll, unroll, MOST } from './roll.js';
+import { beside, unbeside } from './beside.js';
 import { TUNE } from './tuning.js';
 import { clamp, lerp, smooth } from './draw.js';
 import { frameAt, countAt, reach, stride, SUNG } from './clip.js';
@@ -122,7 +124,7 @@ export class Phrase {
   leave() { this.over = 'left'; this.done = this.w.t; this.o.finish(null); }
   kept() { return { over: !!this.over || !!this.auto, value: this.auto ? this.o.most ?? .8 : this.value ?? null }; } // for a saved game: a round broken off begins again from its first count
   take({ over, value }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(this.data.lost ? null : value); }); }
-  view() { const L = [[this.w.b, 1.05, 1.05]]; if (this.by) L.push([this.by.P.b, .8, .8]); return this.w.hold_(L, .46); }
+  view() { const L = [[this.w.b, 1.05, 1.05]]; if (this.by) L.push([this.by.P.b, .8, .8]); return this.w.hold_(L, .52); }
   // ---- the strip: the numbers of this round, and under each the key for it ----
   strip() {
     const now = !this.running || this.lost || this.over ? 0 : this.hang ? this.hang.n : Math.round(this.c), list = row(this.keys, this.c0, this.c1, now, n => !!this.got[n]);
@@ -152,12 +154,15 @@ export function row(keys, from, to, now, got) {
 // ---- drawn on the slip at the top of the picture. counting: N shows and hides the numbers ----
 let box = null, drawn = '', mine = false;
 export function strip(B, counting) {
-  const V = document.getElementById('verdict'), S = B?.strip && !B.over ? B.strip() : null; if (!S) { if (mine) { box.replaceChildren(); V.textContent = drawn = ''; mine = false; } return; } mine = true;
-  if (!box) { const s = document.createElement('style'); s.textContent = `#steps { display: grid; grid-auto-columns: 41px; justify-content: center; gap: 0 3px; padding-top: 6px; } #steps:empty { display: none; } #steps > * { text-align: center; color: #85755f; white-space: nowrap; }
+  const V = document.getElementById('verdict'), S = B?.strip && !B.over ? B.strip() : null; if (!S) { if (mine) { unroll(box); unbeside(); V.textContent = drawn = ''; mine = false; } return; } mine = true;
+  if (!box) { const s = document.createElement('style'); s.textContent = `#steps { padding-top: 6px; } #steps:empty { display: none; } #steps > div > * { text-align: center; color: #85755f; white-space: nowrap; }
 #steps b { grid-row: 1; font: 400 27px/30px 'Covered By Your Grace'; } #steps i { grid-row: 2; box-sizing: border-box; height: 25px; margin-top: 4px; border: 1.5px solid transparent; font: normal 13px/23px 'Special Elite', monospace; } #steps em { grid-row: 3; font: normal 15px/18px 'IM Fell DW Pica', serif; min-height: 18px; }
 #steps .hold, #steps .tap { border-color: #8d7a5c; color: #2a2320; } #steps .hold { border-radius: 13px; } #steps .tap { border-radius: 4px; margin-inline: 6px; } #steps .free { font-size: 12px; }
-#steps .was { color: #2a2320; } #steps .hold.was, #steps .tap.was { background: #cdbb8c; } #steps .lit, #steps .tap.lit, #steps .hold.lit { color: #fff7e4; background: #8a1c18; border-color: #8a1c18; }`; document.head.append(s); box = document.createElement('div'); box.id = 'steps'; box.setAttribute('aria-hidden', 'true'); document.getElementById('counts').after(box); }
-  const list = counting ? S.list : [], key = JSON.stringify(list); if (key !== drawn) { drawn = key; const put = (tag, text, cls, col, span = 1) => { const e = document.createElement(tag); e.textContent = text; e.className = cls; e.style.gridColumn = `${col} / span ${span}`; return e; }, how = q => q.lit || q.on ? 'lit' : q.was ? 'was' : '';
-    box.replaceChildren(...list.flatMap((q, i) => [put('b', q.n, how(q), i + 1), ...(q.bar ? [put('i', q.bar.text, `${q.bar.kind} ${how(q.bar)}`, i + 1, q.bar.span)] : []), ...(q.word ? [put('em', q.word, q.was || q.lit ? 'was' : '', i + 1)] : [])])); }
-  if (V.textContent !== S.say) V.textContent = S.say; if (list.length || S.say) document.getElementById('how').hidden = false;
+#steps .was { color: #2a2320; } #steps .hold.was, #steps .tap.was { background: #cdbb8c; } #steps .lit, #steps .tap.lit, #steps .hold.lit { color: #fff7e4; background: #8a1c18; border-color: #8a1c18; }
+#steps b.lit { font-size: 36px; } #steps .hold.lit, #steps .tap.lit { font-size: 15px; } #steps .tap.lit { margin-inline: 1px; }`; document.head.append(s); box = document.createElement('div'); box.id = 'steps'; box.setAttribute('aria-hidden', 'true'); document.getElementById('counts').after(box); }
+  const list = counting ? S.list : [], key = JSON.stringify(list); let nodes = null; if (key !== drawn || !box.firstChild) { drawn = key; const put = (tag, text, cls, col, span = 1) => { const e = document.createElement(tag); e.textContent = text; e.className = cls; e.style.gridColumn = `${col} / span ${span}`; return e; }, how = q => q.lit || q.on ? 'lit' : q.was ? 'was' : '';
+    const bar = (q, i) => { const e = put('i', q.bar.span > 1 ? '' : q.bar.text, `${q.bar.kind} ${how(q.bar)}`, i + 1, q.bar.span); if (q.bar.span > 1) e.append(Object.assign(document.createElement('span'), { className: 'ride', textContent: q.bar.text })); return e; };
+    nodes = list.flatMap((q, i) => [put('b', q.n, how(q), i + 1), ...(q.bar ? [bar(q, i)] : []), ...(q.word ? [put('em', q.word, q.was || q.lit ? 'was' : '', i + 1)] : [])]); }
+  roll(box, nodes, list.map(() => 41), S.at ?? list.findIndex(q => q.lit), B, S.few ? S.few * 44 - 3 : MOST[0]);
+  if (V.textContent !== S.say) V.textContent = S.say; if (list.length || S.say) document.getElementById('how').hidden = false; if (B.data.kind !== 'place') beside(B); /* leading people to their numbers is walking */
 }

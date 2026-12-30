@@ -67,12 +67,12 @@ export class Top3 extends Top {
     const w = this.w, z = this.stand.z; if (this.g < this.parts.find(p => p.stretch === 'herring').at - .5) return w.hold_([[{ x: this.box[0], z }, .3, 0], [{ x: this.aside.x, z }, 0, .6]], .46); /* one still picture for as long as she is on the floor in front of Noor */
     const L = [[w.b, 1.15, 1.15]]; if (this.noor && this.c > -1.6) L.push([this.noor.b, .8, .8]); return w.hold_(L, .46);
   }
-  // ---- the slip: chapter two's until Mooring, and then this chapter's own, a three at a time, as in `mooring-noor` ----
+  // ---- the slip: one long band, chapter two's counts until Mooring and then this chapter's own, wider because two keys may be asked at once ----
   get mooring() { return this.running && this.c > .4; } /* with its first number */
-  strip() { return this.mooring ? null : super.strip(); }
+  strip() { return null; }
   strip3() {
-    if (!this.mooring) return null; const [say, names] = this.telling(), at = this.last.at, lit = Math.max(0, Math.min(24, (names ?? this.lit()) - at + 1)), from = Math.floor((Math.max(1, lit) - 1) / 3) * 3 + 1, g = this.g - at + 1;
-    return { list: row3(KEYS3, from, Math.min(24, from + 5), lit, n => n < lit || this.asks.some((a, i) => a.at === at + n - 1 && (i < this.k || a.hit)) && g > n - .5, k => this.held(k), from + 3), say };
+    const S = super.strip(), [, names] = this.telling(), at = this.last.at, lit = this.mooring ? Math.max(0, Math.min(24, (names ?? this.lit()) - at + 1)) : 0, g = this.g - at + 1;
+    return { ...S, list: [...S.list.slice(0, at).map(q => ({ ...q, wide: 41 })), ...row3(KEYS3, 1, 24, lit, n => n < lit || lit > 0 && this.asks.some((a, i) => a.at === at + n - 1 && (i < this.k || a.hit)) && g > n - .5, k => this.held(k))] };
   }
   telling() { const T = super.telling(); if (this.over) return T; if (this.state === 'place') return [this.near ? '' : 'Walk to the cross on the belt.']; if (this.state === 'ready' && !this.clear()) return ['']; const H = this.hang; if (H?.said && H.what === 'late' && this.c > .5) return [`You are late, and Noor is waiting. ${T[0]}`, T[1]]; const n = Math.floor(this.c + .5); if (!H && this.running && n >= 9 && n <= 12 && !this.any()) return ['Stay up. Press nothing.', T[1]]; return T; }
 }
