@@ -50,7 +50,7 @@ export function shadows(w, g, V, q, at, b = {}) {
     const u = l > .05 ? [d[0] / l, d[1] / l] : [1, 0], X = flat < .5 && h[1] > t[1] ? (x + t[0]) / 2 : x, Z = flat < .5 && h[1] > t[1] ? (z + t[2]) / 2 : z, off = .04 + up * (.3 + s); /* on her toes it is under them. Off the ground it slides away from her and pales */
     touch(g, V, X + ax * (off + .1 * s), y, Z + az * off, s > .35 ? [ax * .75 + u[0] * .25 * Math.sign(u[0] * ax || 1), az * .75 + u[1] * .25] : u, .34 + .26 * s + up * .5, .085 + up * .16, .62 * on * much, blot(dark, 1 + i));
     touch(g, V, X + ax * .015, y, Z + .01, u, .33 * k * (.62 + .38 * flat), .055, (1 - smooth(0, .1, up)) * (1 - .75 * low) * much, blot(dark, 3)); }
-  touch(g, V, mx + ax * (.12 + .16 * s), floor(mx), mz + az * .1, [1, 0], .66 + .2 * s, .15, .34 * Math.max(near, .5 * (1 - near) * (1 - smooth(.5, 1.6, high))) * much * (1 - low), blot(dark, 0)); /* thin and wide while she is off the ground, so that it is seen that she is */ /* and what the whole of her keeps the light from */
+  touch(g, V, mx + ax * (.12 + .16 * s), floor(mx), mz + az * .1, [1, 0], .66 + .2 * s, .15, .34 * Math.max(near, 1.1 * (1 - near) * (1 - smooth(.5, 1.6, high))) * much * (1 - low), blot(dark, 0)); /* thin and wide while she is off the ground, so that it is seen that she is */ /* and what the whole of her keeps the light from */
   for (const [n, rest, long] of LIE) { const p = J(n), y = floor(p[0]), on = 1 - smooth(.01, .2, p[1] - y - rest / 1000 * k); if (on > .02) touch(g, V, p[0] + ax * .05, y, p[2] + .02, [1, 0], long * 1.5, .1 + long * .12, .55 * on * much, blot(dark, long > .3 ? 0 : 2)); }
 }
 
