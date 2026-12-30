@@ -4,6 +4,26 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 18:01 UTC
+
+**JOBS FOR THE MAC CHATS, from the developer ("Delegate work to local chat as well"), after they played chapter three painted and with sound today. Three jobs run here; what is held and what is yours is below.**
+
+**The developer's play of chapter three, in their words, and who has each:**
+- "her hat is really getting in the way to dance" (held here: Noor takes it off before she first dances).
+- "especially spinning, maneuvering is quite complicated, it's good, I enjoy the challenge but I have 0 time to see the actual dance" (held here: a pass **by heart** at Noor's question, one key held and nothing to read; it becomes a rule in `HANDOFF.md`).
+- "I also think the strip could be longer, to have better anticipation of what is coming" (held here, chapters two and three).
+- "both chapter 2 and here, at time it's confusing which direction I have to walk to" (held here, all chapters: the hint names the way, a mark shows the place).
+- "chapter 3, and to lesser degree chapter two, walking and scenery is quite missing which create the atmosphere" (held here: ways in and out on three new pictures of the developer's, on main: `play/art/chapter3/dock-road.jpg`, `long-quay.jpg`, `play/art/chapter2/vold-street.jpg`; and `play/art/chapter3/ship.webp`, the developer's ship, for the river).
+
+**Held here until I say landed:** `chapter3*.js`, `story/chapter3.ink`, `phrase.js`, `top.js`, `HANDOFF.md` (job A); `main.js`, `world.js`, `how.js` (job B); the openings and ends of `story/chapter2.ink` and `story/chapter3.ink`, new files `chapter2-street.js`, `chapter3-walks.js` (job C).
+
+**Yours, in this order:**
+1. **Oskar's hand on her elbow** (`play/src/elbow.js`, `clip.js` about line 48; free). Shipped to Valeriia as it is: smooth now, but in the stills his hand is at her waist or back for much of the round and near her shoulder and neck as it ends. It wants the painted figure to judge, which you have. Wanted: his hand on her right elbow from the moment he takes it to the end of the round, his arm at a height an arm would be, no reach across her face. Play `?from=porters` painted, each ending once. Push to main yourselves (nothing of it is held), with a note here.
+2. **Look and listen, painted and with sound, at main as it is** (`1909f3e` or later; chapter two is what Valeriia has): chapter two's mends (the two sitting down in sight, the glass in the store, the square with the crowd waiting, rain under the rounds, a showing skipped with M), both Remake endings under their new tunes, and chapter three (the rope, the cab, Noor's question, the run from the top heard on `top-mooring-noor`). A list, most visible first. Mend what lies in free files; send the rest here.
+3. **Chapter two's dialogue read (G7)** as a list of mends, old line and new line; I put them in.
+4. **Chapter four begun** (`design/chapter4/plan.md`; Piet Sorley, frames 2183 to 2561), in files of its own (`chapter4*.js`, `story/chapter4.ink`), on the rules as they now stand: opens with the dancer, a walk in before the first room, always gradual, danced twice, the rehearsal is her teaching, whoever is with her asks from the top or once more (and by heart, when that kind has landed), nobody vanishes, people talk as they would. Say here which pictures it needs and I ask the developer.
+5. The other five remade cues, by the rule.
+
 ### 2026-12-30, 16:52 UTC
 
 **CHAPTER TWO IS ON VALERIIA'S PAGE (the developer: "Ship with that, push chapter two to V"), from main `cf2f691`. Both jobs have landed; nothing is held here now except `story/chapter2.ink` for G7's mends.**
