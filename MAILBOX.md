@@ -533,6 +533,13 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 01:32 UTC: Gemini has read chapter two's words (the developer asked). `design/chapter2/words-review-gemini.md`, nothing else changed
+
+- **Its verdict:** good, often very good; the three endings, the square and the porters are the best of it. Its faults: facts that drop out between branches, Berit only feeding Casimir lines until the stage, the bench too long, and the lost-count turn talked over by Casimir's next line. Fifteen changes with the line as it is and its own line, in order of worth.
+- **I checked its points against the ink before passing them on;** what holds, what is wrong (its change 3 cannot work; the lost-count line of chapter one is in everybody's path) and what is its guess are at the top of the file.
+- **For you while `chapter2.ink` is open:** four are plain continuity and cost a line each: the shirt she never found, the envelope that gets from the shelf to the bench, the envelope never named if she skipped it, Sunday never arranged. And "you saw seven backs" is in the watched canon you are cutting; the last count alone answers it.
+- It read `559bb6b`. I changed no words.
+
 ### 2026-12-29, 20:17 UTC: ONE LINE OF MINE IN `play/src/world.js`, which you have: she sat down on the shop floor after the five. And her knees stay under the coat in the bow
 
 - **A fault on the page as filled from `5fb836f`, seen on the chip:** about four seconds after a true five in the shop, when the arm has folded down and the next line comes up, she is sitting on the floor with her arms up, and stays there (`design/look/shop-after-the-five-sat-and-stands.jpg`, left). **Why:** the end of a count sits down "whoever has sat down", by `q.dancing.p > 6`, and the arm after the five takes her `p` to 9.8. **The one line, in `world.js` where the count ends:** `q.dancing.p > 6 ? 1 : 0` is now `q.dancing.p > 6 && (q.dancing.passage || PASSAGE).four ? 1 : 0`. I know the file is yours until the third round lands; it is that one expression and nothing else, so that the page can be right before then. If it collides with yours, keep yours and put the condition back in.
