@@ -114,59 +114,120 @@ function throughGlass(w, g, b, V) {
 }
 
 // ---- painted porters on stage: ONE shared WebGL2 renderer + ONE shared Tint (2 contexts total for all 8 porters) ----
-// Each porter keeps a small 2D cache canvas updated only when their own staggered 12.5 Hz drawing (or 0.5 Hz still) finishes in poolR,
-// capped strictly to at most one guide render and one readback/tint finish per animation frame so frames never pile up.
-let poolR = null, poolC = null, poolT = null, poolGround = null, poolFrame = -1, poolFin = false, poolSat = false;
+// Each porter keeps a tight-cropped 2D cache canvas at poolC's native resolution (no zoom upscaling or bicubic blit),
+// updated strictly asynchronously (no synchronous readPixels), with at most one PBO in flight in poolR at a time,
+// phased off Berit's 25 Hz exact grid, and yielding whenever foreground figures (Berit, Casimir, Pell) are busy.
+let poolR = null, poolC = null, poolT = null, poolGround = null, poolFrame = -1, poolSat = false, poolFG = null, poolPend = null;
 const poolSlots = new Map();
+function fgState(w) {
+  let pend = 0, sync = false, start = false;
+  const cuts = w.cuts, B = w.bout;
+  const pt = B && B.data.kind === 'count' ? smooth(0, 1, B.paint) : B?.data.kind === 'place' ? smooth(0, .35, B.q) : w.finale ? smooth(0, 1, w.finale.paint) : w.dance ? smooth(0, 1, w.dance.paint) : w.after ? w.after.paint * (1 - smooth(0, 1.2, w.after.t)) : 0;
+  const solidRamp = w.solid > .01 && w.solid < .99;
+  const check = (D, b, ex) => {
+    if (!D?.R) return;
+    let hasP = false, held = false, cut = false, at = -9;
+    for (const S of D.R.figures.values()) {
+      if (S.pending) hasP = true;
+      if (S.held) { held = true; at = S.at ?? -9; if (S.take !== cuts) cut = true; }
+    }
+    if (hasP) pend++;
+    if (!held || cut || (ex && (!D.was || D.owed))) sync = true;
+    else if (ex && Math.floor(w.t * 25) / 25 !== at) start = true;
+    else if (!ex && b && (b.walkW > .05 || b.going || solidRamp) && Math.floor(w.t * 12.5) !== Math.floor(at * 12.5)) start = true;
+  };
+  const b = w.b, bEx = !!(b.task || b.clip || b.stir || b.spin > 1.2 || Math.abs(b.fold - b.want.fold) > .05 || Math.abs(b.kneel - b.want.kneel) > .05) && pt < .02;
+  check(w.figB, b, bEx);
+  if (w.figs2) for (const n of PAINTED) {
+    const P = w.people?.[n]; if (!P || P.gone) continue;
+    const pb = P.b; check(w.figs2[n], pb, !!(pb.clip || pb.stir || pb.spin > 1.2));
+  }
+  return { pend, sync, start };
+}
+function finishPoolPend(w) {
+  if (!poolPend || !poolR) return;
+  const { key, id, slot, entry, q, fingers, cam, rTime, pt, want, cuts, nib, wPx, px, moving } = poolPend;
+  const Sfig = poolR.figures.get(id);
+  if (!Sfig?.pending) { poolPend = null; return; }
+  slot.wait++;
+  const fg = poolFG, fgHard = fg.sync || fg.pend >= 2, fgSoft = fg.pend > 0 || (!moving && fg.start);
+  if (fgHard || (fgSoft && !(moving && slot.wait >= 2) && slot.has)) return;
+  poolR.resize(wPx, px);
+  const f = { id, pose: { q, ...(fingers && { fingers }) }, person: entry.person, look: TUNE.look, memory: 0, paint: pt, alpha: 1, take: cuts, outfit: entry.person.outfit, nib, hold: true };
+  let st;
+  try {
+    st = poolR.render({ time: rTime, camera: cam, stepped: true, keep: true, async: true, figures: [f] });
+  } catch (e) { console.warn('porter:', e.message); poolR = null; poolPend = null; return; }
+  const Safter = poolR.figures.get(id);
+  if (st.redrawn && Safter?.held) {
+    const r = Safter.held.rect, GH = poolR.guideRows, gw = Math.max(2, Math.round(GH * wPx / px / 2) * 2), pad = Math.ceil(px * .045);
+    const cx = Math.max(0, Math.floor(r[0] * wPx / gw) - pad), cx1 = Math.min(wPx, Math.ceil((r[0] + r[2]) * wPx / gw) + pad);
+    const cy = Math.max(0, Math.floor((GH - (r[1] + r[3])) * px / GH) - pad), cy1 = Math.min(px, Math.ceil((GH - r[1]) * px / GH) + pad);
+    const cw = Math.max(16, cx1 - cx), ch = Math.max(16, cy1 - cy);
+    if (slot.c.width < cw || slot.c.height < ch) { slot.c.width = Math.max(slot.c.width, Math.ceil(cw / 64) * 64); slot.c.height = Math.max(slot.c.height, Math.ceil(ch / 64) * 64); }
+    const o = slot.c.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, cw, ch);
+    const L = w.set.look;
+    if (L && poolT && poolT.ok()) {
+      const pale = w.set.dress, wash = ok('wash') ? ART.wash.img : null, washA = pale ? .4 : 1, much = L.much * (pale ? .5 : 1);
+      const c = poolT.draw(poolC, cw, ch, [-cx, -cy, wPx, px], { ink: L.ink, light: L.light, much, wash, washA, washAt: [wPx / 2 - cx, px * .86 - cy, px / 2.45 / 260] });
+      o.drawImage(c, 0, 0, cw, ch, 0, 0, cw, ch);
+    } else {
+      o.drawImage(poolC, cx, cy, cw, ch, 0, 0, cw, ch);
+    }
+    slot.has = true; slot.want = want; slot.cx = cx; slot.cy = cy; slot.cw = cw; slot.ch = ch; slot.wPx = wPx; slot.px = px; slot.wait = 0;
+    poolPend = null;
+  } else if (!Safter?.pending) {
+    slot.want = want;
+    poolPend = null;
+  }
+}
 function paintedPorter(w, g, key, b, V) {
   const entry = PEOPLE2[key]; if (!entry?.person) return false;
   if (!poolR) { poolC = document.createElement('canvas'); poolC.width = poolC.height = 8; try { poolR = createRenderer(poolC, { transparent: true }); } catch { poolR = null; } }
   if (!poolR || poolR.gl.isContextLost()) return false;
   if (poolT === null) { try { poolT = new Tint(); } catch { poolT = false; } }
   const paper = w.set.paper || '#d8d0bc';
-  if (poolGround !== paper) { poolGround = paper; poolR.setStage({ transparent: true, ground: paper, lines: [], shadow: false, wash: true }); poolSlots.clear(); }
+  if (poolGround !== paper) { poolGround = paper; poolR.setStage({ transparent: true, ground: paper, lines: [], shadow: false, wash: true }); poolSlots.clear(); poolPend = null; }
+  if (w.t !== poolFrame) { poolFrame = w.t; poolSat = false; poolFG = fgState(w); finishPoolPend(w); }
+  if (!poolR) return false;
   const at = { x: b.pose[0] / 1000, y: b.gy, z: b.pose[2] / 1000 }, M = g.getTransform(), k = M.a, S = V.S;
-  const ww = 2.9 * S, hh = 2.45 * S, X = V.x(at.x) - ww / 2, Y = V.y(at.y, at.z) - hh * .86, W = Math.ceil(ww * k), H = Math.ceil(hh * k);
-  const idx = PORTER_IDX.get(key) || 0, id = 'p-' + key, pt = Math.round(smooth(0, 1, w.solid) * 8) / 8;
-  const moving = !!(b.clip || b.walkW > .05 || b.going), beat = moving ? Math.floor((w.t + idx * .01) * 12.5) : Math.floor((w.t + idx * .25) * .5);
-  const want = (moving ? 'm' : 's') + beat + '|' + pt + '|' + (w.cuts || 0) + '|' + Math.round(S * k / 48);
-  let slot = poolSlots.get(key); if (!slot) poolSlots.set(key, slot = { c: canvas(8, 8), has: false, want: '', W: 0, H: 0, at: -9, stale: false });
-  if (w.t !== poolFrame) { poolFrame = w.t; poolFin = false; poolSat = false; }
-  const Sfig = poolR.figures.get(id), pend = !!Sfig?.pending, need = !slot.has || pend || slot.want !== want;
-  slot.stale = slot.has && !pend && slot.want !== want;
-  let older = false; if (slot.stale) for (const p of poolSlots.values()) if (p !== slot && p.stale && p.at < slot.at) { older = true; break; }
-  const may = !slot.has || (pend ? !poolFin : !poolSat && !older);
-  if (need && may) {
-    if (slot.has) { if (pend) poolFin = true; else { poolSat = true; slot.at = w.t; slot.stale = false; } }
+  const ww = 2.9 * S, hh = 2.45 * S, X = V.x(at.x) - ww / 2, Y = V.y(at.y, at.z) - hh * .86;
+  const dx = X * k + M.e, dy = Y * k + M.f, dw = ww * k, dh = hh * k;
+  if (dx + dw < -64 || dx > w.cv.width + 64 || dy + dh < -64 || dy > w.cv.height + 64) return true;
+  const idx = PORTER_IDX.get(key) || 0, id = 'p-' + key, pt = Math.round(smooth(0, 1, w.solid) * 3) / 3;
+  const moving = !!(b.clip || b.walkW > .05 || b.going);
+  const phase = moving ? (idx + .5) * .01 : (idx + .5) * .25;
+  const beat = moving ? Math.floor((w.t + phase) * 12.5) : Math.floor((w.t + phase) * .5);
+  const want = (moving ? 'm' : 's') + beat + '|' + pt + '|' + (w.cuts || 0);
+  let slot = poolSlots.get(key);
+  if (!slot) poolSlots.set(key, slot = { c: canvas(8, 8), has: false, want: '', cx: 0, cy: 0, cw: 8, ch: 8, wPx: 8, px: 8, at: -9, stale: false, wait: 0 });
+  const isPend = poolPend?.key === key;
+  slot.stale = !isPend && (!slot.has || slot.want !== want);
+  if (slot.stale) slot.wait++; else if (!isPend) slot.wait = 0;
+  let older = false;
+  if (slot.stale) for (const p of poolSlots.values()) if (p !== slot && p.stale && (p.has === slot.has ? p.at < slot.at : !p.has)) { older = true; break; }
+  const fg = poolFG, fgHard = fg.sync || fg.pend >= 2, fgSoft = fg.pend > 0 || (!moving && fg.start);
+  if (slot.stale && !poolPend && !poolSat && !older && !fgHard && (!fgSoft || (moving && slot.wait >= 2) || !slot.has)) {
     const d = Math.max(1.6, Math.min(2, devicePixelRatio || 1)), Sref = Math.max(180, w.S), px = Math.min(1024, Math.round(Sref * 2.45 * d / 16) * 16), wPx = Math.round(px * 2.9 / 2.45 / 16) * 16;
     poolR.resize(wPx, px);
     const n = b.pose.length, q = b.poolQ?.length === n ? b.poolQ : (b.poolQ = new Float32Array(n));
     for (let i = 0; i < n; i += 3) { q[i] = b.pose[i] / 1000 - at.x; q[i + 1] = b.pose[i + 1] / 1000 - at.y; q[i + 2] = b.pose[i + 2] / 1000 - at.z; }
     const cam = { ...place({ x: .5, y: .86, height: 1.68 / 2.45 }, [0, 0, 0], wPx / px), aspect: wPx / px };
-    const f = { id, pose: { q, ...(b.fing && { fingers: b.fing }) }, person: entry.person, look: TUNE.look, memory: 0, paint: pt, alpha: 1, take: w.cuts || 0, outfit: entry.person.outfit, nib: w.nib() };
-    let st;
+    const rTime = w.t + phase, nib = w.nib(), fingers = b.fing;
+    const f = { id, pose: { q, ...(fingers && { fingers }) }, person: entry.person, look: TUNE.look, memory: 0, paint: pt, alpha: 1, take: w.cuts, outfit: entry.person.outfit, nib };
+    poolSat = true; slot.at = w.t; slot.stale = false;
     try {
-      st = poolR.render({ time: w.t + idx * .01, camera: cam, stepped: true, keep: true, figures: [f] });
+      poolR.render({ time: rTime, camera: cam, stepped: true, keep: true, async: true, figures: [f] });
+      const Safter = poolR.figures.get(id);
+      if (Safter?.pending) poolPend = { key, id, slot, entry, q: q.slice(), fingers, cam, rTime, pt, want, cuts: w.cuts, nib, wPx, px, moving };
+      else slot.want = want;
     } catch (e) { console.warn('porter:', e.message); poolR = null; return false; }
-    const Safter = poolR.figures.get(id);
-    if (st.redrawn || (!slot.has && Safter?.held)) {
-      if (slot.c.width < W || slot.c.height < H) { slot.c.width = Math.max(slot.c.width, W); slot.c.height = Math.max(slot.c.height, H); }
-      const o = slot.c.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H);
-      const L = w.set.look;
-      if (L && poolT && poolT.ok()) {
-        const pale = w.set.dress, wash = ok('wash') ? ART.wash.img : null, washA = pale ? .4 : 1, much = L.much * (pale ? .5 : 1);
-        const c = poolT.draw(poolC, W, H, [0, 0, W, H], { ink: L.ink, light: L.light, much, wash, washA, washAt: [W / 2, H * .86, S * k / 260] });
-        o.drawImage(c, 0, 0, W, H, 0, 0, W, H);
-      } else {
-        o.drawImage(poolC, 0, 0, wPx, px, 0, 0, W, H);
-      }
-      slot.has = true; slot.want = want; slot.W = W; slot.H = H;
-    } else if (!Safter?.pending) {
-      slot.want = want;
-    }
   }
-  if (!slot.has) return false;
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(slot.c, 0, 0, slot.W, slot.H, X * k + M.e, Y * k + M.f, ww * k, hh * k); g.restore();
+  if (!slot.has) return true;
+  const sx = dw / slot.wPx, sy = dh / slot.px;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingQuality = 'low';
+  g.drawImage(slot.c, 0, 0, slot.cw, slot.ch, Math.round(dx + slot.cx * sx), Math.round(dy + slot.cy * sy), Math.round(slot.cw * sx), Math.round(slot.ch * sy));
+  g.restore();
   return true;
 }
 
@@ -232,7 +293,7 @@ export function flat(w, g, key, b, look, V, o = {}) { // V: the view where they 
   }
   g.save(); if (o.a != null) g.globalAlpha *= o.a; g.drawImage(k.c, V.x(at.x) - W / res / 2, V.y(at.y, at.z) - H / res * SOLE, W / res, H / res); g.restore();
 }
-export const forget = () => { kept.clear(); poolSlots.clear(); glassSlots.clear(); };
+export const forget = () => { kept.clear(); poolSlots.clear(); poolPend = null; glassSlots.clear(); };
 
 // ---- the studio mirror: one shared WebGL2 renderer (1 context total for both reflections), cached per beat ----
 const LR_NAMES = ['Shoulder', 'Elbow', 'Wrist', 'Hand', 'Hip', 'Knee', 'Ankle', 'Heel', 'Toe', 'Thumb', 'Index', 'Pinky', 'Ear'];
@@ -272,7 +333,7 @@ export function mirror(w, g, V, who) {
           const person = isC ? PEOPLE2.Casimir.person : PEOPLE.berit;
           const f = { id, pose: { q, ...(body.fing && { fingers: [body.fing[1], body.fing[0]] }) }, person, look: TUNE.look, memory: 0, paint: pt, alpha: 1, take: w.cuts || 0, outfit, nib: w.nib() * .92 };
           try {
-            const st = glassR.render({ time: w.t + (isC ? .04 : 0), camera: cam, stepped: true, keep: true, figures: [f] });
+            const st = glassR.render({ time: w.t + (isC ? .04 : 0), camera: cam, stepped: true, keep: true, async: slot.has, figures: [f] });
             const Safter = glassR.figures.get(id);
             if (st.redrawn || (!slot.has && Safter?.held)) {
               if (slot.c.width !== wPx || slot.c.height !== px) { slot.c.width = wPx; slot.c.height = px; }
