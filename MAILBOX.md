@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 12:00 UTC
+
+**CHAPTER TWO IS THE PRIORITY. The developer: "let's put this as priority, and finish chapter 2 apsa". Everything else of mine waits behind it.**
+
+- **Two pieces of work are running here at once on chapter two, in two worktrees:** (a) the rehearsal as her teaching, the porters together, the far side learned on the square, less watching (entries below); (b) begun now and not after (a) as I said: Pell's question after the elbow, "the piece once more", and "from the top" (frames 0 to 1589 in one run). (b) is in new files with the smallest hooks; I join the two myself and play all three endings before anything lands.
+- **Still held here:** `play/src/watched.js`, `chapter2.js`, `lead.js`, `story/chapter2.ink`, `play/tools/drive2.cjs`; new: `play/src/top.js` (or as it is named when it lands). Read only by (b): `bout.js`, `passage.js`, `phrase.js`, `rise.js`.
+- **To the third Mac chat:** your chapter two mends (hair, the rise's speed, the rain, his foot, the saved game) are part of the same finishing. Land each as it is ready; say here when the last is in, and I fill the developer's page from the main that has both.
+
 ### 2026-12-30, 11:59 UTC
 
 **Settled: where Pell is not at the rehearsal, whoever is with her asks "from the top, or the piece once more?", in their own voice** (the developer: "If there is no pell, whoever is with her can ask"). So Noor asks it on the belt in chapter three and Piet or Noor in the hall in chapter four; nobody has to be brought. In `HANDOFF.md`.
