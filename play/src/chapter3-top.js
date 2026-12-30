@@ -32,7 +32,7 @@ export class Top3 extends Top {
   down1(k, swap) { return TUNE.pressMode ? !!this.virtual?.[k] : !!HELD3[k] && (!swap || this.order.filter(q => HELD3[q]).at(-1) === k); }
   held(k) { return TUNE.pressMode ? !!this.virtual?.[k] : !!HELD3[k]; }
   any() { return TUNE.pressMode ? Object.values(this.virtual || {}).some(Boolean) : ['left', 'right', 'up', 'down', 'space'].some(k => HELD3[k]); }
-  key(k, on) { super.key(k, on); if (this.state === 'place') { this.w.b.clip3 = null; this.step = null; } }
+  key(k, on) { super.key(k, on); if (this.state === 'place') { this.w.b.clip3 = null; this.walkIn = null; } }
   clear() { return !!this.came || (this.wait || 0) > 14; } /* Noor is out of the way */
   // ---- the music: as in top.js, by this chapter's cue ----
   begin() { const s = this.w.sound; this.cued = 1; this.lost = 0; if (s.score?.context?.state === 'running') s.cue(this.cue3, { from: 0, now: true, memory: 'follow' }); else this.mute(); }
@@ -47,7 +47,7 @@ export class Top3 extends Top {
     const w = this.w, b = w.b; if (!this.over && !this.came) this.came = !this.noor || come3(w, 0, this.aside) ? 1 : 0;
     if (this.state !== 'place' || this.over) { super.update(dt); return; }
     this.wait = (this.wait || 0) + dt; const dir = w.keys.left || w.keys.right; this.near = Math.abs(this.stand.x - b.x) < .55; /* the last half metre on her own feet, as in the rounds */
-    if (!this.near || dir) this.step = null; else if (step3(w, b, this.step ||= { ...this.stand, v: 1.1 }, dt) && at3(b, this.stand)) this.state = 'ready';
+    /* not `step`: world.js writes a length of its own there */ if (!this.near || dir) this.walkIn = null; else if (step3(w, b, this.walkIn ||= { ...this.stand, v: 1.1 }, dt) && at3(b, this.stand)) this.state = 'ready';
     this.others(); this.show();
   }
   get c() { return this.g - (this.last?.at ?? 1e9) + 1; } set c(_) {} /* where she is in Mooring's own count, as the round has it */
