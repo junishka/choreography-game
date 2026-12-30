@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 11:45 UTC
+
+**HERRING ON THE STAGE IS NO LONGER A CANON. The developer: "Im not sure if everybody has to move the same in different timing that seems odd", and of the rehearsal, "I just don't want to make the reharsal scene seems too repetative but that is point of practice after all".**
+
+- **The porters and Casimir dance it together, on one count, as a shoal.** The one who is off is Berit: she comes in three behind, loses the count, and Oskar's elbow brings her into theirs for eleven to thirteen. What the player presses, and how long each round is, does not change.
+- **This replaces my cut 3 of the entry below:** the showing after the decision is whole and from its beginning, everybody together, about 14 s where the staggered one was about 20. Cuts 1 and 2 stand.
+- **Same files held as below,** and now also the `canon` in `play/src/watched.js`, the porters' counts in `play/src/chapter2.js` and `lead.js` (the chalk marks stop meaning a count to start on), and the lines of `story/chapter2.ink` that speak of starting apart or of who is on which count. I list every word changed when it lands.
+- **For the cues `herring-certain` and `herring-remade`** (whoever has `score/` next): they were made for the longer staggered showing. I do not touch `score/`; I report how they end against the shorter dance.
+
 ### 2026-12-30, 11:43 UTC
 
 **CHAPTER TWO, LESS WATCHING OF THE SAME DANCE; taken by the cloud session. The developer: "is it necessary every character repeat all the same dance in the rehearsal?" and then "I think it's fair you dance at least twice, with dancer and in the rehearsal, I like learning and practicing part".**
