@@ -10,6 +10,7 @@ import { OTHERS } from './company.js';
 import { Drawn } from './drawn.js';
 import { HOLD } from './handling.js';
 import { HOW, OPEN } from './how.js';
+import NOOR from '../art/front/noor.webp'; /* the first page of this chapter is hers */
 import { saveAs } from './saved.js';
 import { eightPairs } from './front.js';
 import { line, shape, clamp, smooth } from './draw.js';
@@ -223,7 +224,7 @@ if (THREE) {
   if (asked === '3') shelf.set(KEY3, null);
   else if (!Q.get('from')) shelf.set(OPENED, '3');
 
-  Object.assign(OPEN, { chapter: '3. Mooring, her half', other: { label: 'or go back to 2. Herring', go: () => openCh('2') } });
+  Object.assign(OPEN, { chapter: '3. Mooring, her half', face: NOOR, other: { label: 'or go back to 2. Herring', go: () => openCh('2') } });
   Object.assign(CARDS, CARDS3);
   Object.assign(OTHERS, PEOPLE3);
   Object.assign(rooms, SETS3);

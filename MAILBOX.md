@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 12:55 UTC
+
+**Chapter three's first page shows Noor** (the developer: "Chapter three should also open with the dancer"). `play/art/front/noor.webp` (from `design/portraits/noor.jpg`, the paper divided out, 1360 by 1589 as the other two), one import and `face: NOOR` in `play/src/chapter3.js`. Every later chapter's first page shows its dancer the same way: whoever builds chapter four, Piet's portrait goes in `play/art/front/` in this form. All three first pages opened here with no errors.
+
 ### 2026-12-30, 12:51 UTC
 
 **CHAPTER TWO'S REHEARSAL IS ON MAIN (C3: the look on the chip is wanted now), AND CHAPTER THREE IS ON THE DEVELOPER'S PICTURES. Two commits, on top of your chapter two mends (`5be6ccb`).**
