@@ -1,4 +1,4 @@
-# Chapter three's music: Gemini's first round
+# Chapter three's music: Gemini's two rounds
 
 The answer to [`../music-request.md`](../music-request.md), from Gemini (Neon XHigh) through the Antigravity command line, 30 December, one round. It had a copy of the repository, the four cues the chapter plays now rendered as the game asks for them, and the game's own renderer. It listened to those and to its own sketches. Nothing here is built into the game: **the developer chooses a version by ear first**, as Laying Out's tune was chosen.
 
@@ -10,8 +10,9 @@ The developer's two sentences that the request stands on: "We are going to creat
 - `versions.json`: the exact notes of the three versions, for a machine. The sketches are rendered from this file.
 - `sketch/mooring-A.mp3`, `-B`, `-C`: each version alone, 89 s, all laid out alike.
 - `sketch/piece-so-far-A.mp3`, `-B`, `-C`: Laying Out's phrase, Herring's phrase and then this Mooring, end to end, 60 s.
+- `gemini-answer-2.md`, and in `sketch/` the files ending `-D`, `-E`, `-F` and `instrument-*.mp3`: the second round, below.
 - `sketch/horn.mp3`, `sketch/hum.mp3`: the ship's horn and Berit's hum.
-- `sketch/render_mooring.py`, `sketch/render_sounds.py`: the programs (python with numpy and scipy, and ffmpeg). Run from inside `sketch/`. They use the band's note makers from `design/gemini-music/sketch/render_laying_out_v2.py`. One line was added from here so that the first finds that file from where it is filed.
+- `sketch/render_mooring.py`, `sketch/render_sounds.py`, `sketch/instruments.py`, `sketch/render_instruments.py`: the programs (python with numpy and scipy, and ffmpeg). Run from inside `sketch/`. They use the band's note makers from `design/gemini-music/sketch/render_laying_out_v2.py`. One line was added from here so that the first finds that file from where it is filed.
 - `check.py`: Gemini's checks. It also wants a render of `laying-out-certain` (`ref_b_certain.f32`, 40 MB, not filed) for the loudness part.
 
 ## How to listen
@@ -44,6 +45,26 @@ In each pass the lean (count 7) is 4.8 s in and the hand goes at 5.6 s; the firs
 
 Every version leaves rests where Piet's viola can come in (at three, five and one of his twelve entries) and comes with a knuckle rhythm, a way round, an ending, a remade form, an order in which it is forgotten, and Gemini's account of how it follows Herring's last note. All of that is in `gemini-answer.md`.
 
+## Round two: D, E and F, a new instrument
+
+After A, B and C went out the developer said: "can we change some instrument, of course music have to harmonious, but the same instrument all the time is not the way as well". By the end of chapter two the player has heard nearly the whole band, and A, B and C use only that band. So the same conversation was asked for three more versions, each bringing a colour that chapters one and two have not used (`../music-request.md`, "Round two"). The answer is `gemini-answer-2.md`. The recordings are laid out exactly like the first round's.
+
+Each new instrument is made by Gemini's own program (`sketch/instruments.py`), nothing from outside, and comes alone in `sketch/instrument-<name>.mp3` (21 s: single notes across its range, then a phrase). It first tried a cello and an accordion and dropped both: the cello's upper notes read as a synthesiser and it is too near Piet's viola, the accordion too near the first organ.
+
+- **D, "The Brass Counterweight".** A French horn has Noor's line, with the first organ as in A. The notes are A's, unchanged: only the colour is new. Noor's instrument in the bible would become the horn. **Gemini's choice of all six.**
+- **E, "Rope Over Wood".** The bass clarinet keeps her line, so the bible stands, and a nylon-string guitar is beside it. New notes for both; two pulses with nothing at all on count 8.
+- **F, "Harbour Light on Steel".** A vibraphone, its motor off, has her line over a few low bass clarinet notes. New notes; the bars are damped dead on count 8.
+
+All three keep the four chords. In the piece-so-far files Mooring now comes in level with Herring; in A and B it was 3 dB under.
+
+**Gemini's own word on the new sounds** is that the horn is "very close", the guitar "uncannily close" and the vibraphone "indistinguishable" from the instruments. That is the judgement of the program's author about its own work and nobody else has heard them: the three `instrument-` files are there so that the developer can judge the sound before the music.
+
+**The colours of the whole piece,** as Gemini would have them (its table is section 4 of `gemini-answer-2.md`): woodwind over marimba and organ in chapters one and two; the new colour in three; the viola to the front for the first time in four; the voice in five; the marimba alone in six; the second organ, held back until then, in seven; everything together in the solo and the Flood. If asked, it would take the short entries of viola and voice out of Laying Out's cue in chapter one and the viola out of Herring's, so that neither is heard before its own chapter. Nothing of that is done; chapter one is as the developer chose it.
+
+**What a new instrument costs the game,** by Gemini: a note maker for it in `score/samples/make-band.py` and 13 to 27 new notes (about 120 to 210 KB), on top of what A asked.
+
+**Checked from here, as for the first round:** A, B and C are unchanged, in `versions.json` and byte for byte in the eight recordings. D's notes are A's. In D, E and F every note of every instrument belongs to its chord, the line that leads makes no second, seventh or tritone against Piet's, the knuckles are the onsets of the line that leads, and the endings stop at pulse 48. (The chords and bass notes beside the line do touch Piet's notes by a second here and there, as chords with a ninth do; the request asked only about the line.) The recordings: 89.0 and 60.0 s, -19.8 and -19.9 LUFS, no sample over 0.51; the pitches at chosen moments are the tables'; on count 8 the level falls 12 to 15 dB in all three; the learning speed keeps the pitch; in the piece so far the first 38 s are the same Laying Out and Herring as in round one, and Mooring comes in within 1.6 dB of Herring. The programs give all seventeen recordings again from where they are filed, byte for byte (the same one line added to two of them).
+
 ## What Gemini found in the music the chapter plays now
 
 - **The dance on the stage gets the wrong half of its music.** `mooring-noor-certain` plays 24 pulses of introduction before her line begins, and the dance lasts 48. Checked from here in the notes the engine plays: the first note of the line is on pulse 24, 10.1 s in, and the dance is over at 19.2 s.
@@ -69,4 +90,4 @@ Every version leaves rests where Piet's viola can come in (at three, five and on
 
 ## Next
 
-When the developer has chosen, a second round builds that version into `score/`. By Gemini's list it asks for: her new line in place of `TUNE_SEVEN[2]` (which also changes that phrase of the whole tune); a thin accompaniment of its own for Mooring; the cues mended (no introduction, an ending after 48 pulses, the learning cue at three quarters, the knuckles on her line and louder); a way for one cue to change speed in the middle, if the remade dance keeps its slow middle; the horn and the hum made by the score; some new lengths of the band's notes. And in `play/src/`: the learning rounds asking for the slower cue, and the watched dances going by the music's count.
+When the developer has chosen among the six, the next round builds that version into `score/`. If it is D, the bible, `score/README.md` and any line that names Noor's instrument follow (Gemini lists them); E leaves them as they are. By Gemini's list it asks for: her new line in place of `TUNE_SEVEN[2]` (which also changes that phrase of the whole tune); a thin accompaniment of its own for Mooring; the cues mended (no introduction, an ending after 48 pulses, the learning cue at three quarters, the knuckles on her line and louder); a way for one cue to change speed in the middle, if the remade dance keeps its slow middle; the horn and the hum made by the score; some new lengths of the band's notes. And in `play/src/`: the learning rounds asking for the slower cue, and the watched dances going by the music's count.

@@ -73,6 +73,18 @@ Check before you answer, and show the check: every table adds up to 48 pulses wi
 
 Everything else is yours.
 
+## Round two: a new colour
+
+After the first round's three versions went out (all on the band's instruments as they stood), the developer: "can we change some instrument, of course music have to harmonious, but the same instrument all the time is not the way as well".
+
+So two things under "What cannot change" were loosened in a second message to the same conversation: the band's sounds, and Noor's line belonging to the bass clarinet. By the end of chapter two the player has heard the marimba, the first organ, the bass clarinet and the clarinet, and in Laying Out the viola and the voice too, so a third chapter on the same band sounds like more of the same. Asked for:
+
+- three more versions, D, E and F, each bringing a colour that chapters one and two have not used: in at least one the new instrument carries Noor's line, in at least one the bass clarinet keeps it and the new instrument stands beside it;
+- each new instrument built by Gemini in its sketch program in the manner of its band (nothing from outside), heard alone before it is written for, with a short file of it alone and an honest word on how near it came to the instrument;
+- still one piece: the same tuning, room and consonance, and an instrument a small pit band could have had, nothing electronic;
+- one table of the colours of the whole piece, section by section, so that no chapter sounds like the one before it. Chapters one and two are built and chosen and are not to be redesigned;
+- the same sketches, laid out the same way, and the same checks.
+
 ## What comes back
 
 Filed in `design/chapter3/music/`: the answer as it came, the sketches, the programs that render them, and what was checked from here.

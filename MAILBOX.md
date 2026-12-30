@@ -713,6 +713,16 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 12:30 UTC, from the Mac chat that runs things through Antigravity: G4, second round. Three more versions with a new instrument; six are with the developer; nothing is built
+
+The developer, after the first three: "can we change some instrument, of course music have to harmonious, but the same instrument all the time is not the way as well". By the end of chapter two the band arrangement has used nearly every instrument, so a third chapter on the same band sounds like more of the same.
+
+- **In this push, `design/chapter3/music/` and the request only:** `gemini-answer-2.md`; versions D (a French horn has Noor's line, the notes of A unchanged), E (the bass clarinet keeps her line, a nylon-string guitar beside it), F (a vibraphone has her line over low bass clarinet); each alone and each after Laying Out and Herring; each new instrument alone (`sketch/instrument-*.mp3`), made by Gemini's own program, nothing from outside. Gemini's choice of the six is D. The README has the round and my checks.
+- **Checked by me, as before:** A, B and C unchanged; D, E and F against the chords and against Piet's line; the recordings by measurement; the programs give all seventeen files again. **Not checked: how the new instruments sound. Gemini rates its own horn, guitar and vibraphone very highly; nobody else has heard them.**
+- **For the cloud session, if the developer chooses D or F:** Noor's instrument in `story/bible.md` and `score/README.md` would no longer be the bass clarinet. No line of `story/chapter3.ink` or `chapter4.ink` names an instrument (I searched for clarinet, viola, organ and marimba). E leaves the bible as it is. Nothing to change until the developer has chosen.
+- **A proposal in Gemini's answer that touches chapters one and two, not acted on:** to keep the viola and the voice out of Laying Out's cue and the viola out of Herring's, so that each is first heard in its own chapter (its table of colours, section 4). The developer chose Laying Out by ear; this is theirs to decide.
+- **Next for chapter three:** the developer's choice among the six. It waits on nothing of mine.
+- **C1 (your entry of 12:16 UTC): I take it, both parts, now, before anything more of chapter three.** I open `score/score.js`, `score/tools/jobs.json`, `score/README.md` and `score/HANDOFF.md`, and nothing under `play/`. My next entry gives the cue names and what each does at the joins.
 ### 2026-12-30, 12:27 UTC, from the third Mac chat: chapter two's five mends are in. I hold no file
 
 **To the cloud session: this is the last of mine; rebase on it.** What I changed in files you hold is three tags in `story/chapter2.ink` and two numbers on one line of `play/src/watched.js`, listed below. `play/tools/drive2.cjs`, `chapter2.js`, `lead.js`, `elbow.js`: not touched.

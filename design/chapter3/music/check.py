@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
 """
-Verification script for Chapter 3 (Mooring, Noor's half).
+Verification script for Chapter 3 (Mooring, Noor's half — Rounds One & Two).
 
 Checks:
-  1. Every version in versions.json has 48 chords, valid note spans in [0, 48],
-     no gaps or overlaps when notes and rests are tallied (sums to 48.0),
-     matching knuckle onsets, and clean stage endings.
+  1. Every version (A, B, C, D, E, F) in versions.json has 48 chords, valid note
+     spans in [0, 48], no gaps or overlaps when notes and rests are tallied
+     (sums to 48.0), matching knuckle onsets for Noor's lead instrument, and
+     clean stage endings.
   2. Every note of every instrument belongs to the chord named beside it.
-  3. Noor's bass clarinet line against Piet's viola line (TUNE_SEVEN[3]) makes
-     no seconds (1, 2), sevenths (10, 11), or tritones (6) mod 12 wherever both
-     sound together (checked at 0.5-pulse resolution across all 48 pulses).
-  4. If answer.md is present, parses its pulse-by-pulse tables and confirms
-     every table sums to 48.0 pulses with no gaps and matches versions.json.
-  5. No rendered sketch in sketch/ clips (peak < 1.0, 0 samples >= 1.0).
-  6. Every musical sketch (mooring-*.mp3, piece-so-far-*.mp3) is within 2.0 dB
-     integrated loudness (EBU R128 LUFS) of ref_b_certain.f32 / ref_laying-out-certain.mp3.
+  3. Noor's lead line against Piet's viola line (TUNE_SEVEN[3]) makes no seconds
+     (1, 2), sevenths (10, 11), or tritones (6) mod 12 wherever both sound
+     together (checked at 0.5-pulse resolution across all 48 pulses).
+  4. Parses pulse-by-pulse tables from out/answer.md (A, B, C) and
+     out/answer-2.md (D, E, F) and confirms every table sums to 48.0 pulses
+     with no gaps and matches versions.json note-for-note.
+  5. No rendered file in sketch/ clips (peak < 1.0, 0 samples >= 1.0).
+  6. Every musical sketch (mooring-A..F.mp3, piece-so-far-A..F.mp3) is within
+     2.0 dB integrated loudness (EBU R128 LUFS) of ref_b_certain.f32 /
+     ref_laying-out-certain.mp3, and reports per-section RMS of piece-so-far-*.mp3.
 
 Run from out/ or anywhere:
     python3 out/check.py
@@ -31,10 +34,13 @@ import numpy as np
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 VERSIONS_PATH = os.path.join(OUT_DIR, "versions.json")
-ANSWER_PATH = os.path.join(OUT_DIR, "answer.md")
+ANSWER1_PATH = os.path.join(OUT_DIR, "answer.md")
+ANSWER2_PATH = os.path.join(OUT_DIR, "answer-2.md")
 SKETCH_DIR = os.path.join(OUT_DIR, "sketch")
 REF_F32 = os.path.join(OUT_DIR, "ref_b_certain.f32")
 REF_MP3 = os.path.join(OUT_DIR, "ref_laying-out-certain.mp3")
+
+ALL_VERSIONS = ["A", "B", "C", "D", "E", "F"]
 
 PC = {
     "C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3,
@@ -58,7 +64,6 @@ def note_to_midi(note_str):
 
 def measure_audio(path, raw_f32=False):
     fmt = ["-f", "f32le", "-ar", "44100", "-ac", "2"] if raw_f32 else []
-    # Integrated loudness via ebur128
     p1 = subprocess.run(
         ["ffmpeg", "-nostats", "-hide_banner", *fmt, "-i", path, "-af", "ebur128", "-f", "null", "-"],
         capture_output=True,
@@ -67,7 +72,6 @@ def measure_audio(path, raw_f32=False):
     )
     lufs = float(re.findall(r"I:\s+(-?[\d.]+)\s+LUFS", p1.stderr)[-1])
 
-    # Peak & clip count via decoded float32 PCM
     if raw_f32:
         x = np.fromfile(path, dtype="<f4").reshape(-1, 2)
     else:
@@ -81,7 +85,7 @@ def measure_audio(path, raw_f32=False):
     peak = float(np.max(np.abs(x)))
     clipped = int(np.sum(np.abs(x) >= 1.0))
     dur = len(x) / 44100.0
-    return lufs, peak, clipped, dur
+    return lufs, peak, clipped, dur, x
 
 
 def build_monophonic_timeline(events):
@@ -123,16 +127,17 @@ def build_chordal_timeline(events):
     return rows, overlaps
 
 
-def check_answer_tables(data):
-    """Parse pulse-by-pulse tables from answer.md (marked with HTML comment markers) and verify exact match."""
-    if not os.path.exists(ANSWER_PATH):
-        return ["SKIP: out/answer.md not yet written"], True
+def check_markdown_tables(path, label, ver_ids, data):
+    """Parse pulse-by-pulse tables from a markdown file (marked with HTML comments) and verify exact match."""
+    if not os.path.exists(path):
+        return [f"SKIP: {label} not yet written"], True
 
-    text = open(ANSWER_PATH, "r", encoding="utf-8").read()
-    pattern = re.compile(r"<!--\s*TABLE:([ABC]):([a-z_]+)\s*-->\s*\n(.*?)(?=\n<!--|\n###|\n##|\Z)", re.S)
+    text = open(path, "r", encoding="utf-8").read()
+    id_class = "".join(ver_ids)
+    pattern = re.compile(rf"<!--\s*TABLE:([{id_class}]):([a-z_]+)\s*-->\s*\n(.*?)(?=\n<!--|\n###|\n##|\Z)", re.S)
     matches = pattern.findall(text)
     if not matches:
-        return ["FAIL: No marked tables found in out/answer.md"], False
+        return [f"FAIL: No marked tables found in {label}"], False
 
     msgs = []
     ok = True
@@ -147,7 +152,6 @@ def check_answer_tables(data):
             cols = [c.strip().strip("`") for c in line.strip("|").split("|")]
             if len(cols) < 4 or cols[0] in ("Start", "Pulse"):
                 continue
-            # Expected columns: Pulse | Length | Count | Note(s) | Chord | ...
             try:
                 sp = float(cols[0])
                 lp = float(cols[1])
@@ -156,7 +160,6 @@ def check_answer_tables(data):
             note_cell = cols[3].replace("♯", "#")
             rows.append((sp, lp, note_cell))
 
-        # Check contiguity and sum == 48.0
         cur = 0.0
         total = 0.0
         gap_err = []
@@ -167,16 +170,14 @@ def check_answer_tables(data):
             cur = sp + lp
         if abs(total - 48.0) > 1e-6 or abs(cur - 48.0) > 1e-6 or gap_err:
             ok = False
-            msgs.append(f"FAIL answer.md table {ver_id}/{inst_name}: sum={total:.2f}, end={cur:.2f}, gaps={gap_err}")
+            msgs.append(f"FAIL {label} table {ver_id}/{inst_name}: sum={total:.2f}, end={cur:.2f}, gaps={gap_err}")
             continue
 
-        # Cross-check played notes against versions.json
         ver_inst = data["versions"][ver_id]["instruments"][inst_name]
         parsed_events = []
         for sp, lp, nc in rows:
             if nc.lower() == "rest" or nc == "—":
                 continue
-            # Extract note names like A3, F#4, G2 (ignoring chord labels in parens)
             clean = re.sub(r"\([^)]*\)", "", nc)
             notes = re.findall(r"[A-G]#?[0-9]", clean)
             for n in notes:
@@ -185,19 +186,19 @@ def check_answer_tables(data):
         if parsed_events != json_events:
             ok = False
             msgs.append(
-                f"FAIL answer.md table {ver_id}/{inst_name} disagrees with versions.json "
+                f"FAIL {label} table {ver_id}/{inst_name} disagrees with versions.json "
                 f"(table has {len(parsed_events)} notes, json has {len(json_events)})"
             )
         else:
             msgs.append(
-                f"PASS answer.md table {ver_id}/{inst_name}: {len(rows)} rows, sum=48.0, 0 gaps, exact match to versions.json ({len(parsed_events)} notes)"
+                f"PASS {label} table {ver_id}/{inst_name}: {len(rows)} rows, sum=48.0, 0 gaps, exact match to versions.json ({len(parsed_events)} notes)"
             )
 
-    expected = {(v, inst) for v in ["A", "B", "C"] for inst in data["versions"][v]["instruments"]}
+    expected = {(v, inst) for v in ver_ids for inst in data["versions"][v]["instruments"]}
     missing = expected - seen
     if missing:
         ok = False
-        msgs.append(f"FAIL answer.md missing tables for: {sorted(missing)}")
+        msgs.append(f"FAIL {label} missing tables for: {sorted(missing)}")
     return msgs, ok
 
 
@@ -210,21 +211,22 @@ def main():
     all_ok = True
 
     print("=== 1. TIMING & 48-PULSE COVERAGE (versions.json) ===")
-    for ver_id in ["A", "B", "C"]:
+    for ver_id in ALL_VERSIONS:
         vd = data["versions"][ver_id]
+        lead_inst = vd.get("lead", "bass_clarinet")
         chords = vd["chords"]
         if len(chords) != 48:
             all_ok = False
             print(f"FAIL Version {ver_id}: chords length is {len(chords)}, expected 48")
         else:
-            print(f"PASS Version {ver_id} ({vd['title']}): 48 pulse chords defined")
+            print(f"PASS Version {ver_id} ({vd['title']}, lead={lead_inst}): 48 pulse chords defined")
 
-        bc_onsets = [ev[0] for ev in vd["instruments"]["bass_clarinet"]]
-        if vd["knuckles"] != bc_onsets:
+        lead_onsets = [ev[0] for ev in vd["instruments"][lead_inst]]
+        if vd["knuckles"] != lead_onsets:
             all_ok = False
-            print(f"FAIL Version {ver_id}: knuckles != bass_clarinet onsets")
+            print(f"FAIL Version {ver_id}: knuckles != {lead_inst} onsets")
         else:
-            print(f"PASS Version {ver_id}: knuckles matches bass_clarinet onsets exactly ({len(bc_onsets)} knocks)")
+            print(f"PASS Version {ver_id}: knuckles matches {lead_inst} onsets exactly ({len(lead_onsets)} knocks)")
 
         for inst, evs in vd["instruments"].items():
             if inst == "organ":
@@ -240,7 +242,6 @@ def main():
                 rest_pulses = sum(r[1] for r in rows if r[2] == "rest" or r[2] == ["rest"])
                 print(f"PASS Version {ver_id}/{inst}: sums to 48.0 pulses, 0 gaps, 0 overlaps ({len(evs)} note events, {rest_pulses:.1f} pulses rest)")
 
-        # Check stage_ending coverage too
         se = vd["stage_ending"]
         cut = se["replace_from_pulse"]
         for inst, evs in vd["instruments"].items():
@@ -254,12 +255,11 @@ def main():
                 print(f"PASS Version {ver_id}/{inst} stage_ending: sums to 48.0 pulses, 0 gaps, 0 overlaps")
 
     print("\n=== 2. NOTES AGAINST CHORDS ===")
-    for ver_id in ["A", "B", "C"]:
+    for ver_id in ALL_VERSIONS:
         vd = data["versions"][ver_id]
         chords = vd["chords"]
         bad = []
         total_notes = 0
-        # Check main loop and stage ending
         for mode, inst_map in [
             ("loop", vd["instruments"]),
             ("stage_ending", vd["stage_ending"]["instruments"]),
@@ -268,7 +268,6 @@ def main():
                 for sp, lp, note in evs:
                     total_notes += 1
                     pc = note_pc_name(note)
-                    # Check every 0.5-pulse step covered by this note
                     steps = int(round(lp * 2))
                     for s in range(steps):
                         p_idx = int(sp + s * 0.5)
@@ -281,42 +280,40 @@ def main():
         else:
             print(f"PASS Version {ver_id}: {total_notes}/{total_notes} notes belong to the named chord on every sounding pulse")
 
-    print("\n=== 3. NOOR'S BASS CLARINET AGAINST PIET'S VIOLA (TUNE_SEVEN[3]) ===")
-    # Map Piet's active note at every 0.5-pulse step 0..95
+    print("\n=== 3. NOOR'S LEAD LINE AGAINST PIET'S VIOLA (TUNE_SEVEN[3]) ===")
     piet_grid = [None] * 96
     for sp, lp, note in piet_events:
         for s in range(int(round(sp * 2)), int(round((sp + lp) * 2))):
             piet_grid[s] = note
 
-    for ver_id in ["A", "B", "C"]:
+    for ver_id in ALL_VERSIONS:
         vd = data["versions"][ver_id]
-        # Check both loop and stage_ending bass clarinet
+        lead_inst = vd.get("lead", "bass_clarinet")
+        se = vd["stage_ending"]
         for mode, evs in [
-            ("loop", vd["instruments"]["bass_clarinet"]),
-            ("stage_ending", [e for e in vd["instruments"]["bass_clarinet"] if e[0] < vd["stage_ending"]["replace_from_pulse"]] + vd["stage_ending"]["instruments"]["bass_clarinet"]),
+            ("loop", vd["instruments"][lead_inst]),
+            ("stage_ending", [e for e in vd["instruments"][lead_inst] if e[0] < se["replace_from_pulse"]] + se["instruments"][lead_inst]),
         ]:
-            bc_grid = [None] * 96
+            lead_grid = [None] * 96
             for sp, lp, note in evs:
                 for s in range(int(round(sp * 2)), int(round((sp + lp) * 2))):
-                    bc_grid[s] = note
+                    lead_grid[s] = note
             clashes = []
             intervals = Counter()
             for s in range(96):
-                if bc_grid[s] is not None and piet_grid[s] is not None:
-                    ic = abs(note_to_midi(bc_grid[s]) - note_to_midi(piet_grid[s])) % 12
+                if lead_grid[s] is not None and piet_grid[s] is not None:
+                    ic = abs(note_to_midi(lead_grid[s]) - note_to_midi(piet_grid[s])) % 12
                     intervals[IC_NAME[ic]] += 1
                     if ic in FORBIDDEN_IC:
-                        clashes.append((s / 2.0, bc_grid[s], piet_grid[s], FORBIDDEN_IC[ic]))
-            # Also count how many of Piet's 12 entries land where Noor is resting or newly entering together
-            piet_in_gap = sum(1 for sp, _, _ in piet_events if bc_grid[int(sp * 2)] is None)
+                        clashes.append((s / 2.0, lead_grid[s], piet_grid[s], FORBIDDEN_IC[ic]))
+            piet_in_gap = sum(1 for sp, _, _ in piet_events if lead_grid[int(sp * 2)] is None)
             if clashes:
                 all_ok = False
-                print(f"FAIL Version {ver_id} ({mode}): {len(clashes)} forbidden intervals: {clashes[:10]}")
+                print(f"FAIL Version {ver_id} [{lead_inst}] ({mode}): {len(clashes)} forbidden intervals: {clashes[:10]}")
             else:
                 dist = ", ".join(f"{k}:{v}" for k, v in sorted(intervals.items()))
-                print(f"PASS Version {ver_id} ({mode}): 0 seconds, 0 sevenths, 0 tritones | intervals(half-pulses): {dist} | Piet entries in Noor's rests: {piet_in_gap}/12")
+                print(f"PASS Version {ver_id} [{lead_inst}] ({mode}): 0 seconds, 0 sevenths, 0 tritones | intervals(half-pulses): {dist} | Piet entries in Noor's rests: {piet_in_gap}/12")
 
-    # Also check Version C's chord fit against Piet's existing viola line
     vd_c = data["versions"]["C"]
     piet_c_bad = []
     for sp, lp, note in piet_events:
@@ -330,26 +327,28 @@ def main():
     else:
         print("PASS Version C harmony vs Piet's existing viola: all 12/12 viola notes belong to Version C's chords")
 
-    print("\n=== 4. ANSWER.MD TABLE CROSS-CHECK ===")
-    t_msgs, t_ok = check_answer_tables(data)
-    if not t_ok:
-        all_ok = False
-    for m in t_msgs:
-        print(m)
+    print("\n=== 4. MARKDOWN TABLE CROSS-CHECK (answer.md & answer-2.md) ===")
+    for path, label, vids in [
+        (ANSWER1_PATH, "answer.md", ["A", "B", "C"]),
+        (ANSWER2_PATH, "answer-2.md", ["D", "E", "F"]),
+    ]:
+        t_msgs, t_ok = check_markdown_tables(path, label, vids, data)
+        if not t_ok:
+            all_ok = False
+        for m in t_msgs:
+            print(m)
 
     print("\n=== 5. CLIPPING & LOUDNESS AGAINST LAYING-OUT-CERTAIN ===")
-    ref_f32_lufs, ref_f32_pk, ref_f32_clip, ref_f32_dur = measure_audio(REF_F32, raw_f32=True)
-    ref_mp3_lufs, ref_mp3_pk, ref_mp3_clip, ref_mp3_dur = measure_audio(REF_MP3, raw_f32=False)
+    ref_f32_lufs, ref_f32_pk, ref_f32_clip, ref_f32_dur, _ = measure_audio(REF_F32, raw_f32=True)
+    ref_mp3_lufs, ref_mp3_pk, ref_mp3_clip, ref_mp3_dur, _ = measure_audio(REF_MP3, raw_f32=False)
     print(f"REF  ref_b_certain.f32        | dur={ref_f32_dur:5.1f}s | LUFS={ref_f32_lufs:6.2f} | peak={ref_f32_pk:.3f} | clipped={ref_f32_clip}")
     print(f"REF  ref_laying-out-certain.mp3 | dur={ref_mp3_dur:5.1f}s | LUFS={ref_mp3_lufs:6.2f} | peak={ref_mp3_pk:.3f} | clipped={ref_mp3_clip}")
 
-    musical_files = [
-        "mooring-A.mp3", "mooring-B.mp3", "mooring-C.mp3",
-        "piece-so-far-A.mp3", "piece-so-far-B.mp3", "piece-so-far-C.mp3",
-    ]
+    musical_files = [f"mooring-{v}.mp3" for v in ALL_VERSIONS] + [f"piece-so-far-{v}.mp3" for v in ALL_VERSIONS]
+    piece_rms_lines = []
     for fname in musical_files:
         fpath = os.path.join(SKETCH_DIR, fname)
-        lufs, pk, clip, dur = measure_audio(fpath, raw_f32=False)
+        lufs, pk, clip, dur, x = measure_audio(fpath, raw_f32=False)
         diff_f32 = lufs - ref_f32_lufs
         diff_mp3 = lufs - ref_mp3_lufs
         ok_clip = (clip == 0 and pk < 1.0)
@@ -358,21 +357,42 @@ def main():
             all_ok = False
         status = "PASS" if (ok_clip and ok_loud) else "FAIL"
         print(
-            f"{status} {fname:22s} | dur={dur:5.1f}s | LUFS={lufs:6.2f} "
+            f"{status} {fname:24s} | dur={dur:5.1f}s | LUFS={lufs:6.2f} "
             f"(vs f32 {diff_f32:+.2f} dB, vs mp3 {diff_mp3:+.2f} dB) | "
             f"peak={pk:.3f} ({20*np.log10(max(pk,1e-9)):+.2f} dBFS) | clipped={clip}"
         )
+        if fname.startswith("piece-so-far-"):
+            sr = 44100
+            r_lo = 20 * np.log10(np.sqrt(np.mean(x[:int(17.6 * sr)] ** 2)) + 1e-12)
+            r_he = 20 * np.log10(np.sqrt(np.mean(x[int(17.6 * sr):int(38.4 * sr)] ** 2)) + 1e-12)
+            r_mo = 20 * np.log10(np.sqrt(np.mean(x[int(38.4 * sr):int(57.6 * sr)] ** 2)) + 1e-12)
+            piece_rms_lines.append(
+                f"INFO {fname:24s} | LayingOut={r_lo:6.2f} dB | Herring={r_he:6.2f} dB | "
+                f"Mooring={r_mo:6.2f} dB (vs Herring {r_mo - r_he:+.2f} dB)"
+            )
 
-    for fname in ["horn.mp3", "hum.mp3"]:
+    print("\n--- Per-section RMS inside piece-so-far-*.mp3 ---")
+    for line in piece_rms_lines:
+        print(line)
+
+    print("\n--- Solo instrument demos & non-musical sounds ---")
+    extra_files = [
+        ("instrument-french-horn.mp3", "solo instrument demo"),
+        ("instrument-guitar.mp3", "solo instrument demo"),
+        ("instrument-vibraphone.mp3", "solo instrument demo"),
+        ("horn.mp3", "non-musical sound"),
+        ("hum.mp3", "non-musical sound"),
+    ]
+    for fname, tag in extra_files:
         fpath = os.path.join(SKETCH_DIR, fname)
-        lufs, pk, clip, dur = measure_audio(fpath, raw_f32=False)
+        lufs, pk, clip, dur, _ = measure_audio(fpath, raw_f32=False)
         ok_clip = (clip == 0 and pk < 1.0)
         if not ok_clip:
             all_ok = False
         status = "PASS" if ok_clip else "FAIL"
         print(
-            f"{status} {fname:22s} | dur={dur:5.1f}s | LUFS={lufs:6.2f} | "
-            f"peak={pk:.3f} ({20*np.log10(max(pk,1e-9)):+.2f} dBFS) | clipped={clip} (non-musical sound)"
+            f"{status} {fname:26s} | dur={dur:5.1f}s | LUFS={lufs:6.2f} | "
+            f"peak={pk:.3f} ({20*np.log10(max(pk,1e-9)):+.2f} dBFS) | clipped={clip} ({tag})"
         )
 
     print("\n=== SUMMARY ===")

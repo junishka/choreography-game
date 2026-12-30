@@ -27,6 +27,8 @@ from scipy import signal
 sys.dont_write_bytecode = True
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
 OUT_DIR = os.path.abspath(os.path.join(HERE, ".."))
 RUN_DIR = os.path.abspath(os.path.join(OUT_DIR, ".."))
 VERSIONS_PATH = os.path.join(OUT_DIR, "versions.json")
@@ -34,7 +36,9 @@ BAND_SRC = os.path.join(
     RUN_DIR, "repo", "design", "gemini-music", "sketch", "render_laying_out_v2.py"
 )
 if not os.path.exists(BAND_SRC):  # as filed in the repository: design/chapter3/music/sketch
-    BAND_SRC = os.path.abspath(os.path.join(HERE, "..", "..", "..", "gemini-music", "sketch", "render_laying_out_v2.py"))
+    BAND_SRC = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "gemini-music", "sketch", "render_laying_out_v2.py"))
+
+import instruments as NEW_INST  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("band_synth", BAND_SRC)
 K = importlib.util.module_from_spec(spec)
@@ -201,7 +205,7 @@ def render_mooring_pass(
     """Render one pass of a Mooring version strictly from versions.json."""
     insts = get_pass_events(ver_data, ending=ending, max_pulse=max_pulse)
 
-    # 1. Bass clarinet (Noor)
+    # 1. Bass clarinet (Noor lead in A/B/C/E, or quiet low counterweight roots in F)
     bc_events = insts.get("bass_clarinet", [])
     last_bc_start = max((ev[0] for ev in bc_events), default=-1)
     for idx, (sp, lp, note) in enumerate(bc_events):
@@ -209,7 +213,7 @@ def render_mooring_pass(
         dur = lp * pulse_sec
         is_end_note = ending and sp == last_bc_start
         if is_end_note:
-            dur = max(dur, 2.2 * pulse_sec)
+            dur = max(dur, (6.4 if ver_id == "F" else 2.2) * pulse_sec)
         # Weighting: slightly fuller on 12-pulse downbeats and 3-pulse ones
         if sp % 12 == 0:
             vel = 1.04
@@ -218,13 +222,15 @@ def render_mooring_pass(
         else:
             vel = 0.85
         # Deep cellar floor landings (D3, G2, E2) speak with clear physical weight
-        if freq < 150.0:
+        if freq < 150.0 and ver_id != "F":
             vel *= 1.10
         sig = K.synth_bass_clarinet_note(freq, dur, vel=vel, fade_out=is_end_note)
-        bc_gain = {"A": 0.90, "B": 0.98, "C": 1.08}[ver_id] * gain_scale
-        place(dry, wet, sig, start_sec + sp * pulse_sec, pan=-0.10, gain=bc_gain, wet_send=0.26)
+        bc_gain = {"A": 0.90, "B": 0.98, "C": 1.08, "E": 1.06, "F": 0.66}[ver_id] * gain_scale
+        bc_pan = -0.34 if ver_id == "F" else -0.10
+        bc_wet = 0.34 if ver_id == "F" else 0.26
+        place(dry, wet, sig, start_sec + sp * pulse_sec, pan=bc_pan, gain=bc_gain, wet_send=bc_wet)
 
-    # 2. Organ (Version A): group simultaneous notes at same (start, length) into one chord render
+    # 2. Organ (Versions A and D): group simultaneous notes at same (start, length) into one chord render
     org_events = insts.get("organ", [])
     if org_events:
         grouped = defaultdict(list)
@@ -240,13 +246,14 @@ def render_mooring_pass(
             if sp == 12:
                 vel = 0.90  # clear hold on the lean, releases sharply before pulse 14
             sig = K.synth_organ1_chord(notes, dur, vel=vel, brightness=0.94, fade_out=is_end_chord)
+            org_gain = 0.68 if ver_id == "D" else 0.72
             place(
                 dry,
                 wet,
                 sig,
                 start_sec + sp * pulse_sec,
                 pan=-0.42,
-                gain=0.72 * gain_scale,
+                gain=org_gain * gain_scale,
                 wet_send=0.40,
             )
 
@@ -300,6 +307,100 @@ def render_mooring_pass(
             wet_send=0.52,
         )
         prev_f = freq
+
+    # 5. French Horn (Version D — warm conical pit brass carrying Noor's counterweight line)
+    fh_events = insts.get("french_horn", [])
+    if fh_events:
+        last_fh_start = max((ev[0] for ev in fh_events), default=-1)
+        prev_f = None
+        for idx, (sp, lp, note) in enumerate(fh_events):
+            freq = K.note_to_freq(note)
+            dur = lp * pulse_sec
+            is_end_note = ending and sp == last_fh_start
+            if is_end_note:
+                dur = max(dur, 2.4 * pulse_sec)
+            if sp % 12 == 0:
+                vel = 1.04
+            elif sp % 3 == 0:
+                vel = 0.94
+            else:
+                vel = 0.86
+            if freq < 155.0:
+                vel *= 1.08
+            # Break legato prev_freq across rests
+            if idx > 0 and sp > fh_events[idx - 1][0] + fh_events[idx - 1][1] + 1e-6:
+                prev_f = None
+            sig = NEW_INST.synth_french_horn_note(
+                freq, dur, vel=vel, prev_freq=prev_f, fade_out=is_end_note, rng=K.RNG
+            )
+            place(dry, wet, sig, start_sec + sp * pulse_sec, pan=-0.12, gain=0.92 * gain_scale, wet_send=0.36)
+            prev_f = freq
+
+    # 6. Nylon-String Acoustic Guitar (Version E — warm fingerpicked counterweight beside Bass Clarinet)
+    gt_events = insts.get("guitar", [])
+    if gt_events:
+        last_gt_start = max((ev[0] for ev in gt_events), default=-1)
+        for idx, (sp, lp, note) in enumerate(gt_events):
+            freq = K.note_to_freq(note)
+            dur = lp * pulse_sec
+            # Let open arpeggio strings ring softly into the next string, EXCEPT
+            # palm-mute cleanly before real rests (pulse 13 -> count 8 silence, 26 -> fall, 38 -> fall)
+            next_sp = gt_events[idx + 1][0] if idx + 1 < len(gt_events) else 48.0
+            gap_after = next_sp - (sp + lp)
+            is_stage_tail = ending and sp >= 45
+            if is_stage_tail:
+                damped = False
+                eff_dur = (48.0 - sp) * pulse_sec
+            elif gap_after >= 0.9:
+                # Explicit palm mute cleanly at the rest boundary (count 8 silence at 14!)
+                damped = True
+                eff_dur = lp * pulse_sec
+            elif sp == 12:
+                # Ring F2 gently through pulse 13, then palm-mute at pulse 14 with C3!
+                damped = True
+                eff_dur = 2.0 * pulse_sec
+            else:
+                # Natural fingerpicked overlap across adjacent strings (~2.2 pulses ring)
+                damped = True
+                eff_dur = min((14.0 - sp) if sp < 14 else (48.0 - sp), max(lp + 1.4, 2.2)) * pulse_sec
+
+            if sp in (28, 40):
+                vel = 1.04  # bare low open-string floor knocks
+                gg = 0.56
+            elif sp % 12 == 0:
+                vel = 0.94
+                gg = 0.46
+            elif sp % 3 == 0:
+                vel = 0.84
+                gg = 0.46
+            else:
+                vel = 0.68
+                gg = 0.46
+            sig = NEW_INST.synth_guitar_note(freq, eff_dur, vel=vel, damped=damped, rng=K.RNG)
+            place(dry, wet, sig, start_sec + sp * pulse_sec, pan=+0.34, gain=gg * gain_scale, wet_send=0.30)
+
+    # 7. Motor-Off Vibraphone (Version F — ringing metal bars with felt damper pedal leading Noor's line)
+    vb_events = insts.get("vibraphone", [])
+    if vb_events:
+        last_vb_start = max((ev[0] for ev in vb_events), default=-1)
+        for idx, (sp, lp, note) in enumerate(vb_events):
+            freq = K.note_to_freq(note)
+            dur = lp * pulse_sec
+            is_end_note = ending and sp == last_vb_start
+            # Damper pedal snaps shut crisply on every rest (most dramatically at pulse 14 / count 8!)
+            next_sp = vb_events[idx + 1][0] if idx + 1 < len(vb_events) else 48.0
+            gap_after = next_sp - (sp + lp)
+            damped = (not is_end_note) and (gap_after >= 0.5 or sp in (12, 26, 27, 28, 38, 39, 40))
+            if sp % 12 == 0:
+                vel = 1.04
+            elif sp % 3 == 0 or sp in (28, 40):
+                vel = 0.95
+            else:
+                vel = 0.84
+            sig = NEW_INST.synth_vibraphone_note(
+                freq, dur, vel=vel, damped=damped, fade_out=is_end_note, rng=K.RNG
+            )
+            place(dry, wet, sig, start_sec + sp * pulse_sec, pan=+0.12, gain=0.92 * gain_scale, wet_send=0.34)
 
 
 def render_knuckles_pass(dry, wet, knuckle_pulses, start_sec, pulse_sec=PULSE_SEC, seed=401):
@@ -468,9 +569,10 @@ def render_all():
         f"mooring={T_MOORING:.1f}s, total={TOTAL_PIECE:.1f}s"
     )
 
-    wanted = sys.argv[1:] if len(sys.argv) > 1 else ["A", "B", "C"]
+    all_ids = ["A", "B", "C", "D", "E", "F"]
+    wanted = sys.argv[1:] if len(sys.argv) > 1 else all_ids
     for ver_id in wanted:
-        idx = ["A", "B", "C"].index(ver_id)
+        idx = all_ids.index(ver_id)
         ver_data = data["versions"][ver_id]
 
         # 1) mooring-<X>.mp3
@@ -492,8 +594,9 @@ def render_all():
         dry2, wet2, n_samp2 = build_bus(TOTAL_PIECE)
         render_laying_out_phrase(dry2, wet2, T_LAYING, gain_scale=1.0)
         render_herring_phrase(dry2, wet2, T_HERRING, gain_scale=0.96)
-        # Match Mooring's perceived weight gently right behind Laying Out & Herring
-        mooring_rel = {"A": 1.08, "B": 1.06, "C": 1.18}[ver_id]
+        # Keep A, B, C exactly as in Round 1; calibrate D, E, F so Mooring enters level
+        # with Herring (~0 to -1 dB of Herring RMS) instead of dropping 3-5 dB or jumping loud.
+        mooring_rel = {"A": 1.08, "B": 1.06, "C": 1.18, "D": 0.95, "E": 1.06, "F": 1.05}[ver_id]
         render_mooring_pass(dry2, wet2, ver_id, ver_data, T_MOORING, PULSE_SEC, ending=True, gain_scale=mooring_rel)
 
         mix2 = apply_room_and_master(dry2, wet2, ir_l, ir_r, n_samp2)
