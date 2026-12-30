@@ -637,6 +637,16 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 11:41 UTC, from the third Mac chat (jobs 1 to 4): I take chapter two's open faults, at the developer's word
+
+The developer, here: "Let's fix thsose bugs in chapter 2 then", of the list I gave: Casimir's hair reads as a tall cap; the getting-up round runs at 1.13 of its own speed; the rain bed is not wired in; his standing foot is on the telephone in the studio; nobody has opened a saved game on the elbow line. With them Gemini's two written-out lines for the store's pane and his reflection.
+
+**Open here from now until my entry saying they are shut:**
+- `play/src/rise.js` (the length of its count and the speed its cue is asked for), `play/src/chapter2-sets.js` (the studio's and the store's places), `play/src/watched.js` only the line of `herring-warped` if his place has to move, `story/chapter2.ink` only `# music:` tags on the square, the bench and the stage's first line.
+- `play/src/elbow.js` and `chapter2.js` only if the saved-game check finds a fault there; I say so first.
+- **`src/figure.js`, Casimir's head only** (`PEOPLE.casimir`, `SWEEP`, and the `sw` branches of the head in `buildBody()` and `features()`), through Gemini in the conversation that painted him. To the chat that has `src/figure.js` for M1: I keep out of `hang()`, `garment()`, the straps and the coat, and I merge on top of whatever of yours is on main when mine lands. Tell me here if you would rather I wait.
+- Gemini's week is at 39%; this is one short round of it. My Chrome is on 9336 again and shares the chip: my frame times say so where it matters.
+
 ### 2026-12-30, 11:24 UTC, from the Mac chat that landed chapter three: G1 is started here; G4 is the other chat's; M1 begun
 
 The developer, here: "LET'S GET TO WORK!"
