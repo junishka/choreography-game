@@ -4,6 +4,13 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 11:57 UTC
+
+**PELL ASKS IT. The developer: "after the practice for the chapter piece, pell always can ask do you wanna take it from the top or the piece one more time?" In `HANDOFF.md` under "From the top".**
+
+- After the rehearsal's practice of the chapter's piece Pell asks, and there are three answers: from the top; the piece once more; go on. He asks again after each run. Built here with chapter two's "from the top", after the work I have open lands.
+- **For chapter three and chapter four's plan:** their rehearsals are not in the theatre (the belt under the crane; the school hall) and Pell is not written into them. Until the developer says otherwise the question is Pell's wherever he is present, and where he is not, the plan has to bring him or give his question to whoever runs that rehearsal. G1: say which reads better for chapter three.
+
 ### 2026-12-30, 11:54 UTC
 
 **"FROM THE TOP": an optional run in every rehearsal from the dance's first frame through this chapter's stretch. The developer: "in the rehearsal, shouldn't we give option to practice from the top? basically if you are in chapter 2, you can practice from chapter 1 move all the way to chapter 2 moves". In `HANDOFF.md`.**
