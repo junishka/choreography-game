@@ -51,7 +51,7 @@ export const TOP = [
 ];
 // firm: she moves only while the key is down. late: counts after its number that a key may still come. let: counts before the end that it may be let go of. over: counts after it that it may still be down. lit: which number is lit, against the counts gone by
 const WAYS = { held: { firm: 1, late: .5, let: .5, over: .5, lit: -.5 }, turns: { late: .4, let: .4, swap: 1, lit: 0 }, steps: { late: .5, let: 1.5, over: .5, lit: .5 }, rest: { lit: 0 } };
-const NAME = { up: '↑', down: '↓', left: '←', right: '→', space: 'space' }, WIDE = 13; /* numbers on the slip at once */
+const SLACK = .12, NAME = { up: '↑', down: '↓', left: '←', right: '→', space: 'space' }, WIDE = 13; /* numbers on the slip at once */
 
 // ---- a list of parts made into one line of counts, g, from 0: what is asked at which count, and what is written on the slip ----
 function lay(parts) {
@@ -60,7 +60,7 @@ function lay(parts) {
   parts.forEach((p, i) => {
     const K = p.keys || {}, W = p.W, put = (o, n) => asks.push({ at: p.at + n - 1, W, late: W.late, ...o });
     for (let n = 1; n <= p.counts; n++) {
-      const e = K[n]; if (!e) continue; if (e.do === 'press' || e.do === 'on' && n === 1) { let to = n + 1; while (K[to]?.do === 'on') to++; const before = asks.at(-1); put({ do: 'press', key: e.key, to: p.at + to - 1, early: W.swap ? W.late : !W.firm || before?.at > p.at + n - 1.01 ? .5 : 0, ...((W.firm || n === 1 && parts[i - 1]?.W.firm) && { late: 0, grace: .5 }) }, n); /* where she is still until a key is down she begins with it, and it is late after half a count */ if (W.firm) { const on = to > p.counts && parts[i + 1]?.way === 'rest'; put({ do: 'free', key: e.key, late: on ? W.over : 0, grace: on ? 0 : W.over }, to); } /* with nothing to press after it, she needn't stop for a key that is a little late up */ }
+      const e = K[n]; if (!e) continue; if (e.do === 'press' || e.do === 'on' && n === 1) { let to = n + 1; while (K[to]?.do === 'on') to++; const before = asks.at(-1); put({ do: 'press', key: e.key, to: p.at + to - 1, early: W.swap ? W.late : !W.firm || before?.at > p.at + n - 1.01 ? .5 : 0, ...((W.firm || n === 1 && parts[i - 1]?.W.firm) && { late: SLACK, grace: .4 }) }, n); /* after a hold of chapter one's she stands until the next key is down, and it is late after half a count. A tenth of a second late is on time, and nothing is seen of it */ if (W.firm) { const on = to > p.counts && parts[i + 1]?.way === 'rest'; put({ do: 'free', key: e.key, late: on ? W.over : SLACK, grace: on ? 0 : .4 }, to); } /* with nothing to press after it, she needn't stop for a key that is a little late up */ }
       if (e.do === 'on' && e.tap) put({ do: 'tap', key: e.tap }, n); if (e.do === 'free') put({ do: 'free', key: e.key, late: W.over }, n); if (e.do === 'tap') { if (e.free) put({ do: 'free', key: e.free, late: W.over }, n); put({ do: 'tap', key: e.key }, n); } if (e.do === 'nothing') put({ do: 'off', late: .25 }, n);
     }
     for (let j = 0; j < p.counts; j += WIDE - 1) if (!j || p.counts > WIDE) groups.push([p.at + j, p.counts > WIDE ? Math.min(p.end, p.at + j + WIDE - 1) : p.end]);
@@ -79,8 +79,9 @@ export class Top extends Phrase {
     this.f = 0; let P = this.parts[i].place = place(x, z, this.parts[i].frames[0]); for (let j = i; j > 0; j--) { const p = this.parts[j], q = this.parts[j - 1]; if (p.join) { const s = at(P, p.frames[0]); P = place(s.x - p.join.x, s.z - p.join.z, q.frames[1]); } q.place = P; }
     P = this.parts[i].place; for (let j = i + 1; j < this.parts.length; j++) { const p = this.parts[j]; if (p.join) { const s = at(P, this.parts[j - 1].frames[1]); P = place(s.x + p.join.x, s.z + p.join.z, p.frames[0]); } p.place = P; }
     const f0 = this.parts[0].frames[0], s = at(this.parts[0].place, f0); this.place = { x: s.x, z: s.z, ref: f0, turn: 0, scale: 1 };
+    this.wall = -1e9; for (const p of this.parts.slice(0, this.parts.findIndex(p => p.with) - 1)) for (let f = p.frames[0]; f <= p.frames[1]; f += 3) { poseAt(w, f, p.place, T); for (let j = 0; j < T.length; j += 3) this.wall = Math.max(this.wall, T[j] / 1000); } this.wall += .3; /* the furthest that a hand or a foot of hers comes, and past it: nobody stands behind any of it */
     this.box = [1e9, -1e9]; for (const p of this.parts) if (!p.with) for (let f = p.frames[0]; f <= p.frames[1]; f += 4) { const s = at(p.place, f); this.box = [Math.min(this.box[0], s.x), Math.max(this.box[1], s.x)]; } /* how far she goes before the others come in: the picture holds all of it, and stays still */
-    aside(w, this.box); w.sound.cue('off'); this.memory = .45; /* she has learned all of it, and it is not yet one thing */
+    aside(w, this.wall); w.sound.cue('off'); this.memory = .45; /* she has learned all of it, and it is not yet one thing */
   }
   get part() { return this.parts.find(p => this.g < p.end - 1e-6) || this.parts.at(-1); }
   frame(g = this.g) { const p = this.parts.find(p => g < p.end - 1e-6) || this.parts.at(-1); return clamp(p.frames[0] + (g - p.at) * p.per, ...p.frames); }
@@ -89,23 +90,27 @@ export class Top extends Phrase {
   key(k, on) {
     this.order = this.order.filter(q => q !== k); if (on) this.order.push(k); if (this.over || !on) return;
     if (TUNE.pressMode && this.running) { /* once to begin a hold, once to end it */ const V = this.virtual ||= {}, A = this.asks.slice(this.k).find(a => a.do === 'press' || a.key === k); if (V[k]) V[k] = false; else if (this.grip?.key === k /* let go of too soon, and taken again */ || A?.do === 'press' && A.key === k) this.virtual = { [k]: true }; }
-    if (this.state === 'ready') { if (k === 'space') this.set(); else if (k === 'left' || k === 'right') { this.state = 'place'; this.w.b.clip = null; this.w.keys[k] = true; } return; } /* walking off is always allowed */
+    if (this.state === 'ready') { if (k === 'space') { if (this.clear()) this.set(); else this.asked1 = 1; } else if (k === 'left' || k === 'right') { this.state = 'place'; this.w.b.clip = null; this.w.keys[k] = true; } return; } /* walking off is always allowed */
     const A = this.asks.slice(this.k).find(a => a.do !== 'free'); if (this.running && A?.do === 'tap' && A.key === k && this.g >= A.at - .5) A.hit = 1;
   }
   down1(k, swap) { return TUNE.pressMode ? !!this.virtual?.[k] : !!HELD[k] && (!swap || this.order.filter(q => HELD[q]).at(-1) === k); } /* swap: of the arrows that are down, the last one pressed */
+  clear() { return !walking(this.w) || this.wait > 8; } /* everybody is at the wall */
   set() { this.state = 'run'; this.clock = -.08; this.w.sound.eleven(null); this.w.sound.make('breath', { level: .4 }); }
   // what is asked now, and how far she may go: the count she has to stop at until it is done, and what is wrong if she is there
   asked() { // { stop: the count, what is wrong, key, grace: how long nothing is said of it, creep: she sinks a little further into the shape }
     const W = this.part.W, creep = !W.firm;
     for (let i = 0; i < 12; i++) {
       const G = this.grip, A = this.asks[this.k];
-      if (G && !this.down1(G.key, G.W.swap)) { if (this.g < G.to - G.W.let - 1e-6) return { stop: this.g, what: 'early', key: G.key, grace: 0, creep }; this.grip = null; continue; }
+      if (G && !this.down1(G.key, G.W.swap)) {
+        if (this.g < G.at - 1e-6) { this.k = this.asks.indexOf(G); this.grip = null; continue; } /* taken before its count and let go of again before it: nothing has been done too soon, it is only asked for still */
+        if (this.g < G.to - G.W.let - 1e-6) return { stop: this.g, what: 'early', key: G.key, at: Math.min(Math.floor(this.g + 1e-6), G.to - 1), grace: 0, creep }; this.grip = null; continue;
+      }
       if (G?.W.swap && this.g >= G.to - 1e-6) { this.grip = null; continue; }
-      if (!A) return null; const S = { stop: A.at + A.late, what: 'late', key: A.key, grace: A.grace || 0, creep: creep && !A.grace };
+      if (!A) return null; const S = { stop: A.at + A.late, what: 'late', key: A.key, at: A.at, grace: A.grace || 0, creep: creep && !A.grace };
       if (A.hit) { this.k++; continue; }
-      if (A.do === 'free') { const N = this.asks[this.k + 1]; if (!G || G.to > A.at + .01) { this.k++; continue; } if (N?.do === 'press' && N.key !== G.key && this.g >= N.at - N.early && this.down1(N.key, N.W.swap)) { this.grip = null; continue; } /* the next key is down already */ return { ...S, what: 'long' }; }
+      if (A.do === 'free') { const N = this.asks[this.k + 1]; if (!G || G.to > A.at + .01) { this.k++; continue; } if (N?.do === 'press' && N.key !== G.key && this.g >= N.at - N.early && this.down1(N.key, N.W.swap)) { this.grip = null; continue; } /* the next key is down already */ return { ...S, what: 'long', at: A.W.firm ? A.at - 1 : A.at }; }
       if (A.do === 'off') { if (this.g >= A.at - .5 && !this.any()) { this.k++; continue; } return { ...S, what: 'bow', creep: false }; }
-      if (A.do === 'press') { if (this.g >= A.at - A.early - 1e-6 && this.down1(A.key, A.W.swap)) { this.grip = A; this.k++; continue; } if (W.firm && !G && this.g < A.at && this.g >= A.at - .5) return { ...S, stop: this.g }; /* let go of on the last number: she waits there for the next */ }
+      if (A.do === 'press') { if (this.g >= A.at - A.early - 1e-6 && this.down1(A.key, A.W.swap)) { this.grip = A; this.k++; continue; } } /* let go of on the last number, she goes on to the end of it */
       return S;
     }
   }
@@ -146,7 +151,7 @@ export class Top extends Phrase {
     if (!this.cued && this.clock >= this.parts[1].at - .1 && this.down1(this.asks[0].key)) this.begin();
     if (H) { // she stands in the shape she is in
       H.t += dt; if (!S || S.stop > this.g + 1e-6) { this.hang = null; if (!this.waiting) { let m = Math.ceil(this.g + .25); while (m <= this.clock || (m - this.g) / (m - this.clock) > 1.6) m++; this.go = m; } }
-      else { if (S.what !== H.what) Object.assign(H, S, { said: 0 }); if (H.creep) { this.slow *= Math.exp(-5 * dt); this.g += this.slow * dt / p.beat; } if (!H.said && (!this.cued ? H.t > .4 : this.waiting || this.clock - this.g >= H.grace)) { H.said = 1; this.waits++; if (this.cued && !this.waiting) this.hold(); } }
+      else { if (S.what !== H.what || S.at !== H.at) Object.assign(H, S, { said: 0 }); if (H.creep) { this.slow *= Math.exp(-5 * dt); this.g += this.slow * dt / p.beat; } if (!H.said && (!this.cued ? H.t > .4 : this.waiting || this.clock - this.g >= H.grace)) { H.said = 1; this.waits++; if (this.cued && !this.waiting) this.hold(); } }
       if (this.hang) return;
     }
     let to = this.clock; if (this.waiting) to = this.back(dt); else if (this.go) { const m = this.go; to = was < m ? this.g + (m - this.g) * clamp((this.clock - was) / (m - was)) : this.clock; if (this.clock >= m) { this.go = null; to = this.clock; } } to = Math.max(g0, to);
@@ -156,7 +161,7 @@ export class Top extends Phrase {
   }
   update(dt) {
     const w = this.w; if (this.over) { this.show(); return; } this.idle += dt;
-    if (this.state !== 'run') { const s = this.state; if (s === 'place') { const b = w.b, dx = this.place.x - b.x, dz = this.place.z - b.z, dir = w.keys.left || w.keys.right; this.near = Math.abs(dx) < .45; if (this.near && !dir) { b.face = w.passage.heading(w.m.at(this.place.ref / w.m.fps)); const k = Math.min(1, dt * 6); b.x += dx * k; b.z += dz * k; if (Math.hypot(dx, dz) < .05) this.state = 'ready'; } } }
+    if (this.state !== 'run') { const s = this.state; this.wait = (this.wait || 0) + dt; if (s === 'ready' && this.asked1 && this.clear()) this.set(); else if (s === 'place') { const b = w.b, dx = this.place.x - b.x, dz = this.place.z - b.z, dir = w.keys.left || w.keys.right; this.near = Math.abs(dx) < .45; if (this.near && !dir) { b.face = w.passage.heading(w.m.at(this.place.ref / w.m.fps)); const k = Math.min(1, dt * 6); b.x += dx * k; b.z += dz * k; if (Math.hypot(dx, dz) < .05) this.state = 'ready'; } } }
     else { const was = this.clock; this.tick(dt); this.run(dt, was); this.memory += ((this.hang?.said ? .6 : .45 * (1 - this.g / this.end)) - this.memory) * (1 - Math.exp(-3 * dt)); this.w.sound.memory(this.memory); }
     this.others(); this.show();
   }
@@ -165,32 +170,39 @@ export class Top extends Phrase {
     if (!this.called && this.g >= this.parts[this.parts.indexOf(q) - 1].at) { this.called = 1; gather(w); }
     if (this.called && !this.canon_ && c > -2.4 && (c > .4 || !walking(w))) { this.canon_ = w.canon = { c, whole: 1, numbers: () => [] }; } if (this.canon_ && w.canon === this.canon_) w.canon.c = c;
   }
-  show() { const b = this.w.b; if (this.state === 'place') return; const p = this.part; this.f = this.frame(); const moving = this.running && !this.over && !this.hang; if (this.running) this.frames.push(this.f); b.clip = { f: this.f, place: p.place, own: this, loud: moving ? .4 : 0 }; }
+  show() { const b = this.w.b; if (this.state === 'place' || this.over === 'done' && !b.clip) return; const p = this.part; this.f = this.frame(); const moving = this.running && !this.over && !this.hang; if (this.running) this.frames.push(this.f); b.clip = { f: this.f, place: p.place, own: this, loud: moving ? .4 : 0 }; }
   finish(v) { if (this.over) return; const w = this.w; this.g = this.end; this.over = 'done'; w.keys.left = w.keys.right = false; after(w); w.after_(1.6, () => { this.done = w.t; this.o.finish(v); }); } /* the last chord is heard before anybody speaks */
-  mark() { if (this.over) return; const w = this.w; this.over = 'done'; w.cut(() => { const m = w.set.marks.four; w.b.clip = null; w.b.clipCut = true; w.b.release(); w.b.place(m.x, m.z, .4); w.b.face = .4; w.canon = null; after(w, 1); this.o.finish(null); }, .6); } /* fifty seconds of it with nothing to press would be watching: the picture is held, and it has been done */
+  mark() { if (this.over) return; const w = this.w, b = w.b; this.over = 'done'; w.sound.cue('off'); b.clip = null; b.release(); if (this.canon_ && w.canon === this.canon_) { for (const n of PORTERS) { const q = w.people[n]?.b; if (q?.clip?.own === w.canon) q.clip = null; } w.canon = null; } after(w); w.after_(1, () => this.o.finish(null)); } /* fifty seconds of it with nothing to press would be watching, so it counts as done: she stands up out of it where she is, and they walk back to the wall */
   kept() { return { over: !!this.over }; } // for a saved game: a run broken off begins again from the top
   take({ over }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => { after(this.w); this.o.finish(null); }); }
-  view() { const w = this.w, z = this.place.z; if (this.part.with) return super.view(); return w.hold_([[{ x: this.box[0], z }, 1.05, 0], [{ x: this.box[1], z }, 0, 1.05]], .46); }
+  view() { const w = this.w, z = this.place.z; if (this.part.with) return super.view(); return w.hold_([[{ x: this.box[0], z }, 1.05, 0], [{ x: Math.max(this.box[1], this.wall), z }, 0, 1.1]], .46); }
 
   // ---- the slip: a page of numbers, as many phrases as there is room for, and from the page after it whatever still fits ----
+  lit() { const p = this.part, k = Math.floor(this.g + p.W.lit + 1e-6), q = this.cells[k]?.p; return k < p.at ? q?.W.firm ? k : -1 : Math.min(k, this.end - 1); } /* chapter one's numbers are lit as the count is over, and so the last one still is a little into what comes next */
   strip() {
-    const say = this.saying(), at = Math.min(Math.floor(this.g + 1e-6), this.end - 1), [a, b] = this.pages.find(([a, b]) => at < b), i = this.pages.findIndex(p => p[0] === a), next = this.pages[i + 1], to = next ? Math.min(next[1], a + WIDE) : b, list = [], run = this.running && !this.over, p0 = this.part;
-    const lit = !run ? -1 : (() => { const k = Math.floor(this.g + p0.W.lit + 1e-6), q = this.cells[k]?.p; return k < p0.at ? q?.W.firm && this.grip?.at !== p0.at ? k : -1 : Math.min(k, this.end - 1); })(); /* chapter one's numbers are lit as the count is over, and so the last one still is a little into what comes next */
+    const [say, names] = this.telling(), at = names ?? Math.min(Math.floor(this.g + 1e-6), this.end - 1), [a, b] = this.pages.find(([a, b]) => at < b), i = this.pages.findIndex(p => p[0] === a), next = this.pages[i + 1], to = next ? Math.min(next[1], a + WIDE) : b, list = [], run = this.running && !this.over, p0 = this.part;
+    const lit = !run ? -1 : names ?? this.lit();
     for (let c = a; c < Math.max(b, to);) {
       const p = this.cells[c].p, from = c - p.at + 1, last = Math.min(p.counts, Math.max(b, to) - p.at);
-      if (!p.keys) for (let n = from; n <= last; n++) list.push({ n: '·', word: n === 1 && p.word || '', lit: lit === p.at + n - 1, was: run && p.at + n - 1 < at, bar: null });
-      else for (const q of row(p.keys, from, last, lit >= p.at && lit < p.end ? lit - p.at + 1 : 0, n => run && p.at + n <= at + (p.W.firm ? 0 : 1) && p.at + n - 1 < this.g + p.W.lit)) { const B = q.bar, e = p.keys[+q.n]; if (B?.kind === 'hold' && B.span === 1) B.text = NAME[e.key]; if (e.tap) q.word = NAME[e.tap] + ' ' + q.word; list.push(q); }
+      if (!p.keys) for (let n = from; n <= last; n++) list.push({ n: p.at + n > 2 ? '·' : ['7', '8'][n - 1], word: n === 1 && p.word || '', lit: lit === p.at + n - 1, was: run && p.at + n - 1 < Math.max(at, lit), bar: null });
+      else for (const q of row(p.keys, from, last, lit >= p.at && lit < p.end ? lit - p.at + 1 : 0, n => run && p.at + n <= at + (p.W.firm ? 0 : 1) && p.at + n - 1 < this.g + p.W.lit && (lit < 0 || p.at + n - 1 < lit))) { const B = q.bar, e = p.keys[+q.n]; if (B?.kind === 'hold' && B.span === 1) B.text = NAME[e.key]; if (e.tap) q.word = NAME[e.tap] + ' ' + q.word; list.push(q); }
       c = p.at + last;
     }
     return { list, say };
   }
-  saying() { // one short thing at a time, in the words of the rounds it was learned in
-    if (this.over) return ''; const press = TUNE.pressMode, Hold = press ? 'Press' : 'Hold', hold = Hold.toLowerCase(); if (this.state === 'place') return this.near ? '' : 'Walk to the cross on the floor.'; if (this.state === 'ready') return 'Press space to stand ready.';
-    const H = this.hang, G = this.grip, g = this.g, N = this.asks.slice(this.k).find(a => a.do !== 'free' || !G || a.at < G.to - .01), A = this.asks[this.k];
-    if (H?.said) { if (H.what === 'early') return `Too soon. ${Hold} ${NAME[H.key]} again.`; if (H.what === 'long') return press ? `Press ${NAME[H.key]} again to let go.` : 'Let go.'; if (H.what === 'bow') return 'Take your hands off the keys.'; return `${A?.do === 'tap' ? 'Press' : Hold} ${NAME[H.key]}.`; }
-    const P = this.asks.slice(this.k).find(a => a.do === 'press'), other = P && G && P.key !== G.key;
-    if (G) { const left = G.to - g; if (G.W.firm) return left < .5 ? press ? 'Press now.' : P && P.at === G.to && !other ? 'Let go, and hold again.' : other && P.at === G.to ? `Now ${hold} ${NAME[P.key]}.` : 'Let go.' : left < 1.6 && other && P.at === G.to ? `Then ${NAME[P.key]}.` : press ? '' : 'Keep holding space.'; if (G.W.swap) return left < .5 && other ? `Now ${hold} ${NAME[P.key]}.` : press ? '' : `Keep holding ${NAME[G.key]}.`; if (A?.do === 'tap' && A.at - g < .75) return `Press ${NAME[A.key]}.`; if (left < .5) return press ? `Press ${NAME[G.key]} again to let go.` : 'Let go.'; return press ? '' : `Keep holding ${NAME[G.key]}.`; }
-    if (!N) return ''; const wait = N.at - g; if (N.do === 'off') return wait < .5 && this.any() ? 'Let go.' : ''; if (N.do === 'press' && N.W.firm) return wait > .3 ? this.k ? 'Nothing to press.' : 'Two for nothing.' : `Now. ${Hold}.`; return wait > .75 ? '' : `${N.do === 'press' ? Hold : 'Press'} ${NAME[N.key]}.`;
+  saying() { return this.telling()[0]; }
+  // one short thing at a time, in the words of the rounds it was learned in, and the count that it is about: that is the one lit, always. No count is given for what goes for the whole of a hold
+  telling() {
+    if (this.over) return ['']; const press = TUNE.pressMode, Hold = press ? 'Press' : 'Hold', hold = Hold.toLowerCase(); if (this.state === 'place') return [this.near ? '' : 'Walk to the cross on the floor.']; if (this.state === 'ready') return [this.clear() ? 'Press space to stand ready.' : 'They are going to the wall.'];
+    const H = this.hang, G = this.grip, g = this.g, A = this.asks[this.k], N = this.asks.slice(this.k).find(a => a.do !== 'free' || !G || a.at < G.to - .01), ask = a => [`${a.do === 'press' ? Hold : 'Press'} ${NAME[a.key]}.`, a.at];
+    if (H && (H.said || H.what !== 'late')) return [H.what === 'early' ? `Too soon. ${Hold} ${NAME[H.key]} again.` : H.what === 'long' ? press ? `Press ${NAME[H.key]} again to let go.` : 'Let go.' : H.what === 'bow' ? 'Take your hands off the keys.' : ask(A)[0], H.at];
+    if (G) {
+      const left = G.to - g, P = this.asks.slice(this.k).find(a => a.do === 'press'), keep = [press ? '' : `Keep holding ${NAME[G.key]}.`, Math.min(Math.max(this.lit(), G.at), G.to - 1)];
+      if (A?.do === 'tap') return A.at - g < .5 ? ask(A) : keep; if (left >= .5) return keep; if (G.W.swap && P?.at === G.to) return P.key === G.key ? keep : [`Now ${hold} ${NAME[P.key]}.`, P.at]; if (G.W.swap) return keep;
+      return [press ? G.W.firm ? 'Press now.' : `Press ${NAME[G.key]} again to let go.` : 'Let go.', G.W.firm ? G.to - 1 : Math.min(G.to, this.end - 1)];
+    }
+    if (!N) return ['']; const wait = N.at - g; if (N.do === 'off') return wait < .5 && this.any() ? ['Let go.', N.at] : ['']; if (g < 2 - 1e-6 && !this.cued) return g < 1 ? ['Seven.', 0] : [`Eight. Then ${hold} ${NAME[N.key]}.`, 1];
+    return wait < .5 ? ask(N) : [this.part.way === 'rest' ? 'Nothing to press.' : ''];
   }
 }
 
@@ -209,17 +221,17 @@ PHRASES['herring-again'] = { counts: [1, 13], cue: 'learn-herring', canon: true,
 const walking = w => PORTERS.some(n => w.walks?.[n]);
 const send = (w, n, to) => { const P = w.people[n]; if (!P || P.gone) return; P.path = null; w.goes(n, { v: 1.75, ...to }); };
 const gather = w => { for (const o of crowd(w, -9)) send(w, o.who, { x: o.x, z: o.z, face: .4 }); send(w, 'Casimir', { x: 9.7, z: .6, face: Math.PI - .4, v: 1.3 }); }; /* he goes where he goes for herring-middle */
-function aside(w, [x0, x1]) { // whoever is at the wall already, in the picture, stays where they are and turns to her. The others go there, clear of the floor she needs
-  const taken = [], mid = (x0 + x1) / 2, free = x => taken.every(t => Math.abs(t - x) > .33), here = PORTERS.map(n => [n, w.people[n]]).filter(q => q[1] && !q[1].gone), stay = b => b.z < 1 && b.x > 1.5 && b.x < 5.6; w.goes('Casimir', null); w.canon = null; w.topped = { wait: 0 };
-  for (const [n, P] of here) { w.goes(n, null); P.b.clip = null; if (stay(P.b)) { taken.push(P.b.x); P.b.face = P.b.x < mid ? .7 : Math.PI - .7; } }
-  for (const [n, P] of here) if (!stay(P.b)) { let x = clamp(P.b.x, 2.9, 5.5); for (let d = 0; d < 3 && !free(x); d += .1) x = [P.b.x, 5.5].map(q => clamp(q, 2.9, 5.5) - d).find(q => q >= 2.9 && free(q)) ?? x; taken.push(x); send(w, n, { x, z: taken.length % 2 ? .6 : .85, face: x < mid ? .7 : Math.PI - .7 }); }
+const slots = x0 => PORTERS.map((_, i) => ({ x: x0 + i * .36, z: i % 2 ? .85 : .6 }));
+function aside(w, x0) { // they stand along the wall from x0 on, which is past anything of hers, and walk there. Whoever is nearest to it stands nearest
+  const S = slots(x0); w.goes('Casimir', null); w.canon = null; w.topped = { wait: 0, wall: x0 };
+  PORTERS.map(n => [n, w.people[n]]).filter(q => q[1] && !q[1].gone).sort((a, b) => a[1].b.x - b[1].b.x).forEach(([n, P], i) => { w.goes(n, null); P.b.clip = null; const b = P.b, to = S[i]; if (Math.hypot(b.x - to.x, b.z - to.z) > .08) send(w, n, { ...to, face: Math.PI - .7 }); else b.face = Math.PI - .7; });
 }
-const after = (w, now) => { w.topped = { end: 1, wait: 0, now }; }; /* she has done: they finish what they are in, and go back to the wall */
+const after = w => { w.topped = { end: 1, wait: 0, wall: w.topped?.wall ?? 3.6 }; }; /* she has done: they finish what they are in, and go back to the wall */
 function follow(w, dt) { // every frame, before the clips are put on
   const T = w.topped; if (!T) return; for (const P of Object.values(w.people || {})) { const b = P.b; if (!b.clip && !b.clipWas && !b.clipFade) b.clipShown = null; } if (!w.b.clip && !w.b.clipWas && !w.b.clipFade) w.b.clipShown = null; /* into the next dance they go from how they stand now, and not from the last thing they danced */
   if (!T.end || w.bout && !w.bout.over) return; if (w.watch) { w.canon = w.topped = null; return; }
-  if (w.canon) { const L = crowd(w, w.canon.c); if (!T.now && L.some(o => 1 - o.late < 13.95)) { w.canon.c += dt / SUNG; return; } for (const o of L) { const b = w.people[o.who].b; if (b.clip?.own === w.canon) b.clip = null; } w.canon = null; }
-  if ((T.wait += dt) < .7 && !T.now) return; T.end = 0; PORTERS.forEach((n, i) => { const P = w.people[n]; if (!P || P.gone) return; const to = { x: [2.2, 4.2, 5.2, 2.7, 3.7, 4.7, 3.2, 1.7][i] + (T.now ? 0 : 1.2), z: i % 2 ? .83 : .6, face: .9, v: 1.4 }; P.b.look = null; if (T.now) { w.goes(n, null); P.b.release(); P.b.clip = null; P.b.clipCut = true; P.b.place(to.x, to.z, .9); P.b.face = .9; } else send(w, n, to); });
+  if (w.canon) { const L = crowd(w, w.canon.c); if (L.some(o => 1 - o.late < 13.95)) { w.canon.c += dt / SUNG; return; } for (const o of L) { const b = w.people[o.who].b; if (b.clip?.own === w.canon) b.clip = null; } w.canon = null; }
+  if ((T.wait += dt) < .7) return; T.end = 0; const S = slots(T.wall); PORTERS.map(n => [n, w.people[n]]).filter(q => q[1] && !q[1].gone).sort((a, b) => a[1].b.x - b[1].b.x).forEach(([n, P], i) => { P.b.look = null; send(w, n, { ...S[i], face: 2.4, v: 1.4 }); });
 }
 
 // ---- joined to the chapter: from the end of chapter2.js, and its address ?from=pell-asks ----
