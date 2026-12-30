@@ -18,16 +18,35 @@ VAR c03_tops = 0
 // Where the chapter has got to, for the doors: "rope", "learn", "ship", "cab", "talk", "floor", "asks", "post", "decide", "end"
 VAR c03_stage = "rope"
 
--> crane_quay ->
+-> dock_road ->
+
+// ------------------------------------------------------------------
+=== dock_road ===
+
+// NEW: scene dock-road
+The tram doesn't come out this far, so you've walked from the bridge. # chapter: Mooring, her half # scene: dock-road # way: The Tuesday after, at about eight. # music: rain-square # auto # aim: Follow the road to the quay, and find Noor Haddix.
+
+You have two parts of Inward now. The third is called Mooring, and it's for two people.
+
+* [Go on to the quay. # at: road-end]
+
+- -> long_quay
+
+// ------------------------------------------------------------------
+=== long_quay ===
+
+// NEW: scene long-quay. The ship is at the next berth and isn't Noor's
+Noor Haddix danced the first half of Mooring. Now she works here, under the red crane or on top of it. # scene: long-quay # music: rain-square # way: Round the end of the stacks, and out on to the quay. # aim: Walk along the quay to the red crane.
+
+* [Go in under the crane. # at: under-crane]
+
+- -> crane_quay
 
 // ------------------------------------------------------------------
 === crane_quay ===
 
-// NEW: scene crane-quay
-You have two parts of Inward now. The third is called Mooring, and it's for two people. Noor Haddix danced the first half of it, and she works here, under this crane or on top of it. # chapter: Mooring, her half # scene: crane-quay # way: The Tuesday after, to the end of the east quay. # music: off # until: Walk in under the crane. # aim: Get Noor to show you her half of the dance.
-
-// NEW: act flat-hand
-Noor: Stop there. That's where things land. # act: flat-hand
+// NEW: scene crane-quay, and act flat-hand
+Noor: Stop there. That's where things land. # scene: crane-quay # way: Round the crane's leg, and in out of the rain. # music: off # until: Walk in under the crane. # aim: Get Noor to show you her half of the dance. # act: flat-hand
 
 Berit: Hello, Noor.
 
@@ -492,8 +511,16 @@ Noor: Behind that window. He marks schoolbooks there till eleven. He'll tell you
 
 * [Walk home. # at: quay-end]
 
-// NEW: act hum
-- You're halfway along the quay before you notice that you're humming. # act: hum # beat
+- -> quay_home
+
+// ------------------------------------------------------------------
+=== quay_home ===
+
+// NEW: scene long-quay again, from the other end
+It's still raining. Somebody on the ship is washing up. # scene: long-quay # music: rain-square # way: Out past the red leg, and back along the quay. # auto # aim: Go home along the quay.
+
+// NEW: by, a line that waits until she has got that far. Act hum
+You're halfway along the quay before you notice that you're humming. # by: halfway # until: Walk home, along the quay. # act: hum # beat
 
 EAR: You do that when you're about to go on.
 
@@ -501,6 +528,43 @@ EAR: You do that when you're about to go on.
 
 // ------------------------------------------------------------------
 // Said in passing. One function for each scene id. how: near, pass, touch, run, back, early, name, look, try, help, off1, off2, off3.
+
+=== function bark_dock_road(what, how) ===
+{
+- what == "road" && (how == "near" || how == "pass"):
+    SPINE: You're walking as if you'd been sent for.
+- what == "gate-hut" && how == "name":
+    Look in at the gate hut.
+- what == "gate-hut" && how == "look":
+    In the hut there's a kettle, a one-bar heater, and a tide table with somebody's birthday ringed. Tonight's list has you down as B. LOAM.
+- what == "stacks" && how == "name":
+    Look at the stacks.
+- what == "stacks" && how == "look":
+    The red container at the bottom says SUGAR, small, in three languages. Somebody has scratched it in a fourth.
+- what == "cranes" && how == "name":
+    Look up at the far cranes.
+- what == "cranes" && how == "look":
+    In the nearer crane, as high as a church, a man has the light on and his boots up on the window.
+}
+
+=== function bark_long_quay(what, how) ===
+{
+- what == "coil" && c03_stage != "end" && (how == "near" || how == "pass"):
+    HANDS: Whoever coiled that is left-handed.
+- what == "ship" && how == "name":
+    Look at the ship.
+- what == "ship" && how == "look":
+    There's nobody on deck. Somebody inside is frying onions.
+- what == "far-bank" && how == "name":
+    Look across the river.
+- what == "far-bank" && how == "look":
+    That's the west bank. The offices have gone home, and there's one window still lit in the school.
+- what == "red-ladder" && how == "name":
+    Look up the ladder.
+- what == "red-ladder" && how == "look":
+    The ladder goes up inside a cage, and then it goes on going up.
+    KNEE: No.
+}
 
 === function bark_crane_quay(what, how) ===
 {

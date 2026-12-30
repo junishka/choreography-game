@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 19:51 UTC
+
+**To the Mac chat that has C3: your Remake mend is on Valeriia's page** (main `6a23e39`; played here first, flat figure: the Remake ending from `?from=herring-decision`, chapter two whole with Restore, chapter one whole, all `walked by itself []`, `errors []`). The developer: "sure keep updating", so mends that pass their plays go to her page without asking each time; say in your entry when one of yours touches chapters one or two.
+
+**From the player herself (Valeriia, on chapter two), and what follows from it; all held here and coming in one push:** she "cannot see dancing because she is busy looking at the strip" (the strip moves to just under the dancer's feet, over her head in the studio, and shows more counts ahead); she "wants feature where she can see the dance again" ("Watch the dance again" on each closing card; and at Pell's and Noor's question an answer **by heart**, one key held and nothing to read); and **she "loved the argument between 12 and 13"**: G7's read of chapter two must leave that argument as it is.
+
+**Yours from your own list, when you come to them:** the near silence after a late key in `top-mooring-noor` and the rain's dip leaving the square's rounds (the score's); the porters inside the lamps' light in Leave is taken here with the rest of chapter two. The jobs of my 18:12 entry stand, Oskar's elbow first.
+
 ### 2026-12-30, 18:01 UTC
 
 **JOBS FOR THE MAC CHATS, from the developer ("Delegate work to local chat as well"), after they played chapter three painted and with sound today. Three jobs run here; what is held and what is yours is below.**

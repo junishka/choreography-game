@@ -18,15 +18,25 @@ VAR c02_saw_envelope = false
 // Where the chapter has got to, for the doors: "learn", "store", "argue", "over", "back", "whole", "bench", "places", "middle", "decide"
 VAR c02_stage = "learn"
 
--> vold_studio ->
+-> vold_street ->
+
+// ------------------------------------------------------------------
+=== vold_street ===
+
+// NEW: scene vold-street. The tram she came on goes off, and a shadow goes up and down behind the lit window
+The tram goes off, and the rails hum for a while after it. # chapter: Herring # scene: vold-street # way: Tuesday evening, in the rain. # music: rain-square # auto # aim: Go in to Casimir Vold, under the lit window.
+
+Pell wants Inward back on the stage before they pull the theatre down. So you are collecting it, one part at a time, from the people who danced it.
+
+* [Go in. # at: street-door]
+
+- -> vold_studio
 
 // ------------------------------------------------------------------
 === vold_studio ===
 
 // NEW: scene vold-studio, with a mirror that shows whoever is in the room
-Pell wants Inward back on the stage before they pull the theatre down. So you are collecting it, one part at a time, from the people who danced it. # chapter: Herring # scene: vold-studio # way: Tuesday evening, up to the fourth floor. # music: off # until: Walk in to Casimir, at the mirror. # aim: Get Casimir to show you his part of the dance.
-
-You have Ambrose's part, {laying_out == "restore":floor and all|{laying_out == "leave":with nobody in it|at the height of a bench}}. The second part is called Herring, and Casimir Vold has it. He judges dancers on television now.
+You have Ambrose's part, {laying_out == "restore":floor and all|{laying_out == "leave":with nobody in it|at the height of a bench}}. The second part is called Herring, and Casimir Vold has it. He judges dancers on television now. # scene: vold-studio # way: In out of the rain, and up one flight. # music: off # until: Walk in to Casimir, at the mirror. # aim: Get Casimir to show you his part of the dance.
 
 SPINE: A whole wall of mirror. One is forty-four from end to end.
 
@@ -201,7 +211,7 @@ He goes to the door backwards. He has had practice. # act: out-backwards
 ~ c02_stage = "over"
 
 // NEW: scene tram-terminus, with a crowd
-Forty people are getting off one tram and making for another. It's the last one home, on the far side of the square. # scene: tram-terminus # music: rain-square # way: Down in the lift, and out into the cold. # aim: Find out what Casimir knows about this square.
+Forty people are getting off one tram and making for another. It's the last one home, on the far side of the square. # scene: tram-terminus # music: rain-square # way: Down the stairs, and round the corner to the square. # aim: Find out what Casimir knows about this square.
 
 Casimir: Odile brought us here to learn Herring. We stood in the rain and watched people miss trams.
 
@@ -348,6 +358,16 @@ Berit: Sunday, at the Weighhouse. Bring a dry shirt. # pace: walk # aim: Go home
 
 * [Walk home. # at: square-edge]
 
+- -> weighhouse_lobby
+
+// ------------------------------------------------------------------
+=== weighhouse_lobby ===
+
+// NEW: chapter one's lobby, with the porters' clogs in it
+Herring needs a crowd, and you teach one to lift patients. All eight of them said yes before you told them what it was. # scene: weighhouse-lobby # music: off # way: Sunday, at the Weighhouse. # aim: Go through to the stage.
+
+* [Go through to the stage. # at: pass-door]
+
 - -> porters
 
 // ------------------------------------------------------------------
@@ -355,7 +375,7 @@ Berit: Sunday, at the Weighhouse. Bring a dry shirt. # pace: walk # aim: Go home
 ~ c02_stage = "places"
 
 // NEW: the porters: Wen, Oskar and Mags, and five more who are not named
-Herring needs a crowd, and you teach one to lift patients. Eight hospital porters are on the stage in their socks, and Casimir has just danced it for them. # scene: weighhouse-stage # music: off # way: Sunday, at the Weighhouse. # aim: Get the porters started.
+Eight hospital porters are on the stage in their socks, and Casimir has just danced it for them. # scene: weighhouse-stage # music: off # way: Down two steps, in the dark. # aim: Get the porters started.
 
 Mags: Is there a certificate?
 
@@ -546,6 +566,28 @@ EAR: Thirteen.
 // ------------------------------------------------------------------
 // Said in passing. One function for each scene id. how: near, pass, touch, run, back, early, name, look, try, help, off1, off2, off3.
 
+=== function bark_vold_street(what, how) ===
+{
+- what == "street-door" && how == "near":
+    KNEE: One flight. I counted the windows.
+- what == "bicycle" && how == "name":
+    Look at the bicycle.
+- what == "bicycle" && how == "look":
+    The bicycle isn't locked. The notice on the wall says that bicycles will be taken away.
+- what == "lit-window" && how == "name":
+    Look up at the lit window.
+- what == "lit-window" && how == "look":
+    Somebody walks across, turns, and walks back. It's Casimir, finding out where to stand when you come in.
+- what == "brass-plate" && how == "name":
+    Read the brass plate.
+- what == "brass-plate" && how == "look":
+    VOLD, DANCE. It's been polished so hard that the V is going. In a year or two it'll say OLD.
+- what == "bin" && how == "name":
+    Look in the bin.
+- what == "bin" && how == "look":
+    The bin's full of satin shoes, all worn through at the same toe. They've had the same teacher.
+}
+
 === function bark_vold_studio(what, how) ===
 {
 - what == "mirror" && how == "near":
@@ -562,7 +604,7 @@ EAR: Thirteen.
 - what == "window" && how == "name":
     Look out of the window.
 - what == "window" && how == "look":
-    Four floors down is the square where the trams turn round.
+    One floor down is the street, and the rain. Round the corner you can hear the trams turning in the square.
 - what == "telephone" && how == "near":
     HANDS: Face down, on the floor. Kicked there.
 - what == "store-door" && how == "early":
@@ -647,6 +689,25 @@ EAR: Thirteen.
     Casimir holds an arm out in front of you, until thirteen.
 - what == "herring" && how == "help":
     Casimir: Over, up, down, turn, kick, back. And look.
+}
+
+// NEW: chapter one has bark_weighhouse_lobby already, as it has the stage's
+=== function c02_bark_weighhouse_lobby(what, how) ===
+{
+- what == "pass-door" && how == "near":
+    Through the door you can hear one person dancing, and eight people keeping quiet.
+- what == "umbrella" && how == "name":
+    Look at the umbrella.
+- what == "umbrella" && how == "look":
+    An umbrella, rolled as thin as a stick. Nobody from the hospital brought that.
+- what == "clogs" && how == "name":
+    Look at the clogs.
+- what == "clogs" && how == "look":
+    Hospital clogs, eight pairs, put to dry by the radiator. You could bath a baby in the last pair.
+- what == "notice-board" && how == "name":
+    Read the notice board.
+- what == "notice-board" && how == "look":
+    There's a new card next to the demolition order. ONE HEAVY PERSON WANTED, SATURDAY. ROPE PROVIDED.
 }
 
 // NEW: chapter one has bark_weighhouse_stage already. The world should ask for c02_ and the name first

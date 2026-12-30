@@ -29,6 +29,7 @@ import { begin, watchOn, watchView, watchAt, endWatch, crowd as porters, theirs,
 import { startElbow, elbowOn, elbowGrip } from './elbow.js';
 import { roam, places, shoes, off, teach, SIDE } from './chapter2-walk.js'; /* and on the stage nobody vanishes */
 import { joinBench, toBench, atBench } from './chapter2-bench.js'; /* after Herring they go and sit down, in sight */
+import { joinStreet, fromStreet } from './chapter2-street.js'; /* the street outside, and the lobby on Sunday */
 import { joinTop, fromTop } from './top.js'; /* from the top, or Herring once more: what Pell asks after the practice */
 
 // ---- which chapter ----
@@ -36,6 +37,7 @@ const Q = new URLSearchParams(location.search), shelf = { get(k) { try { return 
 const alone = { laying_out: 'restore', told: 'unknown', facing: 'home' };
 export const FROM2 = { studio: ['vold_studio', 'blank', alone], store: ['store', 'vold-studio', alone], square: ['square', 'vold-studio', { ...alone, saw_shirt: true, c02_saw_envelope: true }], bench: ['bench', 'tram-terminus', { ...alone, saw_shirt: true, c02_saw_envelope: true, sure_herring: .7 }, () => atBench(the)], porters: ['porters', 'tram-terminus', { ...alone, saw_shirt: true, letter: 'read', sure_herring: .7 }], 'herring-decision': ['herring_decision', 'weighhouse-stage', { ...alone, saw_shirt: true, letter: 'read', sure_herring: .9, theory: 'count' }] };
 Object.assign(FROM2, fromTop(alone));
+Object.assign(FROM2, fromStreet(alone));
 const test = Q.get('test'), asked = Q.get('chapter'), ch = Q.get('ch'); /* ch: which chapter is open, said in the address too, so that going from one to the other does not rest on the browser keeping anything (a page inside another page may keep nothing). Unlike chapter=2 it begins nothing again */ if (asked === '1' || ch === '1') shelf.set(OPENED, null);
 export const TWO = !test && !!window.MARKING_STORY_2 && (asked === '2' || Q.get('from') in FROM2 || !asked && !Q.get('from') && (ch === '2' || ch !== '1' && shelf.get(OPENED) === '2'));
 let the = null; // the world, once it goes anywhere
@@ -200,4 +202,5 @@ if (TWO) {
   // ---- a door before its time, or a thing: somebody says what is still to do ----
   addEventListener('keydown', e => { if (e.key !== ' ' || e.repeat || !the || !ours(the) || the.bout || the.finale || the.leaving || the.nearest() || !Object.keys(the.hot).length) return; const id = ['store-door', 'studio-door', 'square-edge'].find(n => { const s = the.set.spots[n]; return s && Math.abs(s.x - the.b.x) < .5; }) || Object.keys(the.set.spots).find(n => Math.abs(the.set.spots[n].x - the.b.x) < .4) && 'thing'; if (id && the.t - (the.early2 || -9) > 2) { the.early2 = the.t; the.remark(id, 'early'); } }, true);
   joinBench(W); joinFloor(W); joinTop(W, { BOUTS, KINDS, HOW });
+  joinStreet(W);
 }
