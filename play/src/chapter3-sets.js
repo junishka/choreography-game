@@ -64,8 +64,9 @@ export const craneQuay = make('crane-quay', { k: 137, f: 712, horizon: 530, see:
     bollard: { x: at(1460, 928), y: up(900, 928), z: Z(928) }, /* the left side of the rope that is round it */
     gate: X(1500),
     fromCab: { x: X(545), z: walk, face: 0, noor: X(850) },
-    watch: { x: X(545), z: Z(836) }, /* where she stands to see Noor dance: clear of the way out, which goes as far as 640 */
-    audience: { x: at(1190, 925), z: Z(925) }, /* between us and the belt, at the edge of the light */
+    audience: { x: at(800, 900), z: Z(900) }, /* between us and the belt, at the edge of the light, and clear of the rope */
+    ropeEnd: { x: at(1242, 955), z: Z(955) }, /* the loose end of the painted coil: the rope that is danced on goes on from it */
+    bollardTop: { x: at(1497, 949), y: up(806, 949), z: Z(949) },
   },
   things: [
     over('quay-leg-left', [225, 500, 450, 920], 911),
@@ -83,6 +84,8 @@ export const craneQuay = make('crane-quay', { k: 137, f: 712, horizon: 530, see:
     flask: spot(455, [437, 800], { face: 1.9 }),
     belt: spot(1000, [1000, 830], { face: .2 }),
     'long-rope': spot(1355, [1375, 935], { face: 1.4 }),
+    watch: spot(1345, [1000, 640], { face: Math.PI }), /* from where the rope left her, on Noor's right: she needn't walk through her */
+    'empty-belt': spot(1180, [1180, 830], { face: Math.PI - .3 }),
     bollard: spot(1490, [1497, 830], { face: 1.2 }),
     'score-board': spot(1560, [1660, 640], { face: 0 }),
     'quay-end': spot(1800, [1880, 600], { face: 0 }),
@@ -220,22 +223,15 @@ export function drawQuaySky(w, g, V) {
   }
 }
 
-// ---- Noor's white helmet, on the crate beside the flask once she has taken it off. It lies on top of the cut-out crate ----
-export function helmetOnCrate(w, front, g) {
-  const c = w.set.at?.crate;
-  if (!c || !w.shown?.helmetOff) return;
-  front.push([w.set.things.find(T => T.id === 'quay-crate').front + .01, () => {
+// ---- Noor's white helmet, on top of the bollard once she has taken it off ----
+export function helmetOff3(w, front, g) {
+  const c = w.set.at?.bollardTop; if (!c || !w.shown?.helmetOff) return;
+  front.push([w.set.things.find(T => T.id === 'quay-bollard').front + .01, () => {
     const A = w.at(c.z), x = A.x(c.x), y = A.y(c.y, c.z), u = A.S, out = w.shown.lightsOut;
     g.save();
-    g.fillStyle = out ? '#6c7384' : '#ece8dc';
-    g.strokeStyle = INK;
-    g.lineWidth = 1.6;
-    g.beginPath();
-    g.arc(x, y - .03 * u, .115 * u, Math.PI, 0);
-    g.closePath();
-    g.fill();
-    g.stroke();
-    line(g, [[x - .145 * u, y - .025 * u], [x + .145 * u, y - .025 * u]], { w: 2.2, color: INK, straight: true, seed: 44 });
+    g.fillStyle = out ? '#6c7384' : '#ece8dc'; g.strokeStyle = INK; g.lineWidth = 1.6;
+    g.beginPath(); g.arc(x, y - .02 * u, .115 * u, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
+    line(g, [[x - .15 * u, y - .012 * u], [x + .15 * u, y - .012 * u]], { w: 2.2, color: INK, straight: true, seed: 44 });
     g.restore();
   }]);
 }
@@ -263,75 +259,33 @@ export function drawCabBox(w, g, V) {
   g.restore();
 }
 
-// ---- thick pale rope drawn as a hanging curve between two 3D points (x, y, z) ----
-export function drawRope(w, g, A, B, len, slackOnFloor = false) {
-  const va = w.at(A[2]), vb = w.at(B[2]);
-  const [x0, y0] = [va.x(A[0]), va.y(A[1], A[2])];
-  const [x1, y1] = [vb.x(B[0]), vb.y(B[1], B[2])];
-  const d = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]);
-  const slack = Math.max(0, len - d);
-  const sag = slackOnFloor ? 1.0 : Math.min(1.15, Math.sqrt(Math.max(0, len * len - d * d)) * .48);
-  const pts = [];
-  const N = 14;
+// ---- the thick pale rope between two places (x, y, z). It hangs as low as its length lets it, and what is too much for that lies on the ground in a loose curve ----
+export function drawRope(w, g, A, B, len) {
+  const d = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]), sag = Math.sqrt(Math.max(0, len * len - d * d)) * .4, N = 26, pts = [], low = [];
   for (let i = 0; i <= N; i++) {
-    const t = i / N;
-    const wx = A[0] + (B[0] - A[0]) * t;
-    const wz = A[2] + (B[2] - A[2]) * t;
-    const floorY = 0.03;
-    const linY = A[1] + (B[1] - A[1]) * t;
-    const drop = Math.sin(t * Math.PI) * sag;
-    const wy = slackOnFloor ? Math.max(floorY, linY - drop * 1.4) : Math.max(floorY, linY - drop);
-    const Vt = w.at(wz);
-    pts.push([Vt.x(wx), Vt.y(wy, wz)]);
+    const t = i / N, y = A[1] + (B[1] - A[1]) * t - 4 * t * (1 - t) * sag, over = Math.max(0, .03 - y), wave = Math.min(.2, over * .45) * Math.sin(t * 15 + 1) * Math.min(1, t * 5, (1 - t) * 5), z = A[2] + (B[2] - A[2]) * t + wave, V = w.at(z), x = V.x(A[0] + (B[0] - A[0]) * t);
+    pts.push([x, V.y(Math.max(.03, y), z)]); low.push([x, V.y(0, z) + 2, Math.max(.03, y)]);
   }
-  const taut = d >= len * .98 && !slackOnFloor;
-  // Soft shadow on concrete when slack is low
-  if (slack > .15 || slackOnFloor) {
-    g.save();
-    g.strokeStyle = 'rgba(12,12,16,.26)'; g.lineWidth = 5; g.lineCap = g.lineJoin = 'round';
-    g.beginPath();
-    pts.forEach(([x], i) => { const wz = A[2] + (B[2] - A[2]) * i / N; g[i ? 'lineTo' : 'moveTo'](x, w.at(wz).y(0, wz) + 2); });
-    g.stroke();
-    g.restore();
-  }
-  line(g, pts, { w: taut ? 5.2 : 6.0, color: '#2b231d', seed: 92 });
-  line(g, pts, { w: taut ? 3.2 : 3.8, color: taut ? '#e6d8b5' : '#cfc09b', seed: 93 });
-  return { x0, y0, x1, y1, d, taut };
+  g.save(); g.lineCap = g.lineJoin = 'round'; /* its shadow, darkest where it touches */
+  for (let i = 0; i < N; i++) { const h = (low[i][2] + low[i + 1][2]) / 2; g.strokeStyle = `rgba(12,12,16,${(.34 - Math.min(.22, h * .3)).toFixed(2)})`; g.lineWidth = 5 + Math.min(4, h * 5); g.beginPath(); g.moveTo(low[i][0], low[i][1]); g.lineTo(low[i + 1][0], low[i + 1][1]); g.stroke(); }
+  g.restore();
+  const taut = d >= len * .98, c = w.shown?.lightsOut ? ['#14161c', '#6d6f78'] : ['#2b231d', taut ? '#e6d8b5' : '#d8caa5'];
+  line(g, pts, { w: taut ? 5.2 : 6, color: c[0], seed: 92 }); line(g, pts, { w: taut ? 3.2 : 3.8, color: c[1], seed: 93 });
 }
 
-// ---- finger-walk vignette on the cab window sill (act: fingers-fall) ----
-export function drawFingersFall(w, g) {
-  const F = w.fingersFall; if (!F) return;
-  const u = clamp(F.t / 7.5), a = smooth(0, .5, F.t) * (1 - smooth(6.8, 7.6, F.t));
-  if (a <= .01) return;
-  const W = 220, H = 136, V = w.view(), [PX, PY] = w.set.pixel, x0 = Math.max(12, V.x(PX(745)) - W / 2), y0 = V.y(PY(572), 0) - H; /* it stands on the sill, beside the egg cup */
-  g.save();
-  g.globalAlpha = a;
-  // Torn parchment inset over the sill
-  shape(g, [[x0, y0 + 2], [x0 + W, y0], [x0 + W - 2, y0 + H], [x0 + 2, y0 + H - 1]], '#e8dcb8', { straight: true });
-  line(g, [[x0, y0 + 2], [x0 + W, y0], [x0 + W - 2, y0 + H], [x0 + 2, y0 + H - 1], [x0, y0 + 2]], { w: 1.4, color: INK, straight: true, seed: 31 });
-  // Metal sill line
-  const sy = y0 + H - 30;
-  line(g, [[x0 + 18, sy], [x0 + W - 18, sy]], { w: 2.2, color: '#4c555f', straight: true, seed: 32 });
-  // Two fingers acting out the two falls: lean -> spin -> down -> leg up -> over -> up (twice)
-  const cyc = (F.t % 3.4) / 3.4;
-  const bx = x0 + 62 + cyc * 126;
-  let tilt = 0, down = 0, legUp = 0;
-  if (cyc < .18) tilt = -.45;
-  else if (cyc < .34) tilt = Math.sin((cyc - .18) / .16 * Math.PI * 2) * .35;
-  else if (cyc < .62) { down = 1; tilt = .75; legUp = smooth(.38, .54, cyc); }
-  else if (cyc < .80) { down = 1 - smooth(.62, .80, cyc); tilt = .3 * down; }
-  const py = sy - 34 + down * 24;
-  // Palm + wrist coming from upper right
-  line(g, [[bx + 54, py - 32], [bx + 12, py - 10]], { w: 9, color: '#dcb89a', seed: 33 });
-  line(g, [[bx + 54, py - 32], [bx + 12, py - 10]], { w: 1.5, color: INK, seed: 34 });
-  // Index and middle fingers as two legs
-  const f1 = [bx - Math.sin(tilt) * 28, sy - (down ? 3 : 0)];
-  const f2 = [bx + 12 - Math.sin(tilt) * 24 + legUp * 20, sy - legUp * 36];
-  for (const tip of [f1, f2]) {
-    line(g, [[bx + 6, py - 8], tip], { w: 6, color: '#e2bfa2', seed: 35 });
-    line(g, [[bx + 6, py - 8], tip], { w: 1.3, color: INK, seed: 36 });
+// the turns of it round somebody's waist. turns: how many, in parts of one as well
+export function drawTurns(w, g, b, turns) {
+  const p = b.joint('pelvis'), V = w.at(p[2]), x = V.x(p[0]), y = V.y(p[1] + .07, p[2]), rx = V.S * .155, ry = V.S * .035;
+  for (let i = 0; i < Math.ceil(turns); i++) {
+    const part = Math.min(1, turns - i), n = 12, pts = []; if (part < .06) break;
+    for (let j = 0; j <= n; j++) { const a = Math.PI * (1 - part * j / n); pts.push([x + Math.cos(a) * rx, y - i * V.S * .034 + Math.sin(a) * ry]); }
+    line(g, pts, { w: 6, color: '#2b231d', seed: 80 + i, bow: 0 }); line(g, pts, { w: 3.8, color: '#e6d8b5', seed: 84 + i, bow: 0 });
   }
-  letter(g, 'lean, spin, down, leg, up', x0 + W / 2, y0 + H - 10, 14, { align: 'center', color: '#5c4e3e', tilt: 0 });
-  g.restore();
+}
+
+// ---- two of her fingers dance it on the cab's window sill (act: fingers-fall). t: seconds. Gives where the hand is and how the two fingers stand, for arms3() ----
+export const SILL = { x: (872 - 79) / 283, y: .80, z: .02, len: 7.4 };
+export function sillFingers(t) {
+  const c = t % 3.7, e = (a, b) => smooth(a, b, c), down = e(1.35, 1.75) - e(2.75, 3.35), lean = e(.2, .6) - e(.75, .95), spin = e(.9, 1.5) - e(3.2, 3.7), leg = e(1.8, 2.1) - e(2.35, 2.7), step = Math.max(0, Math.sin(t * 9)) * (1 - smooth(.1, .5, c) + smooth(3.3, 3.5, c));
+  return { at: [SILL.x - .10 * e(0, .8) + .1 * e(2.7, 3.7), SILL.y + .125 - down * .062, SILL.z], dir: [-.25 - lean * .75 + down * .9, -1 + down * .72, .15], palm: [-.5 + spin * .9, -.25 - down * .6, .8 - spin * .5], fing: [.05 + .45 * step + leg * -.35, .05 + .4 * (1 - step) * (step > 0 ? 1 : 0) + down * .2, .9, .92, 0, 0, .65, .05, 0] };
 }

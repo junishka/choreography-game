@@ -18,7 +18,8 @@ const HEAD = .4;
 export function pose3(w, f, place, out) {
   const m = w.m, p = m.i.pelvis * 3, q = m.at(f / m.fps, w.clip3Raw ||= new Float32Array(m.n * 3));
   const k = m.n * 3, D = m.data, r = Math.round(place.ref ?? FROM3), ox = D[r * k + p], oz = D[r * k + p + 2];
-  w.passage.calm(q, HEAD);
+  if (place.small > .01) q.set(w.passage.smaller(q, place.small, w.clip3Small ||= new Float32Array(m.n * 3), place.leg)); /* only marked, by whoever is still learning it: see smaller() in passage.js */
+  w.passage.calm(q, HEAD); place.own?.(w, q, f);
   const a = (place.turn || 0) * Math.PI / 180, C = Math.cos(a), S = Math.sin(a), K = place.scale || 1, y = w.set.ground(place.x) * 1000;
   for (let i = 0; i < q.length; i += 3) {
     const x = q[i] - ox, z = q[i + 2] - oz;
@@ -74,7 +75,7 @@ export function wear3(w, b, dt) {
   if (N) { at = pose3(w, N.f, N.place, M); to = M; }
   if (b.clip3Cut) { b.clip3Fade = null; b.clip3Cut = false; }
   else if (N ? !was || Math.abs(N.f - was.f) > 16 || N.place !== was.place : was) {
-    b.clip3Fade = { t: 0, len: N ? .45 : .55, from: (b.clip3Shown || b.pose).slice() };
+    b.clip3Fade = { t: 0, len: N ? .55 : .55, from: (b.soft3?.shown || b.pose).slice() }; /* from what was last seen of her. It was from the last dance she did, wherever that had been */
   }
   if (!N && was) { b.place(b.x, b.z, b.heading); b.face = Math.cos(b.heading) < 0 ? Math.PI : 0; }
   b.clip3Was = N ? { f: N.f, place: N.place } : null;
@@ -86,12 +87,11 @@ export function wear3(w, b, dt) {
   }
   if (to !== b.pose) b.pose.set(to);
   if (at) {
-    b.x = at.x; b.z = at.z; b.vx = b.vz = 0;
+    const p = w.m.i.pelvis * 3; b.x = F ? b.pose[p] / 1000 : at.x; b.z = F ? b.pose[p + 2] / 1000 : at.z; b.vx = b.vz = 0; /* where she is seen, and not where she is going: she is drawn round this point, and was outside her own drawing while the one body turned into the other */
     b.heading = b.face = w.passage.heading(b.pose);
     b.walkW = b.runW = 0;
     if (N.loud) contactSounds(w, b, N.loud);
   }
-  (b.clip3Shown ||= new Float32Array(w.m.n * 3)).set(b.pose);
 }
 
 // Lead the post's right arm so the center of the post's palm wraps cleanly around the dancer's right wrist
@@ -113,7 +113,7 @@ export function reachPost(w, postBody, target, { closed = false, recoil = 0 } = 
   postBody.fing = [OPEN.slice(), closed ? SHUT.slice() : OPEN.slice()];
 }
 
-// Feet and hands touching the rubber belt make quiet percussive steps
+// Feet and hands touching the rubber belt are heard: a hand is as soft on it as a bare foot, and nothing like her knuckles in the cab
 function contactSounds(w, b, level) {
   const i = w.m.i;
   b.down3 ||= { l: { on: true, t: 0 }, r: { on: true, t: 0 }, lh: { on: false, t: 0 }, rh: { on: false, t: 0 } };
@@ -126,7 +126,7 @@ function contactSounds(w, b, level) {
     const hy = b.pose[i[c + 'Hand'] * 3 + 1], H = b.down3[c + 'h'];
     if (H.on ? hy > 160 : hy < 85) {
       H.on = !H.on;
-      if (H.on && w.t - H.t > .25) { H.t = w.t; w.sound.make('knuckle', { level: level * .65 }); }
+      if (H.on && w.t - H.t > .25) { H.t = w.t; w.sound.foot('lino', level * .8); }
     }
   }
 }

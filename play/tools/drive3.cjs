@@ -6,10 +6,13 @@
 //   FPS=1     times every frame and prints, by place and round: frames a second, frames over 20 ms, longest frame, seconds
 //   MARK=1    skips every round and watched dance with M
 //   PRESS=1   plays with "press once to begin, once to end" switched on
+//   TOP=1     when Noor asks: her half once more, then from the top, then on
+//   JUMPS=1   measures every frame: how far each person's pelvis, hands and feet go in it, and prints the largest outside cuts, who was put somewhere else behind a cut, who stood in whom, and who slid with still legs
 const L = require('./lib.cjs');
 const [, , q = '?figure=plain&chapter=3', pre = '-', prefs = '', most = '700'] = process.argv;
 const P = prefs.split(',').filter(Boolean).map(x => new RegExp(x));
 const { LATE, WRONG, MARK, PRESS } = process.env;
+const tops = process.env.TOP ? [/yours again|once more/, /From the top/] : []; /* TOP=1: what is answered when Noor asks, one after the other, before going on (as drive2.cjs with Pell). Without it, it goes on at once */
 
 (async () => {
   const h = await L(q);
@@ -72,6 +75,32 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
     };
   });
 
+  if (process.env.JUMPS) await ev(() => {
+    const W = MARKING.world, up = W.update.bind(W), I = W.m.i, PARTS = ['pelvis', 'lHand', 'rHand', 'lToe', 'rToe'];
+    const J = W.jumps3 = { move: [], put: [], over: [], slide: [], top: {} };
+    let old = {}, cuts = W.cuts || 0, set = W.set.id;
+    const take = b => PARTS.map(n => [b.pose[I[n] * 3] / 1000, b.pose[I[n] * 3 + 1] / 1000, b.pose[I[n] * 3 + 2] / 1000]);
+    const where = () => ({ t: +W.t.toFixed(2), at: W.bout ? W.bout.id + ' ' + W.bout.state + ' ' + (W.bout.c || 0).toFixed(1) : W.watch3 ? W.watch3.id + ' ' + W.watch3.t.toFixed(1) : (MARKING.line?.text || MARKING.choices[0]?.text || '').slice(0, 40) });
+    W.update = dt => {
+      up(dt);
+      const now = { Berit: [W.b, take(W.b)] };
+      for (const n in W.people || {}) if (!W.people[n].gone) now[n] = [W.people[n].b, take(W.people[n].b)];
+      const cut = (W.cuts || 0) !== cuts || W.set.id !== set;
+      for (const n in now) {
+        const q = now[n][1], o = old[n]; if (!o || W.set.id !== set) continue;
+        const d = q.map((v, i) => Math.hypot(v[0] - o.q[i][0], v[1] - o.q[i][1], v[2] - o.q[i][2])), most = Math.max(...d), i = d.indexOf(most);
+        if (cut) { if (d[0] > .15) J.put.push({ who: n, m: +d[0].toFixed(2), ...where() }); continue; }
+        const v = most / Math.max(dt, .001), T = J.top[n + ' ' + PARTS[i]] ||= { m: 0 };
+        if (most > T.m) J.top[n + ' ' + PARTS[i]] = { m: +most.toFixed(2), v: +v.toFixed(1), ...where() };
+        if (d[0] > .2 || v > 13 && most > .3) J.move.push({ who: n, part: PARTS[i], m: +most.toFixed(2), pelvis: +d[0].toFixed(2), v: +v.toFixed(1), ...where() });
+        const rel = [3, 4].map(k => Math.hypot(q[k][0] - q[0][0] - o.q[k][0] + o.q[0][0], q[k][2] - q[0][2] - o.q[k][2] + o.q[0][2])), go = Math.hypot(q[0][0] - o.q[0][0], q[0][2] - o.q[0][2]), S = J.slide.find(s => s.who === n && W.t - s.end < .25);
+        if (go / dt > .25 && Math.max(...rel) < go * .12) { if (S) { S.end = W.t; S.m += go; } else J.slide.push({ who: n, end: W.t, m: go, ...where() }); }
+      }
+      const N = now.Noor; if (N && now.Berit) { const d = Math.hypot(N[1][0][0] - now.Berit[1][0][0], N[1][0][2] - now.Berit[1][0][2]), S = J.over.at(-1); if (d < .48) { if (S && W.t - S.end < .3) { S.end = W.t; S.d = Math.min(S.d, +d.toFixed(2)); S.s = +(S.end - S.t).toFixed(1); } else J.over.push({ end: W.t, d: +d.toFixed(2), s: 0, ...where() }); } }
+      old = Object.fromEntries(Object.entries(now).map(([n, [, q]]) => [n, { q }])); cuts = W.cuts || 0; set = W.set.id;
+    };
+  });
+
   const S = () => ev(() => {
     const M = MARKING, w = M.world, B = w.bout, l = M.line;
     return {
@@ -88,7 +117,7 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
         sx: c.at && w.spot(c.at) ? w.apart().find(o => o[0] === c.at)?.[1] : undefined,
       })),
       bout: B && {
-        id: B.id, k: B.data.kind, state: B.state, over: B.over, auto: !!B.auto,
+        id: B.id, k: B.data.kind, state: B.state, came: B.came ?? true, over: B.over, auto: !!B.auto,
         place: B.startAt?.x ?? B.ps?.x ?? null,
         c: B.c, c0: B.c0, c1: B.c1,
         next: B.next?.(),
@@ -177,6 +206,7 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
         await w(40);
         continue;
       }
+      if (B.state === 'ready' && !B.came) { await w(60); continue; }
       if (B.state === 'ready') {
         await clear();
         await w(350);
@@ -292,6 +322,19 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
     await clear();
   };
 
+  const fromTop = async () => { // the run from the top: the keys that are asked for at the count she is on, read off the round's own list. LATE lets go once in the middle of each kind of part, and comes late once to each
+    await ev(() => { const B = MARKING.world.bout; MARKING.world.topRun = B; }); let shown = 0, late = {}, k = null; const odd = {}, pics = [.6, 5, 9.3, 14, 19, 23.5, 26.5, 30, 34.5, 35.9, 37, 40.2, 41.4, 44, 50, 53.5, 55.2, 57.4, 59.8, 60.6, 62.4, 64.5, 67, 69.3, 70.4, 73.5, 76, 77.6];
+    for (;;) { const s = await ev(() => { const w = MARKING.world, B = w.bout; if (B?.id !== 'mooring-top' || B.over) return null; return { state: B.state, x: B.startAt.x, g: B.g, slip: B.strip() || B.strip3(), aim: B.running ? B.clock : 0, hang: B.hang && { what: B.hang.what, said: B.hang.said, key: B.hang.key }, way: B.part.way, asks: B.asks.map(({ do: d, key, at, to }) => ({ d, key, at, to })), hit: B.asks.map(a => !!a.hit), grip: B.grip && { key: B.grip.key, to: B.grip.to, swap: B.grip.W.swap }, end: B.end, on: Object.keys(B.virtual || {}).find(k => B.virtual[k]) }; }); if (!s) break;
+      if (MARK) { await w(800); await key('m'); await w(1500); continue; } if (s.state === 'place') { await goto(s.x); await w(300); continue; } if (s.state === 'ready') { await w(500); await shot('top-ready'); await key('Space'); await w(60); continue; }
+      { const L = s.slip.list, at = L.findIndex(q => q.lit), lit = L[at]?.plus ? null : L[at], hold = L.slice(0, at + 1).reverse().find(q => q.bar), t = s.slip.say, k = t.match(/[↑↓←→]|space/)?.[0], line = `${t} | ${lit ? lit.n + ' ' + (hold?.bar.text || '-') : 'none lit'}`; if (k && lit && !(hold?.bar.text || '').includes(k) && !/^Eight/.test(t) && !/Press/.test(PRESS ? t : '')) (odd[line] = (odd[line] || 0) + 1); if (/Too soon/.test(t) && !LATE) odd['TOLD ' + line] = 1; } /* the line under the strip and the number lit are about the same count */
+      const g = s.g; if (shown < pics.length && g >= pics[shown]) { await shot('top-' + pics[shown]); shown++; }
+      const G = s.asks.find(a => a.d === 'press' && g >= a.at - .06 && g < a.to - .15), H = s.grip && g < s.grip.to - (s.grip.swap ? .03 : .15) ? s.grip : null, T = s.asks.findIndex((a, i) => a.d === 'tap' && !s.hit[i] && g >= a.at - .08 && g < a.at + .9), slip = LATE && G && g > G.at + 1.2 && g < G.to - 1.6 && !late[s.way + 'go'], slow = LATE && G && !slip && !late[s.way + 'in'] && g < G.at + .6 && G.at > 3; let want = /long|bow/.test(s.hang?.what) ? null : (H || G)?.key || (T < 0 && /early|late/.test(s.hang?.what) ? s.hang.key : null); /* a key once taken is held to its end, as a person does it. The run said "Too soon" to this player when it let go of the next one again before its count */
+      if (slip) { late[s.way + 'go'] = 1; await set(null); await w(900); await shot('top-let-go-' + s.way); continue; } if (slow) { late[s.way + 'in'] = 1; await set(null); await w(1000); await shot('top-late-' + s.way); }
+      if (LATE && T >= 0 && !late.tap) { late.tap = 1; await w(1100); await shot('top-late-tap'); }
+      if (T >= 0) await key(K[s.asks[T].key], 40); await set(want); await w(12);
+      async function set(q) { if (PRESS) { if ((s.on || null) !== q) { await key(K[q || s.on], 30); if (q && s.on === q) await key(K[q], 30); } return; } if (k === q) return; if (k) await press(K[k], false); if (q) await press(K[q], true); k = q; } }
+    await clear(); await w(100); await shot('top-end'); console.log('  the line and the lit number apart, or told off with the right keys:', JSON.stringify(odd)); console.log('  from the top:', await ev(() => { const B = MARKING.world.topRun, F = B.frames, d = F.slice(1).map((f, i) => f - F[i]); if (!F.length) return 'nothing danced'; return `frames ${F[0].toFixed(0)} to ${F.at(-1).toFixed(0)}, longest step ${Math.max(...d).toFixed(2)}, steps back ${d.filter(x => x < -1e-6).length}, waits ${B.waits}\n    ` + B.parts.map(p => { const f = F.filter(x => x >= p.frames[0] - 1e-3 && x <= p.frames[1] + 1e-3); return `${p.way} ${p.frames.join('-')}: danced ${f[0]?.toFixed(1)} to ${f.at(-1)?.toFixed(1)}`; }).join('\n    ') + `\n    her count less the music's, at each part's first count and after each wait${B.silent ? ' (NO SOUND: the page kept the count)' : ''}: ` + B.met.map(([f, n, d]) => `${f} on ${n.toFixed(2)}: ${d.toFixed(3)}`).join(', '); })); };
+
   // Play mooring-rope by keyboard: track Noor to keep rope off ground, then hold Space to lean
   const playRope = async id => {
     let pics = 0, leanShot = false;
@@ -344,6 +387,7 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
       if (!B || B.id !== id || B.over) break;
       if (B.auto) { await w(100); continue; }
       if (B.state === 'place') { await clear(); await goto(B.place); await w(300); continue; }
+      if (B.state === 'ready' && !B.came) { await w(60); continue; }
       if (B.state === 'ready') {
         if (!readyShot) { readyShot = true; await w(350); await shot(id + '-ready'); }
         await key('Space', 60);
@@ -427,6 +471,7 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
         }
         if (B.over || B.auto) { await w(180); continue; }
         if (B.k === 'phrase3') await playPhrase(B.id);
+        else if (B.k === 'top') await fromTop();
         else if (B.k === 'rope') await playRope(B.id);
         else if (B.k === 'post') await playPost(B.id);
         continue;
@@ -448,11 +493,11 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
 
       // Choices
       if (s.ch.length) {
-        const c = P.map(r => s.ch.find(c => r.test(c.t))).find(Boolean) || s.ch[0];
+        const asks = s.ch.find(c => /Another night|That'll do/.test(c.t)), c = asks ? (tops.length ? s.ch.find(c => tops[0].test(c.t)) : asks) : P.map(r => s.ch.find(c => r.test(c.t))).find(Boolean) || s.ch[0];
         const idx = s.ch.indexOf(c);
         if (last !== c.t) console.log(T(), '>', c.t, c.at ? '@' + c.at : '');
         else if ((asked[c.t] = (asked[c.t] || 0) + 1) > 8) { console.log('STUCK', await h.st()); break; }
-        last = c.t;
+        last = c.t; if (asks && tops.length) tops.shift();
         await w(450);
         if (c.dec) await shot('decision');
         if (c.sx != null) {
@@ -500,6 +545,11 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
   })));
   console.log('walked by itself', await ev(() => JSON.stringify(MARKING.world.strays)));
   if (process.env.FPS) console.log('FPS', JSON.stringify(Object.fromEntries(Object.entries(await ev(() => window.__ft)).map(([k, r]) => [k, [Math.round(1000 * r.n / r.ms), r.late, Math.round(r.worst), Math.round(r.ms / 1000)]]))));
+  if (process.env.JUMPS) {
+    const J = await ev(() => { const J = MARKING.world.jumps3; return { ...J, slide: J.slide.filter(s => s.m > .12).map(s => ({ ...s, m: +s.m.toFixed(2), end: undefined })), over: J.over.map(o => ({ ...o, end: undefined })) }; });
+    for (const k of ['move', 'put', 'over', 'slide']) { console.log(k.toUpperCase()); for (const r of J[k]) console.log('  ', JSON.stringify(r)); }
+    console.log('TOP'); for (const k in J.top) console.log('  ', k, JSON.stringify(J.top[k]));
+  }
   console.log('errors', [...new Set(h.errs)].slice(0, 8));
   await h.b.close();
 })();

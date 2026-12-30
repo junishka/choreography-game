@@ -7,7 +7,8 @@
 //   - Being late or pressing wrong slows the clip to a tenth and waits (never restarts).
 import { TUNE } from './tuning.js';
 import { clamp, lerp, smooth } from './draw.js';
-import { FROM3, frame3, pose3, postSpot, reachPost, SUNG3, LEARN3, WRIST_GO } from './chapter3-clip.js';
+import { come3, at3, begins3, step3 } from './chapter3-move.js';
+import { FROM3, frame3, postSpot, SUNG3, LEARN3, WRIST_GO } from './chapter3-clip.js';
 
 export const KEYS3 = {
   // Three 1: Out (plain single taps, as plain as chapter two)
@@ -65,8 +66,8 @@ export const PHRASES3 = {
   'mooring-again': {
     counts: [19, 24], pace: LEARN3, cue: 'learn-mooring-noor',
     shiftX: -.5,
-    pupil: { dx: 1.65, dz: -.55, behind: .8 },
-    off: (what, n) => (what === 'wrong' || what === 'early') ? 'off1' : n >= 24 ? 'off3' : 'off1',
+    pupil: { dx: 1.65, dz: -.55, behind: 1.1, small: .3, leg: .5 },
+    off: (what, n) => n >= 24 ? 'off3' : 'off1',
   },
   'mooring-noor': {
     counts: [1, 24], pace: SUNG3, cue: 'learn-mooring-noor',
@@ -75,6 +76,7 @@ export const PHRASES3 = {
   },
 };
 
+export const COUNT_IN = ['And.', 'Five.', 'Six.', 'Seven.', 'Eight.'];
 export const HELD3 = {};
 const MAP3 = { arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right', arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', ' ': 'space', enter: 'space', shift: 'shift' };
 export function listen3(w) {
@@ -108,13 +110,12 @@ export class Phrase3 {
 
     const O = w.set.belt?.origin || { x: 10.1, z: 2.15 };
     this.place = { x: O.x + (data.shiftX || 0), z: O.z, ref: FROM3, turn: 0, scale: 1 };
-    const tmp = new Float32Array(w.m.n * 3);
-    this.startAt = pose3(w, frame3(this.c0), this.place, tmp);
     this.noor = w.people?.Noor || null;
+    this.startAt = this.stand = begins3(w, data.wind ? 1917 : frame3(this.c0), this.place);
     if (this.noor) {
       this.noor.gone = 0;
       this.noor.path = null;
-      w.goes3?.('Noor', null);
+      if (!w.walks3?.Noor?.must) w.goes3?.('Noor', null);
       if (data.by) {
         this.by = {
           P: this.noor, ahead: data.by.ahead || 0,
@@ -123,18 +124,16 @@ export class Phrase3 {
       } else if (data.pupil) {
         this.pupil = {
           P: this.noor, behind: data.pupil.behind || .8,
-          place: { x: this.place.x + data.pupil.dx, z: this.place.z + data.pupil.dz, ref: FROM3, turn: 0, scale: this.noor.b.scale },
+          place: { x: this.place.x + data.pupil.dx, z: this.place.z + data.pupil.dz, ref: FROM3, turn: 0, scale: this.noor.b.scale, small: data.pupil.small, leg: data.pupil.leg }, /* she only marks it: it is her first time in twenty years */
         };
       } else if (data.post) {
         const ps = postSpot(this.place, 1);
         this.postPos = ps;
-        const tx = data.postBack ? ps.backX : ps.x, tz = data.postBack ? ps.backZ : ps.z;
-        this.noor.b.clip3 = null;
-        this.noor.b.place(tx, tz, ps.face);
-        this.noor.b.face = ps.face;
+        const far = data.postBack || this.c0 < 4, tx = far ? ps.backX : ps.x, tz = far ? ps.backZ : ps.z; /* when Berit comes all the way from the first count, Noor stands clear of it and walks in for the hand */
+        this.standAt = { x: tx, z: tz, face: ps.face }; /* she walks there: here() */
       }
     }
-    if (data.cue) w.sound.cue(data.cue, { from: 0, now: true, rate: SUNG3 / this.pace });
+    if (data.cue && !(w.sound.playing(data.cue))) this.cue(0); /* what is playing goes on, until she is counted in */
     w.sound.memory(.55);
   }
 
@@ -165,9 +164,9 @@ export class Phrase3 {
       if (this.state === 'ready') {
         const f = this.keys[this.c0];
         if (k === f.key) {
+          if (!this.came) return;
           if (f.do === 'press') V[k] = true;
-          this.state = 'wait';
-          this.at = this.begins();
+          this.count_in();
         } else if (k === 'left' || k === 'right') {
           this.state = 'place';
           this.w.b.clip3 = null;
@@ -205,8 +204,8 @@ export class Phrase3 {
     if (this.state === 'ready') {
       const f = this.keys[this.c0];
       if (k === f.key) {
-        this.state = 'wait';
-        this.at = this.begins();
+        if (!this.came) return;
+        this.count_in();
       } else if (k === 'left' || k === 'right') {
         this.state = 'place';
         this.w.b.clip3 = null;
@@ -261,7 +260,15 @@ export class Phrase3 {
     }
   }
 
-  begins() { return Math.ceil(this.clock + .12); }
+  // Noor is where she has to be for it, and until she is nothing begins: she walks there, in sight
+  // the music of the counts that are taught, and not its first two bars every time. lead: how many counts before the round's own first one
+  cue(lead) { const d = this.data; this.w.sound.cue(d.cue, { from: (2 * ((this.c0 || 1) - 1 - lead) + 48) % 48, now: true, rate: SUNG3 / this.pace }); }
+  count_in() { this.state = 'wait'; if (this.data.cue) { this.cue(4); this.clock = -.08; } this.at = Math.ceil(this.clock + .06) + 4; } /* five, six, seven, eight, as in chapter two, over the four counts of music before hers */
+  here() {
+    const w = this.w, q = this.by || this.pupil; if (!this.noor) return true; if (this.came) return true;
+    const there = q ? come3(w, frame3(this.c0), q.place) : come3(w, 0, this.standAt);
+    if (there) this.came = 1; return there;
+  }
   next() { for (let n = this.c0; n <= this.c1; n++) if (!this.got[n]) return n; return this.c1 + 1; }
   say(what, n) { const k = this.data.off?.(what, n); if (k && !this.told[k]) { this.told[k] = 1; this.w.remark(this.id, k); } }
 
@@ -296,26 +303,21 @@ export class Phrase3 {
     if (this.bad && (this.bad.t -= dt) <= 0) this.bad = null;
     if (this.over) { this.show(); return; }
 
+    const here = this.here();
     if (this.state === 'place') {
-      const dx = this.startAt.x - b.x, dz = this.startAt.z - b.z, dir = w.keys.left || w.keys.right;
+      const S = this.stand, dx = S.x - b.x, dir = w.keys.left || w.keys.right;
       this.near = Math.abs(dx) < .55;
-      if (this.near && !dir) {
-        const k = Math.min(1, dt * 7);
-        b.x += dx * k;
-        b.z += dz * k;
-        if (Math.hypot(dx, dz) < .06) {
-          this.state = this.data.wind ? 'wind' : 'ready';
-        }
-      }
+      if (this.near && !dir && step3(w, b, this.last ||= { ...S, v: 1.1 }, dt) && at3(b, S)) this.state = this.data.wind ? 'wind' : 'ready'; /* the last half metre on her own feet, and round to face the way it begins */
+      if (!this.near || dir) this.last = null;
     }
 
     if (this.state === 'wind') {
       if (this.auto) {
         this.wind = Math.min(1, this.wind + dt / .8);
-        if (this.wind >= 1) { this.state = 'wait'; this.at = this.begins(); }
+        if (this.wind >= 1 && here) this.count_in();
       } else {
-        if (this.held('left') && this.wind < 1) {
-          this.wind = Math.min(1, this.wind + dt / 1.8);
+        if (this.held('left') && this.wind < 1 && here) {
+          this.wind = Math.min(1, this.wind + dt / 2.4);
           this.idle = 0;
         }
         if (this.wind >= 1) {
@@ -327,9 +329,7 @@ export class Phrase3 {
 
     if (this.state === 'wait') {
       const f = this.keys[this.c0];
-      if (f.do === 'press' && !this.held(f.key) && !this.auto) {
-        this.state = 'ready';
-      } else if (this.clock >= this.at) {
+      if (this.clock >= this.at && here) { /* let go of while they were counted in: it is late, and not too soon */
         this.state = 'run';
         this.off = this.at - this.c0;
         if (f.do !== 'press' || this.auto || this.held(f.key)) this.got[this.c0] = 1;
@@ -453,30 +453,30 @@ export class Phrase3 {
     // Partner beside (mooring-out)
     if (this.by) {
       const q = this.by, a = q.P.b;
-      const c = this.running ? Math.min(this.c + (this.hang ? 0 : q.ahead), this.c1 + .95) : this.c0;
+      const c = this.running ? Math.min(this.c + (this.hang ? 0 : q.ahead * smooth(this.c0, this.c0 + .8, this.c)), this.c1 + .95) : this.c0;
       q.c = q.c == null ? c : Math.max(q.c, c);
-      a.clip3 = { f: frame3(q.c), place: q.place, own: this, loud: this.running ? .18 : 0 };
+      if (this.came) a.clip3 = { f: frame3(q.c), place: q.place, own: this, loud: this.running ? .18 : 0 };
     }
 
     // Pupil behind her (mooring-again): Noor dances 0.8 counts behind Berit
     if (this.pupil) {
       const q = this.pupil, a = q.P.b;
       const c = this.running ? clamp(this.c - q.behind, this.c0, this.c1 + .95) : this.c0;
-      a.clip3 = { f: frame3(c), place: q.place, own: this, loud: this.running ? .18 : 0 };
+      if (this.came) a.clip3 = { f: frame3(c), place: q.place, own: this, loud: this.running ? .18 : 0 };
     }
 
-    // Noor as the post (mooring-lean, mooring-down, mooring-noor)
-    if (this.postPos && this.noor) {
+    if (this.postPos && this.noor) this.post();
+  }
+
+  // Noor as the post (mooring-lean, mooring-down, mooring-noor, and the last part of the run from the top)
+  post() {
+    const w = this.w, b = w.b; {
       const nb = this.noor.b, ps = this.postPos;
       nb.clip3 = null;
-      const back = this.data.postBack || (this.running && this.c >= 9.0);
+      const back = this.data.postBack || (this.running ? this.c >= 9 || this.c < 3.4 : this.c0 < 4);
       const tx = back ? ps.backX : ps.x, tz = back ? ps.backZ : ps.z;
-      const dt = w.dt3 || .016;
-      if (Math.hypot(tx - nb.x, tz - nb.z) > .05) {
-        w.goes3?.('Noor', { x: tx, z: tz, face: ps.face, v: 1.48 });
-      } else {
-        nb.face = ps.face;
-      }
+      if (this.came && Math.hypot(tx - nb.x, tz - nb.z) > .06 && !w.walks3?.Noor) w.goes3?.('Noor', { x: tx, z: tz, face: ps.face, v: this.running ? .95 : 1.3, back: this.running && tx > nb.x }); /* she backs away from it, watching */
+      else if (this.came && !w.walks3?.Noor) nb.face = ps.face;
       // On counts 6.5..8 (until frame 1760), Noor's right hand meets Berit's right wrist cleanly and opens on 8
       const cf = frame3(Math.min(this.c, 25));
       const waitPt = [nb.x - .48, 1.22, nb.z - .10];
@@ -487,8 +487,8 @@ export class Phrase3 {
           const closed = cf >= 1736;
           if (k >= .99) {
             this.postGrip = cf <= 1756 || !this.lastWrist
-              ? { live: b, save, closed, recoil: 0 }
-              : { target: this.lastWrist, closed, recoil: 0 };
+              ? { live: b, save, closed, recoil: 0, lean: .13 }
+              : { target: this.lastWrist, closed, recoil: 0, lean: .13 };
           } else {
             this.postGrip = { target: waitPt, aimLive: b, k, save, closed, recoil: 0 };
           }
@@ -509,7 +509,7 @@ export class Phrase3 {
     this.hang = null;
     if (this.running) this.resume();
     else if (this.state === 'wind') this.wind = 1;
-    else { this.state = 'wait'; this.at = this.begins(); }
+    else this.count_in();
   }
 
   leave() { this.over = 'left'; this.done = this.w.t; this.o.finish(null); }
@@ -528,6 +528,7 @@ export class Phrase3 {
 
   // ---- the strip: grouped in threes, with a second track for simultaneous keys (rung three) ----
   strip3() {
+    if (this.state === 'wind') return { list: [{ n: '', word: '', bar: { kind: 'hold', span: 6, text: TUNE.pressMode ? '← to wind in' : 'hold ← to wind in', on: 0, fill: Math.round(this.wind * 100) } }], say: this.saying() }; /* it fills as the rope goes round her */
     const now = !this.running || this.over ? 0 : this.hang ? this.hang.n : Math.round(this.c);
     let from = this.c0, to = this.c1, dimFrom = 99;
     if (this.data.threes) {
@@ -547,17 +548,20 @@ export class Phrase3 {
     if (this.over || this.auto) return '';
     if (this.state === 'place') return this.near ? '' : 'Walk to the cross on the belt.';
     if (this.state === 'wind') {
+      if (!this.came) return '';
       if (this.wind >= 1) return press ? 'Press → to spin out.' : 'Let go of ←, then hold → to spin out.';
-      return this.held('left') ? 'Winding in...' : press ? 'Press ← to wind yourself in.' : 'Hold ← to wind yourself in.';
+      return this.held('left') ? 'Winding in. Keep holding ←.' : press ? 'Press ← to wind yourself in.' : 'Hold ← to wind yourself in.';
     }
     const f = this.keys[this.c0];
+    if (this.state === 'ready' && !this.came) return '';
     if (this.state === 'ready') return `${f.do === 'press' && !press ? 'Hold' : 'Press'} ${NAME3[f.key]} to begin.`;
-    if (this.state === 'wait') return 'With the music.';
+    if (this.state === 'wait') return COUNT_IN[clamp(Math.floor(5 - this.at + this.clock), 0, 4)];
     if (this.bad) return this.bad.text;
 
     const n = this.hang ? this.hang.n : this.next(), e = this.keys[n];
     if (!e || n > this.c1) return '';
     if (this.hang?.what === 'early') return `Too soon. ${press ? 'Press' : 'Hold'} ${NAME3[this.hang.key]} again.`;
+    if (this.hang?.what === 'late' && this.hang.t > .3) { const one = `${e.tap ? `${press ? 'With' : 'Hold'} ${NAME3[e.key]}${press ? ',' : ' and'} press ${NAME3[e.tap]}` : e.free && this.held(e.free) ? `Let go of ${NAME3[e.free]}, and press ${NAME3[e.key]}` : `${e.do !== 'tap' && !press ? 'Hold' : 'Press'} ${NAME3[e.key]}`}`; return `You are late, and Noor is waiting. ${one}.`; }
     if (this.hang?.what === 'early-foot') return 'Take your hands off the keys. Stay up on one leg.';
     const p = this.keys[n - 1], down = p && (p.do === 'press' || p.do === 'on') && this.held(p.key);
     if (!this.hang && this.c < n - .5) {
@@ -668,7 +672,9 @@ export function strip3(B, counting) {
       nodes.push(put('b', q.n, how(q) + g, col));
       if (q.bar) {
         const wide = q.bar.span === 1 && q.bar.text.length > 7 ? ' wide' : '';
-        nodes.push(put('i', q.bar.text, `bar ${q.bar.kind} ${how(q.bar)}${g}${wide}`, col, q.bar.span));
+        const B = put('i', q.bar.text, `bar ${q.bar.kind} ${how(q.bar)}${g}${wide}`, col, q.bar.span);
+        if (q.bar.fill != null) B.style.background = `linear-gradient(90deg, #cdbb8c ${q.bar.fill}%, transparent ${q.bar.fill}%)`;
+        nodes.push(B);
       }
       if (q.plus) nodes.push(put('i', q.plus.text, `plus ${how(q.plus)}${g}`, col));
       if (q.word) nodes.push(put('em', q.word, (q.was || q.lit ? 'was' : '') + (q.dim ? ' dim' : '') + g, col));

@@ -14,7 +14,8 @@
 VAR c03_objects = 0
 VAR c03_saw_envelope = false
 VAR c03_oskar = false
-// Where the chapter has got to, for the doors: "rope", "learn", "ship", "cab", "talk", "floor", "post", "decide", "end"
+VAR c03_tops = 0
+// Where the chapter has got to, for the doors: "rope", "learn", "ship", "cab", "talk", "floor", "asks", "post", "decide", "end"
 VAR c03_stage = "rope"
 
 -> crane_quay ->
@@ -64,10 +65,10 @@ Noor: Mooring's a boat and a post. One of us stands still with an arm out, and t
 
 Piet Sorley danced the other half. He and Noor lived together then, and they don't now.
 
-* [Watch Noor's half. # at: belt]
+* [Watch Noor's half. # at: watch]
 
 // NEW: dance mooring-short, frames 1590 to 1836, held on one leg until her foot comes down
-- Noor: Reach, kick, turn. Step, spring, and a long one. Then he's got my wrist, and I lean. # dance: mooring-short memory=0.1 at=belt
+- Noor: Reach, kick, turn. Step, spring, and a long one. Then he's got my wrist, and I lean. # dance: mooring-short memory=0.1 at=belt # aim: Watch what Noor does, and where she ends up.
 
 EAR: Ten.
 
@@ -96,12 +97,12 @@ Noor: Now I'm Piet. Give me your wrist, and lean till there's only me keeping yo
 + [Go on. # learned]
 ~ c03_stage = "ship"
 
-- Berit: You dropped me.
+- Berit: You dropped me. # music: off
 
 Noor: That's the dance. Piet lets go on eight. I'm used to it.
 
 // NEW: act ship-horn
-A ship sounds its horn, and Noor is already on the ladder. # act: ship-horn
+A ship sounds its horn, and Noor goes for the ladder. # act: ship-horn # aim: Go up after Noor.
 
 Noor: Forty boxes. You can come up and watch, if you don't mind heights.
 
@@ -300,16 +301,43 @@ Berit: Getting up.
 Noor: I'll be Piet. You do the lot. # learn: mooring-noor kind=phrase writes=sure_mooring_noor most=0.7 with=noor at=belt # aim: Dance all of Noor's half, eight threes, with Noor for the post.
 
 + [Go on. # learned]
+- -> noor_asks
+
+// ------------------------------------------------------------------
+// Noor asks what Pell asks in chapter two, and again after every run. "mooring-top" is in play/src/chapter3-top.js. Going on leads to the arm held out, as it always did
+=== noor_asks ===
+~ c03_stage = "asks"
+Noor: {That's all of mine. What comes before it? I only ever saw it from the wings.|Again? I've got no ship till six.|You don't get tired, do you? Again?|Again?} # music: off # aim: Answer Noor.
+
++ [{I'll show you. From the top.|From the top.} # say]
+    Noor: {All of it? Mind the crane, then.|Mind the crane.} # learn: mooring-top kind=top with=noor at=belt # aim: Dance all of it, from the beginning to the end of Noor's half.
+    ++ [Go on. # learned]
+    ~ c03_tops++
+    { c03_tops:
+    - 1: Noor: I'd forgotten Casimir's bit. Does he still kick like that?
+        Berit: Lower.
+    - 2: Noor: It's longer than I thought. I was always waiting for my turn.
+    }
++ [{Let me do yours again first.|Your half once more.} # say]
+    Noor: {Go on, then. I'll be Piet.|Same post. Off you go.} # learn: mooring-noor kind=phrase writes=sure_mooring_noor most=0.7 with=noor at=belt # aim: Dance Noor's half once more, eight threes.
+    ++ [Go on. # learned]
++ [{Another night.|That'll do.} # say]
+    -> post_
+
+- -> noor_asks
+
+// ------------------------------------------------------------------
+=== post_ ===
 ~ c03_stage = "post"
 
-- Noor: Now let me lean. Stand here, put your arm out, and be Piet. You let go on eight.
+Noor: Now let me lean. Stand here, put your arm out, and be Piet. You let go on eight.
 
 // NEW: learn kind=post. Noor dances counts 1 to 12. The player holds her wrist, and it goes before the player can let go
 Berit: I'm not very good at letting go. # learn: mooring-post kind=post writes=sure_mooring_noor most=0.9 with=noor at=belt # aim: Hold Noor's wrist when she gives it to you. Let go on eight.
 
 + [Go on. # learned]
 
-- Noor stops there, on one leg, and puts her foot down. Your hand is still shut.
+- Noor stops there, on one leg, and puts her foot down. Your hand is still shut. # music: off
 
 Noor: You see? You let go, the same as he did.
 
@@ -381,7 +409,7 @@ Noor: I want to win on Saturday. # try: mooring
     Berit: In front of Piet.
     Noor: That's worse.
     Berit: I know. You'll fall down twice, and he'll have to watch you get up.
-* [Leave it empty. Somebody stands with an arm out for twenty-four counts, and nobody takes it. # decision # voice: BREATH # at: bollard # do: stand]
+* [Leave it empty. Somebody stands with an arm out for twenty-four counts, and nobody takes it. # decision # voice: BREATH # at: empty-belt # do: stand]
     ~ mooring_noor = "leave"
     ~ heed_breath++
     Berit: Nobody dances it. The post stands there with an arm out, all the way through.
@@ -544,9 +572,9 @@ EAR: You do that when you're about to go on.
 - what == "mooring-again" && how == "off2":
     KNEE: That was me. You're welcome.
 - what == "mooring-again" && how == "off3":
-    Noor is up already, and she looks down at you, very pleased.
+    Noor is still down there, and she's in no hurry either.
 - what == "mooring-again" && how == "help":
-    Noor: I'm going. Come on, come down with me.
+    Noor: Go on. I'm right behind you.
 - what == "mooring-noor" && how == "off1":
     Noor: Don't stop. The next one's leg.
 - what == "mooring-noor" && how == "off2":

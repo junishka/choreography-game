@@ -598,12 +598,13 @@ const VAMP_MARIMBA = [[57, 64, 60], [53, 60, 57], [50, 57, 59], [55, 62, 59]];
 /**
  * Table of stretches for piece-so-far cues. Each entry defines a chapter's stretch: count total, pulses per count,
  * pulse rate relative to 150 ppm, optional tail (seconds at end of the last count), and musical writer (`plan`).
- * Chapter 3 ('top-mooring-noor') adds one stretch entry here and one cue row in CUE_TABLE.
+ * A chapter adds one stretch entry here, one cue row in CUE_TABLE, and its chords and notes below ('top-mooring-noor' is chapter three's).
  */
 export const STRETCHES = {
   'laying-out': { id: 'laying-out', counts: 34, unit: 2, rate: 1,       tail: 4 / 30, plan: 'laying-out' },
   'rise':       { id: 'rise',       counts: 5,  unit: 3, rate: 45 / 46, tail: 0,      plan: 'rise' },
   'herring':    { id: 'herring',    counts: 13, unit: 3, rate: 1.101,   tail: 0,      plan: 'herring' },
+  'mooring-noor': { id: 'mooring-noor', counts: 24, unit: 2, rate: 1,   tail: 0,      plan: 'mooring-noor' },
 };
 function buildStretches(list, basePd) {
   let step = 0, sec = 0;
@@ -648,7 +649,7 @@ function mapPd(tm, step) {
 }
 function chordAtStretchStep(stretches, P) {
   const last = stretches[stretches.length - 1];
-  if (P >= last.stepEnd) return 0; // final Am9 resolution
+  if (P >= last.stepEnd) return last.plan === 'mooring-noor' ? 3 : 0; // Mooring ends on G, everything before it resolves to Am9
   const s = stretchForStep(stretches, P), lp = Math.floor((P - s.stepStart) / STEPS);
   if (s.plan === 'laying-out') {
     if (lp >= 66) return 1; // Fmaj7 seated cadence at pulses 66-67
@@ -656,7 +657,8 @@ function chordAtStretchStep(stretches, P) {
     return row * 2 + late;
   }
   if (s.plan === 'rise') return lp < 6 ? 2 : 3; // D6/9 (counts 1-2) -> G6/9 (counts 3-5)
-  if (s.plan === 'herring') return lp < 13 ? 0 : lp < 26 ? 1 : lp < 32 ? 2 : 3;
+  if (s.plan === 'herring') return lp < 13 ? 0 : lp < 26 ? 1 : lp < 32 || !s.isLast ? 2 : 3;
+  if (s.plan === 'mooring-noor') return Math.floor(lp / 12) % 4;
   return 0;
 }
 /** Maps 'band-*' stretch events to recorded 'piano' seats when arrangement === 'piano'. */
@@ -733,6 +735,11 @@ function writtenStretch(l, v, P) {
       t += d;
     }
     return o.band ? out : bandToPiano(out);
+  }
+  if (s.plan === 'mooring-noor') { // the horn's line and the organ's posts, exactly as 'mooring-noor-certain' has them
+    const at = P - s.stepStart, noor = { ...o, band: true, plan: 2, intro: 0, tunes: [2], ending: s.isLast ? l.cue.ending : null, state: null };
+    const list = [2, 0].flatMap((who) => writtenSeven(who, at, noor));
+    return o.band ? list : bandToPiano(list);
   }
   return [];
 }
@@ -861,6 +868,7 @@ const CUE_TABLE = {
   'rain-square': { only: [], voices: 0, rain: 1, room: 1.2, bright: .65, level: .75, tape: 0, people: 0, fade: 3 },
   // piece so far: one continuous cue built from STRETCHES
   'top-herring': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['laying-out', 'rise', 'herring'], ending: 'herring' },
+  'top-mooring-noor': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['laying-out', 'rise', 'herring', 'mooring-noor'], ending: 'mooring-noor' },
   // Mooring
   'table-tap': { only: [2], play: { 2: 'knuckle' }, memory: 0, room: .4, level: .82, tape: .05, tunes: [2], intro: 0, top: true, human: .25, people: .2, fade: .6 },
   'exercise-book': { only: [3], play: { 3: 'chime' }, memory: 0, human: 2.2, bright: .8, room: .5, tape: .2, intro: 0, top: true, level: .8, fade: 1 },
@@ -1696,7 +1704,7 @@ class Engine {
       glide(fade.gain, 1, at - .05, old && !bar && !cutOld ? cue.fade / 4 : .02);
       return { gate, fade };
     });
-    layer.seats = {}; if (this.s.g) for (const v of [0, TAPE]) if (cue.only ? layer.on[v] : v === 0) layer.seats[v] = Object.fromEntries((this.s.band && v === 0 ? ['organ', 'pedal', ...['marimba', 'organ', 'bassclar', 'clarinet', 'viola', 'voice'].map((x) => `band-${x}`)] : ['lead', 'hand', 'low', 'organ', 'pedal', 'bassclar', 'viola', 'marimba']).map((k) => {
+    layer.seats = {}; if (this.s.g) for (const v of [0, TAPE]) if (cue.only ? layer.on[v] : v === 0) layer.seats[v] = Object.fromEntries((this.s.band && v === 0 ? ['organ', 'pedal', ...['marimba', 'organ', 'bassclar', 'clarinet', 'viola', 'voice', ...(cue.stretches ? ['horn'] : [])].map((x) => `band-${x}`)] : ['lead', 'hand', 'low', 'organ', 'pedal', 'bassclar', 'viola', 'marimba']).map((k) => {
       const gate = g(0), fade = g(0); gate.connect(fade).connect(this.rig.seat(k).input); glide(fade.gain, 1, at - .05, old && !bar && !cutOld ? cue.fade / 4 : .02); return [k, { gate, fade }]; }));
     if (cue.bed || cue.tram || cue.people || cue.rain) this.startBed(layer);
     if (old) {
@@ -2090,7 +2098,7 @@ class Engine {
     const quietBreath = l.stretches && (() => {
       if (P >= l.stretchEnd) return true;
       const st = stretchForStep(l.stretches, P), lp = Math.floor((P - st.stepStart) / STEPS);
-      return (st.plan === 'herring' && lp % 13 === 12) || (st.plan === 'rise' && lp === 14);
+      return (st.plan === 'herring' && lp % 13 === 12) || (st.plan === 'rise' && lp === 14) || (st.plan === 'mooring-noor' && lp === 14);
     })() || (!l.stretches && l.cue.ending === 'herring' && Math.floor(P / STEPS) % 13 === 12) || (!l.stretches && l.score.plan === 2 && (Math.floor(P / STEPS) % 48) === 14);
     if (!quietBreath) this.people(l, P, t, now);
     if (l.cue.rotate && P > l.p0 && P % (l.cue.rotate * STEPS) === 0) this.voicesChanged(); // one player puts the instrument down, another picks one up
