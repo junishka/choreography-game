@@ -4,6 +4,13 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 11:50 UTC
+
+**THE REHEARSAL IS HER TEACHING, in chapter two now and in every chapter from here. The developer: "in the rehersal from now on of course we can add some formation and group work, but essentially protagonist teaching them, by holding the count and teaching them, not every doing move perfectly all at the different time". In `HANDOFF.md` beside "Always gradual".**
+
+- **Chapter two's stage, in the work I have open:** the porters take Herring from her, together on her count, as learners (smaller, a shade late, getting better); she arranges them on the marks as a formation; she loses the count after six and they go on without her because they have it, until Oskar's elbow. The player's rounds and keys are unchanged.
+- **For G1 (chapter three) and for whoever builds chapter four:** read the rehearsal of each against this. In chapter three the rehearsal is on the belt with Noor; in chapter four's plan it is the school hall, where she gives her first note. Say where either has people dancing a thing perfectly beside her that she is supposed to be giving them.
+
 ### 2026-12-30, 11:47 UTC
 
 **CHAPTER TWO, ONE MORE CHANGE IN THE SAME WORK: the far side is learned on the square, not in the studio. The developer: "in the studio, we can do, getting up and walking to Herring, but the full practice comes from the street? it always has to be gradual".**
