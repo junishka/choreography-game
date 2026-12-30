@@ -4,8 +4,8 @@ Inward is the tracked dance, in its own order. Each chapter teaches and shows th
 
 | Chapter | Section | Frames | Seconds | Length | Fit |
 |---|---|---|---|---|---|
-| 1 | Laying Out | 0 to 1164 | 0.0 to 38.8 | 38.8 s | good |
-| 2 | Herring | 1165 to 1589 | 38.8 to 53.0 | 14.2 s | good in shape, poor in speed |
+| 1 | Laying Out | 0 to 980 | 0.0 to 32.7 | 32.7 s | good |
+| 2 | Herring | 981 to 1589 | 32.7 to 53.0 | 20.3 s | good in shape, poor in speed |
 | 3 | Mooring, her half | 1590 to 2182 | 53.0 to 72.8 | 19.8 s | fair |
 | 4 | Mooring, his half | 2183 to 2932 | 72.8 to 97.8 | 25.0 s | fair |
 | 5 | Ebb | 2933 to 3112 | 97.8 to 103.8 | 6.0 s | good in shape, short and fast |
@@ -13,13 +13,15 @@ Inward is the tracked dance, in its own order. Each chapter teaches and shows th
 | 7 | The Holding | 3413 to 3611 | 113.8 to 120.4 | 6.6 s | very good |
 | 8 | Inward, the solo | 3612 to 3904 | 120.4 to 130.2 | 9.8 s | right in feeling, **poor in size** |
 
-The six cuts between shots fall at 1165 (between chapters 1 and 2), 1302 (inside 2), 2183 (between 3 and 4), 2280 and 2828 (inside 4) and 2933 (between 4 and 5). Four of the six are also ends of chapters or hardly show. No frames have to be dropped, but the dancer's place has to be joined up at each cut, by moving everything after it. At 2183 and at 2933 a piece of movement is missing between the shots, and there a short fade or a change of who is dancing is better than a join.
+The six cuts between shots fall at 1165 and 1302 (both inside chapter 2), 2183 (between 3 and 4), 2280 and 2828 (inside 4) and 2933 (between 4 and 5). Most are ends of chapters or hardly show. No frames have to be dropped, but the dancer's place has to be joined up at each cut, by moving everything after it. At 2183 and at 2933 a piece of movement is missing between the shots, and there a short fade or a change of who is dancing is better than a join.
 
-## Chapter 1: Laying Out, 0 to 1164
+## Chapter 1: Laying Out, 0 to 980
+
+It ends sitting. The getting up, 981 to 1164, belonged to it until 30 December and nobody danced it. It now begins chapter two.
 
 **Why it fits.** She stands, walks on, bends towards the floor, waits, balances, turns, and goes right down to sit with both hands at her feet, which is where a pair of overshoes would be set down.
 
-**Where the words bend.** The walk on is three steps and not seven, and they are a long way from the descent; between them come the bend, the long balance and the turn. Nobody jumps over her, but she does turn over on the floor before she rises, which is close to the "You rolled away" that is already in the text.
+**Where the words bend.** The walk on is three steps and not seven, and they are a long way from the descent; between them come the bend, the long balance and the turn. Nobody jumps over her. Berit tells Ambrose that he rolled away at the end; in chapter two Casimir says that only Ambrose did, and the rest got up.
 
 **Moves to teach**
 
@@ -28,9 +30,7 @@ The six cuts between shots fall at 1165 (between chapters 1 and 2), 1302 (inside
 3. The arm folding slowly over the head: 255 to 396.
 4. The long balance, right leg behind: 603 to 755.
 5. Two steps back and the turn with both arms up: 756 to 884.
-6. Down to sit, hands to the feet, and up with the arms open: 885 to 981.
-
-(The rise, 1050 to 1164, can be a seventh.)
+6. Down to sit, hands to the feet, and up with the arms open: 885 to 980.
 
 ### What the chapter teaches
 
@@ -40,7 +40,7 @@ The six cuts between shots fall at 1165 (between chapters 1 and 2), 1302 (inside
 | The shop, after the five, nothing pressed | **281 to 396** | the raised arm folds down over the head |
 | The steps, `laying-out-arms` | **397 to 732** | two standing still in the pose of frame 396; five (397 to 516): the arms across, to the side, round the head, then the swing round to the rounded stillness; four (517 to 612): the hands sink; two for nothing, staying as she is; five (613 to 732): the leg goes out behind, into the balance |
 | The steps, `laying-out`, from the same balance | **717 to 980** | two held in the balance (717 to 764), five with the turn (765 to 884), four down to sitting (885 to 980) |
-| The end of the chapter | **from 0**, to 1164 | the whole of Laying Out |
+| The end of the chapter | **from 0**, to 980 | the whole of Laying Out, ending with everybody sitting |
 
 So 161 to 980 is danced in order with nothing left out. The last 16 frames of the middle round (717 to 732) are the balance that the next round begins in, and are the only ones danced twice: from 613 it is 4.3 counts to 717, and a hold is a whole number.
 
@@ -82,20 +82,37 @@ Count by count:
 
 There is a second pair at the very start, if the walk on is what the words need: three steps, 81 to 160 (3.3 counts), and then four counts of lowering, 161 to 254 (3.9 counts). It gives "three steps, then down for four". But it only bends towards the floor, with the hand still 35 cm above it. It is the first hint of the real descent. The shop now teaches it, with the rise after it, as a five: 161 to 280.
 
-## Chapter 2: Herring, 1165 to 1589
+## Chapter 2: Herring, 981 to 1589
 
-**Why it fits.** It crosses the floor one way, turns, and comes back the other way: 3.3 m to the right (1225 to 1345), a turn at the far side, and 2.9 m to the left (1472 to 1557).
+**Why it fits.** It gets up from where chapter one sat down, and the lunge it comes up into is the step before Herring's first turn. Then it crosses the floor one way, turns, and comes back the other way: 3.3 m to the right (1225 to 1345), a turn at the far side, and 2.9 m to the left (1472 to 1557).
 
 **Where the words bend.** It isn't fast or low on the way out; it is a long upright walk of six steps, 1.2 m a second at its quickest. The way back is lower and quicker and has a hop in it. By the count it is five one way and four back, with a stop between them, and not six and seven.
 
 **Moves to teach**
 
+0. Getting up off the floor: 981 to 1164, the round `herring-rise`, below.
 1. The turn in from the deep step: 1165 to 1211.
 2. The long walk across: 1225 to 1345.
 3. Small rises and sinks, arms changing: 1346 to 1406.
 4. The turn with a raised knee, down low, and the high kick: 1407 to 1471.
 5. The low way back, with the hop: 1472 to 1556.
 6. Folding sideways and coming upright (Casimir's one count more): 1557 to 1589.
+
+### Getting up: five counts, 981 to 1164
+
+184 frames are 7.7 counts of 24 and 5.6 of Herring's 32.7. **Five of 36.8 (1.23 s) is the count to use**, because the moves change on it:
+
+| Count | Frames | What happens | Key held |
+|---|---|---|---|
+| 1 | 981 to 1017 | sitting, the left arm sweeps down, back and over | down |
+| 2 | 1018 to 1054 | the left knee comes up and the leg goes out behind | down |
+| 3 | 1055 to 1090 | up on the right knee, arms overhead, and back away from them | up |
+| 4 | 1091 to 1127 | folds over, hands on the floor, round to the left on hands and feet | down |
+| 5 | 1128 to 1164 | up through the knee into the wide lunge, right arm high | up |
+
+It is also Herring's count with music, 1.2 s, so it runs at 1.02 of its own speed. Numbers 1 to 13 stay Herring's.
+
+**The cut at 1165** is joined in the game, not in `motion.json`: `JOIN` in `play/src/rise.js` puts 1165 down where 1164 stood, 4 cm back across and 3 cm nearer at the pelvis, which is halfway to what the standing foot asks for. Casimir dances over it.
 
 ## Chapter 3: Mooring, her half, 1590 to 2182
 
@@ -192,6 +209,6 @@ There are three moves and no honest fourth.
 
 ## Other things to know
 
-- The parts are very unequal, from 6.0 to 38.8 seconds. The times in `story/dance-list.md` and in the outline are for other dances and no longer hold.
-- The weakest tracking is on the floor in chapter 1 (908 to 1037) and at the start of chapter 4 (2183 to 2279). Chapter 1's hands at the feet are the most important shape for the story and are partly the tracker's guess: they should be checked against the film.
-- The end of chapter one shows all of Laying Out, 0 to 1164. That is 38.8 seconds, and it ends with the descent and the rise.
+- The parts are very unequal, from 6.0 to 32.7 seconds. The times in `story/dance-list.md` and in the outline are for other dances and no longer hold.
+- The weakest tracking is on the floor at the end of chapter 1 and the start of chapter 2 (908 to 1037) and at the start of chapter 4 (2183 to 2279). Chapter 1's hands at the feet are the most important shape for the story and are partly the tracker's guess: they should be checked against the film.
+- The end of chapter one shows all of Laying Out, 0 to 980. That is 32.7 seconds, and it ends with everybody sitting.

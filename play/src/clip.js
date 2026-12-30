@@ -7,7 +7,7 @@ import { clamp, lerp, smooth } from './draw.js';
 
 export const FROM = 1165, TO = 1589, COUNTS = 13, COUNT = (TO + 1 - FROM) / COUNTS, FPS = 30;
 export const OWN = COUNT / FPS; /* seconds to a count at the dance's own speed: 1.09 */
-export const RATE = 1; /* how fast the score plays Herring's cues. It has only its home speed so far. When it can play them at 1.101, make this 1.101 and everything danced to music is at the dance's own speed */
+export const RATE = 1.101; /* how fast the score plays Herring's cues, so three pulses are 1.090 s (the dance's own speed) */
 export const SUNG = 1.2 / RATE; /* seconds to a count with music: three of its pulses */
 export const frameAt = c => clamp(FROM + (c - 1) * COUNT, FROM, TO), countAt = f => 1 + (f - FROM) / COUNT;
 
@@ -15,7 +15,7 @@ const HEAD = .4, LOOKING = .85; /* how much of the head's own turning is kept (s
 
 export function poseAt(w, f, place, out) {
   const m = w.m, p = m.i.pelvis * 3, q = m.at(f / m.fps, w.clipRaw ||= new Float32Array(m.n * 3)), k = m.n * 3, D = m.data, r = Math.round(place.ref ?? FROM), ox = D[r * k + p], oz = D[r * k + p + 2];
-  w.passage.calm(q, lerp(HEAD, LOOKING, smooth(1562, 1580, f)));
+  w.passage.calm(q, lerp(HEAD, LOOKING, smooth(1562, 1580, f))); place.own?.(w, q); /* own: somebody's own way of doing it, as in rise.js */
   const a = (place.turn || 0) * Math.PI / 180, C = Math.cos(a), S = Math.sin(a), K = place.scale || 1, y = w.set.ground(place.x) * 1000;
   for (let i = 0; i < q.length; i += 3) {
     const x = q[i] - ox, z = q[i + 2] - oz;

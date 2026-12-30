@@ -212,7 +212,7 @@ Playing older or injured: don't act it. Give yourself one true restriction and t
 
 ### Laying Out
 
-In the game this section is now the tracked dance, frames 0 to 1164 (`design/dance-score/mapping.md`), and where the takes below differ from it, the tracked dance holds. The shop teaches frames 161 to 280, the quiet opening: two counts standing, then five to bow with one hand almost at the floor and rise. The steps teach frames 397 to 732, arms for five, hands coming down for four, on to one leg for five, and then frames 717 to 980: two in that balance, five with the turn, four down to sitting. The dance at the chapter's end runs from the first frame.
+In the game this section is now the tracked dance, frames 0 to 980 (`design/dance-score/mapping.md`), and where the takes below differ from it, the tracked dance holds. The shop teaches frames 161 to 280, the quiet opening: two counts standing, then five to bow with one hand almost at the floor and rise. The steps teach frames 397 to 732, arms for five, hands coming down for four, on to one leg for five, and then frames 717 to 980: two in that balance, five with the turn, four down to sitting. The dance at the chapter's end runs from the first frame to 980, and ends sitting. Getting up from there, 981 to 1164, is the first round of Herring.
 
 Elevens: two for nothing, held on one leg; five, two steps and a turn; four, down to sitting with the hands at the feet. 11 counts last 8.8 seconds. The tracked dance does this, and where a take below says seven steps, the tracked dance wins.
 

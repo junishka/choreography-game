@@ -22,9 +22,11 @@ There is no flute and no separate bass. Low notes come from the bass clarinet, a
 
 ## The clock
 
-There is one clock, 150 pulses to the minute, and every cue uses it. A pulse is 0.4 s.
+The score's base clock is 150 pulses to the minute (a pulse is 0.4 s). Chapter one and the whole-company cues keep this clock unchanged (`rate: 1`).
 
-- One five lasts 2 s. Forty fives are 80 s, the Holding as written.
+A cue may set `rate` (or pass `rate` to `cue()`) to scale its pulse rate (`pd = 0.4 / rate`) while keeping recorded single notes at their own pitch and releasing held notes cleanly at the shorter duration so they do not pile up or bleed into rests. Chapter two's Herring cues (`shoal`, `herring-certain`, `herring-remade`, `learn-herring`, `count-lost`) run at `rate: 1.101`, giving a pulse of 0.3633 s and three pulses to a count of 1.090 s (matching Herring's captured 32.7-frame count at 30 fps).
+
+- At `rate: 1`, one five lasts 2 s. Forty fives are 80 s, the Holding as written.
 - The solo is 1, 2, 3, up to 25 and back to 1: 625 pulses, 125 fives, 4 minutes 10 seconds.
 - `inward-wing` plays the solo's single note and the second organ's five together. They end together after 625 pulses and 125 fives.
 
@@ -65,7 +67,7 @@ const c = score.clock();                                  // the position now, o
 
 - Both carry `pulse`, `sinceCue`, `placeInFive`, `fives`, `counts` (one per voice, with `count`, `of`, `begins` and `phrase`), `accents` (ids of voices starting a phrase), `solo` (`{ group, place, rising }`), `field`, `inStillness` and `cue`.
 - Pulse events add `heardAt`, plus `time` and `gridTime` on the audio clock.
-- `clock()` adds `phase` (0 to 1 through the pulse), `nextPulseAt` (audio clock), `nextPulseHeardAt`, `nextFiveAt` and `nextFiveHeardAt`. Use it for anything drawn every frame.
+- `clock()` adds `phase` (0 to 1 through the pulse), `period` (seconds per pulse, `0.4 / rate`), `rate`, `nextPulseAt` (audio clock), `nextPulseHeardAt`, `nextFiveAt` and `nextFiveHeardAt`. Use it for anything drawn every frame.
 - `ahead` can be up to 0.6 s. Events arrive in batches about every 40 ms. After a pause, times given before it no longer hold.
 - Everything is reported as heard, with the output delay the browser reports taken off. Bluetooth headphones often under-report theirs, so keep a manual offset setting.
 
@@ -191,7 +193,7 @@ The tune is the same in all three, so only the ground under it tells which divis
 |---|---|
 | `createScore(options)` | `arrangement` (see above), `recordings` (as for `loadRecordings`, ready before the first key press), `volume`, `muted`, `voices`, `memory`, `memorySeconds`, `cues`, `visit`, `pauseWhenHidden` (default true), `onEnd(cueId)`, `onNote(note)`, `warn` |
 | `unlock()` | Creates or resumes audio. Call it in a click or key handler. Earlier calls are remembered. |
-| `cue(id, { from, now, eleven, tape, memory })` | Crossfades on the next "one" of a five, at most 2 s away. `laying-out-certain` and `-remade` wait for the end of the eleven if Laying Out is already playing (at most 8.8 s); `clock().started` is false until then. From silence it starts after half a second, with somebody breathing in, a stool or a switch. With `now` it starts at once, or on the next pulse. |
+| `cue(id, { from, now, eleven, tape, memory, rate })` | Crossfades on the next "one" of a five, at most 2 s away. `laying-out-certain` and `-remade` wait for the end of the eleven if Laying Out is already playing (at most 8.8 s); `clock().started` is false until then. From silence it starts after half a second, with somebody breathing in, a stool or a switch. With `now` it starts at once, or on the next pulse. `rate` scales the cue's pulse clock (default from the cue table, `1` for chapter one). |
 | `setVoices(array)` | For each voice: `true` recovered or restored, `'remade'`, `false` absent, `'still'` left. |
 | `setMemory(0..1)` | 0 certain, 1 uncertain. |
 | `setTape(0..1 or null)` | Overrides every cue's tape. `null` gives it back. |
@@ -199,7 +201,7 @@ The tune is the same in all three, so only the ground under it tells which divis
 | `onPulse`, `onCount`, `clock`, `measure`, `lead`, `leadEnd` | See "The clock". |
 | `latency()` | Seconds between asking for a sound and hearing it. Ask for a sound that belongs on a beat at least this long before the beat, with `heardAt`. |
 | `pause()`, `resume()` | Finishes the round of five, lets the room go quiet, then stops. Resumes on the next one. `pause({ now: true })` stops where it is and resumes from the same place: the game uses this. |
-| `sound(kind, { surface, level, delay, heardAt })` | `heardAt` (on `performance.now()`) is when it should be heard; without it, as soon as possible, which is one output delay late against the picture and the music. One sound: `foot` (`lino`, `stone`, `boards`, `wet`), `patten`, `knuckle`, `chair`, `breath`, `switch`. |
+| `sound(kind, { surface, level, delay, heardAt, stop })` | `heardAt` (on `performance.now()`) is when it should be heard; without it, as soon as possible, which is one output delay late against the picture and the music. One sound: `foot` (`lino`, `stone`, `boards`, `wet`), `patten`, `knuckle`, `chair`, `breath`, `switch`, `phone` (synthesised twin-gong studio telephone bell, two strokes and a tail across a room; `{ stop: true }` damps it cleanly when answered, and `pause()` silences it cleanly), `tram-door` (pneumatic door shut), `tram-leave` (traction rail roll and fade). |
 | `loadRecordings(map)` | See below. |
 | `silence(seconds)`, `setMuted(bool)`, `setVolume(0..1)`, `dispose()` | |
 | `getState()` | The clock's fields, `chord`, `singing` (the voice whose phrase of the tune this is, or `null`), plus each voice's state and sounding notes. |
@@ -228,10 +230,11 @@ A hidden tab fades out at once and stops the clock; it resumes at the same pulse
 | `pulse-lost` | Laying Out with most notes missing, with the tram's wheels knocking five and six |
 | `tape-laying-out` | Upright piano on the cassette |
 | `laying-out-certain`, `-remade` | Laying Out by the band. Remade: the figure stops after seven, and a chord is held for the last four |
-| `short-count` | One key: one note, rest, two notes, rest |
+| `short-count` | One soft warm wooden organ tone (`band-organ` filtered at 560 Hz): one note, rest, two notes, rest (same 0.4 s pulse clock and A4 notes) |
 | `shoal` | Casimir's version: clarinet squared to twelve, a kick drum, played by a machine |
-| `herring-certain`, `-remade` | Clarinet and one recovered voice |
+| `herring-certain`, `-remade` | Clarinet with Herring's full band (`herring-certain`: clarinet, bass clarinet, organ, marimba pulse, and viola inner harmony, all lifting on the empty 13th pulse; `herring-remade`: harmonised clarinet and recovered voice) |
 | `count-lost` | Every recovered voice right, none agreeing on where one is |
+| `rain-square` | Cold outdoor rain on cobbles and distant harbour air (no musical voices) |
 | `table-tap`, `table-keys` | Noor's line on knuckles; Laying Out's rhythm on fingertips |
 | `exercise-book` | Piet's viola line on chime bars, played by a child |
 | `mooring-noor-…`, `mooring-piet-…`, `mooring-…` | One half, or both, each `-certain` and `-remade` |
@@ -253,14 +256,14 @@ A hidden tab fades out at once and stops the clock; it resumes at the same pulse
 - After the solo cues reach 625 pulses the players stop, `onEnd` is called and the room stays on until the next cue.
 - An unknown id falls back to a cue with the same first word, or to `room-sparse`, with one console warning.
 
-To add one: `score.defineCue('kitchen', { like: 'room-sparse', voices: 3, order: [3, 5, 0], tape: 0.6 })`, or add a row to `CUE_TABLE` in `score.js`. The comment above the table explains every field. `turn` and `rest` keep it from looping. `plan`, `each`, `intro` and `tunes` choose where the chords come from and who has the tune. Tempo is not a field.
+To add one: `score.defineCue('kitchen', { like: 'room-sparse', voices: 3, order: [3, 5, 0], tape: 0.6 })`, or add a row to `CUE_TABLE` in `score.js`. The comment above the table explains every field. `turn` and `rest` keep it from looping. `plan`, `each`, `intro` and `tunes` choose where the chords come from and who has the tune. `rate` scales a cue's clock (default `1`, 150 pulses/min); chapter one keeps `rate: 1`.
 
 ## Recordings
 
 In `samples/`, as MP3 inside scripts so that they load from a page opened as a file:
 
-- `chapter1.js` (5.5 MB): recorded piano, first organ, pedal, clarinet, viola and marimba. It also loads `band.js` (1.5 MB), the sketch's own notes and room. The game has this one.
-- `company.js` (0.5 MB): recorded second organ. It also loads `band-company.js` (2.2 MB), the band's notes for the other six sections. Add it when the later sections go in: `score.loadRecordings(COMPANY)`.
+- `chapter1.js` (5.5 MB): recorded piano, first organ, pedal, clarinet, viola and marimba. It also loads `band.js` (1.5 MB), the sketch's own notes and room.
+- `company.js` (0.5 MB): recorded second organ. It also loads `band-company.js` (2.2 MB), the band's notes for the other six sections. Both `chapter1.js` and `company.js` are now loaded by `play/src/sound.js` so chapter two's Herring cues play on the same band as chapter one.
 
 In `'piano'` the bass clarinet uses the clarinet's notes played lower. A recording may also be `{ data, cents }`, where `cents` says how far out of tune it is, and a list under one pitch goes from soft to loud.
 
@@ -282,7 +285,7 @@ score.loadRecordings({
 | `step-lino`, `step-stone`, `step-boards`, `step-wet` | One step each, from the dance takes | 4 to 8 takes each |
 | `patten` | Wood set down on a wet board | 4 to 8 takes |
 | `knuckle`, `fingertip` | One knock on a table | 4 to 8 takes each |
-| `call-five`, `call-six` | A woman, bored and exact, saying "five" and "and six" | 2 or 3 takes each. Heard only on the rehearsal tape, and only once recorded. |
+| `call-five`, `call-six` | A woman, bored and exact, saying "five" and "and six" | 2 or 3 takes each. Wired as optional triggers on pulses 0 and 10 of `tape-laying-out` (in both legacy and `'band'`/`'piano'`), silent until recorded and added to `samples/chapter1.js`. |
 | `breath`, `chair`, `page`, `switch`, `thump` | A breath in before playing, a wooden chair, a page, a lamp switch, a heel | 3 to 6 takes each, optional |
 
 Record as WAV, 44.1 or 48 kHz, mono, close, in a quiet room. Leave breath and creak in. Start each file within 5 ms of the sound, because the engine places the start of the file on the beat. Do not add reverb or compression. Levels are matched automatically: held tones by loudness, single sounds by peak.

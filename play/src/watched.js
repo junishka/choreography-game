@@ -15,7 +15,7 @@ const row = (w, names, x0 = 1.9, dx = .95, z = .35) => names.forEach((n, i) => {
 const REST = c => ['Casimir', 'Wen', 'Mags', 'Oskar', 'Porter1', 'Porter2', 'Porter3', 'Porter4', 'Porter5'].filter(n => !c.includes(n));
 const M = w => w.set.marks;
 export const WATCHED = {
-  'herring-warped': { cast: () => [{ who: 'Casimir', x: 2.75, z: 1.15, from: 1, to: 12.94 }], more: 1, stay: 5.5, pace: SUNG, follow: 1, before(w) { w.b.release(); w.b.place(1.45, w.set.z[1], .1); w.b.face = .1; w.goes('Casimir', null); const C = w.people.Casimir.b; C.place(2.75, 1.15, 0); C.face = 0; } },
+  'herring-warped': { cast: w => [{ who: 'Casimir', ...(w.risen || { x: 2.75, z: 1.15 }), from: 1, to: 12.94 }], more: 1, stay: 5.5, pace: SUNG, follow: 1, before(w) { w.b.release(); w.b.place(1.45, w.set.z[1], .1); w.b.face = .1; w.goes('Casimir', null); const C = w.people.Casimir.b; C.place(2.75, 1.15, 0); C.face = 0; } },
   'herring-alone': { cast: () => [{ glass: 1, x: -.6, z: 0, from: 10.4, to: 13.98 }], more: 1, stay: 99, pace: OWN, before(w) { w.b.release(); w.b.place(w.set.watch, w.set.z[1], Math.PI + .5); w.b.face = Math.PI + .5; } },
   'count-lost': { cast: w => canon(w, w.canon?.c ?? 7.7), more: 0, free: 6.5, stay: 1.5, pace: SUNG, lost: 1 },
   'herring-restored': { cast: w => { const m = M(w), G = [['Wen', m.one, 0], ['Porter1', m.one, 0, 1], ['Oskar', m.seven, 3], ['Porter4', m.seven, 3, 2], ['Casimir', { x: 3.3, z: 1.85 }, 6], ['Porter2', { x: 3.3, z: 1.85 }, 6, 1], ['Porter3', { x: 3.3, z: 1.85 }, 6, 2], ['Mags', m.ten, 9], ['Porter5', m.ten, 9, 2]]; return G.map(([who, q, late, k]) => ({ who, x: q.x + (k === 1 ? -.45 : k === 2 ? .4 : 0), z: q.z + (k ? k === 1 ? -.5 : .45 : 0), late, from: 1, to: 13.98, hold: 1 })); }, more: 2.4, stay: 12, pace: SUNG, before(w) { stageSide(w); } },
@@ -28,8 +28,8 @@ export function canon(w, c) { const m = M(w), G = [['Wen', m.one, 3], ['Porter1'
 
 export function begin(w, id, memory) {
   const D = WATCHED[id]; if (!D) return false; endWatch(w); w.touching = null; w.path = null; w.lit2 = null; const S = w.watch = { id, D, c: 0, wait: 0, a: 0, cast: null, memory, done: 0 }; w.sound.memory(memory ?? .1); w.finale = { id, kind: 'watched', t: 0, len: 1e3, c: 0, paint: 0, me: { q: 0, started: true, prints: [] }, set: {}, prints: [], passed: [] };
-  const lay = () => { if (w.watch !== S) return; D.before?.(w); S.cast = D.cast(w).map(o => ({ late: 0, turn: 0, ...o, place: { x: o.x, z: o.z, ref: frameAt(o.from), turn: o.turn || 0, scale: o.ghost ? REMEMBERED[o.ghost] ? 1 : 1.05 : body(w, o)?.scale || 1 } })); S.end = Math.max(...S.cast.map(o => o.late + o.to - o.from)); w.finale.len = (S.end + D.more) * D.pace; if (D.free) S.free = D.free; S.ends = ends(w, S); };
-  if (D.before) w.cut(lay, .5); else lay(); return true;
+  const lay = () => { if (w.watch !== S) return; if (!w.risen) D.before?.(w); S.cast = D.cast(w).map(o => ({ late: 0, turn: 0, ...o, place: { x: o.x, z: o.z, ref: frameAt(o.from), turn: o.turn || 0, scale: o.ghost ? REMEMBERED[o.ghost] ? 1 : 1.05 : body(w, o)?.scale || 1 } })); S.end = Math.max(...S.cast.map(o => o.late + o.to - o.from)); w.finale.len = (S.end + D.more) * D.pace; if (D.free) S.free = D.free; S.ends = ends(w, S); w.risen = null; };
+  if (D.before && !w.risen) w.cut(lay, .5); else lay(); return true; /* w.risen: he is in the lunge that Herring begins in (rise.js), so the picture is not held and he goes on from there */
 }
 const body = (w, o) => o.who === 'Berit' ? w.b : o.who ? w.people[o.who]?.b : null;
 function ends(w, S) { const L = []; for (const o of S.cast) { if (o.glass) continue; const R = reach(w, o.from, o.to, o.turn, o.place.scale); const m = o.lamp != null ? .5 : .7; L.push([{ x: o.x + R.x0, z: o.z }, m, 0], [{ x: o.x + R.x1, z: o.z }, 0, m]); } return L; }

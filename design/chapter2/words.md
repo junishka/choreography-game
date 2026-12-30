@@ -12,6 +12,8 @@ At random, over 1,620 walks and every combination of chapter one's decisions, no
 
 The path below went before: Ambrose's part restored, "I don't know what it was" on the steps, and the eighth pair set toes in. In bold is what the player chose, or did.
 
+The getting up at the start (30 December) is in the path below and not yet in the table: it adds 42 words to every path.
+
 ## One whole path, ending in "restore"
 
 ### vold-studio
@@ -29,7 +31,13 @@ Casimir: Ambrose is modest. I had mine out when I was small.
 
 - **Ask him to show you.**
 
-Casimir: From the top, then. Watch the end.  
+Casimir: Where did Ambrose leave you?  
+Berit: Sitting on the floor. He rolled away after that.  
+Casimir: Ambrose rolled. The rest of us got up. Sit down next to me, and face the glass.  
+Casimir: Down for two. Then up, and down, and up.  
+*[Aim: Get up off the floor with Casimir. Down for two, up, down, up.]*  
+*[She dances it: frames 981 to 1164.]*  
+Casimir: Stay there. That's where Herring starts. Watch the end.  
 *[She watches: herring-warped]*  
 It ends in a bow. You don't remember a bow.  
 EAR: Twelve.  

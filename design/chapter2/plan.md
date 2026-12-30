@@ -4,6 +4,10 @@ Everything here is a spoiler. The script is `story/chapter2.ink`, a path as it i
 
 **The chapter in one line.** Casimir dances Herring in twelve counts and ends in a bow. In a square full of people going home Berit finds the thirteenth count, where you come up out of the bow and look back for whoever is still on the way.
 
+## 0. Before Herring: getting up off the floor
+
+The chapter's frames are **981 to 1589**. The first of them, 981 to 1164, are the round `herring-rise` in the studio, before he shows her anything: five counts of 36.8 frames, hold down for two, up, down, up. Chapter one leaves her sitting beside Ambrose, and this is how the company got up. It ends in the lunge that Herring starts in, and Casimir goes straight on from there into `herring-warped`. The counts are in `../dance-score/mapping.md`, the code is `play/src/rise.js`. Everything below is about the rest, 1165 to 1589, whose numbers stay 1 to 13.
+
 ## 1. What the real frames say
 
 Measured in `motion/motion.json`, frames 1165 to 1589: 425 frames, 14.2 s.
@@ -137,6 +141,7 @@ Six moves, two holds and two taps. The first two moves are one hold of five and 
 
 | Round | Where | What is asked | What is new in it |
 |---|---|---|---|
+| `herring-rise` | studio | getting up, its own 1 to 5 | the floor; two keys, one of them always held |
 | `herring-across` | studio | 1 to 6 | moves 1 and 2, beside Casimir |
 | `herring-far-side` | studio | 7 to 10, from the far side where the last round ended | moves 3 and 4 |
 | `herring-over` | square | cross in the crowd | people; keeping their pace |

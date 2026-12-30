@@ -21,15 +21,17 @@ import { PEOPLE2, PAINTED, PORTERS, flat, forget, mirror, inGlass } from './chap
 import { wearClip, stride, poseAt, frameAt } from './clip.js';
 import { Phrase, PHRASES, listen, strip } from './phrase.js';
 import { Flock, FLOCKS, crowd, oldMan, flockOn, Leaving } from './flock.js';
+import CASIMIR from '../art/front/casimir.webp'; /* the first page of this chapter is his */
 import { Lead, LEAD, NUMBER } from './lead.js';
+import { Rise, RISES, risen } from './rise.js';
 import { begin, watchOn, watchView, watchAt, endWatch, canon, WATCHED } from './watched.js';
 
 // ---- which chapter ----
 const Q = new URLSearchParams(location.search), shelf = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* private window */ } } }, OPENED = 'marking-chapter', CARRY = 'marking-carry';
 const alone = { laying_out: 'restore', told: 'unknown', facing: 'home' };
 export const FROM2 = { studio: ['vold_studio', 'blank', alone], store: ['store', 'vold-studio', alone], square: ['square', 'vold-studio', { ...alone, saw_shirt: true, c02_saw_envelope: true }], bench: ['bench', 'tram-terminus', { ...alone, saw_shirt: true, c02_saw_envelope: true, sure_herring: .7 }, () => { (the.shown ||= {}).sq = 'gone'; }], porters: ['porters', 'tram-terminus', { ...alone, saw_shirt: true, letter: 'read', sure_herring: .7 }], 'herring-decision': ['herring_decision', 'weighhouse-stage', { ...alone, saw_shirt: true, letter: 'read', sure_herring: .9, theory: 'count' }] };
-const test = Q.get('test'), asked = Q.get('chapter'); if (asked === '1') shelf.set(OPENED, null);
-export const TWO = !test && !!window.MARKING_STORY_2 && (asked === '2' || Q.get('from') in FROM2 || !asked && !Q.get('from') && shelf.get(OPENED) === '2');
+const test = Q.get('test'), asked = Q.get('chapter'), ch = Q.get('ch'); /* ch: which chapter is open, said in the address too, so that going from one to the other does not rest on the browser keeping anything (a page inside another page may keep nothing). Unlike chapter=2 it begins nothing again */ if (asked === '1' || ch === '1') shelf.set(OPENED, null);
+export const TWO = !test && !!window.MARKING_STORY_2 && (asked === '2' || Q.get('from') in FROM2 || !asked && !Q.get('from') && (ch === '2' || ch !== '1' && shelf.get(OPENED) === '2'));
 let the = null; // the world, once it goes anywhere
 
 // ---- the closing cards. First in closing() in main.js: true when it has made the card itself ----
@@ -38,7 +40,8 @@ export function closing2(tale, sheet, again) {
   el('p', '', { restore: 'Casimir will dance it in the middle, to thirteen, and the programme says where Shoal came from.', leave: 'Seven lights will go over and come back, and nobody will be under them.', remake: 'It will be danced slower, by the people who are here, and nobody stops looking.' }[way] || ''); if (L) el('p', '', { read: 'You have read the letter.', taken: 'The letter is in your pocket, shut.', left: 'Casimir still has the letter.' }[L]);
   c.append(eightPairs(2)); el('p', 'last', 'This was the second chapter of eight. The rest is being made.'); const b = el('button', '', 'Begin it again'); b.onclick = again; const a = el('button', '', 'Back to the first chapter'); a.onclick = () => { shelf.set(OPENED, null); open('1'); }; a.style.marginLeft = '8px'; c.tabIndex = -1; c.focus({ preventScroll: true }); return true;
 }
-const open = n => { const u = new URL(location.href); for (const k of ['from', 'as', 'chapter']) u.searchParams.delete(k); if (n === '2') { shelf.set(OPENED, '2'); shelf.set(KEY2, null); } location.replace(u); };
+const open = (n, keep) => { const u = new URL(location.href); for (const k of ['from', 'as', 'chapter', 'ch']) u.searchParams.delete(k); u.searchParams.set('ch', n); if (n === '2') { shelf.set(OPENED, '2'); if (!keep) shelf.set(KEY2, null); } location.replace(u); };
+if (window.MARKING_STORY_2 && !test) OPEN.other = TWO ? { label: 'or go back to 1. Laying Out', go: () => { shelf.set(OPENED, null); open('1'); } } : { label: 'or go to 2. Herring', go: () => open('2', true) }; /* on each chapter's first page, the way to the other: her place in each is kept */
 export function onward(el, tale) { // on chapter one's card
   if (!window.MARKING_STORY_2) return; const b = el('button', '', 'Go on to the second chapter'); b.style.marginRight = '8px'; b.onclick = () => { const v = {}; for (const k of KEEP) { const x = tale.get(k); if (x !== undefined && x !== null) v[k] = x; } shelf.set(CARRY, JSON.stringify(v)); open('2'); }; }
 const KEEP = ['heed_knee', 'heed_spine', 'heed_breath', 'heed_hands', 'heed_ear', 'laying_out', 'theory', 'asked', 'told', 'facing', 'kept_programme', 'opened_kneeler', 'saw_lasts', 'saw_pair', 'saw_programme', 'saw_kneeler', 'saw_hook', 'sure_laying_out'], KEY2 = 'marking-play-2-1'; /* what crosses from one chapter to the next: story/state.ink */
@@ -58,7 +61,7 @@ export function tell(l, { tale, book, card, bout }) {
   if (w.watch?.done && (t.learn || t.act || t.scene || t.move) && !/curtain/.test(act)) endWatch(w);
   if (act === 'coat-off') w.cut(() => { S.coat = 1; }, .7);
   if (act === 'out-backwards' && C) { C.path = null; const D = w.set.at.door; w.goes('Casimir', { x: D.x + .1, z: D.z, face: 0, v: 1.05, back: 1, then: () => { C.gone = 1; } }); S.coat = 0; }
-  if (act === 'phone-ring') w.ringing = { t: 0, n: 0 }; if (act === 'phone-up') { w.ringing = null; S.phone = 1; } else if (t.pace === 'walk') S.phone = 0;
+  if (act === 'phone-ring') w.ringing = { t: 0, n: 0 }; if (act === 'phone-up') { w.ringing = null; w.sound.make('phone', { stop: true }); S.phone = 1; } else if (t.pace === 'walk') S.phone = 0;
   if (act === 'envelope-out') S.env = 1; if (l.who === 'Casimir' && tale.get('letter') === 'left') S.env = 2;
   if (t.object === 'letter') { const st = w.state('letter'); st.open = tale.get('letter') === 'read' ? 1 : 0; if (st.open && card === 'letter') book.card('letter', st); }
   if (tale.get('letter') === 'read' || tale.get('letter') === 'taken') S.env = 0;
@@ -74,7 +77,7 @@ export { strip };
 
 if (TWO) {
   window.MARKING_STORY = window.MARKING_STORY_2; saveAs(KEY2); if (asked === '2') shelf.set(KEY2, null); /* asked for by name it is new each time */ else if (!Q.get('from')) shelf.set(OPENED, '2');
-  Object.assign(OPEN, { chapter: '2. Herring' }); Object.assign(CARDS, CARDS2); Object.assign(OTHERS, PEOPLE2); Object.assign(rooms, SETS2); /* main.js puts rooms into SETS */ Object.assign(SETS, SETS2);
+  Object.assign(OPEN, { chapter: '2. Herring', face: CASIMIR }); Object.assign(CARDS, CARDS2); Object.assign(OTHERS, PEOPLE2); Object.assign(rooms, SETS2); /* main.js puts rooms into SETS */ Object.assign(SETS, SETS2);
   Object.assign(HOW, {
     'herring-across': { hold: 'Hold right for five counts, and let go on 6.', press: 'Press right once, and once again on 6.' },
     'herring-far-side': { hold: 'Press up, press down, and then hold left.', press: 'Press up, down and left, once each.' },
@@ -88,6 +91,7 @@ if (TWO) {
   Object.assign(KINDS, { phrase: Phrase, flock: Flock, lead: Lead }); for (const k in PHRASES) BOUTS[k] = { kind: 'phrase', ...PHRASES[k] }; for (const k in FLOCKS) BOUTS[k] = { kind: 'flock', ...FLOCKS[k] }; BOUTS['herring-places'] = { kind: 'lead', as: 'place' };
   const stage = rooms['weighhouse-stage'], [zn, zf] = stage.z; stage.marks = { one: { x: 2.45, z: 1.7 }, four: { x: 3.35, z: 2.3 }, seven: { x: 4.2, z: 1.4 }, ten: { x: 5.05, z: 1.95 } }; stage.at.casimir = { x: 8.25, z: zn, face: Math.PI - .5 };
 
+  KINDS.rise = Rise; for (const k in RISES) { BOUTS[k] = { kind: 'rise', ...RISES[k] }; HOW[k] = RISES[k].how; } // getting up, before Herring
   const W = World.prototype, over = (name, f) => { const was = W[name]; W[name] = function (...a) { return f.call(this, (...b) => was.apply(this, b), ...a); }; }, ours = w => w.set.id in SETS2 || w.set.id === 'weighhouse-stage';
   let heard = false;
 
@@ -95,7 +99,7 @@ if (TWO) {
   over('go', function (was, ...a) { the = this; if (!heard) { heard = true; listen(this); } was(...a); });
   over('size', function (was) { fit(this.set); was(); });
   over('enter_', function (was, id) {
-    was(id); if (!ours(this)) return; const S = this.set, A = S.at; this.ambHere = false; this.watch = this.canon = this.crowd = this.leaving = this.ringing = this.curtain = null; this.walks = {}; forget(); const C = this.shown ||= {}; C.shirt = 0; C.phone = 0; C.env = 0;
+    was(id); if (!ours(this)) return; const S = this.set, A = S.at; this.ambHere = false; if (this.ringing) this.sound.make('phone', { stop: true }); this.watch = this.canon = this.crowd = this.leaving = this.ringing = this.curtain = null; this.walks = {}; forget(); const C = this.shown ||= {}; C.shirt = 0; C.phone = 0; C.env = 0;
     if (id === 'vold-store') { C.coat = 1; const b = this.behind = new Body(this.m, { scale: 1.05, seed: 7 }); b.ground = this.b.ground; b.place(0, 0, .6); b.face = .6; return; } this.behind = null;
     this.person('Casimir', A.casimir); const c = this.people.Casimir.b; if (id === 'tram-terminus') { this.b.seatY = A.bench.y; c.seatY = A.sits.y; this.trams = { left: { x: 0, go: 0 }, right: { x: 0, go: 0 } }; }
     if (id === 'weighhouse-stage') PORTERS.forEach((n, i) => this.person(n, { x: [5.9, 6.7, 7.6, 5.5, 6.3, 7.15, 8.0, 5.05][i], z: [.95, 1.05, .9, .5, .45, .5, .4, .7][i], face: .5 }));
@@ -122,8 +126,8 @@ if (TWO) {
     if (this.canon && !this.watch) for (const o of canon(this, this.canon.c)) { const b = P[o.who].b, c = clamp(1 - o.late, 1, 13.98); o.place = this.canon['p' + o.who] ||= { x: o.x, z: o.z, ref: frameAt(1), turn: 0, scale: b.scale }; b.clip = 1 - o.late > .5 ? { f: frameAt(c), place: o.place, own: this.canon, loud: .15 } : null; } /* until just before their own count they stand and wait */
     if (C && !C.gone) { const b = C.b, o = b.clip || this.walks.Casimir; C.hold = X.env ? 'letter' : null; b.hands = X.phone ? { r: { p: [.12, b.chair > .5 ? 1.13 : 1.52, .13], dir: [-.2, .9, -.3], palm: [-.2, 0, -1], curl: .7 }, l: null } : X.env && !o ? HOLD.offer : { l: null, r: null }; }
     if (X.shirt) this.b.hands = HOLD.paper; for (const n of ['Wen', 'Mags', 'Oskar']) if (P[n] && !this.bout && !this.finale && !this.busy && !this.seen['by' + n] && Math.abs(P[n].b.x - this.b.x) < .4 && this.t - this.remarkAt > 8) { this.seen['by' + n] = 1; this.remark(n.toLowerCase(), 'near'); }
-    const all = [this.b, ...Object.values(P).map(p => p.b)]; for (const b of all) { if (b.clip?.own instanceof Phrase && this.bout !== b.clip.own) b.clip = null; if (b !== this.b) wearClip(this, b, dt); } wearClip(this, this.b, dt); if (P.Oskar?.b.clip?.grip) wearClip(this, P.Oskar.b, 0);
-    if (this.ringing) { const r = this.ringing; r.t += dt; const u = r.t % 1.5; r.on = r.t < 6 && u < .8; if (r.on && this.t - (r.k || 0) > .055) { r.k = this.t; this.sound.make('fingertip', { level: .5 }); } if (r.t > 6) this.ringing = null; } if (this.curtain) this.curtain.t += dt;
+    risen(this); const all = [this.b, ...Object.values(P).map(p => p.b)]; for (const b of all) { if (b.clip?.own instanceof Phrase && this.bout !== b.clip.own) b.clip = null; if (b !== this.b) wearClip(this, b, dt); } wearClip(this, this.b, dt); if (P.Oskar?.b.clip?.grip) wearClip(this, P.Oskar.b, 0);
+    if (this.ringing) { const r = this.ringing; r.t += dt; const u = r.t % 2.8; r.on = r.t < 7.5 && (u < .35 || (u > .58 && u < .95)); if (r.t < 6.5 && Math.floor(r.t / 2.8) >= r.n) { r.n++; this.sound.make('phone', { level: 1 }); } if (r.t > 7.5) this.ringing = null; } if (this.curtain) this.curtain.t += dt;
   });
   over('startBout', function (was, id, args, fn) { if (this.watch) { endWatch(this); this.watch = null; } this.touching = null; this.sat = 0; if (this.b.chair) this.b.chair = this.b.want.chair = 0; const P = PHRASES[id]; if (P?.canon) { this.goes('Casimir', { x: 9.7, z: .6, face: Math.PI - .4, v: 1.3 }); this.canon = { c: -2, numbers: x => ['Wen', 'Mags', 'Oskar', 'Porter1', 'Porter3', 'Porter5'].map(n => [Math.abs(this.people[n].b.x - x), clamp(Math.floor(this.canon.c + (/Wen|1/.test(n) ? 3 : /Mags|3/.test(n) ? -3 : -6)), 1, 13)]).sort((a, b) => a[0] - b[0]).map(q => q[1]) }; for (const n of PORTERS) this.goes(n, null); } return was(id, args, fn); });
   over('playDance', function (was, id, memory) { if (!begin(this, id, memory)) was(id, memory); });

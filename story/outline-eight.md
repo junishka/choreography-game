@@ -133,7 +133,7 @@ She wants Herring, and she wants to be out of there before Casimir is charming. 
 
 **Scenes**
 
-1. The studio. Casimir takes her coat and bag, says that he remembers everything, and dances Herring at the mirror. It is counted in twelve. She remembers thirteen.
+1. The studio. Casimir takes her coat and bag, says that he remembers everything, and gets her up off the floor, where Ambrose's part stopped, and goes on from there into Herring at the mirror. It is counted in twelve. She remembers thirteen.
 2. Behind the mirror. He sends her to fetch him a clean shirt. She can look at three things: a box of thirteen grey shirts with one never worn, a poster of Shoal (his famous dance, which is Herring), and an envelope with her name on it. Through the glass she sees him run it alone, and at the end he waits for one count more.
 3. The studio again. She says it is thirteen. He says that nobody ever noticed. His telephone rings: it is his mother. He follows Berit out to win the argument.
 4. The square. The last trams empty and forty people cross at once. Berit and Casimir run through them, and the thirteenth count comes back.

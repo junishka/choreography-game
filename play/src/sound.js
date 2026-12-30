@@ -1,10 +1,11 @@
 // The one place that touches the score. Everything that counts reads the time here, in counts (two pulses, 0.8 s) since the cue began.
 import { createScore } from '../../score/score.js';
 import SAMPLES from '../../score/samples/chapter1.js';
+import COMPANY from '../../score/samples/company.js';
 import { TUNE } from './tuning.js';
 const LED_BY = 'band'; // THE ONE LINE: 'band' is the outside musician's second sketch in its own sounds, 'piano' is the same notes with the piano on the tune. Build and reload
 export function createSound() {
-  let score = null, own = null, heard = null, lost = null, stopped = null, dim = null, cueing = null; try { score = createScore({ volume: TUNE.volume, memorySeconds: .6, arrangement: LED_BY, recordings: SAMPLES, warn() {} }); } catch (e) { console.warn('no score', e); }
+  let score = null, own = null, heard = null, lost = null, stopped = null, dim = null, cueing = null; try { score = createScore({ volume: TUNE.volume, memorySeconds: .6, arrangement: LED_BY, recordings: { ...SAMPLES, ...COMPANY }, warn() {} }); } catch (e) { console.warn('no score', e); }
   const safe = f => { try { return f(); } catch { return null; } };
   return {
     // Where the music is, as heard: { id, count, since, started }. id is the cue asked for. count is the music's own running count, which goes on through a pause and into
@@ -23,7 +24,7 @@ export function createSound() {
     ahead: () => ((score && safe(() => score.latency()) || 0) + .04) / .8, // counts between asking for a sound and hearing it, and a frame or two
     // counts since the cue began, as heard, at a moment on performance.now(). Falls back to the page's own clock with the sound blocked.
     // If the sound was heard and has stopped (going on after a pause, or a window that was hidden) it stands for a moment until the sound is back, and only then goes by the page's clock, from the same count
-    counts(at = performance.now()) { if (stopped) return stopped.c; const c = score && safe(() => score.clock()); if (c && c.sinceCue >= 0 && score.context?.state === 'running' && cueing) { const now = performance.now(), v = (c.sinceCue + c.phase) / 2; heard = v; lost = null; return v - (now - at) / 800; } if (heard != null && score.context?.state !== 'running') { const now = performance.now(); lost ??= now; if (now - lost < 1500) return heard; own = now - heard * 800; heard = lost = null; } return own == null ? null : (at - own) / 800; },
+    counts(at = performance.now()) { if (stopped) return stopped.c; const c = score && safe(() => score.clock()); if (c && c.sinceCue >= 0 && score.context?.state === 'running' && cueing) { const now = performance.now(), v = (c.sinceCue + c.phase) / 2, ms = (c.period || .4) * 2000; heard = v; lost = null; return v - (now - at) / ms; } if (heard != null && score.context?.state !== 'running') { const now = performance.now(); lost ??= now; if (now - lost < 1500) return heard; own = now - heard * 800; heard = lost = null; } return own == null ? null : (at - own) / 800; },
     now: () => ({ id: cueing, dim }), again(k) { if (k?.dim != null) this.memory(k.dim); if (k?.id) this.cue(k.id); }, // what is on, for a saved game: it begins again when the sound is let in
     playing: id => id ? cueing === id : !!cueing, volume(v) { score && safe(() => score.setVolume(v)); },
   };
