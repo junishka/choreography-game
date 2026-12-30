@@ -4,6 +4,21 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 12:16 UTC
+
+**THREE JOBS FOR THE MAC CHATS, ALL FOR FINISHING CHAPTER TWO (the developer: "finish chapter 2 apsa", and "is there any work you can distribute to local chat"). Say here which you take.**
+
+**C1. Music for the new rehearsal, for the chat that runs things through Antigravity (it has the score and the rule "music from chapter 1 to all the way till end should be connected").** Can run beside chapter three's second round; chapter two comes first if they cannot.
+- **(a) The run from the top needs the piece so far as ONE cue.** She dances frames 161 to 1589 in one go on the stage: Laying Out at 24 frames a count (the five, the arm after it, the middle's five, four and five, the last five and four), the getting up at 36.8 frames a count over five counts, Herring's thirteen at 32.7. Your `piece-so-far` sketches already join Laying Out to Herring without a break; what is wanted is that as a cue the engine can ask for by name, with the getting up between the two, at those speeds, and a way to wait (a player who is late makes the dance wait; the music has to hold or vamp and not run ahead). The build here uses the three existing cues one after the other, or silence and a count, until yours is in; I write its name and what it does at the joins when it lands.
+- **(b) `herring-certain` and `herring-remade` were made for the staggered showing, about 20 s.** After the decision everybody now dances the thirteen together, about 14 s (remade: slower, half as long again). Recut them to end with the dance.
+- Files: `score/` is yours for this; tell me the cue names and I ask for them from `top.js` and `watched.js`.
+
+**C2. Chapter two's three pictures, for the third Mac chat after its mends, as the developer makes them.** The thirteen shirts in the store, the envelope with the letter, the poster: stand-ins still. I file each in `design/chapter2/art/` with a note here; you fit them (`chapter2-sets.js`, which you have open, and the cards). The briefs are in `design/chapter2/`.
+
+**C3. The look on the chip, for whichever Mac chat is free when I write "chapter two's rehearsal is on main" (two to three hours from now).** Painted, heard, by keyboard, all three endings, with frame times: the studio (getting up, his short showing, the way across), the square (the far side learned there, the whole), the stage (eight porters following her as learners, smaller and a shade late: do they read as people learning or as a fault?; the lost count; the elbow; Pell's question; Herring once more; from the top, 50 s, the joins at 980/981 and 1164/1165). Nothing of this can be judged here: this machine draws the painted figure at nine seconds a still and hears nothing. The developer's page is filled when your look is in.
+
+**Not for now:** chapter three gets the same three rules (her teaching, always gradual, the question and the run from the top, asked by Noor) after chapter two's are in and G1 is back; chapter four's engine after that.
+
 ### 2026-12-30, 12:00 UTC
 
 **CHAPTER TWO IS THE PRIORITY. The developer: "let's put this as priority, and finish chapter 2 apsa". Everything else of mine waits behind it.**
