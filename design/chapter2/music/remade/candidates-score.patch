@@ -1,0 +1,308 @@
+--- a/score/score.js
++++ b/score/score.js
+@@ -285,6 +285,60 @@
+   [[62, 3, 1.2], [0, 1], [43, 2, 1.15], [59, 2, .75], [0, 1], [62, 3, 1.1]],
+ ];
+ const MOORING_REMADE_END = [[62, 3, 1.2], [0, 1], [43, 2, 1.15], [59, 2, .75], [0, 1], [62, 1, 1.1], [64, 2, 1.2, 1]];
++// Candidate remade variations (Herring A/B, Mooring Noor A/B): original melodies obeying the remade variation rule
++const ORG_PADS_PURE_F = [[60, 64, 67], [57, 60], [54, 57, 59], [59, 62, 64]]; // Am9, pure Fmaj (leaves E5/F5 clean), D6/9, G6/9
++const REMADE_VARIANTS = {
++  'herring-a': {
++    // "The Turning Song": lyrical 2+1 clarinet melody, sustained viola counter-line, 1-.-3 swaying marimba, grounded bass clarinet, breathing organ triads
++    clar: [[0,1.92,72,1,1],[2,.94,76,.88],[3,1.92,79,1.06],[5,.94,76,.86],[6,1.92,71,.94],[8,.94,72,.86],[9,2.85,76,.98],
++      [13,1.92,76,.98,1],[15,.94,77,1.04],[16,1.92,76,.96],[18,.94,72,.84],[19,1.92,69,.92],[21,.94,72,.88],[22,1.92,76,.96],[24,.94,72,.84],
++      [26,1.92,74,1.02,1],[28,.94,78,1.06],[29,1.92,76,.96],[31,.94,71,.84],[32,1.92,74,.98,1],[34,.94,71,.86],[35,1.92,69,.92],[37,.94,71,.88]],
++    viola: [[0,2.8,64,.76,1],[3,2.8,67,.72],[6,2.8,64,.70],[9,2.8,69,.78],
++      [13,2.8,69,.76,1],[16,1.9,64,.72],[18,.95,60,.66],[19,2.8,60,.72],[22,2.8,69,.78],
++      [26,2.8,69,.78,1],[29,1.9,64,.72],[31,.95,62,.68],[32,2.8,67,.78,1],[35,2.8,62,.74]],
++    bass: [[0,2.8,45,.88,1],[3,2.8,45,.72],[6,2.8,40,.78],[9,2.8,45,.76],
++      [13,2.8,41,.88,1],[16,2.8,41,.72],[19,2.8,41,.76],[22,2.8,41,.74],
++      [26,2.8,38,.90,1],[29,2.8,38,.74],[32,2.8,43,.88,1],[35,2.8,43,.76]],
++    mar: [[0,57,.76,1],[2,64,.52],[3,67,.60],[5,64,.48],[6,55,.62],[8,60,.48],[9,57,.64],[11,64,.50],
++      [13,57,.74,1],[15,60,.48],[16,57,.60],[18,60,.48],[19,53,.64],[21,60,.48],[22,57,.62],[24,60,.48],
++      [26,50,.76,1],[28,57,.52],[29,59,.62],[31,66,.52],[32,55,.74,1],[34,62,.52],[35,62,.62],[37,67,.52]],
++    orgAt: [[0,2.7,0,.32],[3,2.7,0,.22],[6,2.7,0,.24],[9,2.7,0,.22],[13,2.7,1,.32],[16,2.7,1,.22],[19,2.7,1,.24],[22,2.7,1,.22],[26,2.7,2,.32],[29,2.7,2,.24],[32,2.7,3,.32],[35,2.7,3,.24]],
++  },
++  'herring-b': {
++    // "The Answered Line": equal call-and-response duet between viola and clarinet, walking bass clarinet, shimmering 1-pulse marimba arpeggio, half-bar organ posts
++    clar: [[3,1.92,79,1.02,1],[5,.94,76,.90],[9,1.92,76,.98,1],[11,.94,79,.92],
++      [13,1.92,77,1.04,1],[15,.94,76,.92],[19,1.92,72,.96,1],[21,.94,76,.92],[22,1.92,77,1.00],[24,.94,76,.88],
++      [29,1.92,74,1.02,1],[31,.94,78,1.06],[32,1.92,76,1.00,1],[34,.94,74,.90],[35,1.92,74,.94],[37,.94,71,.88]],
++    viola: [[0,1.92,72,1.38,1],[2,.94,76,1.24],[3,2.75,71,.86],[6,1.92,72,1.34,1],[8,.94,71,1.22],[9,1.92,69,1.05],[11,.94,71,.98],
++      [13,2.75,69,.90,1],[16,1.92,72,1.36,1],[18,.94,69,1.22],[22,1.92,69,1.06,1],[24,.94,72,.98],
++      [26,1.92,69,1.36,1],[28,.94,74,1.26],[29,2.75,69,.92],[32,1.92,71,1.08,1],[34,.94,67,.96],[35,1.92,67,1.02],[37,.94,64,.92]],
++    bass: [[0,2.75,45,.86,1],[3,2.75,40,.78],[6,2.75,43,.80],[9,2.75,40,.74],
++      [13,1.9,41,.86,1],[15,.95,48,.76],[16,2.75,41,.78],[19,2.75,45,.80],[22,1.9,41,.82],[24,.95,48,.74],
++      [26,2.75,38,.88,1],[29,2.75,38,.76],[32,2.75,43,.88,1],[35,2.75,43,.78]],
++    mar: [[0,57,.62,1],[1,64,.38],[2,69,.44],[3,64,.52],[4,67,.38],[5,71,.44],[6,55,.54],[7,64,.38],[8,67,.44],[9,64,.52],[10,69,.38],[11,64,.42],
++      [13,53,.62,1],[14,60,.38],[15,69,.44],[16,53,.52],[17,60,.38],[18,64,.44],[19,57,.54],[20,64,.38],[21,69,.44],[22,53,.52],[23,60,.38],[24,69,.44],
++      [26,50,.62,1],[27,57,.38],[28,66,.46],[29,62,.52],[30,69,.38],[31,62,.44],[32,55,.62,1],[33,59,.38],[34,62,.44],[35,55,.54],[36,62,.38],[37,67,.46]],
++    orgAt: [[0,3.2,0,.24],[6,3.2,0,.20],[13,3.2,1,.24],[19,3.2,1,.20],[26,3.2,2,.24],[32,3.2,3,.24]],
++  },
++  'mooring-a': {
++    // "The Rope Song": organ dock posts on counts 1-7 then gone on count 8; solo French horn sings a full unbroken variation through the slow 2/3 rope stretch
++    horn: [[0,2,64,1.02,1],[2,1,67,.90],[3,2,69,1.04],[5,1,67,.88],[6,2,59,.96],[8,1,64,.88],[9,2,67,.98],[11,1,64,.86],
++      [12,2,69,1.06,1],[15,1,60,.94,1],[16,2,65,1.08],[18,1,64,.96],[19,2,60,1.02],[21,2,57,1.04],[23,1,60,.94],
++      [24,2,66,1.10,1],[26,1,62,.96],[27,1,57,.94],[28,2,50,1.16],[30,1,54,.94],[31,1,57,.96],[32,2,59,1.04],[34,2,57,1.00],
++      [36,2,62,1.10,1],[38,1,59,.96],[39,1,55,.96],[40,2,43,1.18],[42,1,59,.98],[43,1,64,1.02],[44,1,62,1.00],[45,1,59,.96],[46,2,64,1.04,0,1]],
++    chords: [[0,5,0,.92],[6,5,0,.76],[12,1.82,1,.90]],
++    voice: [],
++  },
++  'mooring-b': {
++    // "The Counter-Post": stately low/mid horn arch answered by first organ as a single upper singing voice during the slow stretch (silent on count 8 and both floor drops), closing in warm G6/9 chords
++    horn: [[0,2,57,1.04,1],[2,1,60,.90],[3,1,64,.94],[4,2,67,1.02],[6,2,59,.96],[8,2,64,.96],[10,2,67,1.00],
++      [12,2,69,1.06,1],[15,3,60,1.02,1],[18,2,53,1.06],[20,2,57,1.00],[22,2,53,1.02],
++      [24,2,57,1.04,1],[26,2,66,1.06],[28,2,50,1.14],[30,2,54,.98],[32,2,59,1.02],[34,2,64,1.04],
++      [36,2,62,1.06,1],[38,2,55,.98],[40,2,43,1.16],[42,2,59,1.00],[44,1,62,.98],[45,1,67,1.02],[46,2,64,1.02,0,1]],
++    chords: [[0,5,0,.90],[6,5,0,.74],[12,1.82,1,.88],[36,3,3,.88],[42,6,3,.84,1]],
++    voice: [[18,2,69,.84,1],[20,2,64,.76],[22,2,72,.86],[24,2,74,.88,1],[26,2,71,.80],[30,2,69,.78,1],[32,2,64,.76],[34,2,71,.82]],
++  },
++};
+ // First organ posts under Mooring (Version D): { pulse in bar: [len, vel, keep] }; silent on pulse 14 (bar 1, p=2) and both floor drops
+ const MOORING_ORGAN = [
+   { 0: [5, .92, .88], 6: [5, .76, .52] },
+@@ -330,7 +384,80 @@
+ }
+ /** What sounds in the arrangement 'piano'. Events also carry `seat`, the chair a note of the first player's part comes from. */
+ function writtenSeven(v, P, o) { return o.band && v < 7 && !(o.each || o.freeze != null) ? writtenChairs(v, P, o).map((e) => (e.inst?.startsWith('band-') ? e : toBand(v, e))).filter(Boolean) : writtenChairs(v, P, o); }
++function writtenRemadeVariant(v, P, o) {
++  if (P % STEPS) return [];
++  const p = P / STEPS, spec = REMADE_VARIANTS[o.variant], out = [];
++  if (!spec) return out;
++  const addP = (seat, pulses, midi, vel, keep, x) => out.push({ seat, inst: SEATS[seat]?.[0], d: pulses * STEPS, midi, vel, keep, w: 1, start: false, gain: .47, level: true, free: true, ...x });
++  if (o.variant.startsWith('herring-')) {
++    if (v === 1) {
++      if (p === 39) {
++        out.push({ seat: null, inst: undefined, d: STEPS, midi: 69, vel: LIFT[1] * .90, keep: 1.2, w: 1, start: true, free: true, tune: true, ending: true, sec: 3.68, gain: 1, level: true, take: { fade: 1 } });
++        return out;
++      }
++      for (const [st, d, m, vel, s] of spec.clar) if (st === p) out.push({ seat: null, inst: undefined, d: d * STEPS, midi: m, vel: LIFT[1] * vel, keep: 1.1, w: 1, start: !!s, free: true, tune: true, gain: 1, level: true });
++      return out;
++    }
++    if (v === 0) {
++      if (p === 39) {
++        if (o.band) {
++          out.push({ inst: 'band-bassclar', seat: 'band-bassclar', d: 2, sec: 3.68, midi: 45, vel: .72, keep: 1.3, w: 1, start: true, gain: 1, free: true, ending: true, take: { fade: 1 } });
++          out.push({ inst: 'band-chord', seat: 'band-organ', d: 2, sec: 3.68, midi: 57, vel: .58, keep: 1.1, w: 1, start: false, gain: 1, free: true, ending: true, take: { fade: 1, chord: 0 } });
++          out.push({ inst: 'band-viola', seat: 'band-viola', d: 2, sec: 3.68, midi: 60, vel: .58, keep: 1, w: 1, start: false, gain: 1, free: true, ending: true, take: { fade: 1 } });
++          out.push({ inst: 'band-marimba', seat: 'band-marimba', d: 2, midi: 57, vel: .60, keep: 1.1, w: 1, start: false, gain: 1, free: true, ending: true, take: { br: .86 } });
++        } else {
++          [57, 64, 71].forEach((m) => addP('organ', 7, m, .22, 1, { ending: true, sec: 3.68 }));
++          addP('pedal', 7, 45, .36, 1.3, { start: true, ending: true, sec: 3.68 });
++          addP('viola', 7, 60, .34, 1, { ending: true, sec: 3.68 });
++          addP('marimba', 1, 57, .48, 1.1, { ring: true, ending: true });
++        }
++        return out;
++      }
++      for (const [st, d, m, vel, s] of spec.viola) if (st === p) {
++        if (o.band) out.push({ inst: 'band-viola', seat: 'band-viola', d: d * STEPS, midi: m, vel, keep: 1, w: 1, start: !!s, gain: 1, free: true });
++        else addP('viola', d, m, vel * .52, 1, { start: !!s });
++      }
++      for (const [st, d, m, vel, s] of spec.bass) if (st === p) {
++        if (o.band) out.push({ inst: 'band-bassclar', seat: 'band-bassclar', d: d * STEPS, midi: m, vel, keep: 1.3, w: 1, start: !!s, gain: 1, free: true });
++        else addP('bassclar', d, m, vel * .55, 1.3, { start: !!s });
++      }
++      for (const [st, m, vel, s] of spec.mar) if (st === p) {
++        if (o.band) out.push({ inst: 'band-marimba', seat: 'band-marimba', d: STEPS, midi: m, vel, keep: 1, w: 1, start: !!s, gain: 1, free: true, ring: true });
++        else addP('marimba', 1, m, vel * .65, 1, { start: !!s, ring: true });
++      }
++      for (const [st, d, ci, vel] of spec.orgAt) if (st === p) {
++        for (const m of ORG_PADS_PURE_F[ci]) {
++          if (o.band) out.push({ inst: 'band-organ', seat: 'band-organ', d: d * STEPS, midi: m, vel, keep: .8, w: .8, start: st === 0 || st === 13 || st === 26 || st === 32, gain: 1, free: true });
++          else addP('organ', d, m, vel * .72, .8, { start: st === 0 || st === 13 || st === 26 || st === 32 });
++        }
++      }
++      return out;
++    }
++    return out;
++  }
++  if (o.variant.startsWith('mooring-')) {
++    if (v === 2) {
++      for (const [st, d, m, vel, s, fade] of spec.horn) if (st === p) {
++        out.push({ seat: null, inst: undefined, d: d * STEPS, midi: m, vel: LIFT[2] * vel, keep: 1.15, w: 1, start: !!s, free: true, tune: true, gain: 1, level: true, ...(fade ? { ending: true, take: { fade: 1 } } : {}) });
++      }
++      return out;
++    }
++    if (v === 0) {
++      for (const [st, d, ci, bVel, isEnd] of spec.chords) if (st === p) {
++        if (o.band) out.push({ inst: 'band-chord', seat: 'band-organ', d: d * STEPS, midi: ORGAN_CHORDS[ci][0], vel: bVel * 1.24, keep: 1.1, w: 1, start: st === 0 || st === 12 || st === 36, gain: 1, free: true, ...(isEnd ? { ending: true, sec: 2.56, take: { chord: ci, fade: 1 } } : { take: { chord: ci } }) });
++        else ORGAN_CHORDS[ci].forEach((m) => addP('organ', isEnd ? 6 : d - .15, m, bVel * .26, 1.1, { start: st === 0 || st === 12 || st === 36, ...(isEnd ? { ending: true, sec: 2.56 } : {}) }));
++      }
++      for (const [st, d, m, vel, s] of spec.voice) if (st === p) {
++        if (o.band) out.push({ inst: 'band-organ', seat: 'band-organ', d: (d - .08) * STEPS, midi: m, vel, keep: 1, w: 1, start: !!s, gain: 1, free: true });
++        else addP('organ', d - .1, m, vel * .42, 1, { start: !!s });
++      }
++      return out;
++    }
++  }
++  return out;
++}
+ function writtenChairs(v, P, o) {
++  if (o.variant) return writtenRemadeVariant(v, P, o);
+   const at = placeSeven(P, o), C = FIELDS_SEVEN[at.c], out = [], tape = v === TAPE, round = o.plan === 'round', p = (P - (at.start ?? at.a)) / STEPS, remade = o.state?.[v] === 'remade';
+   const add = (seat, pulses, midi, vel, keep, x) => out.push({ seat, inst: SEATS[seat]?.[0], d: pulses * STEPS, midi, vel, keep, w: keep > .9 ? 1 : keep > .5 ? .8 : .4, start: false, gain: .47, level: true, ...x });
+   if (v > 0 && v < 7) { // the other six
+@@ -769,7 +896,7 @@
+ const ALL = [0, 1, 2, 3, 4, 5, 6];
+ const BASE = { voices: 7, order: ALL, add: [], only: null, extra: [], play: {}, focus: null, remade: [], memory: null, density: 1, levels: [1, 1, 1, 1, 1, 1, 1],
+   octave: [0, 0, 0, 0, 0, 0, 0], sustain: 1, bright: 1, room: 1, level: 1, bed: 0, tram: 0, rain: 0, tape: .25, human: 1, people: .7, top: false, length: 0,
+-  freeze: null, field: 180, moveTo: null, plan: null, each: null, intro: null, tunes: null, backwards: false, turn: 125, rest: 0, rotate: 0, enter: null, leave: null, settle: null, hold: false, gap: false, square: false, full: false, shift: null, flat: false, eleven: '5+6', short: false, rate: 1, fade: 2.5, cut: 0, ending: null, stretches: null, tempoMap: null };
++  freeze: null, field: 180, moveTo: null, plan: null, each: null, intro: null, tunes: null, backwards: false, turn: 125, rest: 0, rotate: 0, enter: null, leave: null, settle: null, hold: false, gap: false, square: false, full: false, shift: null, flat: false, eleven: '5+6', short: false, rate: 1, fade: 2.5, cut: 0, ending: null, stretches: null, tempoMap: null, variant: null };
+ const CUE_TABLE = {
+   // nobody playing: a section left as stillness. The room is still on
+   'left': { only: [], tape: 0, people: 1, fade: 1 },
+@@ -822,7 +949,11 @@
+   const c = CUE_TABLE[`${id}-certain`]; CUE_TABLE[`${id}-remade`] = { ...c, remade: c.add, full: false, tape: .08 };
+ }
+ CUE_TABLE['herring-remade'] = { ...CUE_TABLE['herring-remade'], rate: .734 };
++CUE_TABLE['herring-remade-a'] = { ...CUE_TABLE['herring-remade'], variant: 'herring-a' };
++CUE_TABLE['herring-remade-b'] = { ...CUE_TABLE['herring-remade'], level: 1.08, variant: 'herring-b' };
+ CUE_TABLE['mooring-noor-remade'] = { ...CUE_TABLE['mooring-noor-remade'], level: .90, tempoMap: [[0, 1], [16, 2 / 3], [34, 1]] };
++CUE_TABLE['mooring-noor-remade-a'] = { ...CUE_TABLE['mooring-noor-remade'], level: .85, variant: 'mooring-a' };
++CUE_TABLE['mooring-noor-remade-b'] = { ...CUE_TABLE['mooring-noor-remade'], level: .82, variant: 'mooring-b' };
+ // for learning: the same music, but it follows setMemory while it plays
+ for (const [id, from] of [['laying-out', 'laying-out-certain'], ['herring', 'herring-certain'], ['mooring-noor', 'mooring-noor-certain'], ['mooring-piet', 'mooring-piet-certain'], ['mooring', 'mooring-certain'],
+   ['ebb', 'ebb-certain'], ['reeds', 'reeds-certain'], ['holding', 'holding-certain'], ['inward', 'inward-solo']]) CUE_TABLE[`learn-${id}`] = { ...CUE_TABLE[from], memory: null, full: false, top: true, intro: 0, ...(id === 'herring' || id === 'mooring-noor' ? { length: 0, ending: null, cut: .42 } : {}) };
+@@ -830,12 +961,12 @@
+ const MADE = { patten: .5, knuckle: .65 }; /* sound(): wood on wood stood out over the quiet cues */
+ /** What the arrangements 'piano' and 'band' ask of a cue that the others do not. The room and the brightness are the ones it was chosen in. */
+ const SEVEN_CUES = { 'laying-out-certain': { room: .8, bright: 1.05, tape: 0, intro: 0, bar: true }, 'laying-out-remade': { room: .8, bright: 1.05, tape: 0, intro: 0, bar: true }, 'learn-laying-out': { room: .8, bright: 1.05, tape: 0, intro: 0 }, 'tape-laying-out': { intro: 1, bright: 1.05, level: .95 }, 'short-count': { level: .64, bright: .22, room: .95, people: 0 },
+-  'mooring-noor-certain': { room: .8, bright: 1.05, tape: 0 }, 'mooring-noor-remade': { room: .8, bright: 1.05, tape: 0 }, 'learn-mooring-noor': { room: .8, bright: 1.05, tape: 0 }, 'mooring-certain': { room: .8, bright: 1.05, tape: .05 },
++  'mooring-noor-certain': { room: .8, bright: 1.05, tape: 0 }, 'mooring-noor-remade': { room: .8, bright: 1.05, tape: 0 }, 'mooring-noor-remade-a': { room: .8, bright: 1.05, tape: 0 }, 'mooring-noor-remade-b': { room: .8, bright: 1.05, tape: 0 }, 'learn-mooring-noor': { room: .8, bright: 1.05, tape: 0 }, 'mooring-certain': { room: .8, bright: 1.05, tape: .05 },
+   'pulse-lost': { level: .42 }, performance: { level: .9 }, rehearsal: { level: .8 }, flood: { level: .9, enter: [268, 216, 168, 120, 84, 40, 0] } };
+ /** And 'band' on top of that. The sketch opens softly for two elevens before the tune (intro: 2), but the dances on the stage are over in 27 and 19 counts, so here the tune starts at once. */
+ /** How much louder a section's own cues have to be with 'band' to sit beside Laying Out: herring-certain, learn-herring and so on. */
+-const BAND_LOUD = { herring: .66, shoal: .66, 'mooring-noor': .52, mooring: .90, holding: 1.9, ebb: 1.35, reeds: 1.3 }, sectionOf = (id) => id.replace(/^learn-|-(certain|remade)$/g, '');
+-const BAND_CUES = { 'laying-out-certain': { human: .3 }, 'laying-out-remade': { human: .3 }, 'learn-laying-out': { human: .3 }, 'mooring-noor-certain': { human: .3 }, 'mooring-noor-remade': { human: .3 }, 'learn-mooring-noor': { human: .3 }, 'mooring-certain': { human: .3 }, 'pulse-lost': { level: .6 }, 'short-count': { play: { [SOLO]: 'band-organ' }, level: .4, bright: .2, room: 1.05, people: 0 } };
++const BAND_LOUD = { herring: .66, shoal: .66, 'mooring-noor': .52, mooring: .90, holding: 1.9, ebb: 1.35, reeds: 1.3 }, sectionOf = (id) => id.replace(/^learn-|-(certain|remade(-[ab])?)$/g, '');
++const BAND_CUES = { 'laying-out-certain': { human: .3 }, 'laying-out-remade': { human: .3 }, 'learn-laying-out': { human: .3 }, 'mooring-noor-certain': { human: .3 }, 'mooring-noor-remade': { human: .3 }, 'mooring-noor-remade-a': { human: .3 }, 'mooring-noor-remade-b': { human: .3 }, 'learn-mooring-noor': { human: .3 }, 'mooring-certain': { human: .3 }, 'pulse-lost': { level: .6 }, 'short-count': { play: { [SOLO]: 'band-organ' }, level: .4, bright: .2, room: 1.05, people: 0 } };
+ const FALLBACK_CUE = 'room-sparse';
+ const ALIASES = { 'inward-wait': 'inward-wing', 'the-holding-certain': 'holding-certain', 'the-holding-remade': 'holding-remade' };
+ 
+@@ -1642,7 +1773,7 @@
+   }
+   compose(l) {
+     const c = l.cue, tunes = c.tunes ?? (c.plan === 'round' ? ALL : [c.focus ?? (c.only ? (c.only.includes('tape') ? 0 : c.only.find((x) => x < 7)) : l.on.findIndex((x) => x))]), first = tunes[0] ?? c.focus ?? c.only?.find((x) => x < 7) ?? 0;
+-    l.score = { g: this.s.g, band: this.s.band, tap: !!c.play[0], knuckle: c.play[2] === 'knuckle', tape: !!c.only?.includes('tape'), plan: c.plan ?? (first > 0 && first < 7 ? first : 'laying'), each: c.each, intro: c.intro ?? undefined, backwards: c.backwards, tunes, piano: this.s.arrangement !== 'old-organ', F: l.cue.field * STEPS, freeze: l.cue.freeze, eleven: l.eleven, short: l.cue.short, square: l.cue.square, full: !!l.cue.full, hold: l.cue.hold, gap: l.cue.gap, moveTo: l.cue.moveTo, turn: l.cue.turn, ending: l.cue.ending, seed: this.s.visit,
++    l.score = { g: this.s.g, band: this.s.band, tap: !!c.play[0], knuckle: c.play[2] === 'knuckle', tape: !!c.only?.includes('tape'), plan: c.plan ?? (first > 0 && first < 7 ? first : 'laying'), each: c.each, intro: c.intro ?? undefined, backwards: c.backwards, tunes, piano: this.s.arrangement !== 'old-organ', F: l.cue.field * STEPS, freeze: l.cue.freeze, eleven: l.eleven, short: l.cue.short, square: l.cue.square, full: !!l.cue.full, hold: l.cue.hold, gap: l.cue.gap, moveTo: l.cue.moveTo, turn: l.cue.turn, ending: l.cue.ending, variant: l.cue.variant, seed: this.s.visit,
+       state: ALL.map((v) => (l.cue.remade.includes(v) || (!l.cue.only && !l.cue.add.includes(v) && this.s.voices[v] === 'remade') ? 'remade' : true)) };
+   }
+   setEleven(mode) {
+--- a/score/tools/need.mjs
++++ b/score/tools/need.mjs
+@@ -35,12 +35,27 @@
+   ['chord','57','14','0','0','0',1],
+   ['chord','50','14','0','2','0',1],
+ ];
++// Candidate remade variations (herring-remade-a/b, mooring-noor-remade-a/b): 12 non-colliding takes
++const remadeTakes=[
++  ['clarinet','77','6','0','','0',1],
++  ['viola','67','8','0','','0',1],
++  ['viola','71','8','0','','0',1],
++  ['bassclar','40','9','0','','0',1],
++  ['bassclar','48','6','0','','0',1],
++  ['organ','69','6','0','','0',1],
++  ['organ','71','6','0','','0',1],
++  ['organ','72','6','0','','0',1],
++  ['organ','74','6','0','','0',1],
++  ['horn','65','6','0','','0',1],
++  ['horn','64','4','0','','0',1],
++  ['horn','67','2','0','','0',1],
++];
+ const f=(m)=>[...m].map(([k,n])=>k.split(',').concat(n));
+ const baseCo=f(co).filter(x=>!c1.has(x.slice(0,6).join()));
+ const maxDur=(map,inst,midi,fade)=>Math.max(0,...[...map.keys()].map(k=>k.split(',')).filter(r=>r[0]===inst&&r[1]===midi&&r[5]===fade).map(r=>+r[2]));
+ const slow=f(extra).filter(([inst,midi,steps,,,fade])=>inst==='clarinet'&&(fade==='1'?!maxDur(co,inst,midi,fade):+steps>Math.max(maxDur(c1,inst,midi,fade),maxDur(co,inst,midi,fade))+.5)).map(r=>[r[0],r[1],r[5]==='1'?r[2]:String(Math.max(8.4,Math.ceil(+r[2]*5)/5)),r[3],r[4],r[5],r[6]]);
+-const coExtra=[...slow,...hornRows,...mooringChords];
++const coExtra=[...slow,...hornRows,...mooringChords,...remadeTakes];
+ fs.writeFileSync(new URL('../samples/band-notes.json',import.meta.url),JSON.stringify({c1:f(c1),co:baseCo,co_extra:coExtra}));
+ for(const m of[c1,co]){const c={};for(const k of m.keys()){const i=k.split(',')[0];c[i]=(c[i]||0)+1}console.log(m.size,c)}
+-console.log('co_extra',coExtra.length,'(clarinet:',slow.length,'horn:',hornRows.length,'chord:',mooringChords.length+')');
++console.log('co_extra',coExtra.length,'(clarinet:',slow.length,'horn:',hornRows.length,'chord:',mooringChords.length,'remade:',remadeTakes.length+')');
+ console.log('horn takes:',hornRows.map(r=>`${r[1]}@${(+r[2]*.2).toFixed(2)}s${r[5]==='1'?'(fade)':''}`).join(' '));
+--- a/score/tools/jobs.json
++++ b/score/tools/jobs.json
+@@ -1028,7 +1028,75 @@
+       [
+         0,
+         "s=>s.cue('short-count',{})"
++      ]
++    ]
++  },
++  "six_herring-remade-a": {
++    "duration": 31,
++    "samples": [
++      "chapter1.js",
++      "company.js"
++    ],
++    "options": {
++      "arrangement": "band",
++      "volume": 0.8
++    },
++    "events": [
++      [
++        0,
++        "s=>s.cue('herring-remade-a',{})"
++      ]
++    ]
++  },
++  "six_herring-remade-b": {
++    "duration": 31,
++    "samples": [
++      "chapter1.js",
++      "company.js"
++    ],
++    "options": {
++      "arrangement": "band",
++      "volume": 0.8
++    },
++    "events": [
++      [
++        0,
++        "s=>s.cue('herring-remade-b',{})"
++      ]
++    ]
++  },
++  "six_mooring-noor-remade-a": {
++    "duration": 30,
++    "samples": [
++      "chapter1.js",
++      "company.js"
++    ],
++    "options": {
++      "arrangement": "band",
++      "volume": 0.8
++    },
++    "events": [
++      [
++        0,
++        "s=>s.cue('mooring-noor-remade-a',{})"
+       ]
+     ]
++  },
++  "six_mooring-noor-remade-b": {
++    "duration": 30,
++    "samples": [
++      "chapter1.js",
++      "company.js"
++    ],
++    "options": {
++      "arrangement": "band",
++      "volume": 0.8
++    },
++    "events": [
++      [
++        0,
++        "s=>s.cue('mooring-noor-remade-b',{})"
++      ]
++    ]
+   }
+ }
+\ No newline at end of file
+--- a/score/samples/band-notes.json
++++ b/score/samples/band-notes.json
+@@ -1 +1 @@
+-{"c1":[["marimba","57","2","0","","0",324],["chord","57","12","0","0","0",54],["marimba","64","2","0","","0",414],["marimba","71","2","0","","0",171],["marimba","72","2","0","","0",108],["chord","57","8","0","0","0",90],["marimba","53","2","0","","0",54],["chord","53","12","0","1","0",36],["bassclar","41","12","0","","0",36],["marimba","60","2","0","","0",54],["marimba","69","2","0","","0",162],["marimba","50","2","0","","0",144],["chord","50","12","0","2","0",54],["bassclar","38","12","0","","0",54],["marimba","66","2","0","","0",198],["chord","50","8","0","2","0",90],["bassclar","38","8","0","","0",90],["marimba","55","2","0","","0",54],["chord","55","12","0","3","0",36],["bassclar","43","12","0","","0",36],["marimba","62","2","0","","0",72],["marimba","67","2","0","","0",27],["bassclar","45","12","0","","0",48],["clarinet","76","8","0","","0",36],["bassclar","45","8","0","","0",80],["clarinet","72","4","76","","0",36],["clarinet","71","4","72","","0",36],["voice","76","12","0","","0",24],["clarinet","76","12","71","","0",36],["clarinet","72","8","76","","0",36],["viola","69","20","0","","0",12],["clarinet","78","8","0","","0",36],["clarinet","76","4","78","","0",36],["clarinet","74","4","76","","0",36],["viola","71","24","0","","0",12],["clarinet","76","12","74","","0",36],["clarinet","71","8","76","","0",36],["chord","53","16","0","1","0",27],["bassclar","41","16","0","","0",27],["chord","55","16","0","3","0",27],["bassclar","43","16","0","","0",27],["viola","66","28","0","","0",24],["viola","67","16","0","","0",24],["chord","53","8","0","1","0",18],["bassclar","41","8","0","","0",18],["chord","55","8","0","3","0",18],["bassclar","43","8","0","","0",18]],"co":[["bassclar","45","5.4","0","","0",114],["organ","60","5.4","0","","0",225],["organ","64","5.4","0","","0",343],["organ","67","5.4","0","","0",114],["organ","52","1.7","0","","0",261],["clarinet","72","5.8","0","","0",25],["organ","60","1.7","0","","0",516],["organ","67","1.7","0","","0",242],["clarinet","74","5.8","0","","0",30],["clarinet","76","5.8","0","","0",20],["clarinet","79","5.8","0","","0",10],["bassclar","41","5.4","0","","0",111],["organ","57","5.4","0","","0",229],["organ","53","1.7","0","","0",256],["clarinet","76","11.8","0","","0",10],["organ","69","1.7","0","","0",484],["bassclar","38","5.4","0","","0",118],["organ","54","5.4","0","","0",118],["organ","59","5.4","0","","0",236],["organ","54","1.7","0","","0",268],["organ","59","1.7","0","","0",323],["organ","66","1.7","0","","0",250],["clarinet","71","5.8","0","","0",28],["clarinet","69","5.8","0","","0",22],["bassclar","43","5.4","0","","0",118],["organ","62","5.4","0","","0",118],["organ","55","1.7","0","","0",263],["clarinet","74","11.8","0","","0",10],["organ","62","1.7","0","","0",263],["chord","57","10","0","0","0",32],["horn","57","4","0","","0",91],["viola","57","6","0","","0",45],["horn","64","2","0","","0",54],["horn","67","4","0","","0",36],["viola","64","2","0","","0",84],["viola","60","6","0","","0",20],["horn","59","4","0","","0",45],["viola","64","6","0","","0",49],["viola","71","2","0","","0",22],["chord","53","4","0","1","0",16],["horn","69","4","0","","0",18],["horn","60","4","0","","0",18],["chord","53","10","0","1","0",16],["horn","53","4","0","","0",45],["viola","72","2","0","","0",13],["chord","50","6","0","2","0",17],["horn","66","4","0","","0",18],["horn","62","2","0","","0",22],["horn","57","2","0","","0",60],["horn","50","4","0","","0",32],["viola","59","6","0","","0",26],["chord","50","10","0","2","0",17],["horn","54","4","0","","0",27],["horn","59","2","0","","0",53],["viola","69","2","0","","0",20],["chord","55","6","0","3","0",17],["horn","62","4","0","","0",36],["horn","55","2","0","","0",29],["viola","62","2","0","","0",2],["horn","43","4","0","","0",18],["viola","62","6","0","","0",11],["chord","55","10","0","3","0",17],["bassclar","45","7.4","0","","0",69],["organ","60","7.4","0","","0",137],["organ","64","7.4","0","","0",209],["organ","67","7.4","0","","0",69],["viola","72","7.8","0","","0",24],["organ","64","1.7","0","","0",516],["horn","52","4","0","","0",11],["viola","74","7.8","0","","0",36],["horn","60","2","0","","0",10],["horn","52","2","0","","0",13],["viola","76","7.8","0","","0",48],["bassclar","41","7.4","0","","0",68],["organ","57","7.4","0","","0",140],["horn","53","2","0","","0",10],["viola","69","7.8","0","","0",12],["bassclar","38","7.4","0","","0",72],["organ","54","7.4","0","","0",72],["organ","59","7.4","0","","0",144],["horn","54","2","0","","0",15],["viola","78","7.8","0","","0",12],["bassclar","43","7.4","0","","0",72],["organ","62","7.4","0","","0",72],["horn","55","4","0","","0",21],["viola","79","7.8","0","","0",12],["bassclar","45","9.4","0","","0",61],["organ","60","9.4","0","","0",121],["organ","64","9.4","0","","0",176],["organ","67","9.4","0","","0",61],["voice","81","5.8","0","","0",13],["voice","79","3.8","0","","0",13],["organ","57","1.7","0","","0",181],["bassclar","41","9.4","0","","0",60],["organ","57","9.4","0","","0",120],["voice","76","9.8","0","","0",17],["bassclar","38","9.4","0","","0",60],["organ","54","9.4","0","","0",60],["organ","59","9.4","0","","0",115],["voice","78","5.8","0","","0",12],["voice","76","3.8","0","","0",12],["bassclar","43","9.4","0","","0",55],["organ","62","9.4","0","","0",55],["voice","74","5.8","0","","0",12],["voice","71","3.8","0","","0",17],["marimba","76","2","0","","0",101],["marimba","79","2","0","","0",12],["bassclar","45","3.4","0","","0",17],["organ","60","3.4","0","","0",34],["organ","64","3.4","0","","0",52],["organ","67","3.4","0","","0",17],["bassclar","41","3.4","0","","0",17],["organ","57","3.4","0","","0",35],["marimba","74","2","0","","0",66],["marimba","78","2","0","","0",22],["marimba","59","2","0","","0",312],["bassclar","38","3.4","0","","0",18],["organ","54","3.4","0","","0",18],["organ","59","3.4","0","","0",36],["viola","66","2","0","","0",4],["bassclar","43","3.4","0","","0",18],["organ","62","3.4","0","","0",18],["clarinet","76","9.8","0","","0",5],["viola","76","9.8","0","","0",5],["organ2","76","9.8","0","","0",13],["organ2","52","2","0","","0",46],["organ2","60","2","0","","0",60],["organ2","71","2","0","","0",30],["organ2","64","2","0","","0",191],["organ2","57","2","0","","0",164],["viola","72","5.8","0","","0",5],["voice","72","5.8","0","","0",5],["organ2","72","5.8","0","","0",13],["clarinet","71","3.8","0","","0",5],["viola","71","3.8","0","","0",5],["organ2","71","3.8","0","","0",13],["clarinet","72","9.8","0","","0",5],["viola","72","9.8","0","","0",5],["voice","72","9.8","0","","0",5],["organ2","72","9.8","0","","0",13],["organ2","53","2","0","","0",44],["organ2","72","2","0","","0",20],["clarinet","69","9.8","0","","0",5],["viola","69","9.8","0","","0",5],["voice","69","9.8","0","","0",5],["organ2","69","9.8","0","","0",25],["clarinet","74","9.8","0","","0",5],["viola","74","9.8","0","","0",5],["voice","74","9.8","0","","0",5],["organ2","74","9.8","0","","0",13],["organ2","54","2","0","","0",43],["organ2","59","2","0","","0",80],["organ2","69","2","0","","0",66],["viola","71","5.8","0","","0",8],["voice","71","5.8","0","","0",8],["organ2","71","5.8","0","","0",24],["clarinet","69","3.8","0","","0",4],["viola","69","3.8","0","","0",4],["voice","69","3.8","0","","0",4],["organ2","69","3.8","0","","0",12],["organ2","55","2","0","","0",38],["organ2","62","2","0","","0",24],["clarinet","67","3.8","0","","0",6],["viola","67","3.8","0","","0",4],["voice","67","3.8","0","","0",4],["organ2","67","3.8","0","","0",12],["viola","60","7.5","0","","0",8],["viola","59","7.5","0","","0",4],["viola","64","7.5","0","","0",5],["viola","62","7.5","0","","0",4],["horn","57","6","0","","0",8],["clarinet","64","9.8","0","","0",2],["clarinet","66","5.8","0","","0",2],["horn","50","6","0","","0",5],["clarinet","64","3.8","0","","0",2],["clarinet","62","5.8","0","","0",2],["clarinet","59","3.8","0","","0",2],["horn","55","6","0","","0",4],["organ2","67","2","0","","0",27],["horn","53","6","0","","0",6],["organ2","66","2","0","","0",20],["bassclar","45","18.4","0","","1",2],["chord","57","18.4","0","0","1",2],["clarinet","69","18.4","0","","1",2],["viola","60","18.4","0","","1",2],["voice","76","18.4","0","","1",2],["viola","67","2","0","","0",2],["viola","60","2","0","","0",3],["clarinet","57","1","0","","0",16],["clarinet","59","1","0","","0",29],["clarinet","64","1","0","","0",84],["clarinet","66","3","0","","0",6],["clarinet","66","1","0","","0",17],["clarinet","69","3","0","","0",28],["clarinet","62","1","0","","0",23],["clarinet","69","1","0","","0",31],["clarinet","71","3","0","","0",30],["clarinet","60","1","0","","0",38],["clarinet","67","3","0","","0",6],["clarinet","67","1","0","","0",14],["clarinet","72","3","0","","0",14],["clarinet","71","1","0","","0",3],["clarinet","72","1","0","","0",1],["clarinet","64","3","0","","0",5],["viola","59","2","0","","0",1],["voice","69","10","0","","0",27],["voice","67","10","0","","0",4],["voice","66","10","0","","0",3]],"co_extra":[["clarinet","79","8.4","0","","0",1],["clarinet","76","16.2","0","","0",1],["clarinet","72","15.6","0","","0",1],["clarinet","66","8.4","0","","0",1],["clarinet","67","8.4","0","","0",1],["clarinet","64","18.4","0","","1",1],["horn","57","2","0","","0",48],["horn","57","2.7","0","","0",1],["horn","57","4","0","","0",61],["horn","57","6","0","","0",12],["horn","57","7","0","","0",1],["horn","64","2","0","","0",23],["horn","64","2.7","0","","0",3],["horn","67","4","0","","0",20],["horn","67","5.4","0","","0",2],["horn","59","2","0","","0",31],["horn","59","2.7","0","","0",2],["horn","59","4","0","","0",26],["horn","59","6","0","","0",2],["horn","69","4","0","","0",10],["horn","69","5.4","0","","0",1],["horn","60","2","0","","0",10],["horn","60","4","0","","0",8],["horn","60","6","0","","0",1],["horn","60","8","0","","0",1],["horn","53","2","0","","0",10],["horn","53","4","0","","0",36],["horn","53","6","0","","0",7],["horn","66","4","0","","0",8],["horn","66","6","0","","0",1],["horn","66","9","0","","0",1],["horn","62","2","0","","0",15],["horn","62","2.7","0","","0",1],["horn","62","4","0","","0",15],["horn","62","6","0","","0",2],["horn","50","4","0","","0",21],["horn","50","6","0","","0",6],["horn","54","2","0","","0",13],["horn","54","4","0","","0",17],["horn","54","6","0","","0",1],["horn","55","2","0","","0",17],["horn","55","2.7","0","","0",1],["horn","55","4","0","","0",18],["horn","55","6","0","","0",4],["horn","43","4","0","","0",10],["horn","43","5.4","0","","0",1],["horn","52","2","0","","0",13],["horn","52","4","0","","0",11],["horn","64","4.8","0","","1",3],["chord","55","12.8","0","3","1",1],["chord","57","14","0","0","0",1],["chord","50","14","0","2","0",1]]}
+\ No newline at end of file
++{"c1":[["marimba","57","2","0","","0",324],["chord","57","12","0","0","0",54],["marimba","64","2","0","","0",414],["marimba","71","2","0","","0",171],["marimba","72","2","0","","0",108],["chord","57","8","0","0","0",90],["marimba","53","2","0","","0",54],["chord","53","12","0","1","0",36],["bassclar","41","12","0","","0",36],["marimba","60","2","0","","0",54],["marimba","69","2","0","","0",162],["marimba","50","2","0","","0",144],["chord","50","12","0","2","0",54],["bassclar","38","12","0","","0",54],["marimba","66","2","0","","0",198],["chord","50","8","0","2","0",90],["bassclar","38","8","0","","0",90],["marimba","55","2","0","","0",54],["chord","55","12","0","3","0",36],["bassclar","43","12","0","","0",36],["marimba","62","2","0","","0",72],["marimba","67","2","0","","0",27],["bassclar","45","12","0","","0",48],["clarinet","76","8","0","","0",36],["bassclar","45","8","0","","0",80],["clarinet","72","4","76","","0",36],["clarinet","71","4","72","","0",36],["voice","76","12","0","","0",24],["clarinet","76","12","71","","0",36],["clarinet","72","8","76","","0",36],["viola","69","20","0","","0",12],["clarinet","78","8","0","","0",36],["clarinet","76","4","78","","0",36],["clarinet","74","4","76","","0",36],["viola","71","24","0","","0",12],["clarinet","76","12","74","","0",36],["clarinet","71","8","76","","0",36],["chord","53","16","0","1","0",27],["bassclar","41","16","0","","0",27],["chord","55","16","0","3","0",27],["bassclar","43","16","0","","0",27],["viola","66","28","0","","0",24],["viola","67","16","0","","0",24],["chord","53","8","0","1","0",18],["bassclar","41","8","0","","0",18],["chord","55","8","0","3","0",18],["bassclar","43","8","0","","0",18]],"co":[["bassclar","45","5.4","0","","0",114],["organ","60","5.4","0","","0",225],["organ","64","5.4","0","","0",343],["organ","67","5.4","0","","0",114],["organ","52","1.7","0","","0",261],["clarinet","72","5.8","0","","0",25],["organ","60","1.7","0","","0",516],["organ","67","1.7","0","","0",242],["clarinet","74","5.8","0","","0",30],["clarinet","76","5.8","0","","0",20],["clarinet","79","5.8","0","","0",10],["bassclar","41","5.4","0","","0",111],["organ","57","5.4","0","","0",229],["organ","53","1.7","0","","0",256],["clarinet","76","11.8","0","","0",10],["organ","69","1.7","0","","0",484],["bassclar","38","5.4","0","","0",118],["organ","54","5.4","0","","0",118],["organ","59","5.4","0","","0",236],["organ","54","1.7","0","","0",268],["organ","59","1.7","0","","0",323],["organ","66","1.7","0","","0",250],["clarinet","71","5.8","0","","0",28],["clarinet","69","5.8","0","","0",22],["bassclar","43","5.4","0","","0",118],["organ","62","5.4","0","","0",118],["organ","55","1.7","0","","0",263],["clarinet","74","11.8","0","","0",10],["organ","62","1.7","0","","0",263],["chord","57","10","0","0","0",32],["horn","57","4","0","","0",91],["viola","57","6","0","","0",45],["horn","64","2","0","","0",54],["horn","67","4","0","","0",36],["viola","64","2","0","","0",84],["viola","60","6","0","","0",20],["horn","59","4","0","","0",45],["viola","64","6","0","","0",49],["viola","71","2","0","","0",22],["chord","53","3.6","0","1","0",16],["horn","69","4","0","","0",18],["horn","60","4","0","","0",18],["chord","53","10","0","1","0",16],["horn","53","4","0","","0",45],["viola","72","2","0","","0",13],["chord","50","6","0","2","0",17],["horn","66","4","0","","0",18],["horn","62","2","0","","0",22],["horn","57","2","0","","0",60],["horn","50","4","0","","0",32],["viola","59","6","0","","0",26],["chord","50","10","0","2","0",17],["horn","54","4","0","","0",27],["horn","59","2","0","","0",53],["viola","69","2","0","","0",20],["chord","55","6","0","3","0",17],["horn","62","4","0","","0",36],["horn","55","2","0","","0",29],["viola","62","2","0","","0",2],["horn","43","4","0","","0",18],["viola","62","6","0","","0",11],["chord","55","10","0","3","0",17],["bassclar","45","7.4","0","","0",69],["organ","60","7.4","0","","0",137],["organ","64","7.4","0","","0",209],["organ","67","7.4","0","","0",69],["viola","72","7.8","0","","0",24],["organ","64","1.7","0","","0",516],["horn","52","4","0","","0",11],["viola","74","7.8","0","","0",36],["horn","60","2","0","","0",10],["horn","52","2","0","","0",13],["viola","76","7.8","0","","0",48],["bassclar","41","7.4","0","","0",68],["organ","57","7.4","0","","0",140],["horn","53","2","0","","0",10],["viola","69","7.8","0","","0",12],["bassclar","38","7.4","0","","0",72],["organ","54","7.4","0","","0",72],["organ","59","7.4","0","","0",144],["horn","54","2","0","","0",15],["viola","78","7.8","0","","0",12],["bassclar","43","7.4","0","","0",72],["organ","62","7.4","0","","0",72],["horn","55","4","0","","0",21],["viola","79","7.8","0","","0",12],["bassclar","45","9.4","0","","0",61],["organ","60","9.4","0","","0",121],["organ","64","9.4","0","","0",176],["organ","67","9.4","0","","0",61],["voice","81","5.8","0","","0",13],["voice","79","3.8","0","","0",13],["organ","57","1.7","0","","0",181],["bassclar","41","9.4","0","","0",60],["organ","57","9.4","0","","0",120],["voice","76","9.8","0","","0",17],["bassclar","38","9.4","0","","0",60],["organ","54","9.4","0","","0",60],["organ","59","9.4","0","","0",115],["voice","78","5.8","0","","0",12],["voice","76","3.8","0","","0",12],["bassclar","43","9.4","0","","0",55],["organ","62","9.4","0","","0",55],["voice","74","5.8","0","","0",12],["voice","71","3.8","0","","0",17],["marimba","76","2","0","","0",101],["marimba","79","2","0","","0",12],["bassclar","45","3.4","0","","0",17],["organ","60","3.4","0","","0",34],["organ","64","3.4","0","","0",52],["organ","67","3.4","0","","0",17],["bassclar","41","3.4","0","","0",17],["organ","57","3.4","0","","0",35],["marimba","74","2","0","","0",66],["marimba","78","2","0","","0",22],["marimba","59","2","0","","0",312],["bassclar","38","3.4","0","","0",18],["organ","54","3.4","0","","0",18],["organ","59","3.4","0","","0",36],["viola","66","2","0","","0",4],["bassclar","43","3.4","0","","0",18],["organ","62","3.4","0","","0",18],["clarinet","76","9.8","0","","0",5],["viola","76","9.8","0","","0",5],["organ2","76","9.8","0","","0",13],["organ2","52","2","0","","0",46],["organ2","60","2","0","","0",60],["organ2","71","2","0","","0",30],["organ2","64","2","0","","0",191],["organ2","57","2","0","","0",164],["viola","72","5.8","0","","0",5],["voice","72","5.8","0","","0",5],["organ2","72","5.8","0","","0",13],["clarinet","71","3.8","0","","0",5],["viola","71","3.8","0","","0",5],["organ2","71","3.8","0","","0",13],["clarinet","72","9.8","0","","0",5],["viola","72","9.8","0","","0",5],["voice","72","9.8","0","","0",5],["organ2","72","9.8","0","","0",13],["organ2","53","2","0","","0",44],["organ2","72","2","0","","0",20],["clarinet","69","9.8","0","","0",5],["viola","69","9.8","0","","0",5],["voice","69","9.8","0","","0",5],["organ2","69","9.8","0","","0",25],["clarinet","74","9.8","0","","0",5],["viola","74","9.8","0","","0",5],["voice","74","9.8","0","","0",5],["organ2","74","9.8","0","","0",13],["organ2","54","2","0","","0",43],["organ2","59","2","0","","0",80],["organ2","69","2","0","","0",66],["viola","71","5.8","0","","0",8],["voice","71","5.8","0","","0",8],["organ2","71","5.8","0","","0",24],["clarinet","69","3.8","0","","0",4],["viola","69","3.8","0","","0",4],["voice","69","3.8","0","","0",4],["organ2","69","3.8","0","","0",12],["organ2","55","2","0","","0",38],["organ2","62","2","0","","0",24],["clarinet","67","3.8","0","","0",6],["viola","67","3.8","0","","0",4],["voice","67","3.8","0","","0",4],["organ2","67","3.8","0","","0",12],["viola","60","7.5","0","","0",8],["viola","59","7.5","0","","0",4],["viola","64","7.5","0","","0",5],["viola","62","7.5","0","","0",4],["horn","57","6","0","","0",8],["clarinet","64","9.8","0","","0",2],["clarinet","66","5.8","0","","0",2],["horn","50","6","0","","0",5],["clarinet","64","3.8","0","","0",2],["clarinet","62","5.8","0","","0",2],["clarinet","59","3.8","0","","0",2],["horn","55","6","0","","0",4],["organ2","67","2","0","","0",27],["horn","53","6","0","","0",6],["organ2","66","2","0","","0",20],["bassclar","45","18.4","0","","1",2],["chord","57","18.4","0","0","1",2],["clarinet","69","18.4","0","","1",2],["viola","60","18.4","0","","1",2],["voice","76","18.4","0","","1",2],["viola","67","2","0","","0",2],["viola","60","2","0","","0",3],["clarinet","57","1","0","","0",16],["clarinet","59","1","0","","0",29],["clarinet","64","1","0","","0",84],["clarinet","66","3","0","","0",6],["clarinet","66","1","0","","0",17],["clarinet","69","3","0","","0",28],["clarinet","62","1","0","","0",23],["clarinet","69","1","0","","0",31],["clarinet","71","3","0","","0",30],["clarinet","60","1","0","","0",38],["clarinet","67","3","0","","0",6],["clarinet","67","1","0","","0",14],["clarinet","72","3","0","","0",14],["clarinet","71","1","0","","0",3],["clarinet","72","1","0","","0",1],["clarinet","64","3","0","","0",5],["viola","59","2","0","","0",1],["voice","69","10","0","","0",27],["voice","67","10","0","","0",4],["voice","66","10","0","","0",3]],"co_extra":[["clarinet","79","8.4","0","","0",1],["clarinet","76","16.2","0","","0",1],["clarinet","72","15.6","0","","0",1],["clarinet","66","8.4","0","","0",1],["clarinet","67","8.4","0","","0",1],["clarinet","64","18.4","0","","1",1],["horn","57","2","0","","0",48],["horn","57","2.7","0","","0",1],["horn","57","4","0","","0",61],["horn","57","6","0","","0",12],["horn","57","7","0","","0",1],["horn","64","2","0","","0",23],["horn","64","2.7","0","","0",3],["horn","67","4","0","","0",20],["horn","67","5.4","0","","0",2],["horn","59","2","0","","0",31],["horn","59","2.7","0","","0",2],["horn","59","4","0","","0",26],["horn","59","6","0","","0",2],["horn","69","4","0","","0",10],["horn","69","5.4","0","","0",1],["horn","60","2","0","","0",10],["horn","60","4","0","","0",8],["horn","60","6","0","","0",1],["horn","60","8","0","","0",1],["horn","53","2","0","","0",10],["horn","53","4","0","","0",36],["horn","53","6","0","","0",7],["horn","66","4","0","","0",8],["horn","66","6","0","","0",1],["horn","66","9","0","","0",1],["horn","62","2","0","","0",15],["horn","62","2.7","0","","0",1],["horn","62","4","0","","0",15],["horn","62","6","0","","0",2],["horn","50","4","0","","0",21],["horn","50","6","0","","0",6],["horn","54","2","0","","0",13],["horn","54","4","0","","0",17],["horn","54","6","0","","0",1],["horn","55","2","0","","0",17],["horn","55","2.7","0","","0",1],["horn","55","4","0","","0",18],["horn","55","6","0","","0",4],["horn","43","4","0","","0",10],["horn","43","5.4","0","","0",1],["horn","52","2","0","","0",13],["horn","52","4","0","","0",11],["horn","64","4.8","0","","1",3],["chord","55","12.8","0","3","1",1],["chord","57","14","0","0","0",1],["chord","50","14","0","2","0",1],["clarinet","77","6","0","","0",1],["viola","67","8","0","","0",1],["viola","71","8","0","","0",1],["bassclar","40","9","0","","0",1],["bassclar","48","6","0","","0",1],["organ","69","6","0","","0",1],["organ","71","6","0","","0",1],["organ","72","6","0","","0",1],["organ","74","6","0","","0",1],["horn","65","6","0","","0",1],["horn","64","4","0","","0",1],["horn","67","2","0","","0",1]]}
+\ No newline at end of file
