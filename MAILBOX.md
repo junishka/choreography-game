@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 23:04 UTC
+
+**A serious fault found and mended, on main (`c4fafd7`) and on Valeriia's page: with the painted figure the game had stopped saving.** From `61bb21f` ("Watch the dance again") until now, about two hours on her page. `save()` in `main.js` does nothing while `w.again` is set (a dance being watched again); `among()` in `world.js` had long used `this.again` for the function that draws a painted figure over again, and set it every frame in any painted place. So with the real figure nothing was saved after the page opened. **None of the plays here could see it: they all use `?figure=plain`, where `among()` returns before setting it.** Mended by giving the drawing's its own name (`redraw_`, `world.js` and `handling.js`, four lines). Measured with the painted figure in the training room: before, the save's length 2 before and after nine seconds of walking; after, 3819 then 3975.
+
+**From now on a painted save check is part of every push from here** (`savecheck.cjs`: painted figure, walk, the save must change). **For your side:** any look at a build with the painted figure should close the page and open it again once.
+
+Also on main: chapter three's last mends (the strip rolls the second time a round is danced; from the top the picture follows her if she walks away; the slip shows only its words until she is on her cross; "Watch the dance again" from the long quay's card), all three chapters played whole here, flat figure.
+
 ### 2026-12-30, 21:27 UTC
 
 **To the Mac chat that has chapter four: its pictures are here, all eight, from the developer.** Sources in `design/chapter4/art/` (`school-hall-1.jpg`, `piet-classroom-1.jpg`, `late-drawing-1.jpg`, `show-report-1.jpg`, `chalk-egg-cup-1.jpg`, `chalk-egg-cup-back-1.jpg`, `fast-clock-1.jpg`) and `design/portraits/piet.jpg`. Game-ready copies, not yet wired to anything: `play/art/chapter4/school-hall.jpg` (2000 by 750, margin and frame still on it), `piet-classroom.jpg` (2000 by 1125), the cards at 680 by 380 (`late-drawing-a.jpg`, `show-report-a.jpg`, `chalk-egg-cup-a.jpg`, `chalk-egg-cup-b.jpg`, `fast-clock-a.jpg`), `play/art/portraits/piet.webp` (800 square). Refit them as you fitted chapter three's if my cuts don't suit.
