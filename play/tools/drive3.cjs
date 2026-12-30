@@ -8,12 +8,13 @@
 //   PRESS=1   plays with "press once to begin, once to end" switched on
 //   LOOK=1    looks at every thing there is to look at on the way in
 //   TOP=1     when Noor asks: her half once more, then from the top, then on
+//   HEART=1   when Noor asks: her half once more by heart, then on. HEART=2: that, then from the top, then all of it by heart. With LATE=1 the key is let go of twice on the way, and what she and the music do is printed
 //   JUMPS=1   measures every frame: how far each person's pelvis, hands and feet go in it, and prints the largest outside cuts, who was put somewhere else behind a cut, who stood in whom, and who slid with still legs
 const L = require('./lib.cjs');
 const [, , q = '?figure=plain&chapter=3', pre = '-', prefs = '', most = '700'] = process.argv;
 const P = prefs.split(',').filter(Boolean).map(x => new RegExp(x));
 const { LATE, WRONG, MARK, PRESS } = process.env;
-const tops = process.env.TOP ? [/yours again|once more/, /From the top/] : []; /* TOP=1: what is answered when Noor asks, one after the other, before going on (as drive2.cjs with Pell). Without it, it goes on at once */
+const tops = process.env.HEART === '2' ? [/^Once more, by heart/, /^I'll show you|^From the top/, /^All of it, by heart/] : process.env.HEART ? [/^Once more, by heart/] : process.env.TOP ? [/yours again|once more/, /From the top/] : []; /* TOP=1: what is answered when Noor asks, one after the other, before going on (as drive2.cjs with Pell). Without it, it goes on at once */
 
 (async () => {
   const h = await L(q);
@@ -336,6 +337,19 @@ const tops = process.env.TOP ? [/yours again|once more/, /From the top/] : []; /
       async function set(q) { if (PRESS) { if ((s.on || null) !== q) { await key(K[q || s.on], 30); if (q && s.on === q) await key(K[q], 30); } return; } if (k === q) return; if (k) await press(K[k], false); if (q) await press(K[q], true); k = q; } }
     await clear(); await w(100); await shot('top-end'); console.log('  the line and the lit number apart, or told off with the right keys:', JSON.stringify(odd)); console.log('  from the top:', await ev(() => { const B = MARKING.world.topRun, F = B.frames, d = F.slice(1).map((f, i) => f - F[i]); if (!F.length) return 'nothing danced'; return `frames ${F[0].toFixed(0)} to ${F.at(-1).toFixed(0)}, longest step ${Math.max(...d).toFixed(2)}, steps back ${d.filter(x => x < -1e-6).length}, waits ${B.waits}\n    ` + B.parts.map(p => { const f = F.filter(x => x >= p.frames[0] - 1e-3 && x <= p.frames[1] + 1e-3); return `${p.way} ${p.frames.join('-')}: danced ${f[0]?.toFixed(1)} to ${f.at(-1)?.toFixed(1)}`; }).join('\n    ') + `\n    her count less the music's, at each part's first count and after each wait${B.silent ? ' (NO SOUND: the page kept the count)' : ''}: ` + B.met.map(([f, n, d]) => `${f} on ${n.toFixed(2)}: ${d.toFixed(3)}`).join(', '); })); };
 
+  const byHeart = async id => { // one key held. Pictures every three counts or so
+    await ev(() => { const B = MARKING.world.bout; MARKING.world.heartRun = B; }); let next = 0; const drops = LATE ? [.31, .72] : [];
+    const at = () => ev(id => { const w = MARKING.world, B = w.bout; if (B?.id !== id || B.over) return null; const m = B.cued ? B.read() : null, H = w.b.joint('head'), F = w.b.joint('lToe'), N = w.people.Noor.b, V = w.view(), px = b => { const A = w.at(b.z), top = w.toScreen(V, A.x(b.x), A.y(1.7 * (b.scale || 1), b.z)), low = w.toScreen(V, A.x(b.x), A.y(0, b.z)); return [+((low[1] - top[1]) / w.H).toFixed(2), +(top[0] / w.W).toFixed(2)]; }; return { state: B.state, came: B.clear(), x: B.startAt.x, g: B.g, end: B.end, held: m?.held, music: m?.G, say: document.getElementById('how').innerText.replace(/\s+/g, ' '), berit: px(w.b), noor: px(N) }; }, id);
+    const sizes = [];
+    for (;;) { const s = await at(); if (!s) break; if (MARK) { await w(800); await key('m'); await w(1500); continue; }
+      if (s.state === 'place') { await goto(s.x); await w(300); continue; } if (s.state === 'ready') { if (!s.came) { await w(60); continue; } await w(400); await shot(id + '-ready'); if (PRESS) await key('Space'); else await press('Space', true); await w(60); continue; }
+      sizes.push([s.berit, s.noor]); if (s.g >= next) { await shot(id + '-' + next); next += s.end > 40 ? 5 : 2; }
+      if (drops.length && s.g > drops[0] * s.end) { drops.shift(); if (PRESS) await key('Space'); else await press('Space', false); await w(300); const a = await at(); await w(1700); const b = await at(); await shot(id + '-let-go-' + s.g.toFixed(0)); if (PRESS) await key('Space'); else await press('Space', true); await w(1800); const c = await at(); console.log('  let go at', s.g.toFixed(2), '| after .3 s', a?.g.toFixed(2), '| after 2 s', b?.g.toFixed(2), 'music holding', b?.held, '|', b?.say, '| held again 1.8 s', c?.g.toFixed(2), 'music', c?.music?.toFixed(2), '|', c?.say); }
+      await w(40); }
+    await clear(); await shot(id + '-end'); const m = (i, j, f) => Math[f](...sizes.map(s => s[i][j]));
+    console.log('  by heart:', await ev(() => { const B = MARKING.world.heartRun, F = B.frames, d = F.slice(1).map((f, i) => f - F[i]); return `frames ${F[0]?.toFixed(0)} to ${F.at(-1)?.toFixed(0)}, longest step ${Math.max(...d).toFixed(2)}, steps back ${d.filter(x => x < -1e-6).length}, waits ${B.waits}${B.silent ? ', NO SOUND' : ''}; her count less the music's: ` + B.met.map(([f, n, d]) => `${f} on ${n.toFixed(2)}: ${d.toFixed(3)}`).join(', '); }), `| height of a standing person, share of the picture: Berit ${m(0, 0, 'min')} to ${m(0, 0, 'max')}, Noor ${m(1, 0, 'min')} to ${m(1, 0, 'max')}; across: Berit ${m(0, 1, 'min')} to ${m(0, 1, 'max')}, Noor ${m(1, 1, 'min')} to ${m(1, 1, 'max')}`);
+  };
+
   // Play mooring-rope by keyboard: track Noor to keep rope off ground, then hold Space to lean
   const playRope = async id => {
     let pics = 0, leanShot = false;
@@ -430,6 +444,8 @@ const tops = process.env.TOP ? [/yours again|once more/, /From the top/] : []; /
     await clear();
   };
 
+  if (process.env.HAT) await ev(() => { const W = MARKING.world, up = W.update.bind(W); W.hats = []; let was = ''; W.update = dt => { up(dt); const k = W.set.id + ' ' + (W.shown?.helmetOff || 'on') + ' ' + (W.hat3?.do || '') + ' ' + (W.watch3?.ready ? W.watch3.id : W.bout?.state === 'run' ? W.bout.id : ''); if (k !== was) W.hats.push([+W.t.toFixed(1), was = k]); }; });
+  if (process.env.HAT) (async () => { let on = '', k = 0; for (;;) { await w(110).catch(() => {}); const h2 = await ev(() => MARKING.world.hat3 && MARKING.world.hat3.do).catch(() => 'gone'); if (h2 === 'gone') return; if (h2 || on) await p.screenshot({ path: `${pre}hat-${String(k++).padStart(3, '0')}-${h2 || 'done'}.jpg`, type: 'jpeg', quality: 80 }).catch(() => {}); on = h2; } })(); /* HAT=1: a picture of every quarter of a second of the hat coming off and going on */
   try {
     while (Date.now() - t0 < +most * 1000) {
       if (h.errs.some(e => /^ERR/.test(e))) { console.log('PAGE ERROR'); break; }
@@ -473,6 +489,7 @@ const tops = process.env.TOP ? [/yours again|once more/, /From the top/] : []; /
         if (B.over || B.auto) { await w(180); continue; }
         if (B.k === 'phrase3') await playPhrase(B.id);
         else if (B.k === 'top') await fromTop();
+        else if (B.k === 'heart') await byHeart(B.id);
         else if (B.k === 'rope') await playRope(B.id);
         else if (B.k === 'post') await playPost(B.id);
         continue;
@@ -527,6 +544,7 @@ const tops = process.env.TOP ? [/yours again|once more/, /From the top/] : []; /
     }
     await w(3600);
     await shot('end');
+    if (process.env.HAT) console.log('hat', JSON.stringify(await ev(() => MARKING.world.hats)));
     console.log(T(), 'end', await h.st());
   } catch (e) {
     console.log('FAIL', e.message.slice(0, 400), await h.st().catch(() => ''));
@@ -555,5 +573,5 @@ const tops = process.env.TOP ? [/yours again|once more/, /From the top/] : []; /
     console.log('TOP'); for (const k in J.top) console.log('  ', k, JSON.stringify(J.top[k]));
   }
   console.log('errors', [...new Set(h.errs)].slice(0, 8));
-  await h.b.close();
+  if (process.env.AGAIN) await require('./again.cjs')(h, shot).catch(e => console.log('FAIL', e.message.slice(0, 300))); await h.b.close();
 })();

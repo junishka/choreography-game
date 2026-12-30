@@ -15,7 +15,7 @@
 // THE CAB. The floor's and the ceiling's side edges meet at row 442. The room is 775 pixels high at its front edge; 2.03 m there gives a seat 50 cm high and makes 0.765 for every row under 442: 283 to the metre where she walks.
 //   That is the strip of floor behind the seat and behind the hatch, rows 806 to 818: the seat's foot is at 893, the hatch's back edge at 815, the heater's feet at 807. From x 955 leftwards is glass, and nobody goes on to it.
 import { ART, ok, sheet, piece } from './art.js';
-import { letter, line, shape, clamp, smooth, INK } from './draw.js';
+import { canvas, letter, line, shape, clamp, smooth, INK } from './draw.js';
 
 // horizon: the row where somebody would be no size at all. ref: the row people walk along, where k pixels are a metre. see, cols: the rows and columns of the picture that are shown
 const make = (id, { k, f, horizon, see, cols, rows, ends, ref, middle = 1000, ...o }, more) => {
@@ -66,7 +66,11 @@ export const craneQuay = make('crane-quay', { k: 137, f: 712, horizon: 530, see:
     fromCab: { x: X(545), z: walk, face: 0, noor: X(850) },
     audience: { x: at(800, 900), z: Z(900) }, /* between us and the belt, at the edge of the light, and clear of the rope */
     ropeEnd: { x: at(1242, 955), z: Z(955) }, /* the loose end of the painted coil: the rope that is danced on goes on from it */
-    bollardTop: { x: at(1497, 949), y: up(806, 949), z: Z(949) },
+    /* where her hat lies when she dances, and where she stands to put it there. reach: how high her hand is then; fold: how far she bends for it */
+    hat: {
+      crate: { x: at(481, 932), y: up(841, 932), z: Z(932), stand: { x: at(562, 905), z: Z(905), face: Math.PI }, reach: .5, fold: .6 },
+      bollard: { x: at(1497, 949), y: up(806, 949), z: Z(949), stand: { x: at(1415, 890), z: Z(890), face: 0 }, reach: .62, fold: .45 },
+    },
   },
   things: [
     over('quay-leg-left', [225, 500, 450, 920], 911),
@@ -156,41 +160,36 @@ function dark(g, at, u) {
   g.restore();
 }
 
+// ---- the container ship, a picture of the developer's (art/chapter3/ship.webp), made dark for the night ----
+// Everything here is in the picture's own pixels: 1817 by 448, bow to the left, the water at its lower edge
+const SHIP = { w: 1817, h: 448, deck: [[505, 178], [1171, 178]], stern: [1676, 296], windows: [[1554, 127, 12, 11], [1512, 197, 8, 10], [1576, 197, 7, 10], [1589, 197, 7, 10], [1592, 230, 7, 10], [1524, 264, 6, 8]] };
+let night = null;
+function shipAtNight() {
+  if (night || !ok('ship')) return night; const { w, h } = SHIP, c = canvas(w, h), g = c.getContext('2d'), over = (how, colour) => { g.globalCompositeOperation = how; g.fillStyle = colour; g.fillRect(0, 0, w, h); }, img = ART.ship.img;
+  g.drawImage(img, 0, 0, w, h); over('multiply', 'rgb(87,102,133)'); g.globalCompositeOperation = 'destination-in'; g.drawImage(img, 0, 0, w, h); /* the multiplying has filled the paper round it */
+  const haze = g.createLinearGradient(0, 0, 0, h); haze.addColorStop(0, 'rgba(48,58,70,.2)'); haze.addColorStop(1, 'rgba(40,50,62,.38)'); over('source-atop', haze);
+  g.globalCompositeOperation = 'source-over'; for (const [x, y, a, b] of SHIP.windows) { g.fillStyle = '#f0c878'; g.fillRect(x - 1, y - 1, a + 2, b + 2); }
+  const half = canvas(w / 2, h / 2), q = half.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(c, 0, 0, w / 2, h / 2); return night = half; /* it is never drawn larger than this, and small lines stay whole */
+}
+function drawShip(g, x, y, wide, t) { // x, y: the middle of it on the water
+  const c = shipAtNight(); if (!c) return; const u = wide / SHIP.w, x0 = x - wide / 2, y0 = y - SHIP.h * u, at = (a, b) => [x0 + a * u, y0 + b * u]; g.imageSmoothingQuality = 'high';
+  const n = 15, deep = SHIP.h * u * .62; for (let i = 0; i < n; i++) { /* on the water: upside down, pressed flat, and in strips that the water moves apart */
+    const v = i / n, src = c.height * (1 - (i + 1) / n), sway = Math.sin(t * 1.1 + i * 1.9) * (1 + v * 5) * wide / 460; g.globalAlpha = .34 * (1 - v) * (i % 3 === 2 ? .45 : 1); g.save(); g.translate(x0 + sway, y + v * deep + deep / n); g.scale(1, -1); g.drawImage(c, 0, src, c.width, c.height / n, 0, 0, wide, deep / n * .8); g.restore(); }
+  g.globalAlpha = 1; g.drawImage(c, x0, y0, wide, SHIP.h * u);
+  g.globalCompositeOperation = 'lighter'; const glow = (a, b, r, k) => { const [X, Y] = at(a, b), R = r * u, G = g.createRadialGradient(X, Y, 0, X, Y, R); G.addColorStop(0, `rgba(255,214,140,${k})`); G.addColorStop(.18, `rgba(240,186,104,${k * .42})`); G.addColorStop(1, 'rgba(220,160,80,0)'); g.fillStyle = G; g.fillRect(X - R, Y - R, 2 * R, 2 * R); };
+  for (const [a, b] of SHIP.deck) glow(a, b, 120, .8); glow(...SHIP.stern, 60, .5); for (const [a, b, c, d] of SHIP.windows) glow(a + c / 2, b + d / 2, 34, .34);
+  for (const [a, k] of [[SHIP.deck[0][0], .26], [SHIP.deck[1][0], .26], [1560, .2]]) for (let i = 0; i < 6; i++) { const w = (46 - i * 4) * u, X = at(a, 0)[0] + Math.sin(t * 1.3 + i * 2.1 + a) * (2 + i) * 6 * u; g.fillStyle = `rgba(232,190,112,${k * (1 - i / 7)})`; g.fillRect(X - w / 2, y + (22 + i * 34) * u, w, 9 * u); } /* the lamps in it */
+  g.globalCompositeOperation = 'source-over';
+}
+
 // ---- dynamic quay pieces: ship, rain outside legs, far window and lamp out ----
 export function drawQuaySky(w, g, V) {
   const S = w.set, X = w.shown || {}, t = w.t, [PX, PY] = S.pixel, P = (q, r) => [V.x(PX(q)), V.y(PY(r), 0)], k = V.S / S.k;
-  // A container ship on the river, seen between the legs (first visit only). When its horn has gone it comes in from the right
+  // The container ship on the river, seen between the legs (first visit only). When its horn has gone it comes in from the right
   if (!X.visit2) {
-    const near = X.shipNear ? smooth(0, 14, t - (X.shipAt || 0)) : 0, q = 1240 - near * 190, u = (32 + near * 10) * k, [x, y] = P(q, 618 + near * 20);
-    g.save();
-    g.beginPath();
-    for (const R of S.river) R.forEach((c, i) => g[i ? 'lineTo' : 'moveTo'](...P(...c)));
-    g.clip();
-    g.fillStyle = '#10151c';
-    g.beginPath();
-    g.moveTo(x - 3.6 * u, y); g.lineTo(x + 3.4 * u, y); g.lineTo(x + 3.9 * u, y - .65 * u); g.lineTo(x - 3.9 * u, y - .65 * u);
-    g.closePath();
-    g.fill();
-    // Stacked containers on deck, nearly without colour in the dark
-    const cols = ['#4a2a25', '#26333e', '#3a4236', '#4d4029'];
-    for (let i = 0; i < 6; i++) {
-      g.fillStyle = cols[i % cols.length];
-      g.fillRect(x - 2.6 * u + i * .72 * u, y - 1.05 * u, .66 * u, .38 * u);
-      if (i % 2 === 0) g.fillRect(x - 2.5 * u + i * .72 * u, y - 1.42 * u, .62 * u, .35 * u);
-    }
-    // Lit bridge
-    g.fillStyle = '#1a2028';
-    g.fillRect(x + 2.1 * u, y - 1.65 * u, .95 * u, 1.0 * u);
-    g.fillStyle = '#e6cd8c';
-    for (let i = 0; i < 4; i++) g.fillRect(x + 2.24 * u + i * .19 * u, y - 1.48 * u, .11 * u, .14 * u);
-    for (let i = 0; i < 5; i++) {
-      const lx = x - 2.4 * u + i * 1.15 * u;
-      g.fillStyle = 'rgba(242,216,148,.75)';
-      g.beginPath(); g.arc(lx, y - .48 * u, .045 * u, 0, Math.PI * 2); g.fill();
-      g.fillStyle = 'rgba(214,190,130,.22)';
-      for (let j = 0; j < 4; j++) g.fillRect(lx - (.10 - j * .015) * u, y + (.12 + j * .2) * u, (.20 - j * .03) * u, .07 * u);
-    }
-    g.restore();
+    const near = X.shipNear ? smooth(0, 14, t - (X.shipAt || 0)) : 0;
+    g.save(); g.beginPath(); for (const R of S.river) R.forEach((c, i) => g[i ? 'lineTo' : 'moveTo'](...P(...c))); g.clip();
+    drawShip(g, ...P(1250 - near * 215, 618 + near * 20), (330 + near * 130) * k, t); g.restore();
   }
   // Fine rain, outside the two front legs only: under the crane it is dry
   if (S.rain) {
@@ -221,19 +220,6 @@ export function drawQuaySky(w, g, V) {
     g.fillStyle = '#6d6a63'; g.beginPath(); g.arc(bx, by, 14 * k, 0, Math.PI); g.fill();
     g.save(); g.beginPath(); g.rect(...P(S.wide * .04, 60), 1840 * k, 1005 * k); g.clip(); dark(g, P, k); g.restore();
   }
-}
-
-// ---- Noor's white helmet, on top of the bollard once she has taken it off ----
-export function helmetOff3(w, front, g) {
-  const c = w.set.at?.bollardTop; if (!c || !w.shown?.helmetOff) return;
-  front.push([w.set.things.find(T => T.id === 'quay-bollard').front + .01, () => {
-    const A = w.at(c.z), x = A.x(c.x), y = A.y(c.y, c.z), u = A.S, out = w.shown.lightsOut;
-    g.save();
-    g.fillStyle = out ? '#6c7384' : '#ece8dc'; g.strokeStyle = INK; g.lineWidth = 1.6;
-    g.beginPath(); g.arc(x, y - .02 * u, .115 * u, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
-    line(g, [[x - .15 * u, y - .012 * u], [x + .15 * u, y - .012 * u]], { w: 2.2, color: INK, straight: true, seed: 44 });
-    g.restore();
-  }]);
 }
 
 // ---- the red box that hangs far down under the cab's glass floor: seen from above, through the panes only ----

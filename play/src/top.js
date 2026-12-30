@@ -29,6 +29,8 @@ import { HEAD } from './passage.js';
 import { COUNT, COUNTS, FROM, TO, SUNG, poseAt } from './clip.js';
 import { FIRST, LAST, FIVE, STEP } from './rise.js';
 import { Phrase, PHRASES, KEYS, HELD, row } from './phrase.js';
+import { heart, BY_HEART } from './heart.js';
+import { joinBeside } from './beside.js';
 import { PORTERS } from './chapter2-people.js';
 import * as watched from './watched.js';
 const all = Object(watched), crowd = all.crowd || all.canon; /* who dances Herring round her, and where each begins: what herring-middle uses. w.canon.whole is set in both rounds here, because in them nobody loses the count */
@@ -49,13 +51,15 @@ export const TOP = [
   { stretch: 'rise', beat: STEP / 30, frames: [FIRST, LAST], per: STEP, counts: FIVE, way: 'turns', keys: UP },
   { stretch: 'herring', beat: SUNG, frames: [FROM, TO], per: COUNT, counts: COUNTS, way: 'steps', keys: KEYS, join: { x: -.04, z: .03 } /* JOIN in rise.js */, mark: 'four', with: 1 },
 ];
+/* Herring alone, as a run of this kind: two for nothing, and then the last part. It is danced by heart (heart.js) */
+const HERRING = [{ per: 24, beat: SUNG, frames: [FROM, FROM], counts: 2, way: 'rest' }, TOP.at(-1)].map(({ join: _, ...p }) => p);
 // firm: she moves only while the key is down. late: counts after its number that a key may still come. let: counts before the end that it may be let go of. over: counts after it that it may still be down. lit: which number is lit, against the counts gone by
 const WAYS = { held: { firm: 1, late: .5, let: .5, over: .5, lit: -.5 }, turns: { late: .4, let: .4, swap: 1, lit: 0 }, steps: { late: .5, let: 1.5, over: .5, lit: .5 }, rest: { lit: 0 } };
-const SLACK = .12, NAME = { up: '↑', down: '↓', left: '←', right: '→', space: 'space' }, WIDE = 13; /* numbers on the slip at once */
+const SLACK = .12, NAME = { up: '↑', down: '↓', left: '←', right: '→', space: 'space' };
 
 // ---- a list of parts made into one line of counts, g, from 0: what is asked at which count, and what is written on the slip ----
 function lay(parts) {
-  const asks = [], cells = [], groups = []; let g = 0;
+  const asks = [], cells = []; let g = 0;
   parts = parts.map(p => { const q = { ...p, at: g, end: g + p.counts, W: WAYS[p.way] }; g = q.end; return q; });
   parts.forEach((p, i) => {
     const K = p.keys || {}, W = p.W, put = (o, n) => asks.push({ at: p.at + n - 1, W, late: W.late, ...o });
@@ -63,11 +67,9 @@ function lay(parts) {
       const e = K[n]; if (!e) continue; if (e.do === 'press' || e.do === 'on' && n === 1) { let to = n + 1; while (K[to]?.do === 'on') to++; const before = asks.at(-1); put({ do: 'press', key: e.key, to: p.at + to - 1, early: W.swap ? W.late : !W.firm || before?.at > p.at + n - 1.01 ? .5 : 0, ...((W.firm || n === 1 && parts[i - 1]?.W.firm) && { late: SLACK, grace: .4 }) }, n); /* after a hold of chapter one's she stands until the next key is down, and it is late after half a count. A tenth of a second late is on time, and nothing is seen of it */ if (W.firm) { const on = to > p.counts && parts[i + 1]?.way === 'rest'; put({ do: 'free', key: e.key, late: on ? W.over : SLACK, grace: on ? 0 : .4 }, to); } /* with nothing to press after it, she needn't stop for a key that is a little late up */ }
       if (e.do === 'on' && e.tap) put({ do: 'tap', key: e.tap }, n); if (e.do === 'free') put({ do: 'free', key: e.key, late: W.over }, n); if (e.do === 'tap') { if (e.free) put({ do: 'free', key: e.free, late: W.over }, n); put({ do: 'tap', key: e.key }, n); } if (e.do === 'nothing') put({ do: 'off', late: .25 }, n);
     }
-    for (let j = 0; j < p.counts; j += WIDE - 1) if (!j || p.counts > WIDE) groups.push([p.at + j, p.counts > WIDE ? Math.min(p.end, p.at + j + WIDE - 1) : p.end]);
     for (let n = 1; n <= p.counts; n++) cells.push({ p, n });
   });
-  const pages = []; for (const [a, b] of groups) { const P = pages.at(-1); if (P && b - P[0] <= WIDE) P[1] = b; else pages.push([a, b]); } /* as many phrases to a page as there is room for */
-  return { parts, asks, cells, pages, end: g };
+  return { parts, asks, cells, end: g };
 }
 
 export class Top extends Phrase {
@@ -81,7 +83,7 @@ export class Top extends Phrase {
     const f0 = this.parts[0].frames[0], s = at(this.parts[0].place, f0); this.place = { x: s.x, z: s.z, ref: f0, turn: 0, scale: 1 };
     this.wall = -1e9; for (const p of this.parts.slice(0, this.parts.findIndex(p => p.with) - 1)) for (let f = p.frames[0]; f <= p.frames[1]; f += 3) { poseAt(w, f, p.place, T); for (let j = 0; j < T.length; j += 3) this.wall = Math.max(this.wall, T[j] / 1000); } this.wall += .3; /* the furthest that a hand or a foot of hers comes, and past it: nobody stands behind any of it */
     this.box = [1e9, -1e9]; for (const p of this.parts) if (!p.with) for (let f = p.frames[0]; f <= p.frames[1]; f += 4) { const s = at(p.place, f); this.box = [Math.min(this.box[0], s.x), Math.max(this.box[1], s.x)]; } /* how far she goes before the others come in: the picture holds all of it, and stays still */
-    aside(w, this.wall); w.sound.cue('off'); this.memory = .45; /* she has learned all of it, and it is not yet one thing */
+    this.music = data.music || MUSIC; this.near_ = data.near; if (this.near_) { w.topped = null; w.canon = null; gather(w); } else aside(w, this.wall); /* near: it is Herring alone, and they are round her from the first count */ w.sound.cue('off'); this.memory = .45; /* she has learned all of it, and it is not yet one thing */
   }
   get part() { return this.parts.find(p => this.g < p.end - 1e-6) || this.parts.at(-1); }
   frame(g = this.g) { const p = this.parts.find(p => g < p.end - 1e-6) || this.parts.at(-1); return clamp(p.frames[0] + (g - p.at) * p.per, ...p.frames); }
@@ -119,12 +121,12 @@ export class Top extends Phrase {
   // where it is: { G: its count, on the line of counts that the run is, still: in the breath at the end of a stretch, held: it is holding, start: when the hold begins or began, end: when it goes on, next: when its next count is, each: milliseconds to a count }. Null when there is no telling
   read() {
     if (this.silent) { const P = this.page, each = this.part.beat * 1000; return { G: this.clock, held: P.held, start: P.start, end: P.end, next: P.t + (Math.floor(this.clock + 1e-6) + 1 - this.clock) * each, each }; }
-    const s = this.w.sound, c = s.playing(MUSIC) && s.score?.context?.state === 'running' ? s.score.clock() : null; if (!c?.stretch) return null;
+    const s = this.w.sound, c = s.playing(this.music) && s.score?.context?.state === 'running' ? s.score.clock() : null; if (!c?.stretch) return null;
     const own = this.parts.filter(p => p.stretch === c.stretch), at = own[0].at, last = own.at(-1), stretched = c.count === c.of && last.tail ? 1 + last.tail / c.countSeconds : 1, f = Math.min(1, c.countPhase * stretched);
     return { G: at + c.count - 1 + (c.started ? f : 0), begun: c.started, still: stretched > 1 && f === 1, held: c.waiting, start: c.waitHeardAt, end: c.resumeHeardAt, next: c.nextCountHeardAt, each: c.countSeconds * 1000 };
   }
   get moment() { return this.silent ? this.page.t : performance.now(); }
-  begin() { const s = this.w.sound; this.cued = 1; this.lost = 0; if (s.score?.context?.state === 'running') s.cue(MUSIC, { from: 0, now: true, memory: 'follow' }); else this.mute(); } /* on the first press */
+  begin() { const s = this.w.sound; this.cued = 1; this.lost = 0; if (s.score?.context?.state === 'running') s.cue(this.music, { from: 0, now: true, memory: 'follow' }); else this.mute(); } /* on the first press */
   mute() { this.silent = 1; this.page = { t: 0, held: false, start: null, end: null, B: null }; this.w.sound.cue('off'); } /* no sound is let in, or it has gone: the page keeps the count, and holds it in the same way */
   tick(dt) {
     const p = this.part, first = this.parts[1].at; if (!this.cued) { const c = Math.floor(this.clock); this.clock = Math.min(first, this.clock + dt / p.beat); if (Math.floor(this.clock) > c && this.clock < first) this.w.sound.make('knuckle', { level: .25 }); return; }
@@ -167,28 +169,25 @@ export class Top extends Phrase {
   }
   others() { // everybody watches her, until it is Herring. They walk to their places while she gets up
     const w = this.w, b = w.b, q = this.parts.find(p => p.with), c = q ? this.g - q.at + 1 : -99; for (const n of PORTERS) { const P = w.people[n]; if (P && !P.gone) P.b.look = this.canon_ ? null : { x: b.x, y: b.gy + 1.2, z: b.z }; } if (!q || !this.running) return;
-    if (!this.called && this.g >= this.parts[this.parts.indexOf(q) - 1].at) { this.called = 1; gather(w); }
-    if (this.called && !this.canon_ && c > -2.4 && (c > .4 || !walking(w))) { this.canon_ = w.canon = { c, whole: 1, numbers: () => [] }; } if (this.canon_ && w.canon === this.canon_) w.canon.c = c;
+    if (!this.called && !this.near_ && this.g >= this.parts[this.parts.indexOf(q) - 1].at) { this.called = 1; gather(w); }
+    if ((this.called || this.near_) && !this.canon_ && c > -2.4 && (c > .4 || !walking(w))) { this.canon_ = w.canon = { c, whole: 1, numbers: () => [] }; } if (this.canon_ && w.canon === this.canon_) w.canon.c = c;
   }
   show() { const b = this.w.b; if (this.state === 'place' || this.over === 'done' && !b.clip) return; const p = this.part; this.f = this.frame(); const moving = this.running && !this.over && !this.hang; if (this.running) this.frames.push(this.f); b.clip = { f: this.f, place: p.place, own: this, loud: moving ? .4 : 0 }; }
   finish(v) { if (this.over) return; const w = this.w; this.g = this.end; this.over = 'done'; w.keys.left = w.keys.right = false; after(w); w.after_(1.6, () => { this.done = w.t; this.o.finish(v); }); } /* the last chord is heard before anybody speaks */
   mark() { if (this.over) return; const w = this.w, b = w.b; this.over = 'done'; w.sound.cue('off'); b.clip = null; b.release(); if (this.canon_ && w.canon === this.canon_) { for (const n of PORTERS) { const q = w.people[n]?.b; if (q?.clip?.own === w.canon) q.clip = null; } w.canon = null; } after(w); w.after_(1, () => this.o.finish(null)); } /* fifty seconds of it with nothing to press would be watching, so it counts as done: she stands up out of it where she is, and they walk back to the wall */
   kept() { return { over: !!this.over }; } // for a saved game: a run broken off begins again from the top
   take({ over }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => { after(this.w); this.o.finish(null); }); }
-  view() { const w = this.w, z = this.place.z; if (this.part.with) return super.view(); return w.hold_([[{ x: this.box[0], z }, 1.05, 0], [{ x: Math.max(this.box[1], this.wall), z }, 0, 1.1]], .46); }
+  view() { const w = this.w, z = this.place.z; if (this.part.with) return super.view(); return w.hold_([[{ x: this.box[0], z }, 1.05, 0], [{ x: Math.max(this.box[1], this.wall), z }, 0, 1.1]], .52); }
 
-  // ---- the slip: a page of numbers, as many phrases as there is room for, and from the page after it whatever still fits ----
+  // ---- the slip: the numbers of the whole run, on a band that goes along with her ----
   lit() { const p = this.part, k = Math.floor(this.g + p.W.lit + 1e-6), q = this.cells[k]?.p; return k < p.at ? q?.W.firm ? k : -1 : Math.min(k, this.end - 1); } /* chapter one's numbers are lit as the count is over, and so the last one still is a little into what comes next */
   strip() {
-    const [say, names] = this.telling(), at = names ?? Math.min(Math.floor(this.g + 1e-6), this.end - 1), [a, b] = this.pages.find(([a, b]) => at < b), i = this.pages.findIndex(p => p[0] === a), next = this.pages[i + 1], to = next ? Math.min(next[1], a + WIDE) : b, list = [], run = this.running && !this.over, p0 = this.part;
-    const lit = !run ? -1 : names ?? this.lit();
-    for (let c = a; c < Math.max(b, to);) {
-      const p = this.cells[c].p, from = c - p.at + 1, last = Math.min(p.counts, Math.max(b, to) - p.at);
-      if (!p.keys) for (let n = from; n <= last; n++) list.push({ n: p.at + n > 2 ? '·' : ['7', '8'][n - 1], word: n === 1 && p.word || '', lit: lit === p.at + n - 1, was: run && p.at + n - 1 < Math.max(at, lit), bar: null });
-      else for (const q of row(p.keys, from, last, lit >= p.at && lit < p.end ? lit - p.at + 1 : 0, n => run && p.at + n <= at + (p.W.firm ? 0 : 1) && p.at + n - 1 < this.g + p.W.lit && (lit < 0 || p.at + n - 1 < lit))) { const B = q.bar, e = p.keys[+q.n]; if (B?.kind === 'hold' && B.span === 1) B.text = NAME[e.key]; if (e.tap) q.word = NAME[e.tap] + ' ' + q.word; list.push(q); }
-      c = p.at + last;
+    const [say, names] = this.telling(), g = Math.min(Math.floor(this.g + 1e-6), this.end - 1), at = names ?? g, list = [], run = this.running && !this.over, lit = !run ? -1 : names ?? this.lit();
+    for (const p of this.parts) {
+      if (!p.keys) for (let n = 1; n <= p.counts; n++) list.push({ n: p.at + n > 2 ? '·' : ['7', '8'][n - 1], word: n === 1 && p.word || '', lit: lit === p.at + n - 1, was: run && p.at + n - 1 < Math.max(at, lit), bar: null });
+      else for (const q of row(p.keys, 1, p.counts, lit >= p.at && lit < p.end ? lit - p.at + 1 : 0, n => run && p.at + n <= at + (p.W.firm ? 0 : 1) && p.at + n - 1 < this.g + p.W.lit && (lit < 0 || p.at + n - 1 < lit))) { const B = q.bar, e = p.keys[+q.n]; if (B?.kind === 'hold' && B.span === 1) B.text = NAME[e.key]; if (e.tap) q.word = NAME[e.tap] + ' ' + q.word; list.push(q); }
     }
-    return { list, say };
+    return { list, say, at: g }; /* all of the run, one long band: roll.js shows the part of it that she is in, and what comes next */
   }
   saying() { return this.telling()[0]; }
   // one short thing at a time, in the words of the rounds it was learned in, and the count that it is about: that is the one lit, always. No count is given for what goes for the whole of a hold
@@ -237,7 +236,7 @@ function follow(w, dt) { // every frame, before the clips are put on
 // ---- joined to the chapter: from the end of chapter2.js, and its address ?from=pell-asks ----
 export const fromTop = alone => ({ 'pell-asks': ['pell_asks', 'weighhouse-stage', { ...alone, saw_shirt: true, letter: 'read', sure_herring: .9, theory: 'count', c02_stage: 'middle' }] });
 export function joinTop(W, { BOUTS, KINDS, HOW }) {
-  KINDS.top = Top; KINDS.again = Again; BOUTS['from-the-top'] = { kind: 'top', parts: TOP }; BOUTS['herring-again'] = { ...PHRASES['herring-again'], kind: 'again', as: 'phrase' };
-  HOW['from-the-top'] = 'All of it, from the beginning. Each part has the keys you learned it with.'; HOW['herring-again'] = 'As you learned it, with everybody.';
+  joinBeside(W); KINDS.top = Top; KINDS.again = Again; KINDS.heart = heart(Top); BOUTS['herring-heart'] = { kind: 'heart', parts: HERRING, music: 'heart-herring', near: 1 }; BOUTS['top-heart'] = { kind: 'heart', parts: TOP }; HOW['herring-heart'] = HOW['top-heart'] = BY_HEART; BOUTS['from-the-top'] = { kind: 'top', parts: TOP }; BOUTS['herring-again'] = { ...PHRASES['herring-again'], kind: 'again', as: 'phrase' };
+  HOW['from-the-top'] = 'Each part has the keys you learned it with.'; HOW['herring-again'] = 'As you learned it, with everybody.';
   const was = W.dancing; W.dancing = function (dt) { follow(this, dt); was.call(this, dt); };
 }

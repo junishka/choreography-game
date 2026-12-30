@@ -5,6 +5,8 @@
 //   Not pressed, or let go too soon, or held too long: the clip slows to a tenth and she hangs in the shape she is in, while the music goes on. When the hands are right she goes on, and is back
 //   on the music by its next group. So being late costs a wait and never a restart, and the round is over when it has been done once.
 // A round is an entry in PHRASES. To make another: which counts, whether anybody dances it with her, and KEYS if its moves are other moves.
+import { roll, unroll, MOST } from './roll.js';
+import { beside, unbeside } from './beside.js';
 import { TUNE } from './tuning.js';
 import { clamp, lerp, smooth } from './draw.js';
 import { frameAt, countAt, reach, stride, SUNG } from './clip.js';
@@ -19,7 +21,7 @@ export const KEYS = {
 const NAME = { up: '↑', down: '↓', left: '←', right: '→', space: 'space' };
 // off: what has gone wrong, and which bark it sets off, once each. `what` is late, early, long, wrong or bow; n the count it was
 export const PHRASES = {
-  'herring-across': { counts: [1, 6], cue: 'learn-herring', by: { x: .9, z: -.5, ahead: .25, room: .6 } /* room: how far short of the end of the floor he stops, clear of the telephone */, off: (what, n) => what === 'early' ? n > 3 ? 'off1' : 'off2' : what === 'long' ? 'off3' : null },
+  'herring-across': { counts: [1, 6], tall: 2.3 /* the strip is over her head: in the studio they dance on the front edge of the picture, and there is no floor under their feet */, cue: 'learn-herring', by: { x: .9, z: -.5, ahead: .25, room: .6 } /* room: how far short of the end of the floor he stops, clear of the telephone */, off: (what, n) => what === 'early' ? n > 3 ? 'off1' : 'off2' : what === 'long' ? 'off3' : null },
   'herring-far-side': { counts: [7, 10], cue: 'learn-herring-rain', then: 'rain-square', by: { x: .95, z: -.5, ahead: .25 }, off: (what, n) => n < 9 ? 'off2' : what === 'wrong' ? 'off1' : 'off3' },
   /* the first time it is one thing. How fast: RATE in clip.js */
   herring: { counts: [1, 13], cue: 'learn-herring-rain', then: 'rain-square' /* the music stops with the dance, and the rain never does */, by: { x: .8, z: -.6, ahead: 0 }, off: (what, n) => what === 'bow' ? 'off1' : n >= 11 ? 'off3' : 'off2' },
@@ -43,7 +45,7 @@ export class Phrase {
     Object.assign(this, { w, id, data, o, state: 'place', got: {}, hung: {}, told: {}, wrongs: 0, clock: 0, idle: 0, late: 0, auto: null, over: null });
     /* what the page and the world read off any bout */
     Object.assign(this, { started: true, holding: false, seq: [], prints: [], pairs: [], changes: [], offs: 0, stage: 0, taught: 0, memory: .6, paint: 0 });
-    [this.c0, this.c1] = data.counts; this.c = this.c0; this.keys = { ...KEYS, [this.c0]: { ...KEYS[this.c0], do: KEYS[this.c0].do === 'on' ? 'press' : KEYS[this.c0].do } }; w.b.release();
+    if (data.tall) this.tall = () => data.tall; [this.c0, this.c1] = data.counts; this.c = this.c0; this.keys = { ...KEYS, [this.c0]: { ...KEYS[this.c0], do: KEYS[this.c0].do === 'on' ? 'press' : KEYS[this.c0].do } }; w.b.release();
     const R = reach(w, this.c0, this.c1), S = w.set, m = data.mark && S.marks?.[data.mark], side = data.by?.x || 0, lo = S.bounds[0] - R.x0 - Math.min(0, side), hi = S.bounds[1] - R.x1 - Math.max(0, side) - (data.by?.room || 0);
     this.place = { x: m ? m.x : clamp(w.b.x, lo, Math.max(lo, hi)), z: m ? m.z : S.size ? S.box[3] : clamp(w.b.z, .55 - R.z0 - Math.min(0, data.by?.z || 0), Math.max(S.z[1] - R.z1, S.z[0])), ref: frameAt(this.c0), turn: 0, scale: 1 }; /* where she is, if the round fits there: then there is nowhere to walk to */
     const P = o.with && w.people?.[o.with[0].toUpperCase() + o.with.slice(1)], q = data.by; if (P && q) this.by = { P, ahead: q.ahead, grip: q.grip, place: { x: this.place.x + q.x, z: this.place.z + q.z, ref: this.place.ref, turn: 0, scale: P.b.scale } };
@@ -122,7 +124,7 @@ export class Phrase {
   leave() { this.over = 'left'; this.done = this.w.t; this.o.finish(null); }
   kept() { return { over: !!this.over || !!this.auto, value: this.auto ? this.o.most ?? .8 : this.value ?? null }; } // for a saved game: a round broken off begins again from its first count
   take({ over, value }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(this.data.lost ? null : value); }); }
-  view() { const L = [[this.w.b, 1.05, 1.05]]; if (this.by) L.push([this.by.P.b, .8, .8]); return this.w.hold_(L, .46); }
+  view() { const L = [[this.w.b, 1.05, 1.05]]; if (this.by) L.push([this.by.P.b, .8, .8]); return this.w.hold_(L, .52); }
   // ---- the strip: the numbers of this round, and under each the key for it ----
   strip() {
     const now = !this.running || this.lost || this.over ? 0 : this.hang ? this.hang.n : Math.round(this.c), list = row(this.keys, this.c0, this.c1, now, n => !!this.got[n]);
@@ -152,12 +154,15 @@ export function row(keys, from, to, now, got) {
 // ---- drawn on the slip at the top of the picture. counting: N shows and hides the numbers ----
 let box = null, drawn = '', mine = false;
 export function strip(B, counting) {
-  const V = document.getElementById('verdict'), S = B?.strip && !B.over ? B.strip() : null; if (!S) { if (mine) { box.replaceChildren(); V.textContent = drawn = ''; mine = false; } return; } mine = true;
-  if (!box) { const s = document.createElement('style'); s.textContent = `#steps { display: grid; grid-auto-columns: 41px; justify-content: center; gap: 0 3px; padding-top: 6px; } #steps:empty { display: none; } #steps > * { text-align: center; color: #85755f; white-space: nowrap; }
+  const V = document.getElementById('verdict'), S = B?.strip && !B.over ? B.strip() : null; if (B?.strip && B.over) document.getElementById('how').hidden = true; /* danced: what to press isn't said again */ if (!S) { if (mine) { unroll(box); unbeside(); V.textContent = drawn = ''; mine = false; } return; } mine = true;
+  if (!box) { const s = document.createElement('style'); s.textContent = `#steps { padding-top: 6px; } #steps:empty { display: none; } #steps > div > * { text-align: center; color: #85755f; white-space: nowrap; }
 #steps b { grid-row: 1; font: 400 27px/30px 'Covered By Your Grace'; } #steps i { grid-row: 2; box-sizing: border-box; height: 25px; margin-top: 4px; border: 1.5px solid transparent; font: normal 13px/23px 'Special Elite', monospace; } #steps em { grid-row: 3; font: normal 15px/18px 'IM Fell DW Pica', serif; min-height: 18px; }
 #steps .hold, #steps .tap { border-color: #8d7a5c; color: #2a2320; } #steps .hold { border-radius: 13px; } #steps .tap { border-radius: 4px; margin-inline: 6px; } #steps .free { font-size: 12px; }
-#steps .was { color: #2a2320; } #steps .hold.was, #steps .tap.was { background: #cdbb8c; } #steps .lit, #steps .tap.lit, #steps .hold.lit { color: #fff7e4; background: #8a1c18; border-color: #8a1c18; }`; document.head.append(s); box = document.createElement('div'); box.id = 'steps'; box.setAttribute('aria-hidden', 'true'); document.getElementById('counts').after(box); }
-  const list = counting ? S.list : [], key = JSON.stringify(list); if (key !== drawn) { drawn = key; const put = (tag, text, cls, col, span = 1) => { const e = document.createElement(tag); e.textContent = text; e.className = cls; e.style.gridColumn = `${col} / span ${span}`; return e; }, how = q => q.lit || q.on ? 'lit' : q.was ? 'was' : '';
-    box.replaceChildren(...list.flatMap((q, i) => [put('b', q.n, how(q), i + 1), ...(q.bar ? [put('i', q.bar.text, `${q.bar.kind} ${how(q.bar)}`, i + 1, q.bar.span)] : []), ...(q.word ? [put('em', q.word, q.was || q.lit ? 'was' : '', i + 1)] : [])])); }
-  if (V.textContent !== S.say) V.textContent = S.say; if (list.length || S.say) document.getElementById('how').hidden = false;
+#steps .was { color: #2a2320; } #steps .hold.was, #steps .tap.was { background: #cdbb8c; } #steps .lit, #steps .tap.lit, #steps .hold.lit { color: #fff7e4; background: #8a1c18; border-color: #8a1c18; }
+#steps b.lit { font-size: 36px; } #steps .hold.lit, #steps .tap.lit { font-size: 15px; } #steps .tap.lit { margin-inline: 1px; }`; document.head.append(s); box = document.createElement('div'); box.id = 'steps'; box.setAttribute('aria-hidden', 'true'); document.getElementById('counts').after(box); }
+  const list = counting ? S.list : [], key = JSON.stringify(list); let nodes = null; if (key !== drawn || !box.firstChild) { drawn = key; const put = (tag, text, cls, col, span = 1) => { const e = document.createElement(tag); e.textContent = text; e.className = cls; e.style.gridColumn = `${col} / span ${span}`; return e; }, how = q => q.lit || q.on ? 'lit' : q.was ? 'was' : '';
+    const bar = (q, i) => { const e = put('i', q.bar.span > 1 ? '' : q.bar.text, `${q.bar.kind} ${how(q.bar)}`, i + 1, q.bar.span); if (q.bar.span > 1) e.append(Object.assign(document.createElement('span'), { className: 'ride', textContent: q.bar.text })); return e; };
+    nodes = list.flatMap((q, i) => [put('b', q.n, how(q), i + 1), ...(q.bar ? [bar(q, i)] : []), ...(q.word ? [put('em', q.word, q.was || q.lit ? 'was' : '', i + 1)] : [])]); }
+  roll(box, nodes, list.map(() => 41), S.at ?? list.findIndex(q => q.lit), B, S.few ? S.few * 44 - 3 : MOST[0]);
+  if (V.textContent !== S.say) V.textContent = S.say; if (list.length || S.say) document.getElementById('how').hidden = false; if (B.data.kind !== 'place') beside(B); /* leading people to their numbers is walking */
 }

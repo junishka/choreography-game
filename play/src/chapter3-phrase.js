@@ -6,6 +6,8 @@
 //   - Noor as partner beside her (mooring-out), as the post holding her wrist on 7..8 (mooring-lean, mooring-noor), or as pupil 0.8 counts behind her (mooring-again).
 //   - Being late or pressing wrong slows the clip to a tenth and waits (never restarts).
 import { TUNE } from './tuning.js';
+import { roll, unroll } from './roll.js';
+import { beside, unbeside } from './beside.js';
 import { clamp, lerp, smooth } from './draw.js';
 import { come3, at3, begins3, step3 } from './chapter3-move.js';
 import { FROM3, frame3, postSpot, SUNG3, LEARN3, WRIST_GO } from './chapter3-clip.js';
@@ -71,7 +73,7 @@ export const PHRASES3 = {
   },
   'mooring-noor': {
     counts: [1, 24], pace: SUNG3, cue: 'learn-mooring-noor',
-    post: true, threes: true,
+    post: true,
     off: (what, n) => n === 16 || n === 21 ? 'off1' : n > 12 ? 'off3' : 'off2',
   },
 };
@@ -487,8 +489,8 @@ export class Phrase3 {
           const closed = cf >= 1736;
           if (k >= .99) {
             this.postGrip = cf <= 1756 || !this.lastWrist
-              ? { live: b, save, closed, recoil: 0, lean: .13 }
-              : { target: this.lastWrist, closed, recoil: 0, lean: .13 };
+              ? { live: b, save, closed, recoil: 0, lean: this.hang ? .02 : .13 }
+              : { target: this.lastWrist, closed, recoil: 0, lean: this.hang ? .02 : .13 };
           } else {
             this.postGrip = { target: waitPt, aimLive: b, k, save, closed, recoil: 0 };
           }
@@ -528,19 +530,9 @@ export class Phrase3 {
 
   // ---- the strip: grouped in threes, with a second track for simultaneous keys (rung three) ----
   strip3() {
-    if (this.state === 'wind') return { list: [{ n: '', word: '', bar: { kind: 'hold', span: 6, text: TUNE.pressMode ? '← to wind in' : 'hold ← to wind in', on: 0, fill: Math.round(this.wind * 100) } }], say: this.saying() }; /* it fills as the rope goes round her */
+    if (this.state === 'wind') return { list: [{ n: '', word: '', wide: 483, bar: { kind: 'hold', span: 1, text: TUNE.pressMode ? '← to wind in' : 'hold ← to wind in', on: 0, fill: Math.round(this.wind * 100) } }], say: this.saying() }; /* it fills as the rope goes round her */
     const now = !this.running || this.over ? 0 : this.hang ? this.hang.n : Math.round(this.c);
-    let from = this.c0, to = this.c1, dimFrom = 99;
-    if (this.data.threes) {
-      // One three at a time, the next three pale beside it
-      const cur = Math.max(this.c0, Math.min(this.c1, now || this.c0));
-      const g = Math.floor((cur - 1) / 3);
-      from = g * 3 + 1;
-      to = Math.min(this.c1, from + 5);
-      dimFrom = from + 3;
-    }
-    const list = row3(this.keys, from, to, now, n => !!this.got[n], k => this.held(k), dimFrom);
-    return { list, say: this.saying() };
+    return { list: row3(this.keys, this.c0, this.c1, now, n => !!this.got[n], k => this.held(k)), say: this.saying(), at: Math.max(0, now - this.c0) }; /* all of the round: roll.js shows as much of it as there is room for */
   }
 
   saying() {
@@ -582,25 +574,25 @@ export class Phrase3 {
   }
 }
 
-export function row3(keys, from, to, now, got, held, dimFrom = 99) {
+export function row3(keys, from, to, now, got, held) {
   const list = [];
   for (let n = from; n <= to; n++) {
     const e = keys[n];
     if (!e) continue;
-    const lit = now === n, dim = n >= dimFrom;
+    const lit = now === n;
     const gap = n > from && (n - 1) % 3 === 0;
-    const q = { n: String(n), word: e.word || '', lit, was: got(n) && !lit, dim, gap, bar: null, plus: null };
+    const q = { n: String(n), word: e.word || '', lit, was: got(n) && !lit, gap, bar: null, plus: null };
     // Second-track simultaneous tap ("+ space", "+ →") under an active hold bar
     if (e.tap) {
-      q.plus = { text: '+ ' + NAME3[e.tap], lit, was: got(n) && !lit, dim };
+      q.plus = { text: '+ ' + NAME3[e.tap], lit, was: got(n) && !lit };
     }
     list.push(q);
     // Avoid duplicating hold bar cells that are continuations of the same held key
-    if (e.do === 'on' && n > from && n !== dimFrom && keys[n - 1]?.key === e.key && (keys[n - 1].do === 'press' || keys[n - 1].do === 'on')) continue;
+    if (e.do === 'on' && n > from && keys[n - 1]?.key === e.key && (keys[n - 1].do === 'press' || keys[n - 1].do === 'on')) continue;
     let end = n;
     const long = e.do === 'press' || e.do === 'on';
     if (long) {
-      while (end < to && keys[end + 1]?.do === 'on' && keys[end + 1]?.key === e.key && (end + 1 < dimFrom || n >= dimFrom)) end++;
+      while (end < to && keys[end + 1]?.do === 'on' && keys[end + 1]?.key === e.key) end++;
     }
     const on = now >= n && now <= end;
     const isHeld = long && held(e.key);
@@ -611,7 +603,6 @@ export function row3(keys, from, to, now, got, held, dimFrom = 99) {
       on,
       held: on && isHeld,
       was: got(end) && !on,
-      dim,
     };
   }
   return list;
@@ -622,17 +613,19 @@ let box3 = null, drawn3 = '', mine3 = false;
 export function strip3(B, counting) {
   const V = document.getElementById('verdict');
   const S = B?.strip3 && !B.over ? B.strip3() : null;
+  if (B?.strip3 && B.over) document.getElementById('how').hidden = true;
   if (!S) {
-    if (mine3) { box3.replaceChildren(); V.textContent = drawn3 = ''; mine3 = false; }
+    if (mine3) { unroll(box3); unbeside(); V.textContent = drawn3 = ''; mine3 = false; }
     return;
   }
   mine3 = true;
   if (!box3) {
     const s = document.createElement('style');
-    s.textContent = `#steps3 { display: grid; grid-auto-columns: 78px; justify-content: center; gap: 2px 3px; padding-top: 6px; }
+    s.textContent = `#steps3 { padding-top: 6px; }
+#steps3 > div { row-gap: 2px; }
 #steps3:empty { display: none; }
-#steps3 > * { text-align: center; color: #85755f; white-space: nowrap; }
-#steps3 .dim { opacity: .54; }
+#steps3 > div > * { text-align: center; color: #85755f; white-space: nowrap; }
+#steps3 .narrow.free { font-size: 12px; }
 #steps3 .gap { margin-left: 6px; }
 #steps3 b { grid-row: 1; font: 400 27px/30px 'Covered By Your Grace'; }
 #steps3 i.bar { grid-row: 2; box-sizing: border-box; height: 25px; margin-top: 3px; padding: 0 3px; border: 1.5px solid transparent; font: normal 13px/22px 'Special Elite', monospace; }
@@ -646,7 +639,12 @@ export function strip3(B, counting) {
 #steps3 .was { color: #2a2320; }
 #steps3 i.bar.hold.was, #steps3 i.bar.tap.was, #steps3 i.plus.was { background: #cdbb8c; }
 #steps3 i.bar.hold.held { background: #4a3b2a; border-color: #2a2320; color: #fff7e4; }
-#steps3 .lit, #steps3 i.bar.tap.lit, #steps3 i.bar.hold.lit, #steps3 i.plus.lit { color: #fff7e4; background: #8a1c18; border-color: #8a1c18; }`;
+#steps3 .lit, #steps3 i.bar.tap.lit, #steps3 i.bar.hold.lit, #steps3 i.plus.lit { color: #fff7e4; background: #8a1c18; border-color: #8a1c18; }
+#steps3 b.lit { font-size: 36px; }
+#steps3 i.bar.hold.lit, #steps3 i.bar.tap.lit, #steps3 i.bar.held { font-size: 15px; }
+#steps3 i.bar.wide.lit, #steps3 i.bar.wide.held { font-size: 12px; }
+#steps3 i.bar.tap.lit { margin-inline: 1px; }
+#steps3 i.plus.lit { font-size: 14px; margin-inline: 0; }`;
     document.head.append(s);
     box3 = document.createElement('div');
     box3.id = 'steps3';
@@ -655,7 +653,8 @@ export function strip3(B, counting) {
   }
   const list = counting ? S.list : [];
   const key = JSON.stringify(list);
-  if (key !== drawn3) {
+  let nodes = null;
+  if (key !== drawn3 || !box3.firstChild) {
     drawn3 = key;
     const put = (tag, text, cls, col, span = 1) => {
       const e = document.createElement(tag);
@@ -664,23 +663,25 @@ export function strip3(B, counting) {
       e.style.gridColumn = `${col} / span ${span}`;
       return e;
     };
-    const how = q => (q.lit || q.on ? (q.held ? 'held' : 'lit') : q.was ? 'was' : '') + (q.dim ? ' dim' : '');
-    const nodes = [];
+    const how = q => (q.lit || q.on ? (q.held ? 'held' : 'lit') : q.was ? 'was' : '');
+    nodes = [];
     list.forEach((q, i) => {
       const col = i + 1;
       const g = q.gap ? ' gap' : '';
       nodes.push(put('b', q.n, how(q) + g, col));
       if (q.bar) {
-        const wide = q.bar.span === 1 && q.bar.text.length > 7 ? ' wide' : '';
-        const B = put('i', q.bar.text, `bar ${q.bar.kind} ${how(q.bar)}${g}${wide}`, col, q.bar.span);
+        const wide = !q.wide && q.bar.span === 1 && q.bar.text.length > 7 ? ' wide' : '';
+        const many = q.bar.span > 1, B = put('i', many ? '' : q.bar.text, `bar ${q.bar.kind} ${how(q.bar)}${g}${wide}${q.wide ? ' narrow' : ''}`, col, q.bar.span);
+        if (many) B.append(Object.assign(document.createElement('span'), { className: 'ride', textContent: q.bar.text }));
         if (q.bar.fill != null) B.style.background = `linear-gradient(90deg, #cdbb8c ${q.bar.fill}%, transparent ${q.bar.fill}%)`;
         nodes.push(B);
       }
       if (q.plus) nodes.push(put('i', q.plus.text, `plus ${how(q.plus)}${g}`, col));
-      if (q.word) nodes.push(put('em', q.word, (q.was || q.lit ? 'was' : '') + (q.dim ? ' dim' : '') + g, col));
+      if (q.word) nodes.push(put('em', q.word, (q.was || q.lit ? 'was' : '') + g, col));
     });
-    box3.replaceChildren(...nodes);
   }
+  roll(box3, nodes, list.map(q => q.wide || 78), S.at ?? list.findIndex(q => q.lit), B);
   if (V.textContent !== S.say) V.textContent = S.say;
   if (list.length || S.say) document.getElementById('how').hidden = false;
+  beside(B);
 }

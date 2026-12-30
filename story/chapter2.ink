@@ -452,9 +452,15 @@ Pell: {From the top, Lome? Or Herring once more?|Again? From the top, or Herring
 
 + [From the top. # say]
     {The porters stand back to the wall and look at you.|The porters stand back to the wall. Wen has a pencil.|The porters stand back to the wall.} # learn: from-the-top kind=top at=bare-stage # aim: Dance all of it, from the beginning to the end of Herring.
-    ++ [Go on. # learned]
+    ++ (topped) [Go on. # learned]
 + [Herring once more. # say]
     Wen: {Places. I've written them down.|Same places.} # learn: herring-again kind=phrase at=bare-stage # aim: Dance Herring once more, with the porters round you.
+    ++ [Go on. # learned]
++ [Herring once more, by heart. # say]
+    Pell: {Go on, then. No counting.|No counting.} # learn: herring-heart kind=heart at=bare-stage # aim: Dance Herring by heart. Hold space, and watch.
+    ++ [Go on. # learned]
++ {topped} [All of it, by heart. # say]
+    Pell: {Good. This time I'll look up from the book.|I'm looking.} # learn: top-heart kind=heart at=bare-stage # aim: Dance all of it by heart. Hold space, and watch.
     ++ [Go on. # learned]
 + [That will do. Go on. # say]
     -> herring_decision
