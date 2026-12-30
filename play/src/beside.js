@@ -1,11 +1,13 @@
 // Where the strip is while she dances: on the floor just under her feet, so that the dance and the numbers are seen together (the developer, 30 December, after the first player had said that she could not see the dancing because she was busy looking at the strip).
 //   beside(B)     every frame that a round has a strip. unbeside() when it has none: the slip is at the top of the picture again, as it is everywhere else
 //   joinBeside(W) the picture is held a little higher for as long as the slip needs the room under her
-// One rule to a round: under her feet, or over her head when the round has tall(): how many metres of her there are, with her arms (the two rounds in the studio, which are danced on the front edge of the picture). It never goes from one to the other.
+// One rule to a round: under her feet, or, when the round has tall (the two rounds in the studio, which are danced on the front edge of the picture, with no floor under her), over her head like what she says: just above the top of her as she is at that moment, low while she is on the floor and rising as she does (the developer, 30 December: "still too far… it should stand like chat bubble if it cannot be at the bottom"). It never goes from one to the other.
 // It goes sideways with her, slowly: a spring with no swing in it, and what it follows is where she is and not what her feet or arms do. How high it is comes from the floor she stands on, so a jump or a fall doesn't move it.
 // The slip's own place on the page is above the edge of the picture, and `translate` brings it down: main.js keeps what people say clear of the slip's own place, and that is then clear of nothing, as it should be. Over her head it is really where it is seen, and what is said goes beside the head
 const SPRING = 2.6, EDGE = 8, LOW = 3, FOOT = .17;
 const $ = id => document.getElementById(id);
+/* the top of her as she is now, on the screen: the head, or a hand that is higher. Over her head the slip stands on that, as what she says does, and is never farther from her than a hand's breadth */
+const GAP = 6, crown = (w, V, b) => { const hd = b.joint('head'), l = b.joint('lHand'), r = b.joint('rHand'), t = Math.max(hd[1] + .17, l[1] + .06, r[1] + .06), A = w.at(hd[2]); return w.toScreen(V, A.x(hd[0]), A.y(t, hd[2]))[1]; };
 let S = null, styled = 0;
 
 export function beside(B) {
@@ -15,8 +17,8 @@ export function beside(B) {
   const dt = Math.min(.05, (now - S.t) / 1000); S.t = now; e.classList.add('beside'); e.classList.toggle('dancing', !!((B.running || B.state === 'run') && (B.data.kind !== 'heart' || B.hang?.said)));
   const V = w.view(), A = w.at(b.z), u = A.S * w.zoom, [x, y0] = w.toScreen(V, A.x(b.x), A.y(b.gy || 0, b.z)), h = e.offsetHeight, wide = e.offsetWidth; if (!h) return;
   const under = y0 + FOOT * u; S.want = S.high ? 0 : Math.max(S.want, Math.min(w.H * .3, under + (w.stripUp || 0) + h + LOW - w.H)); /* once raised for a round the picture stays there */
-  const y = S.high ? Math.max(EDGE, y0 - B.tall() * u - h) : Math.min(w.H - h - LOW, under), most = Math.max(EDGE, w.W - wide - EDGE), to = Math.max(EDGE, Math.min(most, x - wide / 2));
-  if (S.x == null) { S.x = to + wide / 2; S.y = y; } const c = to + wide / 2, a = SPRING * SPRING * (c - S.x) - 2 * SPRING * S.v; S.v += a * dt; S.x += S.v * dt; S.y += (y - S.y) * (1 - Math.exp(-6 * dt)); S.short = under - y;
+  const y = S.high ? Math.max(EDGE, crown(w, V, b) - h - GAP) : Math.min(w.H - h - LOW, under), most = Math.max(EDGE, w.W - wide - EDGE), to = Math.max(EDGE, Math.min(most, x - wide / 2));
+  if (S.x == null) { S.x = to + wide / 2; S.y = y; } const c = to + wide / 2, a = SPRING * SPRING * (c - S.x) - 2 * SPRING * S.v; S.v += a * dt; S.x += S.v * dt; S.y += (y - S.y) * (1 - Math.exp(-(S.high ? (y < S.y ? 9 : 2.4) : 6) * dt)); /* over her head it gets out of the way of a hand quickly, and comes down after her slowly */ S.short = under - y;
   const X = Math.round(Math.max(EDGE, Math.min(most, S.x - wide / 2)) * 2) / 2, Y = Math.round(Math.min(w.H - h - LOW, S.y)), top = S.high ? Y : 2 - h; e.style.top = top + 'px'; e.style.translate = `${X}px ${Y - top}px`;
 }
 export function unbeside() { if (!S) return; S.e.classList.remove('beside', 'dancing'); S.e.style.top = S.e.style.translate = ''; S = null; }
