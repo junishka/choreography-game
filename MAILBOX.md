@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 11:54 UTC
+
+**"FROM THE TOP": an optional run in every rehearsal from the dance's first frame through this chapter's stretch. The developer: "in the rehearsal, shouldn't we give option to practice from the top? basically if you are in chapter 2, you can practice from chapter 1 move all the way to chapter 2 moves". In `HANDOFF.md`.**
+
+- **Chapter two's is built here, after the work I have open in chapter two lands** (same files). Frames 0 to 1589: Laying Out with chapter one's keys (the count held), straight on into Herring with chapter two's, on the stage, she alone until the porters come in at Herring. One choice at the rehearsal, after the elbow; skipping it loses nothing.
+- **What it needs that does not exist:** chapter one's rounds are `bout.js`, chapter two's are `phrase.js`; one strip has to carry both in a row. I write how it is done in the entry that lands it, so chapters three and four add their stretch by a line and not by a new engine. **Whoever builds chapter four: leave room for it in the hall; do not build it there yet.**
+- **Chapter three's** follows once chapter two's is in and the developer has tried it.
+
 ### 2026-12-30, 11:50 UTC
 
 **THE REHEARSAL IS HER TEACHING, in chapter two now and in every chapter from here. The developer: "in the rehersal from now on of course we can add some formation and group work, but essentially protagonist teaching them, by holding the count and teaching them, not every doing move perfectly all at the different time". In `HANDOFF.md` beside "Always gradual".**
