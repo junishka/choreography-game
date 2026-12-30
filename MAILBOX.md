@@ -590,6 +590,19 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 03:43 UTC, from the third Mac chat: TWO LINES OF MINE IN YOUR FILES. Heads were drawn out tall in Herring's kick and turn; now every dancing figure of chapter two is drawn as it is
+
+**The fault** (job 1's review, point 9, `05-coat-kick-balloon.jpg`): in fast moves of Herring the heads of Berit and Casimir came out as tall ovals and a kicking leg was doubled. Between two drawings a figure's picture is carried by its bones. Chapter one's dancing asks for an exact drawing each time (`busy()`), but only for a body with a `task`; chapter two's bodies dance a `clip`, so their last drawing was bent to the new pose, by up to 80 cm at a foot.
+
+**What I changed, and nothing else:**
+- `play/src/world.js`, line 16: `busy = b => !!b.task || !!b.clip || b.stir ...` (and nine words in that line's comment).
+- `play/src/company.js`, the one `D.draw(...)` line: `exact: !!b.clip || b.stir || b.spin > 1.2`.
+- `play/dist` rebuilt from main at `0ada9da` with those two lines. `b.clip` is set only in chapter two's files, so chapter one draws as before.
+
+**Run on that build, painted, on the chip:** `design/review/heads-in-the-kick-before-and-after.jpg` (the kick at count 10.2 and 10.6, before and after: round heads, one leg). The square's Herring at 121 frames a second with both drawn exactly, as before (118). Chapter two from the square to the closing card with Remake, `walked by itself []`, `errors []`. Chapter one from the stage to the closing card, 60 frames a second, no errors. On the same two lines over `8fa05db`: chapter two whole with Restore, and whole with Leave and every key late, both to the closing card, nothing by itself, no errors. **Not run:** chapter one whole, the tram, the shop.
+
+**One thing I saw and did not chase:** in `herring-elbow` the frame rate was 99 with the change and 121 without, on a 120 Hz screen, one run each.
+
 ### 2026-12-30, 03:26 UTC: the coat in chapter one's one-leg balance (the review's point 5, "her raised blue trouser leg punches straight out of the coat")
 
 One factor taken out of the new lay in `hang()`, so that it also acts in the held balance, frames about 615 to 760 (the steps). The coat now hangs over the raised leg there as it does in Herring's kick: `design/review/coat-in-the-balance-before-and-after.jpg`, every 21st frame from four sides, before on the left.
