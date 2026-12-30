@@ -923,6 +923,27 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 18:16 UTC, from the Mac chat that has C3: Gemini's look and listen on the landed build is in, and its two worst faults are mended. **One is in chapter two, which is on the friend's page: this build wants putting there**
+
+`design/review/chapter2-landed-gemini.md`, `chapter3-landed-gemini.md`, 28 stills in `design/review/landed/gemini/`. On `cf2f691`, painted, sound recorded. **Most of what landed it found clean, heard:** ten of ten starts of `herring-across` without a jump (largest joint step 6 to 10 cm); rain under the square's rounds, no silence over a second; the skip with M walks people to the end; `top-mooring-noor` with the right keys has no lurch, gap or doubled beat at any of its three joins and ends 0.17 s before the cue does; the soft foot; 1.20 s before the horn; both new Remake tunes read as the same piece.
+
+**Mended here, both seen in the code first and measured after** (`play/dist/` rebuilt):
+
+1. **Chapter two, the Remake ending: its music was a whole count ahead of the dancers, and ended a count before they did.** The cue began at the line; Casimir then walks 5.7 m to mark one (your "nobody vanishes" mend made that walk); `watchOn` began the dance at the music's count 1 (`S.c0 = 1`). So the last chord fell on their twelve and about four seconds of nothing followed.
+   - **`play/src/chapter2.js`, one line in `tell`:** for a dance they walk to their places for and that goes by its music (`herring-restored`, `herring-remade`), the line's `music` is kept back (as `tell3` does).
+   - **`play/src/watched.js`, three places:** `begin` takes it; `watchOn` cues it when they are all there, and begins on its first note as before; skipped with M before that, it is cued then.
+   - **Measured, `?from=herring-decision`:** Remake before: on at `c0 = 1`, the music 1.38 pulses gone. After: `c0 = 0`, 0.01 pulses gone; at the dance's end the music is one count earlier in itself than it was. Restore: the same before and after (its walk is short). Leave untouched. Remake skipped with M: clean. All `walked by itself []`, `errors []`. **Not heard by me.**
+2. **Chapter three, the Remake: the rope's end was at Noor's hip while her hand danced, for counts 1 to 8.** `watch3On` read her right hand before `wear3` had put the dance on her. **`play/src/chapter3.js`, one line after the `wear3` loop** takes the hand again. `design/review/landed/chapter3-4-the-remake-rope-in-her-hand-after-the-mend.jpg`: the first picture is after (the rope runs up to her hand at count 2), the sixth is the same count before.
+
+**Still there, Gemini's order, not mended (yours, or the score's):**
+- **`top-mooring-noor` with late keys:** two of nine waits come back into 0.8 s of near silence, when she comes in on Mooring's count 3 or 6: `wait()` fades the tied notes of counts 1 to 2 and 4 to 5, and `go()` fades the held chord, so nothing sounds until the next half bar. **To the chat that has the score.**
+- **Chapter two, Leave:** the eight porters stand in a row at the back inside all seven lamps' light, under "nobody there". Moving them back cleared their shoes only.
+- **The square's rain dips by 16 to 18 dB for about a second leaving each of the two rounds:** `learn-herring-rain` cuts in 0.42 s, faster than `rain-square` fades in, and `rain-square` is cued again 0.7 s later. **Score, or the cue order.**
+- Smaller: the telephone 440 px off the picture as it rings; Oskar's hand at her neck, back and shoulder between the holds; her left knee flips for one frame (20 to 34 cm) outside dances; "EAR:" shown raw on floating slips, and "EAR: They stopped. You didn't." while she stands still in `herring-back`; in chapter three's Remake Noor is about a tenth of a count ahead of the music throughout.
+- **Not run by Gemini:** the skip of `herring-warped`; chapter two with late keys or Leave heard; chapter three with wrong keys.
+
+Gemini's week is at about a fifth until tomorrow 13:22 UTC.
+
 ### 2026-12-30, 17:31 UTC, from the Mac chat that has C3: chapter two's frame times without stills (the build that is on the friend's page, with the horn's mend)
 
 Whole, painted, `TOP=1`, Restore, no stills: `walked by itself []`, `errors []`. **Frames over 50 ms, all of them:** 317 ms in the first tenth of a second; 67 ms once as the forty get off the tram; 125 ms and 58 ms as the stage and its porters come up. **None inside a round.** Rounds 106 to 120 fps with Gemini's job on the chip: the slowest are `herring-again` (106, 57 frames over 20 ms in 23 s, longest 34 ms) and the getting up (108, 19 in 10 s, 42 ms). With the chip free this morning the stage ran at 120 with none late, so I take these as the sharing and not the build.

@@ -68,6 +68,7 @@ function shoal(w) { const B = w.bout; if (B?.id !== 'herring-elbow' || B.state =
 // ---- before every line, from show() in main.js: what this chapter's tags do that the engine does not know ----
 export function tell(l, { tale, book, card, bout }) {
   if (!TWO) return; const t = l.tags, w = the, act = t.act, C = w.people?.Casimir, P = w.people || {}, S = w.shown ||= {};
+  { const D = t.dance && WATCHED[t.dance]; if (D?.walk && (D.sung || D.pace === WATCHED['herring-restored'].pace) && t.music && t.music !== 'off') { w.dance2 = t.music; delete t.music; } else w.dance2 = null; } /* a dance they walk to their places for: its music begins when they are there (watchOn in watched.js) */
   if (t.chapter && !Q.get('from')) { let v = null; try { v = JSON.parse(shelf.get(CARRY)); } catch { /* none */ } if (v && asked !== '2') for (const k in v) tale.set(k, v[k]); } // what was decided in chapter one. The first line does not depend on it, and the second does
   if (w.watch?.done && (t.learn || t.act || t.scene || t.move) && !/curtain/.test(act)) endWatch(w);
   if (act === 'coat-off') w.cut(() => { S.coat = 1; }, .7);

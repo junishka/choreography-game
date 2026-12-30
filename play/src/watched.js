@@ -39,7 +39,7 @@ export function crowd(w, c) { const m = w.set.marks, t = w.canon?.whole ? c : th
 export const castOf = (w, id) => WATCHED[id].cast(w);
 
 export function begin(w, id, memory) {
-  const D = WATCHED[id]; if (!D) return false; endWatch(w); w.touching = null; w.path = null; w.lit2 = null; const S = w.watch = { id, D, c: D.lost ? 1e-3 : -(D.lead || 0), /* the lost count goes straight on from the round, and waits for no music */ wait: 0, a: 0, cast: null, memory, done: 0 }; w.sound.memory(memory ?? .1); w.finale = { id, kind: 'watched', t: 0, len: 1e3, c: 0, paint: 0, me: { q: 0, started: true, prints: [] }, set: {}, prints: [], passed: [] };
+  const D = WATCHED[id]; if (!D) return false; endWatch(w); w.touching = null; w.path = null; w.lit2 = null; const S = w.watch = { id, D, c: D.lost ? 1e-3 : -(D.lead || 0), /* the lost count goes straight on from the round, and waits for no music */ wait: 0, a: 0, cast: null, memory, done: 0, music: w.dance2 || null }; w.dance2 = null; w.sound.memory(memory ?? .1); w.finale = { id, kind: 'watched', t: 0, len: 1e3, c: 0, paint: 0, me: { q: 0, started: true, prints: [] }, set: {}, prints: [], passed: [] };
   const lay = () => { if (w.watch !== S) return; if (!w.risen) D.before?.(w); S.cast = D.cast(w).map(o => ({ late: 0, turn: 0, ...o, place: { x: o.x, z: o.z, ref: frameAt(o.from), turn: o.turn || 0, scale: o.ghost ? REMEMBERED[o.ghost] ? 1 : 1.05 : body(w, o)?.scale || 1 } })); for (const o of S.cast) if (o.much) wayOf(o.who, o.much, o.place); D.walk?.(w, S.cast); S.end = Math.max(...S.cast.map(o => o.late + o.to - o.from)); w.finale.len = (S.end + D.more) * D.pace; if (D.free) S.free = D.free; S.ends = ends(w, S); w.risen = null; };
   if (D.lead && w.sound.now().id) w.sound.cue(w.sound.now().id, { from: 3 * (D.cast(w)[0].from - 1 - D.lead) }); if (D.before && !w.risen) w.cut(lay, .5); else lay(); return true; /* w.risen: he is in the lunge that Herring begins in (rise.js), so the picture is not held and he goes on from there */
 }
@@ -52,9 +52,9 @@ function toEnd(w, S) {
 }
 export function watchOn(w, dt) {
   const S = w.watch, F = w.finale; if (!S?.cast) return; const D = S.D;
-  if (F?.t >= F?.len && F.kind === 'watched') { if (S.c < S.end - 1) toEnd(w, S); S.c = Math.max(S.c, S.end + D.more); } /* skipped with M, or done */
+  if (F?.t >= F?.len && F.kind === 'watched') { if (S.music) { w.sound.cue(S.music); S.music = null; } if (S.c < S.end - 1) toEnd(w, S); S.c = Math.max(S.c, S.end + D.more); } /* skipped with M, or done */
   if (!S.on) { // everybody in place, and then the music's first note
-    S.wait += dt; const id = w.sound.now().id, m = id && w.sound.place(), there = S.cast.every(o => !w.walks?.[o.who]) || S.wait > 7; if (there && (S.c > 0 || !id || m?.started || S.wait > 6 || !m && S.wait > 1.5)) { S.on = 1; S.c0 = m ? Math.ceil(m.since * 2 / 3 - .15) + (D.lead || 0) : null; S.id0 = id; if (D.lead) for (const o of S.cast) w.goes(o.who, { x: o.x, z: o.z, v: 1.75, face: w.passage.heading(w.m.at(frameAt(o.from) / w.m.fps)) }); }
+    S.wait += dt; const id = w.sound.now().id, m = id && w.sound.place(), there = S.cast.every(o => !w.walks?.[o.who]) || S.wait > 7; if (there && S.music) { w.sound.cue(S.music); S.music = null; S.wait = 0; return; } /* its music was kept back (tell in chapter2.js) until they had walked to their places: begun at the line, it was a count ahead of them all the way, and ended a count before they did */ if (there && (S.c > 0 || !id || m?.started || S.wait > 6 || !m && S.wait > 1.5)) { S.on = 1; S.c0 = m ? Math.ceil(m.since * 2 / 3 - .15) + (D.lead || 0) : null; S.id0 = id; if (D.lead) for (const o of S.cast) w.goes(o.who, { x: o.x, z: o.z, v: 1.75, face: w.passage.heading(w.m.at(frameAt(o.from) / w.m.fps)) }); }
   } else if (!S.done || S.c < S.end) {
     S.c += dt / D.pace;
     if (S.c0 != null && (D.pace === SUNG || D.sung) && w.sound.now().id === S.id0) { const m = w.sound.place(); if (m) { const d = m.since * 2 / 3 - S.c0 - S.c; if (Math.abs(d) < 3) S.c += clamp(d, -dt * .3, dt * .3); } } /* drawn on to the music, and nothing jumps */

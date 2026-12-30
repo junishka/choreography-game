@@ -335,6 +335,7 @@ if (THREE) {
       if ([Phrase3, Rope, Post, Top3].some(K => b.clip3?.own instanceof K) && this.bout !== b.clip3.own) b.clip3 = null;
       wear3(this, b, dt);
     }
+    { const R = this.watch3?.rope; if (R && R.f != null && !R.gone && N && !N.gone) { const h = N.b.joint('rHand'); R.h = [h[0], h[1], h[2]]; } } /* the remake's rope end is taken from her hand as the dance has just put it. Taken in watch3On, before the dance was worn, it was where her hand hangs when she stands: 40 to 80 cm from the hand that was dancing */
 
     // What the hands and the backs do comes after the walking and the dancing have made the bodies: a hand meets a wrist or a rope with no frame of delay
     const B = this.bout, nb = N && !N.gone ? N.b : null;
