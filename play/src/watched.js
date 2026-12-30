@@ -2,6 +2,7 @@
 //   cast   { who: a name in w.people, or 'Berit', or ghost: one of the seven of twenty years ago, or lamp: a light and nobody, or glass: 1 for Casimir seen through the window
 //            x, z: where they stand at `from`; late: counts after the first; from, to: the counts they dance; turn: degrees; hold: 13 is held until everybody is up }
 //   pace   seconds to a count. SUNG is with its music, OWN is the dance's own speed (clip.js)
+//   sung   1: its music is at its pace, though that isn't SUNG, and the dancers are drawn on to it
 //   lead   counts of the music before the first count is danced, in which whoever it is gets up and walks to where they begin, in sight. The music is begun that much before the same place in the phrase
 //   set    1: they are put in their places behind the held picture
 //   more   counts it goes on after the last of them has done, before the page may go on. free: the page may go on after so many counts, and they dance to the end by themselves
@@ -30,7 +31,7 @@ export const WATCHED = {
   'count-lost': { cast: w => crowd(w, w.canon?.c ?? 7.83), more: 0, stay: 1.5, pace: SUNG * 2.2, lost: 1 },
   'herring-restored': { cast: w => together(w, { four: 'Casimir' }, { Mags: .6 }), set: 1, more: 2.4, stay: 12, pace: SUNG, before(w) { stageSide(w); } },
   'herring-left': { cast: () => Array.from({ length: 7 }, (_, i) => ({ lamp: i, x: 2.1 + (i * 3 % 7) * .5, z: 1.0 + i * .22, late: i * .06, from: 1, to: 13.98 })), more: 1.5, stay: 14, pace: OWN, dark: 1, before(w) { row(w, REST([]).slice(1), 1.6, .9, .6); stageSide(w); const C = w.people.Casimir; w.goes('Casimir', null); C.b.place(8.4, w.set.z[0], Math.PI); C.b.face = Math.PI - .4; } },
-  'herring-remade': { cast: w => together(w, { four: 'Mags', one: 'Casimir', seven: 'Wen' }), set: 1, more: 4, stay: 12, slow: 2 / 3, pace: OWN * 1.5, before(w) { stageSide(w); } },
+  'herring-remade': { cast: w => together(w, { four: 'Mags', one: 'Casimir', seven: 'Wen' }), set: 1, more: 4, stay: 12, sung: 1, pace: OWN * 1.5, before(w) { stageSide(w); } },
   'herring-last': { cast: w => [{ who: 'Berit', x: w.b.x, z: w.b.z, from: 12.96, to: 13.98, turn: 180 }], more: 1, stay: 1e9, pace: OWN },
 };
 // the porters while she dances it in the middle of them. c is her count, and it is theirs, until she loses it on seven: then they go on by themselves, slowly, because that is how it is to be lost, and they are on ten when she stops
@@ -51,8 +52,8 @@ export function watchOn(w, dt) {
   if (!S.on) { // everybody in place, and then the music's first note
     S.wait += dt; const id = w.sound.now().id, m = id && w.sound.place(), there = S.cast.every(o => !w.walks?.[o.who]) || S.wait > 7; if (there && (S.c > 0 || !id || m?.started || S.wait > 6 || !m && S.wait > 1.5)) { S.on = 1; S.c0 = m ? Math.ceil(m.since * 2 / 3 - .15) + (D.lead || 0) : null; S.id0 = id; if (D.lead) for (const o of S.cast) w.goes(o.who, { x: o.x, z: o.z, v: 1.75, face: w.passage.heading(w.m.at(frameAt(o.from) / w.m.fps)) }); }
   } else if (!S.done || S.c < S.end) {
-    let go = dt / D.pace; if (D.slow) { const f = frameAt(S.c + 1); go = f > 1515 && f < 1535 ? dt / OWN : go; } S.c += go;
-    if (S.c0 != null && D.pace === SUNG && w.sound.now().id === S.id0) { const m = w.sound.place(); if (m) { const d = m.since * 2 / 3 - S.c0 - S.c; if (Math.abs(d) < 3) S.c += clamp(d, -dt * .3, dt * .3); } } /* drawn on to the music, and nothing jumps */
+    S.c += dt / D.pace;
+    if (S.c0 != null && (D.pace === SUNG || D.sung) && w.sound.now().id === S.id0) { const m = w.sound.place(); if (m) { const d = m.since * 2 / 3 - S.c0 - S.c; if (Math.abs(d) < 3) S.c += clamp(d, -dt * .3, dt * .3); } } /* drawn on to the music, and nothing jumps */
   }
   S.a = clamp(S.a + (S.gone ? -dt / 1.2 : dt / .8)); if (F?.kind === 'watched') { F.t = Math.min(F.len, S.c * D.pace); F.c = S.c; F.paint = clamp(F.paint + dt / .8); }
   for (const o of S.cast) {

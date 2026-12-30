@@ -12,16 +12,18 @@
 //             turns  the getting up: one arrow or another is always down, and the next takes over from the one before
 //             steps  chapter two's: holds and taps, and she goes on through half a count of being late
 //   keys    what each count asks, as KEYS in phrase.js: { 1: { do, key, word, tap, free }, ... }. A rest has none; its word is under its first mark
-//   cue, beat, pulses    the music, seconds to a count with it, and how many of its pulses a count is
+//   stretch, beat    which stretch of the music it is danced to (STRETCHES in score/score.js), and its seconds to a count, for when there is no sound. The counts of the parts of one stretch add up to the counts of that stretch: the music has the time, and the dance is fitted to it
+//   tail    seconds of breath that the music has at the end of the part's last count. She is still in it
 //   join    { x, z } in metres, only where the film cuts: how far from where she stood the first frame of this part is put down
 //   mark    the chalk mark that this part begins on. One part has it, and the places of all the others follow from it
 //   with    1: the porters dance it round her. They walk to their places while the part before it is danced
-// Chapter three's stretch would be one line more, with KEYS3 and COUNT3, SUNG3 from its own files (a key tapped while another is held is `tap` in KEYS3, and is asked for here too):
-//   { frames: [1590, 2182], per: COUNT3, counts: 24, way: 'steps', keys: KEYS3, cue: 'learn-mooring-noor', beat: SUNG3, pulses: 2 },
+// Chapter three's stretch would be one line more, with KEYS3 and COUNT3, SUNG3 from its own files (a key tapped while another is held is `tap` in KEYS3, and is asked for here too), and the name of a cue that has that stretch in it, in MUSIC:
+//   { frames: [1590, 2182], per: COUNT3, counts: 24, way: 'steps', keys: KEYS3, stretch: 'mooring-noor', beat: SUNG3 },
 //
-// Late costs a wait and never a restart: she stays in the shape she is in, the music goes on, and with the right key she is back on it by its next count.
+// THE MUSIC is one cue from the first count to the last chord, and begins when she does. She is wherever it is: nothing here counts by itself once it has begun.
+// Late costs a wait and never a restart. Up to half a count, the music goes on and she catches it up. After that she stays in the shape she is in, and the music holds with her at the end of its count (score.wait()). With the right key she goes on, the music is told (score.go()), and the two meet on the count it stopped before.
 import { TUNE } from './tuning.js';
-import { clamp, lerp } from './draw.js';
+import { clamp } from './draw.js';
 import { PASSAGE } from './bout.js';
 import { HEAD } from './passage.js';
 import { COUNT, COUNTS, FROM, TO, SUNG, poseAt } from './clip.js';
@@ -33,20 +35,19 @@ const all = Object(watched), crowd = all.crowd || all.canon; /* who dances Herri
 
 const hold = n => Object.fromEntries(Array.from({ length: n }, (_, i) => [i + 1, { do: i ? 'on' : 'press', key: 'space' }]));
 const UP = { 1: { do: 'press', key: 'down', word: 'arm' }, 2: { do: 'on', key: 'down', word: 'leg' }, 3: { do: 'press', key: 'up', word: 'knee' }, 4: { do: 'press', key: 'down', word: 'round' }, 5: { do: 'press', key: 'up', word: 'stand' } }; /* as PARTS and WORDS in rise.js */
-const ONE = { per: 24, cue: 'learn-laying-out', beat: .8, pulses: 2 }, TWO = { cue: 'learn-herring', beat: SUNG, pulses: 3 };
+const MUSIC = 'top-herring', ONE = { per: 24, stretch: 'laying-out', beat: .8 };
 export const TOP = [
-  { ...ONE, frames: [160, 160], counts: 2, way: 'rest' },
+  { per: 24, beat: .8, frames: [160, 160], counts: 2, way: 'rest' }, /* two for nothing, before the music */
   { ...ONE, frames: [161, 280], counts: 5, way: 'held', keys: hold(5) },
-  { ...ONE, frames: [281, 396], counts: 6, way: 'rest', word: 'arm' }, /* 4.8 counts of the arm folding, and then the two for nothing, of which it has used a little */
+  { ...ONE, frames: [281, 396], per: 116 / 5, counts: 5, way: 'rest', word: 'arm' },
   { ...ONE, frames: [397, 516], counts: 5, way: 'held', keys: hold(5) },
   { ...ONE, frames: [517, 612], counts: 4, way: 'held', keys: hold(4) },
-  { ...ONE, frames: [612, 612], counts: 2, way: 'rest' },
   { ...ONE, frames: [613, 732], counts: 5, way: 'held', keys: hold(5) },
-  { ...ONE, frames: [733, 764], counts: 2, way: 'rest' }, /* the balance. On the steps it is 717 to 764, because that round begins again in it; 717 to 732 have just been danced, and here only the rest of it is left */
+  { ...ONE, frames: [733, 764], per: 32, counts: 1, way: 'rest' }, /* the balance. On the steps it is 717 to 764, because that round begins again in it; 717 to 732 have just been danced, and here only the rest of it is left */
   { ...ONE, frames: [765, 884], counts: 5, way: 'held', keys: hold(5) },
-  { ...ONE, frames: [885, 980], counts: 4, way: 'held', keys: hold(4) },
-  { ...TWO, frames: [FIRST, LAST], per: STEP, counts: FIVE, way: 'turns', keys: UP },
-  { ...TWO, frames: [FROM, TO], per: COUNT, counts: COUNTS, way: 'steps', keys: KEYS, join: { x: -.04, z: .03 } /* JOIN in rise.js */, mark: 'four', with: 1 },
+  { ...ONE, frames: [885, 980], counts: 4, way: 'held', keys: hold(4), tail: 4 / 30 },
+  { stretch: 'rise', beat: STEP / 30, frames: [FIRST, LAST], per: STEP, counts: FIVE, way: 'turns', keys: UP },
+  { stretch: 'herring', beat: SUNG, frames: [FROM, TO], per: COUNT, counts: COUNTS, way: 'steps', keys: KEYS, join: { x: -.04, z: .03 } /* JOIN in rise.js */, mark: 'four', with: 1 },
 ];
 // firm: she moves only while the key is down. late: counts after its number that a key may still come. let: counts before the end that it may be let go of. over: counts after it that it may still be down. lit: which number is lit, against the counts gone by
 const WAYS = { held: { firm: 1, late: .5, let: .5, over: .5, lit: -.5 }, turns: { late: .4, let: .4, swap: 1, lit: 0 }, steps: { late: .5, let: 1.5, over: .5, lit: .5 }, rest: { lit: 0 } };
@@ -59,7 +60,7 @@ function lay(parts) {
   parts.forEach((p, i) => {
     const K = p.keys || {}, W = p.W, put = (o, n) => asks.push({ at: p.at + n - 1, W, late: W.late, ...o });
     for (let n = 1; n <= p.counts; n++) {
-      const e = K[n]; if (!e) continue; if (e.do === 'press' || e.do === 'on' && n === 1) { let to = n + 1; while (K[to]?.do === 'on') to++; const before = asks.at(-1); put({ do: 'press', key: e.key, to: p.at + to - 1, early: W.swap ? W.late : !W.firm || before?.at > p.at + n - 1.01 ? .5 : 0, ...((W.firm || n === 1 && parts[i - 1]?.W.firm) && { late: 0, grace: .5 }) }, n); /* where she is still until a key is down she begins with it, and it is late after half a count */ if (W.firm) put({ do: 'free', key: e.key, late: 0, grace: W.over }, to); }
+      const e = K[n]; if (!e) continue; if (e.do === 'press' || e.do === 'on' && n === 1) { let to = n + 1; while (K[to]?.do === 'on') to++; const before = asks.at(-1); put({ do: 'press', key: e.key, to: p.at + to - 1, early: W.swap ? W.late : !W.firm || before?.at > p.at + n - 1.01 ? .5 : 0, ...((W.firm || n === 1 && parts[i - 1]?.W.firm) && { late: 0, grace: .5 }) }, n); /* where she is still until a key is down she begins with it, and it is late after half a count */ if (W.firm) { const on = to > p.counts && parts[i + 1]?.way === 'rest'; put({ do: 'free', key: e.key, late: on ? W.over : 0, grace: on ? 0 : W.over }, to); } /* with nothing to press after it, she needn't stop for a key that is a little late up */ }
       if (e.do === 'on' && e.tap) put({ do: 'tap', key: e.tap }, n); if (e.do === 'free') put({ do: 'free', key: e.key, late: W.over }, n); if (e.do === 'tap') { if (e.free) put({ do: 'free', key: e.free, late: W.over }, n); put({ do: 'tap', key: e.key }, n); } if (e.do === 'nothing') put({ do: 'off', late: .25 }, n);
     }
     for (let j = 0; j < p.counts; j += WIDE - 1) if (!j || p.counts > WIDE) groups.push([p.at + j, p.counts > WIDE ? Math.min(p.end, p.at + j + WIDE - 1) : p.end]);
@@ -71,7 +72,7 @@ function lay(parts) {
 
 export class Top extends Phrase {
   constructor(w, id, data, o) {
-    super(w, id, { ...data, counts: [1, COUNTS] }, o); this.data = data; Object.assign(this, lay(data.parts), { g: 0, k: 0, grip: null, off: 0, cue: null, order: [], slow: 0, waits: 0, frames: [] });
+    super(w, id, { ...data, counts: [1, COUNTS] }, o); this.data = data; Object.assign(this, lay(data.parts), { g: 0, k: 0, grip: null, cued: 0, silent: 0, order: [], slow: 0, waits: 0, frames: [], met: [] });
     const m = w.set.marks[this.parts.find(p => p.mark).mark]; let x = m.x, z = m.z, i = this.parts.findIndex(p => p.mark); /* from her mark back to where she has to begin, and on from it to whatever comes after */
     const own = (w, q) => { if (PASSAGE.mends.some(([a, b]) => this.f > a && this.f < b)) w.passage.calm(w.passage.frame(this.f, q, PASSAGE), HEAD); }; /* the frames in which the tracker lost her, mended as they are on the steps */
     const place = (x, z, ref) => ({ x, z, ref, turn: 0, scale: 1, own }), T = new Float32Array(w.m.n * 3), at = (P, f) => poseAt(w, f, P, T);
@@ -82,7 +83,6 @@ export class Top extends Phrase {
     aside(w, this.box); w.sound.cue('off'); this.memory = .45; /* she has learned all of it, and it is not yet one thing */
   }
   get part() { return this.parts.find(p => this.g < p.end - 1e-6) || this.parts.at(-1); }
-  get aim() { return this.clock - this.off; } /* the count the music is on */
   frame(g = this.g) { const p = this.parts.find(p => g < p.end - 1e-6) || this.parts.at(-1); return clamp(p.frames[0] + (g - p.at) * p.per, ...p.frames); }
 
   // ---- the hands ----
@@ -93,7 +93,7 @@ export class Top extends Phrase {
     const A = this.asks.slice(this.k).find(a => a.do !== 'free'); if (this.running && A?.do === 'tap' && A.key === k && this.g >= A.at - .5) A.hit = 1;
   }
   down1(k, swap) { return TUNE.pressMode ? !!this.virtual?.[k] : !!HELD[k] && (!swap || this.order.filter(q => HELD[q]).at(-1) === k); } /* swap: of the arrows that are down, the last one pressed */
-  set() { const p = this.parts[0]; this.state = 'run'; this.clock = -.08; this.off = 0; this.cue = p.cue; this.w.sound.cue(p.cue, { from: 0, now: true }); this.w.sound.eleven('7+4'); this.w.sound.make('breath', { level: .4 }); }
+  set() { this.state = 'run'; this.clock = -.08; this.w.sound.eleven(null); this.w.sound.make('breath', { level: .4 }); }
   // what is asked now, and how far she may go: the count she has to stop at until it is done, and what is wrong if she is there
   asked() { // { stop: the count, what is wrong, key, grace: how long nothing is said of it, creep: she sinks a little further into the shape }
     const W = this.part.W, creep = !W.firm;
@@ -110,31 +110,54 @@ export class Top extends Phrase {
     }
   }
 
-  // ---- the count ----
-  tick(dt) { // it goes by the page and is drawn on to the music, so it never jumps
-    const p = this.part; this.clock += dt / p.beat; const s = this.w.sound, c = this.cue === p.cue && s.playing(p.cue) ? s.counts() : null; if (c == null || c < 0) return; const d = c * 2 / p.pulses - this.clock, off = d - Math.round(d); this.clock += clamp(off, -dt * .35, dt * .35);
+  // ---- the music ----
+  // where it is: { G: its count, on the line of counts that the run is, still: in the breath at the end of a stretch, held: it is holding, start: when the hold begins or began, end: when it goes on, next: when its next count is, each: milliseconds to a count }. Null when there is no telling
+  read() {
+    if (this.silent) { const P = this.page, each = this.part.beat * 1000; return { G: this.clock, held: P.held, start: P.start, end: P.end, next: P.t + (Math.floor(this.clock + 1e-6) + 1 - this.clock) * each, each }; }
+    const s = this.w.sound, c = s.playing(MUSIC) && s.score?.context?.state === 'running' ? s.score.clock() : null; if (!c?.stretch) return null;
+    const own = this.parts.filter(p => p.stretch === c.stretch), at = own[0].at, last = own.at(-1), stretched = c.count === c.of && last.tail ? 1 + last.tail / c.countSeconds : 1, f = Math.min(1, c.countPhase * stretched);
+    return { G: at + c.count - 1 + (c.started ? f : 0), begun: c.started, still: stretched > 1 && f === 1, held: c.waiting, start: c.waitHeardAt, end: c.resumeHeardAt, next: c.nextCountHeardAt, each: c.countSeconds * 1000 };
   }
-  music() { // the next part's music is asked for just before its first count, and begins on it
-    const p = this.part, q = this.parts[this.parts.indexOf(p) + 1]; if (!q || q.cue === this.cue || this.hang || p.end - this.g > .4) return; this.cue = q.cue; this.w.sound.cue(q.cue, { from: 0, now: true }); this.w.sound.eleven(null);
+  get moment() { return this.silent ? this.page.t : performance.now(); }
+  begin() { const s = this.w.sound; this.cued = 1; this.lost = 0; if (s.score?.context?.state === 'running') s.cue(MUSIC, { from: 0, now: true, memory: 'follow' }); else this.mute(); } /* on the first press */
+  mute() { this.silent = 1; this.page = { t: 0, held: false, start: null, end: null, B: null }; this.w.sound.cue('off'); } /* no sound is let in, or it has gone: the page keeps the count, and holds it in the same way */
+  tick(dt) {
+    const p = this.part, first = this.parts[1].at; if (!this.cued) { const c = Math.floor(this.clock); this.clock = Math.min(first, this.clock + dt / p.beat); if (Math.floor(this.clock) > c && this.clock < first) this.w.sound.make('knuckle', { level: .25 }); return; }
+    if (this.silent) { const P = this.page; P.t += dt * 1000; if (P.end != null && P.t >= P.end) { P.held = false; P.start = P.end = P.B = null; } if (!P.held) { this.clock += dt / p.beat; if (P.B != null && this.clock >= P.B) { this.clock = P.B; P.held = true; } } return; }
+    const m = this.read(); if (!m) { if ((this.lost += dt) > 1.5) this.mute(); return; } this.lost = 0; if (!m.begun || m.held) { this.clock = m.G; return; }
+    const c = this.clock + dt / p.beat, d = m.G - c, q = dt * (.6 + 2 * Math.abs(d)); this.clock = Math.abs(d) > 1 ? m.G : c + clamp(d, -q, q); if (m.still) this.clock = Math.min(this.clock, m.G); /* the sound's own clock moves in small jumps, and the page may stop for a moment. She doesn't jump: she is on it again within the count */
   }
-  resume() { // back on the music by one of its next counts, wherever in the move she was left
-    let m = Math.ceil(this.g + .25), T = Math.ceil(this.clock + .35); const p = this.part, q = this.parts[this.parts.indexOf(p) + 1]; if (q && q.beat !== p.beat && this.g < p.end - 1e-3) m = Math.min(m, p.end); if ((m - this.g) / (T - this.clock) > 1.6) T++; this.hang = null; this.go = { from: this.g, t: this.clock, m, T };
+  hold() { // the music is to stop at the end of its count, and with it at the end of the next one if this one is nearly over. B: the count it will go on with
+    const m = this.read(); if (!m) return; let B = m.held ? m.G : Math.floor(m.G + 1e-6) + 1, at = m.held ? m.end : m.next; let start;
+    if (this.silent) { const P = this.page; P.B = B; P.start = at; P.end = null; if (P.held) { P.B = B + 1; P.start = at + m.each; P.held = false; B++; } start = P.start; } else start = this.w.sound.score.wait(); if (start == null) return;
+    if (!this.silent) for (let t = at ?? start; B < this.end; B++) { const each = this.parts.find(p => B < p.end).beat * 1000; if (start - t < each / 2) break; t += each; }
+    this.waiting = { B, k: 0 };
   }
-  run(dt) {
-    const p = this.part, S = this.asked(), was = this.g, H = this.hang; for (const k in HELD) if (HELD[k]) this.idle = 0;
-    if (H) { // she stands in the shape she is in, and the music goes on
-      H.t += dt; if (!S || S.stop > this.g + 1e-6) this.resume(); else { if (S.what !== H.what) Object.assign(H, S, { said: 0 }); if (H.creep) { this.slow *= Math.exp(-5 * dt); this.g += this.slow * dt / p.beat; } if (!H.said && this.aim - this.g >= H.grace) { H.said = 1; this.waits++; } }
+  back(dt) { // she is dancing again. The music goes on at the first of its counts that she can be there for without hurrying: how far she has got by now
+    const W = this.waiting, m = this.read(); if (!m) return this.g; if (m.held) W.B = m.G; if (W.told && !m.held && m.start == null) { this.waiting = null; return this.clock; }
+    const now = this.moment; let to = m.end; if (to == null) {
+      const late = 90 + (this.silent ? 0 : this.w.sound.score.latency() * 1000), at = k => m.start + k * m.each; if (!W.k || at(W.k) < now + late) { W.k = Math.max(1, Math.ceil((now + late - m.start) / m.each)); while ((W.B - this.g) / ((at(W.k) - now) / m.each) > 1.5) W.k++; }
+      to = at(W.k); if (now >= at(W.k - 1) + 20) { W.told = 1; if (this.silent) this.page.end = to; else to = this.w.sound.score.go() ?? to; }
+    }
+    return this.g + Math.max(0, W.B - this.g) * clamp(dt * 1000 / Math.max(1, to - now + dt * 1000));
+  }
+  run(dt, was) { // was: the music's count a moment ago
+    const p = this.part, S = this.asked(), g0 = this.g, H = this.hang; for (const k in HELD) if (HELD[k]) this.idle = 0;
+    if (!this.cued && this.clock >= this.parts[1].at - .1 && this.down1(this.asks[0].key)) this.begin();
+    if (H) { // she stands in the shape she is in
+      H.t += dt; if (!S || S.stop > this.g + 1e-6) { this.hang = null; if (!this.waiting) { let m = Math.ceil(this.g + .25); while (m <= this.clock || (m - this.g) / (m - this.clock) > 1.6) m++; this.go = m; } }
+      else { if (S.what !== H.what) Object.assign(H, S, { said: 0 }); if (H.creep) { this.slow *= Math.exp(-5 * dt); this.g += this.slow * dt / p.beat; } if (!H.said && (!this.cued ? H.t > .4 : this.waiting || this.clock - this.g >= H.grace)) { H.said = 1; this.waits++; if (this.cued && !this.waiting) this.hold(); } }
       if (this.hang) return;
     }
-    let to = this.aim; if (this.go) { const G = this.go; to = lerp(G.from, G.m, clamp((this.clock - G.t) / (G.T - G.t))); if (this.clock >= G.T) { this.off = G.T - G.m; this.go = null; } } to = Math.max(was, to);
-    const stop = S ? Math.max(S.stop, was) : 1e9; if (S && to > stop - 1e-9) { this.g = stop; this.hang = { ...S, t: 0, said: 0 }; this.go = null; this.slow = .6; } else this.g = to;
-    const q = this.part; if (q !== p && q.beat !== p.beat) { /* another count to go by */ const over = Math.max(0, this.g - q.at) * p.beat / q.beat, c = this.w.sound.playing(q.cue) ? this.w.sound.counts() : null; this.g = q.at + over; this.clock = c == null || c < 0 ? over : c * 2 / q.pulses; const d = this.clock - over; this.off = Math.round(d) - q.at; if (this.hang) this.go = null; else if (Math.abs(d - Math.round(d)) > .1) this.resume(); else { this.clock = over + Math.round(d); this.go = null; } }
+    let to = this.clock; if (this.waiting) to = this.back(dt); else if (this.go) { const m = this.go; to = was < m ? this.g + (m - this.g) * clamp((this.clock - was) / (m - was)) : this.clock; if (this.clock >= m) { this.go = null; to = this.clock; } } to = Math.max(g0, to);
+    const stop = S ? Math.max(S.stop, g0) : 1e9; if (S && to > stop - 1e-9) { this.g = stop; this.hang = { ...S, t: 0, said: 0 }; this.go = null; this.slow = .6; if (this.waiting?.told) this.waiting = null; } else this.g = to;
+    const q = this.part; if (q !== p && q.stretch) this.due = q; if (this.waited && !this.waiting) this.due ||= q; this.waited = !!this.waiting; if (this.due && !this.hang && !this.waiting && !this.go) { const m = this.read(); if (m) this.met.push([this.due.frames[0], this.g - this.due.at + 1, this.g - m.G]); this.due = null; } /* for the check: how far she is from the music where a part begins, and after a wait */
     if (this.g >= this.end - .05 && this.k >= this.asks.length) this.finish(null);
   }
   update(dt) {
     const w = this.w; if (this.over) { this.show(); return; } this.idle += dt;
     if (this.state !== 'run') { const s = this.state; if (s === 'place') { const b = w.b, dx = this.place.x - b.x, dz = this.place.z - b.z, dir = w.keys.left || w.keys.right; this.near = Math.abs(dx) < .45; if (this.near && !dir) { b.face = w.passage.heading(w.m.at(this.place.ref / w.m.fps)); const k = Math.min(1, dt * 6); b.x += dx * k; b.z += dz * k; if (Math.hypot(dx, dz) < .05) this.state = 'ready'; } } }
-    else { this.tick(dt); this.run(dt); this.memory += ((this.hang?.said ? .8 : .45 * (1 - this.g / this.end)) - this.memory) * (1 - Math.exp(-3 * dt)); this.w.sound.memory(this.memory); if (!this.over) this.music(); }
+    else { const was = this.clock; this.tick(dt); this.run(dt, was); this.memory += ((this.hang?.said ? .6 : .45 * (1 - this.g / this.end)) - this.memory) * (1 - Math.exp(-3 * dt)); this.w.sound.memory(this.memory); }
     this.others(); this.show();
   }
   others() { // everybody watches her, until it is Herring. They walk to their places while she gets up
@@ -143,7 +166,7 @@ export class Top extends Phrase {
     if (this.called && !this.canon_ && c > -2.4 && (c > .4 || !walking(w))) { this.canon_ = w.canon = { c, whole: 1, numbers: () => [] }; } if (this.canon_ && w.canon === this.canon_) w.canon.c = c;
   }
   show() { const b = this.w.b; if (this.state === 'place') return; const p = this.part; this.f = this.frame(); const moving = this.running && !this.over && !this.hang; if (this.running) this.frames.push(this.f); b.clip = { f: this.f, place: p.place, own: this, loud: moving ? .4 : 0 }; }
-  finish(v) { if (this.over) return; const w = this.w; this.g = this.end; this.over = 'done'; w.keys.left = w.keys.right = false; after(w); w.after_(.7, () => { this.done = w.t; this.o.finish(v); }); }
+  finish(v) { if (this.over) return; const w = this.w; this.g = this.end; this.over = 'done'; w.keys.left = w.keys.right = false; after(w); w.after_(1.6, () => { this.done = w.t; this.o.finish(v); }); } /* the last chord is heard before anybody speaks */
   mark() { if (this.over) return; const w = this.w; this.over = 'done'; w.cut(() => { const m = w.set.marks.four; w.b.clip = null; w.b.clipCut = true; w.b.release(); w.b.place(m.x, m.z, .4); w.b.face = .4; w.canon = null; after(w, 1); this.o.finish(null); }, .6); } /* fifty seconds of it with nothing to press would be watching: the picture is held, and it has been done */
   kept() { return { over: !!this.over }; } // for a saved game: a run broken off begins again from the top
   take({ over }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => { after(this.w); this.o.finish(null); }); }
@@ -167,7 +190,7 @@ export class Top extends Phrase {
     if (H?.said) { if (H.what === 'early') return `Too soon. ${Hold} ${NAME[H.key]} again.`; if (H.what === 'long') return press ? `Press ${NAME[H.key]} again to let go.` : 'Let go.'; if (H.what === 'bow') return 'Take your hands off the keys.'; return `${A?.do === 'tap' ? 'Press' : Hold} ${NAME[H.key]}.`; }
     const P = this.asks.slice(this.k).find(a => a.do === 'press'), other = P && G && P.key !== G.key;
     if (G) { const left = G.to - g; if (G.W.firm) return left < .5 ? press ? 'Press now.' : P && P.at === G.to && !other ? 'Let go, and hold again.' : other && P.at === G.to ? `Now ${hold} ${NAME[P.key]}.` : 'Let go.' : left < 1.6 && other && P.at === G.to ? `Then ${NAME[P.key]}.` : press ? '' : 'Keep holding space.'; if (G.W.swap) return left < .5 && other ? `Now ${hold} ${NAME[P.key]}.` : press ? '' : `Keep holding ${NAME[G.key]}.`; if (A?.do === 'tap' && A.at - g < .75) return `Press ${NAME[A.key]}.`; if (left < .5) return press ? `Press ${NAME[G.key]} again to let go.` : 'Let go.'; return press ? '' : `Keep holding ${NAME[G.key]}.`; }
-    if (!N) return ''; const wait = N.at - g; if (N.do === 'off') return wait < .5 && this.any() ? 'Let go.' : ''; if (N.do === 'press' && N.W.firm) return wait > 2.05 ? 'Nothing to press.' : wait > .3 ? 'Two for nothing.' : `Now. ${Hold}.`; return wait > .75 ? '' : `${N.do === 'press' ? Hold : 'Press'} ${NAME[N.key]}.`;
+    if (!N) return ''; const wait = N.at - g; if (N.do === 'off') return wait < .5 && this.any() ? 'Let go.' : ''; if (N.do === 'press' && N.W.firm) return wait > .3 ? this.k ? 'Nothing to press.' : 'Two for nothing.' : `Now. ${Hold}.`; return wait > .75 ? '' : `${N.do === 'press' ? Hold : 'Press'} ${NAME[N.key]}.`;
   }
 }
 
