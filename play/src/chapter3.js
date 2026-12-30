@@ -24,6 +24,7 @@ import { Rope } from './chapter3-rope.js';
 import { Post } from './chapter3-post.js';
 import { Top3 } from './chapter3-top.js';
 import { begin3, watch3On, watch3View, endWatch3 } from './chapter3-watched.js';
+import { joinWalks, fromWalks, before3walks } from './chapter3-walks.js'; /* the dock road and the long quay: they put themselves into SETS3 */
 
 // ---- which chapter ----
 const Q = new URLSearchParams(location.search);
@@ -49,6 +50,7 @@ export const FROM3 = {
   }],
 };
 
+Object.assign(FROM3, fromWalks(alone3, () => the3));
 const test = Q.get('test'), asked = Q.get('chapter'), ch = Q.get('ch');
 export const THREE = !test && !!window.MARKING_STORY_3 && (asked === '3' || Q.get('from') in FROM3 || (!asked && !Q.get('from') && (ch === '3' || (!ch && shelf.get(OPENED) === '3'))));
 
@@ -66,7 +68,7 @@ export function closing3(tale, sheet, again) {
   if (!THREE) return false;
   if (the3) the3.said = null;
   const { c, el } = sheet('close', '3. Mooring, her half');
-  c.style.marginRight = '19%'; /* between the two of them: Berit stands at the edge that it is laid along in the other chapters */
+  if (the3?.set.id !== 'long-quay') c.style.marginRight = '19%'; /* on the way home she is alone, and it is laid at the edge. Under the crane it was between the two of them: Berit stands at the edge that it is laid along in the other chapters */
   const way = tale.get('mooring_noor'), env = tale.get('envelope');
   el('p', '', {
     restore: 'Noor will dance it with Piet, let go of his wrist in front of everybody, and get up twice by herself.',
@@ -108,6 +110,7 @@ export function onward3(tale) {
 // ---- opening gate: walk in under the crane before Noor speaks ----
 export function before3(l, w, took) {
   if (!THREE) return null;
+  { const G = before3walks(l, w); if (G) return G; } /* a line said halfway along a walk */
   const s = l.tags.scene, now = w.set.id;
   if (s === 'crane-quay' && l.tags.until && (now !== s || (took?.gated && w.b.x >= SETS3['crane-quay'].at.gate))) {
     if (now !== s) w.go(s);
@@ -480,4 +483,5 @@ if (THREE) {
       the3.remark(id, 'early');
     }
   }, true);
+  joinWalks(W);
 }
