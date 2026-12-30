@@ -73,7 +73,7 @@ export function endWatch(w) { const S = w.watch; if (!S || S.gone) return; S.gon
 export const watchView = w => { const S = w.watch; if (S?.D.follow && !S.gone && S.cast) { const b = body(w, S.cast[0]), near = Math.abs(w.b.x - b.x) < 3.4; /* she is kept in the picture while she watches from close by, and is not cut in half by its edge */ return w.hold_(near ? [[b, 1.1, 1.1], [w.b, .5, .5]] : [[b, 1.1, 1.1]], .46); } const L = S && !S.gone ? S.cast?.map(o => body(w, o)).filter(Boolean) : null; if (L?.length > 1) return w.hold_(L.map(b => [b, .9, .9]), .46); /* so many go further than a picture is wide: it goes with them, or the last two are half out of it at the right */ return S && !S.gone && S.ends?.length ? w.hold_(S.ends, .46) : null; };
 export function watchAt(w, front, g) {
   const S = w.watch; if (!S?.cast) return; S.cast.forEach((o, i) => { if (!o.at || !(o.a > .01)) return; const V = w.at(o.at.z);
-    if (o.ghost) front.push([o.at.z, () => { const who = { chair: 0, lie: 0 }; if (o.a > .5) w.stand(g, V, who, o.at); w.pastel.draw(g, 'seven-' + o.ghost, o.pose, o.at, V, REMEMBERED[o.ghost] || YOUNG_AMBROSE, o.a, { t: w.t + i * .0067, res: w.res(), tall: 2.62 }); }]);
+    if (o.ghost) front.push([o.at.z, () => { const who = { chair: 0, lie: 0 }; if (o.a > .5) w.stand(g, V, who, o.at, o.pose); w.pastel.draw(g, 'seven-' + o.ghost, o.pose, o.at, V, REMEMBERED[o.ghost] || YOUNG_AMBROSE, o.a, { t: w.t + i * .0067, res: w.res(), tall: 2.62 }); }]);
     else if (o.lamp != null) front.push([o.at.z - 3, () => lampAt(w, g, V, o)]); });
 }
 function lampAt(w, g, V, o) { // a lamp hung over nobody, its light on the boards, going where a dancer would

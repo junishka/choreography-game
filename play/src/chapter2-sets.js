@@ -20,6 +20,7 @@ export const fit = S => { const A = S?.wide && ART[S.id + '-ground']; if (A?.rea
 // glass: the mirror's four panels are one rectangle. Whoever is in the room is drawn a second time in it (chapter2.js)
 export const studio = make('vold-studio', { k: 250, f: 853, rows: [930, 968], ends: [285, 1575], ref: 950 }, ({ X, Y, Z, spot, walk }) => ({
   floorOf: 'boards', start: { x: X(470), z: walk, heading: 0 }, way: [X(1000), 1.4, 0], glass: [X(653), X(1347), Y(853), Y(393)],
+  air: { lamps: [612, 1000, 1387].map(q => ({ x: X(q), y: 2.7, z: 1, far: 3, hue: '#fffaf0' })), dim: .8, rest: '#cfd0d6', dark: '#46362a', side: .24 },
   at: { casimir: { x: X(1080), z: Z(935), face: Math.PI - .5 }, door: { x: X(500), z: Z(900) }, phone: { x: X(1650), y: Y(905), z: .1 }, hook: { x: X(627), y: Y(575) } },
   zones: [['window', X(330), .25], ['mirror', X(1000), .9], ['roller', X(1290), .2], ['telephone', X(1550), .2]],
   spots: { window: spot(330, [265, 500], { face: -2.6 }), 'studio-door': spot(520, [520, 640]), mirror: spot(800, [900, 560]), roller: spot(1290, [1285, 850]), 'store-door': spot(1465, [1445, 640], { face: -1.4 }) } }));
@@ -27,6 +28,7 @@ export const studio = make('vold-studio', { k: 250, f: 853, rows: [930, 968], en
 // The same glass from behind, with its sill above the floor. pane: what is seen through it; there: where he stands in it, in the picture, and his size beside somebody's in this room (the floor in the window is at rows 660 to 718)
 export const storeRoom = make('vold-store', { k: 250, f: 853, rows: [935, 968], ends: [330, 1665], ref: 955 }, ({ X, Y, spot, walk }) => ({
   at: {}, floorOf: 'boards', start: { x: X(1610), z: walk, heading: Math.PI }, way: [X(545), .8, 0], look: { ink: '#2d2826', light: '#d9cdb6', much: .7 }, pane: [X(537), X(1127), Y(717), Y(462)], there: { x: X(965), y: Y(706), k: .45 },
+  air: { lamps: [{ x: X(832), y: 1.4, z: -.4, far: 2, hue: '#fff6df' }], dim: .64, rest: '#d2bfa2', dark: '#2a1d14', side: .36 }, /* all the light there is comes through the glass */
   zones: [['costumes', X(350), .3], ['glass', X(900), .5]],
   spots: { 'thirteen-shirts': spot(545, [545, 700]), glass: spot(1225, [840, 590], { face: Math.PI + .5 }) /* where she watches from, a step to the side of what is seen in it */, 'shoal-poster': spot(1262, [1262, 580]), letter: spot(1500, [1516, 630]), awards: spot(1640, [1780, 880], { face: .3 }), 'store-door': spot(1660, [1695, 640], { face: -.7 }) } }));
 
@@ -36,6 +38,9 @@ export const square = make('tram-terminus', { k: 126, f: 750, rows: [822, 1000],
   const size = z => (750 + z * 126 * .28 - HORIZON) / (905 - HORIZON), at = (q, r) => X(1000) + (q - 1000) / 126 / size(Z(r)); /* the place on the floor that is seen at a pixel */
   return { size, at_: at, floorOf: 'stone', start: { x: X(560), z: Z(960), heading: 0 }, way: [X(1700), 1.4, 1], look: { ink: '#23262b', light: '#c9ccd4', much: .6 }, shade: .5, rail: 875, lanes: [892, 908, 925, 942, 960, 978, 997].map(Z),
     edge_: z => 860 / 126 / size(z), middle: X(1000), at: { casimir: { x: X(700), z: Z(890), face: 0 }, bench: { x: at(322, 830), z: Z(830), y: .47 }, sits: { x: at(388, 830), z: Z(830), y: .47 }, post: [1700, 846] }, over: X(1440), home: X(760), tram: { left: 740, right: 1470 }, dance: { x: X(720), z: Z(935) },
+    air: { lamps: [...[162, 800, 1442].map(q => ({ x: at(q, 752), y: 3.9, z: 0, far: 4.2, hue: '#ffecca' })), { x: at(357, 830), y: 2, z: Z(822), far: 1.9, hue: '#fff0d0' }, /* the shelter's */
+      ...['left', 'right'].map(n => w => { const t = w.trams?.[n], L = n === 'left', x = X((L ? 740 : 1470) + (t?.x || 0)) + (L ? -4 : 4); return t && Math.abs(t.x) < 1400 ? { x, y: 1.6, z: Z(875), far: 1.8, hue: '#fff3da', k: .8 } : null; })], /* and a tram's windows, where there is one */
+      dim: .64, rest: '#b2bed8', dark: '#10141c', side: .42, wet: .8 },
     zones: [['window', X(1170), 1.2]],
     spots: { 'square-edge': spot(1500, [1700, 700], { face: 0 }), square: spot(900, [1000, 900], { face: .5 }) } }; });
 

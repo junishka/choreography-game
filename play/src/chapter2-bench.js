@@ -55,6 +55,4 @@ export function joinBench(W) {
 
   // ---- the picture: both of them in it from when he sets off until she sits, wider as he goes and nearer as she comes ----
   over('near', function (was) { const C = body(this, 'him'); return here(this) && this.shown?.bench === 1 && C ? this.hold_([[this.b, .8, .8], [C, .8, .8]], lerp(.56, .44, Math.max(smooth(1.5, 4, Math.abs(this.b.x - C.x)), smooth(3, 3.6, this.b.z)))) : was(); }); /* never so near that her feet are cut off by the picture's edge, nearest to us as she is after the dance */
-  over('stand', function (was, g, V, b, at) { const c = b.chair, S = this.set, s = S.shade; if (!here(this) || !(c > 0 && c < 1)) return was(g, V, b, at); S.shade = s * (1 - c); was(g, V, { chair: 0, lie: 0 }, at); S.shade = s; }); /* what is under somebody goes as they sit, and is not gone at once */
-  over('drawPerson', function (was, g, V, P) { const b = P.b; if (here(this) && b.chair > 0 && b.chair < 1) this.stand(g, V, b, { x: b.x, y: b.gy, z: b.z }); was(g, V, P); });
 }

@@ -55,6 +55,8 @@ export const craneQuay = make('crane-quay', { k: 137, f: 712, horizon: 530, see:
   river: [[[632, 312], [1372, 312], [1370, 682], [632, 682]], [[1445, 420], [1573, 420], [1589, 682], [1439, 682]]], /* where the water is seen between the legs */
   farWindow: [745, 518], /* on the far bank; its light on the water runs down to row 668 */
   lampAt: [1000, 271],
+  air: { lamps: [{ x: X(1000), y: 4.1, z: walk, far: 3.4, hue: '#ffeecc', k: 1.3 }], dim: .46, rest: '#93a0bd', dark: '#0d1017', side: .44, wet: x => .7 * (1 - smooth(X(330), X(450), x) + smooth(X(1550), X(1670), x)) }, /* under the crane it is dry */
+  airOut: { lamps: [], dim: .92, rest: '#ccd5ea', dark: '#0a0d13', side: .3, wet: x => .5 * (1 - smooth(X(330), X(450), x) + smooth(X(1550), X(1670), x)) },
   lit: { ink: '#1d222a', light: '#e8dec6', much: .55 }, unlit: { ink: '#10141c', light: '#76809a', much: .85 },
   rope: { lo: X(500), hi: X(1545), noor: X(510), berit: X(1090), z: walk }, /* all of the running is done between the front legs */
   at: {
@@ -103,6 +105,7 @@ export const craneCab = make('crane-cab', { k: 283, f: 790, horizon: 442, see: [
   start: { x: X(1500), z: walk, heading: Math.PI },
   way: [X(1078), 1.2, walk],
   look: { ink: '#21262e', light: '#dfd5c0', much: .55 },
+  air: { lamps: [{ x: X(1305), y: 1.6, z: .4, far: 1.2, hue: '#ffeac2' }, { x: X(640), y: 1.2, z: -.6, far: 1.2, hue: '#a8bbdc', k: .4 }], dim: .64, rest: '#aab4c6', dark: '#171a20', side: .4 }, /* the lamp on its arm, and the night in the window */
   shade: .34,
   // the six panes, and where the box hangs under them when it is still
   panes: [[[446, 799], [588, 799], [540, 848], [386, 848]], [[602, 799], [750, 799], [722, 849], [560, 849]], [[764, 799], [902, 800], [893, 849], [738, 849]], [[374, 858], [532, 859], [470, 931], [286, 931]], [[550, 859], [716, 859], [674, 931], [486, 931]], [[735, 859], [889, 859], [872, 931], [694, 931]]],

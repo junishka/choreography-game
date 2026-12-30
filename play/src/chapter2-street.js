@@ -13,6 +13,7 @@ import { street, lie, pixels, before, rainAt } from './walks.js';
 
 export const voldStreet = street('vold-street', { k: 100, f: 710, horizon: 300, ref: 735, ends: [60, 1715], scale: .13 }, ({ X, Z, spot, walk }) => ({
   start: { x: X(1650), z: walk, heading: Math.PI }, way: [X(883), 1.2, .2], shade: .42, look: { ink: '#231f20', light: '#e0c9a2', much: .6 }, rail: 838, lamp: Z(745),
+  air: { lamps: [{ x: X(1346), y: 3.4, z: Z(745), far: 2.6, hue: '#ffebc6', k: 1.2 }, { x: X(883), y: 2.4, z: 0, far: 1.2, hue: '#ffecc8', k: .35 }, { x: X(883), y: 5, z: 0, far: 2.8, hue: '#fff0d2', k: .5 }], dim: .54, rest: '#a4adc4', dark: '#14131a', side: .42, wet: .6 }, /* the street lamp, over the door, and his three windows */
   zones: [['street-door', X(883), .7]],
   spots: { bicycle: spot(1575, [1585, 640]), 'lit-window': spot(1160, [900, 220], { face: -2 }), 'brass-plate': spot(1012, [1003, 547]), 'street-door': spot(883, [883, 580]), bin: spot(410, [398, 640]) } }));
 SETS['vold-street'] = rooms['vold-street'] = voldStreet;
