@@ -115,7 +115,7 @@ export class Phrase5 {
     const w = this.w, b = w.b; this.idle += dt; if (this.bad && (this.bad.t -= dt) <= 0) this.bad = null; this.grace = this.pace > .45 ? HALF : HALF; if (this.over) { this.show(dt); return; }
     const here = this.here(dt);
     if (this.state === 'place') {
-      const S = this.stand, dx = S.x - b.x, dir = w.keys.left || w.keys.right; this.near = Math.abs(dx) < .55; if (!this.near || dir) this.last_ = null;
+      const S = this.stand, dx = S.x - b.x, dir = w.keys.left || w.keys.right; this.near = Math.abs(dx) < .55; if (!this.auto && (!this.near || dir)) this.last_ = null;
       else if (step5(w, b, this.last_ ||= { ...S, v: 1.1 }, dt) && at5(b, S)) this.state = 'ready'; /* the last half metre on her own feet, and round to the way it begins */
       if (this.auto && !this.near) { if (step5(w, b, this.last_ ||= { ...S, v: 1.4 }, dt) && at5(b, S)) this.state = 'ready'; }
     }
@@ -167,7 +167,7 @@ export class Phrase5 {
   kept() { return { over: !!this.over || !!this.auto, value: this.auto ? this.o.most ?? .7 : this.value ?? null }; }
   take({ over, value }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(value); }); }
   view() {
-    const w = this.w; if (this.heart) return w.hold_([[w.b, 1.05, 1.05]], .5); if (this.six) return w.hold_([[{ x: this.place.x - 3.6, z: w.set.z[1] }, .2, 0], [{ x: this.place.x + 2, z: w.set.z[1] }, 0, .5]], .46);
+    const w = this.w; if (this.heart) return w.hold_([[w.b, 1.05, 1.05]], .5); if (this.six) return w.hold_([[w.b, 1.9, 1.9]], .43);
     const L = [[w.b, 1.2, 1.2]]; if (this.by) L.push([this.by.P.b, .9, .9]); return w.hold_(L, this.p > 40.5 ? .4 : .46); /* the tracking is weakest in the last four pulses, and we don't look at them closely */
   }
 
