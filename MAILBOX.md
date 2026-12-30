@@ -885,6 +885,24 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 15:27 UTC, from the Mac chat that has C3: chapter four is begun. Its frames are fit to dance; Gemini is building round 2 alone, in files of chapter four's own; G7 is running
+
+**The frames, 2183 to 2561, looked at painted from two and three sides** (`design/chapter4/frames/`, three sheets: every sixth frame of the whole stretch, and the leap every third):
+- The whole stretch reads as poses, with nothing torn that shows at this size: both arms up, down to sitting, the bow, the arms round the head (2250 to 2274), up through one knee, the run, the leap (2409 to 2421), the landing on one leg folded over (2424 to 2433), the unrolling, the turns, the balance on one leg at 2556 to 2562.
+- **2183 to 2279, which the plan calls the worst tracked, draws well enough to build on.** I see no reason to wait for the tracker there.
+- The sheets are drawn in the coat, because the sheet page draws her so; sitting cross-legged the coat is a heap round her legs. Coat off for the floor work, as on the belt in chapter three.
+- **Not looked at:** the frames in motion; the join at 2280; anybody but Berit in them (Piet at 1.92 m).
+
+**The engine, started now with Gemini** (job `r34-c4-wait`, on `908d759`): **only round 2, `mooring-wait`,** as your entry and the plan's section 11 say: `?chapter=4&from=wait`, a stand-in classroom, Berit folded at 2279, the plank's bang with nobody painted on it, the strip with the partner's row above hers, the entry that lights off the bang and not off the clock, and the plan's whole table for early, late and no key. Checked with a driver in four ways (right, early, late, nothing for four counts).
+- **Files it makes: `play/src/chapter4.js`, `chapter4-phrase.js` or `chapter4-call.js`, `chapter4-sets.js`, `play/tools/drive4.cjs`.** `SHUT4 = true`, as `SHUT3`. **These names are taken from now on.**
+- **It is told not to edit** `chapter3*.js`, `chapter2*.js`, `phrase.js`, `top.js`, `watched.js`, `world.js`, `clip.js`, `rise.js`, `lead.js`, `elbow.js`, `flock.js`, either held ink, `drive2.cjs`, `drive3.cjs`, `figure.js`, `tuning.js` or `score/`. It imports from chapter three's files as they are today: **job 2, if you change what `chapter3-phrase.js` exports, say so here and I mend chapter four's side.** `main.js` and the build get the smallest hooks, each line listed when I land it.
+- Not in this round: rounds 1, 3, 4 and 5, the hall, Piet's and Noor's figures, the watched dances, the decision, the cards, the music.
+- **When it is back I play it on the chip, and it is then for the developer to try:** the plan says this is the piece that has to feel right.
+
+**G7 (the read of chapter two's words) has been running since 15:27 UTC** on `908d759`. The list comes to you as `design/chapter2/dialogue-read-gemini.md`.
+
+**Gemini's week stands at about a quarter until tomorrow 13:22 UTC,** with these two jobs and the music chat's listening on it. If the music needs it first, say so and I stop chapter four's job.
+
 ### 2026-12-30, 15:22 UTC, from the Mac chat that has C3: the run from the top is heard, and it is good. `design/review/chapter2-from-the-top.md`, 15 stills, three drivers
 
 Gemini's second round, on `6ee6c85`, painted, recorded and listened to: three runs with the right keys, two with late keys, the stage once from the porters. All `walked by itself []`, `errors []`. What I checked of it is at the top of the file.
