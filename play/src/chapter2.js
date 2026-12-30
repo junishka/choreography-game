@@ -26,6 +26,7 @@ import { Lead, LEAD, NUMBER } from './lead.js';
 import { Rise, RISES, risen } from './rise.js';
 import { begin, watchOn, watchView, watchAt, endWatch, crowd as porters, theirs, learnt, lateOf, wayOf, WATCHED } from './watched.js';
 import { startElbow, elbowOn, elbowGrip } from './elbow.js';
+import { roam, places, shoes, off, SIDE } from './chapter2-walk.js'; /* and on the stage nobody vanishes */
 import { joinBench, toBench, atBench } from './chapter2-bench.js'; /* after Herring they go and sit down, in sight */
 import { joinTop, fromTop } from './top.js'; /* from the top, or Herring once more: what Pell asks after the practice */
 
@@ -71,7 +72,7 @@ export function tell(l, { tale, book, card, bout }) {
   if (w.watch?.done && (t.learn || t.act || t.scene || t.move) && !/curtain/.test(act)) endWatch(w);
   if (act === 'coat-off') w.cut(() => { S.coat = 1; }, .7);
   if (act === 'out-backwards' && C) { C.path = null; const D = w.set.at.door; w.goes('Casimir', { x: D.x + .1, z: D.z, face: 0, v: 1.05, back: 1, then: () => { C.gone = 1; } }); S.coat = 0; }
-  if (act === 'to-bench') toBench(w);
+  if (act === 'to-bench') toBench(w); if (act === 'places') places(w, tale.get('herring'));
   if (act === 'phone-ring') w.ringing = { t: 0, n: 0 }; if (act === 'phone-up') { w.ringing = null; w.sound.make('phone', { stop: true }); S.phone = 1; } else if (t.pace === 'walk') S.phone = 0;
   if (act === 'envelope-out') S.env = 1; if (l.who === 'Casimir' && tale.get('letter') === 'left') S.env = 2;
   if (t.object === 'letter') { const st = w.state('letter'); st.open = tale.get('letter') === 'read' ? 1 : 0; if (st.open && card === 'letter') book.card('letter', st); }
@@ -80,8 +81,8 @@ export function tell(l, { tale, book, card, bout }) {
   if (act === 'last-man' && w.crowd) oldMan(w, w.set.home + 4.2); if (act === 'tram-goes') { w.crowd = null; S.sq = 'gone'; } /* they have been seen to go: emptied(), below */
   if (act === 'elbow') { if (!w.elbow) { startElbow(w, null); stayBy(w); } if (w.elbow) w.elbow.shown = true; }
   if (act === 'curtain-moves') w.curtain = { t: 0 }; if (t.light === 'stage-right-wing') S.wing = 1;
-  if (t.move === 'casimir' && C) { w.goes('Casimir', null); C.path = null; w.goes('Casimir', { x: w.set.width + .8, z: w.set.z[0], v: 1.35, then: () => { C.gone = 1; } }); }
-  if (t.move === 'pell' && t['move.']?.to === 'off') PORTERS.forEach((n, i) => { const left = P[n].b.x < 4.5; w.goes(n, { x: left ? -.8 : w.set.width + .8, z: P[n].b.z, v: 1.1 + i * .06, then: () => { P[n].gone = 1; } }); });
+  if (t.move === 'casimir' && C) off(w);
+  if (t.move === 'pell' && t['move.']?.to === 'off') shoes(w);
 }
 export { strip };
 
@@ -120,7 +121,7 @@ if (TWO) {
 
   // ---- somebody going somewhere by themselves, forwards or backwards: { x, z, face, v, back, then } or null ----
   W.goes = function (n, to) { this.walks ||= {}; if (!to) delete this.walks[n]; else this.walks[n] = Object.assign(this.walks[n] || { s: 0 }, { back: 0, then: null }, to); };
-  function walkOn(w, dt) { for (const n in w.walks) { const o = w.walks[n], P = w.people[n]; if (!P) { delete w.walks[n]; continue; } const b = P.b, dx = o.x - b.x, dz = o.z - b.z, v = Math.abs(dx) < .04 ? 0 : clamp(dx * 2.6, -o.v, o.v); P.path = null; o.s += clamp(v - o.s, -5 * dt, 5 * dt); if (Math.sign(o.s) !== Math.sign(dx) && Math.abs(dx) < .04) o.s = 0; b.z += clamp(dz, -.7 * dt, .7 * dt); b.going = o.s; if (Math.abs(o.s) < .05) b.face = o.face ?? b.face; stride(w, b, dt, o.s, o.back); if (Math.abs(dx) < .05 && Math.abs(dz) < .03) { delete w.walks[n]; b.going = 0; o.then?.(); } } }
+  function walkOn(w, dt) { for (const n in w.walks) { const o = w.walks[n], P = w.people[n]; if (!P) { delete w.walks[n]; continue; } if (o.free) { roam(w, n, o, dt); continue; } const b = P.b, dx = o.x - b.x, dz = o.z - b.z, v = Math.abs(dx) < .04 ? 0 : clamp(dx * 2.6, -o.v, o.v); P.path = null; o.s += clamp(v - o.s, -5 * dt, 5 * dt); if (Math.sign(o.s) !== Math.sign(dx) && Math.abs(dx) < .04) o.s = 0; b.z += clamp(dz, -.7 * dt, .7 * dt); b.going = o.s; if (Math.abs(o.s) < .05) b.face = o.face ?? b.face; stride(w, b, dt, o.s, o.back); if (Math.abs(dx) < .05 && Math.abs(dz) < .03) { delete w.walks[n]; b.going = 0; o.then?.(); } } }
 
   // ---- every frame ----
   const taken = w => w.leaving || w.bout?.owns?.(); // while a round has the keys they do not walk her, nor while she watches the square empty
@@ -150,6 +151,7 @@ if (TWO) {
   over('bodySpot', function (was, id) {
     const s = was(id); if (s || !ours(this)) return s; const P = this.people?.[id[0].toUpperCase() + id.slice(1)], B = this.b, S = this.set, bench = S.at.bench;
     if (bench && this.shown?.sq === 'gone' && /^(letter|coat|casimir)$/.test(id)) { const c = this.people.Casimir.b, k = { coat: -.45, letter: .1, casimir: .7 }[id]; return { x: bench.x + k, z: bench.z, face: id === 'casimir' ? .2 : 1.2, look: id === 'coat' ? [bench.x, .8, bench.z] : [c.x, id === 'letter' ? 1 : 1.3, c.z] }; }
+    if (id === 'stage-side' && S.marks) return { x: SIDE.x, z: S.z[1], face: Math.PI - .35, look: [5, 1.2, 1] };
     if (id === 'bare-stage' && this.shown?.marks && S.marks) { const m = S.marks.four; return { ...S.spots[id], x: m.x, z: m.z, look: [m.x + .3, 0, m.z] }; }
     if (!P || P.gone) return null; const b = P.b, side = B.x <= b.x ? -1 : 1, x = clamp(b.x + side * .75, ...S.bounds); return { x, z: clamp(b.z + .2, ...S.z), face: x < b.x ? 0 : Math.PI, look: [b.x, b.gy + 1.5, b.z] };
   });

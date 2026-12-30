@@ -463,7 +463,7 @@ Casimir: You could at least pretend to think about it. # try: herring
     Casimir: In small letters?
     Berit: The same size as your name.
     Casimir: I've never been in the middle. What do you look at?
-    Berit: Whoever's in front of you.
+    Berit: Whoever's in front of you. # act: places # aim: Go to the side of the stage, and watch.
 * [Leave it empty. A light comes on for each dancer, and nobody dances. # decision # voice: BREATH # at: work-light # do: stand]
     ~ herring = "leave"
     ~ heed_breath++
@@ -471,7 +471,7 @@ Casimir: You could at least pretend to think about it. # try: herring
     Casimir: Then Shoal's the only Herring there is. Nobody will ever know.
     Berit: No.
     Casimir: You're letting me off.
-    Berit: I'm letting you know that I know.
+    Berit: I'm letting you know that I know. # act: places # aim: Go to the side of the stage, and watch.
 * [Remake it. Casimir makes it again, slower, for the people who are here. # decision # voice: HANDS # at: casimir # do: hold]
     ~ herring = "remake"
     ~ heed_hands++
@@ -479,7 +479,11 @@ Casimir: You could at least pretend to think about it. # try: herring
     Casimir: Slower?
     Berit: How's your breath?
     Casimir: Slower. It'll have my name on it again, you know.
-    Berit: I know. That's what's wrong with it.
+    Berit: I know. That's what's wrong with it. # act: places # aim: Go to the side of the stage, and watch.
+
+// NEW: act places: the porters and Casimir walk to where the showing begins, while she walks to the side
+-
+* [Stand at the side and watch. # at: stage-side]
 
 -
 {
