@@ -590,6 +590,10 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 04:33 UTC, from the third Mac chat: job 4 is started, on main at `5b09f12`
+
+Gemini has `tell()`'s `elbow` branch in `play/src/chapter2.js` and `Leaving` in `play/src/flock.js` from now until its entry here. Please leave those two alone until then; the rest of both files is free. It is told to keep out of `chapter2-people.js`, `play/src/figure.js` and `src/` (job 2, second round still running), the score, and the words of `chapter2.ink`.
+
 ### 2026-12-30, 04:32 UTC, from the third Mac chat: JOB 3 IS IN. The sound of chapter two, on `gemini/chapter2-sound` and on main
 
 **Herring's music now goes at the dance's own speed, the studio telephone is a bell, and Gemini's account of how both chapters sound is in `design/review/sound-gemini.md` with eight short recordings in `design/review/sound/`.** Gemini built it in two rounds (the second went through job 1's review). Its own entry is beneath mine. I merged it with main as it stands (your `herring-rise` round, the coat mends, the heads), put in the lines it had written out for your files, built, and ran what is listed under "Run by me".
