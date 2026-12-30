@@ -8,7 +8,7 @@ import { drawWalker } from './figure.js';
 import { canvas, shape, line, mix, clamp, smooth, rng, INK } from './draw.js';
 import { ART, ok } from './art.js';
 import { TUNE } from './tuning.js';
-import { lightOn, cast, wash as dim } from './light.js';
+import { lightOn, cast, wash as dim, dyed, dye, boxOf } from './light.js';
 
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), pal = (...a) => a.map(hex);
 export const PAINTED = ['Casimir', 'Pell'];
@@ -245,7 +245,8 @@ export function flat(w, g, key, b, look, V, o = {}) { // V: the view where they 
     if (k.c.width !== W || k.c.height !== H) { k.c.width = W; k.c.height = H; k.pat = null; } Object.assign(k, { now, look }); const q = k.c.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1; q.clearRect(0, 0, W, H); q.lineJoin = 'round';
     const hand = !w.plainFigure, crowd = key.startsWith('crowd'), L = w.set.look, ink = hand && L ? L.ink : INK, nib = hand ? w.nib() : 1;
     const inkA = hand ? (crowd ? .62 : .84) : .9, lw = Math.max(1.0, (hand ? 6.2 * nib : 6.5) * S / 1000);
-    const drawnLook = hand ? litLook(look, L, crowd) : look;
+    const L2 = /^(glass|through)/.test(key) ? null : lightOn(w, at); /* the light where they stand; behind a pane it is the other room's */
+    const drawnLook = dyed(L2, hand ? litLook(look, L, crowd) : look);
     const v = { S, x: (x, z) => W / 2 + (V.x(x) - V.x(at.x)) * res, y: (y, z) => H * SOLE + (V.y(y, z) - V.y(at.y, at.z)) * res };
     const R = drawWalker(q, b.pose, w.m, v, drawnLook, Math.floor(w.t * 3) % 3, { lw, hand, ink, a: inkA }), P = R.P, mm = S / 1000;
     if (drawnLook.hat) {
@@ -275,9 +276,8 @@ export function flat(w, g, key, b, look, V, o = {}) { // V: the view where they 
     }
     if (look.cake) {
       const h = P.rHand, u = 170 * mm, q4 = [[h[0] - u, h[1] - u * .9], [h[0] + u, h[1] - u * .9], [h[0] + u, h[1] + 10 * mm], [h[0] - u, h[1] + 10 * mm]];
-      shape(q, q4, hand ? multHex('#ebe1cc', L?.light, (L?.much || 0) * .7) : '#ebe1cc', { straight: true }); line(q, [...q4, q4[0]], { w: hand ? lw * .85 : 1.4, color: ink, a: inkA, seed: 8, straight: true }); line(q, [[h[0], h[1] - u * .9], [h[0], h[1]]], { w: hand ? lw * 1.15 : 2, color: '#9c4a30', a: .9, seed: 9 });
+      shape(q, q4, dye(L2, hand ? multHex('#ebe1cc', L?.light, (L?.much || 0) * .7) : '#ebe1cc'), { straight: true }); line(q, [...q4, q4[0]], { w: hand ? lw * .85 : 1.4, color: ink, a: inkA, seed: 8, straight: true }); line(q, [[h[0], h[1] - u * .9], [h[0], h[1]]], { w: hand ? lw * 1.15 : 2, color: '#9c4a30', a: .9, seed: 9 });
     }
-    const L2 = /^(glass|through)/.test(key) ? null : lightOn(w, at); /* the light where they stand; behind a pane it is the other room's */
     if (hand) {
       // single-pass source-atop: directional watercolour light/shade, cached wash+tooth tile, evening crowd veil (zero canvas copies)
       q.save(); q.globalCompositeOperation = 'source-atop';
@@ -292,7 +292,7 @@ export function flat(w, g, key, b, look, V, o = {}) { // V: the view where they 
       }
       q.restore();
     }
-    dim(q, W, H, S, H * SOLE, L2, { small: crowd, t: w.t });
+    dim(q, W, H, S, H * SOLE, L2, { small: crowd, t: w.t, dyed: true, box: boxOf(b.pose, v, W, H) });
   }
   g.save(); if (o.a != null) g.globalAlpha *= o.a; g.drawImage(k.c, V.x(at.x) - W / res / 2, V.y(at.y, at.z) - H / res * SOLE, W / res, H / res); g.restore();
 }

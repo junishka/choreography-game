@@ -17,8 +17,8 @@ export const dockRoad = street('dock-road', { k: 105, f: 672, horizon: 425, ref:
 
 export const longQuay = street('long-quay', { k: 120, f: 600, horizon: 435, ref: 690, ends: [60, 1720], scale: .14 }, ({ X, Z, spot, walk }) => ({
   start: { x: X(80), z: walk, heading: 0 }, way: [X(1690), 1.2, walk], home: { x: X(1690), heading: Math.PI }, leg: Z(780), look: { ink: '#191d25', light: '#e6d4ac', much: .6 },
-  air: { lamps: [{ x: X(1000), y: 5, z: 1.5, far: 4, hue: '#ffeecc' }, { x: X(560), y: 4.6, z: -1.5, far: 3, hue: '#ffeac4', k: .6 }], dim: .5, rest: '#93a2c0', dark: '#0e1219', side: .42, wet: .5 }, /* the crane's lamp on the stone, and the ship's */
-  airOut: { lamps: [{ x: X(560), y: 4.6, z: -1.5, far: 3.4, hue: '#ffeac4' }], dim: .62, rest: '#a3b0cc', dark: '#0b0f15', side: .4, wet: .5 },
+  air: { lamps: [{ x: X(1000), y: 5, z: 1.5, far: 4, hue: '#ffeecc' }, { x: X(560), y: 4.6, z: -1.5, far: 3, hue: '#ffeac4', k: .6 }], dim: .5, rest: '#93a2c0', dark: '#0e1219', side: .42, wet: .22 }, /* the crane's lamp on the stone, and the ship's */
+  airOut: { lamps: [{ x: X(560), y: 4.6, z: -1.5, far: 3.4, hue: '#ffeac4' }], dim: .62, rest: '#a3b0cc', dark: '#0b0f15', side: .4, wet: .22 },
   zones: [['coil', X(1090), .5]],
   spots: { ship: spot(770, [770, 290]), 'far-bank': spot(1040, [1020, 410]), 'red-ladder': spot(1390, [1560, 300], { face: -.7 }), 'under-crane': spot(1690, [1760, 520], { face: 0 }), halfway: spot(900, [820, 520], { face: Math.PI, go: -1 }) } }));
 Object.assign(SETS3, { 'dock-road': dockRoad, 'long-quay': longQuay });
