@@ -111,46 +111,6 @@ export function before3(l, w, took) {
   return null;
 }
 
-// ---- gentle WebAudio helpers for ship horn and Berit humming the solo (not the tune) ----
-function synthHorn(sound) {
-  const ctx = sound?.score?.context;
-  if (!ctx || ctx.state !== 'running') return;
-  try {
-    const now = ctx.currentTime, g = ctx.createGain();
-    g.gain.setValueAtTime(.0001, now);
-    g.gain.exponentialRampToValueAtTime(.14, now + .25);
-    g.gain.setValueAtTime(.13, now + 1.5);
-    g.gain.exponentialRampToValueAtTime(.0001, now + 2.5);
-    g.connect(ctx.destination);
-    for (const [f, amp] of [[82, 1], [123, .45], [164, .2]]) {
-      const o = ctx.createOscillator(), og = ctx.createGain();
-      o.type = 'sawtooth'; o.frequency.value = f;
-      const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 260;
-      og.gain.value = amp;
-      o.connect(flt); flt.connect(og); og.connect(g);
-      o.start(now); o.stop(now + 2.6);
-    }
-  } catch { /* audio unavailable */ }
-}
-
-function synthHum(sound) {
-  // Berit humming: one, one two, one two three on a single steady low note (not the tune)
-  const ctx = sound?.score?.context;
-  if (!ctx || ctx.state !== 'running') return;
-  try {
-    const now = ctx.currentTime, notes = [0, .6, 1.0, 1.6, 2.0, 2.4];
-    for (const off of notes) {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'triangle'; o.frequency.value = 220;
-      g.gain.setValueAtTime(.0001, now + off);
-      g.gain.linearRampToValueAtTime(.055, now + off + .08);
-      g.gain.exponentialRampToValueAtTime(.0001, now + off + .34);
-      o.connect(g); g.connect(ctx.destination);
-      o.start(now + off); o.stop(now + off + .38);
-    }
-  } catch { /* audio unavailable */ }
-}
-
 // ---- before every line from show() in main.js ----
 export function tell3(l, { tale }) {
   if (!THREE) return;
@@ -172,16 +132,16 @@ export function tell3(l, { tale }) {
 
   if (act === 'flat-hand') w.flatHand = { t: 0 };
   if (act === 'ship-horn') {
-    S.shipNear = 1; S.shipAt = w.t;
-    synthHorn(w.sound);
-    if (N) {
+    const wait = Math.max(.3, 1.2 - (w.t - (w.off3 ?? -9))); /* a breath after the music stops */
+    w.after_(wait, () => { S.shipNear = 1; S.shipAt = w.t; w.sound.make('ship-horn'); });
+    if (N) w.after_(wait + .3, () => {
       const L = w.set.at.ladder;
       w.goes3('Noor', { x: L.x, z: L.z, face: -1.5, v: 1.7, must: 1, then: () => { N.gone = 1; } }); /* the crane's leg hides the foot of the ladder */
-    }
+    });
   }
   if (act === 'box-swings') { w.cabSwing = { t: 0 }; S.handsOff = 1; }
   if (act === 'knuckles') S.knocking = 1;
-  if (t.music === 'off') S.knocking = 0;
+  if (t.music === 'off') { S.knocking = 0; w.off3 = w.t; }
   if (act === 'fingers-fall') { w.said = null; w.fingersFall = { t: 0 }; }
   if (act === 'palms') w.palms = { t: 0 };
   if (act === 'helmet-off') {
@@ -200,7 +160,7 @@ export function tell3(l, { tale }) {
       w.b.face = N && N.b.x < w.b.x ? Math.PI : 0; if (N && !N.gone) N.b.face = w.b.x >= N.b.x ? 0 : Math.PI; /* and they are where they were */
     }, .45);
   }
-  if (act === 'hum') { w.humming = { t: 0 }; synthHum(w.sound); }
+  if (act === 'hum') { w.humming = { t: 0 }; w.sound.make('hum'); }
 }
 
 export { strip3 };
@@ -230,7 +190,7 @@ if (THREE) {
   Object.assign(KINDS, { phrase3: Phrase3, rope: Rope, post: Post });
   for (const k in PHRASES3) BOUTS[k] = { kind: 'phrase3', as: 'phrase', ...PHRASES3[k] };
   BOUTS['mooring-rope'] = { kind: 'rope' };
-  BOUTS['mooring-post'] = { kind: 'post' };
+  BOUTS['mooring-post'] = { kind: 'post', cue: 'learn-mooring-noor' };
 
   const W = World.prototype;
   const over = (name, f) => {

@@ -133,7 +133,7 @@ export class Phrase3 {
         this.standAt = { x: tx, z: tz, face: ps.face }; /* she walks there: here() */
       }
     }
-    if (data.cue) w.sound.cue(data.cue, { from: 0, now: true });
+    if (data.cue && !(w.sound.playing(data.cue))) this.cue(0); /* what is playing goes on, until she is counted in */
     w.sound.memory(.55);
   }
 
@@ -166,8 +166,7 @@ export class Phrase3 {
         if (k === f.key) {
           if (!this.came) return;
           if (f.do === 'press') V[k] = true;
-          this.state = 'wait';
-          this.at = this.begins();
+          this.count_in();
         } else if (k === 'left' || k === 'right') {
           this.state = 'place';
           this.w.b.clip3 = null;
@@ -206,8 +205,7 @@ export class Phrase3 {
       const f = this.keys[this.c0];
       if (k === f.key) {
         if (!this.came) return;
-        this.state = 'wait';
-        this.at = this.begins();
+        this.count_in();
       } else if (k === 'left' || k === 'right') {
         this.state = 'place';
         this.w.b.clip3 = null;
@@ -262,8 +260,10 @@ export class Phrase3 {
     }
   }
 
-  begins() { return Math.ceil(this.clock + .12) + 4; } /* counted in, five, six, seven, eight, as in chapter two */
   // Noor is where she has to be for it, and until she is nothing begins: she walks there, in sight
+  // the music of the counts that are taught, and not its first two bars every time. lead: how many counts before the round's own first one
+  cue(lead) { const d = this.data; this.w.sound.cue(d.cue, { from: (2 * ((this.c0 || 1) - 1 - lead) + 48) % 48, now: true, rate: SUNG3 / this.pace }); }
+  count_in() { this.state = 'wait'; if (this.data.cue) { this.cue(4); this.clock = -.08; } this.at = Math.ceil(this.clock + .06) + 4; } /* five, six, seven, eight, as in chapter two, over the four counts of music before hers */
   here() {
     const w = this.w, q = this.by || this.pupil; if (!this.noor) return true; if (this.came) return true;
     const there = q ? come3(w, frame3(this.c0), q.place) : come3(w, 0, this.standAt);
@@ -290,7 +290,7 @@ export class Phrase3 {
 
   tick(dt) {
     this.clock += dt / this.pace;
-    const s = this.w.sound, c = this.data.cue && this.pace === SUNG3 && s.playing(this.data.cue) ? s.counts() : null;
+    const s = this.w.sound, c = this.data.cue && s.playing(this.data.cue) ? s.counts() : null;
     if (c == null) return;
     const d = c - this.clock, off = d - Math.round(d);
     this.clock += clamp(off, -dt * .35, dt * .35);
@@ -314,7 +314,7 @@ export class Phrase3 {
     if (this.state === 'wind') {
       if (this.auto) {
         this.wind = Math.min(1, this.wind + dt / .8);
-        if (this.wind >= 1 && here) { this.state = 'wait'; this.at = this.begins(); }
+        if (this.wind >= 1 && here) this.count_in();
       } else {
         if (this.held('left') && this.wind < 1 && here) {
           this.wind = Math.min(1, this.wind + dt / 2.4);
@@ -505,7 +505,7 @@ export class Phrase3 {
     this.hang = null;
     if (this.running) this.resume();
     else if (this.state === 'wind') this.wind = 1;
-    else { this.state = 'wait'; this.at = this.begins(); }
+    else this.count_in();
   }
 
   leave() { this.over = 'left'; this.done = this.w.t; this.o.finish(null); }

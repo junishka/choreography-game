@@ -38,7 +38,7 @@ export class Post {
       if (!w.walks3?.Noor?.must) w.goes3?.('Noor', null);
     }
     this.pace = SUNG3; this.stand = { x: this.ps.x, z: this.ps.z, face: this.ps.face };
-    w.sound.cue('learn-mooring-noor', { from: 0, now: true });
+    this.c0 = 1; if (!w.sound.playing(data.cue)) Phrase3.prototype.cue.call(this, 0);
     w.sound.memory(.35);
   }
 
@@ -61,7 +61,7 @@ export class Post {
     if (TUNE.pressMode && on && k === 'space') this.onSpace = !this.onSpace;
     if (!on) return;
     if (this.state === 'ready' && k === 'space' && this.came) {
-      this.state = 'wait'; this.at = Math.ceil(this.clock + .12) + 4;
+      Phrase3.prototype.count_in.call(this);
       this.c = 1;
       if (TUNE.pressMode) this.onSpace = false;
       this.w.sound.make('breath', { level: .35 });

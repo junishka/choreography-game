@@ -30,3 +30,9 @@ The developer chose version D on 30 December ("okay, lets go with french horn th
 - Nobody but Gemini has listened. The developer's ear is the test.
 - The two `# music: off` lines for `story/chapter3.ink` are Gemini's proposal and were not played.
 - A round still begins wherever the music is: the round's count 1 does not fall on the horn line's first note (in the runs it began on pulse 2 or 8). Chapters one and two work the same way.
+
+## Heard by Gemini, and a third round
+
+`heard/gemini-heard.md`: Gemini listened to `heard/c3-restore.mp3` and `heard/c3-remake.mp3`, everything the game sent to the loudspeakers while chapter three was played by keyboard with `lines-for-the-game.patch` and the two `# music: off` lines applied in a scratch copy (timelines beside them). Those two recordings are of the second-round score.
+
+Its one point against the score: when `learn-mooring-noor` began again at a round, the old layer went on starting notes under the new for about two seconds. Measured from the Mac and true (three old notes after the call; at a change of rate, two horns at two speeds). The third round (`gemini-answer-round3.md`) gives that cue alone a `cut`: the old layer starts nothing after the call and is let go in 0.42 s, the new one speaks 0.06 s after the call (it took 0.5 to 0.6 s), and `cue('off')` lets it go as quickly. Measured from the Mac: no old note after the call in four cases; `learn-herring` and `learn-laying-out` begun again, and `learn-herring` and `table-tap` stopped, are the same as before in notes and sound; 46 uninterrupted cues are the same as the second round. `heard/c3-restore-after-the-mend.mp3` is the chapter recorded again on the third round; nobody has listened to it.

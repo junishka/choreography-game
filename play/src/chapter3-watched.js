@@ -170,6 +170,10 @@ export function watch3On(w, dt) {
   if (F?.kind === 'watched3' && F.t >= F.len) S.t = Math.max(S.t, S.D.len);
   if (!S.done) {
     S.t += dt;
+    if (S.id === 'mooring-noor-restored' || S.id === 'mooring-noor-remade') { // the dance goes by the music's own count, as the rounds do
+      const s = w.sound, m = s.now().id, c = m && m.startsWith('mooring-noor') && s.playing(m) ? s.counts() : null;
+      if (c != null && c < 24) { const p = 2 * c, want = p < 0 ? 0 : S.id === 'mooring-noor-remade' ? (p <= 16 ? p * .4 : p <= 34 ? 6.4 + (p - 16) * .6 : 17.2 + (p - 34) * .4) : p * .4; S.t = Math.max(0, S.t + clamp(want - S.t, -dt * .6, dt * .6)); }
+    }
     S.D.frame(w, S, dt);
     if (F?.kind === 'watched3') {
       F.t = Math.min(F.len, S.t);

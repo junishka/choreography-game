@@ -96,7 +96,7 @@ Noor: Now I'm Piet. Give me your wrist, and lean till there's only me keeping yo
 + [Go on. # learned]
 ~ c03_stage = "ship"
 
-- Berit: You dropped me.
+- Berit: You dropped me. # music: off
 
 Noor: That's the dance. Piet lets go on eight. I'm used to it.
 
@@ -309,7 +309,7 @@ Berit: I'm not very good at letting go. # learn: mooring-post kind=post writes=s
 
 + [Go on. # learned]
 
-- Noor stops there, on one leg, and puts her foot down. Your hand is still shut.
+- Noor stops there, on one leg, and puts her foot down. Your hand is still shut. # music: off
 
 Noor: You see? You let go, the same as he did.
 

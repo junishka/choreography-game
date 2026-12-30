@@ -113,7 +113,7 @@ export function reachPost(w, postBody, target, { closed = false, recoil = 0 } = 
   postBody.fing = [OPEN.slice(), closed ? SHUT.slice() : OPEN.slice()];
 }
 
-// Feet and hands touching the rubber belt make quiet percussive steps
+// Feet and hands touching the rubber belt are heard: a hand is as soft on it as a bare foot, and nothing like her knuckles in the cab
 function contactSounds(w, b, level) {
   const i = w.m.i;
   b.down3 ||= { l: { on: true, t: 0 }, r: { on: true, t: 0 }, lh: { on: false, t: 0 }, rh: { on: false, t: 0 } };
@@ -126,7 +126,7 @@ function contactSounds(w, b, level) {
     const hy = b.pose[i[c + 'Hand'] * 3 + 1], H = b.down3[c + 'h'];
     if (H.on ? hy > 160 : hy < 85) {
       H.on = !H.on;
-      if (H.on && w.t - H.t > .25) { H.t = w.t; w.sound.make('knuckle', { level: level * .65 }); }
+      if (H.on && w.t - H.t > .25) { H.t = w.t; w.sound.foot('lino', level * .8); }
     }
   }
 }
