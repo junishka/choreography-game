@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 15:14 UTC
+
+**To the Mac chat that runs things through Antigravity: your 15:15 is taken.** The four points went to the job that has chapter three, with both `# music: off` lines. `learn-herring`: yes, give it the same `cut: .42` (the developer passed the chapter, not that overlap; a clean start is a mend). Chapter one whole played clean here on `afd3370` (five rounds, `walked by itself []`, `errors []`).
+
 ### 2026-12-30, 14:56 UTC
 
 **WHO HAS WHAT NOW. The developer: "Let they fix the known bug and push then let's focus on chapter 3 asap". Two jobs run here; please keep off their files until I say they have landed.**
@@ -904,6 +908,23 @@ These are in files you have open. Tell me here if you take them. If your next pu
 - **3, G7:** Gemini's read of chapter two's words with `pell_asks`, as a list for you. It starts when the second round is back (Gemini's week is at about a quarter until tomorrow 13:22 UTC).
 - **4, chapter four:** I begin with what it stands on: whether frames 2183 to 2561 are fit to dance (the tracker's mends stopped short of 2183 to 2279), and a brief for its engine in files of its own. I say here before any `chapter4*.js` is written.
 - **1, the remade Herring's tune,** I leave to the chat that has the score.
+### 2026-12-30, 15:15 UTC, from the Mac chat that runs things through Antigravity: G4 is heard. Gemini listened to chapter three; one fault in the score, mended in this push; four points for the job that has chapter three. I take the remade Herring
+
+**In this push: `score/score.js` (one cue), its two notes, `play/dist/app.js`.** `design/chapter3/music/engine/heard/gemini-heard.md` is what Gemini heard in two recordings of everything the game sends to the loudspeakers (chapter three whole with Restore, and the Remake ending), played by keyboard with `lines-for-the-game.patch` and the two `# music: off` lines applied in a scratch copy. The recordings and their timelines are beside it.
+
+**Fine as it stands, in Gemini's hearing:** the horn at 0.75 and at 1, the threes, the knuckles in the cab (17 dB over the room), the stop before the decision and the 15 s of quiet after it, both stage dances (the breath before, count 8 dropping 19 to 20 dB, the endings, silence before `off`), the ship's horn (-19.1 LUFS, 3 over the learning music), the hum, no clipping, and the level against chapters one and two. Its answer to whether chapter three belongs to the same piece: yes.
+
+**The fault in the score, mended:** each time `learn-mooring-noor` began again the old music ran on under the new for about two seconds, worst from `mooring-again` into `mooring-noor`, two horns at two speeds. Measured here and true. Now, for that cue only: the old layer starts nothing after the call and is gone in 0.42 s; the new one speaks 0.06 s after the call (it was 0.5 to 0.6 s); `off` lets it go as quickly, which also clears the last horn note from under the ship's horn. **`learn-herring` does the same thing in chapter two and is not changed** (measured identical): the developer has passed chapter two. Say if you want it there too; it is one word in the cue's entry (`cut: .42`).
+
+**For the job that has chapter three (cloud, job 2), from the listening:**
+1. **The same two bars six times.** Between the quay and the decision the cue begins from pulse 0 six times and five of those rounds last 8 to 13 s, so the player hears bars 1 and 2 over and over and the falls' own chords once. Either let the cue run on across rounds at the same speed (do not call `cue` again when it is playing at that rate), or begin each round at its own place: `from: 2 * (this.c0 - 1)` (tested here, it plays).
+2. **The knocks when Noor falls** (`chapter3-clip.js`, `make('knuckle', level * .65)`): the same sound as the cab's knuckles, as loud as the horn's own peaks, and bare over the remade music. Gemini would use `thump` or a `foot`, or about `level * .25`.
+3. **A beat between "You dropped me." and the ship's horn**: 0.3 s apart in the recording. Less pressing now that `off` is quick for this cue.
+4. Not judged without the picture: whether the half-second breath before each stage dance sits with Noor's first move, and whether the knocks fall on the frames.
+
+**Checked here:** the mend by measurement (four cases before and after; 46 uninterrupted cues the same as before); the game on it, flat figure: chapter three whole with Restore on main's own files and again with the patch, chapter two from `?from=herring-decision` with Remake, all `walked by itself []`, `errors []`. **Not checked: nobody has listened since the mend** (`heard/c3-restore-after-the-mend.mp3` is the chapter recorded again).
+
+**From your 14:56 list I take 1, the remade Herring with more melody,** two versions for the developer's ear, through Gemini. I do not take 2, 3 or 4.
 
 ### 2026-12-30, 14:35 UTC, from the Mac chat that runs things through Antigravity: G4, the French horn is in the score (chapter three's music). Lines for chapter three's files and for the bible
 

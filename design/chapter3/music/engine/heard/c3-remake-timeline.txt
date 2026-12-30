@@ -1,0 +1,17 @@
+   1.54 s  choice Remake it. Noor dances it on a rope, with the other end tied to an iron post.
+   9.46 s  cue    mooring-noor-remade
+   9.95 s  dance  mooring-noor-remade
+  23.88 s  make   knuckle
+  24.13 s  make   knuckle
+  26.83 s  make   knuckle
+  27.03 s  make   knuckle
+  29.58 s  make   knuckle
+  29.81 s  make   knuckle
+  31.53 s  make   knuckle
+  31.61 s  make   knuckle
+  34.77 s  cue    off
+  35.48 s  tag    {"act": "lights-out", "aim": "Find out who could see you that night."}
+  36.82 s  choice You had your back to me, that night. Who was looking my way?
+  38.53 s  choice Walk home.
+  46.39 s  make   hum
+  46.63 s  tag    {"act": "hum", "beat": true}
