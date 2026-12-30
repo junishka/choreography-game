@@ -20,7 +20,7 @@ import { SETS2, CARDS2, fit } from './chapter2-sets.js';
 import { PEOPLE2, PAINTED, PORTERS, flat, forget, mirror, inGlass } from './chapter2-people.js';
 import { wearClip, stride, poseAt, frameAt } from './clip.js';
 import { Phrase, PHRASES, listen, strip } from './phrase.js';
-import { Flock, FLOCKS, crowd, oldMan, flockOn } from './flock.js';
+import { Flock, FLOCKS, crowd, oldMan, flockOn, Leaving } from './flock.js';
 import { Lead, LEAD, NUMBER } from './lead.js';
 import { begin, watchOn, watchView, watchAt, endWatch, canon, WATCHED } from './watched.js';
 
@@ -43,6 +43,14 @@ export function onward(el, tale) { // on chapter one's card
   if (!window.MARKING_STORY_2) return; const b = el('button', '', 'Go on to the second chapter'); b.style.marginRight = '8px'; b.onclick = () => { const v = {}; for (const k of KEEP) { const x = tale.get(k); if (x !== undefined && x !== null) v[k] = x; } shelf.set(CARRY, JSON.stringify(v)); open('2'); }; }
 const KEEP = ['heed_knee', 'heed_spine', 'heed_breath', 'heed_hands', 'heed_ear', 'laying_out', 'theory', 'asked', 'told', 'facing', 'kept_programme', 'opened_kneeler', 'saw_lasts', 'saw_pair', 'saw_programme', 'saw_kneeler', 'saw_hook', 'sure_laying_out'], KEY2 = 'marking-play-2-1'; /* what crosses from one chapter to the next: story/state.ink */
 
+// ---- the line that begins the whole dance waits until the square is empty, from before() in main.js. What comes back: how to go on at once, and whether this player has watched it before ----
+const GONE = 'marking-trams-gone';
+export function emptied(l, go) {
+  const w = the; if (!TWO || l.tags.act !== 'tram-goes' || !w.crowd || w.shown?.sq === 'gone') return null; const seen = !!shelf.get(GONE), S = w.set, V = () => w.view();
+  const doors = () => { const v = V(), A = w.at(S.lanes[0] - .12), W2 = 9.2 * S.size((S.rail - S.f) / (S.k * .28)) * v.S, right = v.x((S.tram.left - 79) / S.k), o = A.x(0), one = A.x(1) - o; return [.42, .862].map(f => (right - W2 * (1 - f) - o) / one); };
+  w.leaving = new Leaving(w, doors, () => { shelf.set(GONE, '1'); w.shown.sq = 'gone'; go(); }); const E = w.leaving; return { watch: 1, seen, skip: () => E.end() };
+}
+
 // ---- before every line, from show() in main.js: what this chapter's tags do that the engine does not know ----
 export function tell(l, { tale, book, card, bout }) {
   if (!TWO) return; const t = l.tags, w = the, act = t.act, C = w.people?.Casimir, P = w.people || {}, S = w.shown ||= {};
@@ -55,7 +63,7 @@ export function tell(l, { tale, book, card, bout }) {
   if (t.object === 'letter') { const st = w.state('letter'); st.open = tale.get('letter') === 'read' ? 1 : 0; if (st.open && card === 'letter') book.card('letter', st); }
   if (tale.get('letter') === 'read' || tale.get('letter') === 'taken') S.env = 0;
   if (t.hold === 'grey-shirt') S.shirt = 1; if (t.hold === 'none') S.shirt = 0;
-  if (act === 'last-man' && w.crowd) oldMan(w, w.set.home + 4.2); if (act === 'tram-goes') w.cut(() => { w.crowd = null; S.sq = 'gone'; w.trams.left.go = -1; w.trams.right.go = 1; w.sound.make('rail', { level: .6 }); }, .7);
+  if (act === 'last-man' && w.crowd) oldMan(w, w.set.home + 4.2); if (act === 'tram-goes') { w.crowd = null; S.sq = 'gone'; } /* they have been seen to go: emptied(), below */
   if (act === 'elbow') w.cut(() => { endWatch(w); w.canon = null; const b = w.b, O = P.Oskar.b; for (const n of PORTERS) { P[n].b.clip = null; w.goes(n, null); } b.release(); b.place(clamp(b.x, 5, 8), 2.1, 0); b.face = 0; O.place(b.x - .5, b.z - .12, 0); O.face = 0; this_(w).place(b.x + 1.6, .7, Math.PI - .4); ['Wen', 'Mags', 'Porter1', 'Porter2', 'Porter3', 'Porter4', 'Porter5'].forEach((n, i) => { P[n].b.place(1.7 + i * .5, .5 + i % 2 * .35, .5); P[n].b.face = .5; }); }, .6);
   if (act === 'curtain-moves') w.curtain = { t: 0 }; if (t.light === 'stage-right-wing') S.wing = 1;
   if (t.move === 'casimir' && C) { w.goes('Casimir', null); C.path = null; w.goes('Casimir', { x: w.set.width + .8, z: w.set.z[0], v: 1.35, then: () => { C.gone = 1; } }); }
@@ -68,13 +76,14 @@ if (TWO) {
   window.MARKING_STORY = window.MARKING_STORY_2; saveAs(KEY2); if (asked === '2') shelf.set(KEY2, null); /* asked for by name it is new each time */ else if (!Q.get('from')) shelf.set(OPENED, '2');
   Object.assign(OPEN, { chapter: '2. Herring' }); Object.assign(CARDS, CARDS2); Object.assign(OTHERS, PEOPLE2); Object.assign(rooms, SETS2); /* main.js puts rooms into SETS */ Object.assign(SETS, SETS2);
   Object.assign(HOW, {
-    'herring-across': { hold: 'The strip shows the counts of this round, and under each one its key. Hold down to turn in, let go on 2, then hold right for the walk and let go on 6. If you are late, she waits for you.', press: 'The strip shows the counts of this round, and under each one its key. Press down once, and once again on 2. Press right once for the walk, and once again on 6. If you are late, she waits for you.' },
-    'herring-far-side': 'One key for each count: up, down, left, space.',
-    'herring-over': 'Hold right to walk, and shift to run. Up and down move you nearer the shops or nearer us. Stay in among people.',
-    'herring-back': { hold: 'Hold left, and she goes home backwards with the crowd. When they all stop, take your hands off the keys.', press: 'Press left once, and she goes home backwards with the crowd. When they all stop, press it again.' },
-    herring: 'All thirteen. The keys are the ones you know: over, up, down, turn, kick, back. On 13 take your hands off everything, and she looks back.',
-    'herring-places': { hold: 'Lead each of them to the number they start on, and hold space there for a second.', press: 'Lead each of them to the number they start on, and press space there.' },
-    'herring-middle': 'As you learned it, in the middle of the others. Hold down to begin.', 'herring-elbow': { hold: 'Oskar has your elbow. Hold left for two counts, and then take your hands off the keys.', press: 'Oskar has your elbow. Press left once, and once again after two counts.' },
+    'herring-across': { hold: 'Hold right for five counts, and let go on 6.', press: 'Press right once, and once again on 6.' },
+    'herring-far-side': { hold: 'Press up, press down, and then hold left.', press: 'Press up, down and left, once each.' },
+    'herring-over': { hold: 'Hold right to go with the crowd, and press up or down to stay in among people.', press: 'Press right once to go with the crowd, and up or down to stay in among people.' },
+    'herring-back': { hold: 'Hold left, and let go when they all stop.', press: 'Press left once, and once again when they all stop.' },
+    herring: { hold: 'Hold right for five, press up, press down, hold left for four, and let go.', press: 'Press right, and again on 6. Press up, down and left, and left again on 13.' },
+    'herring-places': 'Lead each of them to the number they start on, and press space there.',
+    'herring-middle': 'As you learned it, in the middle of the others.',
+    'herring-elbow': { hold: 'Hold left for two counts, and let go.', press: 'Press left once, and once again after two counts.' },
   });
   Object.assign(KINDS, { phrase: Phrase, flock: Flock, lead: Lead }); for (const k in PHRASES) BOUTS[k] = { kind: 'phrase', ...PHRASES[k] }; for (const k in FLOCKS) BOUTS[k] = { kind: 'flock', ...FLOCKS[k] }; BOUTS['herring-places'] = { kind: 'lead', as: 'place' };
   const stage = rooms['weighhouse-stage'], [zn, zf] = stage.z; stage.marks = { one: { x: 2.45, z: 1.7 }, four: { x: 3.35, z: 2.3 }, seven: { x: 4.2, z: 1.4 }, ten: { x: 5.05, z: 1.95 } }; stage.at.casimir = { x: 8.25, z: zn, face: Math.PI - .5 };
@@ -86,7 +95,7 @@ if (TWO) {
   over('go', function (was, ...a) { the = this; if (!heard) { heard = true; listen(this); } was(...a); });
   over('size', function (was) { fit(this.set); was(); });
   over('enter_', function (was, id) {
-    was(id); if (!ours(this)) return; const S = this.set, A = S.at; this.ambHere = false; this.watch = this.canon = this.crowd = this.ringing = this.curtain = null; this.walks = {}; forget(); const C = this.shown ||= {}; C.shirt = 0; C.phone = 0; C.env = 0;
+    was(id); if (!ours(this)) return; const S = this.set, A = S.at; this.ambHere = false; this.watch = this.canon = this.crowd = this.leaving = this.ringing = this.curtain = null; this.walks = {}; forget(); const C = this.shown ||= {}; C.shirt = 0; C.phone = 0; C.env = 0;
     if (id === 'vold-store') { C.coat = 1; const b = this.behind = new Body(this.m, { scale: 1.05, seed: 7 }); b.ground = this.b.ground; b.place(0, 0, .6); b.face = .6; return; } this.behind = null;
     this.person('Casimir', A.casimir); const c = this.people.Casimir.b; if (id === 'tram-terminus') { this.b.seatY = A.bench.y; c.seatY = A.sits.y; this.trams = { left: { x: 0, go: 0 }, right: { x: 0, go: 0 } }; }
     if (id === 'weighhouse-stage') PORTERS.forEach((n, i) => this.person(n, { x: [5.9, 6.7, 7.6, 5.5, 6.3, 7.15, 8.0, 5.05][i], z: [.95, 1.05, .9, .5, .45, .5, .4, .7][i], face: .5 }));
@@ -100,15 +109,15 @@ if (TWO) {
   function walkOn(w, dt) { for (const n in w.walks) { const o = w.walks[n], P = w.people[n]; if (!P) { delete w.walks[n]; continue; } const b = P.b, dx = o.x - b.x, dz = o.z - b.z, v = Math.abs(dx) < .04 ? 0 : clamp(dx * 2.6, -o.v, o.v); P.path = null; o.s += clamp(v - o.s, -5 * dt, 5 * dt); if (Math.sign(o.s) !== Math.sign(dx) && Math.abs(dx) < .04) o.s = 0; b.z += clamp(dz, -.7 * dt, .7 * dt); b.going = o.s; if (Math.abs(o.s) < .05) b.face = o.face ?? b.face; stride(w, b, dt, o.s, o.back); if (Math.abs(dx) < .05 && Math.abs(dz) < .03) { delete w.walks[n]; b.going = 0; o.then?.(); } } }
 
   // ---- every frame ----
-  const taken = w => w.bout?.owns?.(); // while a round has the keys they do not walk her
+  const taken = w => w.leaving || w.bout?.owns?.(); // while a round has the keys they do not walk her, nor while she watches the square empty
   over('update', function (was, dt) { const K = this.keys; this.dt2 = dt; const B = this.bout; if (this.b.chair > .5 && !this.seated && (K.left || K.right)) this.b.want.chair = this.b.chair = 0; if (taken(this)) this.keys = {}; try { was(dt); } finally { if (this.keys !== K) this.keys = K; } });
   over('hold_', function (was, L, h) { return was(L, this.set.size ? h * .74 : h); }); // out of doors, with room round them
-  over('zones', function (was, dt) { if (!this.finale && !this.watch) was(dt); });
+  over('zones', function (was, dt) { if (!this.finale && !this.watch && !this.leaving) was(dt); });
   over('dancing', function (was, dt) {
     was(dt); if (!ours(this)) return; const S = this.set, X = this.shown ||= {}, P = this.people || {}, C = P.Casimir;
-    if (S.edge_) { const e = S.edge_(this.b.z) - .35; this.b.x = clamp(this.b.x, S.middle - e, S.middle + e); if (X.sq !== 'gone' && !this.crowd) crowd(this, X.sq || 'left'); if (this.crowd && this.bout?.data.kind !== 'flock') { X.sq = this.crowd.where === 'going' ? X.sq : this.crowd.where; flockOn(this, dt, 0, [{ b: this.b, lane: -1 }]); }
-      if (this.crowd?.last) { const o = this.crowd.last; o.s = o.b.x > S.home + 1.3 ? -o.v : 0; o.b.going = o.s; o.b.hands = { r: { p: [.3, 1.0, .12], dir: [1, -.1, 0], palm: [0, 1, 0], curl: .5 }, l: { p: [.3, 1.0, -.05], dir: [1, -.1, 0], palm: [0, 1, 0], curl: .5 } }; stride(this, o.b, dt, o.s, false); }
-      for (const k of ['left', 'right']) { const T = this.trams[k]; if (T.go && Math.abs(T.x) > 1500) T.go = 0; if (X.sq === 'gone' && !T.go) { T.x = k === 'left' ? -1500 : 1500; } if (T.go) { T.v = (T.v || 0) + dt * 90; T.x += T.go * T.v * dt; } T.open = k === 'left' ? X.sq === 'home' || X.sq === 'left' : X.sq === 'left' || X.sq === 'right'; } }
+    if (S.edge_) { const e = S.edge_(this.b.z) - .35; this.b.x = clamp(this.b.x, S.middle - e, S.middle + e); if (X.sq !== 'gone' && !this.crowd) crowd(this, X.sq || 'left'); if (this.leaving) this.leaving.update(dt); else if (this.crowd && this.bout?.data.kind !== 'flock') { X.sq = this.crowd.where === 'going' ? X.sq : this.crowd.where; flockOn(this, dt, 0, [{ b: this.b, lane: -1 }]); }
+      if (this.crowd?.last) { const o = this.crowd.last, on = !this.leaving; if (on) { o.s = o.b.x > S.home + 1.3 ? -o.v : 0; o.b.going = o.s; } o.b.hands = { r: { p: [.3, 1.0, .12], dir: [1, -.1, 0], palm: [0, 1, 0], curl: .5 }, l: { p: [.3, 1.0, -.05], dir: [1, -.1, 0], palm: [0, 1, 0], curl: .5 } }; if (on) stride(this, o.b, dt, o.s, false); }
+      for (const k of ['left', 'right']) { const T = this.trams[k]; if (T.go && Math.abs(T.x) > 1500) T.go = 0; if (X.sq === 'gone' && !T.go) { T.x = k === 'left' ? -1500 : 1500; } if (T.go) { T.v = (T.v || 0) + dt * (k === 'left' ? 480 : 260); T.x += T.go * T.v * dt; } T.open = k === 'left' ? !this.leaving?.shut && (X.sq === 'home' || X.sq === 'left') : X.sq === 'left' || X.sq === 'right'; } }
     watchOn(this, dt); walkOn(this, dt);
     if (this.canon && !this.watch) for (const o of canon(this, this.canon.c)) { const b = P[o.who].b, c = clamp(1 - o.late, 1, 13.98); o.place = this.canon['p' + o.who] ||= { x: o.x, z: o.z, ref: frameAt(1), turn: 0, scale: b.scale }; b.clip = 1 - o.late > .5 ? { f: frameAt(c), place: o.place, own: this.canon, loud: .15 } : null; } /* until just before their own count they stand and wait */
     if (C && !C.gone) { const b = C.b, o = b.clip || this.walks.Casimir; C.hold = X.env ? 'letter' : null; b.hands = X.phone ? { r: { p: [.12, b.chair > .5 ? 1.13 : 1.52, .13], dir: [-.2, .9, -.3], palm: [-.2, 0, -1], curl: .7 }, l: null } : X.env && !o ? HOLD.offer : { l: null, r: null }; }
@@ -149,7 +158,7 @@ if (TWO) {
   W.squareAt = function (front, g, V) {
     const S = this.set, k = V.S / S.k * 1, T = this.trams; for (const n of ['left', 'right']) { const t = T[n]; if (Math.abs(t.x) > 1400) continue; front.push([S.lanes[0] - 1.0, () => { const s = S.size((S.rail - S.f) / (S.k * .28)) * V.S, w = 9.2 * s, h = w * 710 / 1770, /* its doors are then 2.3 m */ [x, y] = pixel(this, V, S.tram[n] + t.x, S.rail); const id = t.open && !t.go ? 'tram-open' : 'tram-shut', A = this.art && piece; g.save(); g.translate(n === 'left' ? x - w : x + w, y - h); if (n === 'right') g.scale(-1, 1); /* each has its nose the way it goes */ drawFit(g, id, w, h); g.restore(); }]); }
     if (T.right.x > 1400 || T.right.go) front.push([S.lanes[0] - 1.2, () => { const [x, y] = pixel(this, V, ...S.at.post), u = 94 * V.S / S.k; line(g, [[x, y], [x, y - 2.5 * u]], { w: 4, seed: 3, straight: true }); const q = [[x, y - 2.5 * u], [x + .5 * u, y - 2.5 * u], [x + .5 * u, y - 2.05 * u], [x, y - 2.05 * u]]; shape(g, q, '#8e939b', { straight: true }); line(g, [...q, q[0]], { w: 1.8, seed: 4, straight: true }); }]);
-    for (const p of [...this.crowd?.list || [], ...(this.crowd?.last ? [this.crowd.last] : [])]) { const b = p.b, V2 = this.at(b.z), x = V2.x(b.x); if (x < V.x(0) - 40 || x > V.x(S.width) + 40) continue; front.push([b.z, () => { this.stand(g, V2, { chair: 0, lie: 0 }, { x: b.x, y: 0, z: b.z }); const front = b.z > this.b.z && Math.abs(b.x - this.b.x) < .5 && this.bout; p.a = (p.a ?? 1) + ((front ? .42 : 1) - (p.a ?? 1)) * .12; flat(this, g, 'crowd' + p.i, b, p.look, V2, { a: p.a }); /* whoever is between us and her is seen through */ }]); }
+    for (const p of [...this.crowd?.list || [], ...(this.crowd?.last ? [this.crowd.last] : [])]) { const b = p.b, V2 = this.at(b.z), x = V2.x(b.x); if (x < V.x(0) - 40 || x > V.x(S.width) + 40) continue; front.push([b.z, () => { this.stand(g, V2, { chair: 0, lie: 0 }, { x: b.x, y: 0, z: b.z }); const front = b.z > this.b.z && Math.abs(b.x - this.b.x) < .5 && (this.bout || this.leaving); p.a = (p.a ?? 1) + ((front ? .42 : 1) - (p.a ?? 1)) * .12; flat(this, g, 'crowd' + p.i, b, p.look, V2, { a: p.a * (p.fade ?? 1) }); /* whoever is between us and her is seen through */ }]); }
   };
   const drawFit = (g, id, w, h) => { const A = the.art[id]; if (A?.ready) { g.imageSmoothingQuality = 'high'; g.drawImage(A.img, 0, 0, w, h); } };
   // the studio seen from the store: small, bright, and behind glass
@@ -158,12 +167,14 @@ if (TWO) {
     if (o) at = poseAt(this, o.f ?? frameAt(o.from), { ...o.place, ref: frameAt(11.6), scale: 1.05 }, q); else { B.update(this.dt2 || 0, null); q.set(B.pose); }
     g.save(); g.beginPath(); g.rect(V.x(a), V.y(hi, 0), (b - a) * V.S, (hi - lo) * V.S); g.clip(); flat(this, g, 'through', { pose: q, gy: 0, clip: o ? 1 : 0, walkW: 0 }, inGlass.casimir, { S: s, x: x => X + x * s, y: (y, z) => Y - y * s + z * s * .2 }); g.fillStyle = 'rgba(214,220,206,.18)'; g.fillRect(V.x(a), V.y(hi, 0), (b - a) * V.S, (hi - lo) * V.S); g.restore();
   };
-  over('stageFloor', function (was, g, V) { was(g, V); const S = this.set; if (!S.marks || !this.shown?.marks) return; for (const n in S.marks) { const m = S.marks[n], A = this.at(m.z), B = this.bout, on = B?.data.kind === 'lead' && B.here === n; g.save(); g.translate(A.x(m.x), A.y(0, m.z)); g.scale(1, .55); write(g, String(NUMBER[n]), 0, .16 * A.S, .5 * A.S, { align: 'center', color: '#efe6d0', a: on ? 1 : .8, tilt: 0 }); g.restore(); } const B = this.bout; });
+  over('stageFloor', function (was, g, V) { was(g, V); const S = this.set; if (!S.marks || !this.shown?.marks) return; const B = this.bout?.data.kind === 'lead' && !this.bout.over ? this.bout : null, zf = S.z[1] + .55; for (const n in S.marks) { // the numbers are along the front edge, each straight before its place, so that nobody ever stands on one. The one that is asked for is lit, and so is its place
+    const m = S.marks[n], A = this.at(m.z), F = this.at(zf), x = A.x(m.x), on = B?.here === n, ask = B?.now_?.mark === n; if (B) { g.save(); g.lineWidth = A.S * (ask ? .035 : .018); g.strokeStyle = ask ? '#ffd27a' : '#efe6d0'; g.globalAlpha = ask ? 1 : on ? .9 : .4; g.beginPath(); g.ellipse(x, A.y(0, m.z), .38 * A.S, .15 * A.S, 0, 0, Math.PI * 2); if (ask) { g.save(); g.globalAlpha = on ? .4 : .2; g.fillStyle = '#ffd27a'; g.fill(); g.restore(); } g.stroke(); g.restore(); }
+    g.save(); g.translate(x, F.y(0, zf)); g.scale(1, .7); write(g, String(NUMBER[n]), 0, .12 * F.S, (ask || on ? .5 : .42) * F.S, { align: 'center', color: ask ? '#ffd27a' : '#efe6d0', a: ask || on ? 1 : .75, tilt: 0 }); g.restore(); } });
   over('floorMarks', function (was, g, V, B, D, pt) { was(g, V, B, D, pt); if (B instanceof Phrase && !B.running && !B.over) { const A = this.at(B.place.z), x = A.x(B.place.x), y = A.y(0, B.place.z), u = A.S * .13; g.save(); g.lineCap = 'butt'; for (const [a, b] of [[-1, 1], [1, 1]]) { g.strokeStyle = '#c98078'; g.lineWidth = u * .3; g.beginPath(); g.moveTo(x - a * u, y - b * u * .5); g.lineTo(x + a * u, y + b * u * .5); g.stroke(); } g.restore(); } });
   over('heldThing', function (was, g, V, b, pose, what, when) { if (what !== 'letter') return was(g, V, b, pose, what, when); if (!when) return; const h = b.joint('lHand', pose), x = V.x(h[0]), y = V.y(h[1], h[2]), u = V.S, q = [[x - .02 * u, y - .07 * u], [x + .2 * u, y - .1 * u], [x + .21 * u, y + .03 * u], [x - .01 * u, y + .05 * u]]; shape(g, q, '#e6d7a2', { straight: true }); line(g, [...q, q[0]], { w: 1.3, seed: 8, straight: true }); });
   over('drawBerit', function (was, g, V, B, D, pt) { was(g, V, B, D, pt); if (!this.shown?.shirt || !ours(this)) return; const h = this.b.joint('rHand'), x = V.x(h[0]), y = V.y(h[1], h[2]), u = V.S, q = [[x - .16 * u, y - .05 * u], [x + .12 * u, y - .06 * u], [x + .13 * u, y + .05 * u], [x - .15 * u, y + .06 * u]]; shape(g, q, '#a3a19a', { straight: true }); line(g, [...q, q[0]], { w: 1.4, seed: 9, straight: true }); line(g, [[x - .15 * u, y], [x + .12 * u, y]], { w: 1, seed: 10 }); });
   over('blitThing', function (was, g, T, V) { const c = T.id === 'drape-left' && this.curtain; if (!c) return was(g, T, V); const a = Math.sin(c.t * 1.5) * .018 * Math.exp(-c.t / 5), x = V.x(T.box[0]); g.save(); g.transform(1, 0, a, 1, 0, 0); g.translate(-a * V.y(T.box[3], 0) * 0, 0); was(g, T, V); g.restore(); });
 
   // ---- a door before its time, or a thing: somebody says what is still to do ----
-  addEventListener('keydown', e => { if (e.key !== ' ' || e.repeat || !the || !ours(the) || the.bout || the.finale || the.nearest() || !Object.keys(the.hot).length) return; const id = ['store-door', 'studio-door', 'square-edge'].find(n => { const s = the.set.spots[n]; return s && Math.abs(s.x - the.b.x) < .5; }) || Object.keys(the.set.spots).find(n => Math.abs(the.set.spots[n].x - the.b.x) < .4) && 'thing'; if (id && the.t - (the.early2 || -9) > 2) { the.early2 = the.t; the.remark(id, 'early'); } }, true);
+  addEventListener('keydown', e => { if (e.key !== ' ' || e.repeat || !the || !ours(the) || the.bout || the.finale || the.leaving || the.nearest() || !Object.keys(the.hot).length) return; const id = ['store-door', 'studio-door', 'square-edge'].find(n => { const s = the.set.spots[n]; return s && Math.abs(s.x - the.b.x) < .5; }) || Object.keys(the.set.spots).find(n => Math.abs(the.set.spots[n].x - the.b.x) < .4) && 'thing'; if (id && the.t - (the.early2 || -9) > 2) { the.early2 = the.t; the.remark(id, 'early'); } }, true);
 }

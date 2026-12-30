@@ -178,11 +178,10 @@ In scene 7 the same running is taken away from her. The crowd's turns stop match
 |---|---|---|
 | `herring-warped`, at the mirror | Casimir now | 24 |
 | The one count more, seen through the glass (from `herring-find-out`) | Casimir now | 5 |
-| `herring`, as it was, after the square | the company twenty years ago, from one take | 31 |
 | `count-lost` | Berit now | 20 |
 | The form chosen: `herring` with him in the middle, or `herring-left`, or `herring-remade` | Casimir and the porters | 31, 15 or 31 |
 
-About 1:50 seen. To film: `herring` 31, `herring-warped` 24, `herring-remade` 31, `count-lost` 20, `herring-find-out` 20, `berit-run-turn` 6, `berit-run-stop` 6. Together 2:18.
+About 1:20 seen. The canon is seen once, at the end: on the square it is only told. To film: `herring` 31, `herring-warped` 24, `herring-remade` 31, `count-lost` 20, `herring-find-out` 20, `berit-run-turn` 6, `berit-run-stop` 6. Together 2:18.
 
 **The music**
 

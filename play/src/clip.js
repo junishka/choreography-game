@@ -59,9 +59,10 @@ function steps(w, b, level) { // a foot is heard where it comes down in the fram
 
 // Somebody going along the picture on the captured walking cycle, forwards or backwards. v: metres a second, less than nothing is to the left.
 // back: they go one way and face the other. Their feet stay on the ground because the cycle turns exactly as fast as they go
-export function stride(w, b, dt, v, back) {
-  const s = Math.abs(v), W = smooth(0, .6, s), K = b.scale || 1; b.t += dt; b.phase = (b.phase + (back ? -1 : 1) * s * dt / (b.stride / 1000 * K) + 1) % 1; b.x += v * dt; b.vx = b.vz = 0;
-  const to = s > .05 ? (v > 0) !== !!back ? .12 : Math.PI - .12 : b.face ?? b.heading; let d = to - b.heading; d = Math.atan2(Math.sin(d), Math.cos(d)); if (Math.abs(d) > 2.4 && Math.sin(b.heading + d / 2) < 0) d += d > 0 ? -2 * Math.PI : 2 * Math.PI; b.heading += clamp(d * (1 - Math.exp(-8 * dt)), -9 * dt, 9 * dt); b.face = to;
+// aim: a heading to go along instead, into the picture or out of it as well
+export function stride(w, b, dt, v, back, aim) {
+  const s = Math.abs(v), W = smooth(0, .6, s), K = b.scale || 1; b.t += dt; b.phase = (b.phase + (back ? -1 : 1) * s * dt / (b.stride / 1000 * K) + 1) % 1; if (aim == null) b.x += v * dt; else { b.x += s * Math.cos(aim) * dt; b.z += s * Math.sin(aim) * dt; } b.vx = b.vz = 0;
+  const to = aim != null ? aim : s > .05 ? (v > 0) !== !!back ? .12 : Math.PI - .12 : b.face ?? b.heading; let d = to - b.heading; d = Math.atan2(Math.sin(d), Math.cos(d)); if (Math.abs(d) > 2.4 && Math.sin(b.heading + d / 2) < 0) d += d > 0 ? -2 * Math.PI : 2 * Math.PI; b.heading += clamp(d * (1 - Math.exp(-8 * dt)), -9 * dt, 9 * dt); b.face = to;
   const P = CLIPS['berit-stand'](b), Q = W > .01 ? CLIPS['berit-walk'](b) : P, C = Math.cos(b.heading), S = Math.sin(b.heading), y = b.ground(b.x) * 1000;
   for (let i = 0; i < P.length; i += 3) { const x = lerp(P[i], Q[i], W), z = lerp(P[i + 2], Q[i + 2], W); b.pose[i] = b.x * 1000 + (x * C - z * S) * K; b.pose[i + 1] = y + lerp(P[i + 1], Q[i + 1], W) * K; b.pose[i + 2] = b.z * 1000 + (x * S + z * C) * K; }
 }

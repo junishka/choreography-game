@@ -44,7 +44,7 @@ Berit: And in Inward?
 Casimir: In Inward we were very young. Learn it first, and then tell me I'm wrong.  
 Casimir: Turn in for two, walk for four, and stop on six.  
 Casimir: Next to me, please. Not behind.  
-*[Aim: Learn the way across. Turn in for two, then walk, and stop on six.]*  
+*[Aim: Learn the way across, and stop on six.]*  
 **[She does it: herring-across]**  
 
 Berit: You look at the mirror the whole way over.  
@@ -140,8 +140,6 @@ Casimir: From the top, then. All of it.
 **[She does it: herring]**  
 
 The seven of them used to start three counts apart, so there was always somebody still on the way.  
-*[She watches: herring]*  
-*[Aim: Watch Herring as it used to be.]*  
 You weren't in Herring. You stood at the side, waiting for your solo. On thirteen they all looked back, away from you, and you saw seven backs.  
 The last tram has gone without you both. Casimir sits down, out of breath, and lets you see it.  
 *[Aim: Ask Casimir about opening night.]*  

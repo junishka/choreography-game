@@ -98,7 +98,7 @@ Minutes are estimates by adding up, not timed. Reading is reckoned at 200 words 
 ### 4. The square
 
 - **Place:** `tram-terminus`, night, wet stone. **There:** Casimir, forty people, a driver, an old man with a cake box.
-- **She does:** runs over in the crowd. Runs back in it, backwards, and lets go of everything on thirteen. Then the square is empty and she dances all thirteen counts with Casimir at full speed. Then watches the company of twenty years ago (21 s).
+- **She does:** runs over in the crowd. Runs back in it, backwards, and lets go of everything on thirteen. Then the square is empty and she dances all thirteen counts with Casimir at full speed. Before that the crowd is seen to get on, and both trams go. That the seven started three counts apart is told in one line; the canon is first seen on the stage, at the end.
 - **She comes out knowing:** the whole section, and what its last count is for. Also that on that count seven people always had their backs to the place where she stood. The game says so once and draws no conclusion. (It is true of the frames: they end at the audience's left, facing right, and she waited at the left.)
 
 ### 5. The bench
@@ -124,22 +124,22 @@ The dented roller (an optional look), the fishing net, the tram ride, and runnin
 
 ## 4. The learning ladder
 
-Six moves. No key does what another has done, and no round is asked twice.
+Six moves, two holds and two taps. The first two moves are one hold of five and the last three are one hold of four, as in chapter one, so the hands have less to remember than the feet.
 
 | Move | Frames | Counts | First met | Who shows it | What the hands do |
 |---|---|---|---|---|---|
-| 1. The turn in | 1165 to 1229 | 1, 2 | studio | Casimir | press **Down** on 1, let it up on 2 |
-| 2. The long walk | 1230 to 1359 | 3 to 6 | studio | Casimir | hold **right**, let go on 6 |
+| 1. The turn in | 1165 to 1229 | 1, 2 | studio | Casimir | hold **right** from 1 |
+| 2. The long walk | 1230 to 1359 | 3 to 6 | studio | Casimir | the same hold; let go on 6 |
 | 3. Up and down | 1360 to 1425 | 7, 8 | studio | Casimir | tap **Up**, tap **Down** |
-| 4. The turn and the kick | 1426 to 1490 | 9, 10 | studio | Casimir | tap **left** on 9; **space** on 10 |
-| 5. The way back, backwards | 1491 to 1555 | 11, 12 | square | the crowd, then Casimir | hold **left**; she goes left and keeps facing right; the hop comes by itself |
+| 4. The turn and the kick | 1426 to 1490 | 9, 10 | studio | Casimir | hold **left** from 9 |
+| 5. The way back, backwards | 1491 to 1555 | 11, 12 | square | the crowd, then Casimir | the same hold (pressed on 11 when the round begins there); she goes left and keeps facing right; the hop comes by itself |
 | 6. Up, and look back | 1556 to 1589 | 13 | seen through the glass; done in the square | Casimir when alone; the crowd | **nothing**. Hands off the keys for one count |
 
 | Round | Where | What is asked | What is new in it |
 |---|---|---|---|
 | `herring-across` | studio | 1 to 6 | moves 1 and 2, beside Casimir |
 | `herring-far-side` | studio | 7 to 10, from the far side where the last round ended | moves 3 and 4 |
-| `herring-over` | square | cross in the crowd | people; her own running |
+| `herring-over` | square | cross in the crowd | people; keeping their pace |
 | `herring-back` | square | back in the crowd, and stop | moves 5 and 6; the middle; Casimir trying to get past |
 | `herring` | square, empty | 1 to 13 | the first time it is one thing; full speed; no mirror |
 | `herring-places` | stage | lead three porters to their marks | she is the one who places people; it shows what "three counts apart" looks like |
@@ -151,10 +151,10 @@ Six moves. No key does what another has done, and no round is asked twice.
 One bout plays a run of counts from one tracked clip. The clip is the figure: the player's keys drive it, they do not replace it.
 
 - **Before it starts** she stands on the first frame. The first right key starts count one on the music's next group of three pulses. Nobody has to come in on a moving count.
-- **The strip** shows the numbers of this round only, and under each the key for it. A number is lit for its whole length. N hides the numbers. The words for each: turn in, walk, up, down, turn, kick, back, look.
+- **The strip** shows the numbers of this round only, and under them the keys: a hold is one long bar, a tap is one key. A number is lit for its whole length. N hides the numbers. The words: turn in, walk, turn, kick, back, look.
 - **Right** is the right key at any time within half a count either side. The clip runs on without a hitch.
 - **Not pressed:** at the end of that half count the clip slows to a tenth and she hangs in the shape she is in while the music goes on. When the key comes, it goes on from the next group of three pulses. So being late costs a wait and never a restart.
-- **Walk held too long** (2 and 5): she takes one more step in place and stops. **Let go early:** she stops in mid-stride and hangs. Either way somebody says so once (`off1` to `off3`).
+- **Held too long** (6): she hangs there. A hold may be let go of while its last count is lit, as in chapter one, or on the number after it. **Let go early:** she stops in mid-stride and hangs. Either way somebody says so once (`off1` to `off3`).
 - **13:** if anything is held, she stays down in the bow. That is his version, and he says so. As soon as everything is let go she comes up.
 - **How sure:** the share of counts that did not hang. `herring` writes up to 0.7, `herring-elbow` up to 0.9.
 - **It ends** after the round is done once, however many times she hung. Nothing is repeated. M dances it for her.
@@ -164,11 +164,11 @@ One bout plays a run of counts from one tracked clip. The clip is the figure: th
 
 ## 5. New for the hands: running in a crowd (`kind=flock`)
 
-She is moved by the arrows as anywhere, with Shift to run. The crowd is not an obstacle and not a score. It is a place to be in.
+She is moved by the arrows as anywhere, and while the arrow is held she keeps the pace of the people round her: there is no key for running. The crowd is not an obstacle and not a score. It is a place to be in.
 
 **The people.** 40 in all, about 25 in the picture at once. Each has a lane (depth, 6 to 8 lanes over 2.5 m), a wished speed, and a place in the crowd. Speeds 1.3 to 1.9 m/s. Each keeps 0.55 m from the one in front by slowing, and leans a little towards the middle of the crowd. They stay in their lanes, so nobody walks through anybody. She gets a lane too, and Up and Down change it.
 
-**Close enough.** Count the people within 1.4 m of her. Two or more, with somebody on each side along the way they are going, is *in*. She is drawn painted and everyone near her is; the feet around her sound close; the clarinet locks. Fewer is *out*: the paint thins and the music drops notes, the same as an uncertain count.
+**Close enough.** Count the people within 1.7 m of her. Two or more, with somebody on each side along the way they are going, is *in*. She is drawn painted and everyone near her is; the feet around her sound close; the clarinet locks. Fewer is *out*: the paint thins and the music drops notes, the same as an uncertain count.
 
 **Too close.** Under 0.35 m for half a second, that person steps aside to the next lane and leaves a gap. The more she shoves, the emptier it is round her.
 
@@ -190,7 +190,6 @@ She is moved by the arrows as anywhere, with Shift to run. The crowd is not an o
 |---|---|---|---|---|
 | `herring-warped` | 1165 to 1555, holding the last | own | Casimir | 13, and 1 held |
 | `herring-alone` | 1472 to 1589 | own | Casimir, through the glass | 4, and 1 held |
-| `herring` | 1165 to 1589 | own | the seven, in three groups (3, 2, 2) starting three counts apart | 21 |
 | `count-lost` | porters 1165 to 1589; Berit stands and looks | own | Berit, Wen, Mags, Oskar | about 7, then until the page goes on |
 | `herring-restored` | 1165 to 1589 | own | four starts, three counts apart: Wen's group, Oskar's, Casimir with two porters, then Mags's. Each group holds 13 until the last is up, so Casimir is looking back at Mags | 24 |
 | `herring-left` | none | own | seven lamps: each comes on at the left, its light goes over in counts 3 to 6, stays, comes back in 11 and 12, and stays lit for 13 | 21 |
@@ -240,7 +239,7 @@ The branches are 68, 74 and 74 words. None is said to be right.
 **Learning kinds**
 - `phrase`: section 4. The largest piece of work, and every later chapter can use it.
 - `flock`: section 5.
-- `place` with people: `laying-out-places` with a porter walking behind her in place of a pair in her hands. Marks 1, 7 and 10 are to be filled, 4 stays empty for her. Hold space for a second and they stay. Two more porters follow each of Mags and Oskar, and one follows Wen.
+- `place` with people: `laying-out-places` with a porter walking behind her in place of a pair in her hands. Marks 1, 7 and 10 are to be filled, 4 stays empty for her. Press space there once and they stay. The number asked for is lit. A press anywhere else is answered on the slip. Two more porters follow each of Mags and Oskar, and one follows Wen.
 
 **Dances**
 - The tracked clip on any figure from any frame to any frame, at a speed, starting late by so many counts: `remembered.js` does nearly all of it now.

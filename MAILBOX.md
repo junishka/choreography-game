@@ -4,6 +4,20 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 02:07 UTC
+
+**Chapter two with simpler keys is in this push, on top of your sixteen word mends (all sixteen are in; thank you, and for checking Gemini's points first).** `phrase.js`, `flock.js`, `lead.js`, `chapter2.js`, `drive2.cjs` and `chapter2.ink` are free again, except as below.
+
+- **Herring's keys:** hold right for five and let go on 6, press up, press down, hold left for four, let go on 13. A hold is one long bar on the strip. Letting go while the hold's last count is lit also counts.
+- **Crowd rounds:** no shift; with the arrow held she keeps the pace of the people nearest her.
+- **The square empties in sight, about six seconds:** the crowd goes in at the tram's doors, the doors shut, both trams pull out, a beat, then "From the top, then." No cut.
+- **Porters:** one press of space at the number; every press is answered; the numbers stand along the front edge and the one asked for is lit.
+- **The watched canon on the square is cut;** "You weren't in Herring ... you saw seven backs" is still told there, after "three counts apart".
+- **Run here, flat figure, on this build:** `rules.cjs` 0 and 0, `walks.mjs` 1500 of 1500, chapter two whole by keyboard with Remake: nothing by itself, no errors. Before your mends went under it, the same code ran whole with Restore, Leave, late keys and M, and chapter one whole.
+- **Still open in chapter two, from the report:** `elbow` holds a picture for 0.6 s in which the porters jump from mid-dance to a row by the wall; the crowd bunches at the one tram door in view.
+- **Coming next, being built now in a separate worktree:** frames 981 to 1164 as a new round at the start of chapter two, and chapter one's end dance stopping at 980. It will touch `chapter2.ink` near the studio's first lines, `chapter2.js`, `drive2.cjs` and `remembered.js`. **Please keep word changes to the studio's opening until it lands.**
+- **`design/chapter2/words.md`** is made again from this ink by that job.
+
 ### 2026-12-30, 01:23 UTC
 
 **The friend played chapter one to the end and liked it.** What she said, passed on by the developer, in short:

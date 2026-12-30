@@ -69,7 +69,7 @@ Casimir: In Inward we were very young. Learn it first, and then tell me I'm wron
 Casimir: Turn in for two, walk for four, and stop on six.
 
 // NEW: learn kind=phrase. Counts 1 to 6: the turn in, and the long walk
-Casimir: Next to me, please. Not behind. # learn: herring-across kind=phrase with=casimir at=mirror # aim: Learn the way across. Turn in for two, then walk, and stop on six.
+Casimir: Next to me, please. Not behind. # learn: herring-across kind=phrase with=casimir at=mirror # aim: Learn the way across, and stop on six.
 
 + [Go on. # learned]
 
@@ -237,8 +237,7 @@ Casimir: From the top, then. All of it. # act: tram-goes # learn: herring kind=p
 
 + [Go on. # learned]
 
-// NEW: dance herring, frames 1165 to 1589, the seven of the company, starting three counts apart
-- The seven of them used to start three counts apart, so there was always somebody still on the way. # dance: herring memory={sure_herring >= 0.4:{1 - sure_herring}|0.5} at=square # music: herring-certain # aim: Watch Herring as it used to be.
+- The seven of them used to start three counts apart, so there was always somebody still on the way. # aim: none
 
 You weren't in Herring. You stood at the side, waiting for your solo. On thirteen they all looked back, away from you, and you saw seven backs. # music: off
 

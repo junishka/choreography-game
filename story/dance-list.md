@@ -137,7 +137,7 @@ The ids are mine. What to do is the designer's.
 | `inward-marked` | 1 | 0:15 | A | Berit at 44, on a tram | seated, hands only | on the spot |
 | `laying-out` | 1, 3, 18 | 0:27 | A | the company as it was, ages 19 to 59 | standing to floor | travels one way |
 | `laying-out-warped` | 1 | 0:17 | A | Ambrose at 60, at a bench | standing | travels a little |
-| `herring` | 2, 3, 18 | 0:31 | A | the company as it was | standing | travels all over |
+| `herring` | 3, 18 | 0:31 | A | the company as it was | standing | travels all over |
 | `mooring-noor` | 4, 6, 18 | 0:29 | A | Noor at 28 | standing | on the spot, then a slow turn |
 | `mooring-piet` | 5, 6, 18 | 0:29 | A | Piet at 29 | standing | on the spot, then a slow turn |
 | `ebb` | 8, 9, 18 | 0:29 | A | Sunniva at 31 | standing to kneeling | on the spot |
