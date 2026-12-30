@@ -301,6 +301,11 @@ function placeSeven(P, o) {
     const len = BARS[own] * STEPS, k = Math.floor((P - base) / len); return { c: k, a: base + k * len, b: base + (k + 1) * len, pass, time, own, base, bar: k, arc: ARC[time][own] * (own === 5 ? .88 + .08 * k : 1), sing: true };
   }
   if (plan === 'laying') { const e = Math.floor(P / 44), k = e - (o.intro ?? 0); return laying(k, e * 44, { pass: Math.max(0, k >> 3), arc: 1, base: 0, k, sing: k >= 0 && (k & 7) < 6 }); }
+  if (plan === 1 && o.ending === 'herring' && !o.square) {
+    const len = 13 * STEPS, n = Math.floor(P / len);
+    if (n >= 3) return { c: 0, a: 3 * len, b: 3 * len + STEPS, own: 1, bar: 0, pass: 0, base: 0, sing: false, arc: 1, end: true };
+    if (n === 2) { const lp = (P - 2 * len) / STEPS; return { c: lp < 6 ? 2 : 3, a: 2 * len, b: 3 * len, own: 1, bar: 2, pass: 0, base: 0, sing: true, arc: 1, cadence: true }; }
+  }
   const len = (o.square ? 12 : BARS[plan]) * STEPS, n = Math.floor(P / len), k = n - (o.intro ?? 2); // two chords to walk in, the phrase twice, and twice without it
   return { c: ((k % 4) + 4) % 4, a: n * len, b: (n + 1) * len, own: plan, bar: ((k % 4) + 4) % 4, pass: Math.max(0, k >> 4), base: 0, sing: k >= 0 && k % 16 < 8, arc: k < 0 ? .7 : k % 16 < 8 ? 1 : .85 };
 }
@@ -310,11 +315,19 @@ function writtenChairs(v, P, o) {
   const at = placeSeven(P, o), C = FIELDS_SEVEN[at.c], out = [], tape = v === TAPE, round = o.plan === 'round', p = (P - (at.start ?? at.a)) / STEPS, remade = o.state?.[v] === 'remade';
   const add = (seat, pulses, midi, vel, keep, x) => out.push({ seat, inst: SEATS[seat]?.[0], d: pulses * STEPS, midi, vel, keep, w: keep > .9 ? 1 : keep > .5 ? .8 : .4, start: false, gain: .47, level: true, ...x });
   if (v > 0 && v < 7) { // the other six
-    if (at.end || (round && at.own === 0)) return out;
+    if (at.end) {
+      if (o.ending === 'herring' && v === 1 && P === at.a) {
+        add(null, 1, 69, LIFT[1] * .88, 1.2, { inst: undefined, tune: true, start: true, free: true, ending: true, sec: 3.68, gain: 1, take: { fade: 1 } });
+        if (remade) add(null, 1, 64, .45 * .95, .9, { inst: undefined, free: true, ending: true, sec: 3.68, gain: 1, take: { fade: 1 } });
+      }
+      return out;
+    }
+    if (round && at.own === 0) return out;
     const all = at.own === 6 && round && (v === 1 || v === 3 || v === 4), pair = round && at.time && (at.own === 2 || at.own === 3) && (v === 2 || v === 3), low = round && at.time && at.own === 4 && v === 1; // everybody takes the last phrase; the two halves of Mooring meet; the clarinet goes along under the voice
     const line = at.sing && (round ? (at.own === v || pair ? v : all ? 6 : low ? 4 : 0) : o.tunes?.includes(v) ? v : 0), hush = round && at.own === 6 && at.bar === 3 && p >= 5; // the last five is left to one organ
     if (line) {
-      let t = 0; for (const [m, d] of TUNE_SEVEN[line][at.bar]) {
+      const row = at.cadence && line === 1 ? HERRING_CADENCE : TUNE_SEVEN[line][at.bar];
+      let t = 0; for (const [m, d] of row) {
         if (m && p === t && !(hush && v !== 6)) { const vel = LIFT[v] * at.arc * (hush ? .4 : 1) * (all ? .72 : low ? .7 : pair && at.own !== v ? .8 : 1), n = Math.min(d, (at.b - P) / STEPS); add(null, v === 5 ? 1 : n - .1, m - (low ? 12 : 0), vel, t ? (d >= 3 ? .8 : .55) : 1.1, { inst: undefined, tune: true, start: !t, free: v !== 5, ring: v === 5, gain: 1 });
           if (v === 5 && d > 1) add(null, 1, C.fig[2], .34 * at.arc, .4, { inst: undefined, after: STEPS, gain: 1, ring: true }); // the left hand keeps the pulse going under the longer strokes
           if (remade) add(null, n - .3, underOf(C, m), .45 * at.arc, .4, { inst: undefined, gain: 1 }); }
@@ -331,15 +344,30 @@ function writtenChairs(v, P, o) {
   if (P % STEPS) return out;
   if (o.band && !tape && at.own === 0) return writtenBand(P, at, p, o);
   const roll = (t, midis, n, vel, seat = 'hand') => midis.forEach((m, i) => add(i || seat !== 'hand' ? seat : 'low', n, m, vel, 1.1, { after: i * .3, free: true }));
-  if (at.end) { if (P === at.a) { roll(0, [45, 57, 64, 71, 72], 8, .6); [57, 64, 71].forEach((m) => add('organ', 7, m, .2, 1)); add('pedal', 7, 45, .35, 1.3, { start: true, free: true }); } return out; }
+  if (at.end) {
+    if (P === at.a) {
+      if (o.ending === 'herring' && o.band) {
+        out.push({ inst: 'band-bassclar', seat: 'band-bassclar', d: 2, sec: 3.68, midi: 45, vel: .62, keep: 1.3, w: 1, start: true, gain: 1, free: true, ending: true, take: { fade: 1 } });
+        out.push({ inst: 'band-chord', seat: 'band-organ', d: 2, sec: 3.68, midi: 57, vel: .54, keep: 1.1, w: 1, start: false, gain: 1, free: true, ending: true, take: { fade: 1, chord: 0 } });
+        if (o.full) {
+          out.push({ inst: 'band-viola', seat: 'band-viola', d: 2, sec: 3.68, midi: 60, vel: .44, keep: 1, w: 1, start: false, gain: 1, free: true, ending: true, take: { fade: 1 } });
+          out.push({ inst: 'band-marimba', seat: 'band-marimba', d: 2, midi: 57, vel: .56, keep: 1.1, w: 1, start: false, gain: 1, free: true, ending: true, take: { br: .86 } });
+        }
+        return out;
+      }
+      const ex = o.ending === 'herring' ? { ending: true, sec: 3.68 } : {};
+      roll(0, [45, 57, 64, 71, 72], 8, .6); [57, 64, 71].forEach((m) => add('organ', 7, m, .2, 1, ex)); add('pedal', 7, 45, .35, 1.3, { start: true, free: true, ...ex });
+    }
+    return out;
+  }
   if (at.own !== 0) { // under somebody else's phrase, in that section's count; or slow chords under the solo and the wait
     const g = GROUPING[at.own] || [5, 5, 5, 5, 5], n = (at.b - at.a) / STEPS, how = (round ? UNDER[at.time][at.own][0] : 1) * (round ? .5 + .5 * at.arc : at.arc); let s = at.frozen ? Math.floor(p / 25) * 25 : 0;
     if (round && at.own === 6 && at.bar === 3 && p >= 5) return out;
     for (const [i, len] of (at.frozen ? [25] : at.own ? g : Array(Math.ceil(n / 5)).fill(5)).entries()) {
       if (p >= s && p < s + len) {
-        const j = p - s, first = i === 0;
+        const j = p - s, first = i === 0 || !!(at.cadence && i === 2);
         if (!j && len > 1) { if (!o.tap) { add('pedal', len - .3, C.bass - 12, (first ? .42 : .26) * how, first ? 1.3 : .8, { start: first }); C.pad.slice(1, 4).forEach((m) => add('organ', len - .3, m, .24 * how, .6)); if (round && at.own > 4) { add('low', len - .3, C.bass - 12, .6 * how, 1.2); }
-          if (o.full && at.own === 1 && (i === 0 || i === 2)) add('viola', 5.7, [[64, 60], [60, 64], [66, 59], [62, 69]][at.c][i >> 1], .34 * how, .65); } }
+          if (o.full && at.own === 1 && (i === 0 || i === 2)) add('viola', 5.7, at.cadence && i === 2 ? 62 : [[64, 60], [60, 64], [66, 59], [62, 69]][at.c][i >> 1], .34 * how, .65); } }
         if (len > 1 && !at.frozen) {
           if (o.full && at.own === 1) {
             const mp = [[57, 60, 64, 67, 71], [53, 57, 60, 64, 69], [50, 57, 59, 64, 66], [55, 59, 62, 64, 69]][at.c];
@@ -433,6 +461,144 @@ const TO_BAND = [null, ['clarinet', 1.25], ['bassclar', 1.25], ['viola', 1.35], 
 function toBand(v, e) {
   const to = v ? !e.inst && TO_BAND[v] : UNDER_BAND[e.seat]; if (!to) return v ? e : null;
   return { ...e, inst: `band-${to[0]}`, seat: `band-${to[0]}`, vel: e.vel * to[1], gain: 1, as: undefined };
+}
+
+// ───────────── piece-so-far stretches ('top-herring' and later chapters) ─────────────
+const HERRING_CADENCE = [[74, 3], [71, 3], [69, 3], [71, 3], [0, 1]]; // Bar 2 of 39-pulse Herring: D5, B4 (D6/9), A4, B4 (G6/9), empty 13th -> resolves to A4 on Am9
+const HERRING_MARIMBA = [[57, 60, 64, 67, 71], [53, 57, 60, 64, 69], [50, 57, 59, 64, 66], [55, 59, 62, 64, 69]];
+const VAMP_MARIMBA = [[57, 64, 60], [53, 60, 57], [50, 57, 59], [55, 62, 59]];
+/**
+ * Table of stretches for piece-so-far cues. Each entry defines a chapter's stretch: count total, pulses per count,
+ * pulse rate relative to 150 ppm, optional tail (seconds at end of the last count), and musical writer (`plan`).
+ * Chapter 3 ('top-mooring-noor') adds one stretch entry here and one cue row in CUE_TABLE.
+ */
+export const STRETCHES = {
+  'laying-out': { id: 'laying-out', counts: 34, unit: 2, rate: 1,       tail: 4 / 30, plan: 'laying-out' },
+  'rise':       { id: 'rise',       counts: 5,  unit: 3, rate: 45 / 46, tail: 0,      plan: 'rise' },
+  'herring':    { id: 'herring',    counts: 13, unit: 3, rate: 1.101,   tail: 0,      plan: 'herring' },
+};
+function buildStretches(list, basePd) {
+  let step = 0, sec = 0;
+  return list.map((item, idx) => {
+    const def = typeof item === 'string' ? STRETCHES[item] : item;
+    const pulses = def.counts * def.unit, steps = pulses * STEPS, pd = basePd / def.rate;
+    const pulseSec = pd * STEPS, countSec = pulseSec * def.unit, tail = def.tail || 0;
+    const s = { ...def, idx, pulses, steps, pd, pulseSec, countSec, tail, stepStart: step, stepEnd: step + steps, secStart: sec, secEnd: sec + steps * pd + tail, isLast: idx === list.length - 1 };
+    step = s.stepEnd; sec = s.secEnd;
+    return s;
+  });
+}
+function stretchForStep(stretches, P) {
+  for (const s of stretches) if (P < s.stepEnd) return s;
+  return stretches[stretches.length - 1];
+}
+function pieceSecAt(stretches, P) {
+  const last = stretches[stretches.length - 1];
+  if (P >= last.stepEnd) return last.secEnd + (P - last.stepEnd) * last.pd;
+  const s = stretchForStep(stretches, P);
+  return s.secStart + (P - s.stepStart) * s.pd;
+}
+function chordAtStretchStep(stretches, P) {
+  const last = stretches[stretches.length - 1];
+  if (P >= last.stepEnd) return 0; // final Am9 resolution
+  const s = stretchForStep(stretches, P), lp = Math.floor((P - s.stepStart) / STEPS);
+  if (s.plan === 'laying-out') {
+    if (lp >= 66) return 1; // Fmaj7 seated cadence at pulses 66-67
+    const e = Math.floor(lp / 22), row = e % 2, late = lp % 22 >= 10 ? 1 : 0;
+    return row * 2 + late;
+  }
+  if (s.plan === 'rise') return lp < 6 ? 2 : 3; // D6/9 (counts 1-2) -> G6/9 (counts 3-5)
+  if (s.plan === 'herring') return lp < 13 ? 0 : lp < 26 ? 1 : lp < 32 ? 2 : 3;
+  return 0;
+}
+/** Maps 'band-*' stretch events to recorded 'piano' seats when arrangement === 'piano'. */
+function bandToPiano(list) {
+  const map = { 'band-clarinet': ['clarinet', 'clarinet', .9], 'band-bassclar': ['bassclar', 'bassclar', .75], 'band-organ': ['organ', 'organ', .75], 'band-chord': ['organ', 'organ', .6], 'band-marimba': ['marimba', 'marimba', .7], 'band-viola': ['viola', 'viola', .8], 'band-voice': ['voice', 'voice', .8] };
+  return list.flatMap((e) => {
+    if (e.inst === 'band-chord' && e.take?.chord != null) return ORGAN_CHORDS[e.take.chord].slice(0, 3).map((m) => ({ ...e, inst: 'organ', seat: 'organ', midi: m, vel: e.vel * .42, gain: .47, level: true }));
+    const to = map[e.inst]; return to ? [{ ...e, inst: to[0], seat: to[1], vel: e.vel * to[2], gain: .47, level: true }] : [e];
+  });
+}
+/** Notes for one piece step P of a multi-stretch cue ('top-herring'). */
+function writtenStretch(l, v, P) {
+  if (v !== 0 || P % STEPS) return [];
+  const o = l.score, out = [], add = (inst, pulses, midi, vel, keep, x) => out.push({ inst: `band-${inst}`, seat: `band-${inst === 'chord' ? 'organ' : inst}`, d: pulses * STEPS, midi, vel, keep, w: keep > .9 ? 1 : keep > .5 ? .8 : .4, start: false, gain: 1, free: true, ...x });
+  if (P >= l.stretchEnd) {
+    if (P === l.stretchEnd && l.cue.ending === 'herring') {
+      add('bassclar', 1, 45, .46, 1.3, { sec: 3.68, start: true, ending: true, take: { fade: 1 } });
+      add('chord', 1, 57, .42, 1.1, { sec: 3.68, ending: true, take: { fade: 1, chord: 0 } });
+      add('clarinet', 1, 69, .72, 1.2, { sec: 3.68, tune: true, start: true, ending: true, take: { fade: 1 } });
+      add('viola', 1, 60, .32, 1, { sec: 3.68, ending: true, take: { fade: 1 } });
+      add('marimba', 1, 57, .44, 1.1, { ending: true, take: { br: .86 } });
+    }
+    return o.band ? out : bandToPiano(out);
+  }
+  const s = stretchForStep(l.stretches, P), lp = (P - s.stepStart) / STEPS;
+  if (s.plan === 'laying-out') {
+    if (lp < 66) {
+      const layO = { ...o, plan: 'laying', intro: 0, tunes: [0] }, at = placeSeven(P, layO);
+      return o.band ? writtenBand(P, at, lp % 22, layO) : writtenChairs(0, P, layO);
+    }
+    if (lp === 66) {
+      // Join 1: seated Fmaj7 cadence (count 34, pulses 66-67) followed by the 1/3-pulse breath (4/30 s) before D6/9 in Getting Up
+      add('bassclar', 2, 41, .56, 1.3, { start: true });
+      add('chord', 2, 53, .44, .75, { take: { chord: 1 } });
+      add('marimba', 1, 53, .48, 1.1, { start: true, take: { br: .86 } });
+    } else if (lp === 67) {
+      add('marimba', 1, 60, .34, .6, { take: { br: .86 } });
+    }
+    return o.band ? out : bandToPiano(out);
+  }
+  if (s.plan === 'rise') {
+    // Getting up: 5 counts of 3 pulses (15 pulses, rate 45/46). D6/9 on counts 1-2 (floor), G6/9 on counts 3-5 (rise to lunge).
+    // Join 2: pulse 14 is an empty breath pulse foreshadowing Herring's empty 13th and launching Herring cleanly on Am9 / C5.
+    if (lp === 14) return [];
+    const ci = Math.floor(lp / 3), j = lp % 3, c = lp < 6 ? 2 : 3, C = FIELDS_SEVEN[c], len = ci === 4 ? 2 : 3;
+    const riseMar = [[50, 57, 66], [50, 57, 64], [55, 62, 71], [55, 62, 69], [55, 62]][ci];
+    add('marimba', 1, riseMar[j], (j === 0 ? .56 : j === 1 ? .40 : .45) * (.94 + .04 * ci), j === 0 ? 1.1 : .5, { start: j === 0 && (ci === 0 || ci === 2), take: { br: [.92, .96, 1.02, 1.04, 1.08][ci] } });
+    if (j === 0) {
+      add('bassclar', len - .25, C.bass - 12, [.68, .62, .74, .68, .76][ci], 1.3, { start: ci === 0 || ci === 2 });
+      C.pad.slice(1, 4).forEach((m) => add('organ', len - .25, m, [.19, .18, .21, .20, .22][ci], .65));
+      add('clarinet', len - .15, [66, 69, 71, 69, 71][ci], [.78, .86, .96, .90, 1.02][ci], [1.15, .75, 1.05, .65, 1.15][ci], { tune: true, start: ci === 0 || ci === 2 });
+      if (ci >= 2) add('viola', len - .2, [0, 0, 62, 64, 62][ci], [0, 0, .33, .35, .37][ci], .55);
+    }
+    return o.band ? out : bandToPiano(out);
+  }
+  if (s.plan === 'herring') {
+    const bar = Math.floor(lp / 13), q = lp % 13;
+    if (q === 12) return []; // empty 13th pulse of every bar
+    const cad = bar === 2 && s.isLast && l.cue.ending === 'herring';
+    const c = bar < 2 ? bar : cad ? (q < 6 ? 2 : 3) : 2, C = FIELDS_SEVEN[c];
+    const i = Math.floor(q / 3), j = q % 3, first = i === 0 || (cad && i === 2);
+    // Accompaniment matched to herring-certain's exact band balance and loudness
+    const mp = HERRING_MARIMBA[c];
+    add('marimba', 1, mp[[0, 2, 4, 3, 1][j % 5]], j ? .31 : .50, j ? (j % 2 ? .4 : .65) : 1, { start: first && !j, take: { br: 1.04 } });
+    if (j === 0) {
+      add('bassclar', 2.7, C.bass - 12, first ? .34 : .21, first ? 1.3 : .8, { start: first });
+      C.pad.slice(1, 4).forEach((m) => add('organ', 2.7, m, .19, .6));
+      if (i === 0 || i === 2) add('viola', 5.7, cad && i === 2 ? 62 : [[64, 60], [60, 64], [66, 59], [62, 69]][c][i >> 1], .26, .65);
+    }
+    const row = cad ? HERRING_CADENCE : TUNE_SEVEN[1][bar];
+    let t = 0;
+    for (const [m, d] of row) {
+      if (m && q === t) add('clarinet', d - .1, m, 1.08, t ? (d >= 3 ? .8 : .55) : 1.1, { tune: true, start: !t });
+      t += d;
+    }
+    return o.band ? out : bandToPiano(out);
+  }
+  return [];
+}
+/** Quiet vamp pulse while waiting: tune stops, band holds the chord quietly in the stretch's own pulse. */
+function writtenVamp(w, vp, o) {
+  const C = FIELDS_SEVEN[w.chord], j = vp % w.unit, out = [];
+  const add = (inst, pulses, midi, vel, keep, x) => out.push({ inst: `band-${inst}`, seat: `band-${inst === 'chord' ? 'organ' : inst}`, d: pulses * STEPS, midi, vel, keep, w: keep > .9 ? 1 : .6, start: false, gain: 1, free: true, pd: w.pd, ...x });
+  add('marimba', 1, VAMP_MARIMBA[w.chord][j % 3], j === 0 ? .36 : .24, j === 0 ? 1.1 : .5, { start: j === 0, take: { br: .86 } });
+  if (j === 0) {
+    add('bassclar', w.unit - .3, C.bass - 12, .34, 1.3, { start: true });
+    if (w.stretchIdx === 0) add('chord', w.unit - .3, ORGAN_CHORDS[w.chord][0], .28, .75, { take: { chord: w.chord } });
+    else C.pad.slice(1, 4).forEach((m) => add('organ', w.unit - .3, m, .11, .75));
+  }
+  return o.band ? out : bandToPiano(out);
 }
 
 /**
@@ -530,7 +696,7 @@ function stillHoles(states) {
 const ALL = [0, 1, 2, 3, 4, 5, 6];
 const BASE = { voices: 7, order: ALL, add: [], only: null, extra: [], play: {}, focus: null, remade: [], memory: null, density: 1, levels: [1, 1, 1, 1, 1, 1, 1],
   octave: [0, 0, 0, 0, 0, 0, 0], sustain: 1, bright: 1, room: 1, level: 1, bed: 0, tram: 0, rain: 0, tape: .25, human: 1, people: .7, top: false, length: 0,
-  freeze: null, field: 180, moveTo: null, plan: null, each: null, intro: null, tunes: null, backwards: false, turn: 125, rest: 0, rotate: 0, enter: null, leave: null, settle: null, hold: false, gap: false, square: false, full: false, shift: null, flat: false, eleven: '5+6', short: false, rate: 1, fade: 2.5 };
+  freeze: null, field: 180, moveTo: null, plan: null, each: null, intro: null, tunes: null, backwards: false, turn: 125, rest: 0, rotate: 0, enter: null, leave: null, settle: null, hold: false, gap: false, square: false, full: false, shift: null, flat: false, eleven: '5+6', short: false, rate: 1, fade: 2.5, ending: null, stretches: null };
 const CUE_TABLE = {
   // nobody playing: a section left as stillness. The room is still on
   'left': { only: [], tape: 0, people: 1, fade: 1 },
@@ -542,9 +708,11 @@ const CUE_TABLE = {
   'short-count': { only: ['solo'], short: true, memory: 0, bright: .26, room: .9, level: .58, tape: .12, people: 0, top: true, freeze: 0, fade: 1.5 },
   // Herring
   'shoal': { only: [1, 'kick'], square: true, memory: 0, human: 0, people: .15, bright: 1.2, room: .5, tape: .04, top: true, intro: 0, rate: 1.101, fade: 1 },
-  'herring-certain': { add: [1], focus: 1, voices: 2, memory: 0, top: true, intro: 0, rate: 1.101, full: true },
+  'herring-certain': { add: [1], focus: 1, voices: 2, memory: 0, top: true, intro: 0, rate: 1.101, full: true, length: 40, ending: 'herring' },
   'count-lost': { memory: .3, human: 1.6, shift: [6, 3, 8, 14, 5, 0, 4], flat: true, level: .72, room: 1.1, tape: .3, freeze: 0, rate: 1.101, fade: 3 },
   'rain-square': { only: [], voices: 0, rain: 1, room: 1.2, bright: .65, level: .75, tape: 0, people: 0, fade: 3 },
+  // piece so far: one continuous cue built from STRETCHES
+  'top-herring': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['laying-out', 'rise', 'herring'], ending: 'herring' },
   // Mooring
   'table-tap': { only: [2], play: { 2: 'knuckle' }, memory: 0, room: .3, tape: .2, tunes: [], top: true, fade: .6 },
   'exercise-book': { only: [3], play: { 3: 'chime' }, memory: 0, human: 2.2, bright: .8, room: .5, tape: .2, intro: 0, top: true, level: .8, fade: 1 },
@@ -580,9 +748,10 @@ const CUE_TABLE = {
 for (const id of ['herring', 'mooring-noor', 'mooring-piet', 'mooring', 'ebb', 'reeds']) {
   const c = CUE_TABLE[`${id}-certain`]; CUE_TABLE[`${id}-remade`] = { ...c, remade: c.add, full: false, tape: .08 };
 }
+CUE_TABLE['herring-remade'] = { ...CUE_TABLE['herring-remade'], rate: .734 };
 // for learning: the same music, but it follows setMemory while it plays
 for (const [id, from] of [['laying-out', 'laying-out-certain'], ['herring', 'herring-certain'], ['mooring-noor', 'mooring-noor-certain'], ['mooring-piet', 'mooring-piet-certain'], ['mooring', 'mooring-certain'],
-  ['ebb', 'ebb-certain'], ['reeds', 'reeds-certain'], ['holding', 'holding-certain'], ['inward', 'inward-solo']]) CUE_TABLE[`learn-${id}`] = { ...CUE_TABLE[from], memory: null, full: false, top: true, intro: 0 };
+  ['ebb', 'ebb-certain'], ['reeds', 'reeds-certain'], ['holding', 'holding-certain'], ['inward', 'inward-solo']]) CUE_TABLE[`learn-${id}`] = { ...CUE_TABLE[from], memory: null, full: false, top: true, intro: 0, ...(id === 'herring' ? { length: 0, ending: null } : {}) };
 const DEFAULT_CUES = Object.fromEntries(Object.entries(CUE_TABLE).map(([k, c]) => [k, { ...BASE, turn: c.only?.length < 3 ? 22 : c.voices < 4 ? 60 : 125, ...c }]));
 const MADE = { patten: .5, knuckle: .65 }; /* sound(): wood on wood stood out over the quiet cues */
 /** What the arrangements 'piano' and 'band' ask of a cue that the others do not. The room and the brightness are the ones it was chosen in. */
@@ -781,7 +950,7 @@ class Rig {
     s.buffer = take.buffer; s.playbackRate.value = rate; if (s.detune) { s.detune.setValueAtTime(n.det, n.t); s.detune.linearRampToValueAtTime(n.detEnd, n.t + n.dur); }
     out.gain.value = 0; out.gain.setValueAtTime(n.m > .02 ? 0 : peak, n.t); if (n.m > .02) out.gain.setTargetAtTime(peak, n.t, .03 * n.m); if (!whole) out.gain.setTargetAtTime(0, Math.max(n.t + .02, n.t + n.dur - .035), .045);
     s.connect(out).connect(dest); const end = n.t + (whole ? length : Math.min(length, n.dur + .36)); s.start(n.t, take.from); s.stop(end);
-    const note = { start: n.t, end, done: false, stop: (at) => { if (note.done) return; const k = Math.max(ctx.currentTime, at || 0); if (k < n.t) { out.gain.cancelScheduledValues(0); out.gain.setValueAtTime(0, k); try { s.stop(k); } catch {} note.done = true; } else { glide(out.gain, 0, k, .006); try { s.stop(k + .045); } catch {} } } }; s.onended = () => { out.disconnect(); note.done = true; }; return note;
+    const note = { start: n.t, end, done: false, fadeAt: (at, tau = .03) => { if (note.done) return; glide(out.gain, 0, Math.max(ctx.currentTime, at || 0), tau); }, stop: (at) => { if (note.done) return; const k = Math.max(ctx.currentTime, at || 0); if (k < n.t) { out.gain.cancelScheduledValues(0); out.gain.setValueAtTime(0, k); try { s.stop(k); } catch {} note.done = true; } else { glide(out.gain, 0, k, .006); try { s.stop(k + .045); } catch {} } } }; s.onended = () => { out.disconnect(); note.done = true; }; return note;
   }
 
   /** The chairs of the arrangement 'piano', put out only when it plays. */
@@ -806,7 +975,7 @@ class Rig {
     const peak = TRIM[inst] * 1.6 * n.vel * n.gain / (n.level ? take.level : take.peak), whole = (take.buffer.duration - take.from) / rate, struck = STRUCK.includes(inst), open = !pitched ? .001 : struck ? .0015 + .02 * n.m : .025 + .08 * n.m, shut = !pitched ? .008 : struck ? .11 : inst === 'pedal' ? .16 : .1, dur = pitched ? Math.min(n.dur, whole - .3) : whole;
     out.gain.value = 0; out.gain.setValueAtTime(0, n.t); out.gain.setTargetAtTime(peak, n.t, open); out.gain.setTargetAtTime(0, n.t + dur - (pitched ? 0 : .03), shut);
     s.connect(out).connect(dest); const end = n.t + dur + (pitched ? Math.min(.3 + shut * 5, .8) : .05); s.start(n.t, take.from); s.stop(end);
-    const note = { start: n.t, end, done: false, stop: (at) => { if (note.done) return; const k = Math.max(ctx.currentTime, at || 0); if (k < n.t) { out.gain.cancelScheduledValues(0); out.gain.setValueAtTime(0, k); try { s.stop(k); } catch {} note.done = true; } else { glide(out.gain, 0, k, .006); try { s.stop(k + .045); } catch {} } } }; s.onended = () => { out.disconnect(); note.done = true; }; return note;
+    const note = { start: n.t, end, done: false, fadeAt: (at, tau = .03) => { if (note.done) return; glide(out.gain, 0, Math.max(ctx.currentTime, at || 0), tau); }, stop: (at) => { if (note.done) return; const k = Math.max(ctx.currentTime, at || 0); if (k < n.t) { out.gain.cancelScheduledValues(0); out.gain.setValueAtTime(0, k); try { s.stop(k); } catch {} note.done = true; } else { glide(out.gain, 0, k, .006); try { s.stop(k + .045); } catch {} } } }; s.onended = () => { out.disconnect(); note.done = true; }; return note;
   }
 
   /** Synthesised twin-gong studio telephone: two strokes close together and a natural metallic tail, heard across a room. */
@@ -1103,7 +1272,7 @@ class Rig {
     for (const s of src) { s.offs !== undefined ? s.start(t, s.offs) : s.start(t); s.stop(end); }
     let live = src.length, ended = false;
     const clean = () => { if (--live <= 0 && !ended) { ended = true; nodes.forEach((x) => x.disconnect()); vibs?.forEach(([l, x]) => { try { l.disconnect(x); } catch {} }); note.done = true; } };
-    const note = { start: t, end, done: false, stop: (at) => { if (note.done) return; const k = Math.max(ctx.currentTime, at || 0); if (k < t) { out.gain.cancelScheduledValues(0); out.gain.setValueAtTime(0, k); for (const s of src) try { s.stop(k); } catch {} note.done = true; } else { glide(out.gain, 0, k, .006); for (const s of src) try { s.stop(k + .045); } catch {} } } };
+    const note = { start: t, end, done: false, fadeAt: (at, tau = .03) => { if (note.done) return; glide(out.gain, 0, Math.max(ctx.currentTime, at || 0), tau); }, stop: (at) => { if (note.done) return; const k = Math.max(ctx.currentTime, at || 0); if (k < t) { out.gain.cancelScheduledValues(0); out.gain.setValueAtTime(0, k); for (const s of src) try { s.stop(k); } catch {} note.done = true; } else { glide(out.gain, 0, k, .006); for (const s of src) try { s.stop(k + .045); } catch {} } } };
     for (const s of src) s.onended = clean;
     return note;
   }
@@ -1121,6 +1290,8 @@ class Rig {
 
 const HORIZON = .75;          // seconds scheduled ahead of the audio clock
 const HORIZON_HIDDEN = 2.6;   // when timers may be throttled to 1 Hz
+const WAIT_MARGIN = .05;      // seconds before a count's audio time that wait() can still hold before it
+const GO_MARGIN = .04;        // seconds before a vamp beat that go() can resume on it
 const partIndex = (x) => (typeof x === 'number' ? x : PART_NAMES[x]);
 const sounds = (x) => x === true || x === 'remade';
 
@@ -1153,9 +1324,10 @@ class Engine {
   applyTone(t, tau) {
     if (this.current) this.last = this.current; // after a stop, the room and the tape stay as they were
     const c = this.last?.cue || this.s.cues[FALLBACK_CUE];
-    const m = this.memoryFor(this.last), x = this.tapeFor(this.last, m), key = `${m.toFixed(3)}|${this.current?.id}|${x.toFixed(3)}`;
+    const active = !!(this.current && !(this.current.endSilenceAt != null && t >= this.current.endSilenceAt));
+    const m = this.memoryFor(this.last), x = this.tapeFor(this.last, m), key = `${m.toFixed(3)}|${this.current?.id}|${x.toFixed(3)}|${active ? 1 : 0}`;
     if (key === this.toneKey) return;
-    this.toneKey = key; if (this.s.band && !this.rig.band) this.rig.seat('band-organ'); this.rig.setMemoryTone(m, c.room, c.bright, t, tau); if (c.short) glide(this.rig.strips[SOLO].tone.frequency, 560, t, tau); this.rig.setTape(this.current ? x : 0, !!this.current, t, this.current ? tau : .6);
+    this.toneKey = key; if (this.s.band && !this.rig.band) this.rig.seat('band-organ'); this.rig.setMemoryTone(m, c.room, c.bright, t, tau); if (c.short) glide(this.rig.strips[SOLO].tone.frequency, 560, t, tau); this.rig.setTape(active ? x : 0, active, t, active ? tau : this.current ? .55 : .6);
   }
 
   /** Which voices this cue lets sound, given what has been recovered. */
@@ -1190,7 +1362,8 @@ class Engine {
     if (old) {
       const pos = this.pulseAt(old, t);
       const next = now ? Math.ceil(pos / 2) * 2 : bar ? Math.ceil(pos / 44) * 44 : Math.ceil(pos / 10) * 10; // the next pulse, or the next "one" of a five, or of an eleven
-      at = Math.max(t, this.timeAt(old, next));
+      const ot = this.timeAt(old, next);
+      at = Math.max(t, Number.isFinite(ot) ? ot : t);
       if (from == null) pulse = next;
     }
     const { g, strips } = this.rig, cueRate = rate != null ? clamp(rate, .25, 4) : cue.rate || 1;
@@ -1198,7 +1371,14 @@ class Engine {
       eleven: eleven || this.s.eleven || cue.eleven, end: Infinity, fresh: true, gains: [], tape: tape ?? cue.tape, holdAt: Infinity };
     if (memory !== undefined) layer.memory = memory === 'follow' ? null : clamp(memory);
     layer.on = this.pick(cue, layer.eleven, pulse); this.compose(layer);
-    layer.stopAt = cue.length ? cue.length * STEPS : Infinity;
+    if (cue.stretches?.length) {
+      layer.stretches = buildStretches(cue.stretches, this.pd);
+      layer.stretchEnd = layer.stretches[layer.stretches.length - 1].stepEnd;
+      layer.waits = []; layer.activeWait = null;
+      layer.stopAt = cue.ending ? layer.stretchEnd + STEPS : layer.stretchEnd;
+    } else {
+      layer.stopAt = cue.length ? cue.length * STEPS : Infinity;
+    }
     layer.gains = Array.from({ length: PARTS }, (_, v) => {
       const gate = g(0), fade = g(0); gate.connect(fade).connect(this.s.g && (this.s.band ? TO_BAND[v] : CHAIR[v]) ? this.rig.seat(this.s.band ? `band-${TO_BAND[v][0]}` : CHAIR[v]).input : strips[v].input);
       // the first voice in should speak at once when nothing else is sounding
@@ -1225,7 +1405,7 @@ class Engine {
   }
   compose(l) {
     const c = l.cue, tunes = c.tunes ?? (c.plan === 'round' ? ALL : [c.focus ?? (c.only ? (c.only.includes('tape') ? 0 : c.only.find((x) => x < 7)) : l.on.findIndex((x) => x))]), first = tunes[0] ?? c.focus ?? c.only?.find((x) => x < 7) ?? 0;
-    l.score = { g: this.s.g, band: this.s.band, tap: !!c.play[0], tape: !!c.only?.includes('tape'), plan: c.plan ?? (first > 0 && first < 7 ? first : 'laying'), each: c.each, intro: c.intro ?? undefined, backwards: c.backwards, tunes, piano: this.s.arrangement !== 'old-organ', F: l.cue.field * STEPS, freeze: l.cue.freeze, eleven: l.eleven, short: l.cue.short, square: l.cue.square, full: !!l.cue.full, hold: l.cue.hold, gap: l.cue.gap, moveTo: l.cue.moveTo, turn: l.cue.turn, seed: this.s.visit,
+    l.score = { g: this.s.g, band: this.s.band, tap: !!c.play[0], tape: !!c.only?.includes('tape'), plan: c.plan ?? (first > 0 && first < 7 ? first : 'laying'), each: c.each, intro: c.intro ?? undefined, backwards: c.backwards, tunes, piano: this.s.arrangement !== 'old-organ', F: l.cue.field * STEPS, freeze: l.cue.freeze, eleven: l.eleven, short: l.cue.short, square: l.cue.square, full: !!l.cue.full, hold: l.cue.hold, gap: l.cue.gap, moveTo: l.cue.moveTo, turn: l.cue.turn, ending: l.cue.ending, seed: this.s.visit,
       state: ALL.map((v) => (l.cue.remade.includes(v) || (!l.cue.only && !l.cue.add.includes(v) && this.s.voices[v] === 'remade') ? 'remade' : true)) };
   }
   setEleven(mode) {
@@ -1265,6 +1445,8 @@ class Engine {
     const tau = Math.max(.02, fade / 6);
     if (at + tau * 6 >= (layer.fadeUntil ?? Infinity)) return; /* already leaving sooner */
     layer.end = at;
+    if (layer.activeWait) layer.activeWait = null;
+    if (layer.waits) for (const w of layer.waits) if (w.end > at) w.end = at;
     if (layer.pre && !layer.pre.done) layer.pre.stop(at);
     for (const n of layer.notes) if (!n.done && n.start != null && n.start >= at - .005) n.stop(at);
     [...layer.gains, ...Object.values(layer.seats).flatMap(Object.values)].forEach(({ fade: f }) => glide(f.gain, 0, at, tau));
@@ -1277,8 +1459,156 @@ class Engine {
     if (this.current) this.position = Math.max(0, this.pulseAt(this.current, t));
     this.current = null;
   }
-  timeAt(l, p) { return l.t0 + (p - l.p0) * l.pd; }
-  pulseAt(l, t) { return Math.min(l.holdAt, Math.max(l.p0, l.p0 + (t - l.t0) / l.pd)); }
+  timeAt(l, p) {
+    if (!l.stretches) return l.t0 + (p - l.p0) * l.pd;
+    let shift = 0;
+    for (const w of l.waits) if (p >= w.step) shift += w.dur;
+    if (l.activeWait && p >= l.activeWait.step) return Infinity;
+    return l.t0 + pieceSecAt(l.stretches, p) - pieceSecAt(l.stretches, l.p0) + shift;
+  }
+  pulseAt(l, t) {
+    if (!l.stretches) return Math.min(l.holdAt, Math.max(l.p0, l.p0 + (t - l.t0) / l.pd));
+    const info = this.stretchClockInfo(l, t);
+    return Math.min(l.holdAt, Math.max(l.p0, info.step));
+  }
+  heardTime(t) { return this.s.offline ? t * 1000 : this.toPerf(t); }
+  stretchClockInfo(l, t) {
+    const ss = l.stretches, last = ss[ss.length - 1], baseSec = pieceSecAt(ss, l.p0);
+    // Check if t lies inside a completed or open wait interval
+    let waitHit = null, priorWait = 0;
+    for (const w of l.waits) {
+      if (t >= w.start && t < w.end) { waitHit = w; break; }
+      if (t >= w.end) priorWait += w.dur;
+    }
+    if (!waitHit && l.activeWait && t >= l.activeWait.start) waitHit = l.activeWait;
+    if (waitHit) {
+      const prevStep = Math.max(0, waitHit.step - STEPS), s = stretchForStep(ss, prevStep);
+      const countIdx = Math.floor((prevStep - s.stepStart) / (s.unit * STEPS));
+      const vElapsed = Math.max(0, t - waitHit.start), vPulseSec = waitHit.pd * STEPS;
+      const vPulse = Math.floor(vElapsed / vPulseSec), nextVamp = waitHit.start + (vPulse + 1) * vPulseSec;
+      const cStart = s.secStart + countIdx * s.countSec;
+      return {
+        step: waitHit.step, whole: Math.floor(waitHit.step / STEPS) * STEPS, phase: 0,
+        stretch: s.id, stretchIndex: s.idx, count: countIdx + 1, of: s.counts, countPhase: 1,
+        countSeconds: s.countSec, period: s.pulseSec, rate: s.rate,
+        countHeardAt: this.heardTime(l.t0 + cStart - baseSec + priorWait),
+        nextCountHeardAt: waitHit.end < Infinity ? this.heardTime(waitHit.end) : null,
+        nextPulseAt: nextVamp, nextPulseHeardAt: this.heardTime(nextVamp),
+        waiting: true, waitPending: false,
+        waitHeardAt: this.heardTime(waitHit.start),
+        resumeHeardAt: waitHit.end < Infinity ? this.heardTime(waitHit.end) : null,
+        waitedSeconds: priorWait + vElapsed, vampPhase: (vElapsed % vPulseSec) / vPulseSec,
+        field: waitHit.chord,
+      };
+    }
+    const pieceSec = Math.max(0, t - l.t0 - priorWait) + baseSec;
+    const waitPending = !!(l.activeWait && t < l.activeWait.start);
+    if (pieceSec >= last.secEnd) {
+      const cStart = last.secStart + (last.counts - 1) * last.countSec;
+      return {
+        step: l.stretchEnd, whole: l.stretchEnd, phase: 0,
+        stretch: last.id, stretchIndex: last.idx, count: last.counts, of: last.counts, countPhase: 1,
+        countSeconds: last.countSec, period: last.pulseSec, rate: last.rate,
+        countHeardAt: this.heardTime(l.t0 + cStart - baseSec + priorWait),
+        nextCountHeardAt: null,
+        nextPulseAt: l.t0 + last.secEnd - baseSec + priorWait, nextPulseHeardAt: this.heardTime(l.t0 + last.secEnd - baseSec + priorWait),
+        waiting: false, waitPending, waitHeardAt: waitPending ? this.heardTime(l.activeWait.start) : null,
+        resumeHeardAt: null, waitedSeconds: priorWait, vampPhase: 0, field: 0,
+      };
+    }
+    let s = ss[0]; for (const x of ss) if (pieceSec < x.secEnd) { s = x; break; }
+    const localSec = pieceSec - s.secStart, rawEnd = s.steps * s.pd;
+    const step = localSec >= rawEnd ? s.stepEnd - 1e-4 : s.stepStart + localSec / s.pd;
+    const whole = Math.min(s.stepEnd - STEPS, Math.floor(step / STEPS) * STEPS);
+    const countIdx = Math.min(s.counts - 1, Math.floor(localSec / s.countSec));
+    const cStart = s.secStart + countIdx * s.countSec, cDur = countIdx === s.counts - 1 ? s.countSec + s.tail : s.countSec;
+    const nextStep = t < l.t0 ? l.p0 : whole + STEPS;
+    const nextT = this.timeAt(l, nextStep);
+    const safeNext = Number.isFinite(nextT) ? nextT : (l.activeWait ? l.activeWait.start : t + s.pulseSec);
+    return {
+      step, whole, phase: clamp((step - whole) / STEPS),
+      stretch: s.id, stretchIndex: s.idx, count: countIdx + 1, of: s.counts,
+      countPhase: clamp((pieceSec - cStart) / cDur),
+      countSeconds: s.countSec, period: s.pulseSec, rate: s.rate,
+      countHeardAt: this.heardTime(l.t0 + cStart - baseSec + priorWait),
+      nextCountHeardAt: waitPending && l.activeWait.step <= s.stepStart + (countIdx + 1) * s.unit * STEPS ? null : this.heardTime(l.t0 + cStart + cDur - baseSec + priorWait),
+      nextPulseAt: safeNext, nextPulseHeardAt: this.heardTime(safeNext),
+      waiting: false, waitPending, waitHeardAt: waitPending ? this.heardTime(l.activeWait.start) : null,
+      resumeHeardAt: null, waitedSeconds: priorWait, vampPhase: 0,
+      field: chordAtStretchStep(ss, whole),
+    };
+  }
+  /** Hold the current stretch cue after finishing the count it is in. Returns heardAt (ms) of the hold, or null. */
+  wait() {
+    const l = this.current; if (!l?.stretches || l.finished) return null;
+    if (l.activeWait) return this.heardTime(l.activeWait.start);
+    const now = this.ctx.currentTime, bounds = [];
+    for (const s of l.stretches) {
+      for (let k = (s.idx === 0 ? 1 : 0); k < s.counts; k++) bounds.push(s.stepStart + k * s.unit * STEPS);
+    }
+    if (l.cue.ending) bounds.push(l.stretchEnd);
+    let holdStep = null, holdTime = Infinity;
+    for (const b of bounds) {
+      const bt = this.timeAt(l, b);
+      if (bt >= now + WAIT_MARGIN) { holdStep = b; holdTime = bt; break; }
+    }
+    if (holdStep == null) return null;
+    const prevStep = Math.max(0, holdStep - STEPS), s = stretchForStep(l.stretches, prevStep);
+    const chord = chordAtStretchStep(l.stretches, prevStep);
+    // Cancel any already-scheduled future piece notes >= holdStep, and cleanly release any crossing note at holdTime
+    for (const n of l.notes) {
+      if (n.done || n.vamp || n.pieceStep == null) continue;
+      if (n.pieceStep >= holdStep) {
+        if (n.rec) n.rec.cancelled = true;
+        n.stop(now);
+      } else if (n.end > holdTime + .05) {
+        n.fadeAt?.(holdTime, .03);
+      }
+    }
+    if (l.next > holdStep) l.next = holdStep;
+    for (const sub of this.subs) { const at = sub.at.get(l); if (at != null && at > holdStep) sub.at.set(l, holdStep); }
+    l.activeWait = { step: holdStep, start: holdTime, end: Infinity, stretchIdx: s.idx, stretchId: s.id, chord, unit: s.unit, pd: s.pd, vampNext: 0 };
+    this.tick();
+    return this.heardTime(holdTime);
+  }
+  /** Resume a waiting stretch cue at the next count (default) or pulse of the vamp. Returns heardAt (ms), or null. */
+  go({ by = 'count' } = {}) {
+    const l = this.current; if (!l?.stretches || !l.activeWait) return null;
+    const w = l.activeWait, now = this.ctx.currentTime;
+    if (now < w.start - WAIT_MARGIN) {
+      for (const n of l.notes) if (!n.done && n.vamp) { if (n.rec) n.rec.cancelled = true; n.stop(now); }
+      l.activeWait = null;
+      this.tick();
+      return this.heardTime(w.start);
+    }
+    const gridSec = by === 'pulse' ? w.pd * STEPS : w.pd * STEPS * w.unit;
+    const k = Math.max(1, Math.ceil((Math.max(now + GO_MARGIN, w.start) - w.start) / gridSec));
+    const resumeTime = w.start + k * gridSec;
+    for (const n of l.notes) {
+      if (n.done || !n.vamp) continue;
+      if (n.start >= resumeTime - .005) { if (n.rec) n.rec.cancelled = true; n.stop(now); }
+      else if (n.end > resumeTime + .04) n.fadeAt?.(resumeTime, .025);
+    }
+    w.end = resumeTime; w.dur = resumeTime - w.start;
+    l.waits.push(w); l.activeWait = null;
+    this.tick();
+    return this.heardTime(resumeTime);
+  }
+  tickVamp(l, now, until) {
+    const list = l.activeWait ? [...l.waits, l.activeWait] : l.waits;
+    for (const w of list) {
+      if (w.end <= now) continue;
+      const pulseSec = w.pd * STEPS;
+      while (true) {
+        const vt = w.start + w.vampNext * pulseSec;
+        if (vt >= until || vt >= w.end - .002) break;
+        const vp = w.vampNext++;
+        if (!l.joined[0]) { l.joined[0] = true; this.open(l, 0, this.levelFor(l, 0), Math.max(now, vt - .03), .012); }
+        const notes = writtenVamp(w, vp, l.score);
+        notes.forEach((e, k) => this.note(l, 0, e, w.step + vp * STEPS, k, vt, now, { vamp: true, stretch: w.stretchId }));
+      }
+    }
+  }
 
   /** Context time of the sound leaving the speakers at a given performance.now(), and back. */
   heard() {
@@ -1288,14 +1618,15 @@ class Engine {
   }
   toAudio(perf) { const h = this.heard(); return h.c + (perf - h.p) / 1000; }
   toPerf(t) { const h = this.heard(); return h.p + (t - h.c) * 1000; }
-  leanFor(l) { return l && !l.cue.length ? this.leanMs : 0; }
+  leanFor(l) { return l && !l.cue.length && !l.stretches ? this.leanMs : 0; }
 
   /** What a counting hand, a drawn count or a painted figure needs to know about step P of a layer. */
   describe(l, P) {
     const pulse = P / STEPS, since = (P - l.p0) / STEPS, solo = l.on[SOLO] && !l.cue.short && pulse < SOLO_PULSES ? soloAt(pulse) : null, accents = [];
     const inHole = this.holesFor(l).some(([a, b]) => P % STILL_SPAN >= a && P % STILL_SPAN < b);
-    if (!inHole && !l.cue.flat) for (let v = 0; v < PARTS; v++) if (l.on[v] && l.joined[v] && v !== 5 && writtenAt(v, P, l.score).some((e) => e.start)) accents.push(v < 7 ? VOICES[v].id : Object.keys(PART_NAMES).find((k) => PART_NAMES[k] === v));
-    return { cue: l.id, pulse, sinceCue: since, placeInFive: pulse % 5 + 1, fives: Math.floor(since / 5), solo, accents, inStillness: inHole, field: fieldAt(P, l.score),
+    if (!inHole && !l.cue.flat && !l.stretches) for (let v = 0; v < PARTS; v++) if (l.on[v] && l.joined[v] && v !== 5 && writtenAt(v, P, l.score).some((e) => e.start)) accents.push(v < 7 ? VOICES[v].id : Object.keys(PART_NAMES).find((k) => PART_NAMES[k] === v));
+    const field = l.stretches ? chordAtStretchStep(l.stretches, P) : fieldAt(P, l.score);
+    return { cue: l.id, pulse, sinceCue: since, placeInFive: pulse % 5 + 1, fives: Math.floor(since / 5), solo, accents, inStillness: inHole, field,
       counts: VOICES.map((_, v) => this.countOf(l, v, P)) };
   }
   countOf(l, v, P) {
@@ -1306,12 +1637,23 @@ class Engine {
   emit(now) {
     for (const s of this.subs) for (const l of this.layers) {
       let P = s.at.get(l) ?? Math.ceil(l.p0 / STEPS) * STEPS;
-      const until = Math.min(now + s.ahead, l.end);
-      for (; P < Math.min(l.holdAt, l.stopAt) && this.timeAt(l, P) < until; P += STEPS) {
+      const until = Math.min(now + s.ahead, l.end), lim = Math.min(l.holdAt, l.stretches ? l.stretchEnd : l.stopAt);
+      for (; P < lim && this.timeAt(l, P) < until; P += STEPS) {
         const grid = this.timeAt(l, P), time = grid + this.leanFor(l) / 1000; if (grid < now - .25) continue;
         const heardAt = this.s.offline ? time * 1000 : this.toPerf(time), d = this.describe(l, P);
-        for (const c of d.counts) if (c.phrase) c.phrase.endHeardAt = heardAt + c.phrase.stepsToEnd * l.pd * 1000;
-        try { s.fn({ ...d, step: P, stepMs: l.pd * 1000, time, gridTime: grid, heardAt }); } catch (e) { console.error('[score] onPulse listener', e); }
+        const pd = l.stretches ? stretchForStep(l.stretches, P).pd : l.pd;
+        for (const c of d.counts) if (c.phrase) c.phrase.endHeardAt = heardAt + c.phrase.stepsToEnd * pd * 1000;
+        let extra = null;
+        if (l.stretches) {
+          const st = stretchForStep(l.stretches, P), lp = (P - st.stepStart) / STEPS, cIdx = Math.floor(lp / st.unit);
+          const cDur = cIdx === st.counts - 1 ? st.countSec + st.tail : st.countSec;
+          const remSec = st.secEnd - (st.secStart + lp * st.pulseSec);
+          extra = { stretch: st.id, stretchIndex: st.idx, stretchCount: cIdx + 1, stretchOf: st.counts, stretchBegins: lp % st.unit === 0,
+            countSeconds: st.countSec, unit: st.unit, rate: st.rate, period: st.pulseSec, waiting: false,
+            nextCountHeardAt: heardAt + (lp % st.unit === 0 ? cDur : (st.unit - lp % st.unit) * st.pulseSec + (cIdx === st.counts - 1 ? st.tail : 0)) * 1000,
+            stretchEndHeardAt: heardAt + remSec * 1000 };
+        }
+        try { s.fn({ ...d, ...extra, step: P, stepMs: pd * 1000, time, gridTime: grid, heardAt }); } catch (e) { console.error('[score] onPulse listener', e); }
       }
       s.at.set(l, P);
     }
@@ -1376,13 +1718,24 @@ class Engine {
     const last = this.taps[this.taps.length - 1]; if (last && now - last.t > 2.4) { this.taps = []; this.leanTo = 0; } // nobody counting: come home
     this.leanMs += (this.leanTo - this.leanMs) * (1 - Math.exp(-dt / .9)); if (!this.leanTo && Math.abs(this.leanMs) < .3) this.leanMs = 0;
     for (const l of this.layers) {
-      const until = now + (last && this.horizon === HORIZON ? .3 : this.horizon); // answer sooner while somebody is leading
+      const horizon = l.stretches ? (this.s.offline ? .25 : .22) : (last && this.horizon === HORIZON ? .3 : this.horizon);
+      const until = now + horizon; // answer sooner while somebody is leading or in a waitable stretch cue
+      if (l.stretches) this.tickVamp(l, now, until);
       while (l.next < l.holdAt && this.timeAt(l, l.next) < until) {
         // an outgoing layer keeps its pulse until its fade is essentially done
         if (l.end !== Infinity && this.timeAt(l, l.next) >= l.fadeUntil) break;
         if (l.next >= l.stopAt) { // the cue has run its written length
-          if (!l.finished) { l.finished = true; if (this.current === l) this.onEnd?.(l.id, this.timeAt(l, l.next)); }
-          this.people(l, l.next, this.timeAt(l, l.next), now); l.next++; continue; // the players have stopped; the room has not
+          if (!l.finished) {
+            l.finished = true;
+            const endAt = this.timeAt(l, l.next);
+            if (this.current === l) this.onEnd?.(l.id, endAt);
+            if (l.cue.ending) {
+              l.endSilenceAt = endAt + 3.8;
+              if (l.bed) glide(l.bed.bus.gain, 0, l.endSilenceAt, .55);
+            }
+          }
+          if (!l.cue.ending) this.people(l, l.next, this.timeAt(l, l.next), now);
+          l.next++; continue; // the players have stopped; the room stays on unless the cue ends in silence
         }
         this.pulse(l, l.next++, now);
       }
@@ -1402,13 +1755,19 @@ class Engine {
 
   pulse(l, P, now) {
     const t = this.timeAt(l, P), sp = P % STILL_SPAN, holes = this.holesFor(l);
-    this.people(l, P, t, now);
+    const quietBreath = l.stretches && (() => {
+      if (P >= l.stretchEnd) return true;
+      const st = stretchForStep(l.stretches, P), lp = Math.floor((P - st.stepStart) / STEPS);
+      return (st.plan === 'herring' && lp % 13 === 12) || (st.plan === 'rise' && lp === 14);
+    })() || (!l.stretches && l.cue.ending === 'herring' && Math.floor(P / STEPS) % 13 === 12);
+    if (!quietBreath) this.people(l, P, t, now);
     if (l.cue.rotate && P > l.p0 && P % (l.cue.rotate * STEPS) === 0) this.voicesChanged(); // one player puts the instrument down, another picks one up
     for (const [a, b] of holes) if (sp >= a && sp < b) return;
+    const stretchId = l.stretches ? (P >= l.stretchEnd ? l.stretches[l.stretches.length - 1].id : stretchForStep(l.stretches, P).id) : null;
     for (let v = 0; v < PARTS; v++) {
       const c = l.cue, n = P - l.p0; if (!l.on[v] || (c.enter && n < (c.enter[v] || 0) * STEPS) || (c.leave && n >= (c.leave[v] ?? Infinity) * STEPS)) continue;
       if (c.rest && n >= 100 && !l.score.tunes.includes(v) && resting(v, P, c.rest, this.s.visit)) continue;
-      const list = writtenAt(v, P + (c.shift?.[v] || 0), l.score);
+      const list = l.stretches ? writtenStretch(l, v, P) : writtenAt(v, P + (c.shift?.[v] || 0), l.score);
       if (!l.joined[v]) {
         // a voice comes in when its own count comes round
         if (!l.fresh && !list.some((e) => e.start)) continue;
@@ -1416,7 +1775,7 @@ class Engine {
         this.open(l, v, this.levelFor(l, v), Math.max(now, t - .03), .012);
         l.gains.forEach((g, i) => { if (i !== v && l.joined[i]) this.open(l, i, this.levelFor(l, i), Math.max(now, t), .6); });
       }
-      list.forEach((e, k) => this.note(l, v, e, P, k, t, now));
+      list.forEach((e, k) => this.note(l, v, e, P, k, t, now, l.stretches ? { pieceStep: P, stretch: stretchId } : null));
     }
     l.fresh = false;
   }
@@ -1429,8 +1788,8 @@ class Engine {
     l.notes.add(this.rig.play(kind, l.gains[FEET].fade, { t: at, dur: .25, midi: 40 + v, vel: .5 + .5 * this.h(P, 77, 5), gain: cue.level, m: 0, bright: cue.bright, det: 0, detEnd: 0, seed: this.h(P, 77, 6) }));
   }
 
-  note(l, v, e, P, k, t, now) {
-    const { cue, pd } = l, m = this.memoryFor(l), long = e.d >= 8, handed = cue.play[v], inst = handed || e.inst || INST[v];
+  note(l, v, e, P, k, t, now, meta = null) {
+    const { cue } = l, pd = e.pd || (l.stretches ? stretchForStep(l.stretches, P).pd : l.pd), m = this.memoryFor(l), long = e.d >= 8, handed = cue.play[v], inst = handed || e.inst || INST[v];
     if (e.optional && !this.rig.takes[inst]?.length) return;
     if (handed && (e.inst === 'inbreath' || (e.inst === 'pedal' && handed !== 'fingertip'))) return;
     if (e.late || e.after) t += ((e.late || 0) + (e.after || 0)) * pd;
@@ -1447,14 +1806,14 @@ class Engine {
     const [ms, bent] = habit(v, P, F, e.midi, leap, this.ruth, e.inst); if (own && e.inst !== 'pedal') this.lastMidi[v] = e.midi;
     const late = ms + together(P, F) + who.hand * (1 + .8 * (P % F) / F) * this.bell(P, v, 20 + k); if (v === 0 && !e.inst) this.ruth = late;
     const body = (H * late + this.leanFor(l)) / 1000;
-    let at = t + shift + body, dur = e.d * pd * (long ? 1 : cue.sustain * (e.d === 1 ? .94 : .97)) * (1 + .05 * H * this.bell(P, v, 30));
-    if (e.ring && inst === 'marimba') dur = .45; else if (inst.startsWith('band-')) dur = e.d * pd; else if (['marimba', 'foot', 'knuckle', 'fingertip', 'kick', 'rail'].includes(inst)) dur = .2;
-    if (!long && cue.sustain > 1) dur = Math.min(dur, e.d * pd + 2.2);
+    let at = t + shift + body, dur = e.sec ?? e.d * pd * (long ? 1 : cue.sustain * (e.d === 1 ? .94 : .97)) * (1 + .05 * H * this.bell(P, v, 30));
+    if (e.ring && inst === 'marimba') dur = .45; else if (inst.startsWith('band-') && e.sec == null) dur = e.d * pd; else if (['marimba', 'foot', 'knuckle', 'fingertip', 'kick', 'rail'].includes(inst)) dur = .2;
+    if (!long && cue.sustain > 1 && e.sec == null) dur = Math.min(dur, e.d * pd + 2.2);
     // no written note may ring across a change of harmony, or into a stillness
-    let wall = Math.min(e.free ? Infinity : placeAt(P + (cue.shift?.[v] || 0), l.score).b - (cue.shift?.[v] || 0), l.stopAt);
+    let wall = Math.min(e.free ? Infinity : placeAt(P + (cue.shift?.[v] || 0), l.score).b - (cue.shift?.[v] || 0), e.ending ? Infinity : l.stopAt);
     const base = P - (P % STILL_SPAN);
     for (const [a] of this.holesFor(l)) for (const w of [base + a, base + a + STILL_SPAN]) if (w > P && w < wall) wall = w;
-    dur = Math.min(dur, Math.max(pd * .5, (wall - P) * pd - .02 - Math.max(0, body)));
+    if (wall < Infinity) dur = Math.min(dur, Math.max(pd * .5, (wall - P) * pd - .02 - Math.max(0, body)));
     if (at < now + .004) { // woke late: a long tone may still enter, a short one is simply missed
       if (!long || at + dur - now < .8) { if (now - at > .03) return; }
       dur -= Math.max(0, now + .004 - at); at = now + .004;
@@ -1466,13 +1825,15 @@ class Engine {
     // weight: a figure fades a little as it turns to wallpaper and is played afresh when something changes; arms tire
     const half = (P % (F / 2)) / (F / 2), arms = v === 5 ? 1 - .14 * (P % 80) / 80 : 1;
     const vel = (cue.flat ? .72 : e.vel) * arms * Math.max(.35, 1 + H * (.05 - .1 * half + who.touch * .6 * this.bell(P, v, 32 + k))) * (1 - .3 * m * this.h(P, v, 7));
-    const note = this.rig.play(inst, (!handed && l.seats[v]?.[e.seat] || l.gains[v]).gate, { take: e.take, full: e.d * pd, t: at, dur, midi, vel, gain: e.gain ?? 1, level: e.level, m, bright: cue.bright, det, detEnd, seed: this.h(P, v, 8) });
+    const note = this.rig.play(inst, (!handed && l.seats[v]?.[e.seat] || l.gains[v]).gate, { take: e.take, full: e.sec ?? e.d * pd, t: at, dur, midi, vel, gain: e.gain ?? 1, level: e.level, m, bright: cue.bright, det, detEnd, seed: this.h(P, v, 8) });
+    if (meta) { if (meta.pieceStep != null) note.pieceStep = meta.pieceStep; if (meta.vamp) note.vamp = true; }
     l.notes.add(note);
     if (e.start && !handed && cue.people && P !== l.p0 && (v === 1 || v === 2 || v === 3)) { // the breath, or the bow, before the note
       const lead = v === 3 ? .09 : .3 + .08 * this.h(P, v, 40), from = at - lead;
       if (from > now + .01 && this.h(P, v, 41) < .75) l.notes.add(this.rig.play(v === 3 ? 'bow' : 'gasp', l.gains[v].gate, { t: from, dur: lead - .05, midi: v === 1 ? 86 : 78, vel: cue.people * (.5 + .5 * this.h(P, v, 42)), gain: 1, m: 0, bright: 1, det: 0, detEnd: 0, seed: this.h(P, v, 43) }));
     }
     const rec = { voice: v, midi, t0: at, t1: at + dur, grid: t, cents: det, step: P, pulse: P / STEPS, inst, start: e.start, cue: l.id, m, vel, tune: !!e.tune, seat: e.seat || undefined };
+    if (meta) { if (meta.stretch) rec.stretch = meta.stretch; if (meta.vamp) rec.vamp = true; note.rec = rec; }
     if (v < 7) this.recent[v].push(rec); this.onNote?.(rec);
   }
   dispose() { this.stopPhone(0); this.layers.forEach((l) => l.notes.forEach((n) => n.stop(0))); this.rig.dispose(); }
@@ -1656,12 +2017,25 @@ function makeScore(options, offlineCtx) {
      * `endHeardAt` the performance.now() at which the phrase is over. Returns a function that stops it.
      */
     onCount(of, fn, { unit = 2, ahead } = {}) {
+      if (typeof of === 'function') return api.onCount('stretch', of, fn || {});
+      if (of === 'stretch' || cues[of]?.stretches) {
+        return api.onPulse((p) => {
+          if (!p.stretch || !p.stretchBegins) return;
+          if (of !== 'stretch' && p.cue !== of) return;
+          fn({ ...p, index: p.stretchIndex, count: p.stretchCount, of: p.stretchOf, starts: p.stretchCount === 1, last: p.stretchCount === p.stretchOf,
+            countMs: p.countSeconds * 1000, endHeardAt: p.stretchEndHeardAt, nextCountHeardAt: p.nextCountHeardAt });
+        }, { ahead });
+      }
       const v = Array.isArray(of) ? -1 : VOICES.findIndex((x) => x.id === of); if (v < 0 && !Array.isArray(of)) { warn(`[score] onCount: no voice "${of}"`); return () => {}; }
       return api.onPulse((p) => {
         const c = v >= 0 ? p.counts[v].phrase : inPhrases(p.sinceCue * STEPS, of, unit * STEPS); if (!c?.begins) return;
         const { stepsToEnd, begins, ...rest } = c; fn({ ...p, ...rest, endHeardAt: p.heardAt + stepsToEnd * p.stepMs });
       }, { ahead });
     },
+    /** Hold a stretch cue after finishing the count it is in; returns performance.now() when the hold is heard, or null. */
+    wait() { return eng && !s.paused ? eng.wait() : null; },
+    /** Resume a waiting stretch cue on the next count (default) or pulse (`{ by: 'pulse' }`) of the vamp; returns performance.now() when heard, or null. */
+    go(opts) { return eng && !s.paused ? eng.go(opts) : null; },
     /**
      * Go, hold, let go. Pass the timeStamps of the press and the release: returns { startPulse, startHeardAt, counts, exact }.
      * The phrase starts on the next count after the press (a press up to `grace` of a count late still catches that count),
@@ -1673,10 +2047,21 @@ function makeScore(options, offlineCtx) {
     latency: () => (eng ? Math.max(0, ctx.currentTime + .005 - eng.toAudio(performance.now())) : 0),
     clock() {
       const l = eng?.current; if (!l || s.paused) return null;
+      if (l.stretches) {
+        const t = offlineCtx ? ctx.currentTime : eng.toAudio(performance.now()), info = eng.stretchClockInfo(l, t);
+        const one = eng.timeAt(l, (Math.floor(info.step / 10) + 1) * 10);
+        return { ...eng.describe(l, info.whole), started: t >= l.t0, finished: !!l.finished, phase: info.phase, period: info.period, rate: info.rate, lean: 0,
+          audioTime: ctx.currentTime, nextPulseAt: info.nextPulseAt, nextPulseHeardAt: info.nextPulseHeardAt,
+          nextFiveAt: Number.isFinite(one) ? one : null, nextFiveHeardAt: Number.isFinite(one) ? eng.heardTime(one) : null,
+          stretch: info.stretch, stretchIndex: info.stretchIndex, count: info.count, of: info.of, countPhase: info.countPhase,
+          countSeconds: info.countSeconds, countHeardAt: info.countHeardAt, nextCountHeardAt: info.nextCountHeardAt,
+          waiting: info.waiting, waitPending: info.waitPending, waitHeardAt: info.waitHeardAt, resumeHeardAt: info.resumeHeardAt,
+          waitedSeconds: info.waitedSeconds, vampPhase: info.vampPhase };
+      }
       const lean = eng.leanFor(l) / 1000, t = eng.toAudio(performance.now()) - lean, P = eng.pulseAt(l, t), whole = Math.floor(P / STEPS) * STEPS, next = eng.timeAt(l, t < l.t0 ? l.p0 : whole + STEPS) + lean;
       const one = eng.timeAt(l, (Math.floor(P / 10) + 1) * 10) + lean;
       return { ...eng.describe(l, whole), started: t >= l.t0, finished: !!l.finished, phase: (P - whole) / STEPS, period: l.pd * STEPS, rate: l.rate, lean: lean * 1000,
-        audioTime: ctx.currentTime, nextPulseAt: next, nextPulseHeardAt: eng.toPerf(next), nextFiveAt: one, nextFiveHeardAt: eng.toPerf(one) };
+        audioTime: ctx.currentTime, nextPulseAt: next, nextPulseHeardAt: eng.toPerf(next), nextFiveAt: one, nextFiveHeardAt: eng.toPerf(one), waiting: false };
     },
     /**
      * The player has made a count. Pass event.timeStamp. Returns { pulse, offset, habit, spread, steadiness, lean }, or null.
@@ -1705,11 +2090,14 @@ function makeScore(options, offlineCtx) {
     /** Snapshot for readouts: cheap enough to call every frame. */
     getState() {
       const l = eng?.current, live = eng && !offlineCtx, t = live ? eng.toAudio(performance.now()) : eng ? ctx.currentTime : 0;
+      const si = l?.stretches ? eng.stretchClockInfo(l, t) : null;
       const P = l ? Math.max(l.p0, eng.pulseAt(l, t)) : (eng?.position || 0), whole = Math.floor(P / STEPS) * STEPS, at = placeAt(whole, l?.score || {});
       const d = l ? eng.describe(l, whole) : { pulse: whole / STEPS, sinceCue: 0, placeInFive: 1, fives: 0, solo: null, accents: [], inStillness: false, field: at.c, counts: VOICES.map(() => ({ count: null, of: null })) };
+      const rate = si ? si.rate : (l?.rate ?? 1), chordIdx = si ? si.field : at.c;
       return {
         ...d, context: ctx?.state || 'none', paused: s.paused, cue: wanted?.id ?? null, ended, memory: l ? eng.memoryFor(l) : s.memory, tape: l ? eng.tapeFor(l, eng.memoryFor(l)) : 0,
-        bpm: l && l.rate !== 1 ? +(PULSE_PER_MINUTE * l.rate).toFixed(1) : PULSE_PER_MINUTE, phase: (P - whole) / STEPS, fieldPosition: at.b === Infinity ? 0 : (P - at.a) / (at.b - at.a), chord: (l?.score.g ? FIELDS_SEVEN : FIELDS)[at.c].name, singing: l && at.sing && l.score.tunes.length ? VOICES[at.own ?? 0].id : null, eleven: l?.eleven ?? '5+6', lean: l ? eng.leanFor(l) : 0,
+        bpm: rate !== 1 ? +(PULSE_PER_MINUTE * rate).toFixed(1) : PULSE_PER_MINUTE, phase: si ? si.phase : (P - whole) / STEPS, fieldPosition: at.b === Infinity ? 0 : (P - at.a) / (at.b - at.a), chord: (l?.score.g ? FIELDS_SEVEN : FIELDS)[chordIdx].name, singing: l && at.sing && l.score.tunes.length ? VOICES[at.own ?? 0].id : null, eleven: l?.eleven ?? '5+6', lean: l ? eng.leanFor(l) : 0,
+        ...(si ? { stretch: si.stretch, waiting: si.waiting, count: si.count, of: si.of } : { waiting: false }),
         voices: VOICES.map((x, v) => ({ id: x.id, state: s.voices[v], playing: !!(l && l.joined[v] && !l.finished), ...(l ? d.counts[v] : eng ? eng.countOf(null, v, whole) : { count: null, of: null }),
           notes: eng ? eng.recent[v].filter((n) => n.t0 <= t && n.t1 > t).map((n) => n.midi) : [] })),
       };
@@ -1745,7 +2133,7 @@ export async function renderOffline({ duration, sampleRate = 44100, events = [],
     ctx.suspend(t).then(() => { run(t); score._tick(); arm(t + step); ctx.resume(); });
   };
   arm(step);
-  return { buffer: await ctx.startRendering(), notes };
+  return { buffer: await ctx.startRendering(), notes: notes.filter((n) => !n.cancelled) };
 }
 
 // For pieces.js, which plays written-out previews on the same instruments.

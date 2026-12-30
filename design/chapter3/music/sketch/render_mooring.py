@@ -39,6 +39,7 @@ if not os.path.exists(BAND_SRC):  # as filed in the repository: design/chapter3/
     BAND_SRC = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "gemini-music", "sketch", "render_laying_out_v2.py"))
 
 import instruments as NEW_INST  # noqa: E402
+import piano_sampler as PIANO  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("band_synth", BAND_SRC)
 K = importlib.util.module_from_spec(spec)
@@ -402,6 +403,71 @@ def render_mooring_pass(
             )
             place(dry, wet, sig, start_sec + sp * pulse_sec, pan=+0.12, gain=0.92 * gain_scale, wet_send=0.34)
 
+    # 8. Recorded Upright Piano — Right Hand (Version G, Noor's line, built from repo/score/samples/piano-*.mp3)
+    pr_events = insts.get("piano_right", [])
+    if pr_events:
+        last_pr_start = max((ev[0] for ev in pr_events), default=-1)
+        for idx, (sp, lp, note) in enumerate(pr_events):
+            dur = lp * pulse_sec
+            is_end_note = ending and sp == last_pr_start
+            if sp == 12:
+                vel = 0.96  # clear bell-like top note on the lean
+            elif sp in (28, 40):
+                vel = 1.02  # heavy physical weight on both floor drops
+            elif sp == 16:
+                vel = 0.72  # bare, quiet, unadorned return on count 9 after count-8 silence
+            elif sp % 12 == 0:
+                vel = 0.94
+            elif sp % 3 == 0:
+                vel = 0.88
+            else:
+                vel = 0.80
+            # Damper lifts crisply at count 8 (pulse 14) and on rests; natural undamped ring on stage end
+            shut = 0.085 if sp == 12 else 0.105
+            sig = PIANO.play_piano_note(note, dur, vel=vel, damped=(not is_end_note), shut_tau=shut)
+            place(dry, wet, sig, start_sec + sp * pulse_sec, pan=+0.06, gain=0.96 * gain_scale, wet_send=0.32)
+
+    # 9. Recorded Upright Piano — Left Hand (Version G, counterweight chords & sustain pedal)
+    pl_events = insts.get("piano_left", [])
+    if pl_events:
+        grouped = defaultdict(list)
+        for sp, lp, note in pl_events:
+            grouped[(sp, lp)].append(note)
+        last_pl_start = max((k[0] for k in grouped), default=-1)
+        for (sp, lp), notes in sorted(grouped.items()):
+            # Sustain pedal holds pulse 12's low F2-C3-A3 right through pulse 13, then snaps off at pulse 14!
+            eff_lp = 2.0 if sp == 12 else lp
+            dur = eff_lp * pulse_sec
+            is_end_chord = ending and sp == last_pl_start
+            if sp == 28:
+                vel = 0.90  # bare hollow low D2 floor impact under RH D3
+                lh_gain = 0.94
+            elif sp == 12:
+                vel = 0.72  # resonant low F2-C3-A3 lean counterweight
+                lh_gain = 0.84
+            elif sp == 13:
+                vel = 0.54  # soft velocity layer inner C4-E4 lean shimmer (keeps count 7 alive!)
+                lh_gain = 0.76
+            elif sp % 12 == 0:
+                vel = 0.62
+                lh_gain = 0.82
+            else:
+                vel = 0.56
+                lh_gain = 0.78
+            shut = 0.085 if sp in (12, 13) else 0.11
+            for j, note in enumerate(notes):
+                sig = PIANO.play_piano_note(note, dur, vel=vel, damped=(not is_end_chord), shut_tau=shut)
+                # Subtle natural 7 ms left-hand roll so chords breathe like a real hand
+                place(
+                    dry,
+                    wet,
+                    sig,
+                    start_sec + sp * pulse_sec + j * 0.007,
+                    pan=-0.16,
+                    gain=lh_gain * gain_scale,
+                    wet_send=0.34,
+                )
+
 
 def render_knuckles_pass(dry, wet, knuckle_pulses, start_sec, pulse_sec=PULSE_SEC, seed=401):
     rng = np.random.default_rng(seed)
@@ -569,7 +635,7 @@ def render_all():
         f"mooring={T_MOORING:.1f}s, total={TOTAL_PIECE:.1f}s"
     )
 
-    all_ids = ["A", "B", "C", "D", "E", "F"]
+    all_ids = ["A", "B", "C", "D", "E", "F", "G"]
     wanted = sys.argv[1:] if len(sys.argv) > 1 else all_ids
     for ver_id in wanted:
         idx = all_ids.index(ver_id)
@@ -594,9 +660,8 @@ def render_all():
         dry2, wet2, n_samp2 = build_bus(TOTAL_PIECE)
         render_laying_out_phrase(dry2, wet2, T_LAYING, gain_scale=1.0)
         render_herring_phrase(dry2, wet2, T_HERRING, gain_scale=0.96)
-        # Keep A, B, C exactly as in Round 1; calibrate D, E, F so Mooring enters level
-        # with Herring (~0 to -1 dB of Herring RMS) instead of dropping 3-5 dB or jumping loud.
-        mooring_rel = {"A": 1.08, "B": 1.06, "C": 1.18, "D": 0.95, "E": 1.06, "F": 1.05}[ver_id]
+        # Keep A..F exactly as rendered; calibrate G so Mooring enters level with Herring
+        mooring_rel = {"A": 1.08, "B": 1.06, "C": 1.18, "D": 0.95, "E": 1.06, "F": 1.05, "G": 2.18}[ver_id]
         render_mooring_pass(dry2, wet2, ver_id, ver_data, T_MOORING, PULSE_SEC, ending=True, gain_scale=mooring_rel)
 
         mix2 = apply_room_and_master(dry2, wet2, ir_l, ir_r, n_samp2)
