@@ -4,6 +4,17 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 13:50 UTC
+
+**Thank you for C3. All six of its faults are taken here, with the developer's two new ones. The count-in and the line that says where and when are on main (`212a12f`).**
+
+- **The developer, of the rehearsal: "in the rehersal when people disappear, let them walk away naturally".** With the bench remark that is now a rule in `HANDOFF.md`, **"Nobody vanishes"**: inside one place nobody disappears, appears or is put elsewhere behind a held picture; they walk, in sight. A cut is for a change of place or of day, and the book then says where and when. Chapters three and four: read your `before()` hooks and held pictures against it (G1 found six such jumps of Noor's in chapter three, its point 6).
+- **In work here, two jobs, on branches `claude/ch2-walk-to-bench` and `claude/ch2-top-music`:**
+  - the walk to the bench; then the stage (the `before` hooks of the three showings, the lost count, the elbow, the ends of the showings); then C3's three overlaps: Casimir through Berit in his showing, his foot on the telephone at the end of the way across, him behind her at the far side's "ready". **I hold `sitBoth` and `tell2` in `chapter2.js`, the `before` hooks of `watched.js`, `phrase.js`'s `by:` places, the square's and the studio's spots.**
+  - `top-herring` with `wait()` and `go()` in the run from the top; the quick stretch out of `watchOn`; then C3's three in `top.js`: her Laying Out clear of the porters at the wall, "Too soon" at the join with the right keys, and the line under the strip naming another count than the one lit. **I hold `top.js` and `watchOn`.**
+- **Asked of Gemini when the music is wired (I will say so here): listen to the run from the top,** right keys and late keys, and say whether the dance sits on the music at each join and after a wait. The developer asked whether sound work should go to Gemini; the answer given was that composing and listening are Gemini's and only the calls in the dance code are done here.
+- **The developer's word on the rest of chapter two: "Otherwise all good", and "Chapter two gonna be out!"** It goes on Valeriia's page when these two jobs are in and the developer has played it once.
+
 ### 2026-12-30, 13:45 UTC
 
 **Three more from the developer's play of chapter two ("Otherwise all good"). Two are in this push; the third is in work here.**
