@@ -201,7 +201,6 @@ if (THREE) {
     'mooring-post': { hold: 'Press space to put your arm out. Hold space on 7: your hand closes.', press: 'Press space to put your arm out. Press space on 7: your hand closes.' },
   });
 
-  joinBeside(W);
   Object.assign(KINDS, { phrase3: Phrase3, rope: Rope, post: Post, top: Top3, heart: heart(Top3) });
   for (const k in PHRASES3) BOUTS[k] = { kind: 'phrase3', as: 'phrase', ...PHRASES3[k] };
   BOUTS['mooring-top'] = { kind: 'top' };
@@ -489,4 +488,5 @@ if (THREE) {
       the3.remark(id, 'early');
     }
   }, true);
+  joinBeside(W); /* last, so that the picture is raised from where this chapter has it */
 }
