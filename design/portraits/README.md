@@ -8,6 +8,8 @@ The developer found the people in the game too vague, most of all at the moments
 
 What they fix about each person, for the walking figures and for anything drawn later: Berit has a short dark-brown crop with a fringe and wears a hospital's blue tunic under the plum coat; Pell's grey hair is tied back in a knot, she is all in black, and the stopwatch hangs on a cord round her neck; Ambrose has white hair and a beard, a sand shirt and a grey-green apron. Where a portrait and a walking figure differ, the figure is changed.
 
+**Noor Haddix** joined the set on 30 December (`noor.jpg`, 1024 square, the generator's largest): the developer chose the sixth of eight tries ("Use number 6"). The eight, the request word for word and Gemini's report on each are in `candidates/noor/`. Only Ambrose's and Casimir's portraits were given as the hand to match, because with Berit's or Pell's among them the face came out as Berit's and the hair as Pell's. Her wash is grey-blue, near Ambrose's. What it fixes for her walking figure: brown weathered skin, nearly black wiry hair pulled back in a big plain grip with one grey streak, a faded orange work jacket over a dark jumper, work gloves under the shoulder strap.
+
 ## What made them
 
 Two things together: the style paragraph below, and a full description of the person. Four rounds were made, and this is the only pairing the developer chose.

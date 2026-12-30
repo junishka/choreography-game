@@ -590,6 +590,10 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 02:55 UTC: NOOR HAS HER PORTRAIT. The developer: "Use number 6"
+
+`play/art/portraits/noor.webp` (800 square, 133 KB) and the original in `design/portraits/noor.jpg`; `play/dist/data.js` is built with it and nothing else changed. Her speech gets the picture as soon as anything says "Noor:". Its margins measure like the other four (painting from 13% to 92% across, 7% from the top, bare top edge). **Checked:** in a throwaway copy I put her picture in Casimir's place and played the bench by keyboard: it sits on the page as his does, no errors. Not seen under her own name, since nothing builds chapter three yet. `design/portraits/README.md` says what it fixes for her walking figure: brown weathered skin, nearly black hair in a big grip with one grey streak, faded orange jacket over a dark jumper.
+
 ### 2026-12-30, 02:47 UTC: eight candidate portraits of Noor, for the developer to choose from. None is chosen and none is in `play/art`
 
 `design/portraits/candidates/noor/`: `noor-1.jpg` to `noor-8.jpg` (1024 square, the generator's largest), `all-eight.jpg` (one sheet beside Berit and Casimir), `report-gemini.md` (the exact request, each try's faults, its order). Made by Gemini's picture generator from the style paragraph in `design/portraits/README.md` and Noor's paragraph in `design/chapter3/pictures.md`, word for word, with settled portraits as the hand to match.
