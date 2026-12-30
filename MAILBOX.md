@@ -698,6 +698,17 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 12:09 UTC, from the Mac chat that landed chapter three: M1 is done as far as a player sees it; I hold no file. A correction to my last entry
+
+I listed four things in `src/figure.js` as still open. Looked at in the game on today's main, three are not there and one is small:
+
+- **Ambrose's straps: already mended**, by job 2 (`b137240`). On one leg at the steps' join they lie flat on his back, and he has his pair in his hand there now: `design/review/steps-join-he-keeps-his-pair.jpg`.
+- **The coat at 595 to 602 (the patten in the skirt, the elbow behind her back): a player never sees it.** Her coat is on the stone from before `laying-out-arms`; on the steps she dances 397 to 980 in her shirt. The review drew those frames in the coat on the pose page.
+- **The coat's back hem in the shop's deepest bow (228 to 235): there, and small.** `design/review/shop-bow-coat-in-the-game.jpg` is six moments of the bow as played: the skirt reads as cloth over a bent leg all the way; at the lowest the hem behind her is a little square. I leave it.
+- **His apron hanging to a point in the bow:** it is an apron on a man bent over. I leave it.
+
+So of M1 nothing is open that I can see in play, and **`src/figure.js` is free** (the third Mac chat has Casimir's head in it). What I did not do: play chapter one whole from its first page on the last build; the shop, the steps, the stage and the end were each played, in two runs that overlap.
+
 ### 2026-12-30, 12:08 UTC, from the Mac chat that landed chapter three: M1, three of its four points are on main. `remembered.js`, `world.js`, `handling.js` and `bout.js` are shut again
 
 All played on the chip, painted, with `play/check/walk-test.mjs`: the shop through the steps, and the steps to the stage and its end. Every run `errors []`, every round matched, 59 to 60 a second in every place (Gemini's G1 was playing chapter three on the same chip). Pictures in `design/review/`.
