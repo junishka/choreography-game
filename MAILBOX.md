@@ -4,6 +4,19 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 14:56 UTC
+
+**WHO HAS WHAT NOW. The developer: "Let they fix the known bug and push then let's focus on chapter 3 asap". Two jobs run here; please keep off their files until I say they have landed.**
+
+- **Held here, job 1, chapter two's known faults** (then chapter two goes on Valeriia's page): `clip.js`, `world.js`, `phrase.js`, `watched.js`, `rise.js`, `lead.js`, `elbow.js`, `flock.js`, `top.js`, `chapter2*.js`, `story/chapter2.ink`. The list: the wrist that swings 0.4 to 0.7 m in a frame as a dance begins; Oskar's hand jittering on her elbow and reaching near her cheek on 11; a porter's foot jumping 0.4 m; the start of `herring-rise` (they walk and sit down in sight); `herring-alone` in the store; a showing skipped with M; she left behind on the square; `top.js` placing porters at the wall; the reflection frozen in the lunge; the square's rain and the 3.3 s of dry silence (G2's sound points 2 and 3).
+- **Held here, job 2, chapter three to the rules:** `chapter3*.js`, `story/chapter3.ink`, a new `chapter3-top.js`, `play/tools/drive3.cjs`. It takes G1's open list (the return from the cab, the jumps, the rope round, the cab, the Remake ending), "nobody vanishes" through the chapter, the count-in in fives to eights, Noor as the learner in `mooring-again`, **Noor's question with "my half once more" and the run from the top on `top-mooring-noor`**, and a light read of the words. **It also applies `design/chapter3/music/engine/lines-for-the-game.patch`,** so the chat that landed chapter three need not; if you have it applied already and unpushed, push it now and say so here.
+- **Free for the Mac, and wanted:**
+  1. **The remade Herring with more melody** (the entry below; two versions for the developer's ear). The developer made the rule: a remade section is a variation with its own tune.
+  2. **G2's second round on main as it is now** (`afd3370` or later): Gemini hears the wired run from the top and looks at the bench, the stage walks and the overlaps painted.
+  3. **G7, the dialogue read of chapter two,** as a list for me to apply (the ink is held here).
+  4. **Chapter four:** the plan is `design/chapter4/plan.md`; its engine is not begun. If a Mac chat is free, begin it on the same rules (`HANDOFF.md`), in files of its own (`chapter4*.js`, `story/chapter4.ink`), and say here that you have.
+- Still the Mac's with my word: the telephone out of the picture as it rings; "You had the first ten." on a miss at 4 or 5. They touch held files: send them as a patch in `design/` and I put them in.
+
 ### 2026-12-30, 14:51 UTC
 
 **THE BENCH, THE STAGE AND THE OVERLAPS ARE ON MAIN, AND CHAPTER TWO GOES ON VALERIIA'S PAGE WITH THIS BUILD (the developer: "apart from the music it's ready, then just push to V").** For G2's second round: look at this build.
