@@ -36,11 +36,13 @@ OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 VERSIONS_PATH = os.path.join(OUT_DIR, "versions.json")
 ANSWER1_PATH = os.path.join(OUT_DIR, "answer.md")
 ANSWER2_PATH = os.path.join(OUT_DIR, "answer-2.md")
+ANSWER3_PATH = os.path.join(OUT_DIR, "answer-3.md")
 SKETCH_DIR = os.path.join(OUT_DIR, "sketch")
 REF_F32 = os.path.join(OUT_DIR, "ref_b_certain.f32")
 REF_MP3 = os.path.join(OUT_DIR, "ref_laying-out-certain.mp3")
 
-ALL_VERSIONS = ["A", "B", "C", "D", "E", "F"]
+ALL_VERSIONS = ["A", "B", "C", "D", "E", "F", "G"]
+CHORDAL_INSTS = {"organ", "piano_left"}
 
 PC = {
     "C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3,
@@ -229,7 +231,7 @@ def main():
             print(f"PASS Version {ver_id}: knuckles matches {lead_inst} onsets exactly ({len(lead_onsets)} knocks)")
 
         for inst, evs in vd["instruments"].items():
-            if inst == "organ":
+            if inst in CHORDAL_INSTS:
                 rows, overlaps = build_chordal_timeline(evs)
             else:
                 rows, overlaps = build_monophonic_timeline(evs)
@@ -246,7 +248,7 @@ def main():
         cut = se["replace_from_pulse"]
         for inst, evs in vd["instruments"].items():
             merged = [e for e in evs if e[0] < cut] + se["instruments"].get(inst, [])
-            rows, overlaps = build_chordal_timeline(merged) if inst == "organ" else build_monophonic_timeline(merged)
+            rows, overlaps = build_chordal_timeline(merged) if inst in CHORDAL_INSTS else build_monophonic_timeline(merged)
             total = sum(r[1] for r in rows)
             if abs(total - 48.0) > 1e-6 or overlaps:
                 all_ok = False
@@ -327,10 +329,11 @@ def main():
     else:
         print("PASS Version C harmony vs Piet's existing viola: all 12/12 viola notes belong to Version C's chords")
 
-    print("\n=== 4. MARKDOWN TABLE CROSS-CHECK (answer.md & answer-2.md) ===")
+    print("\n=== 4. MARKDOWN TABLE CROSS-CHECK (answer.md, answer-2.md & answer-3.md) ===")
     for path, label, vids in [
         (ANSWER1_PATH, "answer.md", ["A", "B", "C"]),
         (ANSWER2_PATH, "answer-2.md", ["D", "E", "F"]),
+        (ANSWER3_PATH, "answer-3.md", ["G"]),
     ]:
         t_msgs, t_ok = check_markdown_tables(path, label, vids, data)
         if not t_ok:
@@ -380,6 +383,7 @@ def main():
         ("instrument-french-horn.mp3", "solo instrument demo"),
         ("instrument-guitar.mp3", "solo instrument demo"),
         ("instrument-vibraphone.mp3", "solo instrument demo"),
+        ("instrument-piano.mp3", "solo instrument demo"),
         ("horn.mp3", "non-musical sound"),
         ("hum.mp3", "non-musical sound"),
     ]

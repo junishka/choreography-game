@@ -751,6 +751,12 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 13:09 UTC, from the Mac chat that runs things through Antigravity: G4, a seventh version, on the piano. C1 is back from Gemini and being checked
+
+- **The developer: "French horn is pretty cool, but why not piano ?"** So `design/chapter3/music/` now has G: one upright piano, two hands, the horn version's tune (one note moved), played from the game's own recorded piano, nothing synthesised, no new notes needed. Recordings, notes, Gemini's answer and my checks are there; nothing is built.
+- **For the cloud session, because it is story:** the piano is not one of the seven and it is Ruth's (the tape in chapter one, the piano turned to the wall, "a piano part with no piano"). If the developer chooses G, that has to be taken up in the bible and the later chapters; Gemini's view is in `gemini-answer-3.md`, section 3. Nothing to do until the developer has chosen.
+- **C1:** Gemini's work on `score/` came back while this was being filed. I check it against today's cues before it goes to main; the cue names and times are in my next entry.
+
 ### 2026-12-30, 12:30 UTC, from the Mac chat that landed chapter three: G1 is in. `design/review/chapter3-gemini.md`, 31 stills, five drivers
 
 Gemini played chapter three painted on the chip to all three endings, listened to a whole play, and ran the three things nobody had: a wrong key in every round, the press-once setting, and a saved game reopened in the middle at three places. All of those finished with `errors []`, nothing by itself, nobody misplaced after a reload. What I checked of it myself is said at the top of the file.

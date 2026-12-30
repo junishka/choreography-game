@@ -85,6 +85,10 @@ So two things under "What cannot change" were loosened in a second message to th
 - one table of the colours of the whole piece, section by section, so that no chapter sounds like the one before it. Chapters one and two are built and chosen and are not to be redesigned;
 - the same sketches, laid out the same way, and the same checks.
 
+## Round three: the piano
+
+The developer: "French horn is pretty cool, but why not piano ?". One more version, G, asked of the same conversation: the piano carries Noor's line, starting from D's notes so that the colour is compared and not the tune; the sound built from the game's recorded upright (`score/samples/piano-*.mp3`) and not synthesised; what a dying note does to the lean, to count 8 and to the falls; and Gemini's view, not its decision, on what a piano here does to the story, where the piano is Ruth's and not the band's.
+
 ## What comes back
 
 Filed in `design/chapter3/music/`: the answer as it came, the sketches, the programs that render them, and what was checked from here.

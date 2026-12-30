@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import instruments as I  # noqa: E402
+import piano_sampler as P  # noqa: E402
 
 K = I.K
 SR = K.SR
@@ -99,6 +100,7 @@ def render_and_export(name, total_sec, events_fn, ir_l, ir_r, pan=0.0, wet_send=
 def main():
     K.RNG = np.random.default_rng(20260401)
     ir_l, ir_r = K.build_room_ir(rt60=1.85)
+    wanted = sys.argv[1:] if len(sys.argv) > 1 else ["french-horn", "guitar", "vibraphone", "piano"]
 
     # 1. Warm Pit French Horn (Version D range: G2-A4)
     def horn_demo(place):
@@ -126,7 +128,8 @@ def main():
             place(sig, cur + sp * PULSE_SEC, gain=1.0)
             prev_f = f
 
-    render_and_export("french-horn", 21.5, horn_demo, ir_l, ir_r, pan=-0.14, wet_send=0.38)
+    if "french-horn" in wanted:
+        render_and_export("french-horn", 21.5, horn_demo, ir_l, ir_r, pan=-0.14, wet_send=0.38)
 
     # 2. Nylon-String Acoustic Guitar (Version E range: F2-F#4)
     def guitar_demo(place):
@@ -154,7 +157,8 @@ def main():
             sig = I.synth_guitar_note(K.note_to_freq(note), lp * PULSE_SEC, vel=vel, damped=damp, rng=rng)
             place(sig, cur + sp * PULSE_SEC, gain=1.0)
 
-    render_and_export("guitar", 21.5, guitar_demo, ir_l, ir_r, pan=+0.26, wet_send=0.30)
+    if "guitar" in wanted:
+        render_and_export("guitar", 21.5, guitar_demo, ir_l, ir_r, pan=+0.26, wet_send=0.30)
 
     # 3. Motor-Off Concert Vibraphone (Version F range: F#3-B4)
     def vib_demo(place):
@@ -181,7 +185,53 @@ def main():
             )
             place(sig, cur + sp * PULSE_SEC, gain=1.0)
 
-    render_and_export("vibraphone", 21.5, vib_demo, ir_l, ir_r, pan=+0.10, wet_send=0.34)
+    if "vibraphone" in wanted:
+        render_and_export("vibraphone", 21.5, vib_demo, ir_l, ir_r, pan=+0.10, wet_send=0.34)
+
+    # 4. Recorded Upright Piano (Version G range: D2-A4, built from repo/score/samples/piano-*.mp3)
+    def piano_demo(place):
+        # Single notes covering exact recorded + repitched pitches across G's range (including all +2st ties)
+        singles = [
+            ("D2", 1.0, 0.85), ("G2", 1.0, 0.85), ("D3", 0.9, 0.85),
+            ("G3", 0.9, 0.85), ("A3", 0.9, 0.85), ("B3", 0.9, 0.85),
+            ("E4", 0.9, 0.85), ("G4", 0.9, 0.85), ("A4", 1.1, 0.90),
+        ]
+        cur = 0.2
+        for note, dur, vel in singles:
+            sig = P.play_piano_note(note, dur, vel=vel, damped=True, shut_tau=0.11)
+            place(sig, cur, gain=1.0, p=-0.06, ws=0.32)
+            cur += dur + 0.28
+        # Short two-hand Mooring phrase (Threes 1-3 -> count 8 pedal lift -> bare C4 -> fall onto D2+D3)
+        cur += 0.30
+        rh = [
+            (0, 2, "A3", 0.92), (2, 1, "E4", 0.80), (3, 2, "G4", 0.88),
+            (6, 2, "B3", 0.90), (8, 1, "E4", 0.80), (9, 2, "G4", 0.88),
+            (12, 2, "A4", 0.96),
+            # 14..15 total damper-lifted silence (count 8)
+            (16, 2, "C4", 0.72),
+            (18, 2, "F#4", 0.92), (20, 1, "D4", 0.82), (21, 1, "A3", 0.80), (22, 3, "D3", 0.94),
+        ]
+        lh = [
+            (0, 5, ["A2", "E3", "C4"], 0.56),
+            (6, 5, ["A2", "E3", "B3"], 0.54),
+            (12, 2, ["F2", "C3", "A3"], 0.68),
+            (13, 1, ["C4", "E4"], 0.50),
+            # 14..17 completely silent
+            (18, 3, ["D2", "A2", "F#3"], 0.60),
+            (22, 3, ["D2"], 0.84),
+        ]
+        for sp, lp, note, vel in rh:
+            is_end = (sp == 22)
+            sig = P.play_piano_note(note, lp * PULSE_SEC, vel=vel, damped=(not is_end), shut_tau=0.095)
+            place(sig, cur + sp * PULSE_SEC, gain=1.0, p=+0.05, ws=0.32)
+        for sp, lp, notes, vel in lh:
+            is_end = (sp == 22)
+            for j, note in enumerate(notes):
+                sig = P.play_piano_note(note, lp * PULSE_SEC, vel=vel, damped=(not is_end), shut_tau=0.095)
+                place(sig, cur + sp * PULSE_SEC + j * 0.008, gain=0.82, p=-0.16, ws=0.34)
+
+    if "piano" in wanted:
+        render_and_export("piano", 23.5, piano_demo, ir_l, ir_r, pan=-0.06, wet_send=0.32)
 
 
 if __name__ == "__main__":
