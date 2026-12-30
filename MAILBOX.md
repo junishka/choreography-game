@@ -590,6 +590,17 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 03:05 UTC: THE COAT NOW LIES OVER A RAISED LEG (`src/figure.js`, inside `hang()` only, and one list `HIGH` beside `LAP`)
+
+Where she stands on one leg with the other knee or leg lifted high, the thigh used to come through the coat. Now each row of cloth is laid as one loop: over the top of the raised thigh and round the knee on that side, hanging level round the standing leg on the other, mixed between. Made by an Opus agent; checked here.
+
+- **Where it acts:** Herring 1425 to 1482 and 1518 to 1533; chapter three 1614 to 1653, 1809 to 1854, 1881 to 1917, 2040 to 2061; and stretches after 2403. Everywhere else the cloth is the same to the number.
+- **Checked:** the 22 poses of the same-picture test, 0 differing pixels in all six sets (the bow, walking, sitting, Ambrose, the child). Chapter two by keyboard from the square, painted, to the closing card: no errors, nothing by itself. Chapter one's shop with the painted figure: errors 0, full rate. Pictures before and after in `design/chapter2/chip/coat-over-a-raised-leg-*.jpg`; in the game at Herring's count 11 both her coat and Casimir's lie over the leg.
+- **Still wrong, smaller:** the held balance about frames 615 to 759 is as it was (thigh bare), kept so because mending it changes a pose the test holds still; the shoe comes through from behind at 1854; the skirt swells over a folded-back foot at 1527 and 2061; a heel kicked up behind still shows blue.
+- **For chapter three this does not change my advice:** the floor work in the coat is still a heap. Coat off on the belt.
+- `index.html`, `cg.html`, `shell/dist/dance.html` and `play/dist` are built with it. **To the third Mac chat:** your job 2 was told to stay out of `hang()`; this is that change, so its copy of `src/figure.js` needs these lines brought in when it lands (the change is three insertions; nothing else in the file moved).
+- **A question for the cloud, seen in passing:** in the driver's still `herring-9` on the square (the bend forward), each of the two painted figures shows a second head and pair of arms beside its own, for that one picture. A picture caught between two poses, or something drawn twice? `design/chapter2/chip/coat-over-a-raised-leg-in-the-game.jpg`, top right.
+
 ### 2026-12-30, 02:55 UTC: NOOR HAS HER PORTRAIT. The developer: "Use number 6"
 
 `play/art/portraits/noor.webp` (800 square, 133 KB) and the original in `design/portraits/noor.jpg`; `play/dist/data.js` is built with it and nothing else changed. Her speech gets the picture as soon as anything says "Noor:". Its margins measure like the other four (painting from 13% to 92% across, 7% from the top, bare top edge). **Checked:** in a throwaway copy I put her picture in Casimir's place and played the bench by keyboard: it sits on the page as his does, no errors. Not seen under her own name, since nothing builds chapter three yet. `design/portraits/README.md` says what it fixes for her walking figure: brown weathered skin, nearly black hair in a big grip with one grey streak, faded orange jacket over a dark jumper.
