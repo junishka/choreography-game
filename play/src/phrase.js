@@ -20,9 +20,9 @@ const NAME = { up: '↑', down: '↓', left: '←', right: '→', space: 'space'
 // off: what has gone wrong, and which bark it sets off, once each. `what` is late, early, long, wrong or bow; n the count it was
 export const PHRASES = {
   'herring-across': { counts: [1, 6], cue: 'learn-herring', by: { x: .9, z: -.5, ahead: .25, room: .6 } /* room: how far short of the end of the floor he stops, clear of the telephone */, off: (what, n) => what === 'early' ? n > 3 ? 'off1' : 'off2' : what === 'long' ? 'off3' : null },
-  'herring-far-side': { counts: [7, 10], cue: 'learn-herring', by: { x: .95, z: -.5, ahead: .25 }, off: (what, n) => n < 9 ? 'off2' : what === 'wrong' ? 'off1' : 'off3' },
+  'herring-far-side': { counts: [7, 10], cue: 'learn-herring-rain', then: 'rain-square', by: { x: .95, z: -.5, ahead: .25 }, off: (what, n) => n < 9 ? 'off2' : what === 'wrong' ? 'off1' : 'off3' },
   /* the first time it is one thing. How fast: RATE in clip.js */
-  herring: { counts: [1, 13], cue: 'learn-herring', by: { x: .8, z: -.6, ahead: 0 }, off: (what, n) => what === 'bow' ? 'off1' : n >= 11 ? 'off3' : 'off2' },
+  herring: { counts: [1, 13], cue: 'learn-herring-rain', then: 'rain-square' /* the music stops with the dance, and the rain never does */, by: { x: .8, z: -.6, ahead: 0 }, off: (what, n) => what === 'bow' ? 'off1' : n >= 11 ? 'off3' : 'off2' },
   /* lost: from here the keys do nothing, the numbers stop agreeing, and she slows to a stop at this frame, bent over */
   'herring-middle': { counts: [1, 13], cue: 'learn-herring', lost: { from: 7, stop: 1409 }, canon: true, mark: 'four' },
   'herring-elbow': { counts: [11, 13], cue: null, by: { x: -.5, z: -.12, ahead: 0, grip: true }, off: what => what === 'bow' ? 'off2' : 'off1' },
@@ -111,7 +111,7 @@ export class Phrase {
   }
   early(n, key) { this.stop(n, 'early'); this.hang.key = key; }
   finish(v) { // done once is done. How sure she is of it: the share of the counts that did not hang
-    if (this.over) return; this.over = 'done'; this.w.keys.left = this.w.keys.right = false; /* an arrow still down belonged to the dance, and does not walk her off when it is over */ const all = this.c1 - this.c0 + 1, share = 1 - Object.keys(this.hung).length / all; this.value = v == null ? null : (this.auto ? 1 : share) * (this.o.most ?? .8); this.w.after_(this.lost ? .1 : .7, () => { this.done = this.w.t; this.o.finish(this.value); });
+    if (this.over) return; this.over = 'done'; this.w.keys.left = this.w.keys.right = false; /* an arrow still down belonged to the dance, and does not walk her off when it is over */ if (this.data.then) this.w.sound.cue(this.data.then); const all = this.c1 - this.c0 + 1, share = 1 - Object.keys(this.hung).length / all; this.value = v == null ? null : (this.auto ? 1 : share) * (this.o.most ?? .8); this.w.after_(this.lost ? .1 : .7, () => { this.done = this.w.t; this.o.finish(this.value); });
   }
   show() { // the clip on her, and on whoever does it with her
     const w = this.w, b = w.b; if (this.state !== 'place') { b.clip = { f: frameAt(Math.min(this.c, 14)), place: this.place, own: this, loud: this.running && !this.over ? .5 : 0 }; }

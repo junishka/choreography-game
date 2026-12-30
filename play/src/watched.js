@@ -25,7 +25,7 @@ export function wayOf(n, k, place) { const s = WAYS[n]?.[1]; if (!s) return plac
 function together(w, as = {}, late = {}) { const at = { one: 'Wen', seven: 'Mags', ten: 'Oskar', ...as }, m = w.set.marks, put = (who, x, z) => ({ who, x, z, late: late[who] ?? lateOf(who, SHOWN), much: SHOWN, from: 1, to: 13.98, hold: 1 }); return [...Object.entries(at).map(([k, who]) => put(who, m[k].x, m[k].z)), ...LEAD.flatMap(L => L.with.map(n => put(n, m[L.mark].x + BESIDE[n][0], m[L.mark].z + BESIDE[n][1])))]; }
 export const WATCHED = {
   'herring-warped': { cast: w => [{ who: 'Casimir', x: 5.4, z: 1.75, turn: 12, from: 8, to: 12.94 }], lead: 3, more: 1, stay: 5.5, pace: SUNG, follow: 1, before(w) { w.b.release(); w.b.place(1.45, w.set.z[1], .1); w.b.face = .1; w.goes('Casimir', null); const C = w.people.Casimir.b; C.place(2.13, 1.15, 0); C.face = 0; } },
-  'herring-alone': { cast: () => [{ glass: 1, x: -.6, z: 0, from: 10.4, to: 13.98 }], more: 1, stay: 99, pace: OWN, before(w) { w.b.release(); w.b.place(w.set.watch, w.set.z[1], Math.PI + .5); w.b.face = Math.PI + .5; } },
+  'herring-alone': { cast: () => [{ glass: 1, x: -.6, z: 0, from: 10.4, to: 13.98 }], more: 1, stay: 99, pace: OWN, walk(w) { w.b.face = Math.PI + .5; } /* she has been walked to the glass, by a choice with that place */ },
   'count-lost': { cast: w => crowd(w, w.canon?.c ?? 7.83), more: 0, stay: 1.5, pace: SUNG * 2.2, lost: 1 },
   'herring-restored': { cast: w => together(w, { four: 'Casimir' }, { Mags: .6 }), walk: start, more: 2.4, stay: 12, pace: SUNG },
   'herring-left': { cast: () => Array.from({ length: 7 }, (_, i) => ({ lamp: i, x: 2.1 + (i * 3 % 7) * .5, z: 1.0 + i * .22, late: i * .06, from: 1, to: 13.98 })), more: 1.5, stay: 14, pace: OWN, dark: 1, walk(w) { row(w); beside(w); } },
@@ -44,23 +44,28 @@ export function begin(w, id, memory) {
   if (D.lead && w.sound.now().id) w.sound.cue(w.sound.now().id, { from: 3 * (D.cast(w)[0].from - 1 - D.lead) }); if (D.before && !w.risen) w.cut(lay, .5); else lay(); return true; /* w.risen: he is in the lunge that Herring begins in (rise.js), so the picture is not held and he goes on from there */
 }
 const body = (w, o) => o.who === 'Berit' ? w.b : o.who ? w.people[o.who]?.b : null;
-function ends(w, S) { const L = []; for (const o of S.cast) { if (o.glass) continue; const R = reach(w, o.from, o.to, o.turn, o.place.scale); const m = o.lamp != null ? .5 : .7; L.push([{ x: o.x + R.x0, z: o.z }, m, 0], [{ x: o.x + R.x1, z: o.z }, 0, m]); } return L; }
+function ends(w, S) { const L = []; for (const o of S.cast) { if (o.glass) continue; const R = reach(w, o.from, o.to, o.turn, o.place.scale); const m = o.lamp != null ? .5 : 1.1; /* an arm's length past where the hips go: at .7 two of them were half out of the picture */ L.push([{ x: o.x + R.x0, z: o.z }, m, 0], [{ x: o.x + R.x1, z: o.z }, 0, m]); } return L; }
 
+// Skipped with M: nobody is put where the dance would have left them. They stop where they are in it and walk there, a little quicker than they walk otherwise, and each takes up the last of it on arriving
+function toEnd(w, S) {
+  S.on = 1; S.skipped = 1e-3; const T = new Float32Array(w.m.n * 3); for (const o of S.cast) { const b = o.who && o.who !== 'Berit' && body(w, o); if (!b) continue; const f = frameAt(o.to), e = poseAt(w, f, o.place, T); w.goes(o.who, null); if (Math.hypot(e.x - b.x, e.z - b.z) < .3) continue; b.clip = null; w.goes(o.who, { x: e.x, z: e.z, v: 1.8, face: w.passage.heading(T), free: 1 }); }
+}
 export function watchOn(w, dt) {
   const S = w.watch, F = w.finale; if (!S?.cast) return; const D = S.D;
-  if (F?.t >= F?.len && F.kind === 'watched') S.c = Math.max(S.c, S.end + D.more); /* skipped with M, or done */
+  if (F?.t >= F?.len && F.kind === 'watched') { if (S.c < S.end - 1) toEnd(w, S); S.c = Math.max(S.c, S.end + D.more); } /* skipped with M, or done */
   if (!S.on) { // everybody in place, and then the music's first note
     S.wait += dt; const id = w.sound.now().id, m = id && w.sound.place(), there = S.cast.every(o => !w.walks?.[o.who]) || S.wait > 7; if (there && (S.c > 0 || !id || m?.started || S.wait > 6 || !m && S.wait > 1.5)) { S.on = 1; S.c0 = m ? Math.ceil(m.since * 2 / 3 - .15) + (D.lead || 0) : null; S.id0 = id; if (D.lead) for (const o of S.cast) w.goes(o.who, { x: o.x, z: o.z, v: 1.75, face: w.passage.heading(w.m.at(frameAt(o.from) / w.m.fps)) }); }
   } else if (!S.done || S.c < S.end) {
     S.c += dt / D.pace;
     if (S.c0 != null && (D.pace === SUNG || D.sung) && w.sound.now().id === S.id0) { const m = w.sound.place(); if (m) { const d = m.since * 2 / 3 - S.c0 - S.c; if (Math.abs(d) < 3) S.c += clamp(d, -dt * .3, dt * .3); } } /* drawn on to the music, and nothing jumps */
   }
+  if (S.skipped && !S.there) { S.skipped += dt; S.there = S.skipped > 6 || S.cast.every(o => !w.walks?.[o.who]); }
   S.a = clamp(S.a + (S.gone ? -dt / 1.2 : dt / .8)); if (F?.kind === 'watched') { F.t = Math.min(F.len, S.c * D.pace); F.c = S.c; F.paint = clamp(F.paint + dt / .8); }
   for (const o of S.cast) {
-    const last = S.c >= S.end - .02 || !o.hold, k = clamp(o.from + S.c - o.late, o.from, o.to); o.c = k; o.f = frameAt(k); const b = body(w, o); if (b) { if (S.on && !S.gone && S.c > o.late - .5) { if (w.walks?.[o.who]) w.goes(o.who, null); b.clip = { f: o.f, place: o.place, own: S, loud: o.who === 'Berit' ? .4 : .2 }; } } else if (o.ghost) { o.pose ||= new Float32Array(w.m.n * 3); o.at = poseAt(w, o.f, o.place, o.pose); o.a = S.a * smooth(o.late - 1.1, o.late - .2, S.on ? S.c + (o.late ? 0 : 1) : 0); } else if (o.lamp != null) { o.pose ||= new Float32Array(w.m.n * 3); o.at = poseAt(w, o.f, o.place, o.pose); o.a = (S.gone ? S.a : 1) * smooth(o.late - .1, o.late + .3, S.c); } else o.pose = null;
+    const last = S.c >= S.end - .02 || !o.hold, k = clamp(o.from + S.c - o.late, o.from, o.to); o.c = k; o.f = frameAt(k); const b = body(w, o); if (b) { if (S.on && !S.gone && S.c > o.late - .5 && !(S.skipped && w.walks?.[o.who] && !S.there)) { if (w.walks?.[o.who]) w.goes(o.who, null); b.clip = { f: o.f, place: o.place, own: S, loud: o.who === 'Berit' ? .4 : .2 }; } } else if (o.ghost) { o.pose ||= new Float32Array(w.m.n * 3); o.at = poseAt(w, o.f, o.place, o.pose); o.a = S.a * smooth(o.late - 1.1, o.late - .2, S.on ? S.c + (o.late ? 0 : 1) : 0); } else if (o.lamp != null) { o.pose ||= new Float32Array(w.m.n * 3); o.at = poseAt(w, o.f, o.place, o.pose); o.a = (S.gone ? S.a : 1) * smooth(o.late - .1, o.late + .3, S.c); } else o.pose = null;
   }
   if (D.lost && w.canon) { const b = w.b; b.look = { x: b.x + Math.sin(w.t * 1.1) * 3, y: 1.5, z: b.z + 1 }; b.face = Math.PI / 2 - Math.sin(w.t * .8) * 1.3; }
-  if (!S.done && (S.c >= S.end + D.more || S.free && S.c > S.free)) { S.done = w.t; if (F?.kind === 'watched') w.finale = null; if (D.lost) w.canon = null; }
+  if (!S.done && (!S.skipped || S.there) && (S.c >= S.end + D.more || S.free && S.c > S.free)) { S.done = w.t; if (F?.kind === 'watched') w.finale = null; if (D.lost) w.canon = null; }
   if (S.done && !S.gone && S.c >= S.end && w.t - S.done > D.stay) endWatch(w);
   if (S.gone && S.a <= 0) w.watch = null;
 }

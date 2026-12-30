@@ -326,7 +326,7 @@ export class Flock {
     const is = near > 1 && l && r; this.inn += ((is ? 1 : 0) - this.inn) * (1 - Math.exp(-3 * dt)); this.memory = .75 - .65 * this.inn; w.sound.memory(this.memory); if (is) { this.inT += dt; this.outT = 0; } else if ((this.outT += dt) > 3) this.say('off2');
     this.frontT = ahead ? 0 : this.frontT + dt; if (this.frontT > 2) { if (this.data.way > 0) this.say('off1'); const s = this.vx || 0; if (Math.abs(s) > .5 && !this.call && this.data.way > 0) this.way = Math.sign(s); } else if (this.way !== this.data.way && this.t > 12) this.way = this.data.way; /* in front of them all, she is the one they follow, for as long as she is */
     const moving = Math.abs(this.vx || 0) > .3; this.still = moving ? 0 : this.still + dt; if (this.still > 9) this.say('help'); if (this.data.way > 0 && this.still > 2.5 && this.t > 4 && near > 1) this.say('off3');
-    this.go(dt, C); if (this.data.way < 0) this.back(C);
+    if (this.late && this.data.way > 0) this.way = 1; this.go(dt, C); if (this.data.way < 0) this.back(C);
     flockOn(w, dt, this.stopped ? 0 : this.way, this.c ? [me, this.c] : [me]); if (this.c) this.casimir(dt);
     if (this.data.way > 0) { const there = C.list.filter(p => p.b.x > w.set.over - 1.2).length; if (b.x > w.set.over && there > C.list.length * .6 || this.t > LONGEST) this.end(); }
   }
@@ -334,7 +334,7 @@ export class Flock {
     const b = this.w.b, N = C.list.map(p => [Math.abs(p.b.x - b.x), p]).sort((a, z) => a[0] - z[0]).slice(0, 6).map(q => q[1]); let v = 0, x = 0; for (const p of N) { v += Math.abs(p.s || 0) / N.length; x += p.b.x / N.length; } return clamp(v + (x - b.x) * this.data.way * .6, .9, 1.9);
   }
   go(dt, C) { // held, or M: it is done for her
-    const w = this.w, b = w.b, way = this.data.way, k = this.auto ? this.stopped ? 0 : way : (this.held('right') ? 1 : 0) - (this.held('left') ? 1 : 0), v = this.blocked ? 0 : k * (k === way ? this.pace(C) : 1.2); this.k = k;
+    const w = this.w, b = w.b, way = this.data.way, k = this.auto ? this.stopped && !this.late ? 0 : way : (this.held('right') ? 1 : 0) - (this.held('left') ? 1 : 0), v = this.blocked ? 0 : k * (k === way ? this.pace(C) : 1.2); this.k = k;
     this.vx = (this.vx || 0) + clamp(v - (this.vx || 0), -6 * dt, 6 * dt); if (!k && Math.abs(this.vx) < .05) this.vx = 0; const e = w.set.edge_(b.z) - .5, x = b.x + this.vx * dt; if (x < w.set.middle - e && this.vx < 0 || x > w.set.middle + e && this.vx > 0) this.vx = 0;
     if (way < 0) b.face = .15; stride(w, b, dt, this.vx, way < 0 && this.vx < 0); w.prints.length = 0; if (Math.abs(this.vx) > .4 && w.t - (this.stepT || 0) > .5) { this.stepT = w.t; w.sound.foot('stone', .4); }
   }
@@ -351,9 +351,8 @@ export class Flock {
     else if (!this.stopped && this.t > .6) { c.lane = clamp(this.lane + (this.lane > 2 ? -1 : 1), 0, L.length - 1); const beside = Math.abs(me.x - b.x) < .6; if (beside && Math.abs(this.vx || 0) > .8) c.with = (c.with || 0) + dt; if (c.with > 2.2) c.gave = 1; if (c.gave) v = clamp(1.5 + d * 1.6, 0, 2.4); else { if (!c.fast && d > 1.2 && c.past < 2) c.fast = 1; if (c.fast && d < -1.3) { c.fast = 0; c.past++; this.say('off1'); } v = c.fast ? 2.35 : d > .4 || c.past > 1 ? 1.3 : .75; } }
     if (this.stopped) b.face = .2; c.s += clamp(v * this.data.way - c.s, -5 * dt, 5 * dt); b.z += (L[c.lane] - .1 - b.z) * (1 - Math.exp(-2.2 * dt)); b.x = clamp(b.x, .5, 14); b.going = c.s; stride(w, b, dt, Math.abs(c.s) < .04 ? 0 : c.s, this.data.way < 0 && !c.fast);
   }
-  end() { // the crowd has got there. Whoever is left behind is with them when the picture comes back
-    if (this.over) return; const w = this.w; this.over = 'done'; w.keys.left = w.keys.right = false; const left = this.data.way > 0 ? w.b.x < w.set.over - 1 : w.b.x > w.set.home + 3.6, go = () => { if (this.data.way > 0) for (const p of w.crowd.list) p.toes = p.i % 3 ? 1 : 0; w.after_(1.3, () => { this.done = w.t; w.crowd.where = this.data.way > 0 ? 'right' : 'home'; w.flockSure = clamp(this.inT / Math.max(8, this.t)); w.b.release(); this.o.finish(null); }); };
-    if (left) w.cut(() => { w.b.place(this.data.way > 0 ? w.set.over + .3 : w.set.home + 1.2, w.b.z, .15); w.b.face = .15; go(); }, .6); else go(); }
+  end() { // the crowd has got there. If she is left behind they wait for her where they are, and the player takes her over to them: nobody is put there
+    if (this.over) return; const w = this.w, left = this.data.way > 0 ? w.b.x < w.set.over - 1 : w.b.x > w.set.home + 3.6; if (left) { this.late = 1; this.blocked = 0; return; } this.late = 0; this.over = 'done'; w.keys.left = w.keys.right = false; if (this.data.way > 0) for (const p of w.crowd.list) p.toes = p.i % 3 ? 1 : 0; w.after_(1.3, () => { this.done = w.t; w.crowd.where = this.data.way > 0 ? 'right' : 'home'; w.flockSure = clamp(this.inT / Math.max(8, this.t)); w.b.release(); this.o.finish(null); }); }
   mark() { if (!this.over && !this.auto) this.auto = 1; }
   leave() { this.over = 'left'; this.done = this.w.t; this.o.finish(null); }
   kept() { return { over: !!this.over || !!this.auto }; }
@@ -361,6 +360,6 @@ export class Flock {
   view() { return null; }
   strip() {
     const c = this.c13 || 0, n = Math.min(13, Math.floor(c)), press = TUNE.pressMode, A = this.data.way < 0 ? '←' : '→', off = press ? `Press ${A} again to let go.` : 'Let go.';
-    return { list: c ? row(KEYS, 11, 13, n, i => i < n) : [], say: this.over || this.auto || this.looked ? '' : c >= 13 ? off : c && this.k ? press ? '' : `Keep holding ${A}.` : this.still > 1.5 ? `${press ? 'Press' : 'Hold'} ${A} and go with them.` : '' };
+    return { list: c ? row(KEYS, 11, 13, n, i => i < n) : [], say: this.late && !this.over && !this.auto ? `${press ? 'Press' : 'Hold'} ${A} and catch up with them.` : this.over || this.auto || this.looked ? '' : c >= 13 ? off : c && this.k ? press ? '' : `Keep holding ${A}.` : this.still > 1.5 ? `${press ? 'Press' : 'Hold'} ${A} and go with them.` : '' };
   }
 }

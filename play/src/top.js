@@ -219,7 +219,7 @@ PHRASES['herring-again'] = { counts: [1, 13], cue: 'learn-herring', canon: true,
 
 // ---- the porters, before and after ----
 const walking = w => PORTERS.some(n => w.walks?.[n]);
-const send = (w, n, to) => { const P = w.people[n]; if (!P || P.gone) return; P.path = null; w.goes(n, { v: 1.75, ...to }); };
+const send = (w, n, to) => { const P = w.people[n]; if (!P || P.gone) return; P.path = null; w.goes(n, null); w.goes(n, { v: 1.75, ...to, free: 1 }); }; /* free: round one another and round her, and not straight through (roam() in chapter2-walk.js) */
 const gather = w => { for (const o of crowd(w, -9)) send(w, o.who, { x: o.x, z: o.z, face: .4 }); send(w, 'Casimir', { x: 9.7, z: .6, face: Math.PI - .4, v: 1.3 }); }; /* he goes where he goes for herring-middle */
 const slots = x0 => PORTERS.map((_, i) => ({ x: x0 + i * .36, z: i % 2 ? .85 : .6 }));
 function aside(w, x0) { // they stand along the wall from x0 on, which is past anything of hers, and walk there. Whoever is nearest to it stands nearest

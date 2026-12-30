@@ -7,7 +7,7 @@
 // When it is over both stay in the lunge. Whoever dances Herring next begins in it: nextFrom() says where, and w.risen carries it to watched.js.
 import { TUNE } from './tuning.js';
 import { clamp, lerp, smooth } from './draw.js';
-import { FPS } from './clip.js';
+import { FPS, poseAt } from './clip.js';
 import * as phrase from './phrase.js';
 
 export const FIRST = 981, LAST = 1164, FIVE = 5, STEP = (LAST + 1 - FIRST) / FIVE, SLACK = .4;
@@ -28,7 +28,7 @@ export class Rise {
     Object.assign(this, { started: true, holding: false, seq: [], prints: [], pairs: [], changes: [], offs: 0, stage: 0, taught: 0, memory: .6, paint: 0 });
     const P = o.with && w.people?.[o.with[0].toUpperCase() + o.with.slice(1)]; this.place = { ...HERS, ref: FIRST, turn: 0, scale: 1 }; if (P) this.by = { P, c: 1, place: { ...HIS, ref: FIRST, turn: 0, scale: P.b.scale, own: glance } };
     w.sound.cue(data.cue, { from: 0, now: true, rate: RATE }); w.sound.memory(.6); w.risen = null;
-    w.cut(() => { if (this.over) return; w.b.release(); w.path = null; w.b.clipCut = true; if (P) { P.path = null; w.goes(o.with[0].toUpperCase() + o.with.slice(1), null); P.b.release(); P.b.clipCut = true; } this.state = 'ready'; this.show(); }, .7); /* sitting down is not shown: the picture is held, as it is on the steps */
+    if (!w.floor) { if (P) w.goes(P.name, null); /* a saved game, opened in this round: they are down there already */ for (const b of [w.b, P?.b]) if (b) { b.release(); b.clipCut = true; } w.path = null; this.state = 'ready'; this.show(); } /* or they are still sitting down, in sight, and it begins when both are there */
   }
   now() { return null; } down() {} up() {} floor() {}
   owns() { return true; } // the arrows are for the dance, and do not walk her
@@ -40,7 +40,8 @@ export class Rise {
     this.clock += dt / BEAT; const s = this.w.sound, c = s.playing(this.data.cue) ? s.counts() : null; if (c == null) return; const d = c * 2 / 3 - this.clock, off = d - Math.round(d); this.clock += clamp(off, -dt * .35, dt * .35);
   }
   update(dt) {
-    const w = this.w; this.tick(dt); this.idle += dt; if (this.over) { this.show(); return; } const k = this.held();
+    const w = this.w; this.tick(dt); this.idle += dt; if (this.state === 'sit') { w.floor.me ??= 0; if (w.floor.sent && !w.walks?.Casimir || !this.by) w.floor.him ??= 0; }
+    if (this.state === 'sit' && ['him', 'me'].every(q => w.floor[q] != null && floorGo(w.floor[q]) >= 1)) { w.floor = null; this.state = 'ready'; this.idle = 0; } if (this.over) { this.show(); return; } const k = this.held();
     if (this.state === 'ready' && (k === 'down' || this.auto)) { this.state = 'wait'; this.at = this.begins(); }
     if (this.state === 'wait') { if (k !== 'down' && !this.auto) this.state = 'ready'; else if (this.clock >= this.at) { this.state = 'run'; this.off = this.at - 1; w.sound.make('breath', { level: .4 }); } }
     if (this.running) this.run(dt, k);
@@ -66,7 +67,7 @@ export class Rise {
   leave() { this.over = 'left'; this.done = this.w.t; this.o.finish(null); }
   kept() { return { over: !!this.over || !!this.auto, value: this.auto ? this.o.most ?? .8 : this.value ?? null }; } // for a saved game: a round broken off begins again from the floor
   take({ over, value }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(value); }); }
-  view() { return this.w.hold_([[{ x: HERS.x, z: HERS.z }, 1, 1], [{ x: HIS.x, z: HIS.z }, 1, 2.3]], .46); } // all of the floor they use, so the picture stays where it is
+  view() { return floorView(this.w); }
   strip() { // the five numbers, and under them one bar for each time a key is held
     const run = this.running && !this.over, now = run ? clamp(Math.floor(this.c), 1, FIVE) : 0, p = PARTS[this.i], word = TUNE.pressMode ? '' : 'hold ';
     return { say: this.saying(), list: WORDS.map((w, j) => { const n = j + 1, k = PARTS.findIndex(q => n >= q.from && n < q.to), q = PARTS[k], first = n === q.from, on = run && q === p, was = run && k < this.i; return { n: String(n), word: w, mark: NAME[q.key], hold: !first, lit: now === n, was: run && n < now, bar: first ? { kind: 'hold', span: q.to - q.from, text: (q.to - q.from > 1 ? word : '') + NAME[q.key], on, was } : null }; }) };
@@ -76,6 +77,27 @@ export class Rise {
     if (this.hang) return `${this.hang.what === 'early' ? 'Too soon. ' : ''}${Hold} ${NAME[p.key]}${this.hang.what === 'early' ? ' again' : ''}.`; if (!this.begun[this.i]) return `${Hold} ${NAME[p.key]}.`;
     return q && this.c > p.to - SLACK ? `Now ${press ? 'press' : 'hold'} ${NAME[q.key]}.` : press ? '' : `Keep holding ${NAME[p.key]}.`;
   }
+}
+
+// ---- sitting down for it, in sight: frames 885 to 980, the end of chapter one's part, and 981 is this round's first ----
+//   # act: to-floor    he walks to the middle of the floor and sits down. Said twice it does nothing the second time
+//   # at: floor        a choice with this place is taken by walking to where she sits, and there she sits down
+// w.floor: { him, me }, how many seconds each has been sitting down, and null or undefined before it. Kept in a save: w.shown.floor. Whoever had set off when the game was closed is sitting when it is opened
+const DOWN = [885, 980], QUICK = 1.15, LONG = (DOWN[1] - DOWN[0]) / FPS / QUICK, seatOf = (w, k) => k === 'me' ? w.floorHers ||= { ...HERS, ref: FIRST, turn: 0, scale: 1 } : w.floorHis ||= { ...HIS, ref: FIRST, turn: 0, scale: w.people.Casimir.b.scale };
+const floorGo = t => clamp(t / LONG), T0 = {}; /* 0 standing, 1 sitting */
+function stands(w, k) { const T = T0.q ||= new Float32Array(w.m.n * 3), a = poseAt(w, DOWN[0], seatOf(w, k), T); return { x: a.x, z: a.z, face: w.passage.heading(T) }; } /* where the feet are before they sit, and the way they face: half away from us, to the glass */
+const floorView = w => { const s = 1.05 * smooth(2.4, 5.4, w.bout instanceof Rise ? w.bout.c : 1); return w.hold_([[{ x: HERS.x + s, z: HERS.z }, .85, .8], [{ x: HIS.x + s, z: HIS.z }, .8, .9]], .46); }; // both of them, whole. The picture is no wider than four metres, and they go nearly a metre and a half to the right as they get up, so it goes with them
+export function toFloor(w) { const X = w.shown ||= {}, C = w.people?.Casimir; if (!C || w.floor || w.bout) return; if (X.floor) { w.floor = { him: 99 }; C.b.clipCut = true; return; } X.floor = 1; w.floor = {}; C.path = null; w.goes('Casimir', null); }
+export function joinFloor(W) {
+  const over = (name, f) => { const was = W[name]; W[name] = function (...a) { return f.call(this, (...b) => was.apply(this, b), ...a); }; };
+  over('enter_', function (was, id) { was(id); this.floor = null; if (this.shown) this.shown.floor = 0; });
+  over('bodySpot', function (was, id) { return id === 'floor' && this.floor ? { ...stands(this, 'me'), look: [HIS.x, 1, HIS.z] } : was(id); });
+  over('arrive', function (was, id) { was(id); if (id === 'floor' && this.floor) this.floor.me ??= 0; });
+  over('update', function (was, dt) { const K = this.keys; if (this.floor?.me != null) this.keys = {}; try { was(dt); } finally { if (this.keys !== K) this.keys = K; } }); /* sitting down, she is not walked off */
+  over('near', function (was) { return this.floor && !this.bout ? floorView(this) : was(); });
+}
+export function floorOn(w, dt) { // from dancing() in chapter2.js, before anybody's clip is put on
+  const F = w.floor; if (!F) return; if (F.him == null && !F.sent && Math.abs(w.b.x - HIS.x) > .8) { F.sent = 1; w.goes('Casimir', { ...stands(w, 'him'), v: 1.15, free: 1, then: () => { if (w.floor) w.floor.him ??= 0; } }); } /* as soon as she is out of the way: she may be standing where he sits */ for (const [k, b] of [['him', w.people?.Casimir?.b], ['me', w.b]]) if (F[k] != null && b) { F[k] += dt; const t = floorGo(F[k]), u = t * LONG, v = Math.min(u + .3 * (Math.exp(-u / .3) - 1) + .3 * t, LONG); /* it begins slowly */ b.clip = { f: lerp(...DOWN, v / LONG), place: seatOf(w, k), own: floorOn, loud: t < 1 ? .3 : 0 }; if (k === 'me') { w.path = null; b.look = null; } }
 }
 
 // After the round they stay down in the lunge until the next dance has begun, and then she comes up and watches, and he is already in it. From dancing() in chapter2.js, before anybody's clip is put on
