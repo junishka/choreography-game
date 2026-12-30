@@ -136,6 +136,7 @@ export function tell3(l, { tale }) {
   if (/On eight her hand comes out of yours again/.test(l.text || '')) begin3(w, 'mooring-wrist-again', .1);
   if (w.watch3?.done && (t.learn || t.act || t.scene || t.dance)) endWatch3(w);
 
+  if (!S.shipNear) w.sound.make('ship-horn', { ready: true }); /* the horn and the hum are built during the first lines of talk, one at a line, and not as the horn begins */
   if (act === 'flat-hand') w.flatHand = { t: 0 };
   if (act === 'ship-horn') {
     const wait = Math.max(.3, 1.2 - (w.t - (w.off3 ?? -9))); /* a breath after the music stops */

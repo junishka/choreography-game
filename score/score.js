@@ -2412,12 +2412,13 @@ function makeScore(options, offlineCtx) {
      */
     lead(timeStamp = performance.now()) { return eng && !s.paused ? eng.lead(timeStamp) : null; },
     leadEnd() { if (eng) { eng.taps = []; eng.leanTo = 0; } },
-    /** One sound for the play runtime: 'foot' (surface lino | stone | boards | wet), 'patten', 'knuckle', 'chair', 'breath', 'switch', 'phone' ({ stop: true } to silence), 'tram-door', 'tram-leave', 'ship-horn', 'hum'. */
-    sound(kind, { surface = 'boards', level = 1, delay = 0, heardAt, stop = false } = {}) { /* heardAt: on performance.now(), when it should leave the loudspeakers. Ask at least latency() before it */
+    /** One sound for the play runtime: 'foot' (surface lino | stone | boards | wet), 'patten', 'knuckle', 'chair', 'breath', 'switch', 'phone' ({ stop: true } to silence), 'tram-door', 'tram-leave', 'ship-horn', 'hum'. { ready: true } with 'ship-horn' builds one of the last two that is not built yet and plays nothing. */
+    sound(kind, { surface = 'boards', level = 1, delay = 0, heardAt, stop = false, ready = false } = {}) { /* heardAt: on performance.now(), when it should leave the loudspeakers. Ask at least latency() before it */
       const inst = kind === 'breath' ? 'gasp' : kind; if (!eng || !(inst in TRIM)) return false;
       const t = Math.max(ctx.currentTime + .005, heardAt == null ? 0 : eng.toAudio(heardAt)) + delay;
       if (inst === 'phone') { if (stop || level <= 0) { eng.stopPhone(t); return true; } if (s.paused) return false; eng.playPhone({ t, vel: level, gain: 1 }); return true; }
       if (inst === 'tram-door' || inst === 'tram-leave') { if (s.paused) return false; eng.rig.playTram(inst, { t, vel: level, gain: 1 }); return true; }
+      if (ready) { const r = eng.rig, k = ['ship-horn', 'hum'].find(q => !r.quayBufs[q]); if (k) r.quayBufs[k] = k === 'hum' ? r.makeBeritHum() : r.makeShipHorn(); return true; } /* ready: build one of the quay's two long sounds ahead of its moment, and play nothing. Each takes a quarter of a second to make, which was a stopped picture as the ship's horn began */
       if (inst === 'ship-horn' || inst === 'hum') { if (stop || level <= 0) { eng.stopQuay(t, .012, false, inst); return true; } if (s.paused) return false; eng.playQuay(inst, { t, vel: level, gain: 1 }); return true; }
       eng.rig.play(inst, eng.rig.strips[FEET].input, { t, dur: .28, midi: inst === 'gasp' ? 82 : 45, vel: level * (MADE[kind] ?? 1) * (kind === 'foot' && surface === 'wet' ? .5 : 1), gain: 1, m: 0, bright: 1, det: 0, detEnd: 0, surface, seed: Math.random() }); return true;
     },

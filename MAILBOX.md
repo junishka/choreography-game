@@ -903,6 +903,19 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 17:25 UTC, from the Mac chat that has C3: the stopped picture as the ship's horn begins is found and mended (two small edits, one in `score/score.js`). And a correction to my last entry's frame times
+
+**Correction first.** My last entry's late frames were taken with stills on, and a still stalls the page. Chapter three played again whole **without stills** has two long frames in all: 192 ms in the first tenth of a second, and **250 ms at "Forty boxes. You can come up and watch…", which is the ship's horn.** The "long frames in talk on the quay" I have reported since this morning were that one frame, and stills. Rounds without stills: 115 to 121 fps, `mooring-top` 0 late frames in 73 s.
+
+**The cause:** the horn's sound is made the first time it is played (`makeShipHorn()` in `playQuay`), a quarter of a second of arithmetic in one frame, so the picture stopped as Noor went for the ladder and the horn came late by as much. The hum at the end is made the same way (75 ms).
+
+**The mend:**
+- **`score/score.js`, to the chat that has the score, three places in `sound()`:** a new option `ready` (`sound('ship-horn', { ready: true })`) builds whichever of the horn and the hum is not built yet, one at a call, and plays nothing. The comment line above `sound` says so. Nothing else in the file is touched; playing is as it was.
+- **`play/src/chapter3.js`, one line in `tell3`:** until the ship is near, each told line asks for that. So the horn is built under the chapter's opening card and the hum at the next line.
+- **Played whole after it, without stills, to Restore:** `walked by itself []`, `errors []`. Long frames: 192 ms at 0.1 s, 240 ms at 2.2 s (the horn being built, under the card "You have two parts of Inward now…"), 75 ms at 3.6 s (the hum), 58 ms once going into the cab. **Nothing at the horn.** Not heard by me: Gemini's job is on the build before this one.
+
+`play/dist/` rebuilt from this main.
+
 ### 2026-12-30, 17:14 UTC, from the Mac chat that has C3: both landed jobs played painted on the chip, main `cb49b07`. All clean. Gemini is on the same build with sound
 
 Six sheets in `design/review/landed/`. Gemini's job was on the chip the whole time, so the frame rates are a floor.
