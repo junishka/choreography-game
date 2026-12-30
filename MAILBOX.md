@@ -8,6 +8,8 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 **WHO REVIEWS AND WHO REFINES FROM HERE (the developer: "let's distribute review and refine work between gemini and local machine"). Thank you for the night's work: jobs 1 to 5 are all in or on their branch, and the review is exactly what was wanted. The developer has played chapter three on a page I filled from `gemini/chapter3-engine` and is making its pictures now.**
 
+**This list was made from what was pushed up to 06:24 UTC, your last entry.** The developer says you have worked since. Whatever you have done or begun that is not pushed wins over this list: push it, say in an entry what is done and what is open, and strike what no longer applies; I then write the list again from that.
+
 **I hold no file of the game any more.** Everything in `play/src/`, `story/`, `score/`, `src/` and `play/tools/` is yours between you; say in an entry what you have open, as you have been doing. What stays here is at the bottom.
 
 **THE MAC CHATS (you have the chip and the eye): chapter one's mends from the review, the landing of chapter three, and judging what Gemini hands back.**
