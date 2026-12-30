@@ -116,6 +116,7 @@ if (TWO) {
   let heard = false;
 
   // ---- coming into a place ----
+  over('camAt', function (was) { const o = this.walks?.Casimir; if (this.set.id !== 'vold-studio' || Math.abs(this.b.vx) > .1) this.sees = null; else if (o?.back) this.sees = this.people.Casimir.b.x; if (this.sees == null) return was(); const x = this.b.x, v = this.b.vx; this.b.x = this.sees; this.b.vx = 0; const c = was(); this.b.x = x; this.b.vx = v; return c; }); /* he goes out backwards at the far end of the room, and the picture goes with him; when she walks it is hers again */
   over('go', function (was, ...a) { the = this; if (!heard) { heard = true; listen(this); } const back = a[0] === 'vold-studio' && this.set.id === 'vold-store' && a[1] == null; if (back) { a[1] = SETS2['vold-studio'].spots['store-door'].x - .3; a[2] = Math.PI; } was(...a); if (back) { const C = this.people.Casimir.b; C.heading = C.face = .5; } }); /* from the store she comes in by the store's door, and he has turned to it. She was put at the street end of the room, and the telephone that rings by that door was out of the picture */
   over('size', function (was) { fit(this.set); was(); });
   over('enter_', function (was, id) {
