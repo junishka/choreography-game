@@ -6,6 +6,7 @@
 //   FPS=1     times every frame and prints, by place and round: frames a second, frames over 20 ms, longest frame, seconds
 //   MARK=1    skips every round and watched dance with M
 //   PRESS=1   plays with "press once to begin, once to end" switched on
+//   LOOK=1    looks at every thing there is to look at on the way in
 //   TOP=1     when Noor asks: her half once more, then from the top, then on
 //   JUMPS=1   measures every frame: how far each person's pelvis, hands and feet go in it, and prints the largest outside cuts, who was put somewhere else behind a cut, who stood in whom, and who slid with still legs
 const L = require('./lib.cjs');
@@ -490,6 +491,9 @@ const tops = process.env.TOP ? [/yours again|once more/, /From the top/] : []; /
         await w(95);
         continue;
       }
+
+      // LOOK=1: on the dock road and the long quay, every thing that can be looked at
+      if (s.ch.length && process.env.LOOK && !asked['looks-' + s.set] && /^(dock-road|long-quay)$/.test(s.set)) { asked['looks-' + s.set] = 1; for (const [id, x] of await ev(() => Object.entries(MARKING.world.set.spots).filter(([id]) => MARKING.tale.bark(MARKING.world.set.id, id, 'name')).map(([id, o]) => [id, o.x]))) { await goto(x); await key('l'); await w(700); await shot('look-' + id); } continue; }
 
       // Choices
       if (s.ch.length) {

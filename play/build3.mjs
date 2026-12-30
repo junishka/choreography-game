@@ -8,7 +8,7 @@ export function third(compile, at, data, js) {
     for (const f of fs.readdirSync(dir)) {
       const m = f.match(/^(.+)\.(png|jpe?g|webp)$/i);
       if (!m) continue;
-      const id = 'chapter3/' + m[1].replace(/^(crane-quay|crane-cab)$/, '$1-ground');
+      const id = 'chapter3/' + m[1].replace(/^(crane-quay|crane-cab|dock-road|long-quay)$/, '$1-ground');
       if (art[id]) throw new Error('two pictures called ' + m[1]);
       art[id] = { always: true, src: `data:image/${m[2].toLowerCase().replace('jpg', 'jpeg')};base64,` + fs.readFileSync(path.join(dir, f)).toString('base64') };
     }
