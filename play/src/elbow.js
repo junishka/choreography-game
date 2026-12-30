@@ -10,10 +10,10 @@ const OTHERS = PORTERS.filter(n => n !== 'Oskar');
 const WALL_X = [1.7, 2.2, 2.7, 3.2, 3.7, 4.2, 4.7];
 const ARM_JOINTS = ['rElbow', 'rWrist', 'rHand', 'rIndex', 'rPinky', 'rThumb'];
 
-// Where Oskar stands to hold Berit's elbow: matches herring-elbow's `by: { x: -.5, z: -.12 }` when she fits in stage bounds
+// Where Oskar stands to hold Berit's elbow: matches herring-elbow's `by: { x: -.42, z: -.12 }` when she fits in stage bounds
 function oskarSpot(w) {
   const b = w.b, S = w.set;
-  return { x: clamp(b.x - .5, S.bounds[0] - .1, S.bounds[1] - .35), z: clamp(b.z - .12, .55, S.z[1]) };
+  return { x: clamp(b.x - .42, S.bounds[0] - .1, S.bounds[1] - .35), z: clamp(b.z - .12, .55, S.z[1]) };
 }
 
 // Start the visible elbow transition. When `go` is passed (from before()/emptied()), holds the line until Oskar's hand is on her elbow

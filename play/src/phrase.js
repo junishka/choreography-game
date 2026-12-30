@@ -25,7 +25,7 @@ export const PHRASES = {
   herring: { counts: [1, 13], cue: 'learn-herring-rain', then: 'rain-square' /* the music stops with the dance, and the rain never does */, by: { x: .8, z: -.6, ahead: 0 }, off: (what, n) => what === 'bow' ? 'off1' : n >= 11 ? 'off3' : 'off2' },
   /* lost: from here the keys do nothing, the numbers stop agreeing, and she slows to a stop at this frame, bent over */
   'herring-middle': { counts: [1, 13], cue: 'learn-herring', lost: { from: 7, stop: 1409 }, canon: true, mark: 'four' },
-  'herring-elbow': { counts: [11, 13], cue: null, by: { x: -.5, z: -.12, ahead: 0, grip: true }, off: what => what === 'bow' ? 'off2' : 'off1' },
+  'herring-elbow': { counts: [11, 13], cue: null, by: { x: -.42, z: -.12, ahead: 0, grip: true }, off: what => what === 'bow' ? 'off2' : 'off1' },
 };
 const THREE = SUNG;
 

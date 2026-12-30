@@ -62,7 +62,7 @@ export function emptied(l, go) {
 }
 
 // while Oskar goes to her the others do not leave: they have stopped on ten, and wait about where they are, clear of the way he goes, to do the last three counts with her (all of them together: shoal() below)
-function stayBy(w) { const U = w.elbow?.walkers || [], x = u => w.people[u.name].b.x; for (const u of U) if (u.name === 'Casimir') Object.assign(u, { tx: 9.1, tz: 1 }); else Object.assign(u, { tx: Math.max(3.4, x(u)), tz: w.people[u.name].b.z }); U.filter(u => u.name !== 'Casimir' && x(u) > 5.2).sort((a, b) => x(a) - x(b)).forEach((u, i) => Object.assign(u, { tx: 5.4 + i * .68, tz: i % 2 ? 1.3 : .85 })); }
+function stayBy(w) { const U = w.elbow?.walkers || [], x = u => w.people[u.name].b.x; for (const u of U) if (u.name === 'Casimir') Object.assign(u, { tx: 9.9, tz: 1 }); else Object.assign(u, { tx: Math.max(3.4, x(u)), tz: w.people[u.name].b.z }); U.filter(u => u.name !== 'Casimir' && x(u) > 5.2).sort((a, b) => x(a) - x(b)).forEach((u, i) => Object.assign(u, { tx: 5.4 + i * .68, tz: i % 2 ? 1.3 : .85 })); }
 function shoal(w) { const B = w.bout; if (B?.id !== 'herring-elbow' || B.state === 'place') return; const at = B.shoal ||= {}, k = learnt(B.c); for (const n of [...PORTERS, 'Casimir']) { const P = w.people[n]; if (n === 'Oskar' || !P || P.gone) continue; const b = P.b; P.path = null; w.goes(n, null); b.look = null; at[n] ||= { x: b.x, z: b.z, ref: frameAt(11), turn: 0, scale: b.scale }; b.clip = { f: frameAt(clamp(B.c - lateOf(n, k), 11, 13.98)), place: wayOf(n, k, at[n]), own: B, loud: B.running && !B.over ? .15 : 0 }; } }
 
 // ---- before every line, from show() in main.js: what this chapter's tags do that the engine does not know ----
