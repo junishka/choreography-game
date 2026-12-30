@@ -1,18 +1,19 @@
 // kind=rise: getting up off the floor, frames 981 to 1164 of the dance. It comes straight after the sitting down that ends chapter one (885 to 980), and its last frame is the step before Herring's first.
 //   Five counts of 36.8 frames, 1.23 s at the dance's own speed, and the moves change on them: 981 the left arm sweeps down, back and over; 1018 the left leg goes out behind; 1055 up on to the right knee, both arms overhead, and
-//   back away from them; 1091 folded over, hands on the floor, round to the left on hands and feet; 1128 up through the knee into the wide lunge. With Herring's music a count is SUNG, 1.2 s, so it goes at 1.02 of its own speed.
+//   back away from them; 1091 folded over, hands on the floor, round to the left on hands and feet; 1128 up through the knee into the wide lunge. Herring's music is asked for at this round's own count, BEAT, 1.227 s, a little slower than Herring's 1.09, so it goes at its own speed.
 //   Two keys, and always one of them held: the arrow says where she goes. Down for two, up, down, up. She is still when neither is held. A key may change up to SLACK of a count to either side of its number, and nothing stops.
 //   Not pressed by then, or let go of too soon: she slows into the shape she is in and hangs there while the music goes on, and with the right key she is back on the music by its next count. A wait, and never a restart.
 //   Whoever does it with her sits further to the left, a quarter of a count ahead, and never takes his eyes off the glass (glance(), below).
 // When it is over both stay in the lunge. Whoever dances Herring next begins in it: nextFrom() says where, and w.risen carries it to watched.js.
 import { TUNE } from './tuning.js';
 import { clamp, lerp, smooth } from './draw.js';
-import { SUNG } from './clip.js';
+import { FPS } from './clip.js';
 import * as phrase from './phrase.js';
 
 export const FIRST = 981, LAST = 1164, FIVE = 5, STEP = (LAST + 1 - FIRST) / FIVE, SLACK = .4;
+const BEAT = STEP / FPS, RATE = 1.2 / BEAT; /* seconds to one of its counts at the dance's own speed, and how fast the score must play for three of its pulses to be that long (its own clock is 0.4 s a pulse) */
 const PARTS = [{ key: 'down', from: 1, to: 3 }, { key: 'up', from: 3, to: 4 }, { key: 'down', from: 4, to: 5 }, { key: 'up', from: 5, to: 6 }], WORDS = ['arm', 'leg', 'knee', 'round', 'stand'], NAME = { up: '↑', down: '↓' };
-const HERS = { x: 3.05, z: 1.65 }, HIS = { x: 1.6, z: 1.15 }; /* where each of them sits, in metres. He goes straight on into Herring, which needs 4.9 m to the right of where he sat, so he has the left-hand place */
+const HERS = { x: 3.05, z: 1.65 }, HIS = { x: 1.12, z: 1.15 }; /* where each of them sits, in metres. He goes straight on into Herring, which needs 4.9 m to the right of where he sat, so he has the left-hand place. The floor from the radiator to the telephone is no longer than his dance with its reach: at 1.6 his far side stood on the telephone by the store's door; at 1.12 his toes stop a hand short of its cord, and in the first counts of getting up his outstretched foot reaches the left edge of the picture, under the radiator */
 export const RISES = { 'herring-rise': { cue: 'learn-herring', how: { hold: 'Hold down for two counts, then up, then down, and then up.', press: 'Press down once, then up on 3, down on 4, and up on 5.' }, off: what => what === 'early' ? 'off1' : 'off2' } };
 const frameOf = c => clamp(FIRST + (c - 1) * STEP, FIRST, LAST);
 
@@ -26,7 +27,7 @@ export class Rise {
     /* what the page and the world read off any bout */
     Object.assign(this, { started: true, holding: false, seq: [], prints: [], pairs: [], changes: [], offs: 0, stage: 0, taught: 0, memory: .6, paint: 0 });
     const P = o.with && w.people?.[o.with[0].toUpperCase() + o.with.slice(1)]; this.place = { ...HERS, ref: FIRST, turn: 0, scale: 1 }; if (P) this.by = { P, c: 1, place: { ...HIS, ref: FIRST, turn: 0, scale: P.b.scale, own: glance } };
-    w.sound.cue(data.cue, { from: 0, now: true }); w.sound.memory(.6); w.risen = null;
+    w.sound.cue(data.cue, { from: 0, now: true, rate: RATE }); w.sound.memory(.6); w.risen = null;
     w.cut(() => { if (this.over) return; w.b.release(); w.path = null; w.b.clipCut = true; if (P) { P.path = null; w.goes(o.with[0].toUpperCase() + o.with.slice(1), null); P.b.release(); P.b.clipCut = true; } this.state = 'ready'; this.show(); }, .7); /* sitting down is not shown: the picture is held, as it is on the steps */
   }
   now() { return null; } down() {} up() {} floor() {}
@@ -36,7 +37,7 @@ export class Rise {
   held() { return TUNE.pressMode ? this.virtual || null : this.order.filter(k => phrase.HELD[k]).at(-1) || null; } // the one pressed last, of those that are down
   begins() { return Math.ceil(this.clock + .12); }
   tick(dt) { // the count goes by the page and is drawn on to the music, so it never jumps
-    this.clock += dt / SUNG; const s = this.w.sound, c = s.playing(this.data.cue) ? s.counts() : null; if (c == null) return; const d = c * 2 / 3 - this.clock, off = d - Math.round(d); this.clock += clamp(off, -dt * .35, dt * .35);
+    this.clock += dt / BEAT; const s = this.w.sound, c = s.playing(this.data.cue) ? s.counts() : null; if (c == null) return; const d = c * 2 / 3 - this.clock, off = d - Math.round(d); this.clock += clamp(off, -dt * .35, dt * .35);
   }
   update(dt) {
     const w = this.w; this.tick(dt); this.idle += dt; if (this.over) { this.show(); return; } const k = this.held();
@@ -47,7 +48,7 @@ export class Rise {
     this.memory += ((this.hang ? .8 : .55 * (1 - (this.c - 1) / FIVE)) - this.memory) * (1 - Math.exp(-3 * dt)); w.sound.memory(this.memory); this.show();
   }
   run(dt, k) {
-    if (this.hang) { const H = this.hang; H.t += dt; H.v *= Math.exp(-5 * dt); this.c += H.v * dt / SUNG; if (k === PARTS[this.i].key) { this.begun[this.i] = 1; this.resume(); } return; }
+    if (this.hang) { const H = this.hang; H.t += dt; H.v *= Math.exp(-5 * dt); this.c += H.v * dt / BEAT; if (k === PARTS[this.i].key) { this.begun[this.i] = 1; this.resume(); } return; }
     if (this.go) { const G = this.go; this.c = lerp(G.from, G.m, clamp((this.clock - G.t) / (G.T - G.t))); if (this.clock >= G.T) { this.off = G.T - G.m; this.go = null; } } else this.c = this.clock - this.off;
     if (this.c >= 6) return this.finish();
     if (this.auto) { this.i = PARTS.findIndex(p => this.c < p.to); return; }

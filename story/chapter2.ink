@@ -204,7 +204,7 @@ He goes to the door backwards. He has had practice. # act: out-backwards
 ~ c02_stage = "over"
 
 // NEW: scene tram-terminus, with a crowd
-Forty people are getting off one tram and making for another. It's the last one home, on the far side of the square. # scene: tram-terminus # way: Down in the lift, and out into the cold. # aim: Find out what Casimir knows about this square.
+Forty people are getting off one tram and making for another. It's the last one home, on the far side of the square. # scene: tram-terminus # music: rain-square # way: Down in the lift, and out into the cold. # aim: Find out what Casimir knows about this square.
 
 Casimir: Odile brought us here to learn Herring. We stood in the rain and watched people miss trams.
 
@@ -250,7 +250,7 @@ Casimir: From the top, then. All of it. # act: tram-goes # learn: herring kind=p
 
 - The seven of them used to start three counts apart, so there was always somebody still on the way. # aim: none
 
-You weren't in Herring. You stood at the side, waiting for your solo. On thirteen they all looked back, away from you, and you saw seven backs. # music: off
+You weren't in Herring. You stood at the side, waiting for your solo. On thirteen they all looked back, away from you, and you saw seven backs. # music: rain-square
 
 -> bench
 
@@ -346,7 +346,7 @@ Berit: Sunday, at the Weighhouse. Bring a dry shirt. # pace: walk # aim: Go home
 ~ c02_stage = "places"
 
 // NEW: the porters: Wen, Oskar and Mags, and five more who are not named
-Herring needs a crowd, and you teach one to lift patients. On Sunday eight hospital porters are on the stage in their socks, and Casimir has just danced it for them. # scene: weighhouse-stage # way: Sunday, across the bridge. # aim: Get the porters started.
+Herring needs a crowd, and you teach one to lift patients. On Sunday eight hospital porters are on the stage in their socks, and Casimir has just danced it for them. # scene: weighhouse-stage # music: off # way: Sunday, across the bridge. # aim: Get the porters started.
 
 Mags: Is there a certificate?
 

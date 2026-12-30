@@ -21,13 +21,13 @@ export const fit = S => { const A = S?.wide && ART[S.id + '-ground']; if (A?.rea
 // glass: the mirror's four panels are one rectangle. Whoever is in the room is drawn a second time in it (chapter2.js)
 export const studio = make('vold-studio', { k: 250, f: 853, rows: [930, 968], ends: [285, 1575], ref: 950 }, ({ X, Y, Z, spot, walk }) => ({
   floorOf: 'boards', start: { x: X(470), z: walk, heading: 0 }, way: [X(1000), 1.4, 0], glass: [X(653), X(1347), Y(853), Y(393)],
-  at: { casimir: { x: X(1020), z: Z(935), face: Math.PI - .5 }, door: { x: X(500), z: Z(900) }, phone: { x: X(1650), y: Y(905), z: .1 }, hook: { x: X(627), y: Y(575) } },
+  at: { casimir: { x: X(1080), z: Z(935), face: Math.PI - .5 }, door: { x: X(500), z: Z(900) }, phone: { x: X(1650), y: Y(905), z: .1 }, hook: { x: X(627), y: Y(575) } },
   zones: [['window', X(330), .25], ['mirror', X(1000), .9], ['roller', X(1290), .2], ['telephone', X(1550), .2]],
   spots: { window: spot(330, [265, 500], { face: -2.6 }), 'studio-door': spot(520, [520, 640]), mirror: spot(800, [900, 560]), roller: spot(1290, [1285, 850]), 'store-door': spot(1465, [1445, 640], { face: -1.4 }) } }));
 
 // The same glass from behind, with its sill above the floor. pane: what is seen through it; there: where he stands in it, in the picture, and his size beside somebody's in this room (the floor in the window is at rows 660 to 718)
 export const storeRoom = make('vold-store', { k: 250, f: 853, rows: [935, 968], ends: [330, 1665], ref: 955 }, ({ X, Y, spot, walk }) => ({
-  at: {}, floorOf: 'boards', start: { x: X(1610), z: walk, heading: Math.PI }, way: [X(545), .8, 0], look: { ink: '#2d2826', light: '#d9cdb6', much: .7 }, pane: [X(537), X(1127), Y(717), Y(462)], there: { x: X(965), y: Y(704), k: .5 }, watch: X(1225),
+  at: {}, floorOf: 'boards', start: { x: X(1610), z: walk, heading: Math.PI }, way: [X(545), .8, 0], look: { ink: '#2d2826', light: '#d9cdb6', much: .7 }, pane: [X(537), X(1127), Y(717), Y(462)], there: { x: X(965), y: Y(706), k: .45 }, watch: X(1225),
   zones: [['costumes', X(350), .3], ['glass', X(900), .5]],
   spots: { 'thirteen-shirts': spot(545, [545, 700]), glass: spot(1000, [840, 590]), 'shoal-poster': spot(1262, [1262, 580]), letter: spot(1500, [1516, 630]), awards: spot(1640, [1780, 880], { face: .3 }), 'store-door': spot(1660, [1695, 640], { face: -.7 }) } }));
 
