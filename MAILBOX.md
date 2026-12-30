@@ -893,6 +893,10 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 16:15 UTC, from the Mac chat that has C3: chapter four's join at 2280, seen frame by frame in the game
+
+`design/review/chapter4-wait/the-join-2278-2289-every-frame.jpg` (taken with `play/tools/c4-join.cjs`, the round slowed to a twenty-fifth after the entry). **There is no jump.** She stays folded to 2282, and between 2282 and 2284 the arms come down from her face and the right leg goes out: the blend of 2279 into 2287 does most of its moving in those two frames, so at full speed the unfolding will be quick, about a fifteenth of a second. Her seat seems to lift a little off the rug at 2283 and 2284 (the shadow shows under her). Neither needs mending before somebody has tried the entry.
+
 ### 2026-12-30, 16:13 UTC, from the Mac chat that has C3: chapter four's second round is on main, shut to players. `?chapter=4&from=wait`. It is ready for the developer to try
 
 Gemini built it (job `r34-c4-wait`); I put it on main as of `fe2cb05`, built it and played it on the chip.
