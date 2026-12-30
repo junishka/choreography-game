@@ -8,7 +8,7 @@ import { REMEMBERED } from './company.js';
 import { canvas, clamp, smooth } from './draw.js';
 
 // ---- to change ----
-const FROM = 0, TO = 980; // frames of motion.json, first and last. This is all of Laying Out (design/dance-score/mapping.md): standing still, the walk on, the quiet bow and arm fold, the balance, the turn, and down to sitting. They end sitting, with their arms open. Getting up again, 981 to 1164, begins chapter two (rise.js)
+const FROM = 81, TO = 980; // frames of motion.json, first and last. This is Laying Out (design/dance-score/mapping.md) from where the dancer first moves: frames 0 to 80 are her standing and waiting, and six of them standing so for three to five seconds under "Watch" read as a page that had stopped. They still stand at 81 while they come up (UP) and while the second three wait (LATE). Then the walk on, the quiet bow and arm fold, the balance, the turn, and down to sitting. They end sitting, with their arms open. Getting up again, 981 to 1164, begins chapter two (rise.js)
 const TURN = -60; // degrees the whole dance is turned on the floor
 const LATE = 1.6; // seconds between the first three and the other three: two counts
 const UP = 1, HELD = 1, OVER = 2; // they come up, hold the last shape, and go over
