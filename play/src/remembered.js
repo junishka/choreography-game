@@ -33,9 +33,15 @@ function begin(w) {
     for (let u = 0; u <= (TO - FROM) / m.fps; u += .1) { const at = put(w, D, n, u, o.pose), V = w.at(at.z); for (let i = 0; i < o.pose.length; i += 3) { const x = o.pose[i] / 1000, X = V.x(x); if (!a || X < a.X) a = { X, x, z: at.z }; if (!b || X > b.X) b = { X, x, z: at.z }; } } D.ends.push([a, .06, 0], [b, 0, .06]); }
   return D;
 }
+// the same again, from the closing card (again.js): it begins by itself, as it did the first time, once her hands are marking and there is none on
+export const AGAIN = { id: 'inward-marked', memory: .9,
+  dress(w) { w.recall = null; },
+  stands(w) { w.sound.cue('short-count'); return []; } /* nobody has to be anywhere: she is in the wing, and the six come up where they dance */,
+  end(w) { w.recall = { done: 1 }; w.pinned = false; } };
+
 export function remember(w, dt) {
   if (!w.marking || w.set.id !== 'weighhouse-stage') { if (w.recall) { w.recall = null; w.pinned = false; } return; }
-  if (!w.recall) { w.recall = document.getElementById('close') ? { done: 1 } : begin(w); /* a finished chapter opened again has only the card */ } const D = w.recall; if (D.done) return;
+  if (!w.recall) { w.recall = document.getElementById('close') && !w.again ? { done: 1 } : begin(w); /* a finished chapter opened again has only the card */ } const D = w.recall; if (D.done) return;
   let F = w.finale; if (F?.t >= D.len || D.t >= D.len) D.gone = Math.max(D.gone, 1e-6); // at its end, or M was pressed
   if (D.gone) { D.gone += dt; if (F) w.finale = null; if (D.gone > OVER) { D.done = 1; w.pinned = false; } } // they stay in the shape they had reached, and go over. The page may go on from here
   else { D.t = Math.min(D.len, D.t + dt); w.pinned = true; /* she is watching: the arrows wait, as in the last dance */ if (!F && !w.busy) F = w.finale = { id: 'remembered', kind: 'remembered', len: D.len, paint: 0, set: {}, prints: [] }; /* not busy: this is the last line, see show() in main.js */ if (F) { F.t = D.t; F.c = D.t / .8; } }
