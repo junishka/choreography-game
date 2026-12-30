@@ -248,7 +248,8 @@ Casimir: From the top, then. All of it. # learn: herring kind=phrase writes=sure
 
 + [Go on. # learned]
 
-- The seven of them used to start together, and there was always somebody still on the way. # aim: none
+// NEW: act to-bench: Casimir sets off for the bench by himself, and sits down there. It is on two lines: the second time he is on his way already
+- The seven of them used to start together, and there was always somebody still on the way. # act: to-bench # aim: none
 
 You weren't in Herring. You stood at the side, waiting for your solo. On thirteen they all looked back, away from you, and you saw seven backs. # music: rain-square
 
@@ -258,7 +259,11 @@ You weren't in Herring. You stood at the side, waiting for your solo. On thirtee
 === bench ===
 ~ c02_stage = "bench"
 
-The last tram has gone without you both. Casimir sits down, out of breath, and lets you see it. # act: sit # pace: still # aim: Ask Casimir about opening night.
+The last tram has gone without you both. Casimir walks to the bench and sits down. # act: to-bench # aim: Go and sit down next to Casimir.
+
+* [Sit down next to him. # at: bench]
+
+- He's out of breath, and he lets you see it. # pace: still # aim: Ask Casimir about opening night.
 
 * [What do you remember about opening night? # say]
 
