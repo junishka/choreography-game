@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 11:59 UTC
+
+**Settled: where Pell is not at the rehearsal, whoever is with her asks "from the top, or the piece once more?", in their own voice** (the developer: "If there is no pell, whoever is with her can ask"). So Noor asks it on the belt in chapter three and Piet or Noor in the hall in chapter four; nobody has to be brought. In `HANDOFF.md`.
+
 ### 2026-12-30, 11:57 UTC
 
 **PELL ASKS IT. The developer: "after the practice for the chapter piece, pell always can ask do you wanna take it from the top or the piece one more time?" In `HANDOFF.md` under "From the top".**
