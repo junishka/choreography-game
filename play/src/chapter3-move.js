@@ -55,13 +55,13 @@ export function at3(b, to) { return Math.hypot(b.x - to.x, b.z - to.z) < .09 && 
 
 export function come3(w, f, place, v = 1.35) {
   const N = w.people?.Noor; if (!N || N.gone) return true; if (N.b.clip3?.place === place) return true;
-  const to = place.ref == null ? place : begins3(w, f, place), o = w.walks3?.Noor; if (o?.must) return false;
+  const to = place.ref == null ? place : begins3(w, f, place), o = w.walks3?.Noor; if (o?.must || w.hat3) return false;
   if (Math.hypot(N.b.x - to.x, N.b.z - to.z) < .09) { if (o) w.goes3('Noor', null); N.b.face = to.face; N.turning = (N.turning || 0) + 1; if (at3(N.b, to) || N.turning > 70) { N.turning = 0; return true; } return false; }
   N.turning = 0; if (!o || Math.hypot(o.x - to.x, o.z - to.z) > .02) w.goes3('Noor', { ...to, v }); return false;
 }
 
 export function aside3(w) {
-  const N = w.people?.Noor, b = w.b, K = w.keys; if (!N || N.gone || N.b.clip3 || N.b.chair || w.walks3?.Noor || w.watch3 || w.bout?.owns?.()) return;
+  const N = w.people?.Noor, b = w.b, K = w.keys; if (!N || N.gone || N.b.clip3 || N.b.chair || w.walks3?.Noor || w.hat3 || w.watch3 || w.bout?.owns?.()) return;
   const n = N.b, dx = n.x - b.x, dir = (K.right ? 1 : 0) - (K.left ? 1 : 0) || Math.sign(w.path ? w.path.x - b.x : 0);
   if (!dir || dx * dir < 0 || Math.abs(dx) > 1.5 || Math.abs(n.z - b.z) > .62) return;
   if (w.path && Math.abs(w.path.x - b.x) < Math.abs(dx) - .5) return; /* she isn't coming as far as that */

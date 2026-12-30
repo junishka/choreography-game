@@ -16,13 +16,15 @@ import { eightPairs } from './front.js';
 import { line, shape, clamp, lerp, smooth } from './draw.js';
 import { armTo } from './body.js';
 import { walk3, aside3, soft3, arms3, tilt3, holds3 } from './chapter3-move.js';
-import { SETS3, CARDS3, fit3, drawQuaySky, helmetOff3, drawCabBox, drawRope, drawTurns, sillFingers, SILL } from './chapter3-sets.js';
+import { SETS3, CARDS3, fit3, drawQuaySky, drawCabBox, drawRope, drawTurns, sillFingers, SILL } from './chapter3-sets.js';
 import { PEOPLE3, PAINTED3, drawNoorDetails } from './chapter3-people.js';
 import { wear3, reachPost } from './chapter3-clip.js';
 import { Phrase3, PHRASES3, listen3, strip3 } from './chapter3-phrase.js';
 import { Rope } from './chapter3-rope.js';
 import { Post } from './chapter3-post.js';
-import { Top3 } from './chapter3-top.js';
+import { Top3, HALF } from './chapter3-top.js';
+import { heart, BY_HEART } from './heart.js';
+import { hatOff, hatOn, hatHand, drawHat } from './chapter3-hat.js';
 import { begin3, watch3On, watch3View, endWatch3 } from './chapter3-watched.js';
 
 // ---- which chapter ----
@@ -143,7 +145,7 @@ export function tell3(l, { tale }) {
     w.after_(wait, () => { S.shipNear = 1; S.shipAt = w.t; w.sound.make('ship-horn'); });
     if (N) w.after_(wait + .3, () => {
       const L = w.set.at.ladder;
-      w.goes3('Noor', { x: L.x, z: L.z, face: -1.5, v: 1.7, must: 1, then: () => { N.gone = 1; } }); /* the crane's leg hides the foot of the ladder */
+      hatOn(w, () => w.goes3('Noor', { x: L.x, z: L.z, face: -1.5, v: 1.7, must: 1, then: () => { N.gone = 1; } })); /* she is going to work, so the hat goes on first. The crane's leg hides the foot of the ladder */
     });
   }
   if (act === 'box-swings') { w.cabSwing = { t: 0 }; S.handsOff = 1; }
@@ -151,10 +153,7 @@ export function tell3(l, { tale }) {
   if (t.music === 'off') { S.knocking = 0; w.off3 = w.t; }
   if (act === 'fingers-fall') { w.said = null; w.fingersFall = { t: 0 }; }
   if (act === 'palms') w.palms = { t: 0 };
-  if (act === 'helmet-off') {
-    // she puts it on top of the bollard, and comes back to beside Berit for the round
-    const T = w.set.at.bollardTop; if (N && !N.gone && !S.helmetOff) w.goes3('Noor', { x: T.x - .5, z: w.set.z[1] + .1, face: .7, v: 1.6, must: 1, then: () => { S.helmetOff = 1; } });
-  }
+  if (act === 'helmet-off') hatOff(w); /* before she first dances, and again before she dances on the second visit. The round or the dance waits until she has put it down */
   if (act === 'letter-over') {
     w.envTimer = { t: 0 }; if (N && !N.gone && Math.abs(N.b.x - w.b.x) > 1.12) w.goes3('Noor', { x: w.b.x + Math.sign(N.b.x - w.b.x) * 1, z: w.b.z, v: 1.2 });
   }
@@ -195,9 +194,10 @@ if (THREE) {
     'mooring-post': { hold: 'Press space to put your arm out. Hold space on 7: your hand closes.', press: 'Press space to put your arm out. Press space on 7: your hand closes.' },
   });
 
-  Object.assign(KINDS, { phrase3: Phrase3, rope: Rope, post: Post, top: Top3 });
+  Object.assign(KINDS, { phrase3: Phrase3, rope: Rope, post: Post, top: Top3, heart: heart(Top3) });
   for (const k in PHRASES3) BOUTS[k] = { kind: 'phrase3', as: 'phrase', ...PHRASES3[k] };
   BOUTS['mooring-top'] = { kind: 'top' };
+  BOUTS['mooring-noor-heart'] = { kind: 'heart', parts: HALF, music: 'heart-mooring-noor' }; BOUTS['mooring-top-heart'] = { kind: 'heart' }; HOW['mooring-noor-heart'] = HOW['mooring-top-heart'] = BY_HEART;
   BOUTS['mooring-rope'] = { kind: 'rope' };
   BOUTS['mooring-post'] = { kind: 'post', cue: 'learn-mooring-noor' };
 
@@ -229,7 +229,7 @@ if (THREE) {
     const S = this.set, A = S.at;
     this.ambHere = false;
     this.dance3 = this.watch3 = this.flatHand = this.palms = this.cabSwing = this.fingersFall = this.envTimer = this.humming = null;
-    this.walks3 = {};
+    this.walks3 = {}; this.hat3 = null;
     const X = this.shown ||= {};
     if (id === 'crane-quay') {
       this.person('Noor', A.noor);
@@ -247,7 +247,7 @@ if (THREE) {
       N.b.chair = N.b.want.chair = 1;
       X.handsOff = 0;
       X.knocking = 0;
-      X.cab = 1; X.coatOff = 0;
+      X.cab = 1; X.coatOff = 0; X.helmetOff = 0; /* she is at work */
     }
   });
 
@@ -347,7 +347,7 @@ if (THREE) {
     const wound = this.wound = B instanceof Phrase3 && B.data.wind && nb && B.came && (B.state !== 'place' || B.near) && !(B.over && B.c > 17) ? B : null;
     if (wound) this.ropeAt = holds3(this, nb, -1, 1.04, .32);
     if (B instanceof Rope) B.pose();
-    if (nb) { const g = B?.postGrip, to = g?.lean || 0; nb.lean3 = lerp(nb.lean3 || 0, to, 1 - Math.exp(-8 * dt)); tilt3(this, nb, nb.lean3); if (!wound && !(B instanceof Rope)) arms3(this, nb, g, dt, reach); } /* she takes the weight */
+    if (nb) { const g = hatHand(this, N, dt) || B?.postGrip, to = g?.lean || 0; nb.lean3 = lerp(nb.lean3 || 0, to, 1 - Math.exp(-8 * dt)); tilt3(this, nb, nb.lean3); if (!wound && !(B instanceof Rope)) arms3(this, nb, g, dt, reach); } /* she takes the weight */
     let hers = B?.beritPost || this.watch3?.beritPost;
     if (E && E.t > 1 && E.t < 2.6 && nb) { const h = nb.joint('lHand'), far = smooth(1.8, 2.5, E.t); hers = { target: [lerp(h[0], this.b.x + Math.sign(h[0] - this.b.x) * .3, far), lerp(h[1], .95, far), lerp(h[2], this.b.z + .1, far)], closed: E.t > 1.6, recoil: 0 }; }
     if (this.fingersFall) { const s = sillFingers(this.fingersFall.t); hers = { sill: s }; }
@@ -371,6 +371,7 @@ if (THREE) {
   over('near', function (was) {
     const v = this.bout?.view?.() || (this.watch3 && watch3View(this));
     if (v) return v;
+    if (this.hat3 && this.hat3.do !== 'go' && !this.shown?.shipNear && this.people?.Noor) return this.hold_([[this.b, .6, .6], [this.people.Noor.b, .9, .9]], .36); /* her hat comes off in the picture, wherever Berit walks meanwhile */
     if (this.finale?.kind === 'watched3') return null;
     if (this.set.panes) { const [PX] = this.set.pixel, N = this.people?.Noor, z = this.set.box[3]; if (this.fingersFall) return this.hold_([[{ x: SILL.x, z }, .55, .62]], 1.5); if (N && (this.cabSwing?.t < 11 || this.shown?.knocking)) return this.hold_([[{ x: PX(640), z }, .5, 0], [N.b, .5, .45], [this.b, .35, .35]], .95); } /* her fingers on the sill; and Noor with the glass floor in front of her, when it is the box or her knuckles that are spoken of */
     return was();
@@ -400,7 +401,7 @@ if (THREE) {
     was(g, V, { ...P, name: key });
     const at = { x: P.b.x, y: P.b.gy, z: P.b.z };
     const pose = this.figD?.is ? this.figD.inDrawing(at) : P.b.pose;
-    drawNoorDetails(this, g, V, P.b, pose, !this.shown?.helmetOff);
+    drawNoorDetails(this, g, V, P.b, pose, !this.shown?.helmetOff && !this.hat3?.held);
   });
 
   over('peopleAt', function (was, front, g, V, B) {
@@ -408,7 +409,7 @@ if (THREE) {
     if (!ours(this)) return;
     if (this.set.id === 'crane-quay') {
       front.push([-9, () => drawQuaySky(this, g, V)]);
-      helmetOff3(this, front, g);
+      drawHat(this, front, g);
     }
     if (this.set.id === 'crane-cab') {
       front.push([-9, () => drawCabBox(this, g, V)]);

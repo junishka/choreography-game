@@ -66,7 +66,11 @@ export const craneQuay = make('crane-quay', { k: 137, f: 712, horizon: 530, see:
     fromCab: { x: X(545), z: walk, face: 0, noor: X(850) },
     audience: { x: at(800, 900), z: Z(900) }, /* between us and the belt, at the edge of the light, and clear of the rope */
     ropeEnd: { x: at(1242, 955), z: Z(955) }, /* the loose end of the painted coil: the rope that is danced on goes on from it */
-    bollardTop: { x: at(1497, 949), y: up(806, 949), z: Z(949) },
+    /* where her hat lies when she dances, and where she stands to put it there. reach: how high her hand is then; fold: how far she bends for it */
+    hat: {
+      crate: { x: at(481, 932), y: up(841, 932), z: Z(932), stand: { x: at(562, 905), z: Z(905), face: Math.PI }, reach: .5, fold: .6 },
+      bollard: { x: at(1497, 949), y: up(806, 949), z: Z(949), stand: { x: at(1415, 890), z: Z(890), face: 0 }, reach: .62, fold: .45 },
+    },
   },
   things: [
     over('quay-leg-left', [225, 500, 450, 920], 911),
@@ -221,19 +225,6 @@ export function drawQuaySky(w, g, V) {
     g.fillStyle = '#6d6a63'; g.beginPath(); g.arc(bx, by, 14 * k, 0, Math.PI); g.fill();
     g.save(); g.beginPath(); g.rect(...P(S.wide * .04, 60), 1840 * k, 1005 * k); g.clip(); dark(g, P, k); g.restore();
   }
-}
-
-// ---- Noor's white helmet, on top of the bollard once she has taken it off ----
-export function helmetOff3(w, front, g) {
-  const c = w.set.at?.bollardTop; if (!c || !w.shown?.helmetOff) return;
-  front.push([w.set.things.find(T => T.id === 'quay-bollard').front + .01, () => {
-    const A = w.at(c.z), x = A.x(c.x), y = A.y(c.y, c.z), u = A.S, out = w.shown.lightsOut;
-    g.save();
-    g.fillStyle = out ? '#6c7384' : '#ece8dc'; g.strokeStyle = INK; g.lineWidth = 1.6;
-    g.beginPath(); g.arc(x, y - .02 * u, .115 * u, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
-    line(g, [[x - .15 * u, y - .012 * u], [x + .15 * u, y - .012 * u]], { w: 2.2, color: INK, straight: true, seed: 44 });
-    g.restore();
-  }]);
 }
 
 // ---- the red box that hangs far down under the cab's glass floor: seen from above, through the panes only ----

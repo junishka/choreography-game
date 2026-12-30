@@ -869,6 +869,7 @@ const CUE_TABLE = {
   // piece so far: one continuous cue built from STRETCHES
   'top-herring': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['laying-out', 'rise', 'herring'], ending: 'herring' },
   'top-mooring-noor': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['laying-out', 'rise', 'herring', 'mooring-noor'], ending: 'mooring-noor' },
+  'heart-mooring-noor': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['mooring-noor'], ending: 'mooring-noor' },
   // Mooring
   'table-tap': { only: [2], play: { 2: 'knuckle' }, memory: 0, room: .4, level: .82, tape: .05, tunes: [2], intro: 0, top: true, human: .25, people: .2, fade: .6 },
   'exercise-book': { only: [3], play: { 3: 'chime' }, memory: 0, human: 2.2, bright: .8, room: .5, tape: .2, intro: 0, top: true, level: .8, fade: 1 },

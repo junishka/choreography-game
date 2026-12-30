@@ -487,8 +487,8 @@ export class Phrase3 {
           const closed = cf >= 1736;
           if (k >= .99) {
             this.postGrip = cf <= 1756 || !this.lastWrist
-              ? { live: b, save, closed, recoil: 0, lean: .13 }
-              : { target: this.lastWrist, closed, recoil: 0, lean: .13 };
+              ? { live: b, save, closed, recoil: 0, lean: this.hang ? .02 : .13 }
+              : { target: this.lastWrist, closed, recoil: 0, lean: this.hang ? .02 : .13 };
           } else {
             this.postGrip = { target: waitPt, aimLive: b, k, save, closed, recoil: 0 };
           }

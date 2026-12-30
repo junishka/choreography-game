@@ -61,6 +61,9 @@ Noor: This is about the dance. I move, you move, and the rope stays off the grou
 
 - Berit: And Mooring?
 
+// NEW: act helmet-off, the first time: nobody dances in a hard hat. It goes on again at ship-horn
+Noor: That comes off. # act: helmet-off
+
 Noor: Mooring's a boat and a post. One of us stands still with an arm out, and the other one goes out on the end of it. I'm the boat first, and then Piet is.
 
 Piet Sorley danced the other half. He and Noor lived together then, and they don't now.
@@ -320,6 +323,13 @@ Noor: {That's all of mine. What comes before it? I only ever saw it from the win
     }
 + [{Let me do yours again first.|Your half once more.} # say]
     Noor: {Go on, then. I'll be Piet.|Same post. Off you go.} # learn: mooring-noor kind=phrase writes=sure_mooring_noor most=0.7 with=noor at=belt # aim: Dance Noor's half once more, eight threes.
+    ++ [Go on. # learned]
+// By heart (play/src/heart.js): one key held and nothing to read, so that the dance is seen. All of it only once it has been danced with its keys
++ [{Once more, by heart.|Your half, by heart.} # say]
+    Noor: {Go on, then. Don't count.|Don't count.} # learn: mooring-noor-heart kind=heart with=noor at=belt # aim: Dance Noor's half by heart. Hold space, and watch.
+    ++ [Go on. # learned]
++ {c03_tops > 0} [{All of it, by heart.|All of it, by heart, again.} # say]
+    Noor: {Good. This time I'm going to look.|I'm looking.} # learn: mooring-top-heart kind=heart with=noor at=belt # aim: Dance all of it by heart. Hold space, and watch.
     ++ [Go on. # learned]
 + [{Another night.|That'll do.} # say]
     -> post_

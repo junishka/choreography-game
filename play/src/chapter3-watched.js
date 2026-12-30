@@ -1,5 +1,5 @@
 // What is watched in chapter three:
-//   mooring-short          Noor dances counts 1..10 (1590..1836) in boots and helmet, holds on one leg, then 1856..1868 foot down.
+//   mooring-short          Noor dances counts 1..10 (1590..1836) in boots, her hat on the crate, holds on one leg, then 1856..1868 foot down.
 //   mooring-noor-restored  Noor barefoot dances all 24 counts (1590..2182); Berit stands as the post, holds her wrist until 1760, then steps back behind the belt.
 //   mooring-noor-left      Silent 24 counts: Berit stands on the belt with her right arm held out (shaking by count 16); Noor watches from the edge of the light.
 //   mooring-noor-remade    Noor dances 1590..2182 with the pale rope tied to the bollard until frame 1762, then drops it; counts 9..18 at two-thirds speed.

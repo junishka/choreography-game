@@ -11,20 +11,21 @@ import { KEYS3, HELD3, Phrase3, row3 } from './chapter3-phrase.js';
 import { COUNT3, COUNTS3, SUNG3, FROM3, TO3, postSpot } from './chapter3-clip.js';
 import { step3, at3, begins3, come3 } from './chapter3-move.js';
 
-const CUE = 'top-mooring-noor';
 const PARTS = [
   ...TOP.map(({ mark, with: _, ...p }) => p),
   { frames: [FROM3, TO3], per: COUNT3, counts: COUNTS3, way: 'steps', keys: KEYS3, stretch: 'mooring-noor', beat: SUNG3, mark: 'mooring' },
 ];
+/* Noor's half alone, as a run of this kind: two for nothing, and then the last part. It is danced by heart (heart.js) */
+export const HALF = [{ per: 24, beat: SUNG3, frames: [FROM3, FROM3], counts: 2, way: 'rest' }, PARTS.at(-1)];
 
 export class Top3 extends Top {
   constructor(w, id, data, o) {
     w.goes ||= () => {}; w.set.marks = { mooring: w.set.belt.origin }; /* what top.js looks for: nobody of chapter two's is here, and its chalk mark is this chapter's place on the belt */
-    super(w, id, { ...data, parts: PARTS }, o); delete w.set.marks; w.topped = null;
+    super(w, id, { parts: PARTS, ...data }, o); delete w.set.marks; w.topped = null; this.cue3 = data.music || 'top-mooring-noor';
     const O = w.set.belt.origin; for (const P of new Set(this.parts.map(p => p.place))) { const own = P.own; P.own = (w, q, f) => { if (f < FROM3) own(w, q); }; } /* the frames that the tracker lost her in, mended as on the steps */
     this.last = this.parts.at(-1); this.postPos = postSpot(this.last.place, 1); this.noor = w.people?.Noor || null;
     this.stand = this.startAt = begins3(w, this.parts[0].frames[0], this.parts[0].place);
-    this.aside = { x: O.x + 1.15, z: 1.3, face: Math.PI - .7 }; if (this.noor) { this.noor.gone = 0; this.noor.path = null; if (!w.walks3?.Noor?.must) w.goes3('Noor', null); }
+    this.aside = data.parts ? { x: this.postPos.backX, z: this.postPos.backZ, face: this.postPos.face } /* she is the post from the first count, as in `mooring-noor` */ : { x: O.x + 1.15, z: 1.3, face: Math.PI - .7 }; if (this.noor) { this.noor.gone = 0; this.noor.path = null; if (!w.walks3?.Noor?.must) w.goes3('Noor', null); }
     this.box = [O.x - 2.4, O.x + .5];
   }
   // ---- the hands ----
@@ -34,10 +35,10 @@ export class Top3 extends Top {
   key(k, on) { super.key(k, on); if (this.state === 'place') { this.w.b.clip3 = null; this.step = null; } }
   clear() { return !!this.came || (this.wait || 0) > 14; } /* Noor is out of the way */
   // ---- the music: as in top.js, by this chapter's cue ----
-  begin() { const s = this.w.sound; this.cued = 1; this.lost = 0; if (s.score?.context?.state === 'running') s.cue(CUE, { from: 0, now: true, memory: 'follow' }); else this.mute(); }
+  begin() { const s = this.w.sound; this.cued = 1; this.lost = 0; if (s.score?.context?.state === 'running') s.cue(this.cue3, { from: 0, now: true, memory: 'follow' }); else this.mute(); }
   read() {
     if (this.silent) return super.read();
-    const s = this.w.sound, c = s.playing(CUE) && s.score?.context?.state === 'running' ? s.score.clock() : null; if (!c?.stretch) return null;
+    const s = this.w.sound, c = s.playing(this.cue3) && s.score?.context?.state === 'running' ? s.score.clock() : null; if (!c?.stretch) return null;
     const own = this.parts.filter(p => p.stretch === c.stretch), at = own[0].at, last = own.at(-1), stretched = c.count === c.of && last.tail ? 1 + last.tail / c.countSeconds : 1, f = Math.min(1, c.countPhase * stretched);
     return { G: at + c.count - 1 + (c.started ? f : 0), begun: c.started, still: stretched > 1 && f === 1, held: c.waiting, start: c.waitHeardAt, end: c.resumeHeardAt, next: c.nextCountHeardAt, each: c.countSeconds * 1000 };
   }
