@@ -46,24 +46,255 @@ export function flockOn(w, dt, way, others = []) {
 function aside(w, p, all) { const L = w.set.lanes, free = l => l >= 0 && l < L.length && !all.some(o => o !== p && o.lane === l && Math.abs(o.b.x - p.b.x) < .8), o = p.i % 2 ? [1, -1] : [-1, 1], l = o.map(d => p.lane + d).find(free); if (l != null) p.lane = l; p.stuck = l != null ? 0 : .5; }
 function rise(w, b, mm) { const I = w.m.i, low = [I.lToe * 3 + 1, I.rToe * 3 + 1], h = [I.lHeel * 3 + 1, I.rHeel * 3 + 1]; for (let i = 1; i < b.pose.length; i += 3) if (!low.includes(i)) b.pose[i] += h.includes(i) ? mm * 1.15 : mm; }
 
-// the square empties, and it is seen to. They go in at the two doors of the tram at the left-hand stop, the nearest first and the old man last; the doors shut; both trams go; and for a moment there is nobody there.
+// the square empties, and it is seen to. They go in at both open doors of the tram at the left-hand stop, in short queues with the last ones hurrying and the old man last; the doors shut; both trams go; and for a moment there is nobody there.
 //   doors: where they are, in metres, for the lane by the rails: asked every time, because the picture may be moving. done: once, when it is over or skipped
-const BOARD = 3.5, STEP = .4; /* seconds until the last of them is at a door, and to step up and be in */
+const STEP = .4; /* seconds to step up and be in */
 export class Leaving {
   constructor(w, doors, done) {
-    Object.assign(this, { w, doors, done, t: 0, shut: 0, z: w.set.lanes[0] - .12 }); const C = w.crowd, D = doors(), all = [...C.list, ...(C.last ? [C.last] : [])], line = D.map(() => 0); this.all = all; this.left = all.length; this.look = { x: D[1], y: 1.4, z: this.z };
-    const far = (p, d) => Math.hypot(D[d] - p.b.x, this.z - p.b.z); for (const p of all) p.door = !p.old && far(p, 0) < far(p, 1) ? 0 : 1;
-    for (const p of all.slice().sort((a, z) => (a.old || 0) - (z.old || 0) || far(a, a.door) - far(z, z.door))) { const d = far(p, p.door), n = line[p.door]++, many = all.filter(q => q.door === p.door).length, at = p.old ? BOARD : Math.max(d / 2.1, .35 + n * (BOARD - .6) / many), v = clamp(d / at, 1.25, 2.1); p.beside = p.old ? 0 : (n % 3 - 1) * .2; p.v2 = p.old ? d / at : v; p.from = p.old ? 0 : Math.max(0, at - d / v); }
+    Object.assign(this, { w, doors, done, t: 0, shut: 0, z: w.set.lanes[0] - .12 });
+    const C = w.crowd, D = doors(), all = [...C.list, ...(C.last ? [C.last] : [])];
+    this.all = all; this.left = all.length;
+    this.doorState = D.map(() => ({ nextT: 0 }));
+    this.look = { x: (D[0] + D[1]) * .5, y: 1.4, z: this.z };
+    const far = (p, d) => Math.hypot(D[d] - p.b.x, this.z - p.b.z);
+
+    // Split regular commuters left-to-right across both visible open doors so Door 1 boards right away and nobody crosses paths
+    const regular = all.filter(p => !p.old).sort((a, z) => a.b.x - z.b.x);
+    const split = D.length > 1 ? Math.round(regular.length * .46) : 0; /* 12 to Door 0, 14 + old man to Door 1 */
+    regular.forEach((p, i) => { p.door = i < split ? 0 : D.length - 1; });
+    for (const p of all) if (p.old) p.door = D.length - 1;
+
+    // Order each door nearest-first, stagger starts so short queues form instead of a heap, and let the last ones hurry
+    const obs = [w.b, ...(w.people?.Casimir && !w.people.Casimir.gone ? [w.people.Casimir.b] : [])];
+    for (let d = 0; d < D.length; d++) {
+      const group = regular.filter(p => p.door === d).sort((a, z) => far(a, d) - far(z, d));
+      const many = group.length, base = d === 0 ? .32 : .05, gap = d === 0 ? .15 : .12;
+      group.forEach((p, rank) => {
+        const dist = far(p, d), at = base + rank * gap, late = rank >= many - 4;
+        const v = late ? lerp(2.5, 3.05, (rank - (many - 4)) / 3) : clamp(1.9 + (rank % 3) * .16, 1.88, 2.3);
+        p.rank = rank; p.hurry = late ? 1 : 0;
+        p.beside = (rank % 2 ? 1 : -1) * .29 + (d === 0 ? .04 : 0); /* 58 cm between left and right halves of the wide double doorway */
+        p.v2 = v; p.vx = 0; p.vz = 0; p.s = 0; p.in = null; p.fade = 1; p.detour = 0;
+        const nearObs = obs.some(o => Math.hypot(p.b.x - o.x, p.b.z - o.z) < .75);
+        p.from = rank < 4 || nearObs ? 0 : clamp(at - dist / v, 0, late ? .58 : .38);
+      });
+    }
+
+    // Separate departure times for commuters starting right beside each other so the closer one steps out first
+    const byStart = regular.slice().sort((a, z) => a.rank - z.rank || a.from - z.from);
+    for (let i = 0; i < byStart.length; i++) {
+      const p = byStart[i];
+      for (let j = 0; j < i; j++) {
+        const q = byStart[j];
+        if (Math.hypot(p.b.x - q.b.x, p.b.z - q.b.z) < .66 && p.from < q.from + .26) p.from = Math.min(.72, q.from + .26);
+      }
+    }
+
+    // The old man walks steadily from the start behind Berit and Casimir, paced to arrive right after the last regular commuter
+    for (const p of all) if (p.old) {
+      const dist = far(p, p.door);
+      p.rank = 99; p.hurry = 0; p.beside = 0; p.from = 0; p.vx = 0; p.vz = 0; p.s = 0; p.in = null; p.fade = 1; p.detour = -1;
+      p.v2 = clamp(dist / 3.3, 1.1, 2.15);
+    }
+
     w.b.look = this.look; if (w.people?.Casimir) w.people.Casimir.b.look = this.look;
   }
+  view() {
+    const w = this.w, S = w.set, visW = w.W / w.S;
+    const rightNeed = Math.max(0, w.b.x + .8 - visW);
+    return { z: 1, x: (S.from || 0) + .03 + visW * .5 + rightNeed };
+  }
   update(dt) {
-    const w = this.w, D = this.doors(); this.t += dt; let out = 0;
+    const w = this.w, D = this.doors(), S = w.set; this.t += dt;
+    const obs = [w.b, ...(w.people?.Casimir && !w.people.Casimir.gone ? [w.people.Casimir.b] : [])];
+    const minObsX = Math.min(...obs.map(o => o.x)), maxObsX = Math.max(...obs.map(o => o.x));
+    const minObsZ = Math.min(...obs.map(o => o.z)), maxObsZ = Math.max(...obs.map(o => o.z));
+    const midObsZ = (minObsZ + maxObsZ) * .5;
+
+    const active = []; let out = 0, regLeftAtLast = 0;
     for (const p of this.all) {
-      const b = p.b; if (p.in >= STEP) continue; out++; const x = D[p.door] + p.beside, dx = x - b.x, dz = this.z - b.z, d = Math.hypot(dx, dz);
-      if (p.in == null && this.t < p.from) { p.s = 0; stride(w, b, dt, 0, false); continue; }
-      if (p.in == null && d > .07) { p.s = (p.s || 0) + clamp(p.v2 - Math.abs(p.s || 0), -5 * dt, 5 * dt); stride(w, b, dt, Math.min(Math.abs(p.s), d / dt), false, Math.atan2(dz, dx)); if (w.t - (p.stepT || 0) > .5 && w.t - (w.crowd.stepT || 0) > .085) { p.stepT = w.crowd.stepT = w.t; w.sound.foot('stone', .1); } continue; }
-      p.in = (p.in || 0) + dt; const u = clamp(p.in / STEP); stride(w, b, dt, .5 * (1 - u), false, -Math.PI / 2); for (let i = 1; i < b.pose.length; i += 3) b.pose[i] += 330 * smooth(0, .7, u); p.fade = 1 - smooth(.25, 1, u); /* up the step, and in */
+      if (p.in >= STEP) continue;
+      out++;
+      if (!p.old && p.in == null && p.door === D.length - 1) regLeftAtLast++;
+      if (p.in == null) active.push(p);
     }
+
+    // Strict acyclic queue rank by LIVE distance to door (old man always last): physical closeness == priority, so deadlock is impossible
+    const queues = D.map(() => []);
+    for (const p of active) queues[p.door].push(p);
+    for (let d = 0; d < D.length; d++) {
+      queues[d].sort((a, z) => (a.old || 0) - (z.old || 0) || Math.hypot(D[d] - a.b.x, this.z - a.b.z) - Math.hypot(D[d] - z.b.x, this.z - z.b.z));
+      queues[d].forEach((p, idx) => { p.qRank = idx; p.prio = idx * 2 + d; });
+      if (queues[d].length > 1 && !queues[d][1].old) {
+        /* ensure front two always use opposite halves of the wide double doorway (58 cm apart) */
+        const s0 = queues[d][0].beside >= (d === 0 ? .04 : 0) ? 1 : -1;
+        queues[d][1].beside = -s0 * .29 + (d === 0 ? .04 : 0);
+      }
+    }
+
+    for (const p of this.all) {
+      const b = p.b;
+      if (p.in >= STEP) continue;
+      if (p.in != null) {
+        p.in += dt; const u = clamp(p.in / STEP);
+        stride(w, b, dt, .5 * (1 - u), false, -Math.PI / 2);
+        for (let i = 1; i < b.pose.length; i += 3) b.pose[i] += 330 * smooth(0, .7, u);
+        p.fade = 1 - smooth(.25, 1, u); /* up the step, and in */
+        continue;
+      }
+
+      const doorX = D[p.door], tx0 = doorX + p.beside, tz0 = this.z;
+      const dDoor = Math.hypot(tx0 - b.x, tz0 - b.z);
+      if (this.t < p.from) {
+        p.vx = p.vz = p.s = 0;
+        stride(w, b, dt, 0, false, Math.atan2(tz0 - b.z, tx0 - b.x));
+        continue;
+      }
+
+      const ds = this.doorState[p.door], qr = p.qRank;
+      const canBoard = (!p.old || regLeftAtLast === 0) && this.t >= ds.nextT && (qr <= 1 || dDoor < .28);
+      if (dDoor < .28 && canBoard) {
+        p.in = 0; p.vx = p.vz = p.s = 0;
+        ds.nextT = this.t + (p.door === 0 ? .13 : .10);
+        continue;
+      }
+
+      // Short staggered two-abreast queue at each double doorway: front two enter opposite halves 58 cm apart, rest queue 64 cm behind
+      let tx = tx0, tz = tz0;
+      if (qr >= 2 && dDoor < 2.2) {
+        const row = Math.floor(qr / 2), slope = p.door === 0 ? .24 : -.08;
+        tx = tx0 + slope * row;
+        tz = tz0 + .64 * row;
+      }
+
+      // Convex two-stage detour around the {Berit, Casimir} pair so nobody ever walks through them or gets caught between them
+      if (b.x > minObsX - .55 && tx < maxObsX + .45) {
+        const blocked = obs.some(ob => {
+          const sx = tx - b.x, sz = tz - b.z, l2 = sx * sx + sz * sz || 1;
+          const u = clamp(((ob.x - b.x) * sx + (ob.z - b.z) * sz) / l2, 0, 1);
+          return Math.hypot(b.x + sx * u - ob.x, b.z + sz * u - ob.z) < .74;
+        });
+        if (blocked) {
+          if (!p.detour) p.detour = (b.x > maxObsX + .45 ? b.z <= maxObsZ + .25 : b.z < minObsZ + .25) ? -1 : 1;
+          const passZ = p.detour < 0 ? Math.max(this.z + .12, minObsZ - .76) : Math.min(S.lanes.at(-1) + .1, maxObsZ + .76);
+          if (p.detour < 0 && b.x > maxObsX - .1 && b.z > passZ + .3) {
+            tx = Math.max(b.x - .15, maxObsX + .65);
+            tz = passZ;
+          } else if (p.detour > 0 && b.x > minObsX - .1 && b.z < passZ - .3) {
+            tx = Math.max(b.x - .25, minObsX + .1);
+            tz = passZ;
+          } else {
+            tx = Math.min(b.x - .65, minObsX - .65);
+            tz = passZ;
+          }
+        }
+      }
+
+      const dx = tx - b.x, dz = tz - b.z, dist = Math.hypot(dx, dz) || 1e-6;
+      const ux = dx / dist, uz = dz / dist;
+
+      // Speed: steady or hurrying if late; front pair walks briskly straight onto the step without slowing down
+      let maxV = p.v2;
+      if (!p.old && this.t > 1.3) maxV = Math.max(maxV, lerp(2.45, 3.15, clamp((this.t - 1.3) / 1.1)));
+      else if (p.old && dDoor > .3) maxV = clamp(dDoor / Math.max(.3, 3.35 - this.t), p.v2, 2.35);
+      let wantV = qr <= 1 && canBoard ? maxV : dist < .08 ? 0 : Math.min(maxV, dist * 4.5);
+      if (dDoor < .28 && !canBoard) wantV = 0;
+
+      // Strict one-way avoidance along the live-distance DAG: lower priority always yields to whoever is physically closer ahead
+      let repX = 0, repZ = 0;
+      for (const q of active) {
+        if (q === p || q.in != null) continue;
+        const qWait = this.t < q.from;
+        if (!qWait && q.prio >= p.prio) continue;
+        const rx = b.x - q.b.x, rz = b.z - q.b.z, rd = Math.hypot(rx, rz);
+        if (rd > 1.0 || rd < 1e-4) continue;
+        const ahead = (-rx * ux - rz * uz) / rd;
+        if (ahead > .42 && rd < .88 && qr > 0) {
+          const cap = Math.max(0, (rd - .60) * 3.2);
+          wantV = Math.min(wantV, qWait ? cap : Math.max(cap, q.s * .84));
+        }
+        const R = .78;
+        if (rd < R) {
+          const wPush = (1 - rd / R) * 2.1;
+          const nx = rx / rd, nz = rz / rd, sgn = p.i < q.i ? 1 : -1;
+          repX += (nx - nz * .28 * sgn) * wPush;
+          repZ += (nz + nx * .28 * sgn) * wPush;
+        }
+      }
+
+      // Close personal-space cushion around Berit and Casimir (tangential away from obstacle center)
+      for (const ob of obs) {
+        const rx = b.x - ob.x, rz = b.z - ob.z, rd = Math.hypot(rx, rz);
+        if (rd < .88 && rd > 1e-4) {
+          const nx = rx / rd, nz = rz / rd, push = (1 - rd / .88) * 2.2;
+          const dirZ = p.detour || (b.z < midObsZ ? -1 : 1);
+          repX += nx * push;
+          repZ += (nz + dirZ * .55) * push;
+        }
+      }
+
+      let dvx = ux * wantV + repX, dvz = uz * wantV + repZ;
+      const dLen = Math.hypot(dvx, dvz), speedCap = Math.max(maxV, 2.2);
+      if (dLen > speedCap) { dvx *= speedCap / dLen; dvz *= speedCap / dLen; }
+
+      const ax = dvx - p.vx, az = dvz - p.vz, aLen = Math.hypot(ax, az), aMax = 9.0 * dt;
+      if (aLen > aMax) { p.vx += ax * aMax / aLen; p.vz += az * aMax / aLen; } else { p.vx = dvx; p.vz = dvz; }
+
+      const spd = Math.hypot(p.vx, p.vz);
+      p.s = spd;
+      p.aim = spd > .08 ? Math.atan2(p.vz, p.vx) : Math.atan2(tz0 - b.z, tx0 - b.x);
+    }
+
+    // Advance stride for every active walker, then enforce one-way personal-space separation
+    const shift = (b, dx, dz) => { b.x += dx; b.z += dz; for (let i = 0; i < b.pose.length; i += 3) { b.pose[i] += dx * 1000; b.pose[i + 2] += dz * 1000; } };
+    for (const p of active) {
+      if (p.in != null || this.t < p.from) continue;
+      const b = p.b, doorX = D[p.door] + p.beside;
+      const dDoor = Math.hypot(doorX - b.x, this.z - b.z);
+      const stepSpd = p.s > .06 ? Math.min(p.s, Math.max(.26, dDoor / Math.max(dt, 1e-4))) : 0;
+      stride(w, b, dt, stepSpd, false, p.aim);
+      const cz = Math.max(this.z - .02, Math.min(S.lanes.at(-1) + .35, b.z));
+      if (cz !== b.z) shift(b, 0, cz - b.z);
+      if (stepSpd > .35 && w.t - (p.stepT || 0) > .5 && w.t - (w.crowd.stepT || 0) > .085) {
+        p.stepT = w.crowd.stepT = w.t;
+        w.sound.foot('stone', .1);
+      }
+    }
+
+    // Strict one-way separation: only the lower-priority person yields, redirecting cleanly when against the tram rail
+    const minZ = this.z - .02, maxZ = S.lanes.at(-1) + .35;
+    const nudge = (body, dx, dz) => { const nz = clamp(body.z + dz, minZ, maxZ); shift(body, dx, nz - body.z); };
+    const pushAway = (lo, hi, ux, uz, need, hiFirst) => {
+      if (lo.z <= minZ + .06 && uz < -.15) {
+        const sx = Math.abs(ux) > .2 ? Math.sign(ux) : (lo.x >= hi.x ? 1 : -1);
+        if (hiFirst) nudge(lo, sx * need, 0);
+        else { nudge(lo, sx * need * .6, 0); nudge(hi, -sx * need * .4, -uz * need); }
+      } else nudge(lo, ux * need, uz * need);
+    };
+    for (let pass = 0; pass < 4; pass++) {
+      for (let i = 0; i < active.length; i++) {
+        const a = active[i];
+        if (a.in != null || this.t < a.from) continue;
+        for (let j = i + 1; j < active.length; j++) {
+          const b = active[j];
+          if (b.in != null || this.t < b.from) continue;
+          const dx = a.b.x - b.b.x, dz = a.b.z - b.b.z, d = Math.hypot(dx, dz);
+          if (d < .56 && d > 1e-4) {
+            const need = Math.min(.56 - d, 1.8 * dt), nx = dx / d, nz = dz / d;
+            if (a.prio < b.prio) pushAway(b.b, a.b, -nx, -nz, need, a.qRank <= 1);
+            else pushAway(a.b, b.b, nx, nz, need, b.qRank <= 1);
+          }
+        }
+        for (const ob of obs) {
+          const dx = a.b.x - ob.x, dz = a.b.z - ob.z, d = Math.hypot(dx, dz);
+          if (d < .62 && d > 1e-4) {
+            const push = Math.min(.62 - d, 1.5 * dt);
+            nudge(a.b, dx / d * push, dz / d * push);
+          }
+        }
+      }
+    }
+
     if (!out && !this.shut) { this.shut = this.t; w.crowd.list = []; w.crowd.last = null; w.sound.make('tram-door', { level: 1 }); }
     if (this.shut && !this.gone && this.t - this.shut > .3) { this.gone = this.t; w.trams.left.go = -1; w.trams.right.go = 1; w.sound.make('tram-leave', { level: 1 }); }
     if (this.gone && this.t - this.gone > 2.1) this.end();

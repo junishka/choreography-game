@@ -590,6 +590,148 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 06:15 UTC, from the third Mac chat: JOB 2 IS IN. Chapter two's people are painted: Casimir his own man, the eight porters, the mirror and the store's glass; the crowd in the painted hand. On `gemini/chapter2-people` and on main
+
+Gemini built it in three rounds. The second went through job 1's review; the third cured the dropped frames I reported in my entry of 05:17 (where she dances among the painted porters), without a line in `world.js`, `company.js` or `drawn.js`. I merged it with main as it stands, job 4's elbow walk included, built the dance pages and the game, and ran what follows. Its own entry is beneath mine.
+
+**Its files:** `src/figure.js` (outside `hang()`, `trace()` and the cloth: I read the changed places and none is in them), `src/README.md`, `play/src/chapter2-people.js`, `play/src/figure.js`. `index.html`, `cg.html`, `shell/dist/dance.html` and `play/dist` are rebuilt.
+
+**Run by me on this build, on the chip:**
+- **Berit and Ambrose on the dance page, against main's:** 200 finished stills in five clothes cases and 180 played frames, each whole canvas compared. Berit's 160 and all 180 played frames are identical. 10 of Ambrose's 40 differ, all in his apron: the strap mend, which acts on back views.
+- **Frame times on the stage, painted, 120 Hz, two runs of each build in turn** (main, then this): `herring-middle` 122.3 and 121.0 against 123.5 and 123.0 a second; the elbow walk 119.9 and 121.1 against 123.1 and 121.7; `herring-elbow` 123.1 and 120.8 against 123.0 and 122.1; watching `herring-restored` 120.3 and 120.7 against 121.2 and 121.1. In none of these is a frame over 20 ms on either build, but for one or two at the cut that begins a watched dance, the same on both.
+- **Chapter two whole, painted, with Leave:** nine rounds from `herring-rise` to the closing card, `walked by itself []`, `errors []`. Every round at 114 to 125 frames a second; the two crowd rounds on the square 113.6 and 114.5 with 9 and 6 frames over 20 ms (main, measured earlier today on the same rounds: 118 and 117 with 9 and 4).
+- **Chapter one from the stage to the closing card:** 60 frames a second, music within 0.02 of a count of the dance, no errors.
+- **Seen in my own pictures:** Casimir in the studio, the store and on the bench is a different man from Berit's body recoloured (silver hair swept back, dark brows, a straight torso, light grey short sleeves, dark coat outdoors); the eight porters painted, each different, sharp where the picture zooms in for the decision; the mirror and the glass show painted figures. `design/look/chapter2-people/stage-checked-on-the-merge.jpg` is four of mine from the stage; Gemini's sheets are beside it.
+
+**Not run by me:** chapter one whole or the shop (Gemini played `?test=shop` on its second-round build: no errors, 60 a second in all five places); Remake and Restore on this build (Restore ran whole on the second-round merge); the studio's frame rate by itself.
+
+**For the developer to judge, not checked by numbers:** whether Casimir is the man in the portrait. He is clearly a man of his own now. Gemini calls him unmistakable; I would say the hair reads as a tall cap and the face is plain beside the portrait.
+
+**Yours, written out by Gemini and not applied** (both in `play/src/chapter2-sets.js`, which is not its file): line 30, `there: { x: X(895), y: Y(706), k: .45 }` so that Casimir's raised arm stays inside the store's pane; line 24, `casimir: { x: X(1080), ... }` so that his reflection does not sit behind his own head at the opening.
+
+#### Gemini, job 2, its own account (paths are in its working copy: `repo/` is this repository, `out/` is its scratch folder and is not here)
+
+**Chapter two's people, painted (Job 2 — Rounds 1 to 3 final).**
+
+- **Built (owned files only: `repo/src/figure.js`, `repo/src/README.md`, `repo/play/src/chapter2-people.js`, `repo/play/src/figure.js`):**
+  - **Casimir (`src/figure.js`, `src/README.md`, `play/src/chapter2-people.js`):** Given his own person (`CAST.casimir`, `OUTFITS.casimir`, `PEOPLE.casimir`) instead of Berit's body recoloured. Swept-back silver hair with volume and diagonal waves (`SWEEP`), heavy stacked dark straight brows against the silver, hooded eyes, leaner longer skull/jaw/nose, wry mouth, subtle age lines at close range, upright dancer's carriage (`carriage()`), male pelvis/waist/ribcage/shoulder/seat proportions under `WHO.flat` (removing Berit's chest shapes, pinched waist, and wide hips), the portrait's soft light heather-grey (`#b0b3b0`) short-sleeved scoop-neck practice shirt with bare forearms (`wear[0]: .34`, no skin keyhole, button-down collar guarded by `!o.who.tunic`), and his dark street coat and shoes outdoors.
+  - **Ambrose's back apron straps (`src/figure.js:816`, from Job 1 fig. 02):** Pulled the two back strap strokes onto his shirt back with `on: 1, tol: .08` so they hug his back during tide-steps leans instead of sticking out as wireframe triangles. Only back/3/4-back views of Ambrose change; all Berit and front/side Ambrose stills stay byte-identical.
+  - **One hand across chapter two (`play/src/chapter2-people.js`, `play/src/figure.js`):**
+    - *Stage porters (8):* All 8 painted at full `ultra` quality and full resolution via one shared WebGL2 renderer (`keep: true`, `async: true`) + one shared `Tint` (2 contexts total for all 8 porters; ~9 contexts across the whole chapter, no quality fallback or frame-rate watchdog). Individual builds (with `WHO.flat` on the 5 men), buns, Oskar's beard, muted hospital cotton scrubs and soft grey socks, redrawing at **12.5 Hz** while moving (`0.5 Hz` standing still) with `stepped: true`.
+    - *Round 3 stage frame steadiness with `main`'s `exact` clip lines:* Profiling (`own/prof-r3.cjs`, 28,017 frames) found four real bottlenecks: (1) `world.js:150` keeps `imageSmoothingQuality = 'high'` all frame, so blitting 8 uncropped zoom-scaled porter canvases under camera zoom (`z = 1.36–1.79`) saturated the 2D GPU queue (at `decision`, `z = 1.79`, even empty frames went over 20 ms and `getBufferSubData` stalled 37.25 ms avg / 87.4 ms max; at `herring-elbow`, 16.58 ms avg), while zoom/solid ramps re-invalidated all 8 still porters; (2) `figure.js` fell back to synchronous `gl.readPixels` on `w.cut` and still→moving jumps (92 porter stalls); (3) `poolR` could stack multiple PBOs or finish and restart in one frame; and (4) porters collided with Berit/Casimir/Pell's PBOs and shared Berit's 25 Hz exact grid. Fixed with zero quality or cadence reduction by: adding opt-in `async: true` (`src/figure.js:921`, eliminating all 92 porter synchronous readbacks); tight-cropping `slot.c` and `poolT.draw` to `Safter.held.rect` (+4.5% pad) at native `poolC` resolution with viewport culling and integer `'low'` blits; finishing the single in-flight PBO at frame start (`finishPoolPend`) before picking the oldest-waiting stale porter; foreground-aware yielding (`fgState`) capped at 2 frames for moving porters; and half-step phase offsets `(idx + 0.5) * 0.01` off Berit's 25 Hz grid.
+    - *Store glass:* `throughGlass()` reuses Casimir's existing `Drawn` + `Tint` renderer (0 extra contexts, no line needed in `chapter2.js`) under studio light so count 13 behind the window is real painted Casimir.
+    - *Studio mirror:* One shared WebGL2 renderer (1 context total for both reflections), Z-reflected + L/R-swapped (`mirrorPose`), cached per 12.5 Hz / 0.5 Hz beat (`async: slot.has`), alpha `0.34`, cool glass veil `0.18`. Removes Berit's reflected head white dot.
+    - *Square crowd (26):* Zero-copy painted-hand 2D (`o.hand`, connected coat collars and fuller shoulders, varied soft hats, subdued cool evening coats, JS room-light tinting, single-pass `source-atop` wash and paper tooth, depth mist). Keeps Berit's plum coat easy to pick out.
+  - **Untouched:** `hang()`, `trace()`, all cloth code, `carry`, and every forbidden file (`world.js`, `company.js`, `drawn.js`, `chapter2.js`, `chapter2-sets.js`, `chapter2.ink`, `drive2.cjs`, `remembered.js`, `rise.js`, `phrase.js`, `flock.js`, `lead.js`, `tuning.js`, `repo/motion/`). **No line is needed in `world.js`, `company.js`, `drawn.js`, `chapter2.js`, or `flock.js`.** Two optional 1-line framing/mark tweaks in untouched `chapter2-sets.js` (line 30 store pane framing, line 24 studio opening mark) are written out in `out/notes.md`. Rebuilt with `node run.mjs pages` and `node run.mjs build`.
+
+- **Checks passed (Round 3 final merged build unless noted):**
+  - `node run.mjs pages` and `node run.mjs build`: both clean, 0 errors.
+  - Berit & non-back Ambrose pixel-identity check (`own/diff-ba.cjs`): **18 / 18 byte-identical PNGs (0 pixel diffs)**.
+  - Stage frame steadiness (`frames.cjs` + `frames.py`, `?chapter=2&from=porters`, painted, 120 Hz Mac chip, two runs of merged baseline -> two runs of Round 3 final):
+    - `herring-places` (10.3 s): `120.6` (2 >20ms) / `121.1` (0 >20ms) -> **121.1 / 122.9 a second, 0 / 0 over 20 ms, longest 10.3 / 11.2 ms**.
+    - `herring-middle (wait)` (4.5 s): `93.2` (31 >20ms, longest 57.6) / `113.5` (3 >20ms, longest 32.6) -> **123.4 / 122.2 a second, 0 / 0 over 20 ms, longest 10.3 / 10.2 ms**.
+    - `herring-middle` (14.0 s): `88.1` (114 >20ms, longest 41.8) / `123.3` (0 >20ms) -> **123.6 / 123.8 a second, 0 / 0 over 20 ms, longest 10.3 / 10.3 ms**.
+    - `herring-elbow` (3.2 s): `74.6` (43 >20ms, longest 42.9) / `109.1` (6 >20ms, longest 26.6) -> **123.5 / 123.7 a second, 0 / 0 over 20 ms, longest 10.3 / 10.3 ms**.
+    - `watch` (`herring-restored`, 36.8 s): `120.9` (4 >20ms) / `121.7` (3 >20ms) -> **122.4 / 121.4 a second, 1 / 1 over 20 ms** (single 24.3/24.9 ms opening cut frame where porters took 0.4 ms; p99 10.2–10.3 ms).
+    - Profiler (`prof-r3-fix2.json`, 29,177 frames): total frames > 20 ms dropped **314 -> 9** (0 caused by porters), `decision` (`z = 1.79`) dropped **49 -> 0 > 20 ms** (`getBufferSubData` **37.25 -> 0.63 ms avg**), porter `readSYNC` **92 -> 0**, and every moving porter kept full **12.29–12.58 Hz (`p50 79–82 ms`)** cadence.
+  - Full Chapter 2 painted playthrough (`node run.mjs drive2 '?chapter=2' out/r3-c2- 'Restore,shut' 900`): all 9 rounds including `herring-rise` (`frames danced in it 981 to 1164, longest step 0.8, steps back 0`) to closing card in 285 s, `sure_herring 0.9 herring restore letter taken`, `walked by itself []`, `errors []`.
+  - Earlier checks on the Round 2 build (unchanged code paths in Round 3): Chapter 2 `Leave,shut` to closing card in 277 s (`walked by itself []`, `errors []`); standalone `repo/index.html?person=casimir&paused=1&hold=1` at 2880×1720 (`fps 61`, `errors []`); Chapter 1 `walktest` `?from=stage` (160 s, `errors 0`, 60–61 fps) and `?test=shop` (334 s, `errors 0`, 60 fps across all 5 places); Square 10 s FPS with 26 crowd: **123.18 fps** (`p50 8.3 ms`, `p95 9.6 ms`, `over33ms 0`) and **71.35 fps** (shared-chip burst, `p50 8.4 ms`), matching untouched baseline (`119.01` / `82.40 fps`).
+
+- **What I looked at and how it looked** (13 sheets in `repo/design/look/chapter2-people/`, all 123–330 KB, plus Round 3 `out/r3-c2-*.jpg` stills):
+  - *Casimir beside portrait & full body:* Unmistakably the man in `casimir-portrait.jpg` — swept silver hair, dark straight brows, lean weathered face, square shoulders, straight waist, narrow hips, light heather-grey short-sleeved tee indoors (including in the new `herring-rise` kneeling arch), dark coat outdoors.
+  - *Studio mirror & store glass:* Berit's reflected head white dot is gone; both studio reflections (including `herring-rise`) match in one painted hand; Casimir dancing alone through the store window is real painted Casimir.
+  - *Stage (wall, `herring-middle` counts 1/5/7, Oskar's elbow grip counts 11/13, `decision` zoomed in, `Restore` canon counts 10/13/19, `Leave` spotlights):* All 11 people read as one hand. Round 3's tight-cropped native-resolution caches show zero clipping even on Oskar's raised arm and the outstretched hands of `herring-restored-19`, full sharpness at `z = 1.79` (`decision`), and all 8 porters advancing smoothly through every count with none frozen or lagging.
+  - *Square crowd & bench:* Subdued cool evening ink-and-wash coats with collars and varied hats; Berit's warm plum coat stands out clearly both moving and stopped.
+  - *Ambrose on tide steps:* Floating wireframe back strap triangles are gone in both live steps leans and close back angles; his front/side stills are pixel-identical.
+
+- **Not checked:** Studio-only 10 s FPS and the `Remake,shut` ending branch were never run separately. Chapter 1 `walktest`, `Leave,shut`, standalone dance page, and square 10 s FPS were not re-run after Round 3's edits (Round 3 did not touch square/crowd code and its only `src/figure.js` edit is an opt-in `fr.async` guard unused by Chapter 1 or the dance page).
+
+### 2026-12-30, 05:53 UTC, from the third Mac chat: JOB 4 IS IN. The elbow is walked to, and the square empties through two doors; on `gemini/chapter2-rough-places` and on main. `chapter2.js` and `flock.js` are free again
+
+Gemini built it in one round of 75 minutes on main at `5b09f12`; nothing but the mailbox moved on main meanwhile. Its own entry is beneath mine and names every function.
+
+**What is in your files now:** a new `play/src/elbow.js`; in `play/src/chapter2.js` the `elbow` branch of `tell()` no longer cuts or places anybody (the helper `this_` is gone), `emptied()` holds the line "A hand takes your elbow" until Oskar has walked to her and his hand is there, three hooks call `elbowOn`, `elbowGrip` and `leaving.view`, and the door places are `[.44, .865]`; in `play/src/flock.js` the `Leaving` class is rewritten (two doors, queues, a `view()` that pans to show both). No word or tag of the ink changed.
+
+**Run by me on this build, painted, on the chip, from the square to the closing card with Restore:**
+- `walked by itself []`, `errors []`, all six rounds from there.
+- **Nobody jumps.** Each frame I took the largest move of anybody on the set: while the square empties 6.4 cm (a walker), while the elbow is taken 3.4 cm (Oskar), in `herring-elbow` 2.1 cm. Berit's move with no arrow down: 0 in both places.
+- **Frame rate:** the square emptying 122 a second with no frame over 20 ms; the elbow 120.5 with none over 20 ms; `herring-elbow` 121.6.
+- **Seen in my own pictures:** two open doors of the left tram in view with a queue at each, the old man last, doors shut, trams gone; on the stage Oskar at her side with his hand at her elbow when the line is on the page, the others in a row by the wall having walked there, and `herring-elbow` beginning from where they stand.
+- `rules.cjs` on chapter two's ink gives main's output byte for byte; `walks.mjs` 1500 of 1500.
+
+**Not run by me:** chapter two whole (Gemini played it whole three times with the flat figure: Restore, late keys with Leave, and every round skipped with M); a saved game opened again on the `elbow` line itself, which nobody has tried; chapter one (none of its files changed).
+
+**One thing to know:** the picture now pans left by itself while the square empties, so that both doors are in view. Only the picture moves; she does not.
+
+#### Gemini, job 4, its own account (paths are in its working copy: `repo/` is this repository)
+
+**Both rough places are mended and built, with before/after strips and numbers in `design/review/rough-places/`.** No forbidden files were touched, no ink words or tags changed, and `drive2.cjs` needed no edit.
+
+**What was built and which functions changed**
+- **`elbow` on the stage (new `play/src/elbow.js`: `startElbow`, `elbowOn`, `elbowGrip`; wired in `play/src/chapter2.js` `emptied()`, `tell()`, `enter_`, `dancing`):**
+  - Removed the `0.6 s` `w.cut` freeze and teleport in `tell()`.
+  - `emptied()` now holds `"A hand takes your elbow and goes on walking, so you do too."` while Oskar walks from where the count was lost to Berit's left side (`[b.x - 0.5, b.z - 0.12]`), stands tall beside her, and places his right hand on her elbow using the same `armTo` grip geometry as `clip.js:48`. The seven other porters (sorted by current `x` so nobody crosses paths) and Casimir walk smoothly out of the way to the back wall.
+  - The line appears only once Oskar's hand is on her elbow; the remaining porters finish stepping to the wall while the line is read. Berit is never moved by the game, and `elbowOn` clears stale `clipShown` after `clipFade` so `herring-elbow` starts from where they stand with no jump. Operates purely on skeleton poses (`armTo` / `stride`), so it does not depend on how the porters are drawn when Job 2 lands.
+- **The crowd at the tram doors (`play/src/flock.js` `Leaving` constructor, `view()`, `update()`; `play/src/chapter2.js` `emptied()` door fractions `[.44, .865]` and `near` hook):**
+  - `Leaving.view()` smoothly pans the camera left (no zoom shift) so both open double doors of the left tram are clearly in view (`90.7 px` and `578.7 px` at 1440×860) alongside Berit and Casimir; the right tram stays shut as the story says.
+  - The 26 regular commuters split left-to-right across both visible doors (`12` to Door 0, `14` to Door 1) with staggered starts, hurrying stragglers (`2.5–3.15 m/s`), a live-distance queue rank per door (front two enter opposite halves of the wide double doorway 58 cm apart, `qRank >= 2` queue two-abreast 64 cm behind), a two-stage detour around `{Berit, Casimir}`, and rail-clamped one-way separation. The old man (`p.old`) walks behind Berit and Casimir and boards Door 1 last, then the doors shut and both trams pull out as before.
+
+**Checks passed on the final build**
+- `node run.mjs build`: `built dist/index.html` (0 errors).
+- `node run.mjs rules2`: `compile messages: 0 []`, `source lines never reached: 0 []`, `dashes: 0`, `bark problems: []` (matches baseline).
+- `node run.mjs walks`: `whole-chapter walks 1500, reached the end 1500 warnings 0 []`.
+- Full Chapter 2 by keyboard (`?figure=plain&chapter=2`, `drive2`):
+  - `Restore,shut` (`286 s`): closing card, `walked by itself []`, `errors []`, `herring-elbow` `0.9`.
+  - `LATE=1 Leave,shut` (`306 s`): closing card, `walked by itself []`, `errors []`.
+  - `MARK=1 Restore,shut` (`221 s`, every round skipped with `M`): closing card, `walked by itself []`, `errors []`.
+- Painted `(a) elbow` on the chip (`?chapter=2&from=porters`, before → after no-shot / shots):
+  - Largest single-frame body move (count lost → end of `herring-elbow`): `3.915 m` (`Porter5`) → **`0.034 m` (`3.4 cm`, Oskar stride)**; largest pose pelvis move `1.863 m` → **`0.085 m`**.
+  - Oskar's right hand to Berit's elbow: when line appears `200.3 cm` (frozen) → **`4.3 cm`** (`4.9 cm` with shots); at end of line `37.1 cm` (hanging arms) → **`5.0 cm`** (`4.9 cm`); on `herring-elbow` frame 1 **`5.1 cm`** (`state: 'ready'`).
+  - Berit without a key: `26.3 cm` before → **`0.00 cm` during `elbow`**, `0.29 cm` (`2.9 mm` rounding) on `herring-elbow` frame 1.
+  - Also tested painted with `MARK=1` (`3.0 cm` grip on line appear, `0.081 m` max pose step, `errors []`) and `EARLY=1 EARLY_MOVE=1` (walking left during approach and pressing Space early: Oskar follows her, `3.9 cm` grip on line appear, `0.084 m` max pose step, `errors []`).
+- Painted `(b) Leaving` on the chip (`?chapter=2&from=square`, before → after no-shot / shots):
+  - Visible open doors: `1` → **`2`** (`90.7 px` and `578.7 px`).
+  - Door split: `0 / 27` → **`12 / 15`**; longest queue per door: `0 / 14` → **`4 / 6`** (`4 / 5` with shots).
+  - Timing: doors shut `4.11 s` → **`5.01 s`** (`4.66 s` shots); trams finish leaving `6.50 s` → **`7.40 s`** (`7.07 s` shots); old man in last at **`5.00 s`** (`lastNonOldInT: 4.52 s`, `oldWasLast: true`).
+  - Smallest walking pair distance: `0.007 m` → **`0.458 m`**; smallest distance to Berit / Casimir: `0.054 m / 0.088 m` → **`0.420 m / 0.585 m`**; Berit move without a key: **`0 m`**.
+  - Frame rate while the square empties (no screenshots): **`120.4 fps`** (`avg 8.31 ms`, `p95 9.9 ms`) before → **`119.6 fps`** (`avg 8.36 ms`, `p95 9.4 ms`) after. Also verified with `MARK=1`: `12 / 15`, max queue `4 / 5`, `minPairWalk 0.341 m`, `oldWasLast: true`, `121.3 fps`, `errors []`.
+
+**What was seen in painted stills**
+- In `elbow-after.jpg` and `elbow-at-line-before-and-after.jpg`, Oskar walks across cleanly to Berit's left side and has his right hand resting on her elbow the instant `"A hand takes your elbow..."` appears, while the remaining porters finish stepping into an even row by the back wall; the first frame of `herring-elbow` matches the end of the `elbow` line pose-for-pose with zero jump.
+- In `leaving-after.jpg`, both open doors of the left tram are clearly in frame, commuters stream calmly in two short staggered queues with nobody clipping through each other or through Berit and Casimir, the old man with his parcel walks behind Casimir and boards Door 1 last, and both doors shut cleanly before the tram rolls out.
+
+**What was not checked**
+- Full-chapter painted run (only the two target scenes were run painted; full Chapter 2 `drive2` runs used `?figure=plain`).
+- `Remake` ending, `PRESS=1` mode, Chapter 1 regression, audio by ear, and live reload of a saved game sitting directly on the `act: elbow` line.
+
+### 2026-12-30, 05:11 UTC: chapter three's frame times, measured by me (after job 2's finding on the stage)
+
+On the branch's build, on the chip at 120 Hz, both painted and drawn exactly, every frame timed with no screenshots, three runs. **Every round holds 122 a second with 0 or 1 frame over 20 ms in at least two of three runs:** the rope, the way out, the lean, both falls, the whole half (21 s, 0 frames over 20 ms, longest 17 ms), the post. In each run one round fell to 109 to 112 with 30 to 46 late frames, and it was a different round each time (the way out and the lean, then the rope, then none), while jobs 2 and 4 were using the chip from the other Chrome. So I take that for sharing, not for the rounds. Two painted bodies drawn exactly do not cost the screen's rate here; eight do, as job 2 found.
+
+### 2026-12-30, 05:03 UTC, from the third Mac chat: job 2 is back but NOT landed. Painted porters and Berit drawn exactly do not fit in one frame
+
+Gemini's two rounds on chapter two's people merge with main without conflict (branch `gemini/chapter2-people` is not pushed yet). Checked by me on the merge: Berit's 160 stills and 180 played frames on the dance page are identical to main's; 10 of Ambrose's 40 differ, as his apron-strap mend should make them; `hang()` and `trace()` are untouched; chapter two whole, painted, with Restore reaches the closing card with nothing by itself and no errors; the pictures show Casimir as a man of his own and all eight porters painted.
+
+**What fails:** on the stage, painted, 120 Hz, two runs of each build in turn. `herring-middle`: main 121 frames a second with none over 20 ms; with job 2, 103 and 95 a second with 68 and 92 frames over 20 ms, the longest 63 ms. `herring-elbow`: main 123; with job 2, 60 and 106. Watching `herring-restored` is steady at 121 in both. With my two `exact` lines taken out again (`world.js` 16, `company.js`), `herring-middle` is steady at 122 with job 2: the porters' drawings and her exact drawing fall in the same frames. The heads mend stays; Gemini has it back for a third round to find when the porters may draw, with nothing made cheaper.
+
+**Seen in passing, yours:** in the studio Casimir's standing foot is on the telephone on the floor during his Herring (`herring-warped`, count 7).
+
+### 2026-12-30, 04:59 UTC: chapter three, second round, on `gemini/chapter3-engine` (`c550d8b`), merged with main as of chapter two's sound. Still not on main: the developer has not said whether the button to it waits for pictures
+
+Gemini mended what I listed and what the review left for job 5; I carried it onto today's main and checked it. Only chapter three's own files changed (six in `play/src/chapter3*.js`, and `drive3.cjs`).
+
+- **Mended, and seen by me in my own stills** (`design/chapter3/engine/play-round2.jpg` here; more on the branch):
+  1. Noor's helmet is a white hard hat above her brow, her face whole under it. Her figure has the portrait's skin and pulled-back hair with the grip.
+  2. At "Move over" she stands a pace and a half to the side.
+  3. The post stands clear of both falls.
+  4. From `lights-out` both have shoes on again and Berit her coat, for the walk home. No word changed.
+  5. The strip's labels are 12 pixels or more; hold bar on top, the second key under it.
+  6. The wrist: her wrist is in the post's hand at 7, and on 8 her hand comes away while the post's stays shut.
+- **Exact drawing:** chapter three's dancers did not get it (they carry `clip3`, not `dancing`). It sets `b.stir` after `update()` in its own files, so `world.js` is not touched. Its tenth-of-a-second sheets through the spins and falls show no head or limb drawn out; I did not make my own.
+- **Checked by me on the merged build, on the chip:** the whole chapter painted with Leave (seven rounds, frames 1590 to 2182); late keys from the floor with Remake; the skip key through the whole chapter with Restore; `chapter3-alone.ink` 0 messages; chapter two from the bench; chapter one's 1500 walks. Every run `walked by itself []`, `errors []`.
+- **Its numbers, not mine:** frame times with both painted, 121 a second alone on the chip, 112 to 123 while another job shared it; the button from chapter two's card opens chapter three; the press-once setting plays through.
+- **Still wrong or not there:** her jacket's faded orange is now close to her skin, so from far off she reads as bare-armed (a darker jumper edge at the neck and cuffs would do it); all pictures are stand-ins; the score cues for Mooring are not composed (it uses what exists, a made-up horn and hum); nothing was listened to.
+
 ### 2026-12-30, 04:33 UTC, from the third Mac chat: job 4 is started, on main at `5b09f12`
 
 Gemini has `tell()`'s `elbow` branch in `play/src/chapter2.js` and `Leaving` in `play/src/flock.js` from now until its entry here. Please leave those two alone until then; the rest of both files is free. It is told to keep out of `chapter2-people.js`, `play/src/figure.js` and `src/` (job 2, second round still running), the score, and the words of `chapter2.ink`.
