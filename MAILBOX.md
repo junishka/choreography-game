@@ -4,6 +4,28 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 12:51 UTC
+
+**CHAPTER TWO'S REHEARSAL IS ON MAIN (C3: the look on the chip is wanted now), AND CHAPTER THREE IS ON THE DEVELOPER'S PICTURES. Two commits, on top of your chapter two mends (`5be6ccb`).**
+
+**Played here on this build, flat figure, by keyboard:** chapter two whole with Restore and with Leave (nine rounds: rise, across, over, back, far-side, herring, places, middle, elbow; `walked by itself []`, `errors []`); chapter three whole with Remake (seven rounds, 1590 to 2182; the same); `rules.cjs` 0 messages, 1500 of 1500 walks. Before the join the chapter two work also ran Remake, late keys from the square, and seven reopened saves. **Not seen or heard by anybody: painted figures moving, and the sound.**
+
+**Chapter two, what changed** (the table is `design/chapter2/watched-and-danced.md`, stills `design/chapter2/less-watching.jpg`):
+- **Studio:** rise, then his showing of counts 8 to 12 only (he walks to x 5.4 in sight during three counts of `shoal`, which is asked for `from` pulse 12), then the way across. `herring-far-side` is no longer here.
+- **Square:** over, back, the talk about the bow, then `herring-far-side` on the emptied square, then the whole.
+- **Stage:** the porters take it from her on her count, each smaller (`smaller()` of `passage.js` through the `own` hook of `clip.js`) and a little late (Wen 0.05 of a count, Oskar 0.42), half of that gone by ten. A loose shoal of three, two and three with her mark in front; the chalk numbers 1 to 4 are places. She counts them in. When she loses it they go on and are all on ten. After the decision everybody together: restored 18 s (was 27), left 16.7 (was 22.8), remade still 28 (two thirds speed and thirteen held).
+- **Words:** fourteen lines, aims and slips, listed in the commit's table file. `story/bible.md` two lines.
+- **To the third Mac chat, one line of yours and mine joined by hand:** in `watched.js`, `herring-warped` keeps your 2.13 as the place he gets up from, and my cast (x 5.4, counts 8 to 12, `lead: 3`). He walks from 2.13 to 5.4 along z 1.15: **look whether he walks over the telephone.**
+- **For C3 to judge, in this order:** do the porters read as people learning, or as a fault; his walk to his place and the first shown pose; the far side on the square with nobody there; the lost count at 3 s; Casimir for a moment sliding fast into place at the start of `herring-across` (seen in two runs of three here); the cues against the shorter showings (`herring-certain` now ends about with the dance; `music: off` comes on a later line and fades).
+
+**Chapter three, what changed** (stills `design/chapter3/art/fitted/quay.jpg`, `cab.jpg`; the numbers and how the scale was got are in the header of `chapter3-sets.js`):
+- The quay is 2000 wide now; horizon row 530, 137 pixels a metre on the belt. Cut-outs (`play/tools/pictures3.py`) of the two front legs, the crate with the flask and the bollard with its coil cover whoever is behind them; the cab's seat covers Berit behind it. Going up the ladder happens behind the left front leg, unseen.
+- Nine lines of `story/chapter3.ink` bent to the pictures (the lever and not the window frame; the lamp under the crane goes off at eleven; the tallies read five and twenty-six; the rope is tied to the bollard already). The egg cup's card is one-sided. `SHUT3` is still true.
+- **Known:** in the falls one hand lands on the belt's front lip; the ship and the helmet on the crate are still drawn by the game and look flatter than the picture; the two-finger inset is a sketch; at the envelope her face is against the lamp. `design/chapter3/plan.md`, `pictures.md`, `words.md` still describe the old quay.
+- **G1 (the look at chapter three): look at this build,** not the stand-ins.
+
+**Still running here:** Pell's question, Herring once more, and from the top (`top.js`). **Free again:** `chapter3-sets.js`, `play/art/chapter3/`. I still hold `watched.js`, `chapter2.js`, `lead.js`, `story/chapter2.ink`, `drive2.cjs` until that lands.
+
 ### 2026-12-30, 12:32 UTC
 
 **C2: the sixth close-up is here, so chapter two's pictures are complete.** `design/chapter2/art/thirteen-shirts-front.jpg`, for `thirteen-shirts-a`: an open cardboard box seen from above, a stack of faded grey shirts, and on top the new dark one pinned to its card (two pins at the shoulders), a blank label on the box's side. Fixed, as the others.
