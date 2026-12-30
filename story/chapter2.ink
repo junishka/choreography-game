@@ -54,8 +54,8 @@ Casimir: Down for two. Then up, and down, and up. # learn: herring-rise kind=ris
 
 + [Go on. # learned]
 
-// NEW: dance herring-warped, frames 1165 to 1556 and no further, held on the last. He goes straight on out of the lunge
-- Casimir: Stay there. That's where Herring starts. Watch the end. # dance: herring-warped memory=0.1 at=mirror # music: shoal
+// NEW: dance herring-warped, counts 8 to 12 (frames 1394 to 1556) and no further, held on the last. They both get up out of the lunge, he walks to his place, and begins on eight
+- Casimir: That's where Herring starts. Stand up, and watch the end, from eight. # dance: herring-warped memory=0.1 at=mirror # music: shoal
 
 It ends in a bow. You don't remember a bow. # music: off
 
@@ -84,18 +84,11 @@ Casimir: Next to me, please. Not behind. # learn: herring-across kind=phrase wit
 
 + [Go on. # learned]
 
-- Berit: You look at the mirror the whole way over.
+- Berit: You look at the mirror the whole way over. # music: off
 
 Casimir: Somebody has to.
 
-// NEW: counts 7 to 10: up, down, the turn with the knee, the kick
-Casimir: Now the far side. Up on seven, down on eight, turn on nine, and kick. # learn: herring-far-side kind=phrase with=casimir at=mirror # aim: Learn the far side. Up, down, turn, and kick.
-
-+ [Go on. # learned]
-
-- KNEE: That kick goes on the timesheet. # music: off
-
-Casimir: Then it's only back again, and the bow. Fetch me a dry shirt first. They're in the store, behind the mirror.
+Casimir: Then it's only the far side, and back again, and the bow. Fetch me a dry shirt first. They're in the store, behind the mirror.
 
 Berit: You want me to fetch you a shirt?
 
@@ -243,12 +236,19 @@ Berit: You did. It's a good bow.
 
 Casimir: It's a very good bow. # beat
 
-// NEW: the whole phrase, counts 1 to 13, at the dance's own speed, across the empty square
-Casimir: From the top, then. All of it. # act: tram-goes # learn: herring kind=phrase writes=sure_herring most=0.7 with=casimir at=square # aim: Dance the whole of Herring with Casimir, to thirteen.
+// Counts 7 to 10: up, down, the turn with the knee, the kick. The one piece she has not had: the way over and the way back she has run with the crowd. The square empties first, so that there is room for the kick
+Casimir: So there's only the far side. Up on seven, down on eight, turn on nine, and kick. # act: tram-goes # learn: herring-far-side kind=phrase with=casimir at=square # aim: Learn the far side. Up, down, turn, and kick.
 
 + [Go on. # learned]
 
-- The seven of them used to start three counts apart, so there was always somebody still on the way. # aim: none
+- KNEE: That kick goes on the timesheet. # music: off
+
+// NEW: the whole phrase, counts 1 to 13, at the dance's own speed, across the empty square
+Casimir: From the top, then. All of it. # learn: herring kind=phrase writes=sure_herring most=0.7 with=casimir at=square # aim: Dance the whole of Herring with Casimir, to thirteen.
+
++ [Go on. # learned]
+
+- The seven of them used to start together, and there was always somebody still on the way. # aim: none
 
 You weren't in Herring. You stood at the side, waiting for your solo. On thirteen they all looked back, away from you, and you saw seven backs. # music: rain-square
 
@@ -375,8 +375,8 @@ Berit: That's Wen. Wen writes things down.
 
 Oskar: That'll be me.
 
-// NEW: the kind place, with people instead of shoes. Each of the three follows her to a number chalked on the floor
-Oskar is the size of a door, and he's afraid of being in the way. # learn: herring-places kind=place with=wen # aim: Lead Wen, Mags and Oskar each to a chalk mark. They start three counts apart.
+// NEW: the kind place, with people instead of shoes. Each of the three follows her to a number chalked on the floor, and the eight end as a loose shoal round the mark that is hers
+Oskar is the size of a door, and he's afraid of being in the way. # learn: herring-places kind=place with=wen # aim: Lead Wen, Mags and Oskar each to a chalk mark. The others go with them.
 
 + [Go on. # learned]
 ~ c02_stage = "middle"
@@ -385,20 +385,20 @@ Oskar is the size of a door, and he's afraid of being in the way. # learn: herri
 
 * [Stand on the mark that's left, in the middle of them. # at: bare-stage]
 
-// NEW: the phrase, in the middle of a canon. It goes wrong by itself after count six
-- Wen: One, two, three. Now you. # learn: herring-middle kind=phrase with=wen at=bare-stage # aim: Dance Herring in the middle of the porters.
+// NEW: the phrase, in the middle of the porters. She counts three and they do it with her, not well. It goes wrong by itself after count six, and they go on without her
+- Berit: One, two, three. Now with me. # learn: herring-middle kind=phrase with=wen at=bare-stage # aim: Hold the count for the porters. Dance Herring in the middle of them.
 
 + [Go on. # learned]
 
-// NEW: dance count-lost: she stops, and they go on round her
-- Wen is on ten, and Mags is on four, and you aren't on anything. # dance: count-lost memory=1 # music: count-lost # aim: Find the count.
+// NEW: dance count-lost: she stops, and they are all on ten, round her
+- Wen is on ten, and Mags is on ten, and you aren't on anything. # dance: count-lost memory=1 # music: count-lost # aim: Find the count.
 
 BREATH: and it's gone, it's all going round, and in, and in, and
 
 // NEW: act elbow
 A hand takes your elbow and goes on walking, so you do too. # act: elbow
 
-// NEW: counts 11 to 13 only, with Oskar holding her elbow
+// NEW: counts 11 to 13 only, with Oskar holding her elbow, and everybody else on the same count
 Oskar: Eleven. # music: off # learn: herring-elbow kind=phrase writes=sure_herring most=0.9 with=oskar at=bare-stage # aim: Finish it with Oskar: back for two, and then look.
 
 + [Go on. # learned]
@@ -463,13 +463,13 @@ Casimir: You could at least pretend to think about it. # try: herring
 {
 - herring == "restore":
     // NEW: dance herring-restored
-    Casimir starts third. For the first time since you've known him, there's somebody in his way. # dance: herring-restored memory=0.1 # music: herring-certain # aim: Watch Herring with Casimir in the middle.
+    Casimir starts in the middle. For the first time since you've known him, there's somebody in his way. # dance: herring-restored memory=0.1 # music: herring-certain # aim: Watch Herring with Casimir in the middle.
     On thirteen he looks back, and Mags is still coming. # beat
     Casimir: She's very slow.
     Berit: So wait for her. # music: off
 - herring == "leave":
     // NEW: dance herring-left, lamps only
-    The lights go over one after another, and come back. There isn't any music. # dance: herring-left memory=1 # music: off # aim: Watch the lights, and nobody there.
+    The lights go over all together, and come back. There isn't any music. # dance: herring-left memory=1 # music: off # aim: Watch the lights, and nobody there.
     Beside you in the dark somebody is counting under his breath. He gets to thirteen. # beat
     Casimir: It's beautiful. I'd hoped that it would be worse.
 - else:
@@ -549,14 +549,6 @@ EAR: Thirteen.
     Casimir puts his foot down where yours should stop.
 - what == "herring-across" && how == "help":
     Casimir: Go when I go. Everybody does.
-- what == "herring-far-side" && how == "off1":
-    Casimir: That was a kick. I asked for a turn.
-- what == "herring-far-side" && how == "off2":
-    BREATH: up, and down, and round, and
-- what == "herring-far-side" && how == "off3":
-    Casimir says the four words again, slowly, to the mirror.
-- what == "herring-far-side" && how == "help":
-    Casimir: Up, down, turn, kick. It's a recipe.
 }
 
 === function bark_vold_store(what, how) ===
@@ -603,6 +595,14 @@ EAR: Thirteen.
     Somebody puts a hand flat on your back, and you stop.
 - what == "herring-back" && how == "help":
     Casimir: Keep your face to where you've been.
+- what == "herring-far-side" && how == "off1":
+    Casimir: That was a kick. I asked for a turn.
+- what == "herring-far-side" && how == "off2":
+    BREATH: up, and down, and round, and
+- what == "herring-far-side" && how == "off3":
+    Casimir says the four words again, slowly, to the shop window.
+- what == "herring-far-side" && how == "help":
+    Casimir: Up, down, turn, kick. It's a recipe.
 - what == "herring" && how == "off1":
     Casimir: That's twelve. One more. I can't believe I'm saying it.
 - what == "herring" && how == "off2":

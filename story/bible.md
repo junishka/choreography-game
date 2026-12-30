@@ -67,7 +67,7 @@ The counts, for anyone writing later chapters:
 
 - Laying Out is in elevens, at a slow walking pulse of 75. The organ plays five and six. The dancers stand for two, then go five and four. In the first round the four is a stillness, in the next the hands come down in it, and in the last it goes down to the floor. All of them arrive on the eleven.
 - From Herring on, the pulse is 150 to the minute and a dancer's count is two pulses, so counts still go by at 75.
-- Herring is in thirteens, a six and a seven, in canon, each dancer entering three counts after the last. Casimir remembers twelve.
+- Herring is in thirteens, a six and a seven, all of them together, like the fish. Casimir remembers twelve.
 - Mooring is threes against fours. Noor counted threes, Piet counted fours, and they met every twelve, for a moment, with their full weight on each other. The bass clarinet has the threes, long on one. The viola has the fours. They land together on the twelfth.
 - Ebb is in nines. The breath goes out over five and comes back over four. Sunniva remembers it the other way round.
 - Reeds has a pulse and no counts. It ends when Hedda says so, which the marimba player hated.
@@ -225,7 +225,7 @@ Recovered by: running it in the street when the last trams empty, in a crowd, wh
 Choices:
 
 - Restore: he has to dance in the middle of a group, and say in public where Shoal came from.
-- Leave: three and a half minutes with the canon's entrances marked by light only. Shoal goes on being the only Herring there is. He gets away with it, and knows that he has.
+- Leave: three and a half minutes with each dancer's way over and back marked by light only. Shoal goes on being the only Herring there is. He gets away with it, and knows that he has.
 - Remake: he makes it again, honestly, for older bodies, slower, with the thirteenth count as a stop. It is the best thing he has done for years, and it has his name on it again.
 
 ### 3. Noor Haddix, forty-eight: Mooring, the first half

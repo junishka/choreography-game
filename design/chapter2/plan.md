@@ -6,7 +6,7 @@ Everything here is a spoiler. The script is `story/chapter2.ink`, a path as it i
 
 ## 0. Before Herring: getting up off the floor
 
-The chapter's frames are **981 to 1589**. The first of them, 981 to 1164, are the round `herring-rise` in the studio, before he shows her anything: five counts of 36.8 frames, hold down for two, up, down, up. Chapter one leaves her sitting beside Ambrose, and this is how the company got up. It ends in the lunge that Herring starts in, and Casimir goes straight on from there into `herring-warped`. The counts are in `../dance-score/mapping.md`, the code is `play/src/rise.js`. Everything below is about the rest, 1165 to 1589, whose numbers stay 1 to 13.
+The chapter's frames are **981 to 1589**. The first of them, 981 to 1164, are the round `herring-rise` in the studio, before he shows her anything: five counts of 36.8 frames, hold down for two, up, down, up. Chapter one leaves her sitting beside Ambrose, and this is how the company got up. It ends in the lunge that Herring starts in, and Casimir goes straight on from there into `herring-warped`. The counts are in `../dance-score/mapping.md`, the code is `play/src/rise.js`. **Since 30 December the porters no longer dance in canon, the far side is learned on the square, and the watched dances are shorter: `watched-and-danced.md` is right where this file differs.** Everything below is about the rest, 1165 to 1589, whose numbers stay 1 to 13.
 
 ## 1. What the real frames say
 
