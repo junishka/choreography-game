@@ -38,10 +38,11 @@ export class Post {
       if (!w.walks3?.Noor?.must) w.goes3?.('Noor', null);
     }
     this.pace = SUNG3; this.stand = { x: this.ps.x, z: this.ps.z, face: this.ps.face };
-    this.c0 = 1; if (!w.sound.playing(data.cue)) Phrase3.prototype.cue.call(this, 0);
+    this.c0 = 1; if (!w.sound.playing(data.cue)) this.cue(0);
     w.sound.memory(.35);
   }
 
+  cue(lead) { Phrase3.prototype.cue.call(this, lead); }
   now() { return null; }
   down() {}
   up() {}

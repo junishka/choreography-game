@@ -572,9 +572,9 @@ EAR: You do that when you're about to go on.
 - what == "mooring-again" && how == "off2":
     KNEE: That was me. You're welcome.
 - what == "mooring-again" && how == "off3":
-    Noor is up already, and she looks down at you, very pleased.
+    Noor is still down there, and she's in no hurry either.
 - what == "mooring-again" && how == "help":
-    Noor: I'm going. Come on, come down with me.
+    Noor: Go on. I'm right behind you.
 - what == "mooring-noor" && how == "off1":
     Noor: Don't stop. The next one's leg.
 - what == "mooring-noor" && how == "off2":

@@ -52,7 +52,7 @@ export class Top3 extends Top {
   get c() { return this.g - (this.last?.at ?? 1e9) + 1; } set c(_) {} /* where she is in Mooring's own count, as the round has it */
   others() {
     const w = this.w, N = this.noor; if (!N) return; const c = this.c, b = w.b;
-    if (c < -1.6) { this.postGrip = null; if (!w.walks3?.Noor) N.b.look = { x: b.x, y: b.gy + 1.2, z: b.z }; return; } /* she watches, until Berit has come back past her */
+    if (c < -2 || c < 1 && b.x > this.postPos.backX - .8) { this.postGrip = null; if (!w.walks3?.Noor) N.b.look = { x: b.x, y: b.gy + 1.2, z: b.z }; return; } /* she watches, until Berit has come back past her */
     N.b.look = null; if (c >= 1 || w.walks3?.Noor || Math.hypot(N.b.x - this.postPos.backX, N.b.z - this.postPos.backZ) > .06) Phrase3.prototype.post.call(this);
   }
   show() {
@@ -67,7 +67,7 @@ export class Top3 extends Top {
     const L = [[w.b, 1.15, 1.15]]; if (this.noor && this.c > -1.6) L.push([this.noor.b, .8, .8]); return w.hold_(L, .46);
   }
   // ---- the slip: chapter two's until Mooring, and then this chapter's own, a three at a time, as in `mooring-noor` ----
-  get mooring() { return this.running && this.part === this.last; }
+  get mooring() { return this.running && this.c > .4; } /* with its first number */
   strip() { return this.mooring ? null : super.strip(); }
   strip3() {
     if (!this.mooring) return null; const [say, names] = this.telling(), at = this.last.at, lit = Math.max(0, Math.min(24, (names ?? this.lit()) - at + 1)), from = Math.floor((Math.max(1, lit) - 1) / 3) * 3 + 1, g = this.g - at + 1;

@@ -66,6 +66,7 @@ export function closing3(tale, sheet, again) {
   if (!THREE) return false;
   if (the3) the3.said = null;
   const { c, el } = sheet('close', '3. Mooring, her half');
+  c.style.marginRight = '19%'; /* between the two of them: Berit stands at the edge that it is laid along in the other chapters */
   const way = tale.get('mooring_noor'), env = tale.get('envelope');
   el('p', '', {
     restore: 'Noor will dance it with Piet, let go of his wrist in front of everybody, and get up twice by herself.',

@@ -66,7 +66,7 @@ export const PHRASES3 = {
   'mooring-again': {
     counts: [19, 24], pace: LEARN3, cue: 'learn-mooring-noor',
     shiftX: -.5,
-    pupil: { dx: 1.65, dz: -.55, behind: 1.1, small: .42, leg: .62 },
+    pupil: { dx: 1.65, dz: -.55, behind: 1.1, small: .3, leg: .5 },
     off: (what, n) => n >= 24 ? 'off3' : 'off1',
   },
   'mooring-noor': {

@@ -88,7 +88,7 @@ export const WATCHED3 = {
       for (let i = 0; i < 3; i++) {
         const k = g0 + i + 1;
         if (k > 24) break;
-        letter(g, String(k), cx + (i - 1) * 52, y, k === n ? 32 : 22, { align: 'center', color: k === n ? '#f2e6c8' : '#968b78', a: k === n ? .95 : .45, tilt: 0 });
+        letter(g, String(k), cx + (i - 1) * 52, y, k === n ? 32 : 22, { align: 'center', color: k === n ? '#f2e6c8' : '#b4a88f', a: k === n ? .95 : .75, tilt: 0 });
       }
     },
   },

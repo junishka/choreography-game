@@ -76,7 +76,7 @@ export function soft3(w, b, dt) {
   const p = I.pelvis * 3, move = Math.hypot(q[p] - S.raw[p], q[p + 1] - S.raw[p + 1], q[p + 2] - S.raw[p + 2]) / 1000; let most = 0;
   for (const n of ENDS) { const i = I[n] * 3; most = Math.max(most, Math.hypot(q[i] - q[p] - S.raw[i] + S.raw[p], q[i + 1] - q[p + 1] - S.raw[i + 1] + S.raw[p + 1], q[i + 2] - q[p + 2] - S.raw[i + 2] + S.raw[p + 2]) / 1000); }
   const v = Math.max(dt, .008); S.raw.set(q);
-  if (most > .16 && most / v > 12.5 || move > .08 && move / v > 5) { S.from.set(S.shown); S.t = 0; S.len = clamp(SOFT + move * .3, SOFT, .6); }
+  if (most > .24 && most / v > 17 || /* her own fastest swings are 14 metres a second, and are left alone */ move > .08 && move / v > 5) { S.from.set(S.shown); S.t = 0; S.len = clamp(SOFT + move * .3, SOFT, .6); }
   if (S.t < S.len) { S.t += dt; if (S.t < S.len) { b.stir = true; q.set(w.passage.mix(S.from, q, smooth(0, S.len, S.t), S.mix)); } }
   S.shown.set(q);
 }

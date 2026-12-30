@@ -531,7 +531,6 @@ export const STRETCHES = {
   'herring':    { id: 'herring',    counts: 13, unit: 3, rate: 1.101,   tail: 0,      plan: 'herring' },
   'mooring-noor': { id: 'mooring-noor', counts: 24, unit: 2, rate: 1,   tail: 0,      plan: 'mooring-noor' },
 };
-const MOORING_TOP = 1; // how loud Mooring is in the run, beside the parts before it
 function buildStretches(list, basePd) {
   let step = 0, sec = 0;
   return list.map((item, idx) => {
@@ -664,7 +663,7 @@ function writtenStretch(l, v, P) {
   }
   if (s.plan === 'mooring-noor') { // the horn's line and the organ's posts, exactly as 'mooring-noor-certain' has them
     const at = P - s.stepStart, noor = { ...o, band: true, plan: 2, intro: 0, tunes: [2], ending: s.isLast ? l.cue.ending : null, state: null };
-    const list = [2, 0].flatMap((who) => writtenSeven(who, at, noor)).map((e) => ({ ...e, vel: e.vel * MOORING_TOP }));
+    const list = [2, 0].flatMap((who) => writtenSeven(who, at, noor));
     return o.band ? list : bandToPiano(list);
   }
   return [];
