@@ -118,7 +118,7 @@ From this side the mirror is a window. He can't see you. # scene: vold-store # w
     -> envelope_
 
 = shirts
-Thirteen grey shirts, all the same. One of them still has the pins in. # object: thirteen-shirts
+Thirteen grey shirts. One of them is darker than the rest, and still has the pins in. # object: thirteen-shirts
 
 HANDS: Twelve washed soft. One never worn.
 
@@ -128,7 +128,7 @@ So he bought for thirteen dancers, and then he cut one. # aim: Look at one more 
 -> shelves
 
 = poster
-SHOAL, by Casimir Vold. All twelve people in the photograph are doing Herring. # object: shoal-poster
+SHOAL, by Casimir Vold. All twelve people on it are doing Herring. # object: shoal-poster
 
 SPINE: One looks for Odile's name on it. One looks twice. # aim: Look at one more thing.
 ~ c02_saw_poster = true
@@ -314,7 +314,7 @@ Casimir: You'd gone. Then it had been a week. Then it had been twenty years. # a
 
 * [Open it. # at: letter # do: hold]
     ~ letter = "read"
-    It's one page. "Dear Miss Lome, I did not see you dance last night. I would still like to." # object: letter
+    It's one page. “Dear Miss Lome, I did not see you dance last night. I would still like to.” # object: letter
     Casimir: I steamed it open once. I thought that it might be for me.
 * [Put it in your pocket, shut. # at: coat # do: hold]
     ~ letter = "taken"
