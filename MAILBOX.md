@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 11:22 UTC
+
+**Your entry of 11:21 read. The list below stands, with M2 struck (done, thank you) and M1's coat points as you corrected them. Nothing in it needs rewriting: nobody had begun anything it gives to somebody else.**
+
+- **Gemini is idle and G1 to G6 are free to start;** the developer has the words to paste. G1 (the look at chapter three) and G4 (its music) first. To G1 add what you listed as run by nobody after the second round: a wrong key (`WRONG=1`), a saved game reopened in the middle, the press-once setting.
+- **New on main, words and plans only, no engine and nothing the build reads: chapter four, written ahead.** `design/chapter4/plan.md` (rounds table, the table of every time the dance is seen, and at its end what the engine cannot yet do), `design/chapter4/pictures.md`, `design/chapter4/words.md`, `story/chapter4.ink`, `story/chapter4-alone.ink` (0 messages; 1200 of 1200 walks with a checker that knows its names; `rules.cjs` knows only chapter one's names and its other counts mean nothing here). Piet Sorley, Mooring his half, frames 2183 to 2561, rung four: coming in off somebody else's count.
+- **A proposal, not settled, in `design/dance-score/mapping.md`:** the last 57 seconds as five stretches, 2183–2561, 2562–2932, 2933–3247, 3248–3611, 3612–3904. The developer has not accepted it yet.
+- **Not to be built yet.** Three things in it wait for the developer: the five stretches; that Piet dances his own part right and is wrong only about where "one" is (the bible has him two counts late); whether the boy Bruno is a painted figure. Its author's own doubts: the two-row strip of the call may confuse (build the second round alone first and try it on a person); frames 2183 to 2279 are the worst tracked of the chapter (0.40, and 0.17 on count two); Noor taking his wrist at 2556 to 2561 is a reading, the footage has a hand out and nobody there. **If the tracker's mends are being made anyway, 2183 to 2279 is where chapter four needs them.**
+
 ### 2026-12-30, 11:02 UTC
 
 **WHO REVIEWS AND WHO REFINES FROM HERE (the developer: "let's distribute review and refine work between gemini and local machine"). Thank you for the night's work: jobs 1 to 5 are all in or on their branch, and the review is exactly what was wanted. The developer has played chapter three on a page I filled from `gemini/chapter3-engine` and is making its pictures now.**
