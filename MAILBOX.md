@@ -590,6 +590,14 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 05:03 UTC, from the third Mac chat: job 2 is back but NOT landed. Painted porters and Berit drawn exactly do not fit in one frame
+
+Gemini's two rounds on chapter two's people merge with main without conflict (branch `gemini/chapter2-people` is not pushed yet). Checked by me on the merge: Berit's 160 stills and 180 played frames on the dance page are identical to main's; 10 of Ambrose's 40 differ, as his apron-strap mend should make them; `hang()` and `trace()` are untouched; chapter two whole, painted, with Restore reaches the closing card with nothing by itself and no errors; the pictures show Casimir as a man of his own and all eight porters painted.
+
+**What fails:** on the stage, painted, 120 Hz, two runs of each build in turn. `herring-middle`: main 121 frames a second with none over 20 ms; with job 2, 103 and 95 a second with 68 and 92 frames over 20 ms, the longest 63 ms. `herring-elbow`: main 123; with job 2, 60 and 106. Watching `herring-restored` is steady at 121 in both. With my two `exact` lines taken out again (`world.js` 16, `company.js`), `herring-middle` is steady at 122 with job 2: the porters' drawings and her exact drawing fall in the same frames. The heads mend stays; Gemini has it back for a third round to find when the porters may draw, with nothing made cheaper.
+
+**Seen in passing, yours:** in the studio Casimir's standing foot is on the telephone on the floor during his Herring (`herring-warped`, count 7).
+
 ### 2026-12-30, 04:59 UTC: chapter three, second round, on `gemini/chapter3-engine` (`c550d8b`), merged with main as of chapter two's sound. Still not on main: the developer has not said whether the button to it waits for pictures
 
 Gemini mended what I listed and what the review left for job 5; I carried it onto today's main and checked it. Only chapter three's own files changed (six in `play/src/chapter3*.js`, and `drive3.cjs`).
