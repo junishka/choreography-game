@@ -4,6 +4,22 @@ Everything here is a spoiler. The script is `story/chapter3.ink`, a path as it i
 
 **The chapter in one line.** Noor says that Piet lets go of her wrist on eight, and that afterwards she only waits for him. Berit finds that Noor falls down twice and gets up twice, and then, holding that wrist herself, that the hand which lets go is Noor's.
 
+## What the game now does that this plan did not have (30 December)
+
+The script and `words.md` are right where this file differs.
+
+- **It begins on the way there.** `dock-road`, past the gate hut and along the stacks, and `long-quay`, past the ship at the next berth to the red crane. Things on the way can be looked at.
+- **It ends on the way home.** `long-quay` again, the other way, with the crane's lamp out. She notices that she is humming when she is halfway along.
+- **At eleven it is the lamp under the crane that goes off**, and the window across the river.
+- **Noor takes her helmet off before she dances** (`helmet-off`, the first time before `mooring-short`), and has it on again for the ship.
+- **Noor asks what comes before her half** (`noor_asks`, after `mooring-noor`). The answers are `mooring-top` (frames 161 to 2182, everything so far), `mooring-noor` once more, `mooring-noor-heart`, and, once all of it has been danced, `mooring-top-heart`. By heart is one key held and nothing to read. She asks again after every run; "Another night." leads to the arm held out.
+- **The strip is under her feet** while she dances, and not at the top of the picture.
+- **The closing card has "Watch the dance again"**: the form that was decided on.
+- **In Remake Noor's steps follow the music**, as in the restored form, and the rope is in her hand from the start.
+- **The way to go is marked** in every place: named on the slip, a ring on the floor, a paper arrow at the edge when the place is out of the picture.
+
+The words of a path are now about 1,430 to 1,480, not 1,380.
+
 ## 1. What the real frames say
 
 Measured in `motion/motion.json`, frames 1590 to 2182: 593 frames, 19.8 s.
@@ -154,7 +170,7 @@ The splice (nothing for the hands that the rope doesn't do better), the climb as
 | `mooring-noor` (phrase) | 1590 to 2182 | 1 to 24 | the first time it is one thing; full speed |
 | `mooring-post` (post) | 1590 to 1885, danced by Noor | 1 to 12 | she is the one who stands still; the hand goes |
 
-No round is asked twice.
+No round is asked twice by the lesson. After `mooring-noor` the player may ask for more (see the top of this file).
 
 ### The kind `phrase`, as chapter two has it, and what is different
 
