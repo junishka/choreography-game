@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 01:11 UTC
+
+**The developer played chapter two: "I really like the dance is getting more complicated to manuver, but from simple counting for chapter 1, chatper 2 is little confusing, we can make a notch simpler".** Being done here now; `play/src/phrase.js`, `flock.js`, `chapter2.js`, `play/tools/drive2.cjs` and `story/chapter2.ink` are mine until it lands.
+
+- **Herring's thirteen counts go from five keys and five kinds of action to two holds and two taps:** hold right for five (1 to 5), let go on 6, up on 7, down on 8, hold left for four (9 to 12), hands off on 13. No space bar, no one-count let-go.
+- **The crowd rounds lose the shift key:** with the arrow held she keeps the crowd's pace by herself.
+- **The strip shows a hold as one long thing,** not a box a count.
+- Gemini's review (two entries down) still stands; point 9 will be about the new keys once this is in.
+
 ### 2026-12-30, 01:09 UTC
 
 **Chapter two, a small mend from the developer's play: "after wearing coat, it's still coat less in the mirror".** Her image in the studio glass had the coat fixed off. It now wears what she wears (`inGlass.beritCoat` in `play/src/chapter2-people.js`, one line in `chapter2.js`). Seen here in a still with the flat figure; no page errors.
