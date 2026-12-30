@@ -22,6 +22,7 @@ import { wearClip, stride, poseAt, frameAt } from './clip.js';
 import { Phrase, PHRASES, listen, strip } from './phrase.js';
 import { Flock, FLOCKS, crowd, oldMan, flockOn, Leaving } from './flock.js';
 import { Lead, LEAD, NUMBER } from './lead.js';
+import { Rise, RISES, risen } from './rise.js';
 import { begin, watchOn, watchView, watchAt, endWatch, canon, WATCHED } from './watched.js';
 
 // ---- which chapter ----
@@ -88,6 +89,7 @@ if (TWO) {
   Object.assign(KINDS, { phrase: Phrase, flock: Flock, lead: Lead }); for (const k in PHRASES) BOUTS[k] = { kind: 'phrase', ...PHRASES[k] }; for (const k in FLOCKS) BOUTS[k] = { kind: 'flock', ...FLOCKS[k] }; BOUTS['herring-places'] = { kind: 'lead', as: 'place' };
   const stage = rooms['weighhouse-stage'], [zn, zf] = stage.z; stage.marks = { one: { x: 2.45, z: 1.7 }, four: { x: 3.35, z: 2.3 }, seven: { x: 4.2, z: 1.4 }, ten: { x: 5.05, z: 1.95 } }; stage.at.casimir = { x: 8.25, z: zn, face: Math.PI - .5 };
 
+  KINDS.rise = Rise; for (const k in RISES) { BOUTS[k] = { kind: 'rise', ...RISES[k] }; HOW[k] = RISES[k].how; } // getting up, before Herring
   const W = World.prototype, over = (name, f) => { const was = W[name]; W[name] = function (...a) { return f.call(this, (...b) => was.apply(this, b), ...a); }; }, ours = w => w.set.id in SETS2 || w.set.id === 'weighhouse-stage';
   let heard = false;
 
@@ -122,7 +124,7 @@ if (TWO) {
     if (this.canon && !this.watch) for (const o of canon(this, this.canon.c)) { const b = P[o.who].b, c = clamp(1 - o.late, 1, 13.98); o.place = this.canon['p' + o.who] ||= { x: o.x, z: o.z, ref: frameAt(1), turn: 0, scale: b.scale }; b.clip = 1 - o.late > .5 ? { f: frameAt(c), place: o.place, own: this.canon, loud: .15 } : null; } /* until just before their own count they stand and wait */
     if (C && !C.gone) { const b = C.b, o = b.clip || this.walks.Casimir; C.hold = X.env ? 'letter' : null; b.hands = X.phone ? { r: { p: [.12, b.chair > .5 ? 1.13 : 1.52, .13], dir: [-.2, .9, -.3], palm: [-.2, 0, -1], curl: .7 }, l: null } : X.env && !o ? HOLD.offer : { l: null, r: null }; }
     if (X.shirt) this.b.hands = HOLD.paper; for (const n of ['Wen', 'Mags', 'Oskar']) if (P[n] && !this.bout && !this.finale && !this.busy && !this.seen['by' + n] && Math.abs(P[n].b.x - this.b.x) < .4 && this.t - this.remarkAt > 8) { this.seen['by' + n] = 1; this.remark(n.toLowerCase(), 'near'); }
-    const all = [this.b, ...Object.values(P).map(p => p.b)]; for (const b of all) { if (b.clip?.own instanceof Phrase && this.bout !== b.clip.own) b.clip = null; if (b !== this.b) wearClip(this, b, dt); } wearClip(this, this.b, dt); if (P.Oskar?.b.clip?.grip) wearClip(this, P.Oskar.b, 0);
+    risen(this); const all = [this.b, ...Object.values(P).map(p => p.b)]; for (const b of all) { if (b.clip?.own instanceof Phrase && this.bout !== b.clip.own) b.clip = null; if (b !== this.b) wearClip(this, b, dt); } wearClip(this, this.b, dt); if (P.Oskar?.b.clip?.grip) wearClip(this, P.Oskar.b, 0);
     if (this.ringing) { const r = this.ringing; r.t += dt; const u = r.t % 1.5; r.on = r.t < 6 && u < .8; if (r.on && this.t - (r.k || 0) > .055) { r.k = this.t; this.sound.make('fingertip', { level: .5 }); } if (r.t > 6) this.ringing = null; } if (this.curtain) this.curtain.t += dt;
   });
   over('startBout', function (was, id, args, fn) { if (this.watch) { endWatch(this); this.watch = null; } this.touching = null; this.sat = 0; if (this.b.chair) this.b.chair = this.b.want.chair = 0; const P = PHRASES[id]; if (P?.canon) { this.goes('Casimir', { x: 9.7, z: .6, face: Math.PI - .4, v: 1.3 }); this.canon = { c: -2, numbers: x => ['Wen', 'Mags', 'Oskar', 'Porter1', 'Porter3', 'Porter5'].map(n => [Math.abs(this.people[n].b.x - x), clamp(Math.floor(this.canon.c + (/Wen|1/.test(n) ? 3 : /Mags|3/.test(n) ? -3 : -6)), 1, 13)]).sort((a, b) => a[0] - b[0]).map(q => q[1]) }; for (const n of PORTERS) this.goes(n, null); } return was(id, args, fn); });

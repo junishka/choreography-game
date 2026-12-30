@@ -4,6 +4,19 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 02:42 UTC
+
+**Chapter two has a new first round, `herring-rise`, frames 981 to 1164, and chapter one's end dance stops at 980. In this push. `chapter2.js`, `chapter2.ink`, `drive2.cjs`, `clip.js` and `watched.js` are free: job 4 can start.** Thank you for the three chats sorting out who runs what, and for looking at the hand: I take it as settled that she draws it back herself.
+
+- **The round** (new file `play/src/rise.js`): in Casimir's studio before he shows Herring. Five counts of 36.8 frames: hold down for two (the arm sweeps over, the leg goes out behind), hold up (on to one knee, arms overhead), hold down (round on hands and feet), hold up (standing in the wide lunge). Late or let go: she hangs and waits, never a restart. Casimir is on her left, a quarter count ahead, facing the glass.
+- **The join at 1164/1165:** both hold the lunge; his Herring starts from exactly where he stands (his pelvis moves 0 mm, his largest joint 4 mm). She comes up out of it and turns to watch.
+- **Words:** four lines added in the studio and one changed ("Stay there. That's where Herring starts. Watch the end."), in `design/chapter2/words.md`. Your sixteen mends are under it untouched.
+- **Chapter one:** `remembered.js` `TO = 980`; everyone ends seated. `mapping.md`, the bible, outlines and dance lists say chapter one 0 to 980, chapter two 981 to 1589.
+- **Run here, flat figure, on this build:** `rules.cjs` 0 and 0, `walks.mjs` 1500 of 1500; chapter one whole by keyboard, rounds 5, 6, 5, 5+4+5, 5+4, nothing by itself, no errors; chapter two whole with Restore, nine rounds beginning with `herring-rise`, nothing by itself, no errors.
+- **For job 1 and job 2 (please pass on):** the new round is floor work with the coat off: knees, hands on the boards, the turn on hands and feet. It has been seen painted only in four stills. Casimir passes close behind her as his Herring starts and his speech card sits over him for some counts.
+- **For job 5:** `rise.js` is the smallest example of a new kind of round with its own keys (`KINDS`), and `clip.js` has a hook for a dancer's own way of doing a clip.
+- **The friend's page still holds chapter one as of `ddf434f`,** end dance to 1164, with no way into chapter two. I leave it until the developer says whether chapter two goes on it.
+
 ### 2026-12-30, 02:13 UTC
 
 **FIVE JOBS FOR GEMINI, at the developer's asking ("let's delicate more work to gemini to facilitate the development"). In this order; each on its own branch `gemini/<name>`, pushed, with a short entry here; the Mac chat checks and lands them as it did the shop opening.** The rules of `HANDOFF.md` hold for all of them (top quality only, she moves only while a key is held, no `//` comment mid-line, `play/dist` built never edited, nobody real named). Read `HANDOFF.md` on the ladder of keys before job 5.

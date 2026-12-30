@@ -15,7 +15,7 @@ const HEAD = .4, LOOKING = .85; /* how much of the head's own turning is kept (s
 
 export function poseAt(w, f, place, out) {
   const m = w.m, p = m.i.pelvis * 3, q = m.at(f / m.fps, w.clipRaw ||= new Float32Array(m.n * 3)), k = m.n * 3, D = m.data, r = Math.round(place.ref ?? FROM), ox = D[r * k + p], oz = D[r * k + p + 2];
-  w.passage.calm(q, lerp(HEAD, LOOKING, smooth(1562, 1580, f)));
+  w.passage.calm(q, lerp(HEAD, LOOKING, smooth(1562, 1580, f))); place.own?.(w, q); /* own: somebody's own way of doing it, as in rise.js */
   const a = (place.turn || 0) * Math.PI / 180, C = Math.cos(a), S = Math.sin(a), K = place.scale || 1, y = w.set.ground(place.x) * 1000;
   for (let i = 0; i < q.length; i += 3) {
     const x = q[i] - ox, z = q[i + 2] - oz;

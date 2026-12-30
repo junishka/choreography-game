@@ -43,8 +43,19 @@ Casimir: Ambrose is modest. I had mine out when I was small.
 
 * [Ask him to show you. # at: casimir]
 
-// NEW: dance herring-warped, frames 1165 to 1556 and no further, held on the last
-- Casimir: From the top, then. Watch the end. # dance: herring-warped memory=0.1 at=mirror # music: shoal
+- Casimir: Where did Ambrose leave you?
+
+Berit: Sitting on the floor. He rolled away after that.
+
+Casimir: Ambrose rolled. The rest of us got up. Sit down next to me, and face the glass.
+
+// learn kind=rise: frames 981 to 1164, five counts. He dances it beside her, and both of them stay in the lunge it ends in
+Casimir: Down for two. Then up, and down, and up. # learn: herring-rise kind=rise with=casimir at=mirror # aim: Get up off the floor with Casimir. Down for two, up, down, up.
+
++ [Go on. # learned]
+
+// NEW: dance herring-warped, frames 1165 to 1556 and no further, held on the last. He goes straight on out of the lunge
+- Casimir: Stay there. That's where Herring starts. Watch the end. # dance: herring-warped memory=0.1 at=mirror # music: shoal
 
 It ends in a bow. You don't remember a bow. # music: off
 
@@ -524,6 +535,12 @@ EAR: Thirteen.
     { c02_stage == "argue": Casimir: Wait for me. I haven't won yet. | Casimir: You've only just come. Stand here, next to me. }
 - what == "thing" && how == "early":
     Casimir: Don't look at that. Look at me.
+- what == "herring-rise" && how == "off1":
+    Casimir: You stopped. Nobody told you to stop.
+- what == "herring-rise" && how == "off2":
+    KNEE: Which way? One at a time, please.
+- what == "herring-rise" && how == "help":
+    Casimir: Down is the floor. Up is up.
 - what == "herring-across" && how == "off1":
     Casimir: You stopped early. Six, and then you stop.
 - what == "herring-across" && how == "off2":

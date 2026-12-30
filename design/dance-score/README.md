@@ -31,7 +31,7 @@ How to read the table:
 | 12 | 1050 to 1089 | 35.0 to 36.3 | Comes up on to the right knee, arms overhead, then leans back away from the raised arms. | **FLOOR** (knee) | low | 0.7 m, to the right | 0.67; below 0.7: 1052 to 1060, 1079 to 1087 |
 | 13 | 1090 to 1164 | 36.3 to 38.8 | Folds down over the shin with the hands on the floor, turns round to the left on hands and feet, comes up through a kneeling lunge and is standing in a wide lunge, right arm high, at the cut. | **FLOOR**, then the rise. **TURN** (1093 to 1137, about 1) | floor > low | 0.8 m, to the right | 0.86; below 0.7: 1107 to 1115 |
 
-**CUT between frame 1164 and frame 1165 (38.8 s).** The place on the floor jumps by -1.9 m across and -0.3 m in depth. The pose is close (low lunge to standing), so this can be joined by moving the dancer.
+**CUT between frame 1164 and frame 1165 (38.8 s).** The place on the floor jumps by -1.9 m across and -0.3 m in depth. The pose is close (low lunge to standing), so this can be joined by moving the dancer. The game does, inside chapter two: `JOIN` in `play/src/rise.js`.
 
 ## Shot 2: frames 1165 to 1301, 38.8 to 43.4 s
 
