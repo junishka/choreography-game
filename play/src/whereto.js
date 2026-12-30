@@ -1,5 +1,5 @@
 // Which way to go. Whenever there is somewhere for her to walk to and she is not there yet, the way is made plain, in every chapter: on the slip in words, at the foot of the page by one arrow and not two, and in the picture by a mark.
-// The marks: a ring drawn on the floor at the place while it is in the picture, and a slip of paper with an inked arrow at the edge it lies beyond while it is not. They come in after a second of standing still, or as soon as she walks where there is nothing to walk to, and go when she is there.
+// The marks: a ring drawn on the floor at the place while it is in the picture, and a slip of paper with an inked arrow at the edge it lies beyond while it is not. They are help for somebody who doesn't know where to go, and not a lead to be followed: they come in only after four seconds of standing still, or a second and a half of walking where there is nothing to walk to, and go when she is there (the developer, 30 December: shown at once, "feels like I have no control over it").
 //   goals     what main.js gives every frame (places() there): [{ id, x, z, own }]. own: a cross or a number is drawn on that floor already, and it gets no ring
 //   dir       1 or -1 when all of them lie one way, 0 when they lie both ways, null when there is nowhere to go or she is at one
 // Nothing is saved: it is all worked out again from the offers and the gate, so a game opened again has the same marks. Nothing here moves her or the picture.
@@ -7,7 +7,7 @@ import { TUNE } from './tuning.js';
 import { line, shape, clamp, smooth, INK } from './draw.js';
 import { PLACES } from './how.js';
 
-const EDGE = 50, /* a ring nearer than this to the edge of the picture would be cut by it: the paper stands there instead */ STILL = .9, WRONG = .12, MANY = 3, IN = .55, OUT = .3; /* seconds of standing, seconds of walking the wrong way; more places than this and only the nearest on each side is marked; seconds to come and to go */
+const EDGE = 50, /* a ring nearer than this to the edge of the picture would be cut by it: the paper stands there instead */ STILL = 4, WRONG = 1.6, MANY = 3, IN = .55, OUT = .3; /* seconds of standing, seconds of walking the wrong way; more places than this and only the nearest on each side is marked; seconds to come and to go */
 export const ARROW = { '-1': '←', 1: '→', 0: '← or →' };
 const keep = d => TUNE.pressMode ? `Keep ${ARROW[d]} held` : `Hold ${ARROW[d]}`; /* in press-once mode a dance is pressed once and walking is still held, and the words say so */
 // a sentence that begins with Walk is told with its arrow: "Walk to the cross on the floor." is "Hold → to walk to the cross on the floor."

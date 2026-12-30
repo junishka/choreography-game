@@ -1,0 +1,822 @@
+// MARKING
+// Chapter 5: Ebb
+//
+// It follows chapter4.ink and is written to be included after it, in marking.ink. The state it reads and writes is in
+// state.ink, which only chapter1.ink includes. To run this chapter by itself compile chapter5-alone.ink.
+// Variables starting with c05_ matter only inside this chapter.
+//
+// The dance is frames 2562 to 2932 of motion/motion.json: five breaths, each of them nine pulses, out for five and in for four.
+// The pulses, the moves, what each learning place asks for and what each dance id shows are in design/chapter5/plan.md.
+//
+// "NEW:" in a comment names something the line under it needs that no earlier chapter has.
+// KNEE does not speak after Berit lies down in midwives_room. That is the end of its story here, and it must stay so.
+// The bark_ functions at the end hold what is said in passing. Nothing in them may be needed.
+
+VAR c05_objects = 0
+VAR c05_tin = false
+VAR c05_tops = 0
+// Where the chapter has got to, for the doors: "night", "bed", "room", "things", "held", "learn", "corridor", "talk", "six", "asks", "decide", "end"
+VAR c05_stage = "night"
+
+-> lift_hall ->
+
+// ------------------------------------------------------------------
+=== lift_hall ===
+
+// NEW: scene lift-hall, and act lift-opens. Sunniva is in the lift from the first frame that the doors are open
+The lift comes down by itself, and opens. There's a woman in it with a cup of tea in each hand. # chapter: Ebb # scene: lift-hall # way: The hospital, Wednesday night, at ten to one. # music: off # act: lift-opens # aim: Get to the lift.
+
+Sunniva: Oh, no.
+
+Berit: Sunniva! Hold the door!
+
+// NEW: act lift-shuts. She presses the button with her elbow
+Sunniva: I can't. I've got my hands full. # act: lift-shuts
+
+HANDS: She did that with her elbow.
+
+You work in the basement here, and Sunniva Krall is a midwife, three floors up. She danced Ebb, the fourth part of Inward. # aim: Take the other lift, and find Sunniva.
+
+* [Take the other lift. # at: lift-two]
+
+- -> maternity
+
+// ------------------------------------------------------------------
+=== maternity ===
+~ c05_stage = "bed"
+
+// NEW: scene maternity-corridor
+All the lamps are turned down. Somebody is humming, a long way along. # scene: maternity-corridor # way: Up to maternity, in the other lift. # music: ebb-hum # auto # aim: Follow the humming.
+
+* [Go along to the humming. # at: ward-door]
+
+// NEW: act bed-out. Sunniva comes out of a door backwards, pulling a bed with Ines in it
+- Sunniva comes out of a door backwards, with a bed. # act: bed-out # music: off
+
+Sunniva: Take that end. You're the one who teaches it.
+
+Berit: You shut the lift on me.
+
+Sunniva: I'd have spilled the tea.
+
+Ines: Is this a bad time?
+
+Sunniva: This is Ines. She's having a baby, so it's a very good time. Last door along, and don't bump her.
+
+Berit: How long have you been hiding from me?
+
+Sunniva: Eleven years. There are two lifts. It's not hard. # beat
+
+// NEW: learn kind=bed. The bed rolls only on the breath out
+Berit: Out when you push, Sunniva. In when it's rolling. # learn: ebb-bed kind=bed with=sunniva # aim: Push the bed with Sunniva. It only moves when you breathe out.
+
++ [Go on. # learned]
+
+- Berit: You held your breath the whole way.
+
+Sunniva: I did not.
+
+Ines: You did, you know. # beat
+
+// NEW: act ines-in. The bed goes in at the last door with Ines, and a second midwife takes the other end from inside
+Sunniva: Marit's got you now, Ines. Ring if you want me, and ring if you don't. # act: ines-in # aim: Go with Sunniva to the midwives' room.
+
+* [Go in with Sunniva. # at: midwives-door]
+
+- -> midwives_room
+
+// ------------------------------------------------------------------
+=== midwives_room ===
+~ c05_stage = "room"
+
+// NEW: scene midwives-room, and act sideways. She sits with both legs over one arm of the chair
+Sunniva: Not that chair. That one's mine. # scene: midwives-room # way: In at the lit door. # aim: Get Sunniva to show you Ebb. # act: sideways
+
+Berit: I've come about Ebb.
+
+Sunniva: I know. Piet rang. He talked for an hour, and he didn't say sorry once.
+
+Sunniva: I'll do you a swap. You can have Ebb, if I can have a look at that knee.
+
+KNEE: No.
+
+* [What do you want with my knee? # say]
+    Sunniva: I've been watching you walk to the tram since you started here. You go down the steps like a table.
+* [You gave me something for it, that night. # say]
+    Sunniva: Did I?
+    She puts her hand flat on the wall, and it's a moment before she speaks.
+    Sunniva: Ebb first.
+
+- Berit: All right, a swap. And if it was the knee that stopped me that night, I want you to say so.
+
+Sunniva: It's one woman, breathing. There are six people round her, and none of them looks. Mind the lamp. # act: sunniva-up
+
+* [Watch Ebb. # at: watch-ebb]
+
+// NEW: dance ebb-warped, frames 2562 to 2611 and held there. She breathes in as she goes down, and stays gripped
+- She goes low to one side, and low to the other, and there she sticks, with her shoulders up. # dance: ebb-warped memory=0.1 at=lino # aim: Watch what Sunniva does with her breath.
+
+Sunniva: And then there's more. I can never get out of that bit.
+
+Berit: It looks as if it hurts.
+
+Sunniva: It's meant to hurt. Isn't it?
+
+Berit: I saw it every day from the side. It looked like somebody putting down heavy shopping. # beat
+
+// NEW: act call-bell. A buzzer, and a small red lamp over the door
+A bell rings, and a red lamp comes on over the door. # act: call-bell
+
+// NEW: act sunniva-out
+Sunniva: That's not Ines, that's number four. Sit anywhere. Don't touch the. # act: sunniva-out # aim: Look at two things in the room until Sunniva comes back.
+~ c05_stage = "things"
+
+-> things
+
+= things
+{ c05_objects >= 2: -> back_again }
+
+* [Look at the tin on the shelf. # at: peppermint-tin]
+    -> tin
+* [Look at the wall of photographs. # at: baby-wall]
+    -> wall_
+* [Look at the back of the menu. # at: shift-menu]
+    -> menu
+* [Look at the stopwatch. # at: pell-stopwatch]
+    -> stopwatch
+
+= tin
+A peppermint tin, right at the back. The lid is taped down, and on the tape it says NO. # object: peppermint-tin
+
+HANDS: It rattles. # aim: Look at one more thing.
+~ c05_tin = true
+~ c05_objects++
+-> things
+
+= wall_
+Babies, in rows, as high as she can reach. In the third row there's a gap the size of one photograph. # object: baby-wall
+
+HANDS: The pin's still in it. # aim: Look at one more thing.
+~ saw_wall = true
+~ c05_objects++
+-> things
+
+= menu
+Somebody has written eleven dates on the back of a lunch menu. Eight of them are crossed out. # object: shift-menu
+
+SPINE: One knows a last week when one sees it. # aim: Look at one more thing.
+~ c05_objects++
+-> things
+
+= stopwatch
+It's a good stopwatch. On the back somebody has scratched: SIT DOWN SOMETIMES. PELL. # object: pell-stopwatch
+
+EAR: Still going. # aim: Look at one more thing.
+~ c05_objects++
+-> things
+
+= back_again
+~ c05_stage = "held"
+
+// NEW: act sunniva-back
+Sunniva: Ice. She wanted ice. Where was I? # act: sunniva-back # aim: Find out what is wrong with Sunniva's Ebb.
+
+Berit: "Don't touch the."
+
+Sunniva: And did you?
+
+{ c05_tin:
+    Berit: I picked it up. I put it back.
+    Sunniva: It's a tin. # beat
+- else:
+    Berit: Touch what?
+    Sunniva: Good. # beat
+}
+
+Sunniva: I can't explain Ebb standing up. Lie on the bed, on your side. I'll have your back.
+
+KNEE: She's got cold hands.
+
+* [Lie down. # at: exam-bed # do: lie]
+
+- Sunniva: You're holding yourself up.
+
+Berit: I'm lying down.
+
+Sunniva: You're lying down and holding yourself up. There's a bed under you. It's paid for.
+
+// NEW: learn kind=breathe. Nothing moves but her back, and each long breath out lets her further down into Sunniva's hands
+Sunniva: In for four. And out for five, and let me have you. # learn: ebb-held kind=breathe with=sunniva # aim: Lie still and breathe with Sunniva. Let go for longer than you hold.
+
++ [Go on. # learned]
+
+- One of her hands has gone to your knee. It bends it, and straightens it, and stops.
+
+Sunniva: Hm.
+
+Berit: What's "hm"?
+
+Sunniva: Later.
+
+Berit: Then say the other thing again. What you said when I got heavy.
+
+Sunniva: "And out." I say it forty times a night.
+
+Berit: In Ebb, when you go down, you breathe in.
+
+* [Show her. Go down on one breath in. # voice: BREATH # at: exam-bed # do: hold]
+    ~ heed_breath++
+    You sit up, take a big breath in, and try to curl over it. You can't. There's somebody in there already.
+    BREATH: and there's no room, is there, you have to let it out first
+* [Which way round do you teach it? # say]
+    Sunniva: Out when it hurts. In when it lets go of you. Everybody gets it the wrong way round. They're frightened.
+
+// NEW: act palm-wall
+- She puts her hand flat on the wall, and waits. # act: palm-wall # beat
+
+Sunniva: Oh, for heaven's sake.
+
+Sunniva: Get up. Get up, quick, before that bell goes.
+~ c05_stage = "learn"
+
+// NEW: pulses 1 to 9
+Sunniva: Out, and you go over low, and back. In, and it turns you round. # learn: ebb-one kind=phrase with=sunniva at=lino # aim: Learn the first breath with Sunniva. Out for five, and in for four.
+
++ [Go on. # learned]
+
+- Sunniva: Well, that's a lot easier. # beat
+
+// NEW: pulses 10 to 18. The slowest in of the five
+Sunniva: Next one. You fold up, one arm gets away from you, and you fold again. Then wait. The air comes back by itself. # learn: ebb-two kind=phrase with=sunniva at=lino # aim: Learn the second breath. Fold, one arm up, and close. Then let the breath in slowly.
+
++ [Go on. # learned]
+
+- Berit: It nearly stops.
+
+Sunniva: Everybody rushes that one. They think that if it's stopped, it's over. # beat
+
+The bell rings. # act: call-bell
+
+Sunniva: Four again. The next bit runs, and there's no room for it in here. I'll see you in the corridor. # act: sunniva-out # aim: Go out to the corridor.
+
+* [Take your shoes off, and go out. # at: midwives-out]
+
+- -> corridor
+
+// ------------------------------------------------------------------
+=== corridor ===
+~ c05_stage = "corridor"
+
+Sunniva: Quietly. If you wake one, you wake nineteen. # scene: maternity-corridor # way: Out in the corridor. It's ten past three. # music: off # aim: Learn the rest of Ebb with Sunniva.
+
+Berit: There's a jump in it.
+
+Sunniva: Then jump quietly.
+
+// NEW: pulses 15 to 27. It starts from the breath in that she knows
+Sunniva: This time you sit back, right down, till there's nothing left. And the in walks you out of it. # learn: ebb-three kind=phrase with=sunniva at=corridor-floor # aim: Learn the third breath. Sit back on the out, and let the in carry you up.
+
++ [Go on. # learned]
+
+- Sunniva: Now it's the run, and the jump, and you come down on your hands. I'll show you all of it but the hands.
+
+Berit: Why not the hands?
+
+She lifts her right arm to show you. It goes as high as her ear, and it stops. # act: shoulder
+
+Sunniva: Two thousand babies. They all come out on the same side.
+
+Berit: You run on the breath in?
+
+Sunniva: Do I? # beat
+
+Sunniva: I do. It's as if somebody had opened a window.
+
+// NEW: pulses 24 to 45. Everything is let go of at the top of the jump
+Berit: And at the top I let go of all of it. # learn: ebb-four kind=phrase with=sunniva at=corridor-floor # aim: Run and jump on the breath in. At the top of the jump, let go of everything.
+
++ [Go on. # learned]
+
+- Sunniva: You see? You're on your hands with nothing in you, and it still isn't over.
+
+Berit: What does it look like from there?
+
+Sunniva: Lino. # beat
+
+// NEW: pulses 1 to 45 at the dance's own speed, with Sunniva
+Sunniva: All five, then. I'll come with you as far as my arm does. # learn: ebb kind=phrase writes=sure_ebb most=0.7 with=sunniva at=corridor-floor # aim: Dance all of Ebb with Sunniva, five breaths, at its own speed.
+
++ [Go on. # learned]
+~ c05_stage = "talk"
+
+// NEW: act baby-cries. A gasp, and then the cry, behind the last door along
+- Behind the last door somebody takes a breath, and yells. # act: baby-cries # music: off # beat
+
+Sunniva: There. Did you hear that? They breathe in first. Everybody only hears the yell.
+
+Berit: Shouldn't you be in there?
+
+Sunniva: Marit's in there. Sit down a minute. # aim: Sit down with Sunniva, and ask about your knee.
+
+* [Sit down on the floor beside her. # at: corridor-wall # do: sit]
+
+- Berit: What was "hm"?
+
+Sunniva: That knee. There's nothing wrong with it.
+
+Berit: It's stiff.
+
+Sunniva: You hold it stiff. There's nothing wrong with it, and there never was. I'd have felt it. # beat
+
+* [Ask your knee. # voice: KNEE # at: corridor-wall # do: hold]
+    ~ heed_knee++
+    You wait. It has always had something to say. # beat
+* [It hurt that night. # say]
+    Sunniva: It was cold that night. We were all stiff.
+    You listen for your knee. It has nothing to add. # beat
+
+// NEW: act tin-out. Out of her uniform pocket
+- She takes a peppermint tin out of her pocket. It has tape round it, and on the tape it says NO. # act: tin-out # aim: Find out what is in Sunniva's tin.
+
+Sunniva: You asked me for something for it, that night, before we went on. I gave you two tablets out of here.
+
+Berit: I remember. They were very nice.
+
+Sunniva: They were strong. My mother had them for her back. I never asked you what else you'd taken, or if you'd eaten.
+
+Sunniva: And then you didn't come on. I thought, I've done that. I've put her to sleep on her feet.
+
+Berit: Is that why you're a midwife?
+
+Sunniva: It's why I ask everybody everything twice. # beat
+
+Sunniva: What do you mean, they were very nice?
+
+Berit: They tasted of mint.
+
+* [Take the tape off. # at: tin-lid # do: hold]
+
+- They're white and round, and they've gone a little yellow. The whole corridor smells of peppermint. # object: tin-open # beat
+
+Berit: So you gave me two peppermints.
+
+Sunniva: No. I had two tins. This was the one with the tablets in.
+
+Berit: Did you look?
+
+Sunniva: I didn't have to look. I knew what was in it.
+
+Berit: So where's the other tin?
+
+Sunniva: I finished it that night, to cheer myself up. # beat
+
+Berit: How did you sleep?
+
+Sunniva: Till four the next afternoon. I thought it was grief. # beat
+
+HANDS: Have one. They're still good.
+
+Berit: How long did you all wait for me?
+
+Sunniva: As long as a contraction. About a minute.
+
+Berit: It was four minutes and ten seconds. Pell wrote it down.
+
+Sunniva: Nobody has a contraction for four minutes and ten seconds. What were you doing?
+
+* [I must have lost the count. # say]
+* [I don't know. I haven't got anything left to blame. # say]
+
+- Sunniva: You say that as if it was worse.
+~ theory = "count"
+
+{ not saw_wall: -> need_six }
+
+* [Ask her about the gap in the photographs. # say]
+    Sunniva: Yes. # beat
+    She doesn't say anything else, and you don't ask her twice.
+* [Leave the gap in the photographs alone. # at: corridor-wall # do: sit]
+    You nearly ask. She looks at you as if she'd heard it, and she pats your knee. # beat
+
+- -> need_six
+
+= need_six
+Berit: I need to try Ebb with six people who won't look at me.
+
+Sunniva: In this place? Go and stand by the lifts. # aim: Go down to the lifts.
+
+* [Go down to the hall. # at: corridor-end]
+
+- -> six
+
+// ------------------------------------------------------------------
+=== six ===
+~ c05_stage = "six"
+
+// NEW: scene lift-hall in the morning, with six porters in front of the lifts and Odile in a wheelchair, all of them with their backs to us
+Six people are waiting for the lifts, and they've all got their backs to you. # scene: lift-hall # way: Down in the hall, at six in the morning. # music: off # aim: Get the porters to help you with Ebb.
+
+Mags: If that's Berit, we're on the clock.
+
+Berit: How did you know that it was me?
+
+Mags: Nobody else stands behind people and looks at their feet.
+
+Oskar: One lift's stuck, and the other one's thinking about it. I've got a lady here for Eyes, at eight.
+
+Berit: It's six.
+
+Oskar: She doesn't like to be late.
+
+Berit: Then you've got time. Don't turn round. All you have to do is breathe.
+
+Wen: How many?
+
+Berit: Out for five, and in for four. I'll do it behind you, and you'll hear me. When I go low, you go low.
+
+Oskar: And what if I want to look?
+
+Berit: Everybody wants to look. # beat
+
+* [Stand round me, with your backs to me. # say]
+    ~ ebb_backs = "ring"
+    Wen: Like cows in the rain.
+* [Stay in your line, just as you are. # say]
+    ~ ebb_backs = "line"
+    Mags: This one I like.
+
+// NEW: act backs. They walk to where they stand. Oskar puts the brake on the wheelchair first
+- Berit: Five, six, seven, eight. # act: backs # learn: ebb-six kind=phrase writes=sure_ebb most=0.9 with=wen at=hall-floor # aim: Dance Ebb for the porters. They breathe when you breathe.
+
++ [Go on. # learned]
+
+- Oskar: I felt that in my back. When you let go.
+
+Wen: It's forty-five. Five nines. I didn't look.
+
+The lift has come, and gone, and nobody got into it. # beat
+-> sunniva_asks
+
+// ------------------------------------------------------------------
+// Sunniva asks what Pell asks in chapter two and Noor in chapter three, and again after every run. She has her coat over one arm: she walks in from the lift during ebb-six
+=== sunniva_asks ===
+~ c05_stage = "asks"
+Sunniva: {I'm off shift, and I'm not tired. From the top, or this once more?|Again? From the top, or just mine?|You've gone a good colour. Again?|Again?} # music: off # aim: Answer Sunniva.
+
++ [From the top. # say]
+    Sunniva: {All of it, from Ambrose on? Go on. I'll mind the coats.|Out before you start.} # learn: ebb-top kind=top with=sunniva at=hall-floor # aim: Dance all of it, from the beginning to the end of Ebb.
+    ++ [Go on. # learned]
+    ~ c05_tops++
+    { c05_tops:
+    - 1: Sunniva: I never saw the rest of it. I was always round the back, being sick.
+        Berit: At rehearsals?
+        Sunniva: I was very punctual.
+    - 2: Sunniva: That's most of a dance, you know.
+    }
++ [{This once more.|Ebb once more.} # say]
+    Mags: {Backs, everybody.|Backs.} # learn: ebb-again kind=phrase writes=sure_ebb most=0.9 with=wen at=hall-floor # aim: Dance Ebb once more, with the porters round you.
+    ++ [Go on. # learned]
++ [{This, by heart.|Ebb, by heart.} # say]
+    Sunniva: {Good. Don't count. Your ribs know.|Don't count.} # learn: ebb-heart kind=heart with=sunniva at=hall-floor # aim: Dance Ebb by heart. Hold space, and watch.
+    ++ [Go on. # learned]
++ {c05_tops > 0} [All of it, by heart. # say]
+    Sunniva: {Then I'll sit down for it.|I'm sitting.} # learn: ebb-top-heart kind=heart with=sunniva at=hall-floor # aim: Dance all of it by heart. Hold space, and watch.
+    ++ [Go on. # learned]
++ [{That'll do for now.|That'll do.} # say]
+    -> odile
+
+- -> sunniva_asks
+
+// ------------------------------------------------------------------
+=== odile ===
+~ c05_stage = "decide"
+
+// NEW: act odile-speaks. She doesn't turn the chair, only her head
+Odile: That's a dancer, or a very careful burglar. # act: odile-speaks # aim: Find out who is in the wheelchair.
+
+It's the lady for Eyes. She hasn't turned round. # beat
+
+Berit: Odile?
+
+Odile: I was told that it was your knee. I've been listening to you since six, and that's two good knees.
+
+Odile Rask made Inward. She's eighty-three now, and she can hardly see. # aim: Ask Odile if you are doing it right.
+
+* [Am I doing it right? # say]
+
+- Odile: Right for what?
+
+Berit: For you.
+
+Odile: I'm not in it. I only made it. Ask somebody who has to do it.
+
+Sunniva: Well, don't look at me. I've got two nights left, and a shoulder that won't go into a coat. # aim: Decide how Ebb will be done on the stage.
+
+Sunniva: Tell me I needn't.
+
+Berit: Do you want me to?
+
+Sunniva: I want to hear what it sounds like. # try: ebb
+
+* [Restore it. Sunniva dances it as it was, and comes down on her hands. # decision # voice: SPINE # at: hall-floor # do: stand]
+    ~ ebb = "restore"
+    ~ heed_spine++
+    Berit: You dance it. All five breaths, and the hands at the end.
+    Sunniva: On this shoulder?
+    Berit: On the other one.
+    Sunniva: People will hear me land.
+    Berit: Yes. They will.
+    Sunniva: I've told two thousand women that they could do it. It's a horrible thing to say to somebody.
+* [Leave it empty. Six people stand with their backs to a light, and nobody is in it. # decision # voice: BREATH # at: hall-rail # do: stand]
+    ~ ebb = "leave"
+    ~ heed_breath++
+    Berit: You needn't.
+    Sunniva: Say it again.
+    Berit: You needn't. The light comes on, and six people don't look at it. That's all.
+    Sunniva: And if somebody asks who it was for?
+    Berit: I don't think that they will.
+    Sunniva: No. They don't, as a rule.
+* [Remake it. Sunniva stands behind Berit with her hands on her back, and breathes first. # decision # voice: HANDS # at: sunniva # do: hold]
+    ~ ebb = "remake"
+    ~ heed_hands++
+    Berit: You don't dance it. You stand behind me and breathe, and I go when you go.
+    Sunniva: That's only what I do all night.
+    Berit: I know.
+    Sunniva: You're terrible at it. You don't let anybody hold you.
+    Berit: I was terrible at it at two o'clock this morning.
+    Sunniva: You were a bit better by three.
+
+// NEW: act places-ebb. The porters turn their backs, and whoever is not in it walks to the side
+-
+{
+- ebb == "restore":
+    // NEW: dance ebb-restored
+    The porters turn their backs. She lets go, and for five there's nobody in that uniform at all. # act: places-ebb # dance: ebb-restored memory=0.1 at=hall-floor # music: ebb-certain # aim: Watch Ebb, as it was.
+    She comes down on her left hand, and then on her right. She stays there till the air comes back. # beat
+    Odile: Who was that? One hand came down before the other.
+    Sunniva: The other one's retiring. # music: off
+- ebb == "leave":
+    // NEW: dance ebb-left
+    The porters turn their backs on a piece of clean floor. You can hear them breathe. # act: places-ebb # dance: ebb-left memory=1 at=hall-floor # music: off # aim: Watch the light, and nobody there.
+    Sunniva is the only one who looks. She looks at it all the way through. # beat
+    Odile: Who's dancing?
+    Berit: Nobody.
+    Odile: It's very well attended.
+- else:
+    // NEW: dance ebb-remade
+    Her hands are flat on your back. She breathes, and a moment later so do you. # act: places-ebb # dance: ebb-remade memory=0.1 at=hall-floor # music: ebb-remade # aim: Watch Ebb, with Sunniva's hands on your back.
+    At the end she doesn't come down with you. Her hands stay where your back was. # beat
+    Odile: There are two of them, and one's late.
+    Sunniva: That's her. She's meant to be. # music: off
+}
+
+-> ten_o_clock
+
+// ------------------------------------------------------------------
+=== ten_o_clock ===
+~ c05_stage = "end"
+
+Berit: It was a pity that you cancelled it, Odile. # aim: Ask Odile why she stopped Inward.
+
+Odile: That I did what?
+
+Berit: You stopped it. You told everybody, "It's had its night."
+
+Odile: So it had. And then I said, "Ten o'clock tomorrow."
+
+Odile: I stood on that stage in my coat till noon. Nobody came. # beat
+
+Sunniva: We thought that you'd sent us home.
+
+Odile: I had. For the night. # beat
+
+Sunniva: I was asleep. I'd had the wrong tin.
+
+* [I didn't know. None of us knew. # say]
+    Odile: No. Well. I might have rung somebody.
+* [Why didn't you ask us? # say]
+    Odile: Why didn't you?
+
+// NEW: act lift-opens again, on the other lift. Oskar takes the brake off
+- The lift opens. Oskar takes the brake off, and turns her round to go in backwards. # act: lift-for-odile
+
+Odile: Did you use my note, at least?
+
+Berit: "Take it inward."
+
+Odile: That's only half of it.
+
+Berit: What's the other half?
+
+Odile: "The way you do it when you're by yourself."
+
+BREATH: and it's dark, and nobody's looking, and
+
+Berit: You made me that solo, and I didn't even do it.
+
+Odile: I didn't make that one. I saw it.
+
+* [Where did you see it? # say]
+
+// NEW: act lift-goes. The doors shut on Odile and Oskar
+- Oskar: Mind your fingers. # act: lift-goes # beat
+
+Sunniva: Somebody will have to tell the others that. # aim: Go home.
+
+Berit: Yes.
+
+Sunniva: Well, not me. I'm off shift. # act: sunniva-to-door
+
+The other porters take the stairs. Sunniva is at the front door, and this time she's holding it. # act: porters-stairs
+
+* [Go out with her. # at: front-door]
+
+- -> way_out
+
+// ------------------------------------------------------------------
+=== way_out ===
+
+// NEW: by, as in chapter three. She has walked the whole length of the rail by then
+There's a handrail all the way along the hall. You're at the end of it before you notice that you haven't touched it. # by: rail-end # until: Walk to the front door. # music: off # beat
+
+HANDS: We forgot.
+
+->->
+
+// ------------------------------------------------------------------
+// Said in passing. One function for each scene id. how: near, pass, touch, run, back, early, name, look, try, help, off1, off2, off3.
+
+=== function bark_lift_hall(what, how) ===
+{
+- what == "hall-rail" && c05_stage == "night" && how == "near":
+    HANDS: A rail. We like a rail.
+- what == "floor-board" && how == "name":
+    Look at the board by the lifts.
+- what == "floor-board" && how == "look":
+    Eyes, Hearts, Bones, Maternity. The training room is down at the bottom, under Laundry.
+- what == "drinks-machine" && how == "name":
+    Look at the drinks machine.
+- what == "drinks-machine" && how == "look":
+    There's tea with milk, tea without milk, and soup. They all come out of one pipe.
+    HANDS: Two teas. The cups are still warm in the rack.
+- what == "night-desk" && how == "name":
+    Look at the desk.
+- what == "night-desk" && how == "look":
+    There's a card on it that says BACK IN FIVE MINUTES. It has gone brown at the edges.
+- what == "wheelchairs" && how == "name":
+    Look at the wheelchairs.
+- what == "wheelchairs" && how == "look":
+    {c05_stage == "night":Five of them, folded, and one that somebody has parked very badly.|There are five of them. The sixth is by the lifts, with a coat in it.}
+- what == "lift-one" && how == "near" && c05_stage == "night":
+    KNEE: Not the stairs.
+- what == "restore" && how == "try":
+    SPINE: She'd be seen to land.
+    HANDS: And then it all comes down on the hands.
+- what == "leave" && how == "try":
+    BREATH: a light, and six backs, and nobody asks
+    SPINE: One would want to turn round.
+- what == "remake" && how == "try":
+    HANDS: Her hands. Not us. Hers.
+    SPINE: One would have to be held in public.
+- what == "front-door" && how == "early":
+    { c05_stage:
+    - "night": HANDS: Wrong way. The lifts are over there.
+    - "decide": Sunniva: You can't go now. You haven't told me what I'm doing.
+    - "end": Sunniva: Ask her. She won't bite. She hasn't had breakfast.
+    - else: Mags: Oi. You've left us standing here backwards.
+    }
+- what == "thing" && how == "early":
+    Mags: Leave that. We're concentrating.
+- what == "ebb-six" && how == "off1":
+    Mags: Are we in or out?
+- what == "ebb-six" && how == "off2":
+    EAR: Five out. That was four.
+- what == "ebb-six" && how == "off3":
+    Six backs have stopped, and they're waiting for yours.
+- what == "ebb-six" && how == "help":
+    Wen: Out's the long one.
+- what == "ebb-again" && how == "off1":
+    Oskar: I'm still in. Am I meant to be in?
+- what == "ebb-again" && how == "off2":
+    EAR: Four in. Then let go.
+- what == "ebb-again" && how == "off3":
+    Nobody turns round. You can see that they'd like to.
+- what == "ebb-again" && how == "help":
+    Sunniva: Let go first. The rest comes after.
+}
+
+=== function bark_maternity_corridor(what, how) ===
+{
+- what == "corridor-rail" && c05_stage == "bed" && how == "near":
+    HANDS: There's a rail here too.
+- what == "night-lamp" && how == "near":
+    BREATH: everybody's asleep, and they're all doing it, in and out
+- what == "tea-cups" && how == "name":
+    Look at the two cups of tea.
+- what == "tea-cups" && how == "look":
+    They're on the window sill, side by side. She hasn't touched either of them.
+- what == "harbour-window" && how == "name":
+    Look out of the window.
+- what == "harbour-window" && how == "look":
+    You can see the harbour from here. One red crane has its light off.
+- what == "slippers" && how == "name":
+    Look at the slippers.
+- what == "slippers" && how == "look":
+    Nineteen pairs, outside nineteen doors. They all point home.
+- what == "corridor-end" && how == "early":
+    { c05_stage:
+    - "bed": Sunniva: Not that way. That's the lift, and I'm not in it.
+    - "talk": Sunniva: Sit down. I haven't told you yet.
+    - else: Sunniva: Come back. We've only got till the next bell.
+    }
+- what == "thing" && how == "early":
+    Sunniva: Leave that. Look at me.
+- what == "ebb-bed" && how == "off1":
+    Berit: Don't hold it. It stops when you hold it.
+- what == "ebb-bed" && how == "off2":
+    KNEE: It's the brakes. It's not me.
+- what == "ebb-bed" && how == "off3":
+    Ines: Are we there?
+- what == "ebb-bed" && how == "help":
+    Berit: Let go, and lean. It wants to roll.
+- what == "ebb-three" && how == "off1":
+    Sunniva: Not yet. You've still got some left.
+- what == "ebb-three" && how == "off2":
+    HANDS: Something's holding on. It might be us.
+- what == "ebb-three" && how == "off3":
+    Sunniva waits, right down there, with her hand flat on the floor.
+- what == "ebb-three" && how == "help":
+    Sunniva: Sit on it, as if there was a chair. There isn't one.
+- what == "ebb-four" && how == "off1":
+    Sunniva: Let go. All of it. That's right.
+- what == "ebb-four" && how == "off2":
+    BREATH: up, and up, and now you have to give it back
+- what == "ebb-four" && how == "off3":
+    Sunniva looks along the doors. Nobody has woken up.
+- what == "ebb-four" && how == "help":
+    Sunniva: Run while it's coming in. Let go when it's full.
+- what == "ebb" && how == "off1":
+    Sunniva: Not yet. Let go.
+- what == "ebb" && how == "off2":
+    EAR: It's always nine. Only the legs change.
+- what == "ebb" && how == "off3":
+    Sunniva hangs there with you. She's used to waiting.
+- what == "ebb" && how == "help":
+    Sunniva: Out's five. In's four. The rest is only where you happen to be.
+}
+
+=== function bark_midwives_room(what, how) ===
+{
+- what == "sideways-chair" && how == "name":
+    Look at Sunniva's chair.
+- what == "sideways-chair" && how == "look":
+    One of the arms is worn right down, where her knees go. The seat looks new.
+- what == "knitted-uterus" && how == "name":
+    Look at the pink knitted thing.
+- what == "knitted-uterus" && how == "look":
+    It's a bag in pink wool, washed soft, with a drawstring at one end.
+    { c05_stage == "things":
+        HANDS: It's a hat. It isn't a hat.
+    - else:
+        Sunniva: It's a womb. Everybody tries it on. Don't.
+    }
+- what == "night-kettle" && how == "near":
+    HANDS: Still hot. It's always still hot.
+- what == "exam-bed" && how == "near" && c05_stage == "room":
+    KNEE: We don't need a lie-down.
+- what == "peppermint-tin" && how == "touch" && c05_stage != "things":
+    Sunniva: Not that one. There's a biscuit tin.
+- what == "midwives-out" && how == "early":
+    { c05_stage:
+    - "room": Sunniva: Sit down. Nobody's having anything for five minutes.
+    - "things": You can hear her clogs, a long way off. She said to stay here.
+    - "held": Sunniva: Oh no you don't. We had a swap.
+    - else: Sunniva: You're not going out there with half of it.
+    }
+- what == "thing" && how == "early":
+    Sunniva: You've seen that one.
+- what == "ebb-held" && how == "off1":
+    Sunniva: Not yet. Let go.
+- what == "ebb-held" && how == "off2":
+    HANDS: We're not holding anything. All right. We are.
+- what == "ebb-held" && how == "off3":
+    Her hands don't push. They only wait there.
+- what == "ebb-held" && how == "help":
+    Sunniva: You don't have to do the out. You only have to stop doing the in.
+- what == "ebb-one" && how == "off1":
+    Sunniva: You're holding your breath. I should know.
+- what == "ebb-one" && how == "off2":
+    EAR: Five, and then four.
+- what == "ebb-one" && how == "off3":
+    Sunniva stays down there, breathing out, till you come.
+- what == "ebb-one" && how == "help":
+    Sunniva: Let go first. Then see where you land.
+- what == "ebb-two" && how == "off1":
+    Sunniva: Wait for it. It's coming.
+- what == "ebb-two" && how == "off2":
+    BREATH: slowly, there's lots, there's no hurry at all
+- what == "ebb-two" && how == "off3":
+    Sunniva's arm goes up by itself, to show you when.
+- what == "ebb-two" && how == "help":
+    Sunniva: Only the one arm goes up. The rest of you stays folded.
+}
