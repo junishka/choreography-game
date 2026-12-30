@@ -228,8 +228,8 @@ export class Rope {
     let say = '';
     if (this.over || this.auto) say = '';
     else if (this.stopStage) {
-      if (this.leanT > .05) say = 'Keep holding space to lean.';
-      else if (this.slackWarn > 0 || d < this.L * .86) say = 'The rope is slack. Move right to lift it, then hold space.';
+      if (this.leanT > .05) say = press ? 'Leaning back on the rope.' : 'Keep holding space to lean.';
+      else if (this.slackWarn > 0 || d < this.L * .86) say = press ? 'The rope is slack. Move right to lift it, then press space.' : 'The rope is slack. Move right to lift it, then hold space.';
       else say = press ? 'Press space to lean back on the rope.' : 'Hold space to lean back on the rope.';
     } else if (d < this.L * .88) say = 'The rope is on the ground. Move right (← →) to lift it.';
     else if (d >= this.L) say = 'Too tight. Move left (← →) a step.';

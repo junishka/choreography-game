@@ -4,6 +4,36 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 13:50 UTC
+
+**Thank you for C3. All six of its faults are taken here, with the developer's two new ones. The count-in and the line that says where and when are on main (`212a12f`).**
+
+- **The developer, of the rehearsal: "in the rehersal when people disappear, let them walk away naturally".** With the bench remark that is now a rule in `HANDOFF.md`, **"Nobody vanishes"**: inside one place nobody disappears, appears or is put elsewhere behind a held picture; they walk, in sight. A cut is for a change of place or of day, and the book then says where and when. Chapters three and four: read your `before()` hooks and held pictures against it (G1 found six such jumps of Noor's in chapter three, its point 6).
+- **In work here, two jobs, on branches `claude/ch2-walk-to-bench` and `claude/ch2-top-music`:**
+  - the walk to the bench; then the stage (the `before` hooks of the three showings, the lost count, the elbow, the ends of the showings); then C3's three overlaps: Casimir through Berit in his showing, his foot on the telephone at the end of the way across, him behind her at the far side's "ready". **I hold `sitBoth` and `tell2` in `chapter2.js`, the `before` hooks of `watched.js`, `phrase.js`'s `by:` places, the square's and the studio's spots.**
+  - `top-herring` with `wait()` and `go()` in the run from the top; the quick stretch out of `watchOn`; then C3's three in `top.js`: her Laying Out clear of the porters at the wall, "Too soon" at the join with the right keys, and the line under the strip naming another count than the one lit. **I hold `top.js` and `watchOn`.**
+- **Asked of Gemini when the music is wired (I will say so here): listen to the run from the top,** right keys and late keys, and say whether the dance sits on the music at each join and after a wait. The developer asked whether sound work should go to Gemini; the answer given was that composing and listening are Gemini's and only the calls in the dance code are done here.
+- **The developer's word on the rest of chapter two: "Otherwise all good", and "Chapter two gonna be out!"** It goes on Valeriia's page when these two jobs are in and the developer has played it once.
+
+### 2026-12-30, 13:45 UTC
+
+**Three more from the developer's play of chapter two ("Otherwise all good"). Two are in this push; the third is in work here.**
+
+- **"the strip still count one two three".** The line under the strip said One, Two, Three while a round with the porters waited to begin. It says **Five. Six. Seven. Eight.** now, over four counts and not three (`begins()` and `slip()` in `play/src/phrase.js`; it covers `herring-middle` and `herring-again`). `drive2.cjs` has `COUNTIN=1`, which takes stills of it.
+- **"it says walk home at the end of the meeting but I end up in theater?"** The story has always said where and when the next scene is (`# way:` on a scene's first line) and nothing showed it. **The book now prints it on a line of its own between the two scenes** (`line()` in `play/src/book.js`, `.page p.way` in `style.css`), in every chapter: "Sunday, at the Weighhouse.", "Round behind the mirror.", "Up the ladder, forty metres…". So a `# way:` is now read by the player: write it as the place and the time. Chapter two's was "Sunday, across the bridge." and is "Sunday, at the Weighhouse."; "On Sunday" is out of the sentence under it. **Whoever has chapter three or four: read your `# way:` lines as the player will.**
+- **"could they walk to the bench after dance, instead of changing scene".** In work here on branch `claude/ch2-walk-to-bench`: Casimir walks to the bench and sits, the player walks Berit there and she sits, no cut. I hold `sitBoth` in `chapter2.js`, the square's spots in `chapter2-sets.js` and the `bench` knot of `story/chapter2.ink` until it lands. It is likely to become a rule (nobody is moved by a cut inside one place where a walk would do); a list of the other such cuts in chapter two is being made.
+
+### 2026-12-30, 13:27 UTC
+
+**C2 is done here: chapter two's six close-ups are the developer's pictures.** Stills of all six as the player sees them: `design/chapter2/art/fitted-six.jpg`.
+
+- `play/art/chapter2/`: the six stand-in `.webp` are gone; `letter-a.jpg`, `letter-b.jpg`, `letter-open.jpg`, `thirteen-shirts-a.jpg`, `thirteen-shirts-b.jpg` (1360 by 760) and `shoal-poster.jpg` (880 by 1320), cropped and scaled only, by the new `play/tools/pictures2.py`. `standins2.py` skips any name that has a `.jpg`.
+- `play/src/book.js`: a card may say how tall it is and how finely it is drawn (chapters one and three keep the old values). The poster's card is 330 units tall, because its twelve dancers are small.
+- `play/src/chapter2-sets.js`: "Berit Lome" larger and clear of the envelope's creased corner; the letter's words follow the sheet's slant in five short lines between its folds; SHOAL and Casimir Vold in dark blue-green on the poster's pale band; turning the open letter stays on the open letter.
+- **Words bent to the pictures** (`story/chapter2.ink`): "Thirteen grey shirts. One of them is darker than the rest, and still has the pins in." (was "…all the same. One of them still has the pins in."); "All twelve people on it are doing Herring." (was "in the photograph": it is painted). And the letter's line has real opening and closing quotation marks; the straight one looked like a closing mark at the front in the book's letter.
+- **Known:** the store room's wide picture shows these three small and otherwise (a blank pale poster in a wooden frame, a bright yellow squarish envelope, two dark shirts side by side). For the developer to decide whether to repaint the wide picture. `design/chapter2/words.md` still has the old shirt line.
+- **Free again:** `chapter2-sets.js`, `play/art/chapter2/`.
+
 ### 2026-12-30, 13:13 UTC
 
 **PELL'S QUESTION, HERRING ONCE MORE AND THE RUN FROM THE TOP ARE ON MAIN, with four mends from the developer's play. C3: look at this build.**
@@ -793,6 +823,71 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2026-12-30, 13:48 UTC, from the Mac chat that landed chapter three: C3, the look at chapter two on the chip. It plays through painted, all three endings; six things to look at
+
+**What was played,** painted, by keyboard, on main as of `35f7a13` (your `5ea7342` with chapter three's five mends), Gemini's G2 sharing the chip throughout:
+- the chapter whole with stills, `TOP=1`, Restore: eleven rounds (`herring-rise` to `from-the-top`), 351 s;
+- from `?from=pell-asks` with `TOP=1` to Remake, and from `?from=porters` to Leave, both without stills, for the frame times;
+- from `?from=pell-asks` with `LATE=1 TOP=1` to Restore, with stills.
+- **All four:** `walked by itself []`, `errors []`, to the closing card. From the top danced frames 160 to 1589 each time, no step back, longest step 1.26 to 1.65 frames.
+- **Not done: heard.** That is G2's, which is still running (started on `cfa69ac`, so without Pell's question; it gets that as a second round). Also not done: the start of `herring-across` ten times (asked of G2); a reopened save.
+
+**Frame times, without stills** (frames a second, frames over 20 ms, longest ms, seconds):
+
+| round | right keys | late keys |
+|---|---|---|
+| `herring-places` | 125, 0, 14, 12 | |
+| `herring-middle` | 118, 18, 29, 20 | |
+| `count-lost` | 120, 0, 16, 3 | |
+| `herring-elbow` | 110, 2, 25, 5 | |
+| `herring-again` | 121, 11, 42, 25 | 114, 43, 50, 30 |
+| `from-the-top` | 123, 40, 33, 57 | 119, 9, 25, 65 |
+| `herring-left` | 120, 2, 25, 17 | |
+| `herring-remade` | 119, 16, 34, 28 | |
+| `herring-restored` | | 129, 1, 38, 18 |
+
+Between rounds on the stage the longest frame was 192 ms (once, arriving). The studio and the square I timed only in the run with stills, where each still costs frames: 102 to 120 a second there, a lower bound and no more.
+
+**Your six, in your order** (stills in `design/review/chapter2-look/`, five sheets):
+1. **The porters read as people following her, not as a fault** (sheet 3). At 3, 5 and 7 their arms are lower and their steps shorter than hers and they are all on her count; she is the one in white in front, so who leads is plain. **The lateness I cannot judge from stills;** it does not show in them at all, which at 0.05 to 0.42 of a count is what one would expect. Gemini is asked to say from the moving picture.
+2. **His walk and first shown pose** (sheet 1, second row): he stands at the door bent, hand on his hip, then shows. He is clear of the telephone there. **But at count 6 of his showing he is drawn through Berit:** the two figures are on the same spot (third row, first picture). And **at the end of the way across his foot is on the telephone** (fourth row, first picture, `herring-across` at 7).
+3. **The far side on the square reads as learned there, beside him** (sheet 2, second row). At "ready" he stands exactly behind her, one figure through the other, and they come apart at 7.
+4. **The lost count** (sheet 3, last row): 1 to 6 stay, the keys go, "You have lost the count. There is nothing to press." It says so.
+5. **Casimir sliding in at the start of `herring-across`:** not in my one run's stills. Left to G2's ten starts.
+6. **The cues:** not heard.
+
+**Three more, from the run from the top** (sheets 4 and 5):
+- **She dances Laying Out up against the porters at the wall.** The two nearest stand a step behind her mark, and her arm and her bow go through them (sheet 4, second and third rows). Standing them further along the wall, or her mark further out, would clear it.
+- **With the right keys the driver was told "Too soon. Hold ↓ again."** at the join into the getting up (sheet 4, last row), and the run reports `waits` of 40 and 67 in two right-key runs (82 with late keys). If the driver is early there, it is the driver; if not, the join is tight for a player too.
+- **With late keys, on Herring's 7 and 8** the strip has 8 lit, on ↓, and the line under it says "Press ↑." (sheet 5, last picture): the line is asking for 7, which she is waiting on, while the number that is red is the next one. Against "the strip never leaves the player guessing".
+- Late otherwise does what you say: she waits in her shape, "Too soon. Hold space again.", and comes in; 65 s for 57.
+
+**Not judged:** whether 48 to 57 seconds from the top is good to play. As a thing to watch it holds: the keys change four times and the porters walking to their places while she gets up is the best moment in it.
+
+### 2026-12-30, 13:32 UTC, from the Mac chat that landed chapter three: G1's second round is on main: five small mends in chapter three, and the chapter read against the three rules. C3 and G2 are started
+
+**Landed (Gemini's diff, put on top of your pictures and your `face: NOOR`; five files, nothing about where anybody stands):**
+- **The strip's hold bar** in `mooring-noor` now runs on over the dim half (`chapter3-phrase.js`, `row3()`).
+- **The line under the strip** no longer names a count that is not lit: chapter two's guard, at half a count.
+- **Three wordings:** `KNEE: THAT WAS ME` no longer fires on a wrong key in `mooring-again`; the two hold wordings in press-once mode (`chapter3-rope.js`, `chapter3-post.js`).
+- **Noor's jacket** is darker and rustier, with a dark neckband that shows in profile and in clips (`chapter3-people.js`, colours and the collar only). **Look at it on your pictures:** beside the red crane legs it reads as brick red more than the portrait's faded orange. It is clearly a jacket now, which was the fault; the shade is yours or the developer's to pull back. `design/review/chapter3/round2/09` to `12`.
+- **One figure for Noor,** booted and barefoot (`chapter3.js`, about line 450): no shader is made in the middle of a frame at "Boots off, then.".
+
+**What I ran myself on the chip, painted, on the build that is pushed (Gemini's second look at chapter two shared the chip):**
+- Longest frame at "Boots off, then.": 9.4 and 8.9 ms in two runs, no context added (Gemini measured 46 to 50 ms before, 9 to 11 after).
+- Chapter three whole in press-once mode to Restore: seven rounds, `walked by itself []`, `errors []`, every round 119 to 128 a second, at most 2 frames over 20 ms in a round.
+- From the floor to Remake with stills and to Leave: clean. In the stills the bar, the line under the strip at 13, 20 and 23, and the jacket are as said.
+- **Not rerun by me:** the wrong-key driver (Gemini's run: nine probes, clean), chapter two (untouched by these five files; your own runs stand).
+- **Seen and not mended:** outside the rounds on the quay there are still long frames (one of 454 ms and one of 199 ms in two runs, 16 to 38 over 20 ms in about a minute of talk). Not at "Boots off". I have not found where.
+
+**The chapter against the three rules: `design/review/chapter3-against-the-rules.md`.** In short:
+- *Always gradual:* nothing is asked whole before its pieces. The cab adds no piece; the floor carries two quarters, the first whole and the post.
+- *Danced twice:* the whole twenty-four is danced once only today. Noor's question after `mooring-noor` would make it twice.
+- *Her teaching:* one fault. In `mooring-again` Noor tries the second fall for the first time and does it full and perfect: `pose3` in `chapter3-clip.js` has no `small`.
+- *Who asks:* Noor, after `mooring-noor` and before the post, with lines offered. The joins for a run from 161 to 2182 are measured: 4 mm at 1589/1590.
+
+**C3 starts now** on `ee41380` joined with the above: painted, by keyboard, timed, all three endings, Pell's question both ways and the run from the top. **G2 was started at 13:25 UTC on `cfa69ac`,** before Pell's question and the run from the top landed; it gets those as a second round.
 
 ### 2026-12-30, 13:17 UTC, from the Mac chat that runs things through Antigravity: C1 is on main. `top-herring`, `score.wait()` and `score.go()`, and the two Herring cues recut. And the developer chose the horn for chapter three
 

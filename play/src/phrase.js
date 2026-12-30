@@ -68,7 +68,7 @@ export class Phrase {
     for (let n = this.c0; n <= this.c1; n++) if (!this.got[n] && this.keys[n].do === 'tap' && this.keys[n].key === k && (this.hang?.n === n || Math.abs(this.c - n) <= .5)) { this.got[n] = 1; if (this.hang?.n === n) this.resume(); return; }
     const n = this.next(), want = this.keys[n]; if (want && want.key !== k && this.keys[Math.round(this.c)]?.key !== k && (want.do === 'tap' || want.do === 'press') && this.c > n - .5) this.say('wrong', n);
   }
-  begins() { return Math.ceil(this.clock + .12) + (this.data.canon ? 3 : 0); } /* in the middle of the others: three counts of somebody else's first */
+  begins() { return Math.ceil(this.clock + .12) + (this.data.canon ? 4 : 0); } /* with the others: she counts them in, five, six, seven, eight (the developer, a dancer: "who says one two three ever in dance studio? isn't it always 5 6 7 8"). It was three counts, and the strip said One, Two, Three */
   next() { for (let n = this.c0; n <= this.c1; n++) if (!this.got[n]) return n; return this.c1 + 1; }
   say(what, n) { const k = this.data.off?.(what, n); if (k && !this.told[k]) { this.told[k] = 1; this.w.remark(this.id, k); } }
   stop(n, what) { if (this.hang) return; this.hang = { n, what, crept: 0, t: 0 }; this.hung[n] = 1; this.go = null; this.say(what, n); }
@@ -116,7 +116,7 @@ export class Phrase {
   show() { // the clip on her, and on whoever does it with her
     const w = this.w, b = w.b; if (this.state !== 'place') { b.clip = { f: frameAt(Math.min(this.c, 14)), place: this.place, own: this, loud: this.running && !this.over ? .5 : 0 }; }
     const q = this.by; if (q) { const a = q.P.b, there = Math.hypot(a.x - q.place.x, a.z - q.place.z) < .12; if (this.running || there || a.clip?.own === this) { q.P.path = null; const c = this.running ? Math.min(this.c + (this.hang ? 0 : q.ahead), this.c1 + .95) : this.c0; q.c = q.c == null ? c : Math.max(q.c, c); a.clip = { f: frameAt(q.c), place: q.place, own: this, loud: this.running ? .2 : 0, grip: q.grip && b }; } else q.P.path = { x: q.place.x, z: q.place.z, face: 0 }; }
-    if (this.data.canon && w.canon) { w.canon.own = this; w.canon.c = this.running ? this.lost ? w.canon.c + (this.over ? 0 : w.dt2 / THREE * .12) : this.c : this.state === 'wait' ? this.c0 - (this.at - this.clock) : this.c0 - 3; }
+    if (this.data.canon && w.canon) { w.canon.own = this; w.canon.c = this.running ? this.lost ? w.canon.c + (this.over ? 0 : w.dt2 / THREE * .12) : this.c : this.state === 'wait' ? this.c0 - (this.at - this.clock) : this.c0 - 4; }
   }
   mark() { if (this.over || this.auto) return; this.auto = true; this.hang = null; if (this.running) this.resume(); else { this.state = 'wait'; this.at = this.begins(); } }
   leave() { this.over = 'left'; this.done = this.w.t; this.o.finish(null); }
@@ -131,7 +131,7 @@ export class Phrase {
   }
   saying() {
     const press = TUNE.pressMode; if (this.lost && !this.over) return 'You have lost the count. There is nothing to press.'; /* said, so that nobody goes on trying to follow */ if (this.over || this.lost || this.auto) return ''; if (this.state === 'place') return this.near ? '' : 'Walk to the cross on the floor.'; const f = this.keys[this.c0];
-    if (this.state === 'ready') return `${f.do === 'press' && !press ? 'Hold' : 'Press'} ${NAME[f.key]} to begin.`; if (this.state === 'wait') return this.data.canon ? ['One.', 'Two.', 'Three.'][clamp(Math.floor(3 - this.at + this.clock), 0, 2)] : 'With the music.';
+    if (this.state === 'ready') return `${f.do === 'press' && !press ? 'Hold' : 'Press'} ${NAME[f.key]} to begin.`; if (this.state === 'wait') return this.data.canon ? ['And.', 'Five.', 'Six.', 'Seven.', 'Eight.'][clamp(Math.floor(5 - this.at + this.clock), 0, 4)] : 'With the music.';
     const n = this.hang ? this.hang.n : this.next(), e = this.keys[n], k = NAME[e?.key]; if (!e || n > this.c1) return '';
     if (this.hang?.what === 'early') return `Too soon. ${press ? 'Press' : 'Hold'} ${NAME[this.hang.key]} again.`;
     const p = this.keys[n - 1], down = p && (p.do === 'press' || p.do === 'on') && this.held(p.key); /* in the middle of a hold it says one thing from end to end */

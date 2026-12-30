@@ -457,8 +457,8 @@ if (THREE) {
     if (!ours(this) || !PAINTED3.includes(P.name)) return was(g, V, P);
     const key = this.shown?.bare ? 'NoorBare' : 'Noor';
     const F = this.figs3 ||= {};
-    F[key] ||= new Drawn(key, PEOPLE3[key].person);
-    this.figD = F[key];
+    F.Noor ||= new Drawn('Noor', PEOPLE3.Noor.person);
+    this.figD = F.Noor;
     was(g, V, { ...P, name: key });
     const at = { x: P.b.x, y: P.b.gy, z: P.b.z };
     const pose = this.figD?.is ? this.figD.inDrawing(at) : P.b.pose;

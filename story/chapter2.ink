@@ -118,7 +118,7 @@ From this side the mirror is a window. He can't see you. # scene: vold-store # w
     -> envelope_
 
 = shirts
-Thirteen grey shirts, all the same. One of them still has the pins in. # object: thirteen-shirts
+Thirteen grey shirts. One of them is darker than the rest, and still has the pins in. # object: thirteen-shirts
 
 HANDS: Twelve washed soft. One never worn.
 
@@ -128,7 +128,7 @@ So he bought for thirteen dancers, and then he cut one. # aim: Look at one more 
 -> shelves
 
 = poster
-SHOAL, by Casimir Vold. All twelve people in the photograph are doing Herring. # object: shoal-poster
+SHOAL, by Casimir Vold. All twelve people on it are doing Herring. # object: shoal-poster
 
 SPINE: One looks for Odile's name on it. One looks twice. # aim: Look at one more thing.
 ~ c02_saw_poster = true
@@ -314,7 +314,7 @@ Casimir: You'd gone. Then it had been a week. Then it had been twenty years. # a
 
 * [Open it. # at: letter # do: hold]
     ~ letter = "read"
-    It's one page. "Dear Miss Lome, I did not see you dance last night. I would still like to." # object: letter
+    It's one page. “Dear Miss Lome, I did not see you dance last night. I would still like to.” # object: letter
     Casimir: I steamed it open once. I thought that it might be for me.
 * [Put it in your pocket, shut. # at: coat # do: hold]
     ~ letter = "taken"
@@ -346,7 +346,7 @@ Berit: Sunday, at the Weighhouse. Bring a dry shirt. # pace: walk # aim: Go home
 ~ c02_stage = "places"
 
 // NEW: the porters: Wen, Oskar and Mags, and five more who are not named
-Herring needs a crowd, and you teach one to lift patients. On Sunday eight hospital porters are on the stage in their socks, and Casimir has just danced it for them. # scene: weighhouse-stage # music: off # way: Sunday, across the bridge. # aim: Get the porters started.
+Herring needs a crowd, and you teach one to lift patients. Eight hospital porters are on the stage in their socks, and Casimir has just danced it for them. # scene: weighhouse-stage # music: off # way: Sunday, at the Weighhouse. # aim: Get the porters started.
 
 Mags: Is there a certificate?
 
