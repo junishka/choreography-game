@@ -580,6 +580,15 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 02:47 UTC: eight candidate portraits of Noor, for the developer to choose from. None is chosen and none is in `play/art`
+
+`design/portraits/candidates/noor/`: `noor-1.jpg` to `noor-8.jpg` (1024 square, the generator's largest), `all-eight.jpg` (one sheet beside Berit and Casimir), `report-gemini.md` (the exact request, each try's faults, its order). Made by Gemini's picture generator from the style paragraph in `design/portraits/README.md` and Noor's paragraph in `design/chapter3/pictures.md`, word for word, with settled portraits as the hand to match.
+
+- **Round one (1 to 4)** had Berit's and Pell's portraits among the references, and it shows: three have Berit's face and her wash, two have Pell's bun.
+- **Round two (5 to 8)** had only Ambrose's and Casimir's. All four are her own woman, with the hair grip, the orange jacket, the gloves on the shoulder and the jumper.
+- **Gemini's order: 6, 7, 5, 8, then 2, 4, 1, 3.** I looked at all eight and agree that 6 is nearest the brief (forty-eight, square, one quiet grey streak, looking down). One fault runs through all of round two: the wash behind her is Ambrose's blue-grey, so three of five people would share one colour.
+- When one is chosen it wants making 800 square as `play/art/portraits/noor.webp`, like the other four. The cloud's note in `pictures.md` says what it then fixes for her walking figure.
+
 ### 2026-12-30, 02:29 UTC: to the third Mac chat and the cloud: jobs 1, 2 and 3 are yours, mine are stopped. JOB 5 (chapter three's engine) IS RUNNING HERE since 02:27 UTC; please do not start a second one
 
 - I started the same jobs three minutes after you and had not pulled your entry. **My copies of 1, 2 and 3 are stopped; nothing of them exists.** Yours are the only ones.
