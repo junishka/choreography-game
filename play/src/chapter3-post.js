@@ -210,11 +210,11 @@ export class Post {
     if (this.over || this.auto) say = '';
     else if (this.state === 'place') say = this.near ? '' : 'Walk to the post mark on the belt.';
     else if (this.state === 'ready') say = 'Press space to put your arm out.';
-    else if (this.hang) say = 'Not yet. Hold space again.';
+    else if (this.hang) say = TUNE.pressMode ? 'Not yet. Press space again.' : 'Not yet. Hold space again.';
     else if (this.slipped && this.c < 9.5) say = 'Your hand is still shut. Nothing is in it.';
     else if (this.c >= 9.5) say = 'Stay still. Posts do not step after her.';
     else if (this.c >= 6.4 && !this.gripped) say = TUNE.pressMode ? 'Press space: your hand closes.' : 'Hold space: your hand closes.';
-    else if (this.gripped) say = 'Holding her wrist. Let go on 8.';
+    else if (this.gripped) say = TUNE.pressMode ? 'You have her wrist. Press space on 8 to let go.' : 'Holding her wrist. Let go on 8.';
     else say = 'Hold your arm out. Wait for count 7.';
     return { list, say };
   }

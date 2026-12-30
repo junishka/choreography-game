@@ -25,8 +25,8 @@ const noorBase = {
   hair: hex('#211d1c'),
   flesh: pal('#6e442c', '#b47c54', '#d8a77f'),
   cloth: pal('#1d2228', '#2e363f', '#4f5a65'),
-  shirt: pal('#7d4f32', '#be7f4f', '#dca678'),
-  over: pal('#6f452b', '#b27446', '#d0996c'),
+  shirt: pal('#632a17', '#9e4724', '#c2693e'),
+  over: pal('#562313', '#8f3e1e', '#b35e35'),
   face: {
     brow: [[.012, .022, .087], [.031, .0255, .080], [.052, .0185, .059]],
     browW: .92,
@@ -74,31 +74,47 @@ function headFrame(b, pose) {
   return { hd, nk, up, fwd, left, sc, at };
 }
 
-// Dark charcoal jumper peeking inside the open collar of Noor's faded orange jacket when upright, matching noor.webp
+// Dark charcoal jumper neckband and open collar peeking inside Noor's rust-orange jacket, visible in profile and in clips
 function drawJumperCollar(w, g, V, b, pose, F) {
-  if (b.clip3 || F.up[1] < .72 || F.fwd[2] < .20) return;
   const ch = b.joint('chest', pose);
   const nk = F.nk;
+  const ls = b.joint('lShoulder', pose);
+  const rs = b.joint('rShoulder', pose);
   const cUp = norm(sub(nk, ch));
-  const d = dot(F.fwd, cUp);
-  const cFwd = norm([F.fwd[0] - cUp[0] * d, F.fwd[1] - cUp[1] * d, F.fwd[2] - cUp[2] * d]);
-  const cLeft = norm(cross(cUp, cFwd));
+  const rawLeft = sub(ls, rs);
+  const lDot = dot(rawLeft, cUp);
+  const cLeft = norm([rawLeft[0] - cUp[0] * lDot, rawLeft[1] - cUp[1] * lDot, rawLeft[2] - cUp[2] * lDot]);
+  const cFwd = norm(cross(cLeft, cUp));
   const sc = F.sc;
   const pt = (x, y, z) => w.seen_(V, b, [
     nk[0] + (cLeft[0] * x + cUp[0] * y + cFwd[0] * z) * sc,
     nk[1] + (cLeft[1] * x + cUp[1] * y + cFwd[1] * z) * sc,
     nk[2] + (cLeft[2] * x + cUp[2] * y + cFwd[2] * z) * sc,
   ]);
-  const vPatch = [
-    pt(-.048, -.032, .052),
-    pt(.048, -.032, .052),
-    pt(.030, -.138, .086),
-    pt(0, -.162, .090),
-    pt(-.030, -.138, .086),
-  ];
+  const ang0 = Math.atan2(cFwd[2], cLeft[2]);
+  const top = [], bot = [];
+  for (let i = 0; i <= 6; i++) {
+    const a = ang0 - Math.PI * .48 + (i / 6) * Math.PI * .96;
+    const nx = Math.cos(a) * .054, nz = Math.sin(a) * .054 + .004;
+    const dip = Math.max(0, Math.sin(a)) * .014;
+    top.push(pt(nx, -.034, nz));
+    bot.push(pt(nx, -.066 - dip, nz));
+  }
+  const band = [...top, ...bot.reverse()];
   g.save();
-  shape(g, vPatch, '#35373a', { straight: true });
-  line(g, [vPatch[0], vPatch[4], vPatch[3], vPatch[2], vPatch[1]], { w: Math.max(1.0, .0065 * V.S * sc), color: '#2b231d', straight: true, seed: 51 });
+  shape(g, band, '#2f3236', { straight: true });
+  line(g, top, { w: Math.max(1.0, .006 * V.S * sc), color: INK, straight: true, seed: 50 });
+  if (cFwd[2] > .28 && cUp[1] > .45) {
+    const vPatch = [
+      pt(-.034, -.060, .048),
+      pt(.034, -.060, .048),
+      pt(.020, -.126, .064),
+      pt(0, -.144, .068),
+      pt(-.020, -.126, .064),
+    ];
+    shape(g, vPatch, '#33363a', { straight: true });
+    line(g, [vPatch[0], vPatch[4], vPatch[3], vPatch[2], vPatch[1]], { w: Math.max(.9, .0055 * V.S * sc), color: '#241b16', straight: true, seed: 51 });
+  }
   g.restore();
 }
 

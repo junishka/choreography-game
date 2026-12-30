@@ -66,7 +66,7 @@ export const PHRASES3 = {
     counts: [19, 24], pace: LEARN3, cue: 'learn-mooring-noor',
     shiftX: -.5,
     pupil: { dx: 1.65, dz: -.55, behind: .8 },
-    off: (what, n) => n >= 22 ? 'off1' : n === 21 ? 'off2' : 'off3',
+    off: (what, n) => (what === 'wrong' || what === 'early') ? 'off1' : n >= 24 ? 'off3' : 'off1',
   },
   'mooring-noor': {
     counts: [1, 24], pace: SUNG3, cue: 'learn-mooring-noor',
@@ -559,6 +559,12 @@ export class Phrase3 {
     if (!e || n > this.c1) return '';
     if (this.hang?.what === 'early') return `Too soon. ${press ? 'Press' : 'Hold'} ${NAME3[this.hang.key]} again.`;
     if (this.hang?.what === 'early-foot') return 'Take your hands off the keys. Stay up on one leg.';
+    const p = this.keys[n - 1], down = p && (p.do === 'press' || p.do === 'on') && this.held(p.key);
+    if (!this.hang && this.c < n - .5) {
+      if (down) return press ? '' : `Keep holding ${NAME3[p.key]}.`;
+      if (p?.do === 'nothing') return this.any() ? 'Hands off the keys.' : 'Stay up. Press nothing.';
+      return '';
+    }
     if (e.tap) {
       return this.held(e.key)
         ? `${press ? 'With' : 'Keep holding'} ${NAME3[e.key]}, press ${NAME3[e.tap]}.`
@@ -586,7 +592,7 @@ export function row3(keys, from, to, now, got, held, dimFrom = 99) {
     }
     list.push(q);
     // Avoid duplicating hold bar cells that are continuations of the same held key
-    if (e.do === 'on' && n > from && keys[n - 1]?.key === e.key && (keys[n - 1].do === 'press' || keys[n - 1].do === 'on')) continue;
+    if (e.do === 'on' && n > from && n !== dimFrom && keys[n - 1]?.key === e.key && (keys[n - 1].do === 'press' || keys[n - 1].do === 'on')) continue;
     let end = n;
     const long = e.do === 'press' || e.do === 'on';
     if (long) {
