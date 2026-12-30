@@ -1,6 +1,6 @@
 # Request to the outside musician: the music of chapter three, Mooring, her half
 
-The developer, 30 December: "We are going to create new music for chapter 3". This is the request that went to Gemini (Neon XHigh) through the Antigravity command line, with a copy of the repository. It follows `design/gemini-music-request.md`, which is how Laying Out got its tune. Nothing is built into `score/` until the developer has heard the sketches and chosen.
+The developer, 30 December: "We are going to create new music for chapter 3", and then: "Remember music from chapter 1 to all the way till end should be connected, they are one piece one way or the other". This is the request that went to Gemini (Neon XHigh) through the Antigravity command line, with a copy of the repository. It follows `design/gemini-music-request.md`, which is how Laying Out got its tune. Nothing is built into `score/` until the developer has heard the sketches and chosen.
 
 ## Request
 
@@ -35,6 +35,7 @@ What the chapter says with it: Mooring is a dance for two, and this is one half 
 
 ### What cannot change
 
+- **It is one piece.** The developer: "music from chapter 1 to all the way till end should be connected, they are one piece one way or the other". Laying Out, Herring, the two halves of Mooring, Ebb, Reeds, the Holding and the solo at the end are sections of one work, and the player gets it back a section at a time. Somebody who has played chapters one and two must hear in chapter three that the same piece is going on, and what you write now must leave the sections after it something to take up. How it is bound is yours: the chords, a note that stays, the pulse, a figure or a turn of the tune that comes back changed, the way one section's end is the next one's beginning. But it has to be something a listener hears, and not only something that is true on paper.
 - **The clock.** 150 pulses a minute. A dancer's count is two pulses, 0.8 s. The whole half is 48 pulses. While she learns it the music goes at three quarters of that speed (a count of 1.067 s); the notes keep their pitch.
 - **No introduction.** The dance's count 1 is the cue's first pulse.
 - **It goes round, and it ends.** In the learning rounds the 48 pulses repeat for as long as she takes, so the last pulse must lead back to the first. On the stage it is played once and stops at 24, with her standing, both arms high.
@@ -45,7 +46,7 @@ What the chapter says with it: Mooring is a dance for two, and this is one half 
 
 ### What may change
 
-- **The four chords.** Until now Am9, Fmaj7, D6/9 and G6/9 lie under everything, twelve pulses each in Mooring, and all seven sections end to end make one tune of 625 pulses over which the solo's single note A can stand still (`score/README.md`, "The tune and the chords"). Two of your versions keep that. One may leave it, if you think Mooring needs a harmony of its own: then say what becomes of the whole tune and of the solo's A.
+- **The four chords.** Until now Am9, Fmaj7, D6/9 and G6/9 lie under everything, twelve pulses each in Mooring, and all seven sections end to end make one tune of 625 pulses over which the solo's single note A can stand still (`score/README.md`, "The tune and the chords"). Two of your versions keep that. One may leave it, if you think Mooring needs a harmony of its own: then it must be bound to the rest of the piece in another way that is heard, and you say which, and what becomes of the whole tune and of the solo's A. No version may stand apart from the rest.
 - **Noor's phrase of the tune** as it stands (E4 3, G4 3, A4 6 | G4 6, E4 6 | F sharp 4 3, D4 3, A3 3, B3 3 | B3 3, G4 6, B4 3) was cut to fit and nobody chose it by ear. Keep it, bend it or replace it.
 
 ### Give me five things
@@ -58,10 +59,11 @@ What the chapter says with it: Mooring is a dance for two, and this is one half 
    - the rhythm the knuckles knock;
    - how the 48th pulse goes back to the first, and how the last one ends on the stage;
    - what the music does at 7 and 8 (the lean, and the hand going), and at the two falls;
+   - how it is bound to Laying Out and to Herring, and what it hands on to Piet's half and the sections after it, note by note where you can;
    - how the remade version differs. In the chapter Noor dances it on a rope tied to a bollard, and from count 9 to count 18 the dance goes at two thirds of its speed (23 s in all). Either write a cue that takes those ten counts slower, or say that the dance should keep the music's time and why.
    - what goes first as memory fails (the learning cue comes apart as `setMemory` rises: which notes may be lost, and which never).
 
-3. **A sketch of each version as sound**, all laid out the same way so that they can be compared by ear: the knuckles alone; then the whole half at full speed twice through without a break, so the join is heard; then once more with its ending; then the first two threes at the learning speed. Use the band's own notes (`make-band.py`), the room and the levels of your Laying Out sketch. About a minute each. Keep the programs that render them.
+3. **A sketch of each version as sound**, all laid out the same way so that they can be compared by ear: the knuckles alone; then the whole half at full speed twice through without a break, so the join is heard; then once more with its ending; then the first two threes at the learning speed. Use the band's own notes (`make-band.py`), the room and the levels of your Laying Out sketch. About a minute each. And for each version a second file, the piece so far: Laying Out's phrase of the tune, Herring's, and then your Mooring, end to end without a break as they come in the whole tune (44, 52 and 48 pulses, all at 150 a minute), so that the developer can hear whether it is one piece. Keep the programs that render them.
 
 4. **The two sounds that are not music.** A ship's horn, near, heard once on the quay ("A ship sounds its horn, and Noor is already on the ladder"). And Berit humming on the way home, four seconds, no words, under her breath: it is the solo's count, one, one two, one two three, and it must not be the tune. Say what each should be (pitch, length, how it is made, whether the horn's note has anything to do with the music), and put both in the sketches' folder as short files.
 
