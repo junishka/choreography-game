@@ -7,7 +7,7 @@ import { clamp, lerp, smooth } from './draw.js';
 
 export const FROM = 1165, TO = 1589, COUNTS = 13, COUNT = (TO + 1 - FROM) / COUNTS, FPS = 30;
 export const OWN = COUNT / FPS; /* seconds to a count at the dance's own speed: 1.09 */
-export const RATE = 1; /* how fast the score plays Herring's cues. It has only its home speed so far. When it can play them at 1.101, make this 1.101 and everything danced to music is at the dance's own speed */
+export const RATE = 1.101; /* how fast the score plays Herring's cues, so three pulses are 1.090 s (the dance's own speed) */
 export const SUNG = 1.2 / RATE; /* seconds to a count with music: three of its pulses */
 export const frameAt = c => clamp(FROM + (c - 1) * COUNT, FROM, TO), countAt = f => 1 + (f - FROM) / COUNT;
 

@@ -1,7 +1,7 @@
 # Score: where it stands
 
 ## What plays now
-- The engine is `score/score.js`. The game picks its arrangement in one line, `LED_BY` in `play/src/sound.js` (line 5). It is now `'band'`.
+- The engine is `score/score.js`. The game picks its arrangement in one line, `LED_BY` in `play/src/sound.js` (line 6). It is now `'band'`, and `play/src/sound.js` loads both `samples/chapter1.js` and `samples/company.js` so chapter two's Herring cues play on the same band (`band-organ`, `band-clarinet`, `band-bassclar`) as chapter one.
   - `'band'`: the outside musician's second sketch in its own sounds. The developer leans this way ("v2's own sound than piano... I guess?"). Not yet confirmed.
   - `'piano'`: the same notes with the recorded piano on the tune. This was the developer's earlier choice.
   - `'old-piano'`, `'old-organ'`: what the game played before. Nobody chose them.
@@ -13,8 +13,17 @@
 - **Placing to dance.** The dance's cue waits for the end of the eleven that is playing. The dancers stand ready meanwhile, up to 8.8 s, and then go with the music (within 0.02 of a count).
 - **Levels.** Pattens are 6 dB lower, knocks about 4, steps on wet stone about 7. The tape is up 1.4 dB, the tram and the short count 2.2: -23.2, -23.8 and -24.3 LUFS against about -21 for the dance.
 - **The room** has the right strength whichever context decodes it. In browsers that take the encoder's silence off, the first 4 ms of the marimba are no longer cut. The 21 microseconds at the room's end were left alone.
-- **Not mended:** Ambrose's steps beside her, and the steps and pattens in the final dance, are set off by the picture, so they are still heard one output delay late.
-- **To measure again on the Mac** with `AUDIO=1 node play/check/walk-test.mjs`: steps against the beat in both counts (the delay there is real), the tape running on through the press, no more than five counts of A minor nine on end going into the dance, the patten against the tape. The script holds space in the shop for 2.6 s, often less than the wait for the eleven; it has to hold until `B.now() - B.start` passes the count it wants.
+- **Chapter two (Herring) speed, telephone, balance, and chapter one ear fixes (30 December).**
+  - Cues now accept a `rate` multiplier (`pd = 0.4 / rate`, default `1`). Chapter one's cues stay at `rate: 1` (0.4 s/pulse, 0.8 s/count) with zero timing change. Chapter two's Herring cues (`shoal`, `herring-certain`, `herring-remade`, `learn-herring`, `count-lost`) run at `rate: 1.101` (0.3633 s/pulse, 1.090 s per 3-pulse count), matching `RATE = 1.101` in `play/src/clip.js` and Herring's captured 32.7-frame count.
+  - `playBand` now releases held takes cleanly when `n.dur < take.dur - 0.03` (at `n.dur - 0.035`, `tau = 0.045`) so faster cues do not change pitch, cut tails abruptly, pile up, or bleed into Herring's empty thirteenth pulse; 100% of chapter one's band notes still play whole.
+  - `placeSeven` respects `o.square` (12-pulse bars for `shoal`), `shoal` and `herring-certain`/`herring-remade` open with `intro: 0` so the tune starts on count 1, and `BAND_LOUD.shoal = 0.66` balances `shoal` beside Herring and Laying Out.
+  - `herring-certain` (`full: true`) now adds native `band-marimba` pulse accompaniment and `band-viola` inner harmony across pulses 0–11 while keeping the 13th pulse (pulse 12) completely empty (`0` notes, `-31` to `-38 dB` reverb breath), matching the body and band richness of `herring-remade` and `laying-out-certain`.
+  - `short-count` keeps Chapter 1's exact 0.4 s pulse clock and MIDI 69 (`A4`) notes (`0.0000 ms` timing difference) but swaps out the harsh struck Renaissance reed (`solo`, `-12.2 dB` 3rd harmonic at 1320 Hz) for a soft `band-organ` tone through a `560 Hz` low-pass (`level: 0.4`, `room: 1.05`, `people: 0`, reducing 1–4 kHz harmonic energy by ~14 dB and eliminating the click attack).
+  - Fixed cue-cutoff phantom noise burst: `endLayer` now stops any unstarted pre-start `people` sound (`layer.pre`) and future scheduled notes (`n.start >= at - 0.005`), and `'switch'` pre-start clicks are restricted to tape cues (`cue.tape > 0.5`). `applyTone` also glides `setTape` back to `0` when music stops (`this.current` is null) so footsteps after the shop cassette are no longer filtered through cassette EQ.
+  - Added synthesised twin-gong studio telephone `'phone'` (`score.sound('phone')` and `{ stop: true }`) routed through its own across-the-room studio path (bypassing cassette `tape`) that damps cleanly when answered and silences completely (including room tail) when paused or hidden, plus `rain-square` cue and `'tram-door'` / `'tram-leave'` single sounds for chapter two's square and bench.
+  - Wired the optional `call-five` and `call-six` hooks into `writtenChairs` (pulses 0 and 10 of `tape-laying-out`) so recorded takes of Ruth's voice will play in `'band'` and `'piano'` once recorded and added to `samples/chapter1.js`; no synthetic voice was invented. See `design/review/sound-gemini.md` for full chapter one & two listening findings.
+- **Not mended (files outside score/clip scope):** Ambrose's steps beside her, and the steps and pattens in the final dance, are set off by the picture, so they are still heard one output delay late. `count-lost` still bypasses `toBand()` because of `freeze: 0`. Chapter two story/world lines still need to be applied in the cloud session: `play/src/chapter2.js` (`'fingertip'` → `'phone'` + `{ stop: true }`), `story/chapter2.ink` (`# music: off` after `herring-far-side`, `# music: rain-square` in square/bench, `# music: off` entering porters), and `play/src/flock.js` (`knuckle`/`rail` → `'tram-door'`/`'tram-leave'` and optional crowd footstep cap).
+- **Mac `walk-test.mjs` fixed (30 December):** moved `window.__ctxs` and `AUDIO=1` `AudioNode.prototype.connect` hooks to `Page.addScriptToEvaluateOnNewDocument` before `Page.navigate` so `AUDIO=1` on the plain address records from the opening card Space press, including the training room.
 
 ## How far each has got
 - **Band, Laying Out: working.** Its notes are made by the sketch's own program (`samples/make-band.py`), one per pitch and length, and played with the sketch's room, panning and bar-by-bar loudness. `tools/cmp.py` compares it with the sketch over the same 52.8 seconds.
@@ -33,7 +42,7 @@
 - With the band each has now been rendered and roughly balanced (`TO_BAND`, `BAND_LOUD`). Their `-certain` cues are between -20.7 and -22.8 LUFS, except Ebb at -25.8; every tune note comes through in all six.
 - The whole tune is at -21.9 LUFS. Weakest places: Ebb the first time is about 5 dB quieter than its neighbours, and the second time 10 of its 14 tune notes come through.
 - With `'piano'` several of these cues are still too loud (Piet about -15). Nobody has worked on that.
-- Chapter one does not play them.
+- Chapter one does not play them. Chapter two plays Herring's cues (`shoal`, `learn-herring`, `count-lost`, `herring-certain`, `herring-remade`) at `rate: 1.101`.
 
 ## Render and measure
 Needs node with playwright, and python with numpy and ffmpeg. `make-band.py` needs scipy too.
@@ -51,7 +60,7 @@ In `jobs.json`, `b_` is the band, `p_` the piano, `stage_` the end of chapter on
 2. Decide whether waiting up to 8.8 s in the shop is too long for a player. The other choice is to begin on the tape's next chord, at most 4.8 s away (`join` in `play/src/bout.js`).
 
 ## Do not undo
-- 150 pulses to the minute, a count of two pulses, elevens as 5+6 or 7+4, 625 pulses in all. The dance and the bouts read this clock.
+- Base clock of 150 pulses to the minute (`rate: 1`) for chapter one (a count of two pulses, elevens as 5+6 or 7+4, 625 pulses in all). Chapter one's dance and bouts depend on this clock staying unchanged; per-cue `rate` (`1.101` for Herring) only affects cues that set it.
 - The cue names and the functions of `score.js`. `play/src` depends on them.
 - The notes of Laying Out (`FIGURE`, `TUNE_SEVEN[0]`, `FIELDS_SEVEN`): they are what the developer heard and chose.
 - `'piano'` as the other arrangement, one line away.
