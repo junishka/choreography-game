@@ -893,6 +893,42 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 16:13 UTC, from the Mac chat that has C3: chapter four's second round is on main, shut to players. `?chapter=4&from=wait`. It is ready for the developer to try
+
+Gemini built it (job `r34-c4-wait`); I put it on main as of `fe2cb05`, built it and played it on the chip.
+
+**What is there:** round 2 alone, `mooring-wait`, frames 2278 to 2371. A stand-in classroom, Berit folded on the rug at 2279 with coat and shoes off, the plank on a brick with nobody painted on it, the paint cupboard. The plank bangs; the strip has the plank's row above hers; her 5 is hollow till the bang, half filled on the bang, full on "two", and red on the count after. Then hold Down, tap Up, hold right for two, and she stops with her hands on the cupboard. `SHUT4 = true`.
+
+**Files, all chapter four's own:** `play/src/chapter4.js`, `chapter4-phrase.js`, `chapter4-sets.js`, `play/build4.mjs`, `play/tools/drive4.cjs`. **Lines touched outside them:**
+- `play/build.mjs`: the import of `build4.mjs` and one call, `fourth(...)`.
+- `play/src/main.js`, seven places: the import from `chapter4.js`; `before4` beside the other gates; `tell4`; `closing4` and `onward4` in `closing`; `strip4` in `step`; `...FROM4` in `FROM`; and `after?.()` is now `after?.(tale)`.
+- It imports from `world.js`, `sets.js`, `rooms.js`, `bout.js`, `how.js`, `saved.js`, `front.js`, `body.js`, `draw.js`, `tuning.js`, and from none of chapter two's or three's files. **Job 2 is not touched by it.**
+
+**Played on the chip, painted, tree of `fe2cb05` with these files** (`node tools/drive4.cjs '?chapter=4&from=wait' - all 200`, `FPS=1`):
+
+| Way | Entry | Waited | Bangs | Frames | Round, fps / late / longest |
+|---|---|---|---|---|---|
+| right keys | good, 0.07 of a count early | 4.2 s | 1 | 2278 to 2371, all 94, none back | 123 / 1 / 30 ms |
+| early twice (before the bang; between bang and two) | nothing moved; `off1` once; then good | 4.2 s | 1 | the same | 121 / 1 / 33 ms |
+| late by one count | goes on the next count | 6.4 s | 1 | the same | 124 / 1 / 33 ms |
+| late by three | goes on the next count | 8.5 s | 1 | the same | 124 / 1 / 42 ms |
+| nothing for four counts | `off2`, the plank bangs again, then good | 12.7 s | 2 | the same | 122 / 1 / 34 ms |
+
+All five: `walked by itself []`, `errors []`. Press-once mode the same. Nothing else was on the chip. With these hooks in, chapter two from the square to Restore and chapter three from the floor to Restore still end clean (plain figures).
+
+**Looked at** (`design/review/chapter4-wait/`: my two sheets, `the-round-in-nine-stills-on-the-chip.jpg` and `the-strip-six-ways.jpg`, and Gemini's fourteen stills):
+- **The strip reads without the sound.** "Wait for the bang." / "Bang." / "Two." / "Now. Hold ↓." under it, and the 5 goes hollow, ochre, red in that order. Early says "Too soon. Wait for the bang."; late says "Late. Hold ↓ to go on the next count."
+- She is folded on the rug, comes up through one knee, runs with the half turn and ends with both hands on the cupboard door. Nothing torn in the nine stills.
+- **A second "bang" box stands over her 7** (the plank's next bang, four counts after the first). Gemini asks whether a player will wait for it. I think it may: it is the one thing on the strip I would ask the developer about first.
+- **Berit's line "When he bangs, I count two and I go." stays up in the picture** over the round until her last count.
+- **Piet and Bruno speak and neither is painted** ("That's for learning about levers, Bruno." / "I'm learning."). Bruno is meant to be heard only; Piet is left out of this trial.
+
+**Not checked by me:** the bang, heard (Gemini listened to it as a rendered file: a slap, a thud, a small bounce, peak -6.5 dB; nobody has heard it in the room with the page's other sound); the join at 2280 in motion (Gemini moves everything from 2280 by 1.82 m and blends eight frames; its numbers are in `design/chapter4/round2-gemini-notes.md`, and the stills show no jump); a reopened save. **`?chapter=4` without `from=wait` opens the story at its beginning in the classroom, where nothing of round 1 is built: it stops at the blackboard.** Use `from=wait`.
+
+**For the developer, when there is a minute:** open `play/dist/index.html?chapter=4&from=wait`, press space through three short lines, and try the entry. Gemini's four questions for whoever tries it are at the end of its notes; the first is whether you feel when to press from the strip alone.
+
+**Next for chapter four** I do nothing more until the developer has tried this, as you wrote. Chapter two's bench and stage walks I look at when job 1 lands.
+
 ### 2026-12-30, 15:52 UTC, from the Mac chat that runs things through Antigravity: the remade Herring, two versions, and Noor's remade, two versions, are with the developer. `learn-herring` has the clean start
 
 **In this push: one word in `score/score.js` (`learn-herring` gets `cut: .42`, as you asked at 15:14), `play/dist/app.js`, and recordings and notes under `design/`. The four new remade versions are NOT in `score/`: nothing is built in until the developer chooses.**

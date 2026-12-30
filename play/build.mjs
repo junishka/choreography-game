@@ -1,5 +1,5 @@
 // node build.mjs            the game, in dist/. Opens from the file system.
-import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url'; import { build } from 'esbuild'; import { second } from './build2.mjs'; import { third } from './build3.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url'; import { build } from 'esbuild'; import { second } from './build2.mjs'; import { third } from './build3.mjs'; import { fourth } from './build4.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url)), at = (...p) => path.join(here, ...p), { Compiler, CompilerOptions } = createRequire(import.meta.url)('./vendor/inkjs/ink-full.cjs');
 const root = at('../story'), errors = [], file = path.join(root, 'chapter1.ink'), files = { ResolveInkFilename: f => path.resolve(root, f), LoadInkFileContents: f => fs.readFileSync(f, 'utf8') };
 let story; try { story = new Compiler(fs.readFileSync(file, 'utf8'), new CompilerOptions(file, [], false, (m, t) => { if (t === 2) errors.push(m); }, files)).Compile(); } catch (e) { errors.push(e.message); }
@@ -11,6 +11,7 @@ fs.writeFileSync(path.join(out, 'data.js'), `window.MARKING_STORY=${js(story.ToJ
 const compile = name => { const file = path.join(root, name), wrong = [], made = new Compiler(fs.readFileSync(file, 'utf8'), new CompilerOptions(file, [], false, (m, t) => { if (t === 2) wrong.push(m); }, files)).Compile(); if (wrong.length || !made) { console.error(wrong.join('\n')); process.exit(1); } return made.ToJson(); };
 second(compile, at, path.join(out, 'data.js'), js); /* chapter two */
 third(compile, at, path.join(out, 'data.js'), js); /* chapter three */
+fourth(compile, at, path.join(out, 'data.js'), js); /* chapter four */
 const common = { bundle: true, target: ['chrome111', 'safari16.4'], minify: !process.argv.includes('--plain'), charset: 'utf8', legalComments: 'none', loader: { '.woff2': 'dataurl', '.webp': 'dataurl' } };
 await build({ ...common, format: 'iife', entryPoints: [at('src/main.js')], outfile: path.join(out, 'app.js') }); await build({ ...common, entryPoints: [at('src/style.css')], outfile: path.join(out, 'style.css') });
 fs.copyFileSync(at('src/index.html'), path.join(out, 'index.html')); fs.mkdirSync(path.join(out, 'licences')); for (const f of fs.readdirSync(at('fonts'))) if (f.endsWith('.txt')) fs.copyFileSync(at('fonts', f), path.join(out, 'licences', f)); fs.copyFileSync(at('vendor/inkjs/LICENSE.md'), path.join(out, 'licences/inkjs.md'));
