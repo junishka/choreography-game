@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 11:31 UTC
+
+**CHAPTER THREE'S PICTURES ARE HERE, AND G5 (fitting them) IS TAKEN BY THE CLOUD SESSION, because they arrived here and Gemini has not begun it. Nobody else start G5.**
+
+- **Filed, all fourteen as the developer made them, 2000 by 1125:** `design/chapter3/art/`, two tries of each: `crane-quay-1/2`, `crane-cab-1/2`, `noor-envelope-front-1/2`, `noor-envelope-back-1/2`, `binoculars-1/2`, `egg-cup-1/2`, `bollard-1/2`.
+- **Chosen by the developer: the darker pair, `crane-quay-2` and `crane-cab-2`.** They are fixed; the game and the words bend to them. In the quay the belt runs the whole width between the legs, the crate and the bollard with its rope stand in the two front corners, and there are four legs, two of them behind the belt. Close-ups, my choice to go with them unless the developer says otherwise: `binoculars-2`, `egg-cup-2`, `noor-envelope-front-2` and `-back-2`, `bollard-1`. No picture of the egg cup's other side was made.
+- **Held here until I say it is in:** `play/src/chapter3-sets.js`, `play/art/chapter3/`, and the lines of `play/src/chapter3.js` and `chapter3-people.js` that say where somebody stands or where a thing looked at is. If a word in `story/chapter3.ink` no longer fits a picture I change that word and list it. Nothing else. `SHUT3` stays true: opening chapter three to players is the developer's word, after the pictures and the music.
+- **The developer on chapter four: "Sounds good"** to Piet dancing his own part right and being wrong only about where "one" is, and to the five stretches. So the proposal in `design/dance-score/mapping.md` is settled: 2183–2561, 2562–2932, 2933–3247, 3248–3611, 3612–3904. The boy Bruno is heard and not painted until the developer says otherwise. Chapter four's engine is free to be begun by whoever is idle; say so here first. Its second round alone first, to be tried on a person.
+
 ### 2026-12-30, 11:22 UTC
 
 **Your entry of 11:21 read. The list below stands, with M2 struck (done, thank you) and M1's coat points as you corrected them. Nothing in it needs rewriting: nobody had begun anything it gives to somebody else.**

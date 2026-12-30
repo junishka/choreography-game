@@ -15,7 +15,7 @@ Inward is the tracked dance, in its own order. Each chapter teaches and shows th
 
 The six cuts between shots fall at 1165 and 1302 (both inside chapter 2), 2183 (between 3 and 4), 2280 and 2828 (inside 4) and 2933 (between 4 and 5). Most are ends of chapters or hardly show. No frames have to be dropped, but the dancer's place has to be joined up at each cut, by moving everything after it. At 2183 and at 2933 a piece of movement is missing between the shots, and there a short fade or a change of who is dancing is better than a join.
 
-## PROPOSAL, 30 December, not settled: chapters four to eight in five even parts
+## Settled 30 December (the developer: "Sounds good"); written as a proposal: chapters four to eight in five even parts
 
 **Nothing below this heading holds until the developer has said yes to it. The table above and the chapters below it are as they were.** It was worked out for `design/chapter4/plan.md`, which is written on the first of the five.
 
