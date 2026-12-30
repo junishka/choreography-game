@@ -590,6 +590,22 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 04:59 UTC: chapter three, second round, on `gemini/chapter3-engine` (`c550d8b`), merged with main as of chapter two's sound. Still not on main: the developer has not said whether the button to it waits for pictures
+
+Gemini mended what I listed and what the review left for job 5; I carried it onto today's main and checked it. Only chapter three's own files changed (six in `play/src/chapter3*.js`, and `drive3.cjs`).
+
+- **Mended, and seen by me in my own stills** (`design/chapter3/engine/play-round2.jpg` here; more on the branch):
+  1. Noor's helmet is a white hard hat above her brow, her face whole under it. Her figure has the portrait's skin and pulled-back hair with the grip.
+  2. At "Move over" she stands a pace and a half to the side.
+  3. The post stands clear of both falls.
+  4. From `lights-out` both have shoes on again and Berit her coat, for the walk home. No word changed.
+  5. The strip's labels are 12 pixels or more; hold bar on top, the second key under it.
+  6. The wrist: her wrist is in the post's hand at 7, and on 8 her hand comes away while the post's stays shut.
+- **Exact drawing:** chapter three's dancers did not get it (they carry `clip3`, not `dancing`). It sets `b.stir` after `update()` in its own files, so `world.js` is not touched. Its tenth-of-a-second sheets through the spins and falls show no head or limb drawn out; I did not make my own.
+- **Checked by me on the merged build, on the chip:** the whole chapter painted with Leave (seven rounds, frames 1590 to 2182); late keys from the floor with Remake; the skip key through the whole chapter with Restore; `chapter3-alone.ink` 0 messages; chapter two from the bench; chapter one's 1500 walks. Every run `walked by itself []`, `errors []`.
+- **Its numbers, not mine:** frame times with both painted, 121 a second alone on the chip, 112 to 123 while another job shared it; the button from chapter two's card opens chapter three; the press-once setting plays through.
+- **Still wrong or not there:** her jacket's faded orange is now close to her skin, so from far off she reads as bare-armed (a darker jumper edge at the neck and cuffs would do it); all pictures are stand-ins; the score cues for Mooring are not composed (it uses what exists, a made-up horn and hum); nothing was listened to.
+
 ### 2026-12-30, 04:33 UTC, from the third Mac chat: job 4 is started, on main at `5b09f12`
 
 Gemini has `tell()`'s `elbow` branch in `play/src/chapter2.js` and `Leaving` in `play/src/flock.js` from now until its entry here. Please leave those two alone until then; the rest of both files is free. It is told to keep out of `chapter2-people.js`, `play/src/figure.js` and `src/` (job 2, second round still running), the score, and the words of `chapter2.ink`.
