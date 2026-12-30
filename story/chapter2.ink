@@ -248,7 +248,8 @@ Casimir: From the top, then. All of it. # learn: herring kind=phrase writes=sure
 
 + [Go on. # learned]
 
-- The seven of them used to start together, and there was always somebody still on the way. # aim: none
+// NEW: act to-bench: Casimir sets off for the bench by himself, and sits down there. It is on two lines: the second time he is on his way already
+- The seven of them used to start together, and there was always somebody still on the way. # act: to-bench # aim: none
 
 You weren't in Herring. You stood at the side, waiting for your solo. On thirteen they all looked back, away from you, and you saw seven backs. # music: rain-square
 
@@ -258,7 +259,11 @@ You weren't in Herring. You stood at the side, waiting for your solo. On thirtee
 === bench ===
 ~ c02_stage = "bench"
 
-The last tram has gone without you both. Casimir sits down, out of breath, and lets you see it. # act: sit # pace: still # aim: Ask Casimir about opening night.
+The last tram has gone without you both. Casimir walks to the bench and sits down. # act: to-bench # aim: Go and sit down next to Casimir.
+
+* [Sit down next to him. # at: bench]
+
+- He's out of breath, and he lets you see it. # pace: still # aim: Ask Casimir about opening night.
 
 * [What do you remember about opening night? # say]
 
@@ -458,7 +463,7 @@ Casimir: You could at least pretend to think about it. # try: herring
     Casimir: In small letters?
     Berit: The same size as your name.
     Casimir: I've never been in the middle. What do you look at?
-    Berit: Whoever's in front of you.
+    Berit: Whoever's in front of you. # act: places # aim: Go to the side of the stage, and watch.
 * [Leave it empty. A light comes on for each dancer, and nobody dances. # decision # voice: BREATH # at: work-light # do: stand]
     ~ herring = "leave"
     ~ heed_breath++
@@ -466,7 +471,7 @@ Casimir: You could at least pretend to think about it. # try: herring
     Casimir: Then Shoal's the only Herring there is. Nobody will ever know.
     Berit: No.
     Casimir: You're letting me off.
-    Berit: I'm letting you know that I know.
+    Berit: I'm letting you know that I know. # act: places # aim: Go to the side of the stage, and watch.
 * [Remake it. Casimir makes it again, slower, for the people who are here. # decision # voice: HANDS # at: casimir # do: hold]
     ~ herring = "remake"
     ~ heed_hands++
@@ -474,7 +479,11 @@ Casimir: You could at least pretend to think about it. # try: herring
     Casimir: Slower?
     Berit: How's your breath?
     Casimir: Slower. It'll have my name on it again, you know.
-    Berit: I know. That's what's wrong with it.
+    Berit: I know. That's what's wrong with it. # act: places # aim: Go to the side of the stage, and watch.
+
+// NEW: act places: the porters and Casimir walk to where the showing begins, while she walks to the side
+-
+* [Stand at the side and watch. # at: stage-side]
 
 -
 {
