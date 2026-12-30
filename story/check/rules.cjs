@@ -57,3 +57,4 @@ console.log('dashes:',(src.match(/[\u2013\u2014]/g)||[]).length);
 if(process.argv[2])fs.writeFileSync(process.argv[2],walk(cs=>Math.floor(rnd()*cs.length)).out.join('\n'));
 {const S=new Story(json);let fn='',n=0,bad=[];for(const l of src.split('\n')){let m=l.match(/^=== function (\w+)/);if(m){fn=m[1];continue}m=l.match(/^- what == "([^"]+)" && how == "([^"]+)"/);if(fn&&m){n++;const r=S.EvaluateFunction(fn,[m[1],m[2]],true).output.trim().split('\n').map(x=>x.trim());for(const t of r){if(!t)bad.push('empty '+fn+' '+m[1]+' '+m[2]);const v=t.match(/^(KNEE|SPINE|BREATH|HANDS|EAR): (.*)/);if(v&&v[2].split(/\s+/).length>8)bad.push('over eight words: '+t)}}}
 console.log('barks called:',n,'| bark problems:',bad)}
+if(!process.env.INK){const later=require('./later.cjs');for(const n of Object.keys(later.CHAPTERS))later(n)}
