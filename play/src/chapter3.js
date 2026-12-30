@@ -171,7 +171,7 @@ export function tell3(l, { tale }) {
   if (act === 'flat-hand') w.flatHand = { t: 0 };
   if (act === 'ship-horn') {
     S.shipNear = 1; S.shipAt = w.t;
-    synthHorn(w.sound);
+    w.sound.make('ship-horn');
     if (N) {
       const L = w.set.at.ladder;
       w.goes3('Noor', { x: L.x, z: L.z, face: -1.5, v: 1.55, then: () => { N.gone = 1; } });
@@ -213,7 +213,7 @@ export function tell3(l, { tale }) {
       w.b.face = N && N.b.x < w.b.x ? Math.PI : 0;
     }, .45);
   }
-  if (act === 'hum') { w.humming = { t: 0 }; synthHum(w.sound); }
+  if (act === 'hum') { w.humming = { t: 0 }; w.sound.make('hum'); }
 }
 
 export { strip3 };

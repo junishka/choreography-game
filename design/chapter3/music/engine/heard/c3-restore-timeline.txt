@@ -1,0 +1,82 @@
+   0.60 s  gate   crane-quay
+   2.37 s  cue    off
+   3.08 s  tag    {"chapter": "Mooring,", "scene": "crane-quay", "way": "The Tuesday after, to the end of the east quay.", "music": "off", "until": "Walk in under the crane.", "aim": "Get Noor to show you her half of the dance."}
+   3.84 s  tag    {"act": "flat-hand"}
+   6.32 s  bout   mooring-rope
+  24.51 s  choice I know a man the size of a door.
+  26.63 s  choice Watch Noor's half.
+  28.97 s  dance  mooring-short
+  39.47 s  cue    learn-mooring-noor {"from": 0, "now": true, "rate": 0.75}
+  39.70 s  bout   mooring-out
+  51.17 s  cue    learn-mooring-noor {"from": 0, "now": true, "rate": 0.75}
+  51.38 s  bout   mooring-lean
+  59.40 s  cue    off
+  59.71 s  make   ship-horn
+  60.16 s  tag    {"act": "ship-horn"}
+  63.60 s  choice Climb up after her.
+  69.68 s  tag    {"scene": "crane-cab", "way": "Up the ladder, forty metres.", "aim": "Look at two things in the cab while Noor works."}
+  70.61 s  choice Look at the egg cup.
+  74.08 s  choice Look at the envelope under the lamp.
+  76.89 s  tag    {"act": "box-swings", "aim": "Ask Noor about opening night."}
+  78.02 s  choice Was I frightened that night?
+  83.30 s  cue    table-tap
+  83.51 s  tag    {"act": "knuckles", "music": "table-tap", "aim": "See what your hand does with Noor's threes."}
+  87.54 s  choice Let two fingers dance it on the window sill.
+  90.77 s  tag    {"act": "fingers-fall"}
+  93.78 s  cue    off
+  95.25 s  choice Climb down with her.
+  99.80 s  tag    {"scene": "crane-quay", "way": "Down again. It's ten, and the ship has gone.", "aim": "Show Noor the part she has forgotten."}
+ 101.15 s  tag    {"act": "palms", "beat": true}
+ 101.87 s  cue    learn-mooring-noor {"from": 0, "now": true, "rate": 0.75}
+ 102.09 s  bout   mooring-down
+ 108.75 s  make   knuckle
+ 108.97 s  make   knuckle
+ 111.37 s  make   knuckle
+ 111.55 s  make   knuckle
+ 114.17 s  tag    {"act": "helmet-off"}
+ 114.67 s  cue    learn-mooring-noor {"from": 0, "now": true, "rate": 0.75}
+ 114.89 s  bout   mooring-again
+ 118.65 s  make   knuckle
+ 118.95 s  make   knuckle
+ 119.49 s  make   knuckle
+ 119.80 s  make   knuckle
+ 121.26 s  make   knuckle
+ 121.34 s  make   knuckle
+ 122.11 s  make   knuckle
+ 122.19 s  make   knuckle
+ 124.34 s  cue    learn-mooring-noor {"from": 0, "now": true, "rate": 1}
+ 124.56 s  bout   mooring-noor
+ 136.40 s  make   knuckle
+ 136.56 s  make   knuckle
+ 138.37 s  make   knuckle
+ 138.49 s  make   knuckle
+ 141.02 s  make   knuckle
+ 141.25 s  make   knuckle
+ 142.98 s  make   knuckle
+ 143.04 s  make   knuckle
+ 144.87 s  cue    learn-mooring-noor {"from": 0, "now": true}
+ 145.08 s  bout   mooring-post
+ 151.35 s  make   knuckle
+ 152.12 s  make   fingertip
+ 156.80 s  cue    off
+ 157.27 s  choice Hold her wrist again, and don't let go at all.
+ 159.49 s  dance  mooring-wrist-again
+ 163.21 s  choice Give it to me, and I'll take it to him.
+ 164.50 s  tag    {"act": "letter-over"}
+ 166.69 s  choice Restore it. Noor dances it as it was, and Piet holds her wrist.
+ 172.83 s  cue    mooring-noor-certain
+ 173.31 s  dance  mooring-noor-restored
+ 185.18 s  make   knuckle
+ 185.34 s  make   knuckle
+ 187.14 s  make   knuckle
+ 187.28 s  make   knuckle
+ 189.80 s  make   knuckle
+ 190.03 s  make   knuckle
+ 191.75 s  make   knuckle
+ 191.82 s  make   knuckle
+ 194.83 s  cue    off
+ 195.52 s  tag    {"act": "lights-out", "aim": "Find out who could see you that night."}
+ 196.87 s  choice You had your back to me, that night. Who was looking my way?
+ 198.58 s  choice Walk home.
+ 203.23 s  make   hum
+ 203.34 s  tag    {"act": "hum", "beat": true}
