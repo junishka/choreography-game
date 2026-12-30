@@ -47,7 +47,7 @@ Casimir: Ambrose is modest. I had mine out when I was small.
 
 Berit: Sitting on the floor. He rolled away after that.
 
-Casimir: Ambrose rolled. The rest of us got up. Sit down next to me, and face the glass.
+Casimir: Ambrose rolled. The rest of us got up. Sit down next to me.
 
 // learn kind=rise: frames 981 to 1164, five counts. He dances it beside her, and both of them stay in the lunge it ends in
 Casimir: Down for two. Then up, and down, and up. # learn: herring-rise kind=rise with=casimir at=mirror # aim: Get up off the floor with Casimir. Down for two, up, down, up.
@@ -386,7 +386,7 @@ Oskar is the size of a door, and he's afraid of being in the way. # learn: herri
 * [Stand on the mark that's left, in the middle of them. # at: bare-stage]
 
 // NEW: the phrase, in the middle of the porters. She counts three and they do it with her, not well. It goes wrong by itself after count six, and they go on without her
-- Berit: One, two, three. Now with me. # learn: herring-middle kind=phrase with=wen at=bare-stage # aim: Hold the count for the porters. Dance Herring in the middle of them.
+- Berit: Five, six, seven, eight. # learn: herring-middle kind=phrase with=wen at=bare-stage # aim: Hold the count for the porters. Dance Herring in the middle of them.
 
 + [Go on. # learned]
 
