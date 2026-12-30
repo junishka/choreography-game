@@ -1,0 +1,605 @@
+// MARKING
+// Chapter 4: Mooring, his half
+//
+// It follows chapter3.ink and is written to be included after it, in marking.ink. The state it reads and writes is in
+// state.ink, which only chapter1.ink includes. To run this chapter by itself compile chapter4-alone.ink.
+// Variables starting with c04_ matter only inside this chapter.
+//
+// The dance is frames 2183 to 2561 of motion/motion.json: sixteen counts of 23.7 frames, which is four fours.
+// He starts two counts after Noor's foot, so on her count he lands on thirteen and on his own he lands on eleven.
+// The counts, the moves, what each learning place asks for and what each dance id shows are in design/chapter4/plan.md.
+//
+// "NEW:" in a comment names something the line under it needs that no earlier chapter has.
+// The bark_ functions at the end hold what is said in passing. Nothing in them may be needed.
+
+VAR c04_objects = 0
+// Whether Berit offered Oskar for the tug-of-war. The game copies c03_oskar into it before this chapter starts.
+VAR c04_oskar = false
+// Where the chapter has got to, for the doors: "drawing", "learn", "things", "talk", "meet", "floor", "decide", "end"
+VAR c04_stage = "drawing"
+
+-> piet_classroom ->
+
+// ------------------------------------------------------------------
+=== piet_classroom ===
+
+// NEW: scene piet-classroom
+Piet Sorley danced the other half of Mooring, and he was looking straight at you that night. He teaches ten-year-olds now, on the far side of the river. # chapter: Mooring, his half # scene: piet-classroom # way: Wednesday, four o'clock. School is over. # music: off # until: Go in to the classroom. # aim: Find out what Piet saw that night.
+
+Piet: You're early. No, the clock's fast. You're exactly on time, I think.
+
+Berit: Hello, Piet.
+
+// NEW: act late-hand
+He holds out his hand, just after you've put yours down. # act: late-hand
+
+Piet: It was my fault, that night. I can show you where. I've drawn it.
+
+Berit: Can I take my coat off first?
+
+Piet: Of course. That's Bruno. His mother comes at four, by which she means half past.
+
+Bruno: Are you the one who didn't come on?
+
+Piet: Bruno!
+
+Berit: Yes, that's me.
+
+Bruno: Did you get told off?
+
+Berit: No. Nobody said anything. It was worse.
+
+* [Look at what Piet has drawn on the blackboard. # at: blackboard]
+
+- It's two pairs of feet and an arrow. One pair is marked nine, and the other pair is marked eleven. # object: late-drawing
+
+Piet: That's me, coming down from my big jump. We count in fours. The strong ones are one, five, nine.
+
+Piet: I ought to land on nine. I land on eleven. Two late, and so was everything after it.
+
+Berit: I watched that jump every day for months. I'd have noticed.
+
+Piet: You were too polite to say.
+
+Berit: What do you do before the jump?
+
+// NEW: counts 1 to 4, side by side
+Piet: I sit on the floor with my arms round my head. Do it with me. It's only four counts. # learn: mooring-sit kind=phrase with=piet at=reading-rug # aim: Learn the first four with Piet. Sit, bow, one arm, and fold.
+
++ [Go on. # learned]
+~ c04_stage = "learn"
+
+- KNEE: Getting down is easy. Ask him about getting up.
+
+Berit: What are you doing down here?
+
+Piet: Being ashamed, I've always thought.
+
+Berit: So how do you know when to get up?
+
+Piet: Noor puts her foot down. Bang. I count two, and I go.
+
+Berit: You can't see her.
+
+Piet: No. I have to listen for her.
+
+BREATH: it's dark in here, and warm, and you can hear everybody
+
+Bruno: I can do the bang.
+
+// NEW: act plank-up
+Bruno is standing on a plank with a brick under the middle. # act: plank-up
+
+Piet: That's for learning about levers, Bruno.
+
+Bruno: I'm learning.
+
+// NEW: counts 5 to 8, and the first time she comes in off somebody else's count
+Berit: When he bangs, I count two and I go. # learn: mooring-wait kind=phrase with=bruno at=reading-rug # aim: Stay folded till Bruno's plank bangs. Count two, and then hands, up, and run.
+
++ [Go on. # learned]
+~ c04_stage = "things"
+
+- Berit: You've run out of classroom.
+
+Piet: I usually stop at that cupboard. You see, though? She was two late.
+
+Bruno: She wasn't late. She was waiting for me.
+
+Piet: That's a plank, Bruno. # beat
+
+Piet: Sit down and finish your pattern. Every third square red, and every fourth square blue. Start them both on one.
+
+Bruno: They meet again on thirteen.
+
+Piet: Don't tell me. Colour it in, and show me. # aim: Look at two things in the classroom while Bruno colours in.
+
+-> things
+
+= things
+{ c04_objects >= 2: -> account }
+
+* [Look at the egg cup. # at: chalk-egg-cup]
+    -> eggcup
+* [Look at the clock. # at: fast-clock]
+    -> clock
+* [Look at Piet's chair. # at: big-chair]
+    -> chair
+
+= eggcup
+One good china egg cup, with chalk in it. # object: chalk-egg-cup
+
+{ saw_eggcup:
+    HANDS: Here's the other one.
+- else:
+    HANDS: They sell those in twos.
+}
+
+Piet: I got the one with the chip. No, she did. I've been cross about nothing. # aim: Look at one more thing.
+~ c04_objects++
+-> things
+
+= clock
+It's ten minutes fast. # object: fast-clock
+
+Piet: That's so that I'm never late.
+
+Berit: And are you?
+
+Piet: I'm always early. I sit in the car and worry. # aim: Look at one more thing.
+~ c04_objects++
+-> things
+
+= chair
+It's the only big chair, and it faces the window and not the class. A long way off, across the river, there's a crane with a light in it. # object: big-chair
+
+Berit: Whose light is that?
+
+Piet: It goes off at eleven. # aim: Look at one more thing.
+~ c04_objects++
+-> things
+
+= account
+~ c04_stage = "talk"
+
+// NEW: act bruno-off. A car's horn, and he goes out by the door with his coat on one arm
+A car sounds its horn outside. Bruno puts his pattern on Piet's desk and goes. # act: bruno-off # aim: Ask Piet what he saw that night.
+
+* [Noor says that you were looking at me. # say]
+
+- Piet: I was counting for you. The band had five notes, and they played them round and round till you came on. I thought you'd want to know how many times.
+
+Berit: How many?
+
+Piet: Sixty-one. And then I lost it.
+
+Berit: How do you lose sixty-one?
+
+Piet: I looked at you. Your lips were moving. You were counting too, and I got yours mixed up with mine.
+
+Berit: What was I counting?
+
+Piet: Not fives. It was one, and then one, two. I thought, she's starting again. She keeps on starting again. # beat
+
+EAR: He's right. Not fives.
+
+Piet: I should have told you. But I'd been late, so I didn't like to say anything.
+
+{ envelope == "taken":
+    -> give_letter
+- else:
+    -> no_letter
+}
+
+= give_letter
+* [Give Piet the letter from Noor. # at: piet]
+
+// NEW: act letter-given
+- He looks at the stamp first, and then at the writing. He sits down on a very small chair. # act: letter-given
+
+Piet: Is it long?
+
+Berit: Four pages. She says it's wrong.
+
+Piet: I'll get my red pencil.
+-> bigger_floor
+
+= no_letter
+Berit: Noor's got something to tell you. It's three words.
+
+Piet: I can think of several.
+
+Berit: She says you'll want a drawing.
+-> bigger_floor
+
+= bigger_floor
+Berit: I need the rest of your half, and a floor that you can jump on. # aim: Find a bigger floor.
+
+Piet: There's the school hall. It's free on Saturday, after the tug-of-war.
+
+Berit: You know that Noor's coming to that?
+
+Piet: Oh, yes. I'm on the other end. # beat
+
+* [Leave him to his marking. # at: classroom-door]
+
+- -> hall
+
+// ------------------------------------------------------------------
+=== hall ===
+~ c04_stage = "meet"
+
+// NEW: scene school-hall
+The east bank won. Piet was the last man on the west bank's rope, and he didn't let go, so he crossed the school yard on his knees. # scene: school-hall # way: Saturday, in the school hall, out of the rain. # aim: Get Piet and Noor to talk to each other.
+
+Pell: One minute and fifty seconds. I'm only here for the stopwatch.
+
+{ c04_oskar:
+    Noor: Your door's very good. He pulled eleven people over, and then he helped them up.
+- else:
+    Noor: You leaned, Berit. That's all I ask of anybody.
+}
+
+Noor is at one end of the hall, and Piet's at the other. They haven't been in one room for nineteen years, and they're both talking to you.
+
+{ envelope == "taken":
+    // NEW: act letter-back
+    Piet: Would you tell her I've marked her letter? # act: letter-back
+    Noor: Marked it?
+    Piet: Seven out of ten. It was very clear, and it was twelve years late.
+    Noor: It's wrong, though. It says that he let go of me. I let go.
+    Piet: I know. That's where she lost the three.
+- else:
+    // NEW: act note-over
+    Noor crosses the whole hall and gives Piet a piece of paper. She's drawn two people and a wrist. # act: note-over
+    Piet: "It was me."
+    Noor: I let go. It wasn't you. I did a drawing.
+    Piet: It's a good drawing. I knew that it was you, though. I was on the other end.
+}
+
+Noor: You knew? I've told everybody that it was you.
+
+Piet: I know. The man from the other crane has a boy in my class.
+
+Noor: Frank. # beat
+
+Noor: So why didn't you say?
+
+Piet: You seemed so sure. And I was late with everything else.
+
+Bruno: Shoes off in the hall!
+
+* [Ask Piet to show you the jump. # at: hall-floor]
+~ c04_stage = "floor"
+
+// NEW: dance mooring-sorry, frames 2325 to 2443
+- Piet: From the run, then. I'll say sorry now, in case there isn't time. # dance: mooring-sorry memory=0.1 at=hall-floor # aim: Watch Piet's jump.
+
+He comes down on one leg, without a sound, and says sorry. # beat
+
+Piet: Eleven. You see?
+
+Berit: There's nothing wrong with it. Teach me.
+
+Noor: I'll put my foot down on the strong ones. It was always my foot.
+
+// NEW: a run-up on 7 and 8, then counts 9 to 12
+Piet: Run, and run, get low, and go up. When you hear her foot, be on the floor. # learn: mooring-leap kind=phrase with=piet at=hall-floor # aim: Run and jump with Piet. Land when Noor puts her foot down.
+
++ [Go on. # learned]
+
+- KNEE: I'd like to have been told about that.
+
+Berit: And after you land?
+
+Piet: Nothing. I say sorry, and that's the end of it.
+
+Noor: It isn't the end. You came back.
+
+Piet: Did I?
+
+Noor: You turned round and came back. You stood on one leg, and I had you by the wrist.
+
+// NEW: counts 13 to 16. Noor's wrist work of chapter three the other way round
+Noor: Berit, be Piet. Go over there, and wait for my foot. # learn: mooring-back kind=phrase with=noor at=hall-floor # aim: Noor's foot, count two, and go: arms, leg, spin, spin. She catches your wrist.
+
++ [Go on. # learned]
+
+- She has you by the wrist, and she isn't letting go.
+
+HANDS: This is how we'd do it.
+
+Piet: I'd forgotten that. I kept the wrong bit.
+
+Berit: Now you two.
+
+// NEW: dance mooring-help, frames 2373 to 2443, once with everybody being kind
+Piet runs too fast and lands too soon. Noor's foot comes down when he's already looking round for it. # dance: mooring-help memory=0.1 at=hall-floor # aim: Watch Piet and Noor try it.
+
+Noor: I was waiting for him.
+
+Piet: I was hurrying for her.
+
+* [Don't help each other. # say]
+
+- Berit: Noor, put your foot down when it's time, and never mind where he is. Piet, don't go till you hear it.
+
+Piet: Was that one of Odile's?
+
+Berit: No. That's one of mine.
+
+SPINE: One said that without looking round.
+
+Bruno: I'll count. I'll start when she starts.
+
+// NEW: counts 1 to 16 at the dance's own speed, off Noor's foot, with Piet beside her
+Noor: All of it, then. Bang. # learn: mooring-piet kind=phrase writes=sure_mooring_piet most=0.9 with=piet at=hall-floor # aim: Dance all of Piet's half beside him. Start two counts after Noor's foot, and land with it.
+
++ [Go on. # learned]
+
+- Bruno: You both landed on thirteen.
+
+Piet: Eleven.
+
+Bruno: Thirteen. I started when she did. You start two after.
+
+EAR: Her count, thirteen. His, eleven. Same floor.
+
+Bruno: And that's where the red and the blue meet. It's my homework. # beat
+
+Berit: You've been counting from yourself, Piet.
+
+// NEW: act piet-sits
+Piet sits down on the floor. For once he doesn't fold up. # act: piet-sits
+
+Piet: I set that pattern every year. Every year somebody tells me it's thirteen.
+
+Noor: I put my foot down, and there you were. Every time. That night, too.
+
+Piet: Then it wasn't me. # beat
+
+Piet: I don't know what I'll do with my evenings.
+
+Noor: You could stop looking at my crane.
+
+Piet: How do you know that I look at your crane?
+
+Noor: I've got binoculars. # beat
+
+-> piet_decision
+
+// ------------------------------------------------------------------
+=== piet_decision ===
+~ c04_stage = "decide"
+
+Berit: So how do we do your half, on the stage? # aim: Decide how Piet's half of Mooring will be done.
+
+Piet: Couldn't you just give me a mark for it? Out of ten?
+
+Berit: I don't give marks.
+
+Piet: I'm forty-nine. I only mention it. # try: mooring
+
+* [Restore it. Piet listens for Noor's foot, and jumps, and never says sorry. # decision # voice: SPINE # at: hall-floor # do: stand]
+    ~ mooring_piet = "restore"
+    ~ heed_spine++
+    Berit: You do it as it was. You wait, and you jump, and she catches you.
+    Piet: And if I'm late?
+    Berit: You won't be. You'll have nothing to be sorry for.
+    Piet: What do I do with my face?
+    Berit: Nothing. That's the hard part.
+* [Leave it empty. The light stays on for sixteen counts, and Piet doesn't come. # decision # voice: BREATH # at: wall-bars # do: stand]
+    ~ mooring_piet = "leave"
+    ~ heed_breath++
+    Berit: Nobody dances it. The floor's lit for sixteen counts, and you sit in row D.
+    Piet: So I needn't jump.
+    Berit: You've been sorry for twenty years. Have an evening off.
+    Piet: They'll think I'm late.
+    Berit: Yes. You and I will know that you aren't.
+* [Remake it. Piet holds one end of a long rope, and goes when it falls slack. # decision # voice: HANDS # at: tug-rope # do: hold]
+    ~ mooring_piet = "remake"
+    ~ heed_hands++
+    Berit: You hold one end of the rope. When it goes slack, you count two, and you go.
+    Piet: Then I don't have to listen for her.
+    Berit: No.
+    Piet: And at the end, when she catches my wrist?
+    Berit: You'd have to give that up.
+    Piet: I've only just got it back.
+
+-
+{
+- mooring_piet == "restore":
+    // NEW: dance mooring-piet-restored. Who or what is the post depends on mooring_noor
+    { mooring_noor:
+    - "leave": Noor isn't dancing hers, so there's no foot. Piet listens for it all the same, and counts two, and goes. # dance: mooring-piet-restored memory=0.1 at=hall-floor # music: mooring-piet-certain # aim: Watch Piet's half, as it was.
+    - "remake": Noor drops her end of the rope. It makes less noise than a foot, and Piet hears it. # dance: mooring-piet-restored memory=0.1 at=hall-floor # music: mooring-piet-certain # aim: Watch Piet's half, as it was.
+    - else: Noor puts her foot down, and you can see Piet hear it. # dance: mooring-piet-restored memory=0.1 at=hall-floor # music: mooring-together # aim: Watch Piet's half, as it was.
+    }
+    { mooring_noor == "leave":
+        He lands, and opens his mouth, and shuts it. At the end he puts his hand out for Noor, and nobody takes it. # beat
+    - else:
+        He lands, and opens his mouth, and shuts it. At the end Noor has him by the wrist. # beat
+    }
+    Noor: You didn't say sorry.
+    Piet: I was going to say hello. # music: off
+- mooring_piet == "leave":
+    // NEW: dance mooring-piet-left
+    { mooring_noor:
+    - "leave": They stand one on each side of the light, and nobody's in it. # dance: mooring-piet-left memory=1 at=hall-floor # music: off # aim: Watch the light, and nobody there.
+    - "remake": Noor drops her end of the rope, and nobody goes. # dance: mooring-piet-left memory=1 at=hall-floor # music: off # aim: Watch the light, and nobody there.
+    - else: Noor puts her foot down, and nobody goes. # dance: mooring-piet-left memory=1 at=hall-floor # music: off # aim: Watch the light, and nobody there.
+    }
+    Bruno: When does he come on?
+    Piet: He doesn't. He's having an evening off.
+    Bruno: Is that allowed?
+    Berit: Yes.
+    Piet counts all sixteen, though. You can see his lips. # beat
+- else:
+    // NEW: dance mooring-piet-remade
+    { mooring_noor:
+    - "leave": Noor isn't dancing hers, so the far end is tied to the wall bars. Piet has to let it fall by himself. # dance: mooring-piet-remade memory=0.1 at=hall-floor # music: mooring-piet-remade # aim: Watch Piet's half, on a rope.
+    - "remake": One rope goes right across the hall, from her hand to his. Noor drops her end. # dance: mooring-piet-remade memory=0.1 at=hall-floor # music: mooring-piet-remade # aim: Watch Piet's half, on a rope.
+    - else: Noor takes the far end, a long way off, and lets it drop. # dance: mooring-piet-remade memory=0.1 at=hall-floor # music: mooring-piet-remade # aim: Watch Piet's half, on a rope.
+    }
+    At the end his hand goes out behind him, and there's only air in it. # beat
+    Noor: I could have reached that.
+    Piet: I know. It's all right. I heard you not doing it. # music: off
+}
+
+-> report
+
+// ------------------------------------------------------------------
+=== report ===
+~ c04_stage = "end"
+
+// NEW: act wrong-doors
+Noor goes out by one door, and Piet goes out by another. One's a cupboard and one's the kitchen. # act: wrong-doors # aim: Ask Pell how long they all waited for you.
+
+// NEW: act right-door
+Piet: It's this one. # act: right-door
+
+They get to it together, and Bruno runs after them with the wet shoes.
+
+* [How long did you all wait for me, that night? # say]
+
+- Pell: My report's been in my bag for a fortnight, Lome. I was waiting for you to ask.
+
+// NEW: act report-out
+~ report_early = true
+It's one page, in pencil. "Eighth pair set, good." And lower down, "Wait: 4:10." # act: report-out # object: show-report
+
+Berit: Good? Ambrose thinks he set them wrong.
+
+Pell: Then somebody had better read it to him.
+
+EAR: Four minutes ten. Sixty-one doesn't get you half way.
+
+Under the wait there's a pale place, where something has been rubbed out.
+
+* [What was here? # say]
+
+- Pell: Fuses.
+
+Berit: Fuses?
+
+// NEW: act pell-goes
+Pell: This hall wants new ones. Goodnight, Lome. # act: pell-goes # aim: Go home.
+
+It wasn't the shoes, or the man in row F, or the argument, or Piet. You're running out of other people.
+~ theory = "knee"
+
+* [Put your coat on. # at: hall-door]
+
+- KNEE: Don't look at me.
+
+->->
+
+// ------------------------------------------------------------------
+// Said in passing. One function for each scene id. how: near, pass, touch, run, back, early, name, look, try, help, off1, off2, off3.
+
+=== function bark_piet_classroom(what, how) ===
+{
+- what == "small-chairs" && how == "near":
+    KNEE: No. Not one of those.
+- what == "exercise-books" && how == "name":
+    Look at the exercise books.
+- what == "exercise-books" && how == "look":
+    The same pattern in thirty books, in red and blue. Somebody has done theirs in green.
+    Piet: He's going to be a poet.
+- what == "coat-hook" && how == "name":
+    Look at the coat hooks.
+- what == "coat-hook" && how == "look":
+    One of them has a P on it. It's as high as your elbow.
+    Piet: The class gave it to me. I have to kneel.
+- what == "confiscated-jar" && how == "name":
+    Look at the jar on the shelf.
+- what == "confiscated-jar" && how == "look":
+    Whistles, a rubber spider, and a set of false teeth.
+    Piet: Those are mine. They took them off me.
+- what == "paint-cupboard" && how == "near":
+    HANDS: Paint. Two sizes of handprint on the door.
+- what == "see-saw" && how == "touch":
+    Bruno: You're too heavy. You'd break the lever.
+- what == "classroom-door" && how == "early":
+    { c04_stage:
+    - "drawing": Piet: Don't go. I've drawn it.
+    - "learn": Piet: That's as far as the cupboard. There's more floor over here.
+    - else: Piet: You haven't asked me yet. I've been getting ready.
+    }
+- what == "thing" && how == "early":
+    Piet: You've seen that one. I should dust it.
+- what == "mooring-sit" && how == "off1":
+    Piet: Bow first, and then the arm. No. Yes. That's right.
+- what == "mooring-sit" && how == "off2":
+    EAR: One four. That's all.
+- what == "mooring-sit" && how == "off3":
+    Piet waits, bowed over his own feet, for you to come down.
+- what == "mooring-sit" && how == "help":
+    Piet: I'm going down. Come down when I do.
+- what == "mooring-wait" && how == "off1":
+    Bruno: I haven't banged yet!
+- what == "mooring-wait" && how == "off2":
+    Bruno: You missed it. I'll do another one.
+- what == "mooring-wait" && how == "off3":
+    KNEE: You're half way up. Don't stop there.
+- what == "mooring-wait" && how == "help":
+    Piet: Bang, two, and then you.
+}
+
+=== function bark_school_hall(what, how) ===
+{
+- what == "restore" && how == "try":
+    SPINE: One would be on time, in public.
+    KNEE: He'd come down on that ankle every night.
+- what == "leave" && how == "try":
+    BREATH: the light on, and the floor, and no sorry
+    SPINE: He'd never have to find out.
+- what == "remake" && how == "try":
+    HANDS: A rope hasn't got a wrist.
+- what == "tug-rope" && how == "near":
+    HANDS: Wet. It's still warm at one end.
+- what == "wall-bars" && how == "name":
+    Look at the wall bars.
+- what == "wall-bars" && how == "look":
+    Noor: We'd have loved those. We had one radiator.
+- what == "hall-stage" && how == "name":
+    Look at the little stage.
+- what == "hall-stage" && how == "look":
+    There's a cardboard boat on it, and a cardboard sea.
+    Piet: The boat sinks at the wrong time, too. It's very popular.
+- what == "bench" && how == "near":
+    KNEE: That's a proper bench. I'm only saying.
+- what == "hall-door" && how == "early":
+    { c04_stage:
+    - "meet": Noor: Don't leave me in here with him.
+    - "decide": Piet: You haven't said what I got.
+    - "end": Pell: You were going to ask me something, Lome.
+    - else: Bruno: You haven't got your shoes on!
+    }
+- what == "thing" && how == "early":
+    Bruno: That's for Monday. You're not allowed.
+- what == "mooring-leap" && how == "off1":
+    Piet: Get low before you go up. Down, and then up.
+- what == "mooring-leap" && how == "off2":
+    Noor: That was my foot. Where were you?
+- what == "mooring-leap" && how == "off3":
+    Piet hangs back for you at the end of the run, and goes again.
+- what == "mooring-leap" && how == "help":
+    Piet: Keep running while you jump. I shut my eyes.
+- what == "mooring-back" && how == "off1":
+    Noor: Not yet. I haven't put it down.
+- what == "mooring-back" && how == "off2":
+    EAR: Foot. Two. You.
+- what == "mooring-back" && how == "off3":
+    Noor stands with her arm out behind you, and looks at the clock.
+- what == "mooring-back" && how == "help":
+    Noor: Come back to me, and turn. I'll do the catching.
+- what == "mooring-piet" && how == "off1":
+    Bruno: You went before the bang!
+- what == "mooring-piet" && how == "off2":
+    Noor: I've put it down. Off you go.
+- what == "mooring-piet" && how == "off3":
+    Piet stays down there with you, and doesn't look at anybody.
+- what == "mooring-piet" && how == "help":
+    BREATH: bang, and two, and go, and bang, and two
+}

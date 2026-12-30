@@ -15,6 +15,65 @@ Inward is the tracked dance, in its own order. Each chapter teaches and shows th
 
 The six cuts between shots fall at 1165 and 1302 (both inside chapter 2), 2183 (between 3 and 4), 2280 and 2828 (inside 4) and 2933 (between 4 and 5). Most are ends of chapters or hardly show. No frames have to be dropped, but the dancer's place has to be joined up at each cut, by moving everything after it. At 2183 and at 2933 a piece of movement is missing between the shots, and there a short fade or a change of who is dancing is better than a join.
 
+## PROPOSAL, 30 December, not settled: chapters four to eight in five even parts
+
+**Nothing below this heading holds until the developer has said yes to it. The table above and the chapters below it are as they were.** It was worked out for `design/chapter4/plan.md`, which is written on the first of the five.
+
+The rule since 30 December is that the 57.4 seconds from 2183 to 3904 are shared about evenly, 344 frames each, and that every cut stands at the end of a move. The table above gives chapter four 25.0 seconds and chapter five 6.0.
+
+| Chapter | Who | Frames | Length | Where it ends, and why there |
+|---|---|---|---|---|
+| 4 | Piet Sorley, Mooring, his half | **2183 to 2561** | 379, 12.6 s | At the end of the spin (passage 30), on the right leg, the left one high, the right hand out behind. It holds there for as long as it is wanted, and somebody can take that hand. |
+| 5 | Sunniva Krall, Ebb | **2562 to 2932** | 371, 12.4 s | At the cut, down on her hands and one foot after the high jump (passage 34). |
+| 6 | Hedda Brill, Reeds | **2933 to 3247** | 315, 10.5 s | Standing nearly still, one arm bent in the air beside the head (passage 38, still from 3212). |
+| 7 | Emeric Dahl, The Holding | **3248 to 3611** | 364, 12.1 s | Folded over on the floor, inside the long stillness (3451 to 3667), so the join can't be seen from either side. |
+| 8 | Berit, and everybody | **3612 to 3904**, and then 0 to 3904 | 293, 9.8 s | The end. |
+
+Together 1722 frames, with nothing left out and nothing danced twice. The cuts in the footage fall at 2183 (between 3 and 4), 2280 (inside 4), 2828 (inside 5) and 2933 (between 5 and 6).
+
+**What it does to who teaches what.** The seven keep their order and their sections. Two of the sections change what they are made of.
+
+- **Piet keeps the sitting down, the run and the big leap (2409), and loses the second jump (2891).** What Noor says of him in chapter three is exactly this stretch: he sits down with his arms round his head, gets up, runs, jumps, and lands on one leg. The end of it, the turn back and the last balance, she doesn't mention there, so chapter four has something to find.
+- **Sunniva loses the four bows on one spot (2933 to 3112) and gets a longer breath.** In 2562 to 2932 the body opens and empties about five times in twelve seconds: open and tall at 2670, closed with folded arms at 2685 to 2700, open at 2715, down in the hips at 2745 to 2775, tall at 2805, bent at 2828, up in the air at 2898, down on the hands at 2918. That is a breath of two to three seconds. The old stretch had one of 1.3 to 2 seconds, and the note there says that it is too fast for her. It also changes speed more than any other part (nearly still at 2684, two metres in a second at 2873), which is what rung five of the ladder needs. What is lost: a breath that stays on one spot. She would have to be a midwife who crosses the room.
+- **Hedda gets those four bows.** Down at 2953, 2991, 3030 and 3092, up at 2969, 3008, 3060 and 3117: one thing done four times, each time a little different, and then steps on the spot. That is reeds in a wind, and it can be learned by ear and from memory, which is rung six. The old stretch had a big run and turn in the middle that had nothing to do with her. The shake in the fingers still isn't in the body anywhere.
+- **Emeric gets a run that stops dead (3323), a bow that is held (3335 to 3350), a small circle, the way down, and then the long stillness.** So the Holding is a thing with several holds in it and not one, which is rung seven. The old stretch had, in its own words, "three moves and no honest fourth".
+- **Berit's is as it was.** It is the shortest, and it is the quietest. The chapter then plays the whole dance.
+
+**Moves to teach**
+
+- *Chapter 5:* wide low steps, side to side (2562 to 2612); round to the left with the arms close (2613 to 2657); the long diagonal, the folded stop, the long diagonal again (2658 to 2744); sitting back in the hips, and up (2745 to 2827); two steps, the run and the high jump, down on to the hands (2828 to 2932).
+- *Chapter 6:* sideways down, and up on one arm (2933 to 2976); right over, and up on both (2977 to 3016); down, and up into the long lunge (3017 to 3068); down over the front leg, and up tall (3069 to 3127); steps on the spot, one knee lifting (3128 to 3183); the chest drops and hangs back up (3184 to 3247).
+- *Chapter 7:* the leg up, the low run with a turn, the sudden stop (3248 to 3323); the bow, held (3324 to 3352); the small circle, still bowed (3353 to 3412); straight for an instant, and down in a spiral (3413 to 3430); folded forward, and stay (3431 to 3611).
+
+**Another way, if Ebb must stay on one spot.** Chapter 4: 2183 to 2561. Chapter 5: 2562 to 3112 (18.4 s), which keeps both the long breath and the four bows. Chapter 6: 3113 to 3412 (10.0 s), as in the table above. Chapter 7: 3413 to 3611 (6.6 s). It is not even, and Reeds is poor again. I don't recommend it. Chapter four is the same in both, so it can be built before this is decided.
+
+### Chapter four, count by count
+
+Sixteen counts of 23.7 frames (0.79 s), in four fours. Two pulses of the score are 0.8 s, so the dance goes at 0.987 of its own speed. The big jump leaves the floor at 2409 and the right foot is down at 2420, which is the first frame of count 11.
+
+| Four | Count | Frames | What the body does |
+|---|---|---|---|
+| **1. Down** | 1 | 2183 to 2206 | both arms up, and straight down to sitting (on the floor by 2198) |
+| | 2 | 2207 to 2229 | bowed right over the folded legs |
+| | 3 | 2230 to 2253 | comes up, one arm lifts |
+| | 4 | 2254 to 2277 | the arms fold round the head |
+| **2. Up** | 5 | 2278 to 2300 | tips on to both hands, the left leg slides out |
+| | 6 | 2301 to 2324 | up through one knee |
+| | 7 | 2325 to 2348 | standing, winds back to the left, right arm swinging up |
+| | 8 | 2349 to 2371 | runs to the right, turning half round, arms wide |
+| **3. The leap** | 9 | 2372 to 2395 | runs on, and turns to face the way it goes |
+| | 10 | 2396 to 2419 | low, and up: the leap (in the air 2409 to 2419) |
+| | 11 | 2420 to 2443 | lands on the right leg, left leg high behind, folds right over it, hands near the floor |
+| | 12 | 2444 to 2466 | unrolls, and walks on |
+| **4. Back** | 13 | 2467 to 2490 | both arms fly up, and drop |
+| | 14 | 2491 to 2514 | the right leg flicks up behind, two steps back to the left |
+| | 15 | 2515 to 2537 | spins to the right on the right foot |
+| | 16 | 2538 to 2561 | still spinning; the left leg opens out high, and it stops there |
+
+**The tracking** is below 0.7 for 93 of the 97 frames of 2183 to 2279 (lowest about 0.15, on count 2) and above it for all but one frame after that.
+
+---
+
 ## Chapter 1: Laying Out, 0 to 980
 
 It ends sitting. The getting up, 981 to 1164, belonged to it until 30 December and nobody danced it. It now begins chapter two.
