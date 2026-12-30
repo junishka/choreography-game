@@ -360,6 +360,6 @@ export class Flock {
   view() { return null; }
   strip() {
     const c = this.c13 || 0, n = Math.min(13, Math.floor(c)), press = TUNE.pressMode, A = this.data.way < 0 ? '←' : '→', off = press ? `Press ${A} again to let go.` : 'Let go.';
-    return { list: c ? row(KEYS, 11, 13, n, i => i < n) : [], say: this.late && !this.over && !this.auto ? `${press ? 'Press' : 'Hold'} ${A} and catch up with them.` : this.over || this.auto || this.looked ? '' : c >= 13 ? off : c && this.k ? press ? '' : `Keep holding ${A}.` : this.still > 1.5 ? `${press ? 'Press' : 'Hold'} ${A} and go with them.` : '' };
+    return { list: c && !this.late ? row(KEYS, 11, 13, n, i => i < n) : [], say: this.late && !this.over && !this.auto ? `${press ? 'Press' : 'Hold'} ${A} and catch up with them.` : this.over || this.auto || this.looked ? '' : c >= 13 ? off : c && this.k ? press ? '' : `Keep holding ${A}.` : this.still > 1.5 ? `${press ? 'Press' : 'Hold'} ${A} and go with them.` : '' };
   }
 }

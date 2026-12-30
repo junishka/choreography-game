@@ -82,12 +82,12 @@ export class Rise {
 // ---- sitting down for it, in sight: frames 885 to 980, the end of chapter one's part, and 981 is this round's first ----
 //   # act: to-floor    he walks to the middle of the floor and sits down. Said twice it does nothing the second time
 //   # at: floor        a choice with this place is taken by walking to where she sits, and there she sits down
-// w.floor: { him, me }, how many seconds each has been sitting down, and null or undefined before it. Kept in a save: w.shown.floor. Whoever had set off when the game was closed is sitting when it is opened
+// w.floor: { him, me }, how many seconds each has been sitting down, and null or undefined before it. Kept in a save: w.shown.floor. 1 from when he is asked for and 2 from when he sits down; then he is sitting when it is opened
 const DOWN = [885, 980], QUICK = 1.15, LONG = (DOWN[1] - DOWN[0]) / FPS / QUICK, seatOf = (w, k) => k === 'me' ? w.floorHers ||= { ...HERS, ref: FIRST, turn: 0, scale: 1 } : w.floorHis ||= { ...HIS, ref: FIRST, turn: 0, scale: w.people.Casimir.b.scale };
 const floorGo = t => clamp(t / LONG), T0 = {}; /* 0 standing, 1 sitting */
 function stands(w, k) { const T = T0.q ||= new Float32Array(w.m.n * 3), a = poseAt(w, DOWN[0], seatOf(w, k), T); return { x: a.x, z: a.z, face: w.passage.heading(T) }; } /* where the feet are before they sit, and the way they face: half away from us, to the glass */
 const floorView = w => { const s = 1.05 * smooth(2.4, 5.4, w.bout instanceof Rise ? w.bout.c : 1); return w.hold_([[{ x: HERS.x + s, z: HERS.z }, .85, .8], [{ x: HIS.x + s, z: HIS.z }, .8, .9]], .46); }; // both of them, whole. The picture is no wider than four metres, and they go nearly a metre and a half to the right as they get up, so it goes with them
-export function toFloor(w) { const X = w.shown ||= {}, C = w.people?.Casimir; if (!C || w.floor || w.bout) return; if (X.floor) { w.floor = { him: 99 }; C.b.clipCut = true; return; } X.floor = 1; w.floor = {}; C.path = null; w.goes('Casimir', null); }
+export function toFloor(w) { const X = w.shown ||= {}, C = w.people?.Casimir; if (!C || w.floor || w.bout) return; if (X.floor === 2) { w.floor = { him: 99 }; C.b.clipCut = true; return; } X.floor = 1; w.floor = {}; C.path = null; w.goes('Casimir', null); }
 export function joinFloor(W) {
   const over = (name, f) => { const was = W[name]; W[name] = function (...a) { return f.call(this, (...b) => was.apply(this, b), ...a); }; };
   over('enter_', function (was, id) { was(id); this.floor = null; if (this.shown) this.shown.floor = 0; });
@@ -97,7 +97,7 @@ export function joinFloor(W) {
   over('near', function (was) { return this.floor && !this.bout ? floorView(this) : was(); });
 }
 export function floorOn(w, dt) { // from dancing() in chapter2.js, before anybody's clip is put on
-  const F = w.floor; if (!F) return; if (F.him == null && !F.sent && Math.abs(w.b.x - HIS.x) > .8) { F.sent = 1; w.goes('Casimir', { ...stands(w, 'him'), v: 1.15, free: 1, then: () => { if (w.floor) w.floor.him ??= 0; } }); } /* as soon as she is out of the way: she may be standing where he sits */ for (const [k, b] of [['him', w.people?.Casimir?.b], ['me', w.b]]) if (F[k] != null && b) { F[k] += dt; const t = floorGo(F[k]), u = t * LONG, v = Math.min(u + .3 * (Math.exp(-u / .3) - 1) + .3 * t, LONG); /* it begins slowly */ b.clip = { f: lerp(...DOWN, v / LONG), place: seatOf(w, k), own: floorOn, loud: t < 1 ? .3 : 0 }; if (k === 'me') { w.path = null; b.look = null; } }
+  const F = w.floor; if (!F) return; if (F.him == null && !F.sent && Math.abs(w.b.x - HIS.x) > .8) { F.sent = 1; w.goes('Casimir', { ...stands(w, 'him'), v: 1.15, free: 1, then: () => { if (w.floor) { w.floor.him ??= 0; w.shown.floor = 2; } } }); } /* as soon as she is out of the way: she may be standing where he sits */ for (const [k, b] of [['him', w.people?.Casimir?.b], ['me', w.b]]) if (F[k] != null && b) { F[k] += dt; const t = floorGo(F[k]), u = t * LONG, v = Math.min(u + .3 * (Math.exp(-u / .3) - 1) + .3 * t, LONG); /* it begins slowly */ b.clip = { f: lerp(...DOWN, v / LONG), place: seatOf(w, k), own: floorOn, loud: t < 1 ? .3 : 0 }; if (k === 'me') { w.path = null; b.look = null; } }
 }
 
 // After the round they stay down in the lunge until the next dance has begun, and then she comes up and watches, and he is already in it. From dancing() in chapter2.js, before anybody's clip is put on
