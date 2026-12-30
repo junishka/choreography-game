@@ -6,7 +6,7 @@
 //   on the music by its next group. So being late costs a wait and never a restart, and the round is over when it has been done once.
 // A round is an entry in PHRASES. To make another: which counts, whether anybody dances it with her, and KEYS if its moves are other moves.
 import { TUNE } from './tuning.js';
-import { clamp, lerp } from './draw.js';
+import { clamp, lerp, smooth } from './draw.js';
 import { frameAt, countAt, reach, SUNG } from './clip.js';
 
 // what each count asks. press: the key goes down and stays down. on: it is still down. free: it comes up. tap: once. nothing: hands off everything
@@ -19,7 +19,7 @@ export const KEYS = {
 const NAME = { up: '↑', down: '↓', left: '←', right: '→', space: 'space' };
 // off: what has gone wrong, and which bark it sets off, once each. `what` is late, early, long, wrong or bow; n the count it was
 export const PHRASES = {
-  'herring-across': { counts: [1, 6], cue: 'learn-herring', by: { x: .95, z: -.5, ahead: .25 }, off: (what, n) => what === 'early' ? n > 3 ? 'off1' : 'off2' : what === 'long' ? 'off3' : null },
+  'herring-across': { counts: [1, 6], cue: 'learn-herring', by: { x: .9, z: -.5, ahead: .25, room: .6 } /* room: how far short of the end of the floor he stops, clear of the telephone */, off: (what, n) => what === 'early' ? n > 3 ? 'off1' : 'off2' : what === 'long' ? 'off3' : null },
   'herring-far-side': { counts: [7, 10], cue: 'learn-herring', by: { x: .95, z: -.5, ahead: .25 }, off: (what, n) => n < 9 ? 'off2' : what === 'wrong' ? 'off1' : 'off3' },
   /* the first time it is one thing. How fast: RATE in clip.js */
   herring: { counts: [1, 13], cue: 'learn-herring', by: { x: .8, z: -.6, ahead: 0 }, off: (what, n) => what === 'bow' ? 'off1' : n >= 12 ? 'off3' : n === 11 ? 'off2' : null } /* off2 is "You had the first ten.": said only when she had them */,
@@ -44,7 +44,7 @@ export class Phrase {
     /* what the page and the world read off any bout */
     Object.assign(this, { started: true, holding: false, seq: [], prints: [], pairs: [], changes: [], offs: 0, stage: 0, taught: 0, memory: .6, paint: 0 });
     [this.c0, this.c1] = data.counts; this.c = this.c0; this.keys = { ...KEYS, [this.c0]: { ...KEYS[this.c0], do: KEYS[this.c0].do === 'on' ? 'press' : KEYS[this.c0].do } }; w.b.release();
-    const R = reach(w, this.c0, this.c1), S = w.set, m = data.mark && S.marks?.[data.mark], side = data.by?.x || 0, lo = S.bounds[0] - R.x0 - Math.min(0, side), hi = S.bounds[1] - R.x1 - Math.max(0, side);
+    const R = reach(w, this.c0, this.c1), S = w.set, m = data.mark && S.marks?.[data.mark], side = data.by?.x || 0, lo = S.bounds[0] - R.x0 - Math.min(0, side), hi = S.bounds[1] - R.x1 - Math.max(0, side) - (data.by?.room || 0);
     this.place = { x: m ? m.x : clamp(w.b.x, lo, Math.max(lo, hi)), z: m ? m.z : S.size ? S.box[3] : clamp(w.b.z, .55 - R.z0 - Math.min(0, data.by?.z || 0), Math.max(S.z[1] - R.z1, S.z[0])), ref: frameAt(this.c0), turn: 0, scale: 1 }; /* where she is, if the round fits there: then there is nowhere to walk to */
     const P = o.with && w.people?.[o.with[0].toUpperCase() + o.with.slice(1)], q = data.by; if (P && q) this.by = { P, ahead: q.ahead, grip: q.grip, place: { x: this.place.x + q.x, z: this.place.z + q.z, ref: this.place.ref, turn: 0, scale: P.b.scale } };
     if (data.cue) w.sound.cue(data.cue, { from: 0, now: true }); w.sound.memory(.6);
@@ -115,7 +115,7 @@ export class Phrase {
   }
   show() { // the clip on her, and on whoever does it with her
     const w = this.w, b = w.b; if (this.state !== 'place') { b.clip = { f: frameAt(Math.min(this.c, 14)), place: this.place, own: this, loud: this.running && !this.over ? .5 : 0 }; }
-    const q = this.by; if (q) { const a = q.P.b, there = Math.hypot(a.x - q.place.x, a.z - q.place.z) < .12; if (this.running || there || a.clip?.own === this) { q.P.path = null; const c = this.running ? Math.min(this.c + (this.hang ? 0 : q.ahead), this.c1 + .95) : this.c0; q.c = q.c == null ? c : Math.max(q.c, c); a.clip = { f: frameAt(q.c), place: q.place, own: this, loud: this.running ? .2 : 0, grip: q.grip && b }; } else q.P.path = { x: q.place.x, z: q.place.z, face: 0 }; }
+    const q = this.by; if (q) { const a = q.P.b, there = Math.hypot(a.x - q.place.x, a.z - q.place.z) < .12; if (this.running || there || a.clip?.own === this) { q.P.path = null; const c = this.running ? Math.min(this.c + (this.hang ? 0 : q.ahead * smooth(this.c0, this.c0 + .6, this.c) /* he draws ahead, and does not jump there */), this.c1 + .95) : this.c0; q.c = q.c == null ? c : Math.max(q.c, c); a.clip = { f: frameAt(q.c), place: q.place, own: this, loud: this.running ? .2 : 0, grip: q.grip && b }; } else q.P.path = { x: q.place.x, z: q.place.z, face: 0 }; }
     if (this.data.canon && w.canon) { w.canon.own = this; w.canon.c = this.running ? this.lost ? w.canon.c + (this.over ? 0 : w.dt2 / THREE * .12) : this.c : this.state === 'wait' ? this.c0 - (this.at - this.clock) : this.c0 - 4; }
   }
   mark() { if (this.over || this.auto) return; this.auto = true; this.hang = null; if (this.running) this.resume(); else { this.state = 'wait'; this.at = this.begins(); } }

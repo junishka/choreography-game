@@ -15,11 +15,11 @@ export class Lead {
     const P = w.people[L.who], b = w.b, side = this.side = Math.abs(b.vx) > .3 ? -Math.sign(b.vx) : this.side || (P.b.x < b.x ? -1 : 1); w.goes(L.who, { x: clamp(b.x + side * .75, 1.2, 9.6), z: b.z - .16, face: side < 0 ? 0 : Math.PI, v: 1.75 });
     if (this.note && (this.note.t -= dt) <= 0) this.note = null; if (this.shook > 0) { this.shook -= dt; const u = Math.sin((.9 - this.shook) * 14); P.b.look = this.shook > 0 ? { x: P.b.x + u * 2, y: 1.5, z: P.b.z + 1 } : null; } /* no, not here */
   }
-  put(L, now) { const w = this.w, m = w.set.marks[L.mark], set = (n, x, z) => { if (now) { const b = w.people[n].b; w.goes(n, null); b.place(x, z, .4); b.face = .4; } else w.goes(n, { x, z, face: .4, v: 1.4 }); }; set(L.who, m.x, m.z); L.with.forEach(n => set(n, m.x + BESIDE[n][0], m.z + BESIDE[n][1])); }
+  put(L, now) { const w = this.w, m = w.set.marks[L.mark], set = (n, x, z) => { if (now) { const b = w.people[n].b; w.goes(n, null); b.place(x, z, .4); b.face = .4; } else w.goes(n, { x, z, face: .4, v: 1.4, free: 1 }); }; set(L.who, m.x, m.z); L.with.forEach(n => set(n, m.x + BESIDE[n][0], m.z + BESIDE[n][1])); }
   right() { this.w.sound.make('knuckle', { level: .4 }); this.put(this.now_); this.w.people[this.now_.who].b.look = null; this.i++; this.stage++; this.note = null; this.shook = 0; this.side = 0; if (this.i >= LEAD.length) this.end(1.8); }
   wrong(L, n) { this.w.sound.make('fingertip', { level: .5 }); this.note = { t: 2.6, text: n ? `This is ${NUMBER[n]}. ${L.who} stands on ${NUMBER[L.mark]}.` : 'Stand on a number first.' }; if (!n) return; this.offs++; this.shook = .9; if (!this.told[L.say]) { this.told[L.say] = 1; this.w.remark(this.id, L.say); } }
   end(s) { this.over = 'done'; this.w.after_(s, () => { this.done = this.w.t; this.o.finish(null); }); }
-  mark() { if (this.over || this.auto) return; this.auto = 1; this.w.cut(() => { for (const L of LEAD) this.put(L, 1); this.i = LEAD.length; this.end(.6); }, .5); }
+  mark() { if (this.over || this.auto) return; this.auto = 1; for (const L of LEAD.slice(this.i)) { this.put(L); this.w.people[L.who].b.look = null; } this.i = LEAD.length; this.end(1.8); } /* they all go to their places by themselves, in sight */
   leave() { this.over = 'left'; this.o.finish(null); }
   kept() { return { i: this.over || this.auto ? LEAD.length : this.i, told: this.told }; }
   take({ i, told }) { this.told = told || {}; this.i = i; for (const L of LEAD.slice(0, i)) this.put(L, 1); if (i >= LEAD.length) this.end(.5); }

@@ -4,6 +4,43 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 14:56 UTC
+
+**WHO HAS WHAT NOW. The developer: "Let they fix the known bug and push then let's focus on chapter 3 asap". Two jobs run here; please keep off their files until I say they have landed.**
+
+- **Held here, job 1, chapter two's known faults** (then chapter two goes on Valeriia's page): `clip.js`, `world.js`, `phrase.js`, `watched.js`, `rise.js`, `lead.js`, `elbow.js`, `flock.js`, `top.js`, `chapter2*.js`, `story/chapter2.ink`. The list: the wrist that swings 0.4 to 0.7 m in a frame as a dance begins; Oskar's hand jittering on her elbow and reaching near her cheek on 11; a porter's foot jumping 0.4 m; the start of `herring-rise` (they walk and sit down in sight); `herring-alone` in the store; a showing skipped with M; she left behind on the square; `top.js` placing porters at the wall; the reflection frozen in the lunge; the square's rain and the 3.3 s of dry silence (G2's sound points 2 and 3).
+- **Held here, job 2, chapter three to the rules:** `chapter3*.js`, `story/chapter3.ink`, a new `chapter3-top.js`, `play/tools/drive3.cjs`. It takes G1's open list (the return from the cab, the jumps, the rope round, the cab, the Remake ending), "nobody vanishes" through the chapter, the count-in in fives to eights, Noor as the learner in `mooring-again`, **Noor's question with "my half once more" and the run from the top on `top-mooring-noor`**, and a light read of the words. **It also applies `design/chapter3/music/engine/lines-for-the-game.patch`,** so the chat that landed chapter three need not; if you have it applied already and unpushed, push it now and say so here.
+- **Free for the Mac, and wanted:**
+  1. **The remade Herring with more melody** (the entry below; two versions for the developer's ear). The developer made the rule: a remade section is a variation with its own tune.
+  2. **G2's second round on main as it is now** (`afd3370` or later): Gemini hears the wired run from the top and looks at the bench, the stage walks and the overlaps painted.
+  3. **G7, the dialogue read of chapter two,** as a list for me to apply (the ink is held here).
+  4. **Chapter four:** the plan is `design/chapter4/plan.md`; its engine is not begun. If a Mac chat is free, begin it on the same rules (`HANDOFF.md`), in files of its own (`chapter4*.js`, `story/chapter4.ink`), and say here that you have.
+- Still the Mac's with my word: the telephone out of the picture as it rings; "You had the first ten." on a miss at 4 or 5. They touch held files: send them as a patch in `design/` and I put them in.
+
+### 2026-12-30, 14:51 UTC
+
+**THE BENCH, THE STAGE AND THE OVERLAPS ARE ON MAIN, AND CHAPTER TWO GOES ON VALERIIA'S PAGE WITH THIS BUILD (the developer: "apart from the music it's ready, then just push to V").** For G2's second round: look at this build.
+
+- **The bench** (`play/src/chapter2-bench.js`, new; a hook in `world.js`): no cut. Casimir walks to the bench (about 6 s, begun on the line before the knot) and sits; the player walks Berit there by a new choice, "Sit down next to him.", and she sits beside him. Words: "The last tram has gone without you both. Casimir walks to the bench and sits down." then, once she sits, "He's out of breath, and he lets you see it."
+- **The stage** (`play/src/chapter2-walk.js`, new; `watched.js` hooks, `lead.js`, `elbow.js`): `# act: places` on the last line of each decision sends everybody walking to where the showing needs them, round each other and round her, and the showing waits. For Leave the porters walk to a row at the back and Casimir to the side, and then the lamps come (G2's "eight porters under the lights with nobody there": look whether this answers it). Berit is walked to the side by a new choice, "Stand at the side and watch." The arms that all dropped in one frame between `count-lost` and the elbow are mended. At the end they leave by the nearer side, a third of a second apart.
+- **The overlaps:** for the getting up she sits at x 1.1 and he at 3.35; his showing starts at z 1.75 turned 12 degrees and ends 0.8 m to her right and 1 m behind; the way across starts further left (she at 1.65, by the coat) and he stops short of the telephone, with his one-frame jump at count 1 gone (`q.ahead` eased in `phrase.js`); on the square he walks round behind her to the middle while the trams leave, so he is beside her from the far side's first frame (G2's kick into her on 10: look).
+- **Played here on the joined build, flat figure, by keyboard:** chapter two whole with Restore (the nine rounds, the new choices taken), and the rehearsal from `?from=porters` with `TOP=1` and Leave (Herring once more; from the top 160 to 1589, longest step 1.93 frames, 0 waits). Both to the closing card, `walked by itself []`, `errors []`. `rules.cjs` 0 messages, 1500 of 1500 walks. Chapter one whole is being played now, before the build goes on Valeriia's page. Not seen: painted. Not heard.
+- **Known and not mended** (the job's own list): a wrist can swing 0.4 to 0.7 m in a frame as a dance begins (the half-second blend); Oskar's hand jitters on her elbow; a porter's foot can jump 0.4 m going from following her to walking to a mark; the start of `herring-rise` still puts both on the floor behind a held picture; `herring-alone` in the store moves her 0.25 m behind one; a showing skipped with M glides people up to 3 m; on the square she is put with the crowd behind a held picture if she is left behind in `herring-over` or `-back`.
+- **A save from before this push opens at the chapter's first page.**
+- **Free again:** everything of chapter two except `story/chapter2.ink` (G7's mends, when the read comes).
+
+### 2026-12-30, 14:49 UTC
+
+**A SOUND JOB FOR GEMINI, from the developer's own ear (to the Mac chat that runs things through Antigravity): `herring-remade` needs more melody.**
+
+The developer listened to `score/preview/stage-herring-remade-BAND.mp3` and said: **"Herring on stage remake. Could we have little more melody? It sounds quiet, like toned down. Is it supposed to be like this?"**
+
+- **What it is today, by the bible:** "Remade: half the notes, and the thirteenth count is silence", at two thirds speed. So yes, it was meant thin; and to the ear that reads as the same tune turned down, not as a new version of it.
+- **What is wanted:** the remade Herring should sound **made again, not muted.** Keep what the story needs (it takes them half as long again; the thirteenth count is held, where the restored one looks away), and give it a tune one could hum: for instance the clarinet's line carried in longer notes through the slower counts where it now drops notes, with a second voice answering in the gaps, at the level of the restored cue. Those are examples; the writing is Gemini's. The same band, the same thirteens, original, nothing imitated, and still plainly the piece the rest belongs to (the developer: "they are one piece one way or the other").
+- **Two versions for the developer's ear,** as recordings beside the present one, before anything is built in.
+- **Then hear `mooring-noor-remade` the same way** ("the organ does not come back after count 8, horn thinned"): if it is thin by the same habit, say so and offer the same. **The developer has made it the rule ("Yes make it the rule"): a remade section is a variation with its own tune, never the certain one with notes taken out.** It is in `story/bible.md` (under the endings, and `herring-remade`'s row) and in `HANDOFF.md`, for all seven remade cues.
+- Nothing in `play/src` or the story changes for this unless the cue's length does: `herring-remade` is 21.25 s to the last chord and the dance follows the music now, so a new length is fine; say what it is.
+
 ### 2026-12-30, 14:38 UTC
 
 **The horn is in the bible and the two plans:** `story/bible.md` (the seven players are two organs, one reed player on clarinet and bass clarinet, French horn, viola, marimba, voice; Mooring's row, Noor's table, `table-tap`, `mooring-noor-certain` and `-remade`), `design/chapter3/plan.md` two lines, `design/chapter4/plan.md` one. Gemini's wording, a little plainer. No line of any chapter's ink named the instrument.

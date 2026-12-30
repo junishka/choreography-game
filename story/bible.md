@@ -449,6 +449,7 @@ Chapter 18 is the piece, in running order, assembled from the choices. It is Ber
 - A restored section is danced by the person who carried it, sharp, at full length, with its voice locked to the pulse.
 - A left section is light and silence at its true length, shortened for play but never skipped. Its empty places are visible: shoes, a rope, a gap in a canon.
 - A remade section shows the new version, with its voice kept and its accent moved.
+- **A remade section is a variation with its own tune, never the certain one with notes taken out** (the developer, 30 December, of `herring-remade`: "Could we have little more melody? It sounds quiet, like toned down"; and "Yes make it the rule"). It may be slower, or longer, or leave a count empty where the story needs that, but it is as full as the restored one and one could hum it. Where a row of the cue table below says "half the notes", "thinner" or "wider gaps" for a remade cue, this line wins.
 
 The music on the night is therefore different for each player. Seven restored or remade parts give a full ensemble. A player who left four gets a thin and very exposed score with long rests, and it must sound as finished as the full one.
 
@@ -525,7 +526,7 @@ Use them sparingly. Silence is the default state of a room, and most chapters sh
 | `room-sparse`, `room-warm` | any room | up to 2 or 3 of those recovered | follows the scene | Existing beds. No more than one stretch per room, usually after the section is recovered and before the decision. | exists |
 | `rehearsal` | 3, 6, 9, 14, 16 | all recovered | follows memory | Existing. The company at work. It gets one voice bigger each time, and the player should notice. | exists |
 | `shoal` | 2 | 1 and a beat | too certain | Casimir's version: the clarinet line squared off to twelve, polished, expensive, with a soft kick drum. It should be good. | new |
-| `herring-certain`, `herring-remade` | 2, 3 | 2 | locked | Clarinet in thirteens, six and seven, quick and level. Remade: half the notes, and the thirteenth count is silence. | rehearsal |
+| `herring-certain`, `herring-remade` | 2, 3 | 2 | locked | Clarinet in thirteens, six and seven, quick and level. Remade: its own tune on the same thirteens, at two thirds speed, as full as the restored one; the thirteenth count is held (being written, 30 December). | rehearsal |
 | `count-lost` | 3, 6 | all recovered | collapsing | Fives with no downbeat. Every voice is right and none agree on where one is. The most frightening cue in the game, and not loud. | rehearsal |
 | `table-tap` | 4 | rhythm only | exact | Knuckles on a table, the French horn's rhythm with no pitch, threes. | new |
 | `exercise-book` | 5 | 1 | exact, childish | The viola's line on classroom chime bars, played by somebody of ten. | new |

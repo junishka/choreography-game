@@ -60,7 +60,7 @@ export function startElbow(w, go) {
 }
 
 function clearStaleClip(b) {
-  if (!b.clip && !b.clipFade && b.clipShown) b.clipShown = null;
+  if (!b.clip && !b.clipWas && !b.clipFade && b.clipShown) b.clipShown = null; /* clipWas: the dance has ended in this very frame, and they go from its last pose; without it all eight pairs of arms dropped at once */
 }
 
 export function elbowOn(w, dt) {
@@ -140,7 +140,7 @@ export function elbowOn(w, dt) {
     const pb = person.b;
     if (E.t < u.delay) { activeWalkers++; continue; }
     const dx = u.tx - pb.x, dz = u.tz - pb.z, dist = Math.hypot(dx, dz);
-    if (dist < .05) {
+    if (dist < .025) {
       u.done = true; u.vx = u.vz = 0;
       pb.going = 0;
       pb.face = u.face ?? Math.atan2(b.z - pb.z, b.x - pb.x);
@@ -163,7 +163,7 @@ export function elbowOn(w, dt) {
     }
     const ul = Math.hypot(ux, uz) || 1;
     const maxV = E.fast ? u.v * 1.35 : u.v;
-    const sp = Math.min(maxV, Math.sqrt(3.2 * dist));
+    const sp = Math.min(maxV, Math.sqrt(3.2 * dist), 3 * dist + .03); /* so slow at the end that the last step is no jump into standing */
     const dvx = ux / ul * sp - u.vx, dvz = uz / ul * sp - u.vz;
     const dl = Math.hypot(dvx, dvz), acc = 4.5 * dt;
     if (dl > acc) { u.vx += dvx * acc / dl; u.vz += dvz * acc / dl; } else { u.vx += dvx; u.vz += dvz; }
