@@ -177,7 +177,7 @@ export class Top extends Phrase {
   mark() { if (this.over) return; const w = this.w, b = w.b; this.over = 'done'; w.sound.cue('off'); b.clip = null; b.release(); if (this.canon_ && w.canon === this.canon_) { for (const n of PORTERS) { const q = w.people[n]?.b; if (q?.clip?.own === w.canon) q.clip = null; } w.canon = null; } after(w); w.after_(1, () => this.o.finish(null)); } /* fifty seconds of it with nothing to press would be watching, so it counts as done: she stands up out of it where she is, and they walk back to the wall */
   kept() { return { over: !!this.over }; } // for a saved game: a run broken off begins again from the top
   take({ over }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => { after(this.w); this.o.finish(null); }); }
-  view() { const w = this.w, z = this.place.z; if (this.part.with) return super.view(); return w.hold_([[{ x: this.box[0], z }, 1.05, 0], [{ x: Math.max(this.box[1], this.wall), z }, 0, 1.1]], .52); }
+  view() { const w = this.w, z = this.place.z; if (this.part.with || this.state === 'place' && Math.abs(w.b.x - this.place.x) > 1.2) /* or she isn't there yet: the picture goes with her */ return super.view(); return w.hold_([[{ x: this.box[0], z }, 1.05, 0], [{ x: Math.max(this.box[1], this.wall), z }, 0, 1.1]], .52); }
 
   // ---- the slip: the numbers of the whole run, on a band that goes along with her ----
   lit() { const p = this.part, k = Math.floor(this.g + p.W.lit + 1e-6), q = this.cells[k]?.p; return k < p.at ? q?.W.firm ? k : -1 : Math.min(k, this.end - 1); } /* chapter one's numbers are lit as the count is over, and so the last one still is a little into what comes next */

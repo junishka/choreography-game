@@ -64,7 +64,8 @@ export class Top3 extends Top {
   mark() { if (this.over) return; const w = this.w, b = w.b; this.over = 'done'; w.sound.cue('off'); b.clip3 = null; b.release(); w.after_(1, () => this.o.finish(null)); } /* over a minute of it with nothing to press would be watching, so it counts as done: she stands up out of it where she is */
   take({ over }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => this.o.finish(null)); }
   view() {
-    const w = this.w, z = this.stand.z; if (this.g < this.parts.find(p => p.stretch === 'herring').at - .5) return w.hold_([[{ x: this.box[0], z }, .3, 0], [{ x: this.aside.x, z }, 0, .6]], .46); /* one still picture for as long as she is on the floor in front of Noor */
+    const w = this.w, z = this.stand.z; if (this.state === 'place' && Math.abs(w.b.x - this.stand.x) > 1.2) return w.hold_([[w.b, 1.05, 1.05]], .46); /* she isn't there yet: the picture goes with her */
+    if (this.g < this.parts.find(p => p.stretch === 'herring').at - .5) return w.hold_([[{ x: this.box[0], z }, .3, 0], [{ x: this.aside.x, z }, 0, .6]], .46); /* one still picture for as long as she is on the floor in front of Noor */
     const L = [[w.b, 1.15, 1.15]]; if (this.noor && this.c > -1.6) L.push([this.noor.b, .8, .8]); return w.hold_(L, .46);
   }
   // ---- the slip: one long band, chapter two's counts until Mooring and then this chapter's own, wider because two keys may be asked at once ----

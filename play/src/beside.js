@@ -10,16 +10,17 @@ let S = null, styled = 0;
 
 export function beside(B) {
   if (!styled) { styled = 1; const s = document.createElement('style'); s.textContent = `#desk #how.beside { position: absolute; left: 0; margin: 0; padding: 1px 12px 2px; width: max-content; max-width: 97% !important; transform: none; animation: none !important; display: flex; flex-direction: column; } #how.beside[hidden] { display: none; }
-#how.beside #words, #how.beside #verdict { max-width: 560px; align-self: center; text-align: center; line-height: 1.2; } #how.beside #words { order: 9; } #how.beside #counts:empty { display: none; } #how.beside #steps, #how.beside #steps3 { padding-top: 1px; } #how.beside #steps i, #how.beside #steps3 i.bar { margin-top: 2px; } #how.beside #steps em, #how.beside #steps3 em { line-height: 16px; min-height: 16px; } #how.beside.dancing #words { display: none; } #how.beside.dancing #verdict { min-height: 1.2em; }`; document.head.append(s); }
+#how.beside #words, #how.beside #verdict { max-width: 560px; align-self: center; text-align: center; line-height: 1.2; } #how.beside #words { order: 9; } #how.beside #counts:empty { display: none; } #how.beside #steps, #how.beside #steps3 { padding-top: 1px; } #how.beside #steps i, #how.beside #steps3 i.bar { margin-top: 2px; } #how.beside #steps em, #how.beside #steps3 em { line-height: 16px; min-height: 16px; } #how.beside.dancing #words { display: none; } #how.beside.walking #steps, #how.beside.walking #steps3 { display: none; } #how.beside.dancing #verdict { min-height: 1.2em; }`; document.head.append(s); }
   const e = $('how'), w = B.w, b = w.b, now = performance.now(); if (S?.B !== B) S = { B, e, w, x: null, v: 0, y: null, t: now, want: 0, high: !!B.tall };
-  const dt = Math.min(.05, (now - S.t) / 1000); S.t = now; e.classList.add('beside'); e.classList.toggle('dancing', !!((B.running || B.state === 'run') && (B.data.kind !== 'heart' || B.hang?.said)));
+  const dt = Math.min(.05, (now - S.t) / 1000); S.t = now; e.classList.add('beside'); { const P = B.state === 'place' && (B.startAt || B.ps || B.place); e.classList.toggle('walking', !!P && Math.abs(P.x - b.x) > .6); } /* the numbers come when she is at her cross: until then they would lie over it */ e.classList.toggle('dancing', !!((B.running || B.state === 'run') && (B.data.kind !== 'heart' || B.hang?.said)));
   const V = w.view(), A = w.at(b.z), u = A.S * w.zoom, [x, y0] = w.toScreen(V, A.x(b.x), A.y(b.gy || 0, b.z)), h = e.offsetHeight, wide = e.offsetWidth; if (!h) return;
-  const under = y0 + FOOT * u; S.want = S.high ? 0 : Math.max(S.want, Math.min(w.H * .3, under + (w.stripUp || 0) + h + LOW - w.H)); /* once raised for a round the picture stays there */
-  const y = S.high ? Math.max(EDGE, y0 - B.tall() * u - h) : Math.min(w.H - h - LOW, under), most = Math.max(EDGE, w.W - wide - EDGE), to = Math.max(EDGE, Math.min(most, x - wide / 2));
+  const P = B.state === 'place' && (B.startAt || B.ps || B.place), floor = P?.z > b.z ? Math.max(y0, w.toScreen(V, A.x(b.x), w.at(P.z).y(w.set.ground(P.x), P.z))[1]) : y0; /* and under the cross that she has to walk to */
+  const under = floor + FOOT * u; S.want = S.high ? 0 : Math.max(S.want, Math.min(w.H * .3, under + (w.stripUp || 0) + h + LOW - w.H)); /* once raised for a round the picture stays there */
+  const y = S.high ? Math.max(EDGE, y0 - B.tall() * u - h) : Math.min(w.H - h - LOW, under), gap = q => w.where?.slips[q].a ? 74 : EDGE, right = w.W - wide - gap(1), left = Math.min(gap(-1), Math.max(EDGE, w.W - wide - EDGE)), most = Math.max(left, right), to = Math.max(left, Math.min(most, x - wide / 2)); /* clear of the paper arrow at the edge (whereto.js), when there is one and there is room */
   if (S.x == null) { S.x = to + wide / 2; S.y = y; } const c = to + wide / 2, a = SPRING * SPRING * (c - S.x) - 2 * SPRING * S.v; S.v += a * dt; S.x += S.v * dt; S.y += (y - S.y) * (1 - Math.exp(-6 * dt)); S.short = under - y;
-  const X = Math.round(Math.max(EDGE, Math.min(most, S.x - wide / 2)) * 2) / 2, Y = Math.round(Math.min(w.H - h - LOW, S.y)), top = S.high ? Y : 2 - h; e.style.top = top + 'px'; e.style.translate = `${X}px ${Y - top}px`;
+  const X = Math.round(Math.max(EDGE, Math.min(w.W - wide - EDGE, S.x - wide / 2)) * 2) / 2, Y = Math.round(Math.min(w.H - h - LOW, S.y)), top = S.high ? Y : 2 - h; e.style.top = top + 'px'; e.style.translate = `${X}px ${Y - top}px`;
 }
-export function unbeside() { if (!S) return; S.e.classList.remove('beside', 'dancing'); S.e.style.top = S.e.style.translate = ''; S = null; }
+export function unbeside() { if (!S) return; S.e.classList.remove('beside', 'dancing', 'walking'); S.e.style.top = S.e.style.translate = ''; S = null; }
 export const besideNow = () => S; /* for the checks */
 
 export function joinBeside(W) {
