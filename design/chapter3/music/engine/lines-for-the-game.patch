@@ -1,0 +1,53 @@
+--- a/play/src/chapter3-phrase.js
++++ b/play/src/chapter3-phrase.js
+@@ -134,7 +134,7 @@
+         this.noor.b.face = ps.face;
+       }
+     }
+-    if (data.cue) w.sound.cue(data.cue, { from: 0, now: true });
++    if (data.cue) w.sound.cue(data.cue, { from: 0, now: true, rate: SUNG3 / this.pace });
+     w.sound.memory(.55);
+   }
+ 
+@@ -283,7 +283,7 @@
+ 
+   tick(dt) {
+     this.clock += dt / this.pace;
+-    const s = this.w.sound, c = this.data.cue && this.pace === SUNG3 && s.playing(this.data.cue) ? s.counts() : null;
++    const s = this.w.sound, c = this.data.cue && s.playing(this.data.cue) ? s.counts() : null;
+     if (c == null) return;
+     const d = c - this.clock, off = d - Math.round(d);
+     this.clock += clamp(off, -dt * .35, dt * .35);
+--- a/play/src/chapter3-watched.js
++++ b/play/src/chapter3-watched.js
+@@ -201,6 +201,10 @@
+   if (F?.kind === 'watched3' && F.t >= F.len) S.t = Math.max(S.t, S.D.len);
+   if (!S.done) {
+     S.t += dt;
++    if (S.id === 'mooring-noor-restored' || S.id === 'mooring-noor-remade') { // the dance goes by the music's own count, as the rounds do
++      const s = w.sound, m = s.now().id, c = m && m.startsWith('mooring-noor') && s.playing(m) ? s.counts() : null;
++      if (c != null && c < 24) { const p = 2 * c, want = p < 0 ? 0 : S.id === 'mooring-noor-remade' ? (p <= 16 ? p * .4 : p <= 34 ? 6.4 + (p - 16) * .6 : 17.2 + (p - 34) * .4) : p * .4; S.t = Math.max(0, S.t + clamp(want - S.t, -dt * .6, dt * .6)); }
++    }
+     S.D.frame(w, S, dt);
+     if (F?.kind === 'watched3') {
+       F.t = Math.min(F.len, S.t);
+--- a/play/src/chapter3.js
++++ b/play/src/chapter3.js
+@@ -171,7 +171,7 @@
+   if (act === 'flat-hand') w.flatHand = { t: 0 };
+   if (act === 'ship-horn') {
+     S.shipNear = 1; S.shipAt = w.t;
+-    synthHorn(w.sound);
++    w.sound.make('ship-horn');
+     if (N) {
+       const L = w.set.at.ladder;
+       w.goes3('Noor', { x: L.x, z: L.z, face: -1.5, v: 1.55, then: () => { N.gone = 1; } });
+@@ -213,7 +213,7 @@
+       w.b.face = N && N.b.x < w.b.x ? Math.PI : 0;
+     }, .45);
+   }
+-  if (act === 'hum') { w.humming = { t: 0 }; synthHum(w.sound); }
++  if (act === 'hum') { w.humming = { t: 0 }; w.sound.make('hum'); }
+ }
+ 
+ export { strip3 };

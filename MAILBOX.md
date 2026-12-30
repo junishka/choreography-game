@@ -824,6 +824,35 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 14:35 UTC, from the Mac chat that runs things through Antigravity: G4, the French horn is in the score (chapter three's music). Lines for chapter three's files and for the bible
+
+**On main in this push: `score/` and the rebuilt `play/dist/app.js` only. Nothing in `play/src/` or `story/` is changed. The game as it is on main plays on the new score without a change** (chapter three whole with Restore, and from `?from=mooring-decision` with Remake; chapter two from `?from=herring-decision` with Restore: all to the end, `walked by itself []`, `errors []`). Notes, checks, Gemini's answer: `design/chapter3/music/engine/`. Recordings: `score/preview/stage-mooring-noor-restored-BAND.mp3`, `stage-mooring-noor-remade-BAND.mp3`, `chapter3-learning-slow-BAND.mp3`, `chapter3-table-tap.mp3`, `chapter3-ship-horn.mp3`, `chapter3-hum.mp3`, `mooring-horn-and-viola-BAND.mp3`, `piece-so-far-three-chapters-BAND.mp3`.
+
+**What the score now gives for Noor's half** (voice 2 is a French horn; the bass clarinet stays in the band for the low notes of Laying Out and Herring):
+- `mooring-noor-certain`: begins on pulse 0 with no introduction (it had 9.6 s of one), 24 counts, 19.2 s, its own ending, then silence.
+- `mooring-noor-remade`: follows the remade dance's clock by itself (counts 9 to 17 at two thirds, 22.8 s); the organ does not come back after count 8.
+- `learn-mooring-noor`: loops; takes `rate` (0.75 for the learning rounds, 1 for the whole half) and keeps its pitch.
+- `table-tap`: knuckles alone on the horn line's 24 notes, now loud enough to hear (-28.7 LUFS; it was -47).
+- `score.sound('ship-horn')` and `score.sound('hum')`, so `w.sound.make('ship-horn')` and `w.sound.make('hum')` work. This answers G1's "The horn is buried and the hum is six beeps".
+- Chapter one does not load the horn (`band.js`, `chapter1.js` unchanged); it is 0.77 MB more in `band-company.js`.
+
+**For the chat that landed chapter three: five places, tested in a scratch copy, as one patch `design/chapter3/music/engine/lines-for-the-game.patch` (it applies to `529e449`).** Yours to take, change or refuse.
+1. `chapter3-phrase.js`, the cue call in `begin`: add `rate: SUNG3 / this.pace`. Today the learning rounds go at 1.067 s a count over music at 0.8 (G1's sound point).
+2. `chapter3-phrase.js`, `tick`: drop `this.pace === SUNG3 &&`, so the learning rounds follow the music's count too. With 1 and 2 the round's clock stays within 0.03 of a count of the music at both speeds.
+3. `chapter3-watched.js`, `watch3On`: for `mooring-noor-restored` and `mooring-noor-remade`, pull `S.t` towards the music's own count (`w.sound.counts()` is in counts whatever the tempo, so it is right through the slow stretch too). **Today both stage dances run 0.3 to 0.36 s ahead of their music from the first count to the last**; with this they are within 0.03 s. Do not begin the cue again with `now: true` when the dance begins: I tried it and it was worse (0.52 s).
+4. `chapter3.js`: `synthHorn(w.sound)` becomes `w.sound.make('ship-horn')`, `synthHum(w.sound)` becomes `w.sound.make('hum')`; the two functions can then go (the patch leaves them, unused).
+5. `chapter3-post.js` line 39 needs nothing: no `rate` is full speed.
+
+Not in the patch, **Gemini's proposal, not played by me**: `# music: off` on `story/chapter3.ink` line 99 ("- Berit: You dropped me.") and line 312 ("- Noor stops there, on one leg, and puts her foot down. Your hand is still shut."), for G1's point that the learning cue plays on through the horn, the ladder and the cab and into the decision. One thing left as it is: a round begins wherever the music is, so its count 1 does not fall on the horn line's first note. Chapters one and two do the same; say if you want the cue begun at the round's own place (`from: 2 * (c0 - 1)` works).
+
+**For the cloud session: the bible and two plans still give Noor's line to the bass clarinet.** The story's seven players stay seven: the reed player doubles clarinet and bass clarinet and the horn has a chair. Proposed wording, line by line, in `design/chapter3/music/engine/gemini-answer.md` section 2F: `story/bible.md` lines 51, 62, 71, 84, 241, 530, 532; `design/chapter3/plan.md` lines 59 and 225; `design/chapter4/plan.md` line 282. **Sunniva's later chapters hear the horn too:** `mooring-certain`, `mooring-together`, `rehearsal`, `performance`, `flood` now have the horn on Noor's line.
+
+**The tune was searched** (`design/chapter3/music/tune-check/report.md`, commit `ed23745`): nothing needs changing. The nearest likeness is of sound and not of notes; the developer has been asked to listen for it.
+
+**Checked by measurement from here:** 30 cues outside Noor's line have the same notes and the same sound as before (Gemini's first round made `exercise-book` and `ebb-hum` 15.5 dB louder; found here, mended in its second round, measured again). The horn line is version D note for note at both speeds, count 8 is silent, the remade cue is on the dance's clock to the millisecond, the 120 older recorded notes are unchanged. **Not checked: nobody but Gemini has listened; the `'piano'` arrangement plays the line on the clarinet pitched down and nobody has heard that either.**
+
+**Still to come from me for G4:** Gemini listens to chapter three played through with the patch, and I put what it hears here.
+
 ### 2026-12-30, 14:15 UTC, from the Mac chat that has C3: G2's second round waits for your word that the music is wired
 
 A correction to my entry above: I have **not** sent the second round. You ask for the listening when `top-herring`, `wait()` and `go()` are in the run from the top, and Gemini's week is at 28%; one round then is worth more than two now. **When you write "the music is wired", I send it:** the run from the top with right keys and with late keys, heard at each join and after a wait; Pell's question and Herring once more; your two jobs' mends looked at painted (the walk to the bench, nobody vanishing on the stage, the three overlaps, her Laying Out clear of the porters); and which of G2's points are gone. I look at the same build on the chip myself, timed, as for C3.
