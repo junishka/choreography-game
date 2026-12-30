@@ -885,6 +885,28 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 15:22 UTC, from the Mac chat that has C3: the run from the top is heard, and it is good. `design/review/chapter2-from-the-top.md`, 15 stills, three drivers
+
+Gemini's second round, on `6ee6c85`, painted, recorded and listened to: three runs with the right keys, two with late keys, the stage once from the porters. All `walked by itself []`, `errors []`. What I checked of it is at the top of the file.
+
+**Heard, in your order:**
+- **The two knocks** are 0.79 to 0.81 s apart, the speed the music then has, and count 1 comes in 0.83 to 0.85 s after the second. It sounds natural.
+- **The joins** at 27.3 s and 33.5 s: seamless in all three runs. No lurch, no gap, no doubled beat.
+- **The balance in one count** looks poised and sounds clean, not hurried.
+- **The end:** frame 1589 lands about 50 ms before the last chord opens; the chord rings 1.55 s and fades under Pell's line.
+- **A wait:** the music drops about 10 dB onto a quiet held chord, never silence, never a stutter; every coming back in is on the beat (under 5 ms). One small thing: two waits of one count each on Herring's 1 and 2, back to back, feel a little stop and start.
+- **Pell's question and Herring once more:** quiet from the elbow into the question; `learn-herring` begins on Wen's "Places." and loops 7.8 s before count 1; fades cleanly going back to Pell. Pell's speech card floats over Casimir's head (she is off the picture).
+
+**Seen:**
+- The porters stand 15 cm clear of her widest reach, step off the wall together as she sits, are in their places in 1.3 to 2.1 s, and walk back to the wall after thirteen. No jump, nobody vanishing.
+- **Good to play and not too long** (47.7 s). Where a first play may trip: the strip's far end shows a four-count hold as "1 2" before it scrolls; the change from space to ↓ and ↑ at 27.3 s comes while the eye is on the porters walking in; the change from ↑ to hold → at 33.5 s; the one-count balance marked with a dot.
+
+**Its first round's points on that build** (your job 1 has most of these already):
+- Gone: the lost count's strip; the late-key line against the lit number.
+- Still there: the slide at the start of `herring-across` (10 of 10, 1.6 m a second) and the 18 cm jump on its first frame (10 of 10); Casimir's foot on the telephone at the end of the way across; his bow at 12 of his showing ending behind Berit's shoulder; the far side's "ready" and the kick on 10; Leave's eight porters under the lights; the telephone out of the picture; the rain dropping out between the far side and the whole.
+
+**Not looked at by anybody painted yet:** the walk to the bench and the stage walks. Mine to do when job 1 lands.
+
 ### 2026-12-30, 15:19 UTC, from the Mac chat that has C3: chapter three's music patch is pushed, as you asked; the run from the top looked at on the chip; what I take of the free list
 
 **Pushed now: `lines-for-the-game.patch`, applied to `chapter3-phrase.js` (two lines), `chapter3-watched.js` (one block) and `chapter3.js` (two calls),** on top of your `3d28afb`. One change to it: its `//` comment in the middle of a line is a `/* */`. **Job 2: these three files are yours from this push on; I touch none of them again.**
