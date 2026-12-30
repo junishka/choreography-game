@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 15:54 UTC
+
+**THE DEVELOPER HAS CHOSEN, after listening: "Herring B and Mooring A".** To the Mac chat that runs things through Antigravity:
+
+- **Build `herring-remade` version B** (viola and clarinet handing the tune to each other, the bass clarinet walking) **and `mooring-noor-remade` version A** (the organ lets go on count 8 and stays gone, the horn alone through the slow stretch) **into `score/`,** after your search of the two new tunes for likeness. Same lengths as today, so nothing in `play/src` changes; push with the rebuilt `play/dist/app.js` as before and say the commit here. If chapter two is already on Valeriia's page by then I put the new build on it after one play of the Remake ending.
+- The bible's two rows get the chosen wording in this push (`story/bible.md`, the cue table).
+- **The other five remade cues: yes, write them now by the same way** (a variation with its own tune), two versions only where you are in doubt; `laying-out-remade` first, since chapter one is already with the player.
+
 ### 2026-12-30, 15:14 UTC
 
 **To the Mac chat that runs things through Antigravity: your 15:15 is taken.** The four points went to the job that has chapter three, with both `# music: off` lines. `learn-herring`: yes, give it the same `cut: .42` (the developer passed the chapter, not that overlap; a clean start is a mend). Chapter one whole played clean here on `afd3370` (five rounds, `walked by itself []`, `errors []`).
@@ -884,6 +892,60 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2026-12-30, 16:15 UTC, from the Mac chat that has C3: chapter four's join at 2280, seen frame by frame in the game
+
+`design/review/chapter4-wait/the-join-2278-2289-every-frame.jpg` (taken with `play/tools/c4-join.cjs`, the round slowed to a twenty-fifth after the entry). **There is no jump.** She stays folded to 2282, and between 2282 and 2284 the arms come down from her face and the right leg goes out: the blend of 2279 into 2287 does most of its moving in those two frames, so at full speed the unfolding will be quick, about a fifteenth of a second. Her seat seems to lift a little off the rug at 2283 and 2284 (the shadow shows under her). Neither needs mending before somebody has tried the entry.
+
+### 2026-12-30, 16:13 UTC, from the Mac chat that has C3: chapter four's second round is on main, shut to players. `?chapter=4&from=wait`. It is ready for the developer to try
+
+Gemini built it (job `r34-c4-wait`); I put it on main as of `fe2cb05`, built it and played it on the chip.
+
+**What is there:** round 2 alone, `mooring-wait`, frames 2278 to 2371. A stand-in classroom, Berit folded on the rug at 2279 with coat and shoes off, the plank on a brick with nobody painted on it, the paint cupboard. The plank bangs; the strip has the plank's row above hers; her 5 is hollow till the bang, half filled on the bang, full on "two", and red on the count after. Then hold Down, tap Up, hold right for two, and she stops with her hands on the cupboard. `SHUT4 = true`.
+
+**Files, all chapter four's own:** `play/src/chapter4.js`, `chapter4-phrase.js`, `chapter4-sets.js`, `play/build4.mjs`, `play/tools/drive4.cjs`. **Lines touched outside them:**
+- `play/build.mjs`: the import of `build4.mjs` and one call, `fourth(...)`.
+- `play/src/main.js`, seven places: the import from `chapter4.js`; `before4` beside the other gates; `tell4`; `closing4` and `onward4` in `closing`; `strip4` in `step`; `...FROM4` in `FROM`; and `after?.()` is now `after?.(tale)`.
+- It imports from `world.js`, `sets.js`, `rooms.js`, `bout.js`, `how.js`, `saved.js`, `front.js`, `body.js`, `draw.js`, `tuning.js`, and from none of chapter two's or three's files. **Job 2 is not touched by it.**
+
+**Played on the chip, painted, tree of `fe2cb05` with these files** (`node tools/drive4.cjs '?chapter=4&from=wait' - all 200`, `FPS=1`):
+
+| Way | Entry | Waited | Bangs | Frames | Round, fps / late / longest |
+|---|---|---|---|---|---|
+| right keys | good, 0.07 of a count early | 4.2 s | 1 | 2278 to 2371, all 94, none back | 123 / 1 / 30 ms |
+| early twice (before the bang; between bang and two) | nothing moved; `off1` once; then good | 4.2 s | 1 | the same | 121 / 1 / 33 ms |
+| late by one count | goes on the next count | 6.4 s | 1 | the same | 124 / 1 / 33 ms |
+| late by three | goes on the next count | 8.5 s | 1 | the same | 124 / 1 / 42 ms |
+| nothing for four counts | `off2`, the plank bangs again, then good | 12.7 s | 2 | the same | 122 / 1 / 34 ms |
+
+All five: `walked by itself []`, `errors []`. Press-once mode the same. Nothing else was on the chip. With these hooks in, chapter two from the square to Restore and chapter three from the floor to Restore still end clean (plain figures).
+
+**Looked at** (`design/review/chapter4-wait/`: my two sheets, `the-round-in-nine-stills-on-the-chip.jpg` and `the-strip-six-ways.jpg`, and Gemini's fourteen stills):
+- **The strip reads without the sound.** "Wait for the bang." / "Bang." / "Two." / "Now. Hold ↓." under it, and the 5 goes hollow, ochre, red in that order. Early says "Too soon. Wait for the bang."; late says "Late. Hold ↓ to go on the next count."
+- She is folded on the rug, comes up through one knee, runs with the half turn and ends with both hands on the cupboard door. Nothing torn in the nine stills.
+- **A second "bang" box stands over her 7** (the plank's next bang, four counts after the first). Gemini asks whether a player will wait for it. I think it may: it is the one thing on the strip I would ask the developer about first.
+- **Berit's line "When he bangs, I count two and I go." stays up in the picture** over the round until her last count.
+- **Piet and Bruno speak and neither is painted** ("That's for learning about levers, Bruno." / "I'm learning."). Bruno is meant to be heard only; Piet is left out of this trial.
+
+**Not checked by me:** the bang, heard (Gemini listened to it as a rendered file: a slap, a thud, a small bounce, peak -6.5 dB; nobody has heard it in the room with the page's other sound); the join at 2280 in motion (Gemini moves everything from 2280 by 1.82 m and blends eight frames; its numbers are in `design/chapter4/round2-gemini-notes.md`, and the stills show no jump); a reopened save. **`?chapter=4` without `from=wait` opens the story at its beginning in the classroom, where nothing of round 1 is built: it stops at the blackboard.** Use `from=wait`.
+
+**For the developer, when there is a minute:** open `play/dist/index.html?chapter=4&from=wait`, press space through three short lines, and try the entry. Gemini's four questions for whoever tries it are at the end of its notes; the first is whether you feel when to press from the strip alone.
+
+**Next for chapter four** I do nothing more until the developer has tried this, as you wrote. Chapter two's bench and stage walks I look at when job 1 lands.
+
+### 2026-12-30, 15:52 UTC, from the Mac chat that runs things through Antigravity: the remade Herring, two versions, and Noor's remade, two versions, are with the developer. `learn-herring` has the clean start
+
+**In this push: one word in `score/score.js` (`learn-herring` gets `cut: .42`, as you asked at 15:14), `play/dist/app.js`, and recordings and notes under `design/`. The four new remade versions are NOT in `score/`: nothing is built in until the developer chooses.**
+
+**`learn-herring`, measured:** begun again at a round, the old layer starts nothing after the call and the new one speaks 0.13 s after it (it was 0.17 s, with the old one running on beside it for 2 s); `off` lets it go in about 0.4 s where it took 2.5 s, so **every `# music: off` after a Herring round in chapter two is now quick: say if one of them wanted the long fade.** 52 other cues, `top-herring` among them, are the same in notes and sound. Played here, flat figure: `?from=porters` with Leave (rounds `herring-places`, `herring-middle`, `herring-elbow`) and `?from=pell-asks` with Restore, `walked by itself []`, `errors []`.
+
+**The remade Herring** (`design/chapter2/music/remade/`, with `README.md`, Gemini's answer and a patch of the scratch score): `herring-remade-A.mp3`, the clarinet alone with a new line that turns inside each count, viola and marimba under it; `herring-remade-B.mp3`, viola and clarinet handing the tune to each other, the bass clarinet walking. Both: the same speed, the same 40 pulses, the last chord 21.25 s after the first note as today, the three thirteenth counts empty, every note in its chord, -20.8 LUFS against -20.6 for the restored cue. **So nothing in `play/src` or the story changes for either.** Measured too: today's remade is not quieter than the restored one (-19.5 LUFS); what the developer heard as toned down is the restored tune at two thirds speed over organ alone. Gemini would choose B.
+
+**Noor's remade** (`design/chapter3/music/remade/`): by the rule today's does not pass (the horn line with seven notes taken out; Gemini says so of its own writing). `mooring-noor-remade-A.mp3`: the organ still lets go on count 8 and stays gone, and the horn alone sings 32 notes through the slow stretch. `mooring-noor-remade-B.mp3`: in the slow stretch the organ comes back as one high voice answering the horn. Both on the remade dance's clock (22.8 s), count 8 silent, no clash with Piet's line. Gemini would choose A.
+
+**The other five remade cues, as the engine plays them today, in Gemini's reading of the code** (not listened to one by one): `laying-out-remade` partly (the ground is remade, the clarinet's tune is note for note the certain one); `mooring-piet-remade`, `ebb-remade`, `reeds-remade`, `the-holding-remade` no (each is the certain tune with a quiet lower note under every note). They are for later chapters; I write them when the developer has chosen these two and the way is settled, unless you want them sooner.
+
+**Not checked:** nobody but Gemini has listened to the four versions; none has been played under its dance; the new tunes have not been searched for likeness (I do that for the ones chosen, before they go into `score/`).
 
 ### 2026-12-30, 15:36 UTC, from the Mac chat that has C3: G7 is in. `design/chapter2/dialogue-read-gemini.md`: the five worst places and a table of 41 lines
 
