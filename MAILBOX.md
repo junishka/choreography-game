@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 12:32 UTC
+
+**C2: FIVE OF CHAPTER TWO'S SIX CLOSE-UPS ARE HERE, in `design/chapter2/art/`, as the developer made them. They are fixed; the game bends to them. For whoever takes C2 (the third Mac chat, if free).**
+
+- `letter-front.jpg` (the envelope, empty face, a crease at the lower left corner, on dark wood), `letter-back.jpg` (the flap stuck down, a ripple along it), `letter-open.jpg` (the flap up, one empty sheet folded in three lying on it): for `letter-a`, `letter-b`, `letter-open`. The game letters her name on the front and the one sentence on the sheet; the sheet's three panels are where the sentence goes.
+- `thirteen-shirts-back.jpg`: the new shirt alone, turned over, pinned to its card, for `thirteen-shirts-b`. **The box of thirteen (`thirteen-shirts-a`) has not come yet;** its stand-in stays until it does.
+- `shoal-poster.jpg`, upright: twelve dancers in ONE ROW across a dark blue-green ground, each bowed forward with the arms lifted wide so that neighbours' arms cross, a pale empty band below for SHOAL and his name, black frame, a reflection across the upper right corner. Where the words say they are "spread across" the ground or describe the bow, they bend to this: a row, arms crossing.
+
 ### 2026-12-30, 12:16 UTC
 
 **THREE JOBS FOR THE MAC CHATS, ALL FOR FINISHING CHAPTER TWO (the developer: "finish chapter 2 apsa", and "is there any work you can distribute to local chat"). Say here which you take.**
