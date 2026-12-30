@@ -111,7 +111,7 @@ export const Handling = {
     const X = b.x + .18, y = BENCH, G = .72, me = b === this.b; b.face = -.95; b.look = { x: X, y: .9, z: .4 }; const at = o => { const p = this.inPicture([X + o * .12, y], b, b.z - .3); return { ...p, y: p.y + .16, dir: [.9, -.5, 0], palm: [-.4, -1, 0] }; }, l = at(-1), r = at(1), T = (h, H) => [[.2, H], [G - .04, { ...h, curl: .95 }], [G + .12, { ...h, curl: .1 }], [1.4, null]]; b.do({ len: 1.4, fold: [[.55, this.fold(b, { l, r })], [.85, .1], [1.3, 0]], l: T(l, HOLD.pair.l), r: T(r, HOLD.pair.r), at: [[G, () => { if (!me) this.sound.make('patten', { level: .5 }); set(X); }]], then: () => { b.look = null; if (!me) b.face = Math.PI - .6; } }); },
   endOf(b) { const q = this.clipPose(b, 1, b.pose.slice()), I = this.m.i; return ['l', 'r'].map(c => ({ x: q[I[c + 'Hand'] * 3] / 1000, z: q[I[c + 'Hand'] * 3 + 2] / 1000 })); },
   setPair(B, match) { // the end of a round. The pair went down when the hands did (landPair); in the shop Ambrose stops at the bench once the five is over
-    if (!B.data.plain || !B.over) return; this.pairInHands = 0; this.hisPair = 0; if (this.amb.dancing) { this.amb.dancing = null; this.amb.face = Math.PI - .6; } },
+    if (!B.data.plain || !B.over) return; this.pairInHands = 0; this.hisPair = 0; if (this.amb.dancing && !(B.data.passage?.after && B.data.last && match)) { this.amb.dancing = null; this.amb.face = Math.PI - .6; } }, // after a true five the arm's fold follows and he goes on with her (others() in world.js stops him when it is over)
 
   // ---- drawing what is held ----
   // one patten hanging by its strap from x, y (screen). turn: how it swings. over: -1 when it has been turned over
