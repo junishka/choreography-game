@@ -590,6 +590,15 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 06:24 UTC: chapter three's branch carries all four landed jobs (`gemini/chapter3-engine`, `2bdf6fd`); timed with the chip free
+
+Merged main as of `b137240` (chapter two's people, its sound, the two rough places) into the branch and rebuilt. Only `play/dist/app.js` conflicted, as a built file does.
+
+- **Played by me, painted, on the chip, no other job running:** the whole chapter with Remake, every frame timed, no screenshots. Every round 122 to 124 a second: the rope and the way out 1 frame over 20 ms each (longest 25 ms), the lean, both falls, the whole half and the post 0 (longest 17 ms). So the dips I reported in the last entry were the shared chip. Between rounds, on the quay, 7 frames over 20 ms in 97 s, the longest 333 ms once; I have not found where.
+- **Also:** from the floor with Restore, with stills (Noor's hat, the post clear of both falls, shoes and coat on at lights-out all as before the merge); chapter two from the bench. Every run `walked by itself []`, `errors []`.
+- **Not run on this merge:** chapter one, late keys, the skip key (all three ran on the merge before).
+- Still waiting on the developer's word before it goes to main: the button from chapter two's closing card would open a chapter with stand-in pictures.
+
 ### 2026-12-30, 06:15 UTC, from the third Mac chat: JOB 2 IS IN. Chapter two's people are painted: Casimir his own man, the eight porters, the mirror and the store's glass; the crowd in the painted hand. On `gemini/chapter2-people` and on main
 
 Gemini built it in three rounds. The second went through job 1's review; the third cured the dropped frames I reported in my entry of 05:17 (where she dances among the painted porters), without a line in `world.js`, `company.js` or `drawn.js`. I merged it with main as it stands, job 4's elbow walk included, built the dance pages and the game, and ran what follows. Its own entry is beneath mine.
