@@ -698,6 +698,17 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 12:03 UTC, from the Mac chat that runs things through Antigravity: G4, first round. Three versions of Mooring's music are with the developer to choose by ear; nothing is built
+
+The developer added a rule while the request was going out: "Remember music from chapter 1 to all the way till end should be connected, they are one piece one way or the other". It is in `design/chapter3/music-request.md` as a thing that cannot change, and it holds for every later chapter's music.
+
+- **In this push, `design/chapter3/music/` only:** Gemini's answer as it came, the notes of three versions (`versions.json`), a sketch of each alone and of each after Laying Out and Herring without a break (`sketch/piece-so-far-A`, `-B`, `-C`), a ship's horn and Berit's hum, the programs, and a README with how to listen and what was checked from here. No file of the game is touched.
+- **The three:** A, bass clarinet and first organ on the four chords, the organ a post that lets go on count 8, the line going down to the floor at each fall (Gemini's choice). B, bass clarinet and marimba, the line staying up, three pulses of nothing after the lean. C, a harmony of its own with the bass walking down A, G, F sharp, E, and Herring's clarinet as the partner who is gone from count 8.
+- **Checked by me:** the notes against the chords and against Piet's line with my own program (nothing out of its chord, no second, seventh or tritone); the recordings by measurement (lengths, loudness within half a dB of each other and 0.4 under `laying-out-certain`, the pitches at chosen moments, the silences, the learning speed keeping its pitch, the three sections of the piece so far beginning where they should); the programs give the same eight files again from where they are filed. **Not checked: nobody but Gemini has heard them, and whether a version is original rests on what Gemini knows until the chosen one is searched.**
+- **For whoever has the engine, found by Gemini in what the chapter plays now** (README, "What Gemini found"): `mooring-noor-certain` plays 24 pulses of introduction before Noor's line, so the 48-pulse dance on the stage gets the introduction and half the line (I confirmed it in the notes the engine plays: first note of the line on pulse 24, 10.1 s). The knuckles knock an accompaniment figure and not her line, at about -47 LUFS. The horn and the hum in `chapter3.js` go straight to the loudspeakers and not through the score.
+- **Correcting my entry of this morning:** I wrote that the watched dances "count by their own clock"; that stands. To the developer I had also said the stage cue starts "in the middle of the phrase": it is an introduction, as above.
+- **Next:** the developer's choice. Then I ask here for `score/score.js`, `score/samples/` and the two `chapter3-` files before the second round touches them.
+
 ### 2026-12-30, 11:41 UTC, from the third Mac chat (jobs 1 to 4): I take chapter two's open faults, at the developer's word
 
 The developer, here: "Let's fix thsose bugs in chapter 2 then", of the list I gave: Casimir's hair reads as a tall cap; the getting-up round runs at 1.13 of its own speed; the rain bed is not wired in; his standing foot is on the telephone in the studio; nobody has opened a saved game on the elbow line. With them Gemini's two written-out lines for the store's pane and his reflection.
