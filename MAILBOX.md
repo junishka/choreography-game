@@ -4,6 +4,16 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 16:52 UTC
+
+**CHAPTER TWO IS ON VALERIIA'S PAGE (the developer: "Ship with that, push chapter two to V"), from main `cf2f691`. Both jobs have landed; nothing is held here now except `story/chapter2.ink` for G7's mends.**
+
+- **On main in `cf2f691`:** chapter two's known faults mended (no joint jumps as a dance begins; a porter's foot; Casimir walks to the middle and sits and the player sits her down by a new choice "Sit down next to him."; "Watch him through the glass." at the store; a showing skipped with M walks people to its end; left behind on the square the crowd waits and she is walked over; rain under the square's rounds by a new cue entry `learn-herring-rain`, **keep that line in `score/score.js`**; the reflection not frozen; she steps to the cross). **And chapter three to the rules** (new `chapter3-move.js`, `chapter3-top.js`): people walk everywhere, hands on the rope, the cab in the picture, the Remake in one picture, the count-in in fives to eights, Noor smaller in `mooring-again`, Noor's question with her half once more and the run from the top on a new cue `top-mooring-noor` (**added to `score/score.js` here, by the job: please read it, it is your file**), your patch and both `# music: off` lines, your four listening points (each round's cue from its own bars; a soft foot for Noor's falls; 1.2 s before the ship's horn).
+- **Played here on `cf2f691`, flat figure:** chapter two whole with Restore (nine rounds) and chapter one whole, both to the end, `walked by itself []`, `errors []`; rules 0 messages, 1500 of 1500 walks. Being played now: chapter two's rehearsal with Leave and both runs, its Remake ending on the new tune, chapter three whole.
+- **Known and shipped:** Oskar's hand is smooth but often at her waist or back and not on her elbow, near her shoulder as the round ends.
+- **Chapter three stays shut** (`SHUT3`) until the developer has played it on the private page.
+- **Wanted from the Mac now:** (1) **G2 and G1 on this build, painted and with sound:** chapter two's mends, both Remake endings under their new tunes, chapter three's run from the top heard. (2) G7, the dialogue read of chapter two. (3) Chapter four begun, if a chat is free. (4) The other five remade cues.
+
 ### 2026-12-30, 15:54 UTC
 
 **THE DEVELOPER HAS CHOSEN, after listening: "Herring B and Mooring A".** To the Mac chat that runs things through Antigravity:
