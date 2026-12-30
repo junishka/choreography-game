@@ -46,7 +46,41 @@ def make(rows, brights):
             out.setdefault('band-' + inst, {}).setdefault(str(midi), []).append(t)
     return out
 head = "// Made by make-band.py from the outside musician's own program. Single notes as MP3 inside the script, so that a page opened from a file can use them.\n"
-c1 = make(need['c1'], [.86, 1.12]); l, r = K.build_room_ir(rt60=1.85); room = pack(np.column_stack([l, r]), '256k', 2); c1['band-room'] = {'0': [{**room, 'cents': 0, 'dur': 2.4}]}
-for f, s in (('band.js', c1), ('band-company.js', {k + '+': v for k, v in make(need['co'], [1.0]).items()})):
-    open(os.path.join(here, f), 'w').write(head + 'export default ' + json.dumps(s) + ';\n')
-    print(f, os.path.getsize(os.path.join(here, f)), {k: sum(map(len, v.values())) for k, v in s.items()})
+def load_js(path):
+    if not os.path.exists(path): return None
+    s = open(path).read()
+    return json.loads(s[s.index('{'):s.rindex('}') + 1])
+def has_take(existing, slot, midi, dur, chord, fade):
+    for t in existing.get(slot, {}).get(str(midi), []):
+        if t.get('chord') == chord and bool(t.get('fade')) == bool(fade) and abs(t.get('dur', 0) - dur) < 0.08:
+            return True
+    return False
+rebuild = '--rebuild' in sys.argv
+c1_path, co_path = os.path.join(here, 'band.js'), os.path.join(here, 'band-company.js')
+if rebuild or not os.path.exists(c1_path):
+    c1 = make(need['c1'], [.86, 1.12]); l, r = K.build_room_ir(rt60=1.85); room = pack(np.column_stack([l, r]), '256k', 2); c1['band-room'] = {'0': [{**room, 'cents': 0, 'dur': 2.4}]}
+    open(c1_path, 'w').write(head + 'export default ' + json.dumps(c1) + ';\n')
+    print('band.js', os.path.getsize(c1_path), {k: sum(map(len, v.values())) for k, v in c1.items()})
+else:
+    c1 = load_js(c1_path)
+    print('band.js unchanged', os.path.getsize(c1_path))
+if rebuild or not os.path.exists(co_path):
+    co_all = make(need['co'], [1.0])
+    for k, v in make(need.get('co_extra', []), [1.0]).items():
+        for m, takes in v.items(): co_all.setdefault(k, {}).setdefault(m, []).extend(takes)
+    co_out = {k + '+': v for k, v in co_all.items()}
+else:
+    co_out = load_js(co_path)
+    added = 0
+    for inst, midi, steps, prev, chord, fade, _ in need.get('co_extra', []):
+        midi, steps, prev, fade = int(midi), float(steps), int(prev), int(fade); chord = int(chord) if chord != '' else None
+        dur, slot = round(steps * STEP, 2), f'band-{inst}+'
+        if has_take(co_out, slot, midi, dur, chord, fade): continue
+        t = pack(note(inst, midi, steps, prev, chord, fade, None), RATE.get(inst, '72k')); t.update(dur=dur, cents=0)
+        if chord is not None: t['chord'] = chord
+        if fade: t['fade'] = 1
+        co_out.setdefault(slot, {}).setdefault(str(midi), []).append(t)
+        added += 1
+    print('band-company.js appended', added, 'new takes')
+open(co_path, 'w').write(head + 'export default ' + json.dumps(co_out) + ';\n')
+print('band-company.js', os.path.getsize(co_path), {k: sum(map(len, v.values())) for k, v in co_out.items()})

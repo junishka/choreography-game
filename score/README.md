@@ -24,7 +24,9 @@ There is no flute and no separate bass. Low notes come from the bass clarinet, a
 
 The score's base clock is 150 pulses to the minute (a pulse is 0.4 s). Chapter one and the whole-company cues keep this clock unchanged (`rate: 1`).
 
-A cue may set `rate` (or pass `rate` to `cue()`) to scale its pulse rate (`pd = 0.4 / rate`) while keeping recorded single notes at their own pitch and releasing held notes cleanly at the shorter duration so they do not pile up or bleed into rests. Chapter two's Herring cues (`shoal`, `herring-certain`, `herring-remade`, `learn-herring`, `count-lost`) run at `rate: 1.101`, giving a pulse of 0.3633 s and three pulses to a count of 1.090 s (matching Herring's captured 32.7-frame count at 30 fps).
+A cue may set `rate` (or pass `rate` to `cue()`) to scale its pulse rate (`pd = 0.4 / rate`) while keeping recorded single notes at their own pitch and releasing held notes cleanly at the shorter duration so they do not pile up or bleed into rests. Chapter two's Herring cues (`shoal`, `herring-certain`, `learn-herring`, `count-lost`) run at `rate: 1.101`, giving a pulse of 0.3633 s and three pulses to a count of 1.090 s (matching Herring's captured 32.7-frame count at 30 fps). `herring-remade` runs at `rate: 0.734` (two thirds of that speed, 0.5450 s a pulse, 1.635 s a count, 21.25 s for thirteen counts).
+
+A piece-so-far cue (`top-herring`, built from the `STRETCHES` table) runs across several speeds in one unbroken cue without a gap or fade: Laying Out (34 counts of 2 pulses at `rate: 1`, 0.8 s a count, plus 4/30 s breath at the end of count 34, 27.333 s), the getting up (`rise`, 5 counts of 3 pulses at `rate: 45/46`, 1.2267 s a count, to 33.467 s), and Herring (13 counts of 3 pulses at `rate: 1.101`, 1.0899 s a count, ending at 47.636 s with a final chord, the room's tail and silence). Later chapters add a stretch entry in `STRETCHES` and one line in `CUE_TABLE`.
 
 - At `rate: 1`, one five lasts 2 s. Forty fives are 80 s, the Holding as written.
 - The solo is 1, 2, 3, up to 25 and back to 1: 625 pulses, 125 fives, 4 minutes 10 seconds.
@@ -44,9 +46,26 @@ const stop = score.onCount([7, 4], (c) => {
 
 // or a voice's own phrases
 score.onCount('herring', (c) => {});
+
+// or a piece-so-far cue's stretches ('laying-out', 'rise', 'herring', ...)
+score.onCount('top-herring', (c) => {
+  c.stretch; c.count; c.of;            // 'rise', 2, 5
+  c.countSeconds; c.countMs;           // 1.2267, 1226.7
+  c.heardAt; c.nextCountHeardAt; c.endHeardAt;
+});
 ```
 
-Times are on `performance.now()`. Lists count from the start of the cue, so start it with `{ from: 0, now: true }`.
+Times are on `performance.now()`. Lists count from the start of the cue, so start it with `{ from: 0, now: true }`. Passing `'stretch'` (or a callback directly as `score.onCount(fn)`) follows any active multi-stretch cue. Existing forms (`[7, 4]` and voice ids) work unchanged on all other cues.
+
+### Waiting and going on
+
+```js
+const holdHeardAt = score.wait();                  // finish the count, then hold quietly on the chord
+const resumeHeardAt = score.go();                  // go on at the next count of the vamp
+const resumeSoon = score.go({ by: 'pulse' });      // or at the next pulse of the vamp
+```
+
+During a stretch cue (`top-herring`), `wait()` finishes the count that is playing and then holds: the tune stops, the band keeps the pulse quietly on the chord it is on, and the count does not advance. `go()` continues from the count where it stopped at the next count (default) or pulse (`{ by: 'pulse' }`) of the vamp, shifting every later join and ending by the exact time waited. Both return when the hold or going-on will be heard on `performance.now()` (or `null` if not applicable). `wait()` holds before a count if called at least `50 ms + score.latency()` before that count's `heardAt`; later than that, that count finishes and the hold starts on the next one.
 
 ### Go, hold, let go
 
@@ -67,7 +86,7 @@ const c = score.clock();                                  // the position now, o
 
 - Both carry `pulse`, `sinceCue`, `placeInFive`, `fives`, `counts` (one per voice, with `count`, `of`, `begins` and `phrase`), `accents` (ids of voices starting a phrase), `solo` (`{ group, place, rising }`), `field`, `inStillness` and `cue`.
 - Pulse events add `heardAt`, plus `time` and `gridTime` on the audio clock.
-- `clock()` adds `phase` (0 to 1 through the pulse), `period` (seconds per pulse, `0.4 / rate`), `rate`, `nextPulseAt` (audio clock), `nextPulseHeardAt`, `nextFiveAt` and `nextFiveHeardAt`. Use it for anything drawn every frame.
+- `clock()` adds `phase` (0 to 1 through the pulse), `period` (seconds per pulse, `0.4 / rate`), `rate`, `waiting`, `nextPulseAt` (audio clock), `nextPulseHeardAt`, `nextFiveAt` and `nextFiveHeardAt`. During a stretch cue (`top-herring`), `clock()` also carries `stretch`, `stretchIndex`, `count`, `of`, `countPhase`, `countSeconds`, `countHeardAt`, `nextCountHeardAt`, `waitPending`, `waitHeardAt`, `resumeHeardAt`, `waitedSeconds` and `vampPhase`, with `period` and `rate` giving the active stretch's own speed. Use it for anything drawn every frame.
 - `ahead` can be up to 0.6 s. Events arrive in batches about every 40 ms. After a pause, times given before it no longer hold.
 - Everything is reported as heard, with the output delay the browser reports taken off. Bluetooth headphones often under-report theirs, so keep a manual offset setting.
 
@@ -199,6 +218,7 @@ The tune is the same in all three, so only the ground under it tells which divis
 | `setTape(0..1 or null)` | Overrides every cue's tape. `null` gives it back. |
 | `setFocus(i or null)` | Brings one voice forward. |
 | `onPulse`, `onCount`, `clock`, `measure`, `lead`, `leadEnd` | See "The clock". |
+| `wait()`, `go({ by })` | For stretch cues (`top-herring`): finishes the current count and holds quietly on the chord without advancing the count; `go()` resumes in time on the next count (default) or pulse (`{ by: 'pulse' }`). Both return the `performance.now()` time when heard. |
 | `latency()` | Seconds between asking for a sound and hearing it. Ask for a sound that belongs on a beat at least this long before the beat, with `heardAt`. |
 | `pause()`, `resume()` | Finishes the round of five, lets the room go quiet, then stops. Resumes on the next one. `pause({ now: true })` stops where it is and resumes from the same place: the game uses this. |
 | `sound(kind, { surface, level, delay, heardAt, stop })` | `heardAt` (on `performance.now()`) is when it should be heard; without it, as soon as possible, which is one output delay late against the picture and the music. One sound: `foot` (`lino`, `stone`, `boards`, `wet`), `patten`, `knuckle`, `chair`, `breath`, `switch`, `phone` (synthesised twin-gong studio telephone bell, two strokes and a tail across a room; `{ stop: true }` damps it cleanly when answered, and `pause()` silences it cleanly), `tram-door` (pneumatic door shut), `tram-leave` (traction rail roll and fade). |
@@ -232,7 +252,8 @@ A hidden tab fades out at once and stops the clock; it resumes at the same pulse
 | `laying-out-certain`, `-remade` | Laying Out by the band. Remade: the figure stops after seven, and a chord is held for the last four |
 | `short-count` | One soft warm wooden organ tone (`band-organ` filtered at 560 Hz): one note, rest, two notes, rest (same 0.4 s pulse clock and A4 notes) |
 | `shoal` | Casimir's version: clarinet squared to twelve, a kick drum, played by a machine |
-| `herring-certain`, `-remade` | Clarinet with Herring's full band (`herring-certain`: clarinet, bass clarinet, organ, marimba pulse, and viola inner harmony, all lifting on the empty 13th pulse; `herring-remade`: harmonised clarinet and recovered voice) |
+| `herring-certain`, `-remade` | Thirteen counts of Herring (39 pulses) with a cadential third bar (D6/9 to G6/9), three empty thirteenth pulses, a final resolving Am9 chord and silence. `herring-certain` runs at `rate: 1.101` (14.17 s for the thirteen counts) with clarinet, bass clarinet, organ, marimba pulse and viola; `herring-remade` runs at `rate: 0.734` (21.25 s, half as long again) with harmonised dual clarinets over organ and bass clarinet. |
+| `top-herring` | The piece so far in one unbroken cue (47.64 s danced, plus final chord and room tail): Laying Out (`laying-out`, 34 counts at 0.8 s, settling on Fmaj7), the getting up (`rise`, 5 counts at 1.227 s over D6/9 to G6/9 with a breath pulse before Herring), and Herring (`herring`, 13 counts at 1.090 s ending on Am9 and silence). Supports `wait()`/`go()` in all three stretches and `{ memory: 'follow' }`. |
 | `count-lost` | Every recovered voice right, none agreeing on where one is |
 | `rain-square` | Cold outdoor rain on cobbles and distant harbour air (no musical voices) |
 | `table-tap`, `table-keys` | Noor's line on knuckles; Laying Out's rhythm on fingertips |
@@ -302,6 +323,9 @@ In `preview/`, as the game plays them. BAND is the default, PIANO the other arra
 - `stage-1-restored-BAND`, `stage-2-remade-BAND`: the dances on the stage. If Laying Out is left, the stage has no music.
 - `stage-3-her-hands-short-count`: the last thing heard in chapter one.
 - `5-whole-tune-BAND`: all seven phrases, 4:10.
+- `chapter2-from-the-top-BAND`: `top-herring`, the piece so far in one cue. Laying Out, the getting up from 0:27.4, Herring from 0:33.5, the last chord at 0:47.7.
+- `chapter2-from-the-top-three-waits-BAND`: the same with three waits: from 0:11.3 for three counts, from 0:32.2 for two, from 0:44.9 for four.
+- `stage-herring-restored-BAND`, `stage-herring-remade-BAND`: `herring-certain` and `herring-remade` as recut to the thirteen counts, 14.2 s and 21.3 s to the last chord.
 
 Kept from earlier rounds and no longer what the game plays: `g-laying-out-piano` and `g-laying-out` (the trials the choice was made from), `c-`, `a-`, `b-` and `old-laying-out`, and the numbered files without BAND or PIANO. The trials come from `pieces.js`, which is not in the game.
 
