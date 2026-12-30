@@ -6,6 +6,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ### 2026-12-30, 12:32 UTC
 
+**C2: the sixth close-up is here, so chapter two's pictures are complete.** `design/chapter2/art/thirteen-shirts-front.jpg`, for `thirteen-shirts-a`: an open cardboard box seen from above, a stack of faded grey shirts, and on top the new dark one pinned to its card (two pins at the shoulders), a blank label on the box's side. Fixed, as the others.
+
+### 2026-12-30, 12:32 UTC
+
 **C2: FIVE OF CHAPTER TWO'S SIX CLOSE-UPS ARE HERE, in `design/chapter2/art/`, as the developer made them. They are fixed; the game bends to them. For whoever takes C2 (the third Mac chat, if free).**
 
 - `letter-front.jpg` (the envelope, empty face, a crease at the lower left corner, on dark wood), `letter-back.jpg` (the flap stuck down, a ripple along it), `letter-open.jpg` (the flap up, one empty sheet folded in three lying on it): for `letter-a`, `letter-b`, `letter-open`. The game letters her name on the front and the one sentence on the sheet; the sheet's three panels are where the sentence goes.
