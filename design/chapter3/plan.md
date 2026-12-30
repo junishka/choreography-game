@@ -56,7 +56,7 @@ A count is **two pulses**. The bible says so already for Mooring.
 
 - **While she learns**, the cue plays at 0.75 of its speed and the dance at 0.772 of its own. A count is 1.07 s.
 - **For the whole half, and for what is watched**, the cue plays at its own speed and the dance at 1.029. A count is 0.8 s.
-- A dancer's three is six pulses. The bass clarinet divides the same six into two groups of three. They agree at the beginning of every three, and that is all they have to do.
+- A dancer's three is six pulses. The French horn divides the same six into two groups of three. They agree at the beginning of every three, and that is all they have to do.
 
 ## 2. The boat and the post
 
@@ -222,7 +222,7 @@ All three fit the nine forms in `story/outline-eight.md`. One thing to settle in
 
 ## 8. What the finale and chapter four get
 
-- `mooring_noor`: on the stage, and in the music the bass clarinet or its silence.
+- `mooring_noor`: on the stage, and in the music the French horn or its silence.
 - `sure_mooring_noor`: how solid the remembered figures are.
 - `envelope`: `taken` or `left`. The letter is wrong, and Noor knows it. If Berit carries it, Piet can correct it.
 - `saw_eggcup`: whether the second egg cup, on Piet's desk, is recognised.

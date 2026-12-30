@@ -48,7 +48,7 @@ No audience has seen the solo or the Flood.
 |---|---|---|---|---|---|
 | 1 | Laying Out | 6:00 | Ambrose | first organ, elevens | 0 |
 | 2 | Herring | 3:30 | Casimir | clarinet, thirteens | 1 |
-| 3 | Mooring | 7:00 | Noor and Piet, half each | bass clarinet, threes (Noor); viola, fours (Piet) | 2 and 3 |
+| 3 | Mooring | 7:00 | Noor and Piet, half each | French horn, threes (Noor); viola, fours (Piet) | 2 and 3 |
 | 4 | Ebb | 4:30 | Sunniva | a woman's voice, no words, nines | 4 |
 | 5 | Reeds | 3:30 | Hedda | marimba, a pulse with no count | 5 |
 | 6 | The Holding | 1:20, then until she enters | Emeric | second organ, one five that never grows | 6 |
@@ -59,7 +59,7 @@ The total is fifty-one minutes.
 
 ## The score
 
-Ruth Ebeling wrote it for seven amplified players: two electric organs, clarinet, bass clarinet, viola, marimba and a wordless woman's voice. The voices are numbered 0 to 6 in the order of the sections, as in `score/README.md`, which is the authority on what each one plays. It is built from a steady pulse and short rising figures. A figure is repeated until you stop hearing it, and then it gains one note. The harmony never stops moving: four chords (Am9, Fmaj7, D6/9, G6/9) go round every two bars of eleven, and at each change the whole room seems to turn a few degrees. Ruth always said there was no tune, and told anyone who wanted one to go home and whistle. There is one. She cut it into seven phrases and gave one to each section, so nobody ever heard more than a seventh of it at a time, and it is only whole when all seven sections are back. The game plays it with the whole band, and keeps the piano for Ruth's rehearsal tape. The phrases and the chord cycle are written out in `score/README.md`.
+Ruth Ebeling wrote it for seven amplified players: two electric organs, one reed player on clarinet and bass clarinet, French horn, viola, marimba and a wordless woman's voice. The voices are numbered 0 to 6 in the order of the sections, as in `score/README.md`, which is the authority on what each one plays. It is built from a steady pulse and short rising figures. A figure is repeated until you stop hearing it, and then it gains one note. The harmony never stops moving: four chords (Am9, Fmaj7, D6/9, G6/9) go round every two bars of eleven, and at each change the whole room seems to turn a few degrees. Ruth always said there was no tune, and told anyone who wanted one to go home and whistle. There is one. She cut it into seven phrases and gave one to each section, so nobody ever heard more than a seventh of it at a time, and it is only whole when all seven sections are back. The game plays it with the whole band, and keeps the piano for Ruth's rehearsal tape. The phrases and the chord cycle are written out in `score/README.md`.
 
 That matters to dancers. With a melody you can get lost and be picked up again by the chorus. Here there is nothing to be picked up by. The count is the only map, everyone counts under their breath, and everyone in the company has had the dream where they put out a foot for the number and it is not there. So people remember Inward as numbers, and they remember the numbers differently, and often both of them are right because they were counting different layers. Dancers' counts and musicians' counts regularly run over one another and only agree at the end of a cycle.
 
@@ -68,7 +68,7 @@ The counts, for anyone writing later chapters:
 - Laying Out is in elevens, at a slow walking pulse of 75. The organ plays five and six. The dancers stand for two, then go five and four. In the first round the four is a stillness, in the next the hands come down in it, and in the last it goes down to the floor. All of them arrive on the eleven.
 - From Herring on, the pulse is 150 to the minute and a dancer's count is two pulses, so counts still go by at 75.
 - Herring is in thirteens, a six and a seven, all of them together, like the fish. Casimir remembers twelve.
-- Mooring is threes against fours. Noor counted threes, Piet counted fours, and they met every twelve, for a moment, with their full weight on each other. The bass clarinet has the threes, long on one. The viola has the fours. They land together on the twelfth.
+- Mooring is threes against fours. Noor counted threes, Piet counted fours, and they met every twelve, for a moment, with their full weight on each other. The French horn has the threes, long on one, over a few notes of the first organ. The viola has the fours. They land together on the twelfth.
 - Ebb is in nines. The breath goes out over five and comes back over four. Sunniva remembers it the other way round.
 - Reeds has a pulse and no counts. It ends when Hedda says so, which the marimba player hated.
 - The Holding is one figure of five pulses that turns in place and never grows, on the second organ. The players repeat it forty times as written, and then go on repeating it until the soloist steps on.
@@ -81,7 +81,7 @@ Where the score survives:
 - The full score and parts were in the Weighhouse basement. Two nights after the opening a spring tide got in. Pell has half a clarinet part that looks like porridge.
 - Ambrose has a rehearsal tape of the opening, Ruth at an upright piano calling counts, until his late husband recorded a football match over it.
 - Pell's half part is Casimir's line. Casimir has it too, sampled and sped up, inside a very successful piece of his own.
-- Noor taps the bass clarinet line on tables and has never known what it is.
+- Noor taps the French horn line on tables and has never known what it is.
 - Piet has written out the viola line in school exercise books, in coloured pencil, as a maths puzzle for ten-year-olds.
 - Sunniva hums hers to women in labour.
 - Ruth's hands have both organ parts and the pulse of Reeds, slowly, on a kitchen table.
@@ -238,7 +238,7 @@ Room, a high flat on the east bank:
 - A rope with an eye splice, begun and not finished.
 - Two egg cups.
 - A crane operator's seat cushion, worn on one side. It holds a lean with nobody on the other end of it.
-- A table that she taps on. It holds the bass clarinet.
+- A table that she taps on. It holds the French horn.
 - An envelope addressed to Piet, stamped, with the postage twelve years out of date.
 
 Section: counterbalance. Two people share one centre of gravity that is outside both of them. Hand to wrist, back to back, hip to the crease of a hip, always falling, always caught by the other person's falling. No lift is done with the arms. Seven minutes. It meant that being tied to someone is work, and that the work is the pleasure of it.
@@ -527,9 +527,9 @@ Use them sparingly. Silence is the default state of a room, and most chapters sh
 | `shoal` | 2 | 1 and a beat | too certain | Casimir's version: the clarinet line squared off to twelve, polished, expensive, with a soft kick drum. It should be good. | new |
 | `herring-certain`, `herring-remade` | 2, 3 | 2 | locked | Clarinet in thirteens, six and seven, quick and level. Remade: half the notes, and the thirteenth count is silence. | rehearsal |
 | `count-lost` | 3, 6 | all recovered | collapsing | Fives with no downbeat. Every voice is right and none agree on where one is. The most frightening cue in the game, and not loud. | rehearsal |
-| `table-tap` | 4 | rhythm only | exact | Knuckles on a table, the bass clarinet's rhythm with no pitch, threes. | new |
+| `table-tap` | 4 | rhythm only | exact | Knuckles on a table, the French horn's rhythm with no pitch, threes. | new |
 | `exercise-book` | 5 | 1 | exact, childish | The viola's line on classroom chime bars, played by somebody of ten. | new |
-| `mooring-noor-certain`, `mooring-noor-remade` | 4 | bass clarinet and up to 1 other | locked | Bass clarinet in threes, long on one, leaving gaps where another line should answer. Remade: longer notes, wider gaps. | rehearsal |
+| `mooring-noor-certain`, `mooring-noor-remade` | 4 | French horn and up to 1 other | locked | French horn in threes, long on one, over a few notes of the first organ, leaving gaps where another line should answer. Remade: the organ does not come back after count 8, and the horn is thinner and at two thirds speed from 9 to 17. | rehearsal |
 | `mooring-piet-certain`, `mooring-piet-remade` | 5 | viola and up to 1 other | locked | Viola in fours, also with gaps. | rehearsal |
 | `mooring-together` | 6 | 2 | locks as it goes | The two lines interleaved for the first time. The gaps turn out to fit. The first real warmth in the score. | rehearsal |
 | `ebb-hum` | 8 | 1 | certain, unconscious | One woman humming down a hospital corridor at night. | new |

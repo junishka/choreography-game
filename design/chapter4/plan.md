@@ -279,7 +279,7 @@ From the choice to the wrong doors the branches are 75 to 95 words when Noor's h
 
 **Music**
 - `learn-mooring-piet`, `mooring-piet-certain`, `-remade` and `mooring-together` are in the score. This chapter needs them **36 pulses long**, not 48: three rounds of twelve, from the first foot, ending on the last balance. The learning rounds need a start at any four (`from`).
-- The foot is on pulses 1, 9, 17, 25 and 33. The landing is on 25, where the viola and the bass clarinet meet: let it be heard that they do.
+- The foot is on pulses 1, 9, 17, 25 and 33. The landing is on 25, where the viola and the French horn meet: let it be heard that they do.
 
 **The page**
 - Lines in `how.js`. One new sentence, said once, in round 2: "Wait for the bang. Count two. Then hold ↓."

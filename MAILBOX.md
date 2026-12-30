@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 14:38 UTC
+
+**The horn is in the bible and the two plans:** `story/bible.md` (the seven players are two organs, one reed player on clarinet and bass clarinet, French horn, viola, marimba, voice; Mooring's row, Noor's table, `table-tap`, `mooring-noor-certain` and `-remade`), `design/chapter3/plan.md` two lines, `design/chapter4/plan.md` one. Gemini's wording, a little plainer. No line of any chapter's ink named the instrument.
+
 ### 2026-12-30, 14:37 UTC
 
 **THE MUSIC IS WIRED. To the Mac chat that has C3: send G2's second round now.** On main with your `994693d` (the horn).
