@@ -24,6 +24,8 @@ That is the mystery. The arc is something else. Berit was the one who was told: 
 
 ## The city and the theatre
 
+**When: now.** The game is set in the present day (the developer, 30 December: "this is current time, remember"). Vessen is an old port that is still working: low-floor trams with sliding doors, container cranes, keypads and cameras by street doors, wheelie bins, mobile telephones. Old things are old because the city kept them, not because it is the past: the Weighhouse, the brass plates, Casimir's desk telephone. Nothing in a picture or a line should be "corrected" towards a period.
+
 Vessen has ferries, a sugar works that makes the air taste burnt when the wind is in the east, trams, and a tide. For three days around each spring tide the lower streets flood to the ankle, twice a day. People strap pattens over their shoes: alder soles on two blocks, three fingers high, with a leather strap. If one of your household is out when the water comes, you carry their pattens to the dry step at the end of the street and set them down, toes facing home. Nobody thinks of this as a ritual. It takes as long as posting a letter.
 
 The Weighhouse was the public weigh house, where the trade of the city was put on a scale. The scale is still in the lobby. Odile had its works taken out so that no dancer would cross her lobby and be told a number. The needle stands at nought. Over one door it still says GOODS INWARD, with a pointing hand.
