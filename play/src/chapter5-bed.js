@@ -10,8 +10,8 @@ import { wheels } from './chapter5-air.js';
 
 const NINES = 4;
 export const BEDS5 = {
-  'ebb-bed': { kind: 'bed5', as: 'phrase', pulses: [1, NINES * 9], pace: LEARN5, segs: [{ key: 'right', a: 1, b: NINES * 9 + 1, word: 'push', at: 1 }], taps: [], none: [], off: { full: 'off1', arrow: 'off2', empty: 'off3' }, walkTo: 'Walk to the end of the bed.', wait: 'Sunniva is taking the other end.' },
-  'ebb-held': { kind: 'held5', as: 'phrase', pulses: [1, 23], pace: LEARN5, segs: [], taps: [], none: [], walkKey: 1, off: { soon: 'off1', full: 'off2', early: 'off2', empty: 'off3' } },
+  'ebb-bed': { kind: 'bed5', as: 'bed', pulses: [1, NINES * 9], pace: LEARN5, segs: [{ key: 'right', a: 1, b: NINES * 9 + 1, word: 'push', at: 1 }], taps: [], none: [], off: { full: 'off1', arrow: 'off2', empty: 'off3' }, walkTo: 'Walk to the end of the bed.', wait: 'Sunniva is taking the other end.' },
+  'ebb-held': { kind: 'held5', as: 'breathe', pulses: [1, 23], pace: LEARN5, segs: [], taps: [], none: [], walkKey: 1, off: { soon: 'off1', full: 'off2', early: 'off2', empty: 'off3' } },
 };
 
 export class Bed5 extends Phrase5 {

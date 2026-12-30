@@ -81,7 +81,7 @@ const DRAW = {
 
 const HALL = { lifts: [[1212, 1376], [1426, 1590]], top: 456 }, WARD = { door: [1592, 1800], top: 448, out: [520, 670] }, ROOM = { bed: [1360, 1874] };
 // The hall. The whole dance so far is danced here, 7.7 m from side to side
-export const liftHall = make('lift-hall', { k: 172, horizon: 300, rows: [800, 1000], ends: [150, 1870] }, ({ X, Z, spot, walk, wall }) => ({
+export const liftHall = make('lift-hall', { k: 172, horizon: 300, rows: [772, 1000], ends: [150, 1870] }, ({ X, Z, spot, walk, wall }) => ({
   start: { x: X(215), z: walk, heading: 0 }, way: [X(1500), 1.2, walk], lifts: HALL.lifts, liftTop: HALL.top, dance: { x: X(1190), z: Z(890) }, lamp: [X(1000), Z(900)],
   at: { sunniva: { x: wall(1296), z: -.55, face: Math.PI / 2 }, odile: { x: wall(1480) + .1, z: Z(812), face: -1.35 }, oskar: { x: wall(1480) + .1, z: Z(840), face: -1.4 }, stairs: { x: wall(1752), z: -.4 }, desk: { x: X(560), z: Z(812), face: .5 }, rail: { x: X(620), z: Z(800), face: .25 }, door: { x: X(330), z: Z(830), face: .35 } },
   // before anybody asks anything of them, they stand in front of the lifts
@@ -89,15 +89,15 @@ export const liftHall = make('lift-hall', { k: 172, horizon: 300, rows: [800, 10
   zones: [['hall-rail', X(760), 1.2], ['lift-one', X(1300), .6]],
   spots: { 'lift-one': spot(1294, [1294, 600]), 'lift-two': spot(1508, [1508, 600]), 'floor-board': spot(1087, [1087, 490]), 'drinks-machine': spot(928, [928, 560]), 'night-desk': spot(498, [430, 590]), wheelchairs: spot(740, [740, 660]), 'front-door': spot(235, [230, 600], { face: Math.PI }), 'hall-floor': spot(1000, [1000, 880], { face: .3 }), 'hall-rail': spot(700, [700, 640], { face: -1.2 }), 'rail-end': spot(420, [300, 640], { face: Math.PI, go: -1 }), sunniva: spot(560, [560, 600], { face: Math.PI }) },
 }));
-export const ward = make('maternity-corridor', { k: 172, horizon: 300, rows: [800, 1000], ends: [180, 1850] }, ({ X, Z, spot, walk, wall }) => ({
+export const ward = make('maternity-corridor', { k: 172, horizon: 300, rows: [772, 1000], ends: [180, 1850] }, ({ X, Z, spot, walk, wall }) => ({
   start: { x: X(200), z: walk, heading: 0 }, way: [X(1450), 1.2, walk], look: { ink: '#23242a', light: '#d8cfb4', much: .62 }, door: WARD.door, doorTop: WARD.top, dance: { x: X(1240), z: Z(885), 'ebb-three': { dx: .5 }, 'ebb-four': { dx: .1 } }, beside: { x: 1.15, z: -1.3 },
-  at: { out: { x: wall(595), z: -.7 }, bed: { x: X(700), z: walk }, last: { x: X(1500), z: walk }, away: { x: wall(1696), z: -.9 }, sunniva: { x: X(1210), z: Z(850), face: Math.PI }, sit: { x: X(1190), z: Z(800) }, beside: { x: X(1085), z: Z(800) } },
+  at: { out: { x: wall(595), z: -.7 }, bed: { x: X(700), z: walk }, last: { x: X(1500), z: walk }, away: { x: wall(1696), z: -.9 }, sunniva: { x: X(1210), z: Z(850), face: Math.PI }, sit: { x: X(1190), z: Z(774) }, beside: { x: X(1085), z: Z(774) } },
   zones: [['corridor-rail', X(1150), .5], ['night-lamp', X(1010), .4]],
-  spots: { 'ward-door': spot(560, [595, 600]), 'midwives-door': spot(1442, [1442, 600]), 'corridor-floor': spot(1130, [1130, 850], { face: .3 }), 'corridor-wall': spot(1085, [1130, 640], { face: 1.4, z: Z(800) }), 'tin-lid': spot(1085, [1190, 700], { face: null, z: Z(800) }), 'corridor-end': spot(1660, [1696, 600], { face: -1.2 }), 'tea-cups': spot(880, [872, 600]), 'harbour-window': spot(800, [800, 540]), slippers: spot(490, [490, 755]) },
+  spots: { 'ward-door': spot(452, [595, 600]), 'midwives-door': spot(1442, [1442, 600]), 'corridor-floor': spot(1130, [1130, 850], { face: .3 }), 'corridor-wall': spot(1085, [1130, 640], { face: 1.4, z: Z(774) }), 'tin-lid': spot(1085, [1190, 700], { face: null, z: Z(774) }), 'corridor-end': spot(1660, [1696, 600], { face: -1.2 }), 'tea-cups': spot(880, [872, 600]), 'harbour-window': spot(800, [800, 540]), slippers: spot(490, [490, 755]) },
 }));
 export const midwives = make('midwives-room', { k: 292, horizon: 100, rows: [806, 990], ends: [170, 1850], see: [150, 1052] }, ({ X, Z, Y, spot, walk, wall }) => ({
   start: { x: X(210), z: walk, heading: 0 }, way: [X(1100), 1.2, walk], dance: { x: X(1040), z: Z(925), 'ebb-two': { dx: .55 } }, beside: { x: -.35, z: -1.25 }, bell: [190, 330], look: { ink: '#2e2820', light: '#efdfb6', much: .5 },
-  at: { chair: { x: wall(400), z: Z(770), face: .55, y: .43 }, door: { x: wall(190), z: -.7 }, show: { x: X(960), z: Z(872) }, sunniva: { x: X(700), z: Z(850), face: .4 }, bed: { x: X(1560), z: Z(806), y: .66, back: -.52 }, sit: { x: X(1650), z: Z(812), face: Math.PI - .5, y: .62 }, palm: { x: wall(1330) - .3, z: Z(768), face: -.15 } },
+  at: { chair: { x: wall(400), z: Z(770), face: .55, y: .43 }, door: { x: wall(190), z: -.7 }, show: { x: X(960), z: Z(872) }, sunniva: { x: X(700), z: Z(850), face: .4 }, bed: { x: X(1560) + .42, z: Z(806), y: .8, back: -.52 }, sit: { x: X(1560) + .55, z: Z(816), face: Math.PI + .5, y: .8 }, palm: { x: wall(1330) - .3, z: Z(768), face: -.15 } },
   zones: [['night-kettle', X(1080), .35], ['exam-bed', X(1560), .5]],
   spots: { lino: spot(1000, [1000, 870], { face: .3 }), 'watch-ebb': spot(1420, [1000, 600], { face: Math.PI }), 'exam-bed': spot(1560, [1600, 560], { z: Z(806) }), 'peppermint-tin': spot(1098, [1100, 464]), 'baby-wall': spot(780, [784, 440]), 'shift-menu': spot(1330, [1290, 440]), 'pell-stopwatch': spot(1200, [1144, 522]), 'midwives-out': spot(230, [190, 600], { face: Math.PI }), 'sideways-chair': spot(430, [410, 640]), 'knitted-uterus': spot(1225, [1192, 452]), 'night-kettle': spot(1010, [1080, 620]) },
 }));

@@ -33,7 +33,7 @@ import { sound5, stale, breathOf } from './chapter5-air.js';
 const Q = new URLSearchParams(location.search), KEY5 = 'marking-play-5-1', SHUT5 = true;
 const shelf = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* private window */ } } };
 const alone5 = { laying_out: 'restore', herring: 'restore', letter: 'taken', mooring_noor: 'restore', envelope: 'taken', mooring_piet: 'restore', report_early: true, theory: 'knee' };
-let the5 = null; const was5 = o => () => Object.assign(the5.shown ||= {}, o), late = { ...alone5, c05_objects: 2, c05_tin: true, saw_wall: true };
+let the5 = null; const was5 = o => () => { the5.shown = { ...the5.shown, ...o }; }, late = { ...alone5, c05_objects: 2, c05_tin: true, saw_wall: true };
 export const FROM5 = {
   hall: ['lift_hall', 'blank', alone5],
   corridor: ['maternity', 'lift-hall', alone5],
@@ -52,7 +52,7 @@ const first = () => { const u = new URL(location.href); for (const k of ['from',
 
 // ---- the closing card ----
 const showing = (id, memory, music) => ({ id, memory,
-  dress(w) { endWatch5(w); w.walks5 = {}; Object.assign(w.shown ||= {}, { hall: 'six' }); w.dance5 = music; const o = w.lifts5; if (o) for (const L of o) L.want = L.open = 0; for (const n of ['Sunniva', ...PORTERS5]) if (w.people[n]) { w.people[n].gone = 0; w.people[n].in5 = null; } backs(w, w.shown.backs || 'ring'); },
+  dress(w) { endWatch5(w); for (const b of [w.b, ...Object.values(w.people || {}).map(P => P.b)]) { b.clip5 = b.clip5Was = b.clip5Fade = null; b.clip5Cut = true; if (b.soft3) b.soft3.cut = null; } w.walks5 = {}; Object.assign(w.shown ||= {}, { hall: 'six' }); w.dance5 = music; const o = w.lifts5; if (o) for (const L of o) L.want = L.open = 0; for (const n of ['Sunniva', ...PORTERS5]) if (w.people[n]) { w.people[n].gone = 0; w.people[n].in5 = null; } backs(w, w.shown.backs || 'ring'); },
   stands(w) { const S = w.watch5, L = Object.entries(S.on).map(([n, s]) => [n === 'Berit' ? w.b : w.people[n].b, s]); for (const [n, s] of Object.entries(w.backs5?.spots || {})) L.push([w.people[n].b, s]); if (!S.on.Berit) L.push([w.b, { x: w.set.pixel[0](470), z: w.set.z[1] - .1, face: .2 }]); return L; },
   end(w) { endWatch5(w); w.dance5 = null; w.walks5 = {}; w.backs5 = null; for (const P of Object.values(w.people)) P.b.air5 = null; } });
 const SHOWINGS = { restore: showing('ebb-restored', .1, 'ebb-certain'), leave: showing('ebb-left', 1, null), remake: showing('ebb-remade', .1, 'ebb-remade') };
@@ -75,7 +75,7 @@ export function before5(l, w) {
 // how: 'ring' round her, or 'line' in front of the lifts. spots: where each of them stands. there(): they have all got there. breathe(): they breathe when she does, a moment late, and as she goes low they go a little low
 const RING = [['Wen', -1.55, -1.15, -1.7], ['Oskar', -.2, -1.45, -1.55], ['Porter1', 1.1, -1.2, -1.4], ['Mags', -3.95, 1.05, 2.5], ['Porter2', -4.25, -.35, Math.PI], ['Porter3', 2.45, .15, 0]];
 function backs(w, how) {
-  const D = w.set.dance, line = w.set.at.line, spots = {}; (w.shown ||= {}).backs = how; if (how === 'line') PORTERS5.map(n => [n, w.people[n].b.x]).sort((a, b) => a[1] - b[1]).forEach(([n], i) => { spots[n] = line[i]; }); else for (const [n, x, z, face] of RING) spots[n] = { x: D.x + x, z: D.z + z, face };
+  const D = w.set.dance, line = w.set.line, spots = {}; (w.shown ||= {}).backs = how; if (how === 'line') PORTERS5.map(n => [n, w.people[n].b.x]).sort((a, b) => a[1] - b[1]).forEach(([n], i) => { spots[n] = line[i]; }); else for (const [n, x, z, face] of RING) spots[n] = { x: D.x + x, z: D.z + z, face };
   const G = w.backs5 = { how, spots, air: .5, wait: 0,
     there(dt = .016) { let all = true; G.wait += dt; for (const n in spots) { const P = w.people[n]; if (!P || P.gone) continue; P.path = null; P.b.look = null; if (Math.hypot(P.b.x - spots[n].x, P.b.z - spots[n].z) < .12) { P.b.face = spots[n].face; continue; } all = false; if (!w.walks5?.[n]) go5(w, n, { ...spots[n], v: 1.25 }); } return all || G.wait > 14; },
     breathe(full, shrug, p, live, B, round) { G.air += (full - G.air) * .09; PORTERS5.forEach((n, i) => { const P = w.people[n]; if (!P || P.gone || w.walks5?.[n]) return; const k = P.air = (P.air ?? .5) + (full - (P.air ?? .5)) * (.07 + i % 3 * .025); P.b.air5 = { k, shrug: shrug * .5, big: 1.5 }; P.b.want.drop = live ? .055 * (1 - k) : 0; P.b.want.lean = 0; }); if (round && live) breathOf(w, 'six').at(B.way, B.u, round.speed > .05 ? Math.min(1, round.speed) : 0, .7); } };
@@ -99,7 +99,7 @@ export function tell5(l, { tale }) {
   if (act === 'lift-for-odile') { w.backs5 = null; const O = P('Oskar'), C = w.chair5; w.lifts5[1].want = 1; sound5(w, 'lift'); go('Oskar', { x: C.x + Math.cos(C.turn + Math.PI) * .72, z: C.z + Math.sin(C.turn + Math.PI) * .72, face: C.turn }, { then: () => { w.wheel5 = { t: 0, turn: C.turn, x: C.x, z: C.z }; } }); if (!O) w.wheel5 = { t: 0, turn: C.turn, x: C.x, z: C.z }; }
   if (act === 'lift-goes') { w.wheel5 && (w.wheel5.last = 1); w.after_(.9, function shut() { if (w.wheel5 && w.wheel5.t < WHEEL) return w.after_(.3, shut); w.lifts5[1].want = 0; sound5(w, 'doors'); w.after_(1.3, () => { X.odileGone = 1; for (const n of ['Odile', 'Oskar']) if (P(n)) P(n).gone = 1; w.chair5 = null; }); }); }
   if (act === 'sunniva-to-door' && S) { S.b.want.chair = S.b.chair = 0; go('Sunniva', A.door, { through: 0 }); X.atDoor = 1; }
-  if (act === 'porters-stairs') PORTERS5.filter(n => P(n) && !P(n).gone).sort((a, b) => P(b).b.x - P(a).b.x).forEach((n, i) => w.after_(i * .7, () => go(n, { x: A.stairs.x - .1, z: .7, face: -1.4 }, { v: 1.5, then: () => go(n, { x: A.stairs.x + .25, z: -.55, face: -1.4 }, { v: 1.2, through: 1, then: () => { P(n).gone = 1; } }) })));
+  if (act === 'porters-stairs') PORTERS5.filter(n => P(n) && !P(n).gone && !(n === 'Oskar' && w.wheel5)).sort((a, b) => P(b).b.x - P(a).b.x).forEach((n, i) => w.after_(i * .7, () => go(n, { x: A.stairs.x - .1, z: .7, face: -1.4 }, { v: 1.5, then: () => go(n, { x: A.stairs.x + .25, z: -.55, face: -1.4 }, { v: 1.2, through: 1, then: () => { P(n).gone = 1; } }) })));
   // the ward
   if (act === 'bed-out') bedOut(w);
   if (act === 'ines-in') bedIn(w);
@@ -124,14 +124,16 @@ function comesDown(w, quick) { // out of the lift, with her coat over one arm, a
   const S = w.people?.Sunniva, A = w.set.at; if (!S || !S.gone && !S.in5 || w.shown.hall !== 'six') return; S.gone = 0; S.in5 = 0; S.coat = 1; w.shown.down = 1; S.b.place(A.sunniva.x, A.sunniva.z, Math.PI / 2); w.lifts5[0].want = 1; sound5(w, 'lift');
   w.after_(quick ? .7 : 1.3, () => { S.in5 = null; w.goes5('Sunniva', { x: A.sunniva.x - .3, z: .62, face: Math.PI, v: 1.2, through: 1, then: () => { w.lifts5[0].want = 0; w.goes5('Sunniva', { x: A.desk.x + .4, z: .62, face: Math.PI, v: 1.25, then: () => w.goes5('Sunniva', { ...A.desk, v: 1.1 }) }); } }); });
 }
-function bedOut(w) { const A = w.set.at, S = w.people.Sunniva; S.gone = 0; S.in5 = null; w.door5.ward = 1; w.bed5 = { x: A.out.x, z: -1.5, turn: Math.PI / 2, breath: .5 }; w.bedOut = { t: 0, way: 1 }; w.shown.bed = 1; }
-function bedIn(w) { w.door5.far = 1; w.bedOut = { t: 0, way: -1, x: w.bed5.x, z: w.bed5.z }; w.shown.bed = 2; const M = w.people.Marit; if (M) { M.gone = 0; M.b.place(w.set.at.away.x, -1.5, Math.PI / 2); M.b.face = Math.PI / 2; } w.goes5('Sunniva', { ...w.set.at.sunniva, v: 1.1 }); }
+function bedOut(w) { const A = w.set.at, S = w.people.Sunniva; S.gone = 0; S.in5 = null; w.door5.ward = 1; w.bed5 = { x: A.out.x, z: -1.5, turn: Math.PI / 2, breath: .5 }; w.bedOut = { t: 0, way: 1 }; S.b.place(A.out.x, -1.5 + BED.half + .42, -Math.PI / 2); S.b.face = -Math.PI / 2; S.b.handW = { l: 1, r: 1 }; w.shown.bed = 1; }
+function bedIn(w) { w.door5.far = 1; w.bedOut = { t: 0, way: -1, x: w.bed5.x, z: w.bed5.z }; w.shown.bed = 2; const M = w.people.Marit; if (M) { M.gone = 0; M.b.place(w.set.at.away.x + .42, -.5, Math.PI / 2); M.b.face = Math.PI / 2; } w.goes5('Sunniva', { ...w.set.at.sunniva, v: 1.1 }); }
 
+// where a thing is that is seen in the middle of a doorway while it goes deeper in: what is farther off is drawn nearer to the middle of the picture
+const deep = (w, s, z) => { const S = w.set, m = S.middle; return z >= s.z ? s.x + (m + (s.x - m) * S.size(s.z) / S.size(0) - s.x) * smooth(s.z, 0, z) : m + (s.x - m) * S.size(s.z) / S.size(z); };
 // the bed comes out of a door foot first, turns, and stands along the wall. At the last door it turns the other way and goes in, and there is somebody inside who has got it
 function rolls(w, dt) {
   const R = w.bedOut, B = w.bed5; if (!R || !B) return; R.t += dt; const A = w.set.at, S = w.people.Sunniva, b = S.b, x0 = B.x, z0 = B.z, turn0 = B.turn; let done = 0;
-  if (R.way > 0) { const a = smooth(0, 2.6, R.t), c = smooth(2.4, 5.2, R.t); B.z = lerp(lerp(-1.5, 1.75, a), A.bed.z, c); B.x = lerp(A.out.x, A.bed.x, c); B.turn = Math.PI / 2 * (1 - c); if (R.t > 3.2) w.door5.ward = 0; const f = [Math.cos(B.turn), Math.sin(B.turn)], X = B.x + f[0] * (BED.half + .42), Z = B.z + f[1] * (BED.half + .42), d = Math.hypot(X - b.x, Z - b.z); w.back5?.(b, dt, d, X, Z, B.turn + Math.PI); b.hands = { l: { p: [.42, .9, -.24], dir: [1, -.2, 0], palm: [0, -1, 0], curl: .85 }, r: { p: [.42, .9, .24], dir: [1, -.2, 0], palm: [0, -1, 0], curl: .85 } }; if (R.t > 5.3) { done = 1; b.hands = { l: null, r: null }; } }
-  else { const a = smooth(.6, 3.2, R.t), c = smooth(2.6, 5.4, R.t); B.x = lerp(R.x, A.away.x, a); B.turn = -Math.PI / 2 * a; B.z = lerp(lerp(R.z, 2.1, a), -2.2, c); const M = w.people.Marit; if (M) { M.b.x = A.away.x; M.b.z = lerp(-1.35, -2.4, c); } if (R.t > 5.4) { w.door5.far = 0; if (R.t > 6.6) { done = 1; w.bed5 = null; if (M) M.gone = 1; } } }
+  if (R.way > 0) { const a = smooth(0, 2.6, R.t), c = smooth(2.4, 5.2, R.t); B.z = lerp(lerp(-1.5, 1.75, a), A.bed.z, c); B.x = lerp(deep(w, A.out, Math.min(0, B.z)), A.bed.x, c); B.turn = Math.PI / 2 * (1 - c); if (R.t > 3.2) w.door5.ward = 0; const f = [Math.cos(B.turn), Math.sin(B.turn)], X = B.x + f[0] * (BED.half + .42), Z = B.z + f[1] * (BED.half + .42), d = Math.hypot(X - b.x, Z - b.z); w.back5?.(b, dt, d, X, Z, B.turn + Math.PI); b.hands = { l: { p: [.42, .9, -.24], dir: [1, -.2, 0], palm: [0, -1, 0], curl: .85 }, r: { p: [.42, .9, .24], dir: [1, -.2, 0], palm: [0, -1, 0], curl: .85 } }; if (R.t > 5.3) { done = 1; b.hands = { l: null, r: null }; } }
+  else { const a = smooth(.6, 3.2, R.t), c = smooth(2.6, 5.4, R.t); B.turn = -Math.PI / 2 * a; B.z = lerp(lerp(R.z, 2.1, a), -1.5, c); B.x = lerp(R.x, deep(w, A.away, Math.min(0, B.z)), a); const M = w.people.Marit; if (M) { M.b.z = lerp(-.5, -.75, c); M.b.x = A.away.x + .42; } if (R.t > 5.4) { w.door5.far = 0; if (R.t > 6.6) { done = 1; w.bed5 = null; if (M) M.gone = 1; } } }
   const v = Math.hypot(B.x - x0, B.z - z0) / Math.max(dt, 1e-3) + Math.abs(B.turn - turn0) / Math.max(dt, 1e-3) * .5; w.wheelsAt = v; if (done) { w.bedOut = null; w.wheelsAt = 0; }
 }
 
@@ -173,12 +175,12 @@ if (FIVE) {
     if (S === liftHall) {
       if (X.hall !== 'six') P('Sunniva', A.sunniva, { cups: 1 }).in5 = 0;
       else {
-        A.line.forEach((s, i) => P(PORTERS5[i], PORTERS5[i] === 'Oskar' ? A.oskar : s)); const O = P('Odile', A.odile); O.b.seatY = .5; O.b.chair = O.b.want.chair = 1; w.chair5 = { x: A.odile.x, z: A.odile.z, turn: A.odile.face }; const N = P('Sunniva', X.stood ? A.desk : A.sunniva, { coat: 1 }); if (!X.stood && !X.down) N.gone = 1; else if (X.down) { N.b.place(A.desk.x, A.desk.z, A.desk.face); N.b.face = A.desk.face; }
+        S.line.forEach((s, i) => P(PORTERS5[i], PORTERS5[i] === 'Oskar' ? A.oskar : s)); const O = P('Odile', A.odile); O.b.seatY = .5; O.b.chair = O.b.want.chair = 1; w.chair5 = { x: A.odile.x, z: A.odile.z, turn: A.odile.face }; const N = P('Sunniva', X.stood ? A.desk : A.sunniva, { coat: 1 }); if (!X.stood && !X.down) N.gone = 1; else if (X.down) { N.b.place(A.desk.x, A.desk.z, A.desk.face); N.b.face = A.desk.face; }
         if (X.odileGone) { O.gone = 1; w.people.Oskar.gone = 1; w.chair5 = null; }
       }
     } else if (S === ward) {
       const N = P('Sunniva', A.sunniva); P('Marit', A.away).gone = 1; if (X.ward !== 'three') { if (X.bed === 1) { w.bed5 = { ...A.bed, turn: 0, breath: .5 }; N.b.place(A.bed.x + 1.44, A.bed.z, Math.PI); N.b.face = Math.PI; } else if (!X.bed) N.gone = 1; } else { w.b.place(X.fromRoom === 0 ? S.start.x : S.spots['midwives-door'].x, S.start.z, Math.PI); w.b.face = Math.PI; w.cam = w.camAt(); }
-    } else { const N = P('Sunniva', X.room === 'back' ? A.door : A.chair); if (X.room === 'back') N.gone = 1; else { N.b.seatY = A.chair.y; N.sits = { ...A.chair, sideways: 1 }; N.on5 = 1; N.b.chair = N.b.want.chair = 1; } }
+    } else { const N = P('Sunniva', X.room === 'back' ? A.door : A.chair); if (X.room === 'back') { if (X.out === 0) w.goes5('Sunniva', { x: A.door.x + .35, z: .6, face: .4, through: 1, then: () => w.goes5('Sunniva', { ...A.sunniva, v: 1.3 }) }); else N.gone = 1; } else { N.b.seatY = A.chair.y; N.sits = { ...A.chair, sideways: 1 }; N.on5 = 1; N.b.chair = N.b.want.chair = 1; } }
   }
   over('enter_', function (was, id) { was(id); if (ours(this)) arrive(this); });
 
@@ -187,7 +189,7 @@ if (FIVE) {
   over('update', function (was, dt) { const K = this.keys; this.dt5 = dt; if (ours(this) && taken(this)) this.keys = {}; try { was(dt); } finally { if (this.keys !== K) this.keys = K; } });
   over('zones', function (was, dt) { if (!this.finale && !this.watch5 && !this.lies5) was(dt); });
   over('dancing', function (was, dt) {
-    was(dt); if (!ours(this)) return; if (this.shownWas !== this.shown) { const at = [this.b.x, this.b.z, this.b.heading]; if (!this.bout) { arrive(this); this.b.place(...at); } this.shownWas = this.shown; } const X = this.shown, S = this.set, b = this.b, N = this.people?.Sunniva, nb = N && !N.gone ? N.b : null;
+    was(dt); if (!ours(this)) return; if (this.shownWas !== this.shown) { const at = [this.b.x, this.b.z, this.b.heading]; if (!this.bout) { arrive(this); if (S0(this)) this.b.place(...at); } this.shownWas = this.shown; } const X = this.shown, S = this.set, b = this.b, N = this.people?.Sunniva, nb = N && !N.gone ? N.b : null;
     for (const L of this.lifts5) L.open += clamp(L.want - L.open, -dt / .9, dt / .9); { const D = this.door5; D.wardO += clamp(D.ward - D.wardO, -dt / .7, dt / .7); D.farO += clamp(D.far - D.farO, -dt / .7, dt / .7); } this.bell5 = Math.max(0, this.bell5 - dt);
     watch5On(this, dt); rolls(this, dt); wheelIn(this, dt); aside(this); walk5(this, dt); seats(this, dt); stale(this);
     if (nb) gestures(this, N, nb, dt);
@@ -267,6 +269,7 @@ if (FIVE) {
     } else { front.push([-8, () => { const at = hole(this, V); inHole(g, at, [124, 256], 370, () => behind.filter(n => near(n, S.at.door.x, .9)).forEach(inn)); }]); if (this.bell5 > 0) front.push([-7, () => redLamp(this, g, V, smooth(0, .4, this.bell5) * (.6 + .4 * Math.sin(this.t * 9)))]); }
     was(front, g, V, B);
   });
+  const S0 = w => w.set !== ward || w.shown.ward !== 'three';
   const near5 = (a, b) => Math.abs(a - b) < .6;
   over('floorMarks', function (was, g, V, B, D, pt) { was(g, V, B, D, pt); if (!ours(this) || !B || B.over || B.state !== 'place' || !B.startAt) return; const pos = B.startAt, A = this.at(pos.z), x = A.x(pos.x), y = A.y(0, pos.z), u = A.S * .14; g.save(); g.lineCap = 'butt'; for (const c of [1, -1]) { g.strokeStyle = '#b4532f'; g.lineWidth = u * .3; g.beginPath(); g.moveTo(x - u, y - c * u * .5); g.lineTo(x + u, y + c * u * .5); g.stroke(); } g.restore(); });
   over('heldThing', function (was, g, V, b, pose, what, when) {
