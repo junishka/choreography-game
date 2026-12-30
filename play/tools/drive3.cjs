@@ -96,6 +96,9 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
         slipped: !!B.slipped,
         closed: !!B.closed,
         gripped: !!B.gripped,
+        virtual: B.virtual ? { ...B.virtual } : null,
+        onRope: B.on || null,
+        onSpace: !!B.onSpace,
         wrongs: B.wrongs ?? 0,
         verdict: document.getElementById('verdict')?.textContent || '',
       },
@@ -160,7 +163,9 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
         continue;
       }
       if (B.state === 'wind') {
-        if (B.wind < 1) {
+        if (PRESS) {
+          if (B.wind < 1 && !B.virtual?.left) { await key('ArrowLeft', 50); await w(120); }
+        } else if (B.wind < 1) {
           await press('ArrowLeft', true);
           if (!windShot && B.wind > .45) { windShot = true; await shot(id + '-wind'); }
         } else {
@@ -174,9 +179,8 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
         await w(350);
         await shot(id + '-ready');
         const e = DO[B.c0];
-        if (e.do === 'tap') { await key(K[e.key], 55); }
-        else { await press(K[e.key], true); }
-        await w(80);
+        if (PRESS || e.do === 'tap') { await key(K[e.key], 55); await w(120); }
+        else { await press(K[e.key], true); await w(80); }
         continue;
       }
       if (B.state === 'run') {
@@ -243,7 +247,24 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
             }
           }
         } else if (e && B.c >= n - .12 + late) {
-          if (e.tap) {
+          if (PRESS) {
+            const V = B.virtual || {};
+            if (e.tap) {
+              if (!V[e.key]) { await key(K[e.key], 45); await w(50); }
+              await key(K[e.tap], 55);
+              await w(80);
+            } else if (e.do === 'nothing') {
+              for (const vk in V) if (V[vk]) { await key(K[vk], 45); await w(45); }
+            } else if (e.do === 'free') {
+              if (V[e.key]) { await key(K[e.key], 45); await w(80); }
+            } else if (e.do === 'tap') {
+              await key(K[e.key], 55);
+              await w(80);
+            } else if (!V[e.key]) {
+              await key(K[e.key], 50);
+              await w(80);
+            }
+          } else if (e.tap) {
             // TWO KEYS AT ONCE: keep e.key held while tapping e.tap!
             await press(K[e.key], true);
             await w(35);
@@ -260,7 +281,7 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
           }
         } else if (n > B.c1) {
           // Last hold of mooring-out (c=6) stays held until round completes
-          if (B.c1 !== 6) await clear();
+          if (!PRESS && B.c1 !== 6) await clear();
         }
       }
       await w(25);
@@ -277,7 +298,17 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
       if (B.auto) { await w(100); continue; }
       const d = s.x - (s.nx ?? 6.5);
       const target = (s.nx ?? 6.5) + B.L * .94;
-      if (B.stopStage) {
+      if (PRESS) {
+        const wantDir = B.stopStage ? (d < B.L * .90 ? 'right' : null) : (target - s.x > .18 ? 'right' : target - s.x < -.18 ? 'left' : null);
+        if (B.onRope !== wantDir) {
+          const toggle = wantDir || B.onRope;
+          if (toggle) { await key(toggle === 'right' ? 'ArrowRight' : 'ArrowLeft', 45); await w(70); }
+        }
+        if (B.stopStage && d >= B.L * .90 && !B.onSpace) {
+          await key('Space', 50);
+          if (!leanShot) { leanShot = true; await w(850); await shot(id + '-lean'); }
+        }
+      } else if (B.stopStage) {
         await press('Shift', false);
         if (d < B.L * .90) {
           await press('Space', false);
@@ -317,7 +348,16 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
         continue;
       }
       if (B.state === 'run') {
-        if (B.c >= 6.5 && B.c <= 8.6) {
+        if (PRESS) {
+          if (B.c >= 6.5 && B.c <= 8.6) {
+            if (!B.onSpace) { await key('Space', 50); await w(70); }
+            if (!holdShot && B.gripped && !B.slipped) { holdShot = true; await shot(id + '-hold'); }
+            if (!slipShot && B.slipped) { slipShot = true; await shot(id + '-slipped'); }
+          } else if (B.c > 8.6 && B.onSpace) {
+            await key('Space', 50);
+            await w(70);
+          }
+        } else if (B.c >= 6.5 && B.c <= 8.6) {
           await press('Space', true);
           if (LATE && !earlyTested && B.gripped && B.c > 7.15 && B.c < 7.45) {
             earlyTested = true;

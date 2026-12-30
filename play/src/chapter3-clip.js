@@ -44,17 +44,21 @@ export function reach3(w, c0, c1, turn = 0, scale = 1) {
 }
 
 // Where the post stands relative to a dancer's place (ref=1590, turn=0):
-// At f1747 the dancer's pelvis is at (-2.08, +0.76) and right wrist at (-1.35, 1.24, +0.98) relative to f1590.
-// Standing at dx = -0.78, dz = +1.15 puts the post's right shoulder right across from the dancer's right wrist (0.57 m reach),
-// with 0.74 m clearance when the dancer passes behind on count 4. Stepping back to dz = -0.25 clears both falls cleanly.
+// At f1748 the dancer's pelvis is at (-2.075, +0.754) and right wrist at (-1.344, 1.239, +0.967) relative to f1590.
+// Standing at dx = -0.80, dz = +1.00 puts the post's right shoulder ~0.44 m from the grip point (natural slight bend)
+// and slightly in front in z so the post's closing hand draws over the dancer's wrist.
+// Stepping right to backDx = +1.48, backDz = +0.42 stands completely clear of EVERY joint of both falls:
+//   Fall 1 (c15..18): all joints x in [-2.48, -0.22] -> 1.70 m clear!
+//   Fall 2 (c19..24): all joints x in [-1.54, +0.98] -> 0.50 m clear!
 export function postSpot(place, scale = 1) {
-  const dx = -.88 * scale, dz = 1.12 * scale, backZ = -.25 * scale;
+  const dx = -.80 * scale, dz = 1.00 * scale;
+  const backDx = 1.48 * scale, backDz = .42 * scale;
   const a = (place.turn || 0) * Math.PI / 180, C = Math.cos(a), S = Math.sin(a);
   return {
     x: place.x + dx * C - dz * S,
     z: place.z + dx * S + dz * C,
-    backX: place.x + dx * C - backZ * S,
-    backZ: place.z + dx * S + backZ * C,
+    backX: place.x + backDx * C - backDz * S,
+    backZ: place.z + backDx * S + backDz * C,
     face: Math.PI + a,
   };
 }
@@ -63,6 +67,8 @@ export function postSpot(place, scale = 1) {
 export function wear3(w, b, dt) {
   const N = b.clip3, was = b.clip3Was;
   if (!N && !was && !b.clip3Fade) return;
+  // Signal busy() in world.js and exact in company.js so every dancing/blending frame draws exact (no stretched heads or torn limbs)
+  b.stir = true;
   const M = b.clip3Made ||= new Float32Array(w.m.n * 3);
   let at = null, to = b.pose;
   if (N) { at = pose3(w, N.f, N.place, M); to = M; }
@@ -88,14 +94,22 @@ export function wear3(w, b, dt) {
   (b.clip3Shown ||= new Float32Array(w.m.n * 3)).set(b.pose);
 }
 
-// Lead the post's right arm to meet a dancer's right wrist (or hold outstretched / recoiled empty with closed fist).
+// Lead the post's right arm so the center of the post's palm wraps cleanly around the dancer's right wrist
+// (or holds outstretched waiting / recoils empty with closed fist).
 export function reachPost(w, postBody, target, { closed = false, recoil = 0 } = {}) {
-  const I = w.m.i, q = postBody.pose;
-  const wPt = [target[0] * 1000, (target[1] + recoil) * 1000, target[2] * 1000];
+  const I = w.m.i, q = postBody.pose, sc = postBody.scale || 1;
+  postBody.stir = true;
   const sh = [q[I.rShoulder * 3], q[I.rShoulder * 3 + 1], q[I.rShoulder * 3 + 2]];
-  const dir = [wPt[0] - sh[0], wPt[1] - sh[1], wPt[2] - sh[2]];
-  const dl = Math.hypot(...dir) || 1;
-  armTo(q, I, 'r', 1, wPt, [-.2, -1, .3], [dir[0] / dl, dir[1] / dl, dir[2] / dl], [0, -.4, -1], postBody.scale || 1);
+  const tgt = [target[0] * 1000, (target[1] + recoil) * 1000, target[2] * 1000];
+  const dx = tgt[0] - sh[0], dy = tgt[1] - sh[1], dz = tgt[2] - sh[2];
+  const dl = Math.hypot(dx, dy, dz) || 1;
+  const ux = dx / dl, uy = dy / dl, uz = dz / dl;
+  // Pull post wrist back by ~66 mm (PALM = 75 mm) so the post's cupped palm and fingers land directly ON the dancer's wrist
+  const palmOff = (closed ? 66 : 74) * sc;
+  const wPt = [tgt[0] - ux * palmOff, tgt[1] - uy * palmOff, tgt[2] - uz * palmOff];
+  // Anatomical right-hand palm normal: facing +z (toward audience, thumb up) so fingers wrap naturally around the wrist
+  const palm = closed ? [0, -.22, .97] : [0, -.35, .94];
+  armTo(q, I, 'r', 1, wPt, [-.15, -1, -.25], [ux, uy, uz], palm, sc);
   postBody.fing = [OPEN.slice(), closed ? SHUT.slice() : OPEN.slice()];
 }
 

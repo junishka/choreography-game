@@ -40,7 +40,7 @@ export function flockOn(w, dt, way, others = []) {
     }
     p.s = (p.s || 0) + clamp(v * go - (p.s || 0), -4 * dt, 4 * dt); if (Math.abs(p.s) < .03 && !go) p.s = 0; b.going = p.s; if (!p.s && p.turn != null) b.face = p.turn; stride(w, b, dt, p.s, p.back && go < 0 || p.old && 0);
     p.up = (p.up || 0) + ((p.toes ? .5 + .5 * Math.sin(w.t * 1.7 + p.i) : 0) - (p.up || 0)) * (1 - Math.exp(-5 * dt)); if (p.up > .02) rise(w, b, p.up * 70);
-    if (w.t - (p.stepT || 0) > .55 && Math.abs(p.s) > .5) { p.stepT = w.t + p.i * .013 % .2; const d = Math.hypot(b.x - w.b.x, (b.z - w.b.z) * DEEP); if (d < 3) w.sound.foot('stone', .16 * (1 - d / 3)); }
+    if (w.t - (p.stepT || 0) > .55 && Math.abs(p.s) > .5) { p.stepT = w.t + p.i * .013 % .2; const d = Math.hypot(b.x - w.b.x, (b.z - w.b.z) * DEEP); if (d < 3 && w.t - (w.crowd.stepT || 0) > .085) { w.crowd.stepT = w.t; w.sound.foot('stone', .16 * (1 - d / 3)); } }
   }
 }
 function aside(w, p, all) { const L = w.set.lanes, free = l => l >= 0 && l < L.length && !all.some(o => o !== p && o.lane === l && Math.abs(o.b.x - p.b.x) < .8), o = p.i % 2 ? [1, -1] : [-1, 1], l = o.map(d => p.lane + d).find(free); if (l != null) p.lane = l; p.stuck = l != null ? 0 : .5; }
@@ -61,11 +61,11 @@ export class Leaving {
     for (const p of this.all) {
       const b = p.b; if (p.in >= STEP) continue; out++; const x = D[p.door] + p.beside, dx = x - b.x, dz = this.z - b.z, d = Math.hypot(dx, dz);
       if (p.in == null && this.t < p.from) { p.s = 0; stride(w, b, dt, 0, false); continue; }
-      if (p.in == null && d > .07) { p.s = (p.s || 0) + clamp(p.v2 - Math.abs(p.s || 0), -5 * dt, 5 * dt); stride(w, b, dt, Math.min(Math.abs(p.s), d / dt), false, Math.atan2(dz, dx)); if (w.t - (p.stepT || 0) > .5) { p.stepT = w.t; w.sound.foot('stone', .1); } continue; }
+      if (p.in == null && d > .07) { p.s = (p.s || 0) + clamp(p.v2 - Math.abs(p.s || 0), -5 * dt, 5 * dt); stride(w, b, dt, Math.min(Math.abs(p.s), d / dt), false, Math.atan2(dz, dx)); if (w.t - (p.stepT || 0) > .5 && w.t - (w.crowd.stepT || 0) > .085) { p.stepT = w.crowd.stepT = w.t; w.sound.foot('stone', .1); } continue; }
       p.in = (p.in || 0) + dt; const u = clamp(p.in / STEP); stride(w, b, dt, .5 * (1 - u), false, -Math.PI / 2); for (let i = 1; i < b.pose.length; i += 3) b.pose[i] += 330 * smooth(0, .7, u); p.fade = 1 - smooth(.25, 1, u); /* up the step, and in */
     }
-    if (!out && !this.shut) { this.shut = this.t; w.crowd.list = []; w.crowd.last = null; w.sound.make('knuckle', { level: .4 }); }
-    if (this.shut && !this.gone && this.t - this.shut > .3) { this.gone = this.t; w.trams.left.go = -1; w.trams.right.go = 1; w.sound.make('rail', { level: .6 }); }
+    if (!out && !this.shut) { this.shut = this.t; w.crowd.list = []; w.crowd.last = null; w.sound.make('tram-door', { level: 1 }); }
+    if (this.shut && !this.gone && this.t - this.shut > .3) { this.gone = this.t; w.trams.left.go = -1; w.trams.right.go = 1; w.sound.make('tram-leave', { level: 1 }); }
     if (this.gone && this.t - this.gone > 2.1) this.end();
   }
   end() { const w = this.w; if (w.leaving !== this) return; w.leaving = null; w.crowd = null; w.b.look = null; if (w.people?.Casimir) w.people.Casimir.b.look = null; this.done(); }

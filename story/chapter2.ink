@@ -93,7 +93,7 @@ Casimir: Now the far side. Up on seven, down on eight, turn on nine, and kick. #
 
 + [Go on. # learned]
 
-- KNEE: That kick goes on the timesheet.
+- KNEE: That kick goes on the timesheet. # music: off
 
 Casimir: Then it's only back again, and the bow. Fetch me a dry shirt first. They're in the store, behind the mirror.
 

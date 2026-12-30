@@ -52,21 +52,29 @@ export const WATCHED3 = {
       const c = clamp(1 + S.t / SUNG3, 1, 25);
       const f = frame3(c);
       nb.clip3 = { f, place: S.noorPlace, own: S, loud: c < 24.9 ? .42 : 0 };
-      // Berit holds Noor's wrist on 7..8 until frame 1760, then steps back behind the belt before the falls
-      if (f >= 1732 && f < WRIST_GO) {
-        S.lastW = nb.joint('rWrist');
-        S.beritPost = { target: S.lastW, closed: true, recoil: 0 };
-      } else if (f >= WRIST_GO && f < 1810 && S.lastW) {
-        S.beritPost = { target: S.lastW, closed: true, recoil: .04 };
+      // Berit holds Noor's wrist on 7..8 until frame 1760, then steps right clear of both falls
+      const waitPt = [b.x - .52, 1.18, b.z - .10];
+      const save = p => { S.lastW = p.slice(); };
+      if (f >= 1730 && f < WRIST_GO) {
+        const k = smooth(1730, 1742, f);
+        if (k >= .99) {
+          S.beritPost = f <= 1756 || !S.lastW
+            ? { live: nb, save, closed: f >= 1736, recoil: 0 }
+            : { target: S.lastW, closed: f >= 1736, recoil: 0 };
+        } else {
+          S.beritPost = { target: waitPt, aimLive: nb, k, save, closed: f >= 1738, recoil: 0 };
+        }
+      } else if (f >= WRIST_GO && f < 1805 && S.lastW) {
+        S.beritPost = { target: S.lastW, closed: true, recoil: .035 };
       } else if (c < 9) {
-        S.beritPost = { target: [b.x - .52, 1.24, b.z - .14], closed: false, recoil: 0 };
+        S.beritPost = { target: waitPt, closed: false, recoil: 0 };
       } else {
         S.beritPost = null;
-        // Step back behind the belt so both falls happen cleanly in front of Berit's feet
+        // Step right to the far end of the belt so both falls happen cleanly in front of Berit, never across her shins
         const u = smooth(9.2, 12.2, c);
         b.x = ps.x + (ps.backX - ps.x) * u;
         b.z = ps.z + (ps.backZ - ps.z) * u;
-        b.face = Math.PI * .65;
+        b.face = Math.PI;
         b.look = { x: nb.x, y: .9, z: nb.z };
       }
     },
@@ -160,11 +168,13 @@ export const WATCHED3 = {
       const nb = w.people.Noor.b;
       const f = clamp(1744 + (S.t / 1.8) * (1787 - 1744), 1744, 1787);
       nb.clip3 = { f, place: S.noorPlace, own: S, loud: 0 };
+      const save = p => { S.lastW = p.slice(); };
       if (f < WRIST_GO) {
-        S.lastW = nb.joint('rWrist');
-        S.beritPost = { target: S.lastW, closed: true, recoil: 0 };
+        S.beritPost = f <= 1756 || !S.lastW
+          ? { live: nb, save, closed: true, recoil: 0 }
+          : { target: S.lastW, closed: true, recoil: 0 };
       } else if (S.lastW) {
-        S.beritPost = { target: S.lastW, closed: true, recoil: .05 };
+        S.beritPost = { target: S.lastW, closed: true, recoil: .040 };
       }
     },
   },
@@ -194,7 +204,8 @@ export function watch3On(w, dt) {
     if (F?.kind === 'watched3') {
       F.t = Math.min(F.len, S.t);
       F.c = S.t / SUNG3;
-      F.paint = clamp(F.paint + dt / .8);
+      // Keep paint at 0 so world.js:197 keeps exact:true on Berit during watched dances
+      F.paint = 0;
     }
     if (S.t >= S.D.len) {
       S.done = w.t;

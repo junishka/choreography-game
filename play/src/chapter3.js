@@ -15,7 +15,7 @@ import { eightPairs } from './front.js';
 import { line, shape, clamp, smooth } from './draw.js';
 import { stride } from './clip.js';
 import { SETS3, CARDS3, fit3, drawQuaySky, drawCabBox, drawRope, drawFingersFall } from './chapter3-sets.js';
-import { PEOPLE3, PAINTED3, drawHelmet } from './chapter3-people.js';
+import { PEOPLE3, PAINTED3, drawNoorDetails } from './chapter3-people.js';
 import { wear3, reachPost } from './chapter3-clip.js';
 import { Phrase3, PHRASES3, listen3, strip3 } from './chapter3-phrase.js';
 import { Rope } from './chapter3-rope.js';
@@ -42,15 +42,15 @@ export const FROM3 = {
   }],
 };
 
-const test = Q.get('test'), asked = Q.get('chapter');
-export const THREE = !test && !!window.MARKING_STORY_3 && (asked === '3' || Q.get('from') in FROM3 || (!asked && !Q.get('from') && shelf.get(OPENED) === '3'));
+const test = Q.get('test'), asked = Q.get('chapter'), ch = Q.get('ch');
+export const THREE = !test && !!window.MARKING_STORY_3 && (asked === '3' || Q.get('from') in FROM3 || (!asked && !Q.get('from') && (ch === '3' || (!ch && shelf.get(OPENED) === '3'))));
 
 const openCh = n => {
   const u = new URL(location.href);
-  for (const k of ['from', 'as', 'chapter']) u.searchParams.delete(k);
-  if (n === '3') { shelf.set(OPENED, '3'); shelf.set(KEY3, null); }
-  else if (n === '2') { shelf.set(OPENED, '2'); }
-  else { shelf.set(OPENED, null); }
+  for (const k of ['from', 'as', 'chapter', 'ch']) u.searchParams.delete(k);
+  if (n === '3') { u.searchParams.set('ch', '3'); shelf.set(OPENED, '3'); shelf.set(KEY3, null); }
+  else if (n === '2') { u.searchParams.set('ch', '2'); shelf.set(OPENED, '2'); }
+  else { u.searchParams.set('ch', '1'); shelf.set(OPENED, null); }
   location.replace(u);
 };
 
@@ -178,12 +178,37 @@ export function tell3(l, { tale }) {
   if (t.music === 'off') S.knocking = 0;
   if (act === 'fingers-fall') { w.said = null; w.fingersFall = { t: 0 }; }
   if (act === 'palms') w.palms = { t: 0 };
-  if (act === 'helmet-off') S.helmetOff = 1;
+  if (act === 'helmet-off') {
+    S.helmetOff = 1;
+    // "Move over. What's the second one like?": Noor steps cleanly beside Berit, a pace to the side and slightly behind
+    if (N && !N.gone) {
+      const nx = clamp(w.b.x + 1.38, w.set.bounds[0] + 1, w.set.bounds[1] - 1);
+      const nz = clamp(w.b.z - .42, w.set.z[0], w.set.z[1]);
+      w.goes3?.('Noor', { x: nx, z: nz, face: Math.PI, v: 1.4 });
+    }
+  }
   if (act === 'letter-over') {
     S.envGiven = 1;
     w.envTimer = { t: 0 };
   }
-  if (act === 'lights-out') { S.lightsOut = 1; endWatch3(w); }
+  if (act === 'lights-out') {
+    // At eleven the lights go off; both pull boots back on and Berit puts her coat on before walking home on the wet quay
+    w.cut(() => {
+      S.lightsOut = 1;
+      S.bare = 0;
+      endWatch3(w);
+      w.b.release();
+      if (N && !N.gone) {
+        N.b.release();
+        N.b.clip3 = null;
+        if (Math.abs(N.b.x - w.b.x) < 1.1) {
+          N.b.place(clamp(w.b.x + 1.35, ...w.set.bounds), clamp(w.b.z - .1, ...w.set.z), Math.PI);
+        }
+        N.b.face = w.b.x >= N.b.x ? 0 : Math.PI;
+      }
+      w.b.face = N && N.b.x < w.b.x ? Math.PI : 0;
+    }, .45);
+  }
   if (act === 'hum') { w.humming = { t: 0 }; synthHum(w.sound); }
 }
 
@@ -195,7 +220,7 @@ if (THREE) {
   if (asked === '3') shelf.set(KEY3, null);
   else if (!Q.get('from')) shelf.set(OPENED, '3');
 
-  Object.assign(OPEN, { chapter: '3. Mooring, her half' });
+  Object.assign(OPEN, { chapter: '3. Mooring, her half', other: { label: 'or go back to 2. Herring', go: () => openCh('2') } });
   Object.assign(CARDS, CARDS3);
   Object.assign(OTHERS, PEOPLE3);
   Object.assign(rooms, SETS3);
@@ -365,7 +390,19 @@ if (THREE) {
     }
 
     // Apply post arm IK AFTER clips so hand meets wrist cleanly on counts 7..8 with zero frame lag
-    const grip = (who, g) => { if (!g) return; const t = g.live ? g.live.joint('rWrist') : g.target; reachPost(this, who, t, g); };
+    const grip = (who, g) => {
+      if (!g) return;
+      let t = g.target;
+      if (g.live) {
+        t = g.live.joint('rWrist');
+        if (g.save) g.save(t);
+      } else if (g.aimLive) {
+        const wr = g.aimLive.joint('rWrist');
+        t = [t[0] + (wr[0] - t[0]) * g.k, t[1] + (wr[1] - t[1]) * g.k, t[2] + (wr[2] - t[2]) * g.k];
+        if (g.save) g.save(wr);
+      }
+      reachPost(this, who, t, g);
+    };
     if (this.bout?.postGrip && N && !N.gone) grip(N.b, this.bout.postGrip);
     if (this.bout?.beritPost) grip(this.b, this.bout.beritPost);
     if (this.watch3?.beritPost) grip(this.b, this.watch3.beritPost);
@@ -402,7 +439,7 @@ if (THREE) {
     return null;
   });
 
-  // ---- drawing Noor painted + helmet + quay/cab props + ropes ----
+  // ---- drawing Noor painted + portrait details (jumper collar, hair claw grip, grey streak, hard hat) ----
   over('drawPerson', function (was, g, V, P) {
     if (!ours(this) || !PAINTED3.includes(P.name)) return was(g, V, P);
     const key = this.shown?.bare ? 'NoorBare' : 'Noor';
@@ -410,7 +447,9 @@ if (THREE) {
     F[key] ||= new Drawn(key, PEOPLE3[key].person);
     this.figD = F[key];
     was(g, V, { ...P, name: key });
-    if (!this.shown?.helmetOff) drawHelmet(this, g, V, P.b);
+    const at = { x: P.b.x, y: P.b.gy, z: P.b.z };
+    const pose = this.figD?.is ? this.figD.inDrawing(at) : P.b.pose;
+    drawNoorDetails(this, g, V, P.b, pose, !this.shown?.helmetOff);
   });
 
   over('peopleAt', function (was, front, g, V, B) {

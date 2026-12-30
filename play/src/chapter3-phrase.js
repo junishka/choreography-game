@@ -184,11 +184,15 @@ export class Phrase3 {
         } else if (e?.free && k === e.key) {
           V[e.free] = false;
           // handled below as tap
-        } else if (V[k]) {
-          V[k] = false;
+        } else if (e?.do === 'free' && k === e.key) {
+          for (const x in V) V[x] = false;
           return;
         } else if (e && (e.do === 'press' || e.do === 'on') && k === e.key) {
+          for (const x in V) V[x] = false;
           V[k] = true;
+          return;
+        } else if (V[k]) {
+          V[k] = false;
           return;
         }
       }
@@ -469,22 +473,29 @@ export class Phrase3 {
       const tx = back ? ps.backX : ps.x, tz = back ? ps.backZ : ps.z;
       const dt = w.dt3 || .016;
       if (Math.hypot(tx - nb.x, tz - nb.z) > .05) {
-        w.goes3?.('Noor', { x: tx, z: tz, face: ps.face, v: 1.15 });
+        w.goes3?.('Noor', { x: tx, z: tz, face: ps.face, v: 1.48 });
       } else {
         nb.face = ps.face;
       }
-      // On counts 6.5..8 (until frame 1760), Noor's right arm meets Berit's right wrist
+      // On counts 6.5..8 (until frame 1760), Noor's right hand meets Berit's right wrist cleanly and opens on 8
       const cf = frame3(Math.min(this.c, 25));
-      if (!this.data.postBack && this.state !== 'place' && cf >= 1720 && cf <= 1776) {
-        const closed = cf >= 1736 && cf < WRIST_GO;
-        const wr = b.joint('rWrist');
-        if (closed) {
-          this.lastWrist = wr;
-          this.postGrip = { target: wr, live: b, closed: true, recoil: 0 };
-        } else if (cf >= WRIST_GO && this.lastWrist) {
-          this.postGrip = { target: this.lastWrist, closed: false, recoil: .03 };
+      const waitPt = [nb.x - .48, 1.22, nb.z - .10];
+      if (!this.data.postBack && this.state !== 'place' && cf >= 1720 && cf <= 1785) {
+        const save = p => { this.lastWrist = p.slice(); };
+        if (cf < WRIST_GO) {
+          const k = smooth(1730, 1742, cf);
+          const closed = cf >= 1736;
+          if (k >= .99) {
+            this.postGrip = cf <= 1756 || !this.lastWrist
+              ? { live: b, save, closed, recoil: 0 }
+              : { target: this.lastWrist, closed, recoil: 0 };
+          } else {
+            this.postGrip = { target: waitPt, aimLive: b, k, save, closed, recoil: 0 };
+          }
+        } else if (this.lastWrist) {
+          this.postGrip = { target: this.lastWrist, closed: false, recoil: .022 };
         } else {
-          this.postGrip = { target: [nb.x - .48, 1.24, nb.z - .14], closed: false, recoil: 0 };
+          this.postGrip = { target: waitPt, closed: false, recoil: 0 };
         }
       } else {
         this.postGrip = null;
@@ -608,19 +619,20 @@ export function strip3(B, counting) {
   mine3 = true;
   if (!box3) {
     const s = document.createElement('style');
-    s.textContent = `#steps3 { display: grid; grid-auto-columns: 72px; justify-content: center; gap: 2px 3px; padding-top: 6px; }
+    s.textContent = `#steps3 { display: grid; grid-auto-columns: 78px; justify-content: center; gap: 2px 3px; padding-top: 6px; }
 #steps3:empty { display: none; }
 #steps3 > * { text-align: center; color: #85755f; white-space: nowrap; }
-#steps3 .dim { opacity: .42; }
-#steps3 .gap { margin-left: 8px; }
-#steps3 b { grid-row: 1; font: 400 25px/28px 'Covered By Your Grace'; }
-#steps3 i.bar { grid-row: 2; box-sizing: border-box; height: 24px; margin-top: 2px; padding: 0 2px; border: 1.5px solid transparent; font: normal 10px/21px 'Special Elite', monospace; }
-#steps3 i.plus { grid-row: 3; box-sizing: border-box; height: 22px; margin-top: 1px; border: 1.5px solid #8d7a5c; border-radius: 4px; margin-inline: 2px; color: #2a2320; background: #f2e8cc; font: normal 11px/19px 'Special Elite', monospace; }
-#steps3 em { grid-row: 4; font: normal 14px/17px 'IM Fell DW Pica', serif; min-height: 17px; }
+#steps3 .dim { opacity: .54; }
+#steps3 .gap { margin-left: 6px; }
+#steps3 b { grid-row: 1; font: 400 27px/30px 'Covered By Your Grace'; }
+#steps3 i.bar { grid-row: 2; box-sizing: border-box; height: 25px; margin-top: 3px; padding: 0 3px; border: 1.5px solid transparent; font: normal 13px/22px 'Special Elite', monospace; }
+#steps3 i.bar.wide { font-size: 12px; padding: 0 1px; margin-left: 2px; }
+#steps3 i.plus { grid-row: 3; box-sizing: border-box; height: 23px; margin-top: 2px; border: 1.5px solid #8d7a5c; border-radius: 4px; margin-inline: 3px; color: #2a2320; background: #f2e8cc; font: normal 12.5px/20px 'Special Elite', monospace; }
+#steps3 em { grid-row: 4; font: normal 15px/18px 'IM Fell DW Pica', serif; min-height: 18px; }
 #steps3 i.bar.hold, #steps3 i.bar.tap { border-color: #8d7a5c; color: #2a2320; }
-#steps3 i.bar.hold { border-radius: 12px; }
-#steps3 i.bar.tap { border-radius: 4px; margin-inline: 4px; }
-#steps3 i.bar.free, #steps3 i.bar.rest { font-size: 12px; }
+#steps3 i.bar.hold { border-radius: 13px; }
+#steps3 i.bar.tap { border-radius: 4px; margin-inline: 5px; }
+#steps3 i.bar.free, #steps3 i.bar.rest { font-size: 12.5px; }
 #steps3 .was { color: #2a2320; }
 #steps3 i.bar.hold.was, #steps3 i.bar.tap.was, #steps3 i.plus.was { background: #cdbb8c; }
 #steps3 i.bar.hold.held { background: #4a3b2a; border-color: #2a2320; color: #fff7e4; }
@@ -648,7 +660,10 @@ export function strip3(B, counting) {
       const col = i + 1;
       const g = q.gap ? ' gap' : '';
       nodes.push(put('b', q.n, how(q) + g, col));
-      if (q.bar) nodes.push(put('i', q.bar.text, `bar ${q.bar.kind} ${how(q.bar)}${g}`, col, q.bar.span));
+      if (q.bar) {
+        const wide = q.bar.span === 1 && q.bar.text.length > 7 ? ' wide' : '';
+        nodes.push(put('i', q.bar.text, `bar ${q.bar.kind} ${how(q.bar)}${g}${wide}`, col, q.bar.span));
+      }
       if (q.plus) nodes.push(put('i', q.plus.text, `plus ${how(q.plus)}${g}`, col));
       if (q.word) nodes.push(put('em', q.word, (q.was || q.lit ? 'was' : '') + (q.dim ? ' dim' : '') + g, col));
     });

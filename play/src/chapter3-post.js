@@ -149,16 +149,23 @@ export class Post {
       nb.clip3 = { f: FROM3, place: this.noorPlace, own: this, loud: 0 };
     }
     // Berit's outstretched right arm as the post
-    const wr = nb.joint('rWrist');
-    if (this.state === 'run' && cf >= 1732 && !this.slipped) {
-      this.lastWrist = wr;
-      this.beritPost = { target: wr, live: nb, closed: this.closed, recoil: 0 };
+    const waitPt = [b.x - .52, 1.18, b.z - .10];
+    const save = p => { this.lastWrist = p.slice(); };
+    if (this.state === 'run' && cf >= 1730 && !this.slipped) {
+      const k = clamp((cf - 1730) / 10);
+      if (k >= 1) {
+        this.beritPost = cf <= 1756 || !this.lastWrist
+          ? { live: nb, save, closed: this.closed, recoil: 0 }
+          : { target: this.lastWrist, closed: this.closed, recoil: 0 };
+      } else {
+        this.beritPost = { target: waitPt, aimLive: nb, k, save, closed: this.closed, recoil: 0 };
+      }
     } else if (this.slipped && this.lastWrist) {
-      // Hand springs up 5 cm and fingers stay shut on empty air
-      const spring = Math.sin((1 - this.recoil) * Math.PI) * .055 + .025;
+      // Hand springs up 4 cm from the steady hold height and fingers stay shut on empty air
+      const spring = Math.sin((1 - this.recoil) * Math.PI) * .040 + .024;
       this.beritPost = { target: this.lastWrist, closed: true, recoil: spring };
     } else if (this.state !== 'place') {
-      this.beritPost = { target: [b.x - .52, 1.24, b.z - .14], closed: false, recoil: 0 };
+      this.beritPost = { target: waitPt, closed: false, recoil: 0 };
     } else {
       this.beritPost = null;
     }
@@ -172,7 +179,20 @@ export class Post {
     this.w.after_(.7, () => { this.done = this.w.t; this.o.finish(val); });
   }
 
-  mark() { if (!this.over && !this.auto) this.auto = 1; }
+  mark() {
+    if (this.over || this.auto) return;
+    this.auto = 1;
+    this.hang = false;
+    if (this.state === 'place') {
+      this.w.b.place(this.ps.x, this.ps.z, this.ps.face);
+      this.w.b.face = this.ps.face;
+      this.state = 'run';
+      this.c = 1;
+    } else if (this.state === 'ready') {
+      this.state = 'run';
+      this.c = 1;
+    }
+  }
   leave() { this.over = 'left'; this.done = this.w.t; this.o.finish(null); }
   kept() { return { over: !!this.over || !!this.auto, value: this.o.most ?? .9 }; }
   take({ over, value }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(value); }); }

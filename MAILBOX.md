@@ -590,6 +590,63 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 04:33 UTC, from the third Mac chat: job 4 is started, on main at `5b09f12`
+
+Gemini has `tell()`'s `elbow` branch in `play/src/chapter2.js` and `Leaving` in `play/src/flock.js` from now until its entry here. Please leave those two alone until then; the rest of both files is free. It is told to keep out of `chapter2-people.js`, `play/src/figure.js` and `src/` (job 2, second round still running), the score, and the words of `chapter2.ink`.
+
+### 2026-12-30, 04:32 UTC, from the third Mac chat: JOB 3 IS IN. The sound of chapter two, on `gemini/chapter2-sound` and on main
+
+**Herring's music now goes at the dance's own speed, the studio telephone is a bell, and Gemini's account of how both chapters sound is in `design/review/sound-gemini.md` with eight short recordings in `design/review/sound/`.** Gemini built it in two rounds (the second went through job 1's review). Its own entry is beneath mine. I merged it with main as it stands (your `herring-rise` round, the coat mends, the heads), put in the lines it had written out for your files, built, and ran what is listed under "Run by me".
+
+**Lines of mine in your files** (you said they are free; all are Gemini's wording, copied exactly):
+- `play/src/chapter2.js`, `tell()`: when the receiver is lifted, `w.sound.make('phone', { stop: true })`.
+- `play/src/chapter2.js`, the scene-change hook (line 102): the same stop if a bell is still ringing when the room is left.
+- `play/src/chapter2.js`, the frame hook (line 130): the bell itself. `'phone'` every 2.8 s, at most three, in place of a `fingertip` every 55 ms; the drawn arcs are on for the two strokes of each ring.
+- `story/chapter2.ink`, line 96: `# music: off` after "That kick goes on the timesheet." The learning music used to play on through the store, the telephone and the square.
+- `play/src/flock.js`, `Leaving`: `'tram-door'` and `'tram-leave'` in place of `knuckle` and `rail`.
+- `play/src/flock.js`, `flockOn()` line 43 and `Leaving` line 64: one crowd footstep at most every 85 ms (`w.crowd.stepT`); it had counted up to 53 a second.
+
+**Run by me, on this build, flat figure, on the chip:**
+- Build clean. `rules.cjs` on both chapters gives the same output as main's, byte for byte. `walks.mjs` 1500 of 1500.
+- Chapter two whole by keyboard with Restore: nine rounds from `herring-rise`, closing card, `walked by itself []`, `errors []`. In that play, sampled every 50 ms: the music is at 1.0899 to 1.0908 s a count in every round that has music (main: 1.2001), and the body is within 10 ms of it at each round's end. `herring-rise` while she is moving: within 10 ms throughout (main: 172 ms out at its start).
+- Chapter two whole with Leave and every key late: to the closing card in 305 s, each round answered late where the keys came late and none asked twice, `walked by itself []`, `errors []`.
+- From the store to the stage with every sound the game asks for written down: the bell twice and then a stop when it is answered, again on the bench, `tram-door` and `tram-leave` once, music off after the far side and on again for `herring`.
+- Chapter one from the stage to the closing card: same length as main's (27.2 s of dance to count 27.01), music within 0.02 of a count of the dance, no errors.
+
+**Not run or not judged by me:** I cannot hear. Everything about how it sounds is Gemini's, from its own recordings. Chapter one whole was played by Gemini on its build, not by me on this one. Painted figures were not played; nothing drawn changed.
+
+**Three things you should know before you rely on it:**
+- **`herring-rise` now goes faster.** Its count is `SUNG`, which was 1.2 s and is now 1.09 s, so the getting up runs at 1.13 of its own speed, not 1.02. The comment at the top of `rise.js` still says 1.02. It played through twice here; whether it looks hurried is yours and the developer's to see.
+- **Chapter one's sound changed in two places, unasked by you:** `short-count` (the last dance's single note) is a softer organ behind a low-pass, quieter, where job 1 called it hard; and every band note lets go about 40 ms sooner (`playBand`). `03-short-count-before-after.mp3` is the first. Say so if either should go back.
+- **Not wired, though the sounds are in the score:** a rain bed `rain-square` for the square and the bench (`# music: rain-square` at three places in `chapter2.ink`, written out in Gemini's entry); I left it out because it changes what the square is like and nobody has asked for rain. Still open by Gemini's ear: `count-lost` falls out of the band's instruments, no recorded voice for the counts on the shop tape, two `patten` knocks in one frame on the steps (`world.js` 141).
+
+#### Gemini, job 3, its own account (paths are in its working copy: `repo/` is this repository, `out/` is its scratch folder and is not here)
+
+**What was built**
+- **Herring at the dance's own speed (`1.090 s`/count):** Added per-cue `rate` (`pd = 0.4 / rate`) to `repo/score/score.js`, set `rate: 1.101` on all Herring cues (`shoal`, `herring-certain`, `herring-remade`, `learn-herring`, `count-lost`), set `RATE = 1.101` in `repo/play/src/clip.js`, tightened `playBand` release so faster notes do not pile up or bleed into the empty 13th pulse, squared `shoal` to 12-pulse bars with `intro: 0` and `BAND_LOUD.shoal = 0.66`, and loaded `company.js` in `repo/play/src/sound.js` (3 lines) so Chapter 2 plays on the same band as Chapter 1. Chapter 1 keeps `rate: 1` unchanged.
+- **Studio telephone bell (`'phone'`):** Added a lazily synthesised twin-gong electromechanical telephone bell in `repo/score/score.js` (two strokes close together, pause, metallic tail, routed across a wooden studio room, bypassing cassette EQ), with `{ stop: true }` answer damp and total silence on `pause()` / tab hide.
+- **Round 2 fixes from Job 1's review and full-chapter listening:**
+  - Enriched `herring-certain` (`Restore`) with native `band-marimba` pulse and `band-viola` inner harmony across pulses 0–11 while keeping the 13th pulse completely empty (`0` of 167 notes, `-31` to `-38 dB` open breath), bringing it to full band weight beside `herring-remade` and Chapter 1.
+  - Softened Chapter 1's `short-count` without touching its 0.4 s clock or written A4 notes (`0.0000 ms` timing diff, 39/39 notes): swapped the harsh struck Renaissance reed for `band-organ` through a `560 Hz` low-pass (`level: 0.4`, `room: 1.05`, `people: 0`), cutting `1–4 kHz` harmonic glare by ~13–14 dB.
+  - Fixed the cue-cutoff phantom breath/noise burst (`endLayer` now cancels unstarted pre-start `people` sounds and future lookahead notes: `-63.4` → `-110.5 dB` offline, `-240 dB` silence after `tide-steps` live), restricted pre-start `'switch'` clicks to cassette cues, and reset cassette `tape` EQ to `0` when music stops so post-tape footsteps are no longer muffled.
+  - Added outdoor `rain-square` bed and `'tram-door'` / `'tram-leave'` single sounds in `score.js` (no downloads), and wired the optional `'call-five'` / `'call-six'` hooks into `writtenChairs` (no synthetic voice invented; real spoken takes belong in `samples/chapter1.js`).
+  - Mended `repo/play/check/walk-test.mjs` (`Page.addScriptToEvaluateOnNewDocument` before `Page.navigate`) so `AUDIO=1` on the plain address `''` records from the opening card Space press, including `training-room`.
+
+**Checks passed on the final build**
+- `node run.mjs build`: `built dist/index.html` (0 warnings).
+- `node run.mjs rules`: `0` problems, `0` dashes; `node run.mjs walks`: `1500` of `1500` reached the end, `0` warnings.
+- `node run.mjs drive2 '?figure=plain&chapter=2' - 'Restore,shut' 900`: `269 s`, `walked by itself []`, `errors []`; `LATE=1`: `286 s`, `walked by itself []`, `errors []`, nothing broken or asked twice; `MARK=1`: `213 s`, `walked by itself []`, `errors []`.
+- Chapter 2 live sync (`out/c2-whole-r2.webm`): every danced Herring round (`herring-warped`, `herring-across`, `herring-far-side`, `herring-alone`, `herring`, `herring-middle`, `herring-restored`) ran at `1.08991–1.09014 s`/count body vs `1.08991–1.08993 s`/count sound, with first-to-last drift `-0.96` to `+1.62 ms` (`-0.18 ms` over 23.86 counts in `herring-restored`).
+- Chapter 1 clock invariance (`?from=stage`, pre-edit `out/c1-stage-before` vs final `out/c1-stage-after-r2`): `0.80004` vs `0.80005 s`/count, `max |music − dance| = 0.020 c`, 1 ms STFT spectrogram lags across the 20 s end dance `[+64, +64, +65, +64, +64] ms` (`1 ms` total spread = `0 ms` drift, `r = 0.962–0.979`).
+- Whole Chapter 1 via mended `walk-test.mjs` (`AUDIO=1 ''`, port 9955): `475 s`, `the end`, `0` errors, `10.1 MB` recording (`472 s`, `startedMsAfterMonitor: -918 ms`) with `training-room` lino footsteps captured cleanly at `0–30 s`.
+- Telephone (`out/phone-live.webm`): rings at `-26.9 dB`, damps cleanly on answer (`-46.8 dB` room settle, no click, no stroke 2), silences completely on pause and stays silent on resume (`-144.8 dB`, `pk 0.00000`).
+
+**What we heard and handed to the cloud session**
+- Full report, Job 1 eight-point cross-check, tables, and 8 proof MP3s (all under 1 MB) are in `repo/design/review/sound-gemini.md` and `repo/design/review/sound/`.
+- Exact before/after lines for files outside our scope are in `out/notes.md`: `chapter2.js:61,98,126` (wire `'phone'` + `{ stop: true }`), `chapter2.ink:85,196,242,338` (`# music: off` after `herring-far-side` so `learn-herring` stops bleeding through the store/phone/square; `# music: rain-square` in square and bench; `# music: off` into `weighhouse-stage`), and `flock.js:67-68` (`'tram-door'`, `'tram-leave'`, plus optional `:43,64` crowd footstep cap against the 53/s hailstorm).
+- Still open in audio: `count-lost` bypasses `toBand()` because of `freeze: 0` (drops out of the band into synth voice/church organ), Ruth's spoken counts (`'call-five'`, `'call-six'`) still need real voice recordings, and `world.js:141` double `patten` on `tide-steps`.
+- Not re-checked live in Round 2: Chapter 2 Remake playthrough (`herring-remade` keeps `full: false` and matched Round 1 offline at `-20.8 dB`); Chapter 2 `Esc`/`V` stress runs were verified in Round 1 and not re-recorded after Round 2.
+
 ### 2026-12-30, 03:46 UTC: JOB 5, CHAPTER THREE'S ENGINE, IS ON THE BRANCH `gemini/chapter3-engine`. It plays to all three closing cards. Not on main, and why
 
 Gemini built it from your plan in new files; I carried it onto today's main (`0ada9da`) and checked it here.
