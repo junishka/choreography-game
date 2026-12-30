@@ -13,9 +13,10 @@ import { HOW, OPEN } from './how.js';
 import NOOR from '../art/front/noor.webp'; /* the first page of this chapter is hers */
 import { saveAs } from './saved.js';
 import { eightPairs } from './front.js';
-import { line, shape, clamp, smooth } from './draw.js';
-import { stride } from './clip.js';
-import { SETS3, CARDS3, fit3, drawQuaySky, helmetOnCrate, drawCabBox, drawRope, drawFingersFall } from './chapter3-sets.js';
+import { line, shape, clamp, lerp, smooth } from './draw.js';
+import { armTo } from './body.js';
+import { walk3, aside3, soft3, arms3, tilt3, holds3 } from './chapter3-move.js';
+import { SETS3, CARDS3, fit3, drawQuaySky, helmetOff3, drawCabBox, drawRope, drawTurns, sillFingers, SILL } from './chapter3-sets.js';
 import { PEOPLE3, PAINTED3, drawNoorDetails } from './chapter3-people.js';
 import { wear3, reachPost } from './chapter3-clip.js';
 import { Phrase3, PHRASES3, listen3, strip3 } from './chapter3-phrase.js';
@@ -164,7 +165,8 @@ export function tell3(l, { tale }) {
     S.visit2 = 1;
     S.shipNear = 0;
   }
-  if (/Boots off, then/.test(l.text || '')) S.bare = 1;
+  if (/Boots off, then/.test(l.text || '') && !S.bare) w.cut(() => { S.bare = 1; }, .45); /* that takes a minute. Everybody is where they were */
+  if (t.dance && t.music && t.music !== 'off') { w.dance3 = t.music; delete t.music; } else w.dance3 = null; /* its music begins when they are both in their places: gather() in chapter3-watched.js */
   if (/On eight her hand comes out of yours again/.test(l.text || '')) begin3(w, 'mooring-wrist-again', .1);
   if (w.watch3?.done && (t.learn || t.act || t.scene || t.dance)) endWatch3(w);
 
@@ -174,7 +176,7 @@ export function tell3(l, { tale }) {
     synthHorn(w.sound);
     if (N) {
       const L = w.set.at.ladder;
-      w.goes3('Noor', { x: L.x, z: L.z, face: -1.5, v: 1.55, then: () => { N.gone = 1; } });
+      w.goes3('Noor', { x: L.x, z: L.z, face: -1.5, v: 1.7, must: 1, then: () => { N.gone = 1; } }); /* the crane's leg hides the foot of the ladder */
     }
   }
   if (act === 'box-swings') { w.cabSwing = { t: 0 }; S.handsOff = 1; }
@@ -183,34 +185,19 @@ export function tell3(l, { tale }) {
   if (act === 'fingers-fall') { w.said = null; w.fingersFall = { t: 0 }; }
   if (act === 'palms') w.palms = { t: 0 };
   if (act === 'helmet-off') {
-    S.helmetOff = 1;
-    // "Move over. What's the second one like?": Noor steps cleanly beside Berit, a pace to the side and slightly behind
-    if (N && !N.gone) {
-      const nx = clamp(w.b.x + 1.38, w.set.bounds[0] + 1, w.set.bounds[1] - 1);
-      const nz = clamp(w.b.z - .42, w.set.z[0], w.set.z[1]);
-      w.goes3?.('Noor', { x: nx, z: nz, face: Math.PI, v: 1.4 });
-    }
+    // she puts it on top of the bollard, and comes back to beside Berit for the round
+    const T = w.set.at.bollardTop; if (N && !N.gone && !S.helmetOff) w.goes3('Noor', { x: T.x - .5, z: w.set.z[1] + .1, face: .7, v: 1.6, must: 1, then: () => { S.helmetOff = 1; } });
   }
   if (act === 'letter-over') {
-    S.envGiven = 1;
-    w.envTimer = { t: 0 };
+    w.envTimer = { t: 0 }; if (N && !N.gone && Math.abs(N.b.x - w.b.x) > 1.12) w.goes3('Noor', { x: w.b.x + Math.sign(N.b.x - w.b.x) * 1, z: w.b.z, v: 1.2 });
   }
   if (act === 'lights-out') {
     // At eleven the lights go off; both pull boots back on and Berit puts her coat on before walking home on the wet quay
     w.cut(() => {
       S.lightsOut = 1;
-      S.bare = 0;
+      S.bare = 0; S.coatOff = 0;
       endWatch3(w);
-      w.b.release();
-      if (N && !N.gone) {
-        N.b.release();
-        N.b.clip3 = null;
-        if (Math.abs(N.b.x - w.b.x) < 1.1) {
-          N.b.place(clamp(w.b.x + 1.35, ...w.set.bounds), clamp(w.b.z - .1, ...w.set.z), Math.PI);
-        }
-        N.b.face = w.b.x >= N.b.x ? 0 : Math.PI;
-      }
-      w.b.face = N && N.b.x < w.b.x ? Math.PI : 0;
+      w.b.face = N && N.b.x < w.b.x ? Math.PI : 0; if (N && !N.gone) N.b.face = w.b.x >= N.b.x ? 0 : Math.PI; /* and they are where they were */
     }, .45);
   }
   if (act === 'hum') { w.humming = { t: 0 }; synthHum(w.sound); }
@@ -254,7 +241,7 @@ if (THREE) {
   let heard3 = false;
 
   // Map chapter three's decision spots to the ink's bark keys (restore/leave/remake) without editing main.js
-  const DECIDE_MAP = { belt: 'restore', bollard: 'leave', 'long-rope': 'remake' };
+  const DECIDE_MAP = { belt: 'restore', 'empty-belt': 'leave', 'long-rope': 'remake' };
   over('remark', function (was, what, how, n) {
     if (ours(this) && how === 'try' && DECIDE_MAP[what]) what = DECIDE_MAP[what];
     return was(what, how, n);
@@ -272,7 +259,7 @@ if (THREE) {
     if (!ours(this)) return;
     const S = this.set, A = S.at;
     this.ambHere = false;
-    this.watch3 = this.flatHand = this.palms = this.cabSwing = this.fingersFall = this.envTimer = this.humming = null;
+    this.dance3 = this.watch3 = this.flatHand = this.palms = this.cabSwing = this.fingersFall = this.envTimer = this.humming = null;
     this.walks3 = {};
     const X = this.shown ||= {};
     if (id === 'crane-quay') {
@@ -291,7 +278,7 @@ if (THREE) {
       N.b.chair = N.b.want.chair = 1;
       X.handsOff = 0;
       X.knocking = 0;
-      X.cab = 1;
+      X.cab = 1; X.coatOff = 0;
     }
   });
 
@@ -305,11 +292,9 @@ if (THREE) {
   over('wearing', function (was) {
     const o = was();
     if (!ours(this)) return o;
-    const X = this.shown || {}, B = this.bout;
+    const X = this.shown || {};
     if (X.bare) { o.coat = 0; o.shoes = 0; return o; }
-    if (B && B.data.kind === 'phrase3') { o.coat = 0; o.shoes = 1; return o; }
-    if (this.set.id === 'crane-cab') { o.coat = 1; o.shoes = 1; return o; }
-    o.coat = 1; o.shoes = 1;
+    o.coat = X.coatOff ? 0 : 1; /* off for the first round on the belt, behind a held picture, and on again for the ladder */ o.shoes = 1;
     return o;
   });
 
@@ -319,26 +304,8 @@ if (THREE) {
     if (!to) delete this.walks3[n];
     else this.walks3[n] = Object.assign(this.walks3[n] || { s: 0 }, { back: 0, then: null }, to);
   };
-  function walkOn3(w, dt) {
-    for (const n in w.walks3) {
-      const o = w.walks3[n], P = w.people?.[n];
-      if (!P) { delete w.walks3[n]; continue; }
-      const b = P.b, dx = o.x - b.x, dz = o.z - b.z;
-      const v = Math.abs(dx) < .04 ? 0 : clamp(dx * 2.8, -o.v, o.v);
-      P.path = null;
-      o.s += clamp(v - o.s, -5 * dt, 5 * dt);
-      if (Math.sign(o.s) !== Math.sign(dx) && Math.abs(dx) < .04) o.s = 0;
-      b.z += clamp(dz, -.8 * dt, .8 * dt);
-      b.going = o.s;
-      if (Math.abs(o.s) < .05) b.face = o.face ?? b.face;
-      stride(w, b, dt, o.s, o.back);
-      if (Math.abs(dx) < .05 && Math.abs(dz) < .04) {
-        delete w.walks3[n];
-        b.going = 0;
-        o.then?.();
-      }
-    }
-  }
+  // in a deep place an arrow takes her along it, and gradually back to the line that she walks on, or to the mark that she is walking to
+  if (!W.toward) W.toward = function (kx, v) { const B = this.bout, z = B?.stand?.z ?? this.set.box?.[3]; if (!ours(this) || z == null) return { x: kx * v, z: 0 }; return { x: kx * v, z: clamp((z - this.b.z) * 1.4, -.5, .5) }; };
 
   // ---- every frame ----
   const taken3 = w => w.bout?.owns?.() || !!w.watch3;
@@ -355,13 +322,13 @@ if (THREE) {
     const X = this.shown ||= {}, N = this.people?.Noor, S = this.set;
     if (S.unlit) { S.look = X.lightsOut ? S.unlit : S.lit; for (const T of S.things) Object.assign(this.state(T.id), { on: X.lightsOut ? 1 : 0, since: -9 }); } /* when the lamp is out, whoever is there and whatever stands in front of them are as dark as the rest */
     watch3On(this, dt);
-    walkOn3(this, dt);
+    aside3(this); walk3(this, dt);
 
     if (this.flatHand) { this.flatHand.t += dt; if (this.flatHand.t > 2.6) this.flatHand = null; }
     if (this.palms) { this.palms.t += dt; if (this.palms.t > 3.2) this.palms = null; }
     if (this.cabSwing) this.cabSwing.t += dt;
-    if (this.fingersFall) { this.fingersFall.t += dt; if (this.fingersFall.t > 7.8) this.fingersFall = null; }
-    if (this.envTimer) { this.envTimer.t += dt; if (this.envTimer.t > 3.5) { this.envTimer = null; X.envGiven = 0; } }
+    if (this.fingersFall) { this.fingersFall.t += dt; if (this.fingersFall.t > SILL.len) this.fingersFall = null; }
+    const E = this.envTimer; if (E && !this.walks3?.Noor) { E.t += dt; if (E.t > 3.3) this.envTimer = null; }
     if (this.humming) { this.humming.t += dt; if (this.humming.t > 4.5) this.humming = null; }
 
     // Noor's gestures when not dancing or walking
@@ -374,7 +341,7 @@ if (THREE) {
           const k = (this.t * 2.5) % 3, tap = Math.max(0, Math.sin((k % 1) * Math.PI)) * .03;
           nb.hands = { r: { p: [.37, .77 + tap, .24], dir: [.9, .1, 0], palm: [0, -1, 0], curl: .8 }, l: null };
         } else if (X.handsOff) {
-          nb.hands = { r: { p: [.18, .98, .22], dir: [.4, .5, .4], palm: [.2, -.8, 0], curl: .1 }, l: { p: [.18, .98, -.22], dir: [.4, .5, -.4], palm: [.2, -.8, 0], curl: .1 } };
+          nb.hands = { r: { p: [.26, 1.20, .26], dir: [.3, 1, .2], palm: [1, .1, 0], curl: .08 }, l: { p: [.26, 1.20, -.26], dir: [.3, 1, -.2], palm: [1, .1, 0], curl: .08 } }; /* both up, open, clear of the levers */
         } else {
           // Holding the two crane levers: the far one in front of her, the near one beside her knee
           nb.hands = { r: { p: [.37, .74, .24], dir: [.9, -.1, 0], palm: [0, -1, 0], curl: .9 }, l: { p: [.15, .53, -.30], dir: [.7, -.6, 0], palm: [0, -1, 0], curl: .9 } };
@@ -384,10 +351,10 @@ if (THREE) {
         nb.hands = { r: { p: [.44, 1.32, .12], dir: [1, .15, 0], palm: [1, 0, 0], curl: .05 }, l: null };
       } else if (this.palms) {
         nb.hands = { r: { p: [.30, 1.15, .14], dir: [.7, .4, -.2], palm: [-.5, .8, 0], curl: .08 }, l: { p: [.30, 1.15, -.14], dir: [.7, .4, .2], palm: [-.5, .8, 0], curl: .08 } };
-      } else if (X.envGiven) {
+      } else if (E) {
         nb.face = this.b.x >= nb.x ? 0 : Math.PI;
-        nb.hands = HOLD.offer;
-        N.hold = 'noor-envelope';
+        nb.hands = E.t < 2 ? HOLD.offer : { l: null, r: null };
+        N.hold = E.t < 1.7 ? 'noor-envelope' : null;
       } else {
         N.hold = null;
         if (!this.bout?.postGrip) nb.hands = { l: null, r: null };
@@ -402,32 +369,35 @@ if (THREE) {
       wear3(this, b, dt);
     }
 
-    // Apply post arm IK AFTER clips so hand meets wrist cleanly on counts 7..8 with zero frame lag
-    const grip = (who, g) => {
-      if (!g) return;
+    // What the hands and the backs do comes after the walking and the dancing have made the bodies: a hand meets a wrist or a rope with no frame of delay
+    const B = this.bout, nb = N && !N.gone ? N.b : null;
+    const reach = (w, who, g) => {
       let t = g.target;
-      if (g.live) {
-        t = g.live.joint('rWrist');
-        if (g.save) g.save(t);
-      } else if (g.aimLive) {
-        const wr = g.aimLive.joint('rWrist');
-        t = [t[0] + (wr[0] - t[0]) * g.k, t[1] + (wr[1] - t[1]) * g.k, t[2] + (wr[2] - t[2]) * g.k];
-        if (g.save) g.save(wr);
-      }
-      reachPost(this, who, t, g);
+      if (g.live) { t = g.live.joint('rWrist'); g.save?.(t); }
+      else if (g.aimLive) { const wr = g.aimLive.joint('rWrist'); t = [0, 1, 2].map(i => lerp(t[i], wr[i], g.k)); g.save?.(wr); }
+      reachPost(w, who, t, g);
     };
-    if (this.bout?.postGrip && N && !N.gone) grip(N.b, this.bout.postGrip);
-    if (this.bout?.beritPost) grip(this.b, this.bout.beritPost);
-    if (this.watch3?.beritPost) grip(this.b, this.watch3.beritPost);
+    const wound = this.wound = B instanceof Phrase3 && B.data.wind && nb && B.came && (B.state !== 'place' || B.near) && !(B.over && B.c > 17) ? B : null;
+    if (wound) this.ropeAt = holds3(this, nb, -1, 1.04, .32);
+    if (B instanceof Rope) B.pose();
+    if (nb) { const g = B?.postGrip, to = g?.lean || 0; nb.lean3 = lerp(nb.lean3 || 0, to, 1 - Math.exp(-8 * dt)); tilt3(this, nb, nb.lean3); if (!wound && !(B instanceof Rope)) arms3(this, nb, g, dt, reach); } /* she takes the weight */
+    let hers = B?.beritPost || this.watch3?.beritPost;
+    if (E && E.t > 1 && E.t < 2.6 && nb) { const h = nb.joint('lHand'), far = smooth(1.8, 2.5, E.t); hers = { target: [lerp(h[0], this.b.x + Math.sign(h[0] - this.b.x) * .3, far), lerp(h[1], .95, far), lerp(h[2], this.b.z + .1, far)], closed: E.t > 1.6, recoil: 0 }; }
+    if (this.fingersFall) { const s = sillFingers(this.fingersFall.t); hers = { sill: s }; }
+    arms3(this, this.b, hers, dt, (w, b, g) => {
+      if (!g.sill) return reach(w, b, g); const s = g.sill, K = b.scale || 1; armTo(b.pose, this.m.i, 'l', -1, s.at.map((v, i) => (v - s.dir[i] * .0) * 1000), [-.2, -1, .5], s.dir, s.palm, K); b.fing = [s.fing.slice(), b.fing[1]]; b.stir = true;
+    });
+    soft3(this, this.b, dt); if (nb) soft3(this, nb, dt);
   });
 
   over('startBout', function (was, id, args, fn) {
     if (this.watch3) { endWatch3(this); }
-    this.touching = null;
-    return was(id, args, fn);
+    this.touching = null; const X = this.shown ||= {}, coat = ours(this) && BOUTS[id]?.kind === 'phrase3' && !X.bare && !X.coatOff, r = was(id, args, fn);
+    if (coat) this.cut(() => { X.coatOff = 1; }, .35);
+    return r;
   });
   over('playDance', function (was, id, memory) {
-    if (!begin3(this, id, memory)) was(id, memory);
+    if (!begin3(this, id, memory, this.dance3)) was(id, memory);
   });
 
   // ---- camera framing ----
@@ -435,6 +405,7 @@ if (THREE) {
     const v = this.bout?.view?.() || (this.watch3 && watch3View(this));
     if (v) return v;
     if (this.finale?.kind === 'watched3') return null;
+    if (this.set.panes) { const [PX] = this.set.pixel, N = this.people?.Noor, z = this.set.box[3]; if (this.fingersFall) return this.hold_([[{ x: SILL.x, z }, .55, .62]], 1.5); if (N && (this.cabSwing?.t < 11 || this.shown?.knocking)) return this.hold_([[{ x: PX(640), z }, .5, 0], [N.b, .5, .45], [this.b, .35, .35]], .95); } /* her fingers on the sill; and Noor with the glass floor in front of her, when it is the box or her knuckles that are spoken of */
     return was();
   });
 
@@ -470,45 +441,30 @@ if (THREE) {
     if (!ours(this)) return;
     if (this.set.id === 'crane-quay') {
       front.push([-9, () => drawQuaySky(this, g, V)]);
-      helmetOnCrate(this, front, g);
+      helmetOff3(this, front, g);
     }
     if (this.set.id === 'crane-cab') {
       front.push([-9, () => drawCabBox(this, g, V)]);
     }
-    // Rope during mooring-rope
-    if (B instanceof Rope && !B.over) {
-      const pts = B.ropePoints();
-      if (pts) {
-        const d = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1], pts[1][2] - pts[0][2]);
-        front.push([Math.max(this.b.z, this.people.Noor.b.z) + .05, () => drawRope(this, g, pts[0], pts[1], B.tautLean ? d : B.L, false)]);
-      }
+    const rope = (z, A, b, len) => front.push([z, () => drawRope(this, g, A, b, len)]), N = this.people?.Noor;
+    if (B instanceof Rope) { const p = B.ropePoints(); if (p) { const d = Math.hypot(p[1][0] - p[0][0], p[1][1] - p[0][1], p[1][2] - p[0][2]); rope(Math.max(this.b.z, N.b.z) + .05, p[0], p[1], B.tautLean && !B.over ? d : Math.max(d + .01, B.L - .5)); } } /* half a metre of it is in their hands */
+    // the rope she winds herself into, and spins out of
+    const Q = this.wound; if (Q && this.ropeAt) {
+      const b = this.b, p = b.joint('pelvis'), A = this.ropeAt, up = Q.state === 'place' ? 0 : smooth(0, .05, Q.wind), out = Q.running || Q.over ? smooth(13, 14.4, Q.c) : 0, fall = Q.running || Q.over ? smooth(14, 15.2, Q.c) : 0, side = Math.sign(A[0] - p[0]);
+      if (!out) Q.tied = [p[0] + side * .1, lerp(.03, p[1] + .07, up), p[2] + .06]; const T = Q.tied, F = [A[0] + side * -.55, .03, A[2] + .2], e = [lerp(T[0], F[0], out), lerp(T[1], F[1], fall), lerp(T[2], F[2], out)], d = Math.hypot(e[0] - A[0], e[1] - A[1], e[2] - A[2]);
+      rope(Math.max(b.z, N.b.z) + .05, A, e, d + lerp(.5, .1, Q.wind * (1 - fall)));
+      if (Q.wind > .02 && out < .75) front.push([b.z + .06, () => drawTurns(this, g, b, Q.wind * 3 * (1 - out / .75))]);
     }
-    // Rope during mooring-down wind-in and spin-out (counts 13..14.2)
-    if (B instanceof Phrase3 && B.data.wind && this.people?.Noor && (B.state === 'wind' || B.state === 'ready' || (B.running && B.c < 14.3))) {
-      const nb = this.people.Noor.b, b = this.b;
-      front.push([Math.max(b.z, nb.z) + .05, () => {
-        const A = nb.joint('rHand'), pel = b.joint('pelvis');
-        const out = B.running ? smooth(13.0, 14.2, B.c) : 0;
-        const Bpt = [pel[0] + (A[0] - pel[0]) * out, pel[1] + .1, pel[2] + (A[2] - pel[2]) * out];
-        const dl = Math.hypot(Bpt[0] - A[0], Bpt[1] - A[1], Bpt[2] - A[2]);
-        drawRope(this, g, A, Bpt, dl + .08, false);
-        // Coils around Berit's waist while wound in
-        if (B.wind > .15 && out < .6) {
-          const Vb = this.at(b.z), x = Vb.x(pel[0]), y = Vb.y(pel[1] + .08, pel[2]), u = Vb.S * .15;
-          for (let i = 0; i < Math.ceil(B.wind * 3); i++) {
-            line(g, [[x - u, y + (i - 1) * 4], [x + u, y + (i - 1) * 4 + 1]], { w: 3.4, color: '#e6d8b5', seed: 80 + i });
-          }
-        }
-      }]);
+    // the rope in the last picture: it goes on from the loose end of the painted coil, is paid out as she goes, and lies where it falls when she lets go of it
+    const R = this.watch3?.rope; if (R?.h) {
+      const C = this.set.at.ropeEnd, A = [C.x, .04, C.z], y = Math.max(.03, R.h[1] - 4.9 * (R.gone || 0) ** 2), e = [R.h[0], y, R.h[2]], d = Math.hypot(e[0] - A[0], e[1] - A[1], e[2] - A[2]); if (!R.gone) R.len = Math.max(R.len || 0, d * 1.03 + .1); rope(R.gone ? Math.min(this.b.z, N.b.z) - .4 : N.b.z + .05, A, e, Math.max(R.len, d + .02));
     }
-    // Rope during mooring-noor-remade
-    if (this.watch3?.rope) {
-      const R = this.watch3.rope;
-      front.push([this.set.things.find(T => T.id === 'quay-bollard').front + .02, () => drawRope(this, g, R.A, R.B, R.len, R.slack)]); /* it comes off the near side of the bollard */
-    }
+    // the envelope, once it is Berit's
+    if (this.envTimer?.t >= 1.7 && this.envTimer.t < 2.9) { const h = this.b.joint('rHand'), A = this.at(h[2]); front.push([this.b.z + .1, () => envelope3(g, A.x(h[0]), A.y(h[1], h[2]), A.S)]); }
   });
 
   // Cross on the belt before a phrase or post round starts
+  const envelope3 = (g, x, y, u) => { const q = [[x - .08 * u, y - .07 * u], [x + .1 * u, y - .08 * u], [x + .11 * u, y + .05 * u], [x - .07 * u, y + .06 * u]]; shape(g, q, '#dfd3b4', { straight: true }); line(g, [...q, q[0]], { w: 1.3, seed: 28, straight: true }); };
   over('floorMarks', function (was, g, V, B, D, pt) {
     was(g, V, B, D, pt);
     if ((B instanceof Phrase3 || B instanceof Post) && B.state === 'place' && !B.over) {
@@ -543,7 +499,6 @@ if (THREE) {
     was(g, V, B);
     if (!ours(this)) return;
     if (this.watch3?.D.draw) this.watch3.D.draw(this, this.watch3, g);
-    if (this.fingersFall) drawFingersFall(this, g);
   });
 
   // Early-exit or early-thing remarks on space

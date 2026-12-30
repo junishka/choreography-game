@@ -6,6 +6,7 @@
 //   FPS=1     times every frame and prints, by place and round: frames a second, frames over 20 ms, longest frame, seconds
 //   MARK=1    skips every round and watched dance with M
 //   PRESS=1   plays with "press once to begin, once to end" switched on
+//   JUMPS=1   measures every frame: how far each person's pelvis, hands and feet go in it, and prints the largest outside cuts, who was put somewhere else behind a cut, who stood in whom, and who slid with still legs
 const L = require('./lib.cjs');
 const [, , q = '?figure=plain&chapter=3', pre = '-', prefs = '', most = '700'] = process.argv;
 const P = prefs.split(',').filter(Boolean).map(x => new RegExp(x));
@@ -72,6 +73,32 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
     };
   });
 
+  if (process.env.JUMPS) await ev(() => {
+    const W = MARKING.world, up = W.update.bind(W), I = W.m.i, PARTS = ['pelvis', 'lHand', 'rHand', 'lToe', 'rToe'];
+    const J = W.jumps3 = { move: [], put: [], over: [], slide: [], top: {} };
+    let old = {}, cuts = W.cuts || 0, set = W.set.id;
+    const take = b => PARTS.map(n => [b.pose[I[n] * 3] / 1000, b.pose[I[n] * 3 + 1] / 1000, b.pose[I[n] * 3 + 2] / 1000]);
+    const where = () => ({ t: +W.t.toFixed(2), at: W.bout ? W.bout.id + ' ' + W.bout.state + ' ' + (W.bout.c || 0).toFixed(1) : W.watch3 ? W.watch3.id + ' ' + W.watch3.t.toFixed(1) : (MARKING.line?.text || MARKING.choices[0]?.text || '').slice(0, 40) });
+    W.update = dt => {
+      up(dt);
+      const now = { Berit: [W.b, take(W.b)] };
+      for (const n in W.people || {}) if (!W.people[n].gone) now[n] = [W.people[n].b, take(W.people[n].b)];
+      const cut = (W.cuts || 0) !== cuts || W.set.id !== set;
+      for (const n in now) {
+        const q = now[n][1], o = old[n]; if (!o || W.set.id !== set) continue;
+        const d = q.map((v, i) => Math.hypot(v[0] - o.q[i][0], v[1] - o.q[i][1], v[2] - o.q[i][2])), most = Math.max(...d), i = d.indexOf(most);
+        if (cut) { if (d[0] > .15) J.put.push({ who: n, m: +d[0].toFixed(2), ...where() }); continue; }
+        const v = most / Math.max(dt, .001), T = J.top[n + ' ' + PARTS[i]] ||= { m: 0 };
+        if (most > T.m) J.top[n + ' ' + PARTS[i]] = { m: +most.toFixed(2), v: +v.toFixed(1), ...where() };
+        if (d[0] > .2 || v > 13 && most > .3) J.move.push({ who: n, part: PARTS[i], m: +most.toFixed(2), pelvis: +d[0].toFixed(2), v: +v.toFixed(1), ...where() });
+        const rel = [3, 4].map(k => Math.hypot(q[k][0] - q[0][0] - o.q[k][0] + o.q[0][0], q[k][2] - q[0][2] - o.q[k][2] + o.q[0][2])), go = Math.hypot(q[0][0] - o.q[0][0], q[0][2] - o.q[0][2]), S = J.slide.find(s => s.who === n && W.t - s.end < .25);
+        if (go / dt > .25 && Math.max(...rel) < go * .12) { if (S) { S.end = W.t; S.m += go; } else J.slide.push({ who: n, end: W.t, m: go, ...where() }); }
+      }
+      const N = now.Noor; if (N && now.Berit) { const d = Math.hypot(N[1][0][0] - now.Berit[1][0][0], N[1][0][2] - now.Berit[1][0][2]), S = J.over.at(-1); if (d < .48) { if (S && W.t - S.end < .3) { S.end = W.t; S.d = Math.min(S.d, +d.toFixed(2)); S.s = +(S.end - S.t).toFixed(1); } else J.over.push({ end: W.t, d: +d.toFixed(2), s: 0, ...where() }); } }
+      old = Object.fromEntries(Object.entries(now).map(([n, [, q]]) => [n, { q }])); cuts = W.cuts || 0; set = W.set.id;
+    };
+  });
+
   const S = () => ev(() => {
     const M = MARKING, w = M.world, B = w.bout, l = M.line;
     return {
@@ -88,7 +115,7 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
         sx: c.at && w.spot(c.at) ? w.apart().find(o => o[0] === c.at)?.[1] : undefined,
       })),
       bout: B && {
-        id: B.id, k: B.data.kind, state: B.state, over: B.over, auto: !!B.auto,
+        id: B.id, k: B.data.kind, state: B.state, came: B.came ?? true, over: B.over, auto: !!B.auto,
         place: B.startAt?.x ?? B.ps?.x ?? null,
         c: B.c, c0: B.c0, c1: B.c1,
         next: B.next?.(),
@@ -177,6 +204,7 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
         await w(40);
         continue;
       }
+      if (B.state === 'ready' && !B.came) { await w(60); continue; }
       if (B.state === 'ready') {
         await clear();
         await w(350);
@@ -344,6 +372,7 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
       if (!B || B.id !== id || B.over) break;
       if (B.auto) { await w(100); continue; }
       if (B.state === 'place') { await clear(); await goto(B.place); await w(300); continue; }
+      if (B.state === 'ready' && !B.came) { await w(60); continue; }
       if (B.state === 'ready') {
         if (!readyShot) { readyShot = true; await w(350); await shot(id + '-ready'); }
         await key('Space', 60);
@@ -500,6 +529,11 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
   })));
   console.log('walked by itself', await ev(() => JSON.stringify(MARKING.world.strays)));
   if (process.env.FPS) console.log('FPS', JSON.stringify(Object.fromEntries(Object.entries(await ev(() => window.__ft)).map(([k, r]) => [k, [Math.round(1000 * r.n / r.ms), r.late, Math.round(r.worst), Math.round(r.ms / 1000)]]))));
+  if (process.env.JUMPS) {
+    const J = await ev(() => { const J = MARKING.world.jumps3; return { ...J, slide: J.slide.filter(s => s.m > .12).map(s => ({ ...s, m: +s.m.toFixed(2), end: undefined })), over: J.over.map(o => ({ ...o, end: undefined })) }; });
+    for (const k of ['move', 'put', 'over', 'slide']) { console.log(k.toUpperCase()); for (const r of J[k]) console.log('  ', JSON.stringify(r)); }
+    console.log('TOP'); for (const k in J.top) console.log('  ', k, JSON.stringify(J.top[k]));
+  }
   console.log('errors', [...new Set(h.errs)].slice(0, 8));
   await h.b.close();
 })();

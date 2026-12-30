@@ -64,10 +64,10 @@ Noor: Mooring's a boat and a post. One of us stands still with an arm out, and t
 
 Piet Sorley danced the other half. He and Noor lived together then, and they don't now.
 
-* [Watch Noor's half. # at: belt]
+* [Watch Noor's half. # at: watch]
 
 // NEW: dance mooring-short, frames 1590 to 1836, held on one leg until her foot comes down
-- Noor: Reach, kick, turn. Step, spring, and a long one. Then he's got my wrist, and I lean. # dance: mooring-short memory=0.1 at=belt
+- Noor: Reach, kick, turn. Step, spring, and a long one. Then he's got my wrist, and I lean. # dance: mooring-short memory=0.1 at=belt # aim: Watch what Noor does, and where she ends up.
 
 EAR: Ten.
 
@@ -101,7 +101,7 @@ Noor: Now I'm Piet. Give me your wrist, and lean till there's only me keeping yo
 Noor: That's the dance. Piet lets go on eight. I'm used to it.
 
 // NEW: act ship-horn
-A ship sounds its horn, and Noor is already on the ladder. # act: ship-horn
+A ship sounds its horn, and Noor goes for the ladder. # act: ship-horn # aim: Go up after Noor.
 
 Noor: Forty boxes. You can come up and watch, if you don't mind heights.
 
@@ -381,7 +381,7 @@ Noor: I want to win on Saturday. # try: mooring
     Berit: In front of Piet.
     Noor: That's worse.
     Berit: I know. You'll fall down twice, and he'll have to watch you get up.
-* [Leave it empty. Somebody stands with an arm out for twenty-four counts, and nobody takes it. # decision # voice: BREATH # at: bollard # do: stand]
+* [Leave it empty. Somebody stands with an arm out for twenty-four counts, and nobody takes it. # decision # voice: BREATH # at: empty-belt # do: stand]
     ~ mooring_noor = "leave"
     ~ heed_breath++
     Berit: Nobody dances it. The post stands there with an arm out, all the way through.

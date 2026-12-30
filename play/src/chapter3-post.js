@@ -6,7 +6,8 @@
 import { TUNE } from './tuning.js';
 import { clamp } from './draw.js';
 import { FROM3, frame3, postSpot, SUNG3, WRIST_GO } from './chapter3-clip.js';
-import { HELD3, row3 } from './chapter3-phrase.js';
+import { HELD3, row3, COUNT_IN, Phrase3 } from './chapter3-phrase.js';
+import { come3, step3, at3 } from './chapter3-move.js';
 
 const POST_KEYS = {
   1: { do: 'nothing', word: '' }, 2: { do: 'nothing', word: '' }, 3: { do: 'nothing', word: '' },
@@ -34,8 +35,9 @@ export class Post {
     if (this.noor) {
       this.noor.gone = 0;
       this.noor.path = null;
-      w.goes3?.('Noor', null);
+      if (!w.walks3?.Noor?.must) w.goes3?.('Noor', null);
     }
+    this.pace = SUNG3; this.stand = { x: this.ps.x, z: this.ps.z, face: this.ps.face };
     w.sound.cue('learn-mooring-noor', { from: 0, now: true });
     w.sound.memory(.35);
   }
@@ -58,8 +60,8 @@ export class Post {
     if (on) this.idle = 0;
     if (TUNE.pressMode && on && k === 'space') this.onSpace = !this.onSpace;
     if (!on) return;
-    if (this.state === 'ready' && k === 'space') {
-      this.state = 'run';
+    if (this.state === 'ready' && k === 'space' && this.came) {
+      this.state = 'wait'; this.at = Math.ceil(this.clock + .12) + 4;
       this.c = 1;
       if (TUNE.pressMode) this.onSpace = false;
       this.w.sound.make('breath', { level: .35 });
@@ -73,30 +75,26 @@ export class Post {
 
   update(dt) {
     const w = this.w, b = w.b, nb = this.noor?.b;
-    this.idle += dt;
+    this.idle += dt; Phrase3.prototype.tick.call(this, dt);
     if (this.over) { this.show(); return; }
+    this.came ||= !nb || come3(w, FROM3, this.noorPlace);
 
     if (this.state === 'place') {
-      const dx = this.ps.x - b.x, dz = this.ps.z - b.z, dir = w.keys.left || w.keys.right;
-      this.near = Math.abs(dx) < .55;
-      if (this.near && !dir) {
-        const k = Math.min(1, dt * 7);
-        b.x += dx * k;
-        b.z += dz * k;
-        b.face = this.ps.face;
-        if (Math.hypot(dx, dz) < .06) this.state = 'ready';
-      }
+      const dx = this.ps.x - b.x, dir = w.keys.left || w.keys.right;
+      this.near = Math.abs(dx) < .55; if (!this.near || dir) this.last = null; else if (step3(w, b, this.last ||= { ...this.stand, v: 1.1 }, dt) && at3(b, this.stand)) this.state = 'ready';
       this.show();
       return;
     }
 
     if (this.state === 'ready') {
       b.face = this.ps.face;
-      if (this.auto) this.state = 'run';
+      if (this.auto && this.came) this.state = 'run';
       if (this.idle > 10) this.say('help');
       this.show();
       return;
     }
+
+    if (this.state === 'wait') { if (this.clock >= this.at) this.state = 'run'; this.show(); return; } /* five, six, seven, eight */
 
     // Running counts 1..12 at full speed (0.8 s/count)
     const cf = frame3(this.c);
@@ -121,7 +119,7 @@ export class Post {
       }
     }
 
-    if (!this.hang) this.c += dt / SUNG3;
+    if (!this.hang) { const e = this.clock - this.c, off = Math.round(e) - e; this.c += dt / SUNG3 * (1 - clamp(off * 1.5, -.3, .3)); } /* on the music, and after a wait drawn on to it again */
 
     // THE TURN: at frame 1760 (0.1 s before count 8), Noor's hand slips out of Berit's closed fist, whatever is pressed!
     if (!this.slipped && frame3(this.c) >= WRIST_GO) {
@@ -141,12 +139,10 @@ export class Post {
   show() {
     const w = this.w, b = w.b, nb = this.noor?.b;
     if (!nb) return;
-    b.face = this.ps.face;
+    if (this.state !== 'place') b.face = this.ps.face;
     const cf = frame3(clamp(this.c, 1, 13));
-    if (this.state !== 'place') {
+    if (this.came) {
       nb.clip3 = { f: cf, place: this.noorPlace, own: this, loud: this.state === 'run' && !this.over ? .45 : 0 };
-    } else {
-      nb.clip3 = { f: FROM3, place: this.noorPlace, own: this, loud: 0 };
     }
     // Berit's outstretched right arm as the post
     const waitPt = [b.x - .52, 1.18, b.z - .10];
@@ -183,15 +179,7 @@ export class Post {
     if (this.over || this.auto) return;
     this.auto = 1;
     this.hang = false;
-    if (this.state === 'place') {
-      this.w.b.place(this.ps.x, this.ps.z, this.ps.face);
-      this.w.b.face = this.ps.face;
-      this.state = 'run';
-      this.c = 1;
-    } else if (this.state === 'ready') {
-      this.state = 'run';
-      this.c = 1;
-    }
+    if (this.state !== 'run') { this.over = 'done'; this.value = this.o.most ?? .9; this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(this.value); }); } /* not begun: it is over where they stand, and nobody is put anywhere */
   }
   leave() { this.over = 'left'; this.done = this.w.t; this.o.finish(null); }
   kept() { return { over: !!this.over || !!this.auto, value: this.o.most ?? .9 }; }
@@ -209,7 +197,8 @@ export class Post {
     let say = '';
     if (this.over || this.auto) say = '';
     else if (this.state === 'place') say = this.near ? '' : 'Walk to the post mark on the belt.';
-    else if (this.state === 'ready') say = 'Press space to put your arm out.';
+    else if (this.state === 'ready') say = this.came ? 'Press space to put your arm out.' : '';
+    else if (this.state === 'wait') say = COUNT_IN[clamp(Math.floor(5 - this.at + this.clock), 0, 4)];
     else if (this.hang) say = TUNE.pressMode ? 'Not yet. Press space again.' : 'Not yet. Hold space again.';
     else if (this.slipped && this.c < 9.5) say = 'Your hand is still shut. Nothing is in it.';
     else if (this.c >= 9.5) say = 'Stay still. Posts do not step after her.';
