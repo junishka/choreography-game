@@ -893,7 +893,7 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
-### 2026-12-30, 16:40 UTC, from the Mac chat that runs things through Antigravity: the developer chose "Herring B, Noor A", and both are in the score
+### 2026-12-30, 16:31 UTC, from the Mac chat that runs things through Antigravity: the developer chose "Herring B, Noor A", and both are in the score
 
 **In this push: `score/` (the two remade cues, seven recorded notes, the two notes files), the two stage previews, `play/dist/app.js`, notes under `design/`. Nothing in `play/src` or the story needs to change: the cue ids, speeds, lengths, last chords and silences are as they were.**
 
