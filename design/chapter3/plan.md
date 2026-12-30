@@ -161,7 +161,7 @@ No round is asked twice.
 `design/chapter2/plan.md` section 4 describes it: the clip is the figure, a right key within half a count goes on without a hitch, a missing key slows the clip and she hangs till it comes. Here:
 
 - The grid is two pulses and not three.
-- The strip is set out **in threes**, with a gap between them. In `mooring-noor` it shows one three at a time, the next one pale.
+- The strip is set out **in threes**, with a gap between them. It rolls: in `mooring-noor` twelve counts are in sight, and the one she is on is about a third of the way along.
 - `mooring-lean`: space may be held as long as the player likes on 7. The frames are almost still there, so she just goes on leaning, and Noor leans too. Noor opens her hand on the first count of the music after 8 is lit. From 9 to 12 any key puts her foot down early: "You're standing up. I can feel it."
 - `mooring-down`: first hold **left**. She turns towards Noor and the rope goes round her waist, three times in about 2.5 s (the spin's own frames played backwards). Let go, and she stands wound up; the first **right** is count 13. The rope is off her by 14, and Noor draws it away.
 - `mooring-again`: Noor dances the same frames 0.8 of a count behind her, 1.6 m to the right and further back. She is late on purpose: this is the one round where Berit is the one to copy.
@@ -195,7 +195,7 @@ Noor has one end and Berit the other. Berit goes left and right with the arrows,
 
 | Dance id | Frames | Speed | Who | Seconds |
 |---|---|---|---|---|
-| `mooring-short` | 1590 to 1836, held there with one leg behind her; then 1856 to 1868, in which the foot comes down, and she stops | 1.029 | Noor, in boots and helmet, with nobody at the post | 9 |
+| `mooring-short` | 1590 to 1836, held there with one leg behind her; then 1856 to 1868, in which the foot comes down, and she stops | 1.029 | Noor, in boots, the helmet just taken off, with nobody at the post | 9 |
 | `mooring-noor-restored` | 1590 to 2182 | 1.029 | Noor, barefoot; Berit is the post | 19, and 1 held |
 | `mooring-noor-left` | none | the count only | Berit with her arm out. Noor at the edge of the light, looking. The numbers go by without a sound | 19 |
 | `mooring-noor-remade` | 1590 to 2182, with the rope in her right hand to 1762 | two thirds of that from count 9 to 18, otherwise 1.029 | Noor; the bollard is the post, and the rope lies where it falls | 23 |
@@ -251,7 +251,7 @@ All three fit the nine forms in `story/outline-eight.md`. One thing to settle in
 - The rope as a drawn curve between two points, also in the remade form.
 
 **Figures**
-- Noor now: small and square, orange work jacket, helmet, heavy boots. Barefoot from the second visit on (Berit too), and without the helmet from `mooring-again`.
+- Noor now: small and square, orange work jacket, helmet, heavy boots. Barefoot from the second visit on (Berit too). The helmet comes off whenever she dances: she takes it off before `mooring-short` ("That comes off."), puts it on again at the ship's horn, wears it in the cab and when she comes down, and takes it off for good before `mooring-again`. It lies on the crate or on the bollard, whichever is nearer to her.
 - No other people. A voice on the radio, in passing.
 
 **Gestures** (`# act:`)

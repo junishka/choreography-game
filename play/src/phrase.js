@@ -163,6 +163,7 @@ export function strip(B, counting) {
   const list = counting ? S.list : [], key = JSON.stringify(list); let nodes = null; if (key !== drawn || !box.firstChild) { drawn = key; const put = (tag, text, cls, col, span = 1) => { const e = document.createElement(tag); e.textContent = text; e.className = cls; e.style.gridColumn = `${col} / span ${span}`; return e; }, how = q => q.lit || q.on ? 'lit' : q.was ? 'was' : '';
     const bar = (q, i) => { const e = put('i', q.bar.span > 1 ? '' : q.bar.text, `${q.bar.kind} ${how(q.bar)}`, i + 1, q.bar.span); if (q.bar.span > 1) e.append(Object.assign(document.createElement('span'), { className: 'ride', textContent: q.bar.text })); return e; };
     nodes = list.flatMap((q, i) => [put('b', q.n, how(q), i + 1), ...(q.bar ? [bar(q, i)] : []), ...(q.word ? [put('em', q.word, q.was || q.lit ? 'was' : '', i + 1)] : [])]); }
+  if (list.length || S.say) document.getElementById('how').hidden = false; /* before it is rolled: what is hidden can't be, and main.js hides the slip in every frame once its words have been told */
   roll(box, nodes, list.map(() => 41), S.at ?? list.findIndex(q => q.lit), B, S.few ? S.few * 44 - 3 : MOST[0]);
-  if (V.textContent !== S.say) V.textContent = S.say; if (list.length || S.say) document.getElementById('how').hidden = false; if (B.data.kind !== 'place') beside(B); /* leading people to their numbers is walking */
+  if (V.textContent !== S.say) V.textContent = S.say; if (B.data.kind !== 'place') beside(B); /* leading people to their numbers is walking */
 }

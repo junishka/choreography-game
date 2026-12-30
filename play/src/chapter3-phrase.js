@@ -680,8 +680,8 @@ export function strip3(B, counting) {
       if (q.word) nodes.push(put('em', q.word, (q.was || q.lit ? 'was' : '') + g, col));
     });
   }
+  if (list.length || S.say) document.getElementById('how').hidden = false; /* before it is rolled, as in phrase.js: what is hidden can't be */
   roll(box3, nodes, list.map(q => q.wide || 78), S.at ?? list.findIndex(q => q.lit), B);
   if (V.textContent !== S.say) V.textContent = S.say;
-  if (list.length || S.say) document.getElementById('how').hidden = false;
   beside(B);
 }

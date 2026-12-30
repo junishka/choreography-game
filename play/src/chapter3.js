@@ -68,7 +68,7 @@ const openCh = n => {
 };
 
 // ---- closing card for chapter three ----
-const showing3 = (id, memory, music) => ({ id, memory,
+const showing3 = (id, memory, music) => ({ id, memory, at: 'crane-quay', /* the card lies on the long quay, on her way home */
   dress(w) { Object.assign(w.shown ||= {}, { lightsOut: 0, bare: 1, coatOff: 1 }); w.humming = null; w.walks3 = {}; w.people.Noor.gone = 0; w.dance3 = music; },
   stands(w) { const S = w.watch3; return [[w.people.Noor.b, S.stop || S.noorStand || begins3(w, FIRST3, S.noorPlace)], [w.b, S.berit]]; },
   end(w) { endWatch3(w); w.dance3 = null; w.walks3 = {}; } });
@@ -87,7 +87,7 @@ export function closing3(tale, sheet, again) {
   if (env) el('p', '', { taken: 'Her letter to Piet is in your pocket.', left: 'She is writing Piet a shorter letter.' }[env] || '');
   c.append(eightPairs(3));
   el('p', 'last', 'This was the third chapter of eight. The rest is being made.');
-  const b = el('button', '', 'Begin it again'); b.onclick = again; if (the3?.set.belt && SHOWINGS3[way]) offerAgain(the3, c, b, SHOWINGS3[way]);
+  const b = el('button', '', 'Begin it again'); b.onclick = again; if (the3 && SHOWINGS3[way]) offerAgain(the3, c, b, SHOWINGS3[way]);
   const prev = el('button', '', 'Back to the second chapter'); prev.onclick = () => openCh('2'); prev.style.marginLeft = '8px';
   c.tabIndex = -1;
   c.focus({ preventScroll: true });

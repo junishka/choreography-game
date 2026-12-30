@@ -1,6 +1,7 @@
 // The strip as one long band that goes along with her (the developer, 30 December: "I also think the strip could be longer, to have better anticiaption of waht is coming").
 //   roll(box, nodes, wide, at, B)   box: the strip's element. nodes: what is drawn on it, or null when nothing has changed. wide: how wide each count is, in pixels. at: which count she is on. B: the round
 // A band that fits into the picture stands still, with all of the round on it. A longer one shows as much as there is room for, up to MOST (thirteen of chapter two's counts, twelve of chapter three's, which are wider), and glides by one count as each count begins, so that the lit number stays about a third of the way along and what comes next is always to its right.
+// The slip has to be showing already when this is called: a hidden box forgets where it is told to be
 // What has been danced leaves on the left. The writing in a long bar stays in sight as the bar goes by (.ride in the two strips' styles)
 const GAP = 3, MOST = [572, 972], THIRD = .3, SPEED = 9;
 let style = null;

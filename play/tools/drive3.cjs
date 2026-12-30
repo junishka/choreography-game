@@ -9,6 +9,7 @@
 //   LOOK=1    looks at every thing there is to look at on the way in
 //   TOP=1     when Noor asks: her half once more, then from the top, then on
 //   HEART=1   when Noor asks: her half once more by heart, then on. HEART=2: that, then from the top, then all of it by heart. With LATE=1 the key is let go of twice on the way, and what she and the music do is printed
+//   SHIP=1    stands still when the ship's horn has gone, and takes three stills of it coming in. SHIP=2: and stops there
 //   JUMPS=1   measures every frame: how far each person's pelvis, hands and feet go in it, and prints the largest outside cuts, who was put somewhere else behind a cut, who stood in whom, and who slid with still legs
 const L = require('./lib.cjs');
 const [, , q = '?figure=plain&chapter=3', pre = '-', prefs = '', most = '700'] = process.argv;
@@ -41,6 +42,7 @@ const tops = process.env.HEART === '2' ? [/^Once more, by heart/, /^I'll show yo
     await key('Space');
     await w(300);
   }
+  await require('./marks.cjs').watch(h);
   if (PRESS) await ev(() => { MARKING.tune.pressMode = true; });
 
   // Install stray-walk watch and frame tracker on the page
@@ -451,6 +453,7 @@ const tops = process.env.HEART === '2' ? [/^Once more, by heart/, /^I'll show yo
       if (h.errs.some(e => /^ERR/.test(e))) { console.log('PAGE ERROR'); break; }
       const s = await S();
       if (s.over) break;
+      if (process.env.SHIP && !asked.ship && await ev(() => MARKING.world.shown?.shipNear)) { asked.ship = 1; await clear(); for (const at of [1.5, 6.5, 13.5]) { await p.waitForFunction(at => MARKING.world.t - MARKING.world.shown.shipAt > at, at, { polling: 50, timeout: 60000 }); await shot('ship-in-' + at); } if (process.env.SHIP === '2') break; continue; }
       if (s.hold) { await w(120); continue; }
 
       // Walk gate (e.g. walk in under the crane)
@@ -572,6 +575,7 @@ const tops = process.env.HEART === '2' ? [/^Once more, by heart/, /^I'll show yo
     for (const k of ['move', 'put', 'over', 'slide']) { console.log(k.toUpperCase()); for (const r of J[k]) console.log('  ', JSON.stringify(r)); }
     console.log('TOP'); for (const k in J.top) console.log('  ', k, JSON.stringify(J.top[k]));
   }
+  console.log(await require('./marks.cjs').told(h));
   console.log('errors', [...new Set(h.errs)].slice(0, 8));
   if (process.env.AGAIN) await require('./again.cjs')(h, shot).catch(e => console.log('FAIL', e.message.slice(0, 300))); await h.b.close();
 })();
