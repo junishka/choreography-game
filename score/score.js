@@ -278,13 +278,38 @@ export const TUNE_SEVEN = [
   [[[76, 5], [72, 3], [71, 2]], [[72, 5], [69, 5]], [[74, 5], [71, 3], [69, 2]], [[71, 3], [67, 2], [69, 5]]],
 ];
 const MOORING_END = [[62, 2, 1.2], [59, 1, .56], [55, 1, .54], [43, 2, 1.15], [59, 2, .66], [0, 1], [62, 1, 1.1], [64, 2, 1.2, 1]];
+// Mooring (Noor) remade ("The Rope Song"): 32-note solo horn variation [midi, pulses, keep, fade, vel, start]; pulse 14 empty
 const MOORING_REMADE = [
-  [[57, 3, 1.2], [67, 2, .72], [0, 1], [59, 3, .78], [67, 2, .72], [0, 1]],
-  [[69, 2, 1.2], [0, 1], [60, 3, .75], [53, 2, .75], [0, 1], [57, 2, .75], [0, 1]],
-  [[66, 3, 1.2], [0, 1], [50, 2, 1.15], [54, 2, .75], [0, 1], [57, 3, .78]],
-  [[62, 3, 1.2], [0, 1], [43, 2, 1.15], [59, 2, .75], [0, 1], [62, 3, 1.1]],
+  [[64, 2, 1.2, 0, 1.02, 1], [67, 1, .56, 0, .90], [69, 2, .85, 0, 1.04], [67, 1, .54, 0, .88], [59, 2, .82, 0, .96], [64, 1, .52, 0, .88], [67, 2, .82, 0, .98], [64, 1, .48, 0, .86]],
+  [[69, 2, 1.2, 0, 1.06, 1], [0, 1], [60, 1, .68, 0, .94, 1], [65, 2, .85, 0, 1.08], [64, 1, .56, 0, .96], [60, 2, .80, 0, 1.02], [57, 2, .82, 0, 1.04], [60, 1, .56, 0, .94]],
+  [[66, 2, 1.2, 0, 1.10, 1], [62, 1, .56, 0, .96], [57, 1, .54, 0, .94], [50, 2, 1.15, 0, 1.16], [54, 1, .56, 0, .94], [57, 1, .58, 0, .96], [59, 2, .80, 0, 1.04], [57, 2, .78, 0, 1.00]],
+  [[62, 2, 1.2, 0, 1.10, 1], [59, 1, .56, 0, .96], [55, 1, .54, 0, .96], [43, 2, 1.15, 0, 1.18], [59, 1, .58, 0, .98], [64, 1, .62, 0, 1.02], [62, 1, .58, 0, 1.00], [59, 1, .54, 0, .96], [64, 2, 1.2, 0, 1.04]],
 ];
-const MOORING_REMADE_END = [[62, 3, 1.2], [0, 1], [43, 2, 1.15], [59, 2, .75], [0, 1], [62, 1, 1.1], [64, 2, 1.2, 1]];
+const MOORING_REMADE_END = [[62, 2, 1.2, 0, 1.10, 1], [59, 1, .56, 0, .96], [55, 1, .54, 0, .96], [43, 2, 1.15, 0, 1.18], [59, 1, .58, 0, .98], [64, 1, .62, 0, 1.02], [62, 1, .58, 0, 1.00], [59, 1, .54, 0, .96], [64, 2, 1.2, 1, 1.04]];
+// Herring remade ("The Answered Line"): equal call-and-response duet between viola and clarinet, walking bass clarinet, shimmering 1-pulse marimba arpeggio, half-bar organ posts
+const ORG_PADS_PURE_F = [[60, 64, 67], [57, 60], [54, 57, 59], [59, 62, 64]]; // Am9, pure Fmaj (leaves E5/F5 clean), D6/9, G6/9
+const HERRING_REMADE = {
+  clar: [[3,1.92,79,1.02,1],[5,.94,76,.90],[9,1.92,76,.98,1],[11,.94,79,.92],
+    [13,1.92,77,1.04,1],[15,.94,76,.92],[19,1.92,72,.96,1],[21,.94,76,.92],[22,1.92,77,1.00],[24,.94,76,.88],
+    [29,1.92,74,1.02,1],[31,.94,78,1.06],[32,1.92,76,1.00,1],[34,.94,74,.90],[35,1.92,74,.94],[37,.94,71,.88]],
+  viola: [[0,1.92,72,1.38,1],[2,.94,76,1.24],[3,2.75,71,.86],[6,1.92,72,1.34,1],[8,.94,71,1.22],[9,1.92,69,1.05],[11,.94,71,.98],
+    [13,2.75,69,.90,1],[16,1.92,72,1.36,1],[18,.94,69,1.22],[22,1.92,69,1.06,1],[24,.94,72,.98],
+    [26,1.92,69,1.36,1],[28,.94,74,1.26],[29,2.75,69,.92],[32,1.92,71,1.08,1],[34,.94,67,.96],[35,1.92,67,1.02],[37,.94,64,.92]],
+  bass: [[0,2.75,45,.86,1],[3,2.75,40,.78],[6,2.75,43,.80],[9,2.75,40,.74],
+    [13,1.9,41,.86,1],[15,.95,48,.76],[16,2.75,41,.78],[19,2.75,45,.80],[22,1.9,41,.82],[24,.95,48,.74],
+    [26,2.75,38,.88,1],[29,2.75,38,.76],[32,2.75,43,.88,1],[35,2.75,43,.78]],
+  mar: [[0,57,.62,1],[1,64,.38],[2,69,.44],[3,64,.52],[4,67,.38],[5,71,.44],[6,55,.54],[7,64,.38],[8,67,.44],[9,64,.52],[10,69,.38],[11,64,.42],
+    [13,53,.62,1],[14,60,.38],[15,69,.44],[16,53,.52],[17,60,.38],[18,64,.44],[19,57,.54],[20,64,.38],[21,69,.44],[22,53,.52],[23,60,.38],[24,69,.44],
+    [26,50,.62,1],[27,57,.38],[28,66,.46],[29,62,.52],[30,69,.38],[31,62,.44],[32,55,.62,1],[33,59,.38],[34,62,.44],[35,55,.54],[36,62,.38],[37,67,.46]],
+  orgAt: [[0,3.2,0,.24],[6,3.2,0,.20],[13,3.2,1,.24],[19,3.2,1,.20],[26,3.2,2,.24],[32,3.2,3,.24]],
+};
+// 4-bar composite of Herring remade's 2+1 melody for company rounds and reading cues (13 pulses/bar, 13th empty)
+const HERRING_REMADE_ROUND = [
+  [[72, 2], [76, 1], [79, 2], [76, 1], [72, 2], [71, 1], [76, 2], [79, 1], [0, 1]],
+  [[77, 2], [76, 1], [72, 2], [69, 1], [72, 2], [76, 1], [77, 2], [76, 1], [0, 1]],
+  [[69, 2], [74, 1], [74, 2], [78, 1], [76, 2], [74, 1], [78, 2], [74, 1], [0, 1]],
+  [[67, 2], [71, 1], [74, 2], [71, 1], [76, 2], [74, 1], [74, 2], [71, 1], [0, 1]],
+];
 // First organ posts under Mooring (Version D): { pulse in bar: [len, vel, keep] }; silent on pulse 14 (bar 1, p=2) and both floor drops
 const MOORING_ORGAN = [
   { 0: [5, .92, .88], 6: [5, .76, .52] },
@@ -330,7 +355,57 @@ function placeSeven(P, o) {
 }
 /** What sounds in the arrangement 'piano'. Events also carry `seat`, the chair a note of the first player's part comes from. */
 function writtenSeven(v, P, o) { return o.band && v < 7 && !(o.each || o.freeze != null) ? writtenChairs(v, P, o).map((e) => (e.inst?.startsWith('band-') ? e : toBand(v, e))).filter(Boolean) : writtenChairs(v, P, o); }
+function writtenHerringRemade(v, P, o) {
+  if (P % STEPS) return [];
+  const p = P / STEPS, spec = HERRING_REMADE, out = [];
+  const addP = (seat, pulses, midi, vel, keep, x) => out.push({ seat, inst: SEATS[seat]?.[0], d: pulses * STEPS, midi, vel, keep, w: 1, start: false, gain: .47, level: true, free: true, ...x });
+  if (v === 1) {
+    if (p === 39) {
+      out.push({ seat: null, inst: undefined, d: STEPS, midi: 69, vel: LIFT[1] * .90, keep: 1.2, w: 1, start: true, free: true, tune: true, ending: true, sec: 3.68, gain: 1, level: true, take: { fade: 1 } });
+      return out;
+    }
+    for (const [st, d, m, vel, s] of spec.clar) if (st === p) out.push({ seat: null, inst: undefined, d: d * STEPS, midi: m, vel: LIFT[1] * vel, keep: 1.1, w: 1, start: !!s, free: true, tune: true, gain: 1, level: true });
+    return out;
+  }
+  if (v === 0) {
+    if (p === 39) {
+      if (o.band) {
+        out.push({ inst: 'band-bassclar', seat: 'band-bassclar', d: 2, sec: 3.68, midi: 45, vel: .72, keep: 1.3, w: 1, start: true, gain: 1, free: true, ending: true, take: { fade: 1 } });
+        out.push({ inst: 'band-chord', seat: 'band-organ', d: 2, sec: 3.68, midi: 57, vel: .58, keep: 1.1, w: 1, start: false, gain: 1, free: true, ending: true, take: { fade: 1, chord: 0 } });
+        out.push({ inst: 'band-viola', seat: 'band-viola', d: 2, sec: 3.68, midi: 60, vel: .58, keep: 1, w: 1, start: false, gain: 1, free: true, ending: true, take: { fade: 1 } });
+        out.push({ inst: 'band-marimba', seat: 'band-marimba', d: 2, midi: 57, vel: .60, keep: 1.1, w: 1, start: false, gain: 1, free: true, ending: true, take: { br: .86 } });
+      } else {
+        [57, 64, 71].forEach((m) => addP('organ', 7, m, .22, 1, { ending: true, sec: 3.68 }));
+        addP('pedal', 7, 45, .36, 1.3, { start: true, ending: true, sec: 3.68 });
+        addP('viola', 7, 60, .34, 1, { ending: true, sec: 3.68 });
+        addP('marimba', 1, 57, .48, 1.1, { ring: true, ending: true });
+      }
+      return out;
+    }
+    for (const [st, d, m, vel, s] of spec.viola) if (st === p) {
+      if (o.band) out.push({ inst: 'band-viola', seat: 'band-viola', d: d * STEPS, midi: m, vel, keep: 1, w: 1, start: !!s, gain: 1, free: true });
+      else addP('viola', d, m, vel * .52, 1, { start: !!s });
+    }
+    for (const [st, d, m, vel, s] of spec.bass) if (st === p) {
+      if (o.band) out.push({ inst: 'band-bassclar', seat: 'band-bassclar', d: d * STEPS, midi: m, vel, keep: 1.3, w: 1, start: !!s, gain: 1, free: true });
+      else addP('bassclar', d, m, vel * .55, 1.3, { start: !!s });
+    }
+    for (const [st, m, vel, s] of spec.mar) if (st === p) {
+      if (o.band) out.push({ inst: 'band-marimba', seat: 'band-marimba', d: STEPS, midi: m, vel, keep: 1, w: 1, start: !!s, gain: 1, free: true, ring: true });
+      else addP('marimba', 1, m, vel * .65, 1, { start: !!s, ring: true });
+    }
+    for (const [st, d, ci, vel] of spec.orgAt) if (st === p) {
+      for (const m of ORG_PADS_PURE_F[ci]) {
+        if (o.band) out.push({ inst: 'band-organ', seat: 'band-organ', d: d * STEPS, midi: m, vel, keep: .8, w: .8, start: st === 0 || st === 13 || st === 26 || st === 32, gain: 1, free: true });
+        else addP('organ', d, m, vel * .72, .8, { start: st === 0 || st === 13 || st === 26 || st === 32 });
+      }
+    }
+    return out;
+  }
+  return out;
+}
 function writtenChairs(v, P, o) {
+  if (o.ending === 'herring' && o.plan === 1 && o.state?.[1] === 'remade') return writtenHerringRemade(v, P, o);
   const at = placeSeven(P, o), C = FIELDS_SEVEN[at.c], out = [], tape = v === TAPE, round = o.plan === 'round', p = (P - (at.start ?? at.a)) / STEPS, remade = o.state?.[v] === 'remade';
   const add = (seat, pulses, midi, vel, keep, x) => out.push({ seat, inst: SEATS[seat]?.[0], d: pulses * STEPS, midi, vel, keep, w: keep > .9 ? 1 : keep > .5 ? .8 : .4, start: false, gain: .47, level: true, ...x });
   if (v > 0 && v < 7) { // the other six
@@ -348,27 +423,27 @@ function writtenChairs(v, P, o) {
       if (line === 2) {
         const endM = !round && o.ending === 'mooring-noor' && at.bar === 3;
         const row = remade ? (endM ? MOORING_REMADE_END : MOORING_REMADE[at.bar]) : (endM ? MOORING_END : TUNE_SEVEN[2][at.bar]);
-        let t = 0; for (const [m, d, kv, fade] of row) {
+        let t = 0; for (const [m, d, kv, fade, rv, rs] of row) {
           if (m && p === t && !(hush && v !== 6)) {
             const sp = at.bar * 12 + t, n = Math.min(d, (at.b - P) / STEPS), keep = kv ?? (t ? (d >= 3 ? .8 : .55) : 1.1);
             if (o.knuckle) {
               const kAcc = sp % 12 === 0 ? 1.12 : sp === 28 || sp === 40 ? 1.04 : sp % 3 === 0 ? .95 : .78;
               add(null, n, m, kAcc * at.arc, keep, { inst: undefined, tune: true, start: !t, free: true, gain: 1 });
             } else {
-              const acc = (sp % 12 === 0 ? 1.04 : sp % 3 === 0 ? .94 : .86) * (m < 51 ? 1.08 : 1);
+              const acc = remade ? rv : (sp % 12 === 0 ? 1.04 : sp % 3 === 0 ? .94 : .86) * (m < 51 ? 1.08 : 1);
               const vel = LIFT[2] * acc * at.arc * (pair && at.own !== 2 ? .88 : 1);
-              add(null, n, m, vel, keep, { inst: undefined, tune: true, start: !t, free: true, gain: 1, ...(fade ? { ending: true, take: { fade: 1 } } : {}) });
+              add(null, n, m, vel, keep, { inst: undefined, tune: true, start: remade ? !!rs : !t, free: true, gain: 1, ...(fade ? { ending: true, take: { fade: 1 } } : {}) });
             }
           }
           t += d;
         }
         return out;
       }
-      const row = at.cadence && line === 1 ? HERRING_CADENCE : TUNE_SEVEN[line][at.bar];
+      const row = line === 1 && remade ? HERRING_REMADE_ROUND[at.bar] : at.cadence && line === 1 ? HERRING_CADENCE : TUNE_SEVEN[line][at.bar];
       let t = 0; for (const [m, d] of row) {
         if (m && p === t && !(hush && v !== 6)) { const vel = LIFT[v] * at.arc * (hush ? .4 : 1) * (all ? .72 : low ? .7 : pair && at.own !== v ? .8 : 1), n = Math.min(d, (at.b - P) / STEPS); add(null, v === 5 ? 1 : n - .1, m - (low ? 12 : 0), vel, t ? (d >= 3 ? .8 : .55) : 1.1, { inst: undefined, tune: true, start: !t, free: v !== 5, ring: v === 5, gain: 1 });
           if (v === 5 && d > 1) add(null, 1, C.fig[2], .34 * at.arc, .4, { inst: undefined, after: STEPS, gain: 1, ring: true }); // the left hand keeps the pulse going under the longer strokes
-          if (remade) add(null, n - .3, underOf(C, m), .45 * at.arc, .4, { inst: undefined, gain: 1 }); }
+          if (remade && line === v && line !== 1) add(null, n - .3, underOf(C, m), .45 * at.arc, .4, { inst: undefined, gain: 1 }); }
         t += d;
       }
       if (line === v && v === 4 && p === 5) out.push({ d: 6, midi: 69, w: .9, vel: .5, inst: 'inbreath' });
@@ -419,7 +494,7 @@ function writtenChairs(v, P, o) {
     for (const [i, len] of (at.frozen ? [25] : at.own ? g : Array(Math.ceil(n / 5)).fill(5)).entries()) {
       if (p >= s && p < s + len) {
         const j = p - s, first = i === 0 || !!(at.cadence && i === 2);
-        if (!j && len > 1) { if (!o.tap) { add('pedal', len - .3, C.bass - 12, (first ? .42 : .26) * how, first ? 1.3 : .8, { start: first }); C.pad.slice(1, 4).forEach((m) => add('organ', len - .3, m, .24 * how, .6)); if (round && at.own > 4) { add('low', len - .3, C.bass - 12, .6 * how, 1.2); }
+        if (!j && len > 1) { if (!o.tap) { add('pedal', len - .3, C.bass - 12, (first ? .42 : .26) * how, first ? 1.3 : .8, { start: first }); (at.own === 1 && o.state?.[1] === 'remade' && at.c === 1 ? [57, 60] : C.pad.slice(1, 4)).forEach((m) => add('organ', len - .3, m, .24 * how, .6)); if (round && at.own > 4) { add('low', len - .3, C.bass - 12, .6 * how, 1.2); }
           if (o.full && at.own === 1 && (i === 0 || i === 2)) add('viola', 5.7, at.cadence && i === 2 ? 62 : [[64, 60], [60, 64], [66, 59], [62, 69]][at.c][i >> 1], .34 * how, .65); } }
         if (len > 1 && !at.frozen) {
           if (o.full && at.own === 1) {
@@ -821,8 +896,8 @@ const CUE_TABLE = {
 for (const id of ['herring', 'mooring-noor', 'mooring-piet', 'mooring', 'ebb', 'reeds']) {
   const c = CUE_TABLE[`${id}-certain`]; CUE_TABLE[`${id}-remade`] = { ...c, remade: c.add, full: false, tape: .08 };
 }
-CUE_TABLE['herring-remade'] = { ...CUE_TABLE['herring-remade'], rate: .734 };
-CUE_TABLE['mooring-noor-remade'] = { ...CUE_TABLE['mooring-noor-remade'], level: .90, tempoMap: [[0, 1], [16, 2 / 3], [34, 1]] };
+CUE_TABLE['herring-remade'] = { ...CUE_TABLE['herring-remade'], rate: .734, level: 1.08 };
+CUE_TABLE['mooring-noor-remade'] = { ...CUE_TABLE['mooring-noor-remade'], level: .85, tempoMap: [[0, 1], [16, 2 / 3], [34, 1]] };
 // for learning: the same music, but it follows setMemory while it plays
 for (const [id, from] of [['laying-out', 'laying-out-certain'], ['herring', 'herring-certain'], ['mooring-noor', 'mooring-noor-certain'], ['mooring-piet', 'mooring-piet-certain'], ['mooring', 'mooring-certain'],
   ['ebb', 'ebb-certain'], ['reeds', 'reeds-certain'], ['holding', 'holding-certain'], ['inward', 'inward-solo']]) CUE_TABLE[`learn-${id}`] = { ...CUE_TABLE[from], memory: null, full: false, top: true, intro: 0, ...(id === 'herring' || id === 'mooring-noor' ? { length: 0, ending: null, cut: .42 } : {}) };

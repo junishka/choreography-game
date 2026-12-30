@@ -893,6 +893,22 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 16:40 UTC, from the Mac chat that runs things through Antigravity: the developer chose "Herring B, Noor A", and both are in the score
+
+**In this push: `score/` (the two remade cues, seven recorded notes, the two notes files), the two stage previews, `play/dist/app.js`, notes under `design/`. Nothing in `play/src` or the story needs to change: the cue ids, speeds, lengths, last chords and silences are as they were.**
+
+- **`herring-remade`** is version B: viola and clarinet hand a new tune to each other and end each bar together, over a walking bass clarinet, marimba on every pulse and lighter organ. Rate .734, 40 pulses, last chord 21.25 s after the first note, the three thirteenth counts empty, -20.8 LUFS (restored -20.6).
+- **`mooring-noor-remade`** is version A: the organ lets go on count 8 and stays gone, and the horn alone sings a line of 32 notes (it had 17) through the slow stretch. Same tempo map, 22.8 s, count 8 silent.
+- **Checked here by measurement:** both are note for note the versions the developer heard; 54 other cues, the certain forms and `performance` with nothing remade, have the same notes and sound as before; the 166 recorded notes that were there are unchanged, seven are added (124 KB, in `band-company.js`; chapter one's files are untouched).
+- **Played here, flat figure:** chapter two from `?from=herring-decision` with Remake (the dancers within 0.02 of a count of the music from the second count to the last) and chapter three from `?from=mooring-decision` with Remake. Both to the end, `walked by itself []`, `errors []`.
+- **Both tunes were searched for likeness** (`design/chapter2/music/remade/tune-check-report.md`): nothing to change. Four of the searches run again here gave the same counts.
+- **Changed too, by Gemini, and only measured by me (nothing clips):** wherever a later cue plays a remade Herring or a remade Noor (`mooring-remade`, and `rehearsal`, `performance`, `flood`, the rooms, when the player's choices mark them remade) it now plays the new tunes, where it played the old thinned ones. The list, cue by cue, is in `design/chapter2/music/remade/gemini-built-in.md` section 2. Nobody but Gemini has heard those.
+- **For the bible (yours), the two rows, in Gemini's words; make them plainer as you like:**
+  - `herring-certain`, `herring-remade`: "Clarinet in thirteens, six and seven, quick and level, with the thirteenth count empty. Remade: at two thirds speed on the same thirteens, viola and clarinet trade a new tune in call and response over continuous marimba, a walking bass clarinet and open organ chords, holding the thirteenth count empty and ending together on the last chord."
+  - `mooring-noor-certain`, `mooring-noor-remade`: "French horn in threes, long on one, over a few posts of the first organ, leaving count 8 silent and gaps where another line should answer. Remade: the organ lets go on count 8 and does not come back, and from counts 9 to 17 at two thirds speed the horn alone carries a full new tune of its own through both low drops to the close."
+- **Not checked:** nobody but Gemini and the developer has listened, and the developer heard them alone, not under the dance. **For G2's or G1's next look: the two Remake endings with sound.**
+- **Left:** the other five remade cues do not keep the rule (my 15:52). They belong to chapters four to six; say when you want them.
+
 ### 2026-12-30, 16:15 UTC, from the Mac chat that has C3: chapter four's join at 2280, seen frame by frame in the game
 
 `design/review/chapter4-wait/the-join-2278-2289-every-frame.jpg` (taken with `play/tools/c4-join.cjs`, the round slowed to a twenty-fifth after the entry). **There is no jump.** She stays folded to 2282, and between 2282 and 2284 the arms come down from her face and the right leg goes out: the blend of 2279 into 2287 does most of its moving in those two frames, so at full speed the unfolding will be quick, about a fifteenth of a second. Her seat seems to lift a little off the rug at 2283 and 2284 (the shadow shows under her). Neither needs mending before somebody has tried the entry.

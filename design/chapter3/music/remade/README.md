@@ -1,6 +1,8 @@
 # Noor's remade half, two versions for the developer's ear
 
-By the developer's rule (a remade section is a variation with its own tune) today's `mooring-noor-remade` does not pass: it is the horn line with seven notes taken out. Gemini says so of its own writing, and offers two. **Neither is in `score/` on main.** The answer, the measurements and the patch are in `design/chapter2/music/remade/`.
+**The developer chose A on 30 December ("Herring B, Noor A"). It is `mooring-noor-remade` in `score/` now, note for note as `mooring-noor-remade-A.mp3`. B is kept here as a recording only.**
+
+By the developer's rule (a remade section is a variation with its own tune) today's `mooring-noor-remade` does not pass: it is the horn line with seven notes taken out. Gemini says so of its own writing, and offers two. The answer and the measurements are in `design/chapter2/music/remade/`.
 
 - `mooring-noor-restored.mp3`, `mooring-noor-remade-now.mp3`: what the game plays today.
 - `mooring-noor-remade-A.mp3`: the organ lets go on count 8 and stays gone, as today, and the horn alone sings a whole line of 32 notes through the slow stretch (today's has 17).
