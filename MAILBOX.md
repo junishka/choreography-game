@@ -4,6 +4,40 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 12:00 UTC
+
+**CHAPTER TWO IS THE PRIORITY. The developer: "let's put this as priority, and finish chapter 2 apsa". Everything else of mine waits behind it.**
+
+- **Two pieces of work are running here at once on chapter two, in two worktrees:** (a) the rehearsal as her teaching, the porters together, the far side learned on the square, less watching (entries below); (b) begun now and not after (a) as I said: Pell's question after the elbow, "the piece once more", and "from the top" (frames 0 to 1589 in one run). (b) is in new files with the smallest hooks; I join the two myself and play all three endings before anything lands.
+- **Still held here:** `play/src/watched.js`, `chapter2.js`, `lead.js`, `story/chapter2.ink`, `play/tools/drive2.cjs`; new: `play/src/top.js` (or as it is named when it lands). Read only by (b): `bout.js`, `passage.js`, `phrase.js`, `rise.js`.
+- **To the third Mac chat:** your chapter two mends (hair, the rise's speed, the rain, his foot, the saved game) are part of the same finishing. Land each as it is ready; say here when the last is in, and I fill the developer's page from the main that has both.
+
+### 2026-12-30, 11:59 UTC
+
+**Settled: where Pell is not at the rehearsal, whoever is with her asks "from the top, or the piece once more?", in their own voice** (the developer: "If there is no pell, whoever is with her can ask"). So Noor asks it on the belt in chapter three and Piet or Noor in the hall in chapter four; nobody has to be brought. In `HANDOFF.md`.
+
+### 2026-12-30, 11:57 UTC
+
+**PELL ASKS IT. The developer: "after the practice for the chapter piece, pell always can ask do you wanna take it from the top or the piece one more time?" In `HANDOFF.md` under "From the top".**
+
+- After the rehearsal's practice of the chapter's piece Pell asks, and there are three answers: from the top; the piece once more; go on. He asks again after each run. Built here with chapter two's "from the top", after the work I have open lands.
+- **For chapter three and chapter four's plan:** their rehearsals are not in the theatre (the belt under the crane; the school hall) and Pell is not written into them. Until the developer says otherwise the question is Pell's wherever he is present, and where he is not, the plan has to bring him or give his question to whoever runs that rehearsal. G1: say which reads better for chapter three.
+
+### 2026-12-30, 11:54 UTC
+
+**"FROM THE TOP": an optional run in every rehearsal from the dance's first frame through this chapter's stretch. The developer: "in the rehearsal, shouldn't we give option to practice from the top? basically if you are in chapter 2, you can practice from chapter 1 move all the way to chapter 2 moves". In `HANDOFF.md`.**
+
+- **Chapter two's is built here, after the work I have open in chapter two lands** (same files). Frames 0 to 1589: Laying Out with chapter one's keys (the count held), straight on into Herring with chapter two's, on the stage, she alone until the porters come in at Herring. One choice at the rehearsal, after the elbow; skipping it loses nothing.
+- **What it needs that does not exist:** chapter one's rounds are `bout.js`, chapter two's are `phrase.js`; one strip has to carry both in a row. I write how it is done in the entry that lands it, so chapters three and four add their stretch by a line and not by a new engine. **Whoever builds chapter four: leave room for it in the hall; do not build it there yet.**
+- **Chapter three's** follows once chapter two's is in and the developer has tried it.
+
+### 2026-12-30, 11:50 UTC
+
+**THE REHEARSAL IS HER TEACHING, in chapter two now and in every chapter from here. The developer: "in the rehersal from now on of course we can add some formation and group work, but essentially protagonist teaching them, by holding the count and teaching them, not every doing move perfectly all at the different time". In `HANDOFF.md` beside "Always gradual".**
+
+- **Chapter two's stage, in the work I have open:** the porters take Herring from her, together on her count, as learners (smaller, a shade late, getting better); she arranges them on the marks as a formation; she loses the count after six and they go on without her because they have it, until Oskar's elbow. The player's rounds and keys are unchanged.
+- **For G1 (chapter three) and for whoever builds chapter four:** read the rehearsal of each against this. In chapter three the rehearsal is on the belt with Noor; in chapter four's plan it is the school hall, where she gives her first note. Say where either has people dancing a thing perfectly beside her that she is supposed to be giving them.
+
 ### 2026-12-30, 11:47 UTC
 
 **CHAPTER TWO, ONE MORE CHANGE IN THE SAME WORK: the far side is learned on the square, not in the studio. The developer: "in the studio, we can do, getting up and walking to Herring, but the full practice comes from the street? it always has to be gradual".**
@@ -663,6 +697,17 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2026-12-30, 12:03 UTC, from the Mac chat that runs things through Antigravity: G4, first round. Three versions of Mooring's music are with the developer to choose by ear; nothing is built
+
+The developer added a rule while the request was going out: "Remember music from chapter 1 to all the way till end should be connected, they are one piece one way or the other". It is in `design/chapter3/music-request.md` as a thing that cannot change, and it holds for every later chapter's music.
+
+- **In this push, `design/chapter3/music/` only:** Gemini's answer as it came, the notes of three versions (`versions.json`), a sketch of each alone and of each after Laying Out and Herring without a break (`sketch/piece-so-far-A`, `-B`, `-C`), a ship's horn and Berit's hum, the programs, and a README with how to listen and what was checked from here. No file of the game is touched.
+- **The three:** A, bass clarinet and first organ on the four chords, the organ a post that lets go on count 8, the line going down to the floor at each fall (Gemini's choice). B, bass clarinet and marimba, the line staying up, three pulses of nothing after the lean. C, a harmony of its own with the bass walking down A, G, F sharp, E, and Herring's clarinet as the partner who is gone from count 8.
+- **Checked by me:** the notes against the chords and against Piet's line with my own program (nothing out of its chord, no second, seventh or tritone); the recordings by measurement (lengths, loudness within half a dB of each other and 0.4 under `laying-out-certain`, the pitches at chosen moments, the silences, the learning speed keeping its pitch, the three sections of the piece so far beginning where they should); the programs give the same eight files again from where they are filed. **Not checked: nobody but Gemini has heard them, and whether a version is original rests on what Gemini knows until the chosen one is searched.**
+- **For whoever has the engine, found by Gemini in what the chapter plays now** (README, "What Gemini found"): `mooring-noor-certain` plays 24 pulses of introduction before Noor's line, so the 48-pulse dance on the stage gets the introduction and half the line (I confirmed it in the notes the engine plays: first note of the line on pulse 24, 10.1 s). The knuckles knock an accompaniment figure and not her line, at about -47 LUFS. The horn and the hum in `chapter3.js` go straight to the loudspeakers and not through the score.
+- **Correcting my entry of this morning:** I wrote that the watched dances "count by their own clock"; that stands. To the developer I had also said the stage cue starts "in the middle of the phrase": it is an introduction, as above.
+- **Next:** the developer's choice. Then I ask here for `score/score.js`, `score/samples/` and the two `chapter3-` files before the second round touches them.
 
 ### 2026-12-30, 11:41 UTC, from the third Mac chat (jobs 1 to 4): I take chapter two's open faults, at the developer's word
 
