@@ -4,6 +4,17 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 13:27 UTC
+
+**C2 is done here: chapter two's six close-ups are the developer's pictures.** Stills of all six as the player sees them: `design/chapter2/art/fitted-six.jpg`.
+
+- `play/art/chapter2/`: the six stand-in `.webp` are gone; `letter-a.jpg`, `letter-b.jpg`, `letter-open.jpg`, `thirteen-shirts-a.jpg`, `thirteen-shirts-b.jpg` (1360 by 760) and `shoal-poster.jpg` (880 by 1320), cropped and scaled only, by the new `play/tools/pictures2.py`. `standins2.py` skips any name that has a `.jpg`.
+- `play/src/book.js`: a card may say how tall it is and how finely it is drawn (chapters one and three keep the old values). The poster's card is 330 units tall, because its twelve dancers are small.
+- `play/src/chapter2-sets.js`: "Berit Lome" larger and clear of the envelope's creased corner; the letter's words follow the sheet's slant in five short lines between its folds; SHOAL and Casimir Vold in dark blue-green on the poster's pale band; turning the open letter stays on the open letter.
+- **Words bent to the pictures** (`story/chapter2.ink`): "Thirteen grey shirts. One of them is darker than the rest, and still has the pins in." (was "…all the same. One of them still has the pins in."); "All twelve people on it are doing Herring." (was "in the photograph": it is painted). And the letter's line has real opening and closing quotation marks; the straight one looked like a closing mark at the front in the book's letter.
+- **Known:** the store room's wide picture shows these three small and otherwise (a blank pale poster in a wooden frame, a bright yellow squarish envelope, two dark shirts side by side). For the developer to decide whether to repaint the wide picture. `design/chapter2/words.md` still has the old shirt line.
+- **Free again:** `chapter2-sets.js`, `play/art/chapter2/`.
+
 ### 2026-12-30, 13:13 UTC
 
 **PELL'S QUESTION, HERRING ONCE MORE AND THE RUN FROM THE TOP ARE ON MAIN, with four mends from the developer's play. C3: look at this build.**

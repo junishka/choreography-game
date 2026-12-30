@@ -2,8 +2,7 @@
 // The pictures are play/art/chapter2/<name>.jpg (or .png, .webp), and build.mjs takes whatever is there. TO CHANGE A PICTURE: give the new one the same name, take the old one away, and move the numbers here if things are elsewhere in it.
 //   vold-studio, vold-store, tram-terminus        the three places: the developer's pictures
 //   tram-shut, tram-open                          one tram from the side, its nose to the left, 9.2 m long by its doors, cut out by tools/trams.py: the developer's pictures. The one at the right-hand stop is the same one turned round
-//   thirteen-shirts-a, -b   letter-a, -b, -open   shoal-poster      the things looked at closely; the game letters them  stand-ins
-// The stand-ins are made by tools/standins2.py.
+//   thirteen-shirts-a, -b   letter-a, -b, -open   shoal-poster      the things looked at closely; the game letters them  the developer's (tools/pictures2.py)
 // Where the numbers came from: read off the pictures. f is the foot of the back wall. k is from the doors: in the studio a door and its frame are 373 pixels at the wall, 2.1 m, so 178 to the metre there; the floor's two
 // edges widen by 1.58 from the wall to the front, and where people walk (row 950) that makes 250, which is also the training room's number, whose walls stand in the same places. The store has the same walls.
 // In the square the shelter is 222 pixels at row 832, 2.4 m, so 92 to the metre there, and a house door 103 pixels at row 750, so 49: the size grows evenly down the picture from nothing at row 656, and at row 905 is 126.
@@ -42,10 +41,16 @@ export const square = make('tram-terminus', { k: 126, f: 750, rows: [822, 1000],
 
 export const SETS2 = { 'vold-studio': studio, 'vold-store': storeRoom, 'tram-terminus': square };
 
-// ---- looked at closely: the picture, and what is written on it. 340 by 190 ----
-const pic = (g, id, x = 0, w = 340) => { if (ok(id)) { g.imageSmoothingQuality = 'high'; g.drawImage(ART[id].img, x, 0, w, 190); } }, ink = { color: '#2b231d', font: 'IM Fell DW Pica', tilt: 0, align: 'center' };
+// ---- looked at closely: the picture, and what is written on it. 340 by 190, and the poster taller. The pictures are the developer's (tools/pictures2.py) ----
+const pic = (g, id, x = 0, w = 340, h = 190) => { if (ok(id)) { g.imageSmoothingQuality = 'high'; g.drawImage(ART[id].img, x, 0, w, h); } }, ink = { color: '#2b231d', font: 'IM Fell DW Pica', tilt: 0, align: 'center' }, hand = { ...ink, font: 'La Belle Aurore' };
 export const CARDS2 = {
   'thirteen-shirts'(g, b) { pic(g, b ? 'thirteen-shirts-b' : 'thirteen-shirts-a'); },
-  letter(g, b, s) { pic(g, b ? 'letter-b' : s.open ? 'letter-open' : 'letter-a'); if (b) return; if (!s.open) return letter(g, 'Berit Lome', 170, 104, 24, { ...ink, font: 'La Belle Aurore' }); ['Dear Miss Lome,', 'I did not see you dance last night.', 'I would still like to.'].forEach((t, i) => letter(g, t, 170, 78 + i * 24, 16, { ...ink, font: 'La Belle Aurore' })); },
-  'shoal-poster'(g) { pic(g, 'shoal-poster', 107, 126); letter(g, 'SHOAL', 170, 162, 24, { ...ink, color: '#e8e2d2' }); letter(g, 'Casimir Vold', 170, 177, 11, { ...ink, color: '#e8e2d2' }); },
+  letter(g, b, s) {
+    pic(g, s.open ? 'letter-open' : b ? 'letter-b' : 'letter-a'); /* once it is open there is no shut back to turn to */
+    if (!s.open) { if (!b) letter(g, 'Berit Lome', 170, 101, 31, { ...hand, tilt: -.02 }); return; }
+    g.save(); g.translate(97.7, 26.4); g.rotate(-.13); /* the sheet lies crooked: from its top left corner, along its own edge. One thought to each third, between the folds */
+    for (const [t, y] of [['Dear Miss Lome,', 32], ['I did not see you', 74], ['dance last night.', 91], ['I would still', 127], ['like to.', 144]]) letter(g, t, 11, y, 13, { ...hand, align: 'left' });
+    g.restore(); },
+  'shoal-poster'(g) { pic(g, 'shoal-poster', 60, 220, 330); letter(g, 'SHOAL', 170, 296, 34, { ...ink, color: '#1d3033' }); letter(g, 'Casimir Vold', 170, 313, 14, { ...ink, color: '#1d3033' }); }, /* on the pale band under the dancers */
 };
+Object.assign(CARDS2['thirteen-shirts'], { fine: 3 }); Object.assign(CARDS2.letter, { fine: 3 }); Object.assign(CARDS2['shoal-poster'], { fine: 3, tall: 330 }); /* how many dots to a unit, and how tall: book.js */
