@@ -23,7 +23,7 @@ VAR c03_stage = "rope"
 === crane_quay ===
 
 // NEW: scene crane-quay
-You have two parts of Inward now. The third is called Mooring, and it's for two people. Noor Haddix danced the first half of it, and she works here, under this crane or on top of it. # chapter: Mooring, her half # scene: crane-quay # way: Tuesday evening, to the end of the east quay. # music: off # until: Walk in under the crane. # aim: Get Noor to show you her half of the dance.
+You have two parts of Inward now. The third is called Mooring, and it's for two people. Noor Haddix danced the first half of it, and she works here, under this crane or on top of it. # chapter: Mooring, her half # scene: crane-quay # way: The Tuesday after, to the end of the east quay. # music: off # until: Walk in under the crane. # aim: Get Noor to show you her half of the dance.
 
 // NEW: act flat-hand
 Noor: Stop there. That's where things land. # act: flat-hand
@@ -60,7 +60,7 @@ Noor: This is about the dance. I move, you move, and the rope stays off the grou
 
 - Berit: And Mooring?
 
-Noor: Mooring's a boat and a post. One of us stands still, and the other one goes out on the end of his arm. I'm the boat first, and then Piet is.
+Noor: Mooring's a boat and a post. One of us stands still with an arm out, and the other one goes out on the end of it. I'm the boat first, and then Piet is.
 
 Piet Sorley danced the other half. He and Noor lived together then, and they don't now.
 
@@ -77,9 +77,9 @@ Berit: That's Piet's half. What do you do, after you lean?
 
 Noor: I wait for him.
 
-Berit: For fourteen counts?
+Berit: Your half is twenty-four counts. You wait for fourteen?
 
-Noor: I'm very patient. Get on the belt. It's dry there, and it's softer than it looks.
+Noor: I'm very patient. Get on the old coal belt. It's dry there, and it's softer than it looks.
 
 // NEW: counts 1 to 6, with this chapter's own keys
 Noor: It goes in threes. Reach, kick, turn, and then step, spring, and long. # learn: mooring-out kind=phrase with=noor at=belt # aim: Learn the way out. Reach, kick, turn, then step, spring, and a long step.
@@ -96,7 +96,7 @@ Noor: Now I'm Piet. Give me your wrist, and lean till there's only me keeping yo
 + [Go on. # learned]
 ~ c03_stage = "ship"
 
-- Berit: You dropped me!
+- Berit: You dropped me.
 
 Noor: That's the dance. Piet lets go on eight. I'm used to it.
 
@@ -197,7 +197,7 @@ Noor: You sounded like somebody checking that they'd packed. # beat
 
 BREATH: but you can't hum if you're frightened, there isn't the air for it
 
-Berit: On Sunday I lost the count in the middle of Herring. I thought that must be what happened.
+Berit: On Sunday I lost the count in the middle of Herring. I thought that was what happened, that night.
 
 Noor: I couldn't tell you. When it was time for you to come on, I had my back to you.
 
@@ -242,7 +242,7 @@ Noor: I've never fallen down in my life. Ask anybody in this harbour.
 
 Berit: You did it twice, every time we ran it.
 
-Noor: Show me on the ground.
+Noor: Show me on the ground, when the ship's empty.
 
 * [Climb down with her. # at: cab-hatch]
 
@@ -263,7 +263,7 @@ Berit: It was you.
 // NEW: act palms
 She takes her gloves off, and has a look at her hands. # act: palms # beat
 
-Noor: Boots off, then. Wind yourself up in the rope, and I'll pull.
+Noor: Boots off, then. If it's a spin, wind yourself up in the rope, and I'll pull.
 
 // NEW: counts 13 to 18. She winds in first: hold left, and the spin runs backwards
 Berit: I spin out, I go down on my hands, a leg goes up, and I go over. # learn: mooring-down kind=phrase with=noor at=belt # aim: Wind yourself in. Then spin, down, leg, over your arm, and up.
@@ -309,16 +309,16 @@ Berit: I'm not very good at letting go. # learn: mooring-post kind=post writes=s
 
 + [Go on. # learned]
 
-- Noor stops there, on one leg, and puts her foot down.
+- Noor stops there, on one leg, and puts her foot down. Your hand is still shut.
 
 Noor: You see? You let go, the same as he did.
 
 * [I didn't. You'd already gone. # say]
     Noor: He lets go. That's how it starts.
-    Berit: I was going to. There wasn't anything in my hand.
+    Berit: I was going to. My hand's still shut, and there's nothing in it.
 * [Hold her wrist again, and don't let go at all. # voice: HANDS # at: noor # do: hold]
     ~ heed_hands++
-    On eight her hand comes out of yours. Yours is still shut.
+    On eight her hand comes out of yours again. You never opened yours.
     HANDS: That wasn't us.
 
 - Noor looks at her own hand, as if somebody had left it there. # beat
@@ -336,15 +336,15 @@ Noor: Frank. He drives the other crane.
 }
 
 { letter == "left":
-    Berit: Casimir's got one of those. It's to me.
+    Berit: Casimir has a letter he never passed on. It's to me.
 - else:
-    Berit: I've just been given one of those. It was twenty years late.
+    Berit: I was given a letter last week. It was twenty years late.
 }
 
 // NEW: act letter-over
 * [Give it to me, and I'll take it to him. # say]
     ~ envelope = "taken"
-    Noor: But it's wrong.
+    Noor: It's in my jacket. I brought it down tonight. But it's wrong.
     Berit: Then he can correct it.
     Noor: He'd like that. He's a teacher. # act: letter-over
 * [Write him a shorter one. # say]
@@ -430,7 +430,7 @@ Noor: I want to win on Saturday. # try: mooring
 ~ c03_stage = "end"
 
 // NEW: act lights-out. The cab's light, and the window across the river
-At eleven the light in the cab goes off by itself. Across the river the lit window goes off too. # act: lights-out # aim: Find out who could see you that night.
+At eleven the light in the cab goes off by itself. Across the river one lit window goes off too. # act: lights-out # aim: Find out who could see you that night.
 
 Noor: Goodnight.
 
@@ -438,7 +438,7 @@ Berit: Who are you talking to?
 
 Noor: The crane.
 
-* [Who was looking my way, that night? # say]
+* [You had your back to me, that night. Who was looking my way? # say]
 
 - Noor: Piet was. I was looking at him, and he was looking straight past me, at you.
 
@@ -532,7 +532,7 @@ EAR: You do that when you're about to go on.
 - what == "mooring-down" && how == "off2":
     HANDS: Flat. Fingers wide. We've got it.
 - what == "mooring-down" && how == "off3":
-    Noor bangs the belt with her glove, where your hands should go.
+    Noor bangs the belt with her hand, where your hands should go.
 - what == "mooring-down" && how == "help":
     BREATH: round, and down, and leg, and over, and
 - what == "mooring-again" && how == "off1":
