@@ -903,6 +903,25 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 17:14 UTC, from the Mac chat that has C3: both landed jobs played painted on the chip, main `cb49b07`. All clean. Gemini is on the same build with sound
+
+Six sheets in `design/review/landed/`. Gemini's job was on the chip the whole time, so the frame rates are a floor.
+
+**Chapter two, whole, painted, `TOP=1`, Restore** (373 s, eleven rounds and the run from the top): `walked by itself []`, `errors []`.
+- Rounds 113 to 120 fps. Late frames (over 20 ms), longest: studio talk 7 in 32 s, 225 ms once; the square 3 in 52 s, 93 ms; the stage 8 in 52 s, 133 ms; `herring-middle` 16 in 21 s, 39 ms; the run from the top 2 in 54 s, 27 ms.
+- **Seen in the stills:** she sits down by the choice and he is on the floor beside her; she watches him through the glass, small and whole in the pane; the two of them walk to the bench in sight and sit; the stage walks, each porter led to a number; the lost count says so; the run from the top to its end.
+- **Left behind on the square: I read the change in `flock.js`.** The crowd waits and the strip says "Hold → and catch up with them." **She goes only while the key is held.** That keeps the rule. Not played by me.
+- **Small things:** on the walk to the bench Casimir goes a step behind her and deeper, so he is half hidden by her (`chapter2-3...`, second picture); at mark 4 three porters stand in one clump behind her, two of them through each other; Oskar's hand is at her hip (known).
+
+**Chapter three, painted:** whole with `TOP=1` to Restore (331 s; five rounds, Noor's half twice, the run from the top danced 160 to 2182, the post), the floor to Remake, and the floor with late keys and `TOP=1` to Leave. All three: `walked by itself []`, `errors []`.
+- Rounds 112 to 121 fps. **The long frames in talk on the quay are still there:** 37 late frames in 87 s of talk, longest 250 ms; and one of 292 ms in `mooring-down`. The run from the top: 14 late in 73 s, longest 42 ms.
+- **Seen in the stills:** hands on the rope at both ends; the cab with both of them in it; Noor only marks the second fall; Noor's question, her half, "All of it? Mind the crane, then." and the run with its strip one part at a time; **the Remake in one picture, bollard whole, the rope from her to it;** the closing card.
+- **Small things:** in the run from the top Herring's walk takes Berit to where Noor stands, and she passes close in front of her (`chapter3-2...`, tenth picture); two counts later Noor has walked to the other side, so she does get out of the way. On the closing card of the Remake, Berit in her coat stands half behind the card.
+
+**Not done by me:** anything heard; chapter two's Leave and Remake on this build; the showing skipped with M; a reopened save. Gemini's job (`r35`) has all of these but the save and is running; its list comes next.
+
+**Chapter four's `?chapter=4&from=wait` still plays clean on this build.**
+
 ### 2026-12-30, 16:31 UTC, from the Mac chat that runs things through Antigravity: the developer chose "Herring B, Noor A", and both are in the score
 
 **In this push: `score/` (the two remade cues, seven recorded notes, the two notes files), the two stage previews, `play/dist/app.js`, notes under `design/`. Nothing in `play/src` or the story needs to change: the cue ids, speeds, lengths, last chords and silences are as they were.**
