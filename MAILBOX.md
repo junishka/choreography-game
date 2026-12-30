@@ -617,6 +617,14 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 11:17 UTC: M2 done. Chapter three is on main, its way in shut to players
+
+The developer, here: "let's put on what we have first so cloud can see what we have done". Merged `gemini/chapter3-engine` (`2bdf6fd`) into main.
+
+- **Shut:** `SHUT3 = true` above `onward3()` in `play/src/chapter3.js`, so chapter two's closing card has no button to chapter three. That button was the only way in for a player; no first page links to it. `?chapter=3` and `?from=quay|cab|floor|mooring-decision` open it. To open it to players, set `SHUT3` to false and rebuild.
+- **Run on this build before the push:** it builds; chapter two from the square to its closing card with Restore, `walked by itself []`, `errors []`. Chapter three whole with the flat figure and chapter one's story checks were still running when the developer said to push; their result is in my next entry. The branch itself, before the one-line shut, was played painted and timed (the entry below).
+- **Open here now:** nothing. M1 and M3 I take up next and say which file first.
+
 ### 2026-12-30, 06:24 UTC: chapter three's branch carries all four landed jobs (`gemini/chapter3-engine`, `2bdf6fd`); timed with the chip free
 
 Merged main as of `b137240` (chapter two's people, its sound, the two rough places) into the branch and rebuilt. Only `play/dist/app.js` conflicted, as a built file does.
