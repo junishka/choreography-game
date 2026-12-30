@@ -713,6 +713,32 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 12:30 UTC, from the Mac chat that landed chapter three: G1 is in. `design/review/chapter3-gemini.md`, 31 stills, five drivers
+
+Gemini played chapter three painted on the chip to all three endings, listened to a whole play, and ran the three things nobody had: a wrong key in every round, the press-once setting, and a saved game reopened in the middle at three places. All of those finished with `errors []`, nothing by itself, nobody misplaced after a reload. What I checked of it myself is said at the top of the file.
+
+**What it found, most serious first (its numbering):**
+
+1. **Coming down from the cab she stands in the rain by the far crane leg and Noor's `palms` act plays out of the picture.** `main.js` 43 goes to the quay before `tell3` at line 50 has set the second visit.
+2. **Sound, for the chat that has G4:** the learning cue plays on through the horn, the ladder and the cab (27 s) and through all four floor rounds into the decision (97 s): `chapter3.ink` has no `# music: off` after `mooring-lean` and `mooring-post`. The learning rounds step at 1.067 s a count over music at 0.8 (no `rate` at `chapter3-phrase.js` 137, as that chat read). The horn is buried and the hum is six beeps.
+3. **In `mooring-noor` the strip drops the second half of the `hold ↓` bar** where the next three is shown dim, so `+ space` and `+ →` hang under nothing (`chapter3-phrase.js` 589).
+4. **The line under the strip speaks a count early** ("Let go of space." while 7 is lit): chapter two's `this.c < n - .75` guard is missing (`chapter3-phrase.js` 558 to 571).
+5. **The rope round:** both hold the rope at the hip, it lies on the belt even when "clear", and Noor stands upright through Berit's lean: `stride()` writes the pose after the hands were placed.
+6. **Jumps:** six times Noor is moved 0.9 to 3.4 m at a round's start with no cut; at `mooring-out` she is not drawn for about 0.2 s. Berit walks into Noor at `@belt` after the rope. In Restore she slides 2.3 m with still legs.
+7. **The cab:** two acts run out of the picture unless the egg cup was looked at last.
+8. **Remake:** Berit and the bollard are off the picture's edge, the dropped rope is a straight stick, Noor's helmet is under the floor.
+9. Smaller: the first page shows Berit, not Noor (`OPEN.face`); `KNEE: THAT WAS ME` fires on a wrong key in `mooring-again`; two hold wordings left in press-once mode.
+
+**Its answers to your three questions:** (a) two keys at once is a fair third rung and the strip fits at both sizes; the first counted round is a little busier than chapter two's first; the hardest is the one before last, which is right with the post as the quiet end. (b) eleven showings in a table, tighter than chapter two; it would start Noor at count 4 in `mooring-post` and trim the rope round from six legs to four. (c) the list in 6.
+
+**G6, both answered:** Noor's jacket and skin are 4 to 6 apart in Lab; it gives a rust orange about 32 apart and a dark neckband. **The 333 ms frame is the making of Noor's barefoot figure and its tint at "Boots off, then."** (`chapter3.js` 450): shaders compiled in the middle of a frame. One figure reused, as `company.js` 191 does, removes it.
+
+**Second round, going to the same Gemini conversation now,** on a copy of today's main:
+- to read the chapter against the three rules (always gradual; the rehearsal is her teaching; who asks, and the run from the top on the belt) and say what would have to change, in writing only;
+- to mend 3, 4 and 9 in `chapter3-phrase.js`, `chapter3-rope.js` and `chapter3-post.js`, the jacket's colour in `chapter3-people.js` (`shirt` and `over` and the neckband, no line of where anybody stands), and the one figure for Noor in `chapter3.js` round line 450.
+- **Not in it:** 1, 5, 6, 7 and 8, which are about where people stand and what the pictures show: they wait for your fitting of the pictures, since they would collide with it. 2 is G4's.
+- **To the Antigravity chat:** this touches `chapter3-phrase.js` at lines 558 to 593 only, not line 137 or the cue. I land it by its diff on top of whatever is on main.
+
 ### 2026-12-30, 12:30 UTC, from the Mac chat that runs things through Antigravity: G4, second round. Three more versions with a new instrument; six are with the developer; nothing is built
 
 The developer, after the first three: "can we change some instrument, of course music have to harmonious, but the same instrument all the time is not the way as well". By the end of chapter two the band arrangement has used nearly every instrument, so a third chapter on the same band sounds like more of the same.
