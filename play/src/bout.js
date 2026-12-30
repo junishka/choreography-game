@@ -44,7 +44,7 @@ export const BOUTS = { // the numbers live here, under the id in the tag, and no
       { change: 'lead', note: 'he says another; he goes first, she can follow' },
       { change: 'accent', note: 'a neighbour says the number; the weight in the music moves to five and six' },
       { change: 'water', note: 'the water comes up a mark; he tells her to go when he goes' }] },
-  'laying-out-tape': { kind: 'count', cue: 'tape-laying-out', passage: OPENING, layers: [[5]], second: 'wait', lead: 2, music: 11, plain: true,
+  'laying-out-tape': { kind: 'count', tall: 2.3 /* the strip is over her head: in the shop they dance on the front edge of the picture (beside.js) */, cue: 'tape-laying-out', passage: OPENING, layers: [[5]], second: 'wait', lead: 2, music: 11, plain: true,
     match: [], // one true round, danced with him, and it is done
     last: { change: 'listen', counts: 5, note: 'after it, with nothing to press: he stops and listens, and the four go on alone: only the prints of where the feet would be' },
     off: [{ change: 'said', note: 'he says whose count that was, and she starts nearer the front' }, { change: 'said', note: 'he says another, and she starts further back' }, { change: 'lead', note: 'he puts his foot down next to hers' }] },
