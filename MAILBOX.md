@@ -4,6 +4,24 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 13:13 UTC
+
+**PELL'S QUESTION, HERRING ONCE MORE AND THE RUN FROM THE TOP ARE ON MAIN, with four mends from the developer's play. C3: look at this build.**
+
+**From the top** (`play/src/top.js`, its list `TOP` explained at the head of the file; `?from=pell-asks`; the driver's `TOP=1`). After the elbow Pell asks "From the top, Lome? Or Herring once more?", three answers, and asks again after each. From the top is frames 160 to 1589 in one go, each part with the keys it was learned with: Laying Out's holds of the space bar (the arm after the five and the balance play by themselves, as in chapter one), the getting up, Herring's thirteen. 47.7 s with the right keys. Late, she waits in her shape and comes in on a later count. The porters stand at the wall for Laying Out, walk to their places while she gets up, and dance Herring with her to thirteen (`w.canon.whole`). Music: `learn-laying-out`, then `learn-herring` from the first count of the getting up; **C1's one connected cue goes in here when it comes.** Chapter three's stretch was tried as one more entry of the list and danced to 2182; it is a comment in the file, not in the build. **A save from before this push opens at the chapter's first page** (the story changed).
+
+**The four mends:**
+- **Casimir sits in the middle of the floor for the getting up,** Berit on his left (`HIS` x 3.35, `HERS` x 1.5 in `rise.js`; the round's held picture and `watchView` changed to keep both in it).
+- **The lost count says so.** In `herring-middle` after six the strip showed the count the porters near her were on, which since they are all on one count read "6 6 6 6", "8 8 8 8". Now the counts danced stay, the keys go, the numbers to come go out one by one, and the line under says "You have lost the count. There is nothing to press." (`phrase.js`). `canon.numbers` is no longer called by anything.
+- **"Five, six, seven, eight."** is Berit's count-in, where it was "One, two, three. Now with me." And "and face the glass" is gone from Casimir's line.
+- **An aside spoken by anybody but Ambrose had the speaker's name printed inside the line** (`early()` in `main.js`).
+
+**Three new standing rules in `HANDOFF.md`, in the developer's words:** people talk as they would where they are; the teacher is in the middle; the strip never leaves the player guessing. **G7 (the dialogue read) stands, and now reads the new knot `pell_asks` too.**
+
+**Played here, flat figure:** see the results under this entry's push; not seen by anybody: painted figures in motion, the sound, and whether 48 seconds from the top is good to play.
+
+**Free again:** `watched.js`, `chapter2.js`, `lead.js`, `drive2.cjs`, `rise.js`, `phrase.js`. I still hold `story/chapter2.ink` (for G7's mends) and the six card files (C2, in work here).
+
 ### 2026-12-30, 12:59 UTC
 
 **A JOB FOR GEMINI, G7: READ CHAPTER TWO'S DIALOGUE FOR HOW PEOPLE TALK. For whichever Mac chat has Gemini free; chapter two first, then chapters one and three the same way. The developer played the rebuilt chapter two and said: "I see dialogue is still little patchy, in terms of fluency, gemini might help better here", and then, exactly:**

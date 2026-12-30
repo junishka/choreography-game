@@ -414,7 +414,24 @@ EAR: I had the count. I couldn't tell you where you were in it.
 
 Oskar still has your elbow. You let him keep it for a count. # beat
 
--> herring_decision
+-> pell_asks
+
+// ------------------------------------------------------------------
+// NEW: Pell asks after the practice, and again after every run. "herring-again" and "from-the-top" are in play/src/top.js. Going on leads to the decision, as it always did
+=== pell_asks ===
+Pell: {From the top, Lome? Or Herring once more?|Again? From the top, or Herring?|The tea's cold. From the top, or Herring?|From the top, or Herring?} # music: off # aim: Answer Pell.
+
++ [From the top. # say]
+    {The porters stand back to the wall and look at you.|The porters stand back to the wall. Wen has a pencil.|The porters stand back to the wall.} # learn: from-the-top kind=top at=bare-stage # aim: Dance all of it, from the beginning to the end of Herring.
+    ++ [Go on. # learned]
++ [Herring once more. # say]
+    Wen: {Places. I've written them down.|Same places.} # learn: herring-again kind=phrase at=bare-stage # aim: Dance Herring once more, with the porters round you.
+    ++ [Go on. # learned]
++ [That will do. Go on. # say]
+    -> herring_decision
+
+- -> pell_asks
+
 
 // ------------------------------------------------------------------
 === herring_decision ===

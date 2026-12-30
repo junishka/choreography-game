@@ -35,7 +35,7 @@ export const WATCHED = {
 };
 // the porters while she dances it in the middle of them. c is her count, and it is theirs, until she loses it on seven: then they go on by themselves, slowly, because that is how it is to be lost, and they are on ten when she stops
 export const theirs = c => c < 7 ? c : 7 + (c - 7) * 3.5;
-export function crowd(w, c) { const m = w.set.marks, t = theirs(c), k = learnt(t); return LEAD.flatMap(L => [L.who, ...L.with].map(who => ({ who, x: m[L.mark].x + (BESIDE[who]?.[0] || 0), z: m[L.mark].z + (BESIDE[who]?.[1] || 0), late: 1 - t + lateOf(who, k), much: k, from: 1, to: 10.98 }))); }
+export function crowd(w, c) { const m = w.set.marks, t = w.canon?.whole ? c : theirs(c) /* whole: a run in which the count is not lost (top.js), so they go with her to thirteen */, k = learnt(t); return LEAD.flatMap(L => [L.who, ...L.with].map(who => ({ who, x: m[L.mark].x + (BESIDE[who]?.[0] || 0), z: m[L.mark].z + (BESIDE[who]?.[1] || 0), late: 1 - t + lateOf(who, k), much: k, from: 1, to: w.canon?.whole ? 13.98 : 10.98 }))); }
 
 export function begin(w, id, memory) {
   const D = WATCHED[id]; if (!D) return false; endWatch(w); w.touching = null; w.path = null; w.lit2 = null; const S = w.watch = { id, D, c: D.lost ? 1e-3 : -(D.lead || 0), /* the lost count goes straight on from the round, and waits for no music */ wait: 0, a: 0, cast: null, memory, done: 0 }; w.sound.memory(memory ?? .1); w.finale = { id, kind: 'watched', t: 0, len: 1e3, c: 0, paint: 0, me: { q: 0, started: true, prints: [] }, set: {}, prints: [], passed: [] };
