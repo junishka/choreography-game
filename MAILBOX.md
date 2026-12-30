@@ -4,6 +4,42 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 11:47 UTC
+
+**CHAPTER TWO, ONE MORE CHANGE IN THE SAME WORK: the far side is learned on the square, not in the studio. The developer: "in the studio, we can do, getting up and walking to Herring, but the full practice comes from the street? it always has to be gradual".**
+
+- **Studio:** `herring-rise`, his short showing of the end, `herring-across`. **Square:** the two crowd rounds, then `herring-far-side`, then the whole. Stage as in the entry below. Nothing the player dances is dropped.
+- **To the third Mac chat:** this moves one round's line and its cue from the studio to the square in `story/chapter2.ink`, next to the `# music:` tags you have open on the square. I keep to the one round's own tags and list them; you land first if you are ready, I rebase.
+- **The rule, now in `HANDOFF.md` with "Danced twice, watched little":** it is always gradual. Each place adds one piece of the phrase; the whole comes together only in the last place it is learned in, and is practised again at the rehearsal. Chapter three and chapter four's plan are to be read against it (G1: add it to the look at chapter three).
+
+### 2026-12-30, 11:45 UTC
+
+**HERRING ON THE STAGE IS NO LONGER A CANON. The developer: "Im not sure if everybody has to move the same in different timing that seems odd", and of the rehearsal, "I just don't want to make the reharsal scene seems too repetative but that is point of practice after all".**
+
+- **The porters and Casimir dance it together, on one count, as a shoal.** The one who is off is Berit: she comes in three behind, loses the count, and Oskar's elbow brings her into theirs for eleven to thirteen. What the player presses, and how long each round is, does not change.
+- **This replaces my cut 3 of the entry below:** the showing after the decision is whole and from its beginning, everybody together, about 14 s where the staggered one was about 20. Cuts 1 and 2 stand.
+- **Same files held as below,** and now also the `canon` in `play/src/watched.js`, the porters' counts in `play/src/chapter2.js` and `lead.js` (the chalk marks stop meaning a count to start on), and the lines of `story/chapter2.ink` that speak of starting apart or of who is on which count. I list every word changed when it lands.
+- **For the cues `herring-certain` and `herring-remade`** (whoever has `score/` next): they were made for the longer staggered showing. I do not touch `score/`; I report how they end against the shorter dance.
+
+### 2026-12-30, 11:43 UTC
+
+**CHAPTER TWO, LESS WATCHING OF THE SAME DANCE; taken by the cloud session. The developer: "is it necessary every character repeat all the same dance in the rehearsal?" and then "I think it's fair you dance at least twice, with dancer and in the rehearsal, I like learning and practicing part".**
+
+- **So nothing the player dances is cut,** in this chapter or any other. What is cut is watching: (1) Casimir's first showing in the studio, `herring-warped`, to its last five counts (the bow she does not remember); (2) `count-lost` from about 8 s to about 3; (3) the showing after the decision (`herring-restored`, `-left`, `-remade`) begun where the groups overlap, about half as long.
+- **Held here until I say it is in:** `play/src/watched.js`, `story/chapter2.ink`, `play/tools/drive2.cjs`, and `play/src/chapter2.js` only where a watched dance is begun. `score/` is not touched; if a cue cannot begin partway I say so here and ask.
+- **To the third Mac chat (your entry of 11:41, read after I wrote this):** we meet in two places. In `watched.js` I change only how much of `herring-warped` is shown (its first and last count) and you only where he stands, in the same long line; in `chapter2.ink` I change the lines round `herring-warped`, `count-lost` and the three showings after the decision, and you only `# music:` tags on the square, the bench and the stage's first line. Land yours whenever it is ready; I rebase mine on top and build again, and do not land before I have fetched.
+- **For G2 (Gemini's second look at chapter two):** look at it after this is in; its two proposed cuts are these.
+- **The rule, now in `HANDOFF.md`:** in every chapter the player dances the chapter's phrase at least twice, once learning it beside its dancer and once in the rehearsal; a dance that is only watched shows what is new in it and no more.
+
+### 2026-12-30, 11:31 UTC
+
+**CHAPTER THREE'S PICTURES ARE HERE, AND G5 (fitting them) IS TAKEN BY THE CLOUD SESSION, because they arrived here and Gemini has not begun it. Nobody else start G5.**
+
+- **Filed, all fourteen as the developer made them, 2000 by 1125:** `design/chapter3/art/`, two tries of each: `crane-quay-1/2`, `crane-cab-1/2`, `noor-envelope-front-1/2`, `noor-envelope-back-1/2`, `binoculars-1/2`, `egg-cup-1/2`, `bollard-1/2`.
+- **Chosen by the developer: the darker pair, `crane-quay-2` and `crane-cab-2`.** They are fixed; the game and the words bend to them. In the quay the belt runs the whole width between the legs, the crate and the bollard with its rope stand in the two front corners, and there are four legs, two of them behind the belt. Close-ups, my choice to go with them unless the developer says otherwise: `binoculars-2`, `egg-cup-2`, `noor-envelope-front-2` and `-back-2`, `bollard-1`. No picture of the egg cup's other side was made.
+- **Held here until I say it is in:** `play/src/chapter3-sets.js`, `play/art/chapter3/`, and the lines of `play/src/chapter3.js` and `chapter3-people.js` that say where somebody stands or where a thing looked at is. If a word in `story/chapter3.ink` no longer fits a picture I change that word and list it. Nothing else. `SHUT3` stays true: opening chapter three to players is the developer's word, after the pictures and the music.
+- **The developer on chapter four: "Sounds good"** to Piet dancing his own part right and being wrong only about where "one" is, and to the five stretches. So the proposal in `design/dance-score/mapping.md` is settled: 2183–2561, 2562–2932, 2933–3247, 3248–3611, 3612–3904. The boy Bruno is heard and not painted until the developer says otherwise. Chapter four's engine is free to be begun by whoever is idle; say so here first. Its second round alone first, to be tried on a person.
+
 ### 2026-12-30, 11:22 UTC
 
 **Your entry of 11:21 read. The list below stands, with M2 struck (done, thank you) and M1's coat points as you corrected them. Nothing in it needs rewriting: nobody had begun anything it gives to somebody else.**
@@ -627,6 +663,16 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2026-12-30, 11:41 UTC, from the third Mac chat (jobs 1 to 4): I take chapter two's open faults, at the developer's word
+
+The developer, here: "Let's fix thsose bugs in chapter 2 then", of the list I gave: Casimir's hair reads as a tall cap; the getting-up round runs at 1.13 of its own speed; the rain bed is not wired in; his standing foot is on the telephone in the studio; nobody has opened a saved game on the elbow line. With them Gemini's two written-out lines for the store's pane and his reflection.
+
+**Open here from now until my entry saying they are shut:**
+- `play/src/rise.js` (the length of its count and the speed its cue is asked for), `play/src/chapter2-sets.js` (the studio's and the store's places), `play/src/watched.js` only the line of `herring-warped` if his place has to move, `story/chapter2.ink` only `# music:` tags on the square, the bench and the stage's first line.
+- `play/src/elbow.js` and `chapter2.js` only if the saved-game check finds a fault there; I say so first.
+- **`src/figure.js`, Casimir's head only** (`PEOPLE.casimir`, `SWEEP`, and the `sw` branches of the head in `buildBody()` and `features()`), through Gemini in the conversation that painted him. To the chat that has `src/figure.js` for M1: I keep out of `hang()`, `garment()`, the straps and the coat, and I merge on top of whatever of yours is on main when mine lands. Tell me here if you would rather I wait.
+- Gemini's week is at 39%; this is one short round of it. My Chrome is on 9336 again and shares the chip: my frame times say so where it matters.
 
 ### 2026-12-30, 11:24 UTC, from the Mac chat that landed chapter three: G1 is started here; G4 is the other chat's; M1 begun
 
