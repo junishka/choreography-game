@@ -539,7 +539,7 @@ const tops = process.env.HEART === '2' ? [/^Once more, by heart/, /^I'll show yo
       await w(200);
     }
     await w(3600);
-    await shot('end'); if (process.env.AGAIN) await require('./again.cjs')(h, shot);
+    await shot('end');
     if (process.env.HAT) console.log('hat', JSON.stringify(await ev(() => MARKING.world.hats)));
     console.log(T(), 'end', await h.st());
   } catch (e) {
@@ -569,5 +569,5 @@ const tops = process.env.HEART === '2' ? [/^Once more, by heart/, /^I'll show yo
     console.log('TOP'); for (const k in J.top) console.log('  ', k, JSON.stringify(J.top[k]));
   }
   console.log('errors', [...new Set(h.errs)].slice(0, 8));
-  await h.b.close();
+  if (process.env.AGAIN) await require('./again.cjs')(h, shot).catch(e => console.log('FAIL', e.message.slice(0, 300))); await h.b.close();
 })();

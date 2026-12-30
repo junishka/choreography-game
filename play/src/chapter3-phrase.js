@@ -642,6 +642,7 @@ export function strip3(B, counting) {
 #steps3 .lit, #steps3 i.bar.tap.lit, #steps3 i.bar.hold.lit, #steps3 i.plus.lit { color: #fff7e4; background: #8a1c18; border-color: #8a1c18; }
 #steps3 b.lit { font-size: 36px; }
 #steps3 i.bar.hold.lit, #steps3 i.bar.tap.lit, #steps3 i.bar.held { font-size: 15px; }
+#steps3 i.bar.wide.lit, #steps3 i.bar.wide.held { font-size: 12px; }
 #steps3 i.bar.tap.lit { margin-inline: 1px; }
 #steps3 i.plus.lit { font-size: 14px; margin-inline: 0; }`;
     document.head.append(s);
