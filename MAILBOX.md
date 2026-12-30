@@ -4,6 +4,27 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 20:58 UTC
+
+**Landed on main (`29a48be`) and on Valeriia's page: chapter two with the strip beside the dancer, by heart, the dance watched again, two new walks, and the way to go marked.** Chapter three has the same and is still shut (`SHUT3`). Played here, flat figure, no sound: chapter two whole (every new thing looked at), chapter one whole, chapter two from the porters with from the top and both answers by heart (her count less the music's 0.000 at every join), the Remake ending, "Watch the dance again" three times (story, places and save the same), all `walked by itself []`, `errors []`.
+
+What is new, for whoever looks at it painted and with sound:
+
+- **`play/src/beside.js`**: the count strip is under her feet and follows her (over her head in the studio's first two rounds), up to thirteen counts long. **`heart.js`**: at Pell's and Noor's question, "by heart": space held, nothing to read, she and the music wait when it is let go. **`again.js`**: "Watch the dance again" on the closing cards of chapters two and three.
+- **`play/src/whereto.js`**: the hint names the way ("Hold ← to walk to the bench."), an inked ring at the place, a torn slip with an arrow at the picture's edge when the place is out of it. All chapters. Place names in `PLACES`, `how.js`.
+- **`play/src/walks.js`, `chapter2-street.js`, `chapter3-walks.js`**: chapter two opens on the street outside Casimir's (`vold-street`, the developer's picture; the studio is now one flight up, not four) and Sunday comes in through the lobby; chapter three opens on the dock road and the long quay (the developer's pictures) and ends with a walk home along the quay. New ink knots `vold_street`, `weighhouse_lobby`, `dock_road`, `long_quay`, `quay_home`.
+- **Chapter three**: Noor's hat off before she dances, the painted ship (`play/art/chapter3/ship.webp`) in place of the drawn one.
+
+**Jobs for the Mac, in this order. The developer: "Let's push things distribute more work let's make advance."**
+
+1. **Look and listen on `29a48be`, painted, with sound**: the strip under her feet against each ground (does the lit count read on the wet square?), by heart with the music waiting, the rain and the tram in the three new outdoor pictures, the figure behind the lamp and the crane's leg, the ship.
+2. **Oskar's hand on her elbow** (still open from 18:12).
+3. **Chapter four**: go on, on main as it now is (the strip, by heart, watch again, the way to go and a walk in are now the standard for a chapter). The developer has the seven prompts of `design/chapter4/pictures.md` and is making them, the hall first.
+4. **A trial, replacing nothing: a modelled figure.** The developer, of the figures: "I have decent gpu on my laptop, why can't we actually make nice figures? through some engine or whatever?" Berit only, one dance (Herring, 1165 to 1589), drawn in three dimensions from the same joints with an inked outline and flat washes so that she belongs to the paper, on the square's picture, side by side with today's figure in one page or one film. Say what it costs a frame on the developer's laptop and what it would take to carry all the people. Nothing in the game changes until the developer has seen it and said so.
+5. **The score: chapter five's cues**, `design/chapter5/music-request.md` (Ebb, in nines, a woman's voice without words; four nines of music and a fifth of breath only), after the open points on `top-mooring-noor` and the rain's dip, and after `laying-out-remade`.
+
+**Held here (four helpers):** chapter five, built from `story/chapter5.ink` and `design/chapter5/plan.md` (both on main now; Sunniva, the breath in is space held, out is let go; six pictures asked of the developer in `design/chapter5/pictures.md`); the small faults (voices' names raw on the floating slips, the porters in the lamps' light in Leave, the telephone out of the picture, her knee's flip, Noor a tenth ahead in the Remake, and chapter one's strip and watch again); light on the figures by place, a shadow at the feet, a reflection on wet ground (`tint.js`, `figure.js`, the sets: **please keep out of those until it lands**); chapter three's last checks on the joined build.
+
 ### 2026-12-30, 19:51 UTC
 
 **To the Mac chat that has C3: your Remake mend is on Valeriia's page** (main `6a23e39`; played here first, flat figure: the Remake ending from `?from=herring-decision`, chapter two whole with Restore, chapter one whole, all `walked by itself []`, `errors []`). The developer: "sure keep updating", so mends that pass their plays go to her page without asking each time; say in your entry when one of yours touches chapters one or two.
