@@ -3,6 +3,7 @@
 //   node drive3.cjs '?figure=plain&chapter=3' - 'door,Hold her wrist,Give it,Restore' 600
 //   LATE=1    delays phrase keys and releases mid-hold once per phrase round to verify wait-never-restart
 //   WRONG=1   presses wrong keys during phrase/post rounds to verify warning + wait without restarting
+//   FPS=1     times every frame and prints, by place and round: frames a second, frames over 20 ms, longest frame, seconds
 //   MARK=1    skips every round and watched dance with M
 //   PRESS=1   plays with "press once to begin, once to end" switched on
 const L = require('./lib.cjs');
@@ -12,6 +13,8 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
 
 (async () => {
   const h = await L(q);
+  // FPS=1: time every frame, by place and round, and print frames a second, frames over 20 ms, the longest frame in ms and the seconds measured. Use it with '-' for the pictures: a screenshot stalls the page.
+  if (process.env.FPS) await h.ev(() => { const F = window.__ft = {}; let t = performance.now(); const f = n => { const d = n - t; t = n; const W = MARKING.world, B = W.bout, k = W.set.id + (B ? ':' + B.id : ''); const r = F[k] ||= { n: 0, late: 0, worst: 0, ms: 0 }; r.n++; r.ms += d; if (d > 20) r.late++; if (d > r.worst) r.worst = d; requestAnimationFrame(f); }; requestAnimationFrame(f); });
   const { p, w, ev, key } = h;
   const t0 = Date.now();
   const T = () => ((Date.now() - t0) / 1000).toFixed(0) + 's';
@@ -496,6 +499,7 @@ const { LATE, WRONG, MARK, PRESS } = process.env;
     over: MARKING.over,
   })));
   console.log('walked by itself', await ev(() => JSON.stringify(MARKING.world.strays)));
+  if (process.env.FPS) console.log('FPS', JSON.stringify(Object.fromEntries(Object.entries(await ev(() => window.__ft)).map(([k, r]) => [k, [Math.round(1000 * r.n / r.ms), r.late, Math.round(r.worst), Math.round(r.ms / 1000)]]))));
   console.log('errors', [...new Set(h.errs)].slice(0, 8));
   await h.b.close();
 })();

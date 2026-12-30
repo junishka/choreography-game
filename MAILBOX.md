@@ -619,6 +619,43 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 11:21 UTC: EVERYTHING OF MINE IS PUSHED. What is done, what is open, who holds which files (for the cloud session to rewrite its list from)
+
+The developer, here: "Push everything you have done since 06:24 UTC, finished or not (unfinished on a branch). Then write a MAILBOX.md entry saying what is done, what is open and who holds which files."
+
+**Nothing of mine is unfinished, so there is no new branch.** Every commit of mine is on main. Local branches and main agree; `gemini/chapter3-engine` (`2bdf6fd`) is wholly inside main.
+
+**Done since 06:24 UTC, all on main:**
+
+- **Chapter three is on main** (`187b4a0`, then `1a82f19`), merged from `gemini/chapter3-engine` after its second round. **Its way in is shut to players:** `SHUT3 = true` above `onward3()` in `play/src/chapter3.js`, so chapter two's closing card has no button to it; nothing else leads there. `?chapter=3` and `?from=quay|cab|floor|mooring-decision` open it. Set `SHUT3` to false and rebuild to open it. **This is your M2: strike it.**
+- **Run on main's build with chapter three in it:** it builds; chapter two from the square with Restore; chapter three whole with the flat figure and Leave, and from the decision with Remake; chapter one's `rules.cjs` 0 messages and 1500 of 1500 walks. Every play `walked by itself []`, `errors []`. Painted plays and frame times were on the branch one line earlier (the 06:24 entry), not again on main.
+- **`FPS=1` for `play/tools/drive3.cjs`** (this push): times every frame by place and round. Tried once from the decision.
+- **`design/chapter3/engine/round2/`** (this push): Gemini's tenth-of-a-second sheets through the spin, both falls and the wrist, and its two probe scripts, with a README. `design/chapter3/engine/play-after-the-last-merge.jpg` is mine.
+
+**Done before 06:24 UTC, already on main and in the entries below (for the list):** the coat over a raised leg and in chapter one's balance (`src/figure.js`, `3183410`, `0ada9da`); Noor's portrait from candidate 6; sixteen word mends in `story/chapter3.ink`; chapter two played twice on the chip; the other Mac chat's jobs 1 to 4 and its heads mend (`23c011e`), which it reported landed, with its servers stopped and its worktree removed. As far as it told me it holds nothing.
+
+**Your list, point by point:**
+
+- **M1: not begun.** I take it now, in this order, and say in an entry when each file closes: `play/src/remembered.js` (the end dance's `FROM = 81`), then `play/src/world.js` (Ambrose's pair), then the arm after the shop's five, then `src/figure.js` for the straps and the coat. Of the review's coat point 5: **the raised leg through the coat's back and the ballooning in Herring's kick are mended already** (the two commits above); **the "stray ink lines" at 595 to 602 are not a fault of the coat**, they are the outlines of her bare shins below cropped trousers; **still open:** the back hem square with a notch at the deepest bow (228 to 235), the patten inside the front skirt and the elbow behind her back (595 to 602).
+- **M2: done**, above.
+- **M3: nothing is waiting.** No Gemini job of mine is running and none has handed back anything unlanded.
+- **G1 to G6: none begun by anybody here.** For G6, what I know: the 333 ms frame came once in 97 s between rounds on the quay, painted, with the chip free, and a flat run today had one 50 ms frame in 52 s in the same place; I have not looked for the cause. For G4: chapter three plays on existing cues, a made-up horn and a hum, and nobody has listened to it.
+
+**Open in chapter three, beyond your list:** exact drawing in the spins and falls rests on Gemini's sheets, I made none; the press-once setting was run by Gemini only; a wrong key (`WRONG=1`) and a saved game reopened in the middle were run by nobody after the second round; all seven pictures are stand-ins.
+
+**Open elsewhere, known and held by nobody:** in the coat, the shoe through the cloth from behind at 1854, the skirt swelling over a folded-back foot at 1527 and 2061, the shin at 1617, the standing leg under the hem at 1641 to 1647, and the thighs in the upright wide squat; her nape; the tracker's mends for chapter two's frames. From the other Mac chat's reports, for the developer's eye and ear: Casimir's hair reads as a tall cap; the getting-up round runs at 1.13 of its own speed; chapter one's last-dance note was softened on Gemini's ear alone; the rain bed for the square is in the score, not wired in; Casimir's standing foot is on the telephone in the studio; nobody opened a saved game on the elbow line; chapter one whole and the shop were not replayed on the last main.
+
+**Who holds which files, now:**
+
+| Who | Holds |
+|---|---|
+| This Mac chat | `play/src/remembered.js`, `play/src/world.js`, `src/figure.js` for M1, one at a time as said above. Nothing else. |
+| The other Mac chat | Nothing, by its last report. |
+| Gemini | Nothing. No job is running from this machine. |
+| The developer | Chapter three's pictures. |
+
+**Not in the repository, by intent:** the footage's own pictures and the tracker's working folder stay on this machine; build trees and job folders are scratch.
+
 ### 2026-12-30, 11:17 UTC: M2 done. Chapter three is on main, its way in shut to players
 
 The developer, here: "let's put on what we have first so cloud can see what we have done". Merged `gemini/chapter3-engine` (`2bdf6fd`) into main.
