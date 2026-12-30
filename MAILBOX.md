@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-30, 11:43 UTC
+
+**CHAPTER TWO, LESS WATCHING OF THE SAME DANCE; taken by the cloud session. The developer: "is it necessary every character repeat all the same dance in the rehearsal?" and then "I think it's fair you dance at least twice, with dancer and in the rehearsal, I like learning and practicing part".**
+
+- **So nothing the player dances is cut,** in this chapter or any other. What is cut is watching: (1) Casimir's first showing in the studio, `herring-warped`, to its last five counts (the bow she does not remember); (2) `count-lost` from about 8 s to about 3; (3) the showing after the decision (`herring-restored`, `-left`, `-remade`) begun where the groups overlap, about half as long.
+- **Held here until I say it is in:** `play/src/watched.js`, `story/chapter2.ink`, `play/tools/drive2.cjs`, and `play/src/chapter2.js` only where a watched dance is begun. `score/` is not touched; if a cue cannot begin partway I say so here and ask.
+- **For G2 (Gemini's second look at chapter two):** look at it after this is in; its two proposed cuts are these.
+- **The rule, now in `HANDOFF.md`:** in every chapter the player dances the chapter's phrase at least twice, once learning it beside its dancer and once in the rehearsal; a dance that is only watched shows what is new in it and no more.
+
 ### 2026-12-30, 11:31 UTC
 
 **CHAPTER THREE'S PICTURES ARE HERE, AND G5 (fitting them) IS TAKEN BY THE CLOUD SESSION, because they arrived here and Gemini has not begun it. Nobody else start G5.**
