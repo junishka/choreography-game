@@ -337,7 +337,7 @@ export const CAST={
  berit:{hair:'#40312a',cut:'crop',beard:false,flesh:['#8a5740','#cf9f7c','#ecd0b2'],under:['#23262e','#3b4250','#5b6474'],shirt:['#59626d','#8a949d','#aeb5bb'],over:['#523239','#8a6166','#a98188'],garment:'coat',shoes:['#1d1816','#352c27','#54483f'],hem:.10,
   rehearsal:{under:['#ecebe4','#f3f1eb','#faf8f3'],shirt:['#efefea','#f6f5f1','#fdfcf9'],wear:[.86,.97]}}, // for dark boards: old long sleeves and long trousers, washed nearly white
  ambrose:{hair:'#e8e1d2',cut:'thick',beard:true,flesh:['#8a5540','#c48466','#e6bb9b'],under:['#25241f','#434036','#66614f'],shirt:['#9a8d74','#c9bb9c','#e0d5ba'],over:['#565848','#837e67','#a39e87'],garment:'apron',shoes:['#1d1816','#352c27','#54483f'],hem:.06},
- casimir:{hair:'#c7c6c2',cut:'sweep',beard:false,flesh:['#855d44','#c49674','#e6c7ab'],under:['#35383e','#555a60','#7c8188'],shirt:['#828584','#b0b3b0','#d3d5d1'],over:['#171a21','#2b303a','#49505e'],garment:'coat',shoes:['#1c1917','#332d29','#524943'],hem:.08}};
+ casimir:{hair:'#a6aaa9',cut:'sweep',beard:false,flesh:['#7b553f','#c19676','#e8ccb3'],under:['#35383e','#555a60','#7c8188'],shirt:['#828584','#b0b3b0','#d3d5d1'],over:['#171a21','#2b303a','#49505e'],garment:'coat',shoes:['#1c1917','#332d29','#524943'],hem:.08}};
 export const OUTFITS={berit:{street:{coat:1,shoes:1},steps:{coat:0,shoes:1},dance:{coat:0,shoes:0},rehearsal:{coat:0,shoes:0,dress:'rehearsal'}},ambrose:{shop:{apron:1,shoes:1},dance:{apron:0,shoes:0}},casimir:{dance:{coat:0,shoes:0},street:{coat:1,shoes:1}}};
 const dressed=k=>{const c=CAST[k];return{cloth:pal(c.under),flesh:pal(c.flesh),hair:hex(c.hair),shirt:pal(c.shirt??c.under),over:pal(c.over),shoe:pal(c.shoes),beard:c.beard,hem:c.hem};};
 // the same person in another set of clothes: outfit.dress names an entry in CAST
@@ -347,20 +347,47 @@ const wearing=f=>{const w=typeof f.person==='object'?f.person:PEOPLE[f.person]??
 // the mouth from her right to her left ; the line under the eye and the one between the brows (0: none) ; a moustache ; pale: brows the colour of the hair, not of the ink. fringe: see uFringe in the guide
 const FACE={brow:[[.014,.027,.086],[.032,.034,.079],[.052,.024,.058]],browW:.6,pale:0,arch:1,lid:.62,iris:.0050,gaze:[0,0],mouth:[[-.020,-.050,.076],[-.003,-.0485,.082],[.020,-.050,.076]],under:0,frown:0,tache:0};
 const FRINGE=[[[.052,.094,.034],[.020,.082,.072],[-.018,.062,.086],[-.042,.048,.076]],[[.054,.086,.028],[.026,.068,.076],[-.004,.058,.088],[-.028,.050,.084]],[[.058,.082,.018],[.074,.058,.024],[.078,.034,.010]]];
-const SWEEP=[
- [[.038,.086,.058],[.004,.118,.048],[-.026,.126,.004],[-.036,.106,-.048]],
- [[.046,.082,.042],[.020,.122,.022],[-.006,.128,-.024],[-.014,.104,-.062]],
- [[.010,.084,.070],[-.022,.110,.056],[-.046,.114,.014],[-.050,.092,-.042]],
- [[.054,.074,.028],[.046,.108,-.008],[.030,.104,-.054]],
- [[.062,.056,.036],[.072,.082,.002],[.064,.076,-.042]],
- [[-.060,.060,.042],[-.072,.086,.006],[-.066,.080,-.042]],
- [[.072,.030,.024],[.078,.050,-.012],[.068,.034,-.052]],
- [[-.072,.030,.024],[-.078,.050,-.012],[-.068,.034,-.052]]
-];
+const SWEEP={
+ dk:[
+  [[.054,.044,.014],[.064,.038,-.024],[.056,.020,-.068],[.030,-.006,-.088]],
+  [[-.054,.044,.014],[-.064,.038,-.024],[-.056,.020,-.068],[-.030,-.006,-.088]],
+  [[.058,.024,.010],[.064,.014,-.026],[.052,-.006,-.064],[.020,-.022,-.076]],
+  [[-.058,.024,.010],[-.064,.014,-.026],[-.052,-.006,-.064],[-.020,-.022,-.076]],
+  [[.063,.026,.007],[.064,.005,.004],[.061,-.015,.000]],
+  [[-.063,.026,.007],[-.064,.005,.004],[-.061,-.015,.000]],
+  [[-.044,.014,-.082],[-.024,-.008,-.084],[-.006,-.024,-.074]],
+  [[.044,.014,-.082],[.024,-.008,-.084],[.006,-.024,-.074]],
+  [[-.034,.076,.048],[.002,.082,.044],[.034,.074,.026]],
+  [[.024,.086,.030],[.032,.078,-.016],[.020,.058,-.068]]
+ ],
+ hi:[
+  [[-.034,.090,.046],[-.004,.107,.020],[.014,.103,-.026],[.010,.084,-.070]],
+  [[-.010,.096,.048],[.012,.105,.012],[.020,.091,-.038],[.012,.068,-.080]],
+  [[-.044,.078,.038],[-.024,.098,.006],[-.014,.090,-.048],[-.012,.066,-.084]],
+  [[.034,.078,.024],[.042,.076,-.018],[.034,.058,-.068]],
+  [[-.046,.060,.024],[-.052,.064,-.016],[-.044,.044,-.066]]
+ ],
+ ln:[
+  [[-.038,.082,.050],[-.012,.106,.026],[.012,.105,-.018],[.010,.084,-.068]],
+  [[-.018,.080,.054],[.006,.104,.020],[.020,.095,-.030],[.014,.070,-.078]],
+  [[-.032,.074,.052],[-.004,.092,.040],[.022,.086,.018]],
+  [[-.048,.070,.042],[-.032,.096,.012],[-.020,.090,-.040],[-.018,.064,-.082]],
+  [[.016,.082,.040],[.028,.090,.002],[.030,.072,-.048],[.020,.046,-.084]],
+  [[.032,.074,.028],[.044,.074,-.014],[.038,.054,-.064],[.024,.024,-.088]],
+  [[.046,.060,.020],[.056,.060,-.020],[.048,.040,-.066],[.028,.012,-.088]],
+  [[-.046,.058,.024],[-.056,.060,-.018],[-.048,.040,-.066],[-.028,.012,-.088]],
+  [[.056,.038,.012],[.064,.034,-.024],[.052,.012,-.068]],
+  [[-.056,.038,.012],[-.064,.034,-.024],[-.052,.012,-.068]],
+  [[.063,.026,.007],[.064,.005,.004],[.061,-.016,.000]],
+  [[-.063,.026,.007],[-.064,.005,.004],[-.061,-.016,.000]],
+  [[.061,.018,.002],[.062,.000,-.002],[.059,-.014,-.006]],
+  [[-.061,.018,.002],[-.062,.000,-.002],[-.059,-.014,-.006]]
+ ]
+};
 export const PEOPLE={
  berit:{girth:[1.04,1.03],belly:.0,bun:0,crop:1,wear:[.29,.74,1],tunic:[.17,-.10],open:[.095,.33],line:1,fringe:[.051,.16,.012,.036],temple:1.3,face:{brow:[[.013,.0235,.087],[.033,.0300,.079],[.051,.0235,.060]],browW:.56,arch:1.08,lid:.58,iris:.0047,gaze:[-.0012,-.0006],mouth:[[-.021,-.0498,.075],[-.002,-.0488,.0815],[.020,-.0490,.076],[.0235,-.0478,.073]],under:.42},...dressed('berit'),outfit:OUTFITS.berit.dance},
  ambrose:{girth:[1.40,1.22],belly:1,bun:0,crop:1,wear:[.54,.99,1.14],line:1.35,fringe:[1,0,1,.030],temple:1.4,face:{brow:[[.010,.0195,.088],[.029,.0225,.082],[.052,.0145,.058]],browW:1.08,pale:[.44,.36,.30],arch:.55,lid:.58,iris:.0042,gaze:[0,-.0010],under:.54,frown:.32,tache:1},...dressed('ambrose'),outfit:OUTFITS.ambrose.shop},
- casimir:{girth:[.94,.91],belly:0,bun:0,crop:0,sweep:1,flat:1,carriage:1,wear:[.34,.97,1.19],tunic:[-.088,-.03],open:[.088,.32],line:1,fringe:[1,0,1,.022],temple:1.36,face:{brow:[[.009,.0185,.089],[.029,.0220,.082],[.051,.0165,.060]],browW:2.05,pale:0,arch:.62,lid:.88,iris:.0047,gaze:[-.0014,-.0004],mouth:[[-.024,-.0485,.078],[-.003,-.0475,.0845],[.018,-.0478,.0795],[.025,-.0458,.0755]],under:.62,lines:.55},...dressed('casimir'),outfit:OUTFITS.casimir.dance},
+ casimir:{girth:[.94,.91],belly:0,bun:0,crop:0,sweep:1,flat:1,carriage:1,wear:[.34,.97,1.14],tunic:[-.088,-.03],open:[.088,.32],line:1,fringe:[1,0,1,.015],temple:1.13,face:{brow:[[.0075,.0152,.0895],[.0275,.0165,.0835],[.0505,.0102,.0615]],browW:1.85,pale:0,arch:.44,lid:.90,iris:.0046,gaze:[-.0012,-.0002],mouth:[[-.0195,-.0468,.0785],[-.002,-.0456,.0845],[.0155,-.0462,.0800],[.0215,-.0438,.0755]],under:.68,lines:.72},...dressed('casimir'),outfit:OUTFITS.casimir.dance},
  dancer:{girth:[1,1],belly:0,bun:1,crop:0,wear:[0,.17,1],line:1,cloth:pal(['#2d3a44','#4b606b','#7d929a']),flesh:pal(['#6b4744','#ab8375','#e8d8c0']),hair:hex('#2b2020')}};
 export const GROUNDS={'laying-out':'#6f5140',herring:'#8b968f',mooring:['#3c3029','#6d5745'],ebb:'#93a898',reeds:'#a0935c',holding:'#24252a',inward:'#46352a',flood:'#5a5c55',plain:'#858f8c'};
 export const PARTS=['torso','head','lArm','lHand','rArm','rHand','lLeg','rLeg','lFoot','rFoot'];
@@ -461,14 +488,14 @@ function buildBody(q){np=0;const g=n=>{const i=J[n]*3;return[q[i],q[i+1],q[i+2]]
   for(const s of[1,-1])addPrim(T,SKIN,WHO.sweep?h(s*.040,-.026,-.010):h(s*.056,-.030,-.018),c(s*.012,.004,.050),.0100,.0075,.016,cF,Tm);     // the two cords of the neck
   close();
   Object.assign(head,{P:hd,L:hL,U:hU,F:hF}); const HR=s=>({s,region:R_HEAD}),sw=WHO.sweep;
-  addPrim(1,SKIN,sw?h(0,.028,-.020):h(0,.026,-.022),sw?h(0,.032,.018):h(0,.030,.018),sw?.079:.083,sw?.074:.077,.03,hL,HR(sw?1.19:1.13));
-  addPrim(1,SKIN,sw?h(0,.004,.031):h(0,.004,.030),sw?h(0,-.068,.055):h(0,-.071,.054),sw?.054:.058,sw?.025:.027,sw?.042:.045,hL,HR(sw?1.14:1.08));
-  addPrim(1,SKIN,sw?h(.022,-.047,.022):h(.022,-.044,.014),sw?h(-.022,-.047,.022):h(-.022,-.044,.014),sw?.031:.033,sw?.031:.033,sw?.030:.03,hF,HR(1));
-  addPrim(1,SKIN,sw?h(0,.022,.089):h(0,.015,.089),sw?h(0,-.019,.106):h(0,-.020,.1035),sw?.0074:.0064,sw?.0102:.0112,sw?.010:.012,hL,HR(1));
-  addPrim(1,HAIR,sw?h(0,.048,-.030):h(0,.036,-.036),sw?h(0,.064,.006):h(0,.050,-.006),sw?.085:.092,sw?.077:.080,sw?.016:.014,hL,HR(sw?1.14:1.1));
+  addPrim(1,SKIN,sw?h(0,.020,-.028):h(0,.026,-.022),sw?h(0,.025,.018):h(0,.030,.018),sw?.076:.083,sw?.072:.077,.03,hL,HR(sw?1.13:1.13));
+  addPrim(1,SKIN,sw?h(0,.006,.032):h(0,.004,.030),sw?h(0,-.073,.057):h(0,-.071,.054),sw?.052:.058,sw?.024:.027,sw?.033:.045,hL,HR(sw?1.15:1.08));
+  addPrim(1,SKIN,sw?h(.025,-.048,.017):h(.022,-.044,.014),sw?h(-.025,-.048,.017):h(-.022,-.044,.014),sw?.026:.033,sw?.026:.033,sw?.024:.03,hF,HR(sw?1.06:1));
+  addPrim(1,SKIN,sw?h(0,.022,.087):h(0,.015,.089),sw?h(0,-.019,.1025):h(0,-.020,.1035),sw?.0078:.0064,sw?.0086:.0112,sw?.011:.012,hL,HR(sw?1.16:1));
+  addPrim(1,HAIR,sw?h(0,.025,-.048):h(0,.036,-.036),sw?h(0,.042,-.008):h(0,.050,-.006),sw?.073:.092,sw?.066:.080,sw?.016:.014,hL,HR(sw?1.11:1.1));
   for(const s of[1,-1])addPrim(1,SKIN,h(s*.073,.006,-.010),h(s*.070,-.018,-.002),.010,.007,.008,hF,{region:R_EAR});
-  addPrim(1,HAIR,WHO.bun?h(0,.060,-.118):sw?h(0,.028,-.054):h(0,.020,-.066),WHO.bun?h(0,.078,-.134):sw?h(0,-.022,-.044):h(0,-.030,-.058),WHO.bun?.042:sw?.054:WHO.crop?.068:.05,WHO.bun?.038:sw?.032:WHO.crop?.048:.04,.03,hL);
-  {const b=WHO.beard;addPrim(1,b||sw?HAIR:SKIN,b?h(0,-.050,.054):sw?h(-.016,.090,.066):h(0,0,0),b?h(0,-.094,.052):sw?h(.008,.108,-.032):h(0,0,0),b?.042:sw?.034:.002,b?.034:sw?.045:.002,b?.022:sw?.022:.002,b?hL:sw?hU:hL,b?HR(1.1):sw?HR(1.30):{region:R_HEAD,minor:1});addPrim(1,b||sw?HAIR:SKIN,b?h(.046,-.046,.024):sw?h(.034,.082,.042):h(0,0,0),b?h(-.046,-.046,.024):sw?h(-.034,.084,-.026):h(0,0,0),b?.038:sw?.034:.002,b?.038:sw?.038:.002,b?.02:sw?.024:.002,b?hF:sw?hU:hF,b?HR(1):sw?HR(1.32):{region:R_HEAD,minor:1});}
+  addPrim(1,HAIR,WHO.bun?h(0,.060,-.118):sw?h(0,.014,-.062):h(0,.020,-.066),WHO.bun?h(0,.078,-.134):sw?h(0,-.032,-.048):h(0,-.030,-.058),WHO.bun?.042:sw?.055:WHO.crop?.068:.05,WHO.bun?.038:sw?.026:WHO.crop?.048:.04,sw?.028:.03,hL,sw?HR(1.13):undefined);
+  {const b=WHO.beard;addPrim(1,b||sw?HAIR:SKIN,b?h(0,-.050,.054):sw?h(-.026,.092,.042):h(0,0,0),b?h(0,-.094,.052):sw?h(.010,.090,-.032):h(0,0,0),b?.042:sw?.031:.002,b?.034:sw?.032:.002,b?.022:sw?.020:.002,b?hL:sw?hU:hL,b?HR(1.1):sw?HR(1.28):{region:R_HEAD,minor:1});addPrim(1,b||sw?HAIR:SKIN,b?h(.046,-.046,.024):sw?h(.032,.072,.016):h(0,0,0),b?h(-.046,-.046,.024):sw?h(-.002,.056,-.064):h(0,0,0),b?.038:sw?.025:.002,b?.038:sw?.034:.002,b?.02:sw?.022:.002,b?hF:sw?hU:hF,b?HR(1):sw?HR(1.34):{region:R_HEAD,minor:1});}
   uJN.set([...nk,.022],4);close();
   ['l','r'].forEach((S,i)=>{const sg=i?-1:1,G=2+i*2,gt=WHO.girth[0],a0=g(S+'Shoulder'),e0=g(S+'Elbow'),w=g(S+'Wrist'),a=add(a0,cL,sg*Math.max(0,gt-1.06)*.11),e=add(e0,cL,sg*Math.max(0,.150*gt+.035-dot(sub(e0,ch),cL)*sg)*sstep(1.06,1.2,gt)*(1-sstep(.10,.24,dot(sub(e0,ch),cF)))),u=nrm(sub(e,a)),f=nrm(sub(w,e)),hx=handAxis(g,S),pn=twist(PALM+i,hx),pf=twist(FORE+i,f),sd=mul(cross(f,pf),-sg),ep=twist(ELBOW+i,u),fl=mul(ep,-1);
     const lu=len(sub(e,a)),lf=len(sub(w,e)),su=ON.coat>0?1-sstep(.22,.42,off_):0,sl=ON.coat>0?1-sstep(.40,.58,off_):0,pu=Math.max(su*.014,WHO.wear[0]>.3?.009:0),A={region:R_ARM,puff:pu},Am={region:R_ARM,minor:1,puff:pu*.8},Al={region:R_ARM,minor:1,puff:sl*.011},U=(t,x)=>add(add(a,u,lu*t),fl,x),F=(t,y,z)=>at(e,f,sd,pf,lf*t,y,z);
@@ -769,24 +796,46 @@ function features(o,S,W){const h=(x,y,z)=>at(head.P,head.L,head.U,head.F,x,y,z),
   const near=sstep(88,128,.25/((cam.z-head.P[2])*cam.tan)*T.h/2),fa={...FACE,...o.who.face},P=a=>h(a[0],a[1],a[2]),fr=o.who.fringe?.[0]<1,fw=1/Math.max(1,o.who.line); /* a thick body's bolder outline does not thicken the face's fine pen; near ramps fine face marks in smoothly with head size */
   const nM=nrm(add(F,head.L,sL*.8)),soft=k=>o.who.hair.map((v,i)=>Math.min(1,v*(k[i]??k))),tap=u=>.72+.28*Math.sin(u*Math.PI),nd=(id,w)=>({...E(id,w),a:S.a*near}),np=.55+.45*near;
   if(fc>-.25&&o.small>.30){ // a face is a few strokes of the pen: the brow, an open eye, the nose's shadow, the mouth
-   for(const s of[1,-1]){const n=nrm(add(F,head.L,s*.75));line3(o,fa.brow.map(a=>h(s*a[0],a[1],a[2])),n,{...E(30+s,fa.browW*fw),press:tap,...(fa.pale&&{c:soft(fa.pale)})},fa.browW>1.5?1:.82);if(fa.browW>1.5)line3(o,fa.brow.map(a=>h(s*a[0],a[1]+.0028,a[2])),n,{...E(30+s*2,fa.browW*.75*fw),press:tap,tol:.05},.92);
-    line3(o,[h(s*.016,.0030,.0830),h(s*.024,.003+.007*fa.arch,.0820),h(s*.035,.003+.0075*fa.arch,.0775),h(s*.0475,.0040-.007*(1-fa.arch),.0650)],n,{...E(33+s,fa.lid*fw),press:tap,face:.2},.85);
+   if(o.who.sweep){const zs=1/((cam.z-head.P[2])*cam.tan),pxH=.25*zs*T.h/2,gn=sstep(50,105,pxH),pw=o.paint>.5?.34:1,shc=o.who.flesh[0].map((v,i)=>v*.78+o.who.flesh[1][i]*.22),hlc=o.who.flesh[2].map(v=>Math.min(1,v*1.06));
+    const okM=(x,y,mat)=>{const k=look(x,y);return k>=0&&T.px[k+3]>127&&(T.px[k+1]>>4)===mat;};
+    const sLine=(pts,n,st,p0)=>{if(n&&dot(n,nrm(sub(EYE(),pts[pts.length>>1])))<(st.face??.12))return;const q=pts.map(pj),c=[];for(let i=0;i<q.length-1;i++)for(let k=0;k<4;k++){const u=k/4,I=[i-1,i,i+1,i+2].map(j=>q[clamp(j,0,q.length-1)]),u2=u*u,u3=u2*u,w=[-.5*u3+u2-.5*u,1.5*u3-2.5*u2+1,-1.5*u3+2*u2+.5*u,.5*u3-.5*u2];c.push([0,1,2].map(j=>w[0]*I[0][j]+w[1]*I[1][j]+w[2]*I[2][j]+w[3]*I[3][j]));}c.push(q[q.length-1]);let r=[];const pd=st.pad??0,end=()=>{if(r.length>1)mark(r,{k:st.k,w:st.w,c:st.c,a:st.a,seed:st.id*13,taper:st.taper,flat:st.flat});r=[];};for(let i=0;i<c.length;i++){const v=c[i];if(!seen(v,st.tol??.065,1)||!okM(v[0],v[1],0)||(pd>0&&(!okM(v[0]+pd,v[1],0)||!okM(v[0]-pd,v[1],0)||!okM(v[0],v[1]+pd,0)||!okM(v[0],v[1]-pd,0)))){end();continue;}r.push([v[0],v[1],p0*(st.press?st.press(i/(c.length-1)):1)]);}end();};
+    for(const s of[1,-1]){const n=nrm(add(F,head.L,s*.75));
+     sLine([h(s*.011,.0115,.087),h(s*.026,.0115,.082),h(s*.042,.0070,.068)],n,{k:1,w:.0082*zs,pad:.0032*zs,c:shc,a:.50*pw,id:120+s,face:.12,tol:.065,press:tap},1);
+     sLine([h(s*.028,-.008,.076),h(s*.044,-.012,.060)],n,{k:1,w:.0070*zs,pad:.003*zs,c:hlc,a:.34*pw,id:136+s,face:.12,tol:.065,press:tap},1);
+     sLine([h(s*.036,-.016,.064),h(s*.048,-.035,.044),h(s*.036,-.058,.034)],n,{k:1,w:.0110*zs,pad:.0045*zs,c:shc,a:.32*pw,id:123+s,face:.10,tol:.075,press:tap},1);
+     if(gn>.15)sLine([h(s*.019,.0048,.083),h(s*.0305,.0050,.0805),h(s*.0425,.0038,.070)],n,{k:4,w:.0034*zs,pad:.001*zs,c:[.91,.87,.81],a:.52*gn,id:138+s,face:.22,tol:.055,press:tap},1);}
+    if(fc>.32){const ns=fc>.88?1:-sL;sLine([h(ns*.0085,.017,.089),h(ns*.0105,-.002,.096),h(ns*.0110,-.019,.094)],null,{k:1,w:.0060*zs,pad:.002*zs,c:shc,a:.42*pw,id:129,tol:.065,press:tap},1);
+     sLine([h(-ns*.0025,.016,.089),h(-ns*.0020,-.002,.097),h(-ns*.0015,-.016,.101)],null,{k:1,w:.0038*zs,pad:.0015*zs,c:hlc,a:.36*pw,id:141,tol:.065,press:tap},1);}
+    sLine([h(-.0095,-.024,.094),h(0,-.026,.097),h(.0095,-.024,.094)],F,{k:1,w:.0044*zs,pad:.0016*zs,c:shc,a:.52*pw,id:130,face:.22,tol:.06,press:tap},1);
+    if(fc>.42&&gn>.15)sLine(fa.mouth.map(a=>h(a[0],a[1]+.0020,a[2])),F,{k:1,w:.0030*zs,pad:.001*zs,c:[.56,.38,.31],a:.44*gn,id:142,face:.22,tol:.07,press:tap},1);
+    sLine([h(-.032,-.064,.044),h(0,-.076,.056),h(.032,-.064,.044)],nrm(add(F,head.U,-.8)),{k:1,w:.0082*zs,pad:.0035*zs,c:shc,a:.34*pw,id:131,face:.12,tol:.07,press:tap},1);}
+   for(const s of[1,-1]){const n=nrm(add(F,head.L,s*.75));if(o.who.sweep){const zs=1/((cam.z-head.P[2])*cam.tan),pxH=.25*zs*T.h/2,bw=.0052*zs/U,brp=u=>(1-.34*u)*(.84+.16*Math.sin(u*Math.PI));line3(o,fa.brow.map(a=>h(s*a[0],a[1],a[2])),n,{...E(30+s,bw/S.w),press:brp,tol:.055},1);line3(o,fa.brow.map((a,i)=>h(s*a[0],a[1]+.0028*(1-i*.38),a[2])),n,{...E(30+s*2,bw*.72/S.w),press:brp,tol:.055},.94);if(pxH>105)line3(o,fa.brow.map((a,i)=>h(s*(a[0]+.001),a[1]+.0050*(1-i*.50),a[2])),n,{...E(115+s,bw*.44/S.w),press:brp,tol:.055},.80);}else{line3(o,fa.brow.map(a=>h(s*a[0],a[1],a[2])),n,{...E(30+s,fa.browW*fw),press:tap,...(fa.pale&&{c:soft(fa.pale)})},fa.browW>1.5?1:.82);if(fa.browW>1.5)line3(o,fa.brow.map(a=>h(s*a[0],a[1]+.0028,a[2])),n,{...E(30+s*2,fa.browW*.75*fw),press:tap,tol:.05},.92);}
+    line3(o,[h(s*.016,.0030,.0830),h(s*.024,.003+.007*fa.arch,.0820),h(s*.035,.003+.0075*fa.arch,.0775),h(s*.0475,.0040-.007*(1-fa.arch),.0650)],n,{...E(33+s,(o.who.sweep?Math.max(fa.lid*fw,.0026/((cam.z-head.P[2])*cam.tan)/U/S.w):fa.lid*fw)),press:tap,face:.2},o.who.sweep?.95:.85);
     dot3(o,h(s*.0305+fa.gaze[0],.0050+fa.gaze[1],.0805),fa.iris,n,{...E(100+s,1),g:1,face:.2,tol:.05});
     if(fa.under&&near>.01)line3(o,[h(s*.020,-.0075,.0815),h(s*.032,-.0098,.0765),h(s*.043,-.0072,.0685)],n,{...nd(103+s,.38*fw),press:tap,g:1,face:.25},fa.under*np);}
-   if(fc>.62)line3(o,[h(-sL*.0075,.012,.092),h(-sL*.0085,-.004,.101),h(-sL*.0115,-.020,.098),h(sL*.002,-.0255,.099)],null,{...E(36,.46*fw),tol:.05},.7); // from further round, the outline and nostril wing carry the nose
-   if(near>.01)line3(o,[h(sL*.003,-.0260,.098),h(sL*.0125,-.0245,.0925),h(sL*.0155,-.0185,.0895)],nM,{...nd(39,.42*fw),tol:.055,face:.05},.58*np); // the wing and underside shadow of the nostril on our side
+   if(fc>(o.who.sweep?.48:.62))line3(o,o.who.sweep?[h(-sL*.0065,.018,.089),h(-sL*.0075,-.003,.098),h(-sL*.0100,-.019,.097),h(sL*.002,-.0250,.097)]:[h(-sL*.0075,.012,.092),h(-sL*.0085,-.004,.101),h(-sL*.0115,-.020,.098),h(sL*.002,-.0255,.099)],null,{...E(36,(o.who.sweep?.64:.46)*fw),tol:.055},o.who.sweep?.84:.7); // from further round, the outline and nostril wing carry the nose
+   if(near>.01||o.who.sweep&&fc>.20)line3(o,o.who.sweep?[h(sL*.003,-.0245,.098),h(sL*.0125,-.0235,.0925),h(sL*.0155,-.0175,.0895)]:[h(sL*.003,-.0260,.098),h(sL*.0125,-.0245,.0925),h(sL*.0155,-.0185,.0895)],nM,{...E(39,(o.who.sweep?.46:.42)*fw),a:S.a*(o.who.sweep?Math.max(.60,near):near),tol:.055,face:.05},o.who.sweep?.68*Math.max(.78,np):.58*np); // the wing and underside shadow of the nostril on our side
    if(fa.tache){for(const s of[1,-1])line3(o,[h(s*.002,-.0365,.0925),h(s*.014,-.0395,.0890),h(s*.026,-.0465,.0805)],nrm(add(F,head.L,s*.75)),{...E(37+s*.25,1.0*fw),c:soft(.72),face:-.05,tol:.06},.82);if(fc>.45)line3(o,[h(-.014,-.0495,.0885),h(0,-.0485,.0925),h(.014,-.0495,.0885)],nM,{...E(37,.52*fw),tol:.06},.68);else line3(o,[h(sL*.002,-.0490,.0920),h(sL*.012,-.0495,.0880),h(sL*.023,-.0505,.0810)],nM,{...E(37,.52*fw),tol:.065},.70);}
-   else if(fc>.45)line3(o,fa.mouth.map(P),F,{...E(37,(fa.lines?.94:.56)*fw),press:tap,tol:fa.lines?.08:.055,...(fa.lines&&{taper:0})},fa.lines?.96:.80);else line3(o,[h(sL*.002,-.0495,.0820),h(sL*.013,-.0498,.0775),h(sL*.025,-.0485,.0695)],nM,{...E(37,(fa.lines?.86:.60)*fw),press:tap,tol:.065},.86); // mouth sits on the skin surface so profile views keep it; under a moustache one quiet shadow line
-   if(!fa.tache)line3(o,[h(-.009,-.0595,.0785),h(.009,-.0600,.0785)],F,{...E(38,(fa.lines?.48:.40)*fw),tol:.05},fa.lines?.46:.30);
-   if(!o.who.beard&&fc>.86){const dy=o.who.sweep?.001:0;line3(o,[h(-.031,-.078+dy,.055),h(-.014,-.089+dy,.064),h(.014,-.089+dy,.064),h(.031,-.078+dy,.055)],nrm(add(F,head.U,-.8)),{...E(109,.48*fw),g:1,face:.25},.42);}
-   if(near>.01){if(fa.frown&&fc>.55)line3(o,[h(.0040,.033,.0900),h(.0030,.019,.0915)],F,{...nd(108,.38*fw),c:soft(.44),g:1},fa.frown*np);if(fa.tache)line3(o,[h(-.026,.042,.081),h(0,.0435,.088),h(.026,.042,.081)],F,{...nd(107,.36*fw),c:soft(.48),g:1,press:tap},.40*np);if(fa.lines){line3(o,[h(-.024,.044,.080),h(0,.046,.087),h(.024,.044,.080)],F,{...nd(107,.34*fw),g:1,press:tap,tol:.06},fa.lines*.65*np);line3(o,[h(-.020,.054,.076),h(0,.056,.083),h(.020,.054,.076)],F,{...nd(110,.28*fw),g:1,press:tap,tol:.06},fa.lines*.45*np);for(const s of[1,-1])line3(o,[h(s*.023,-.024,.082),h(s*.033,-.042,.072),h(s*.031,-.057,.065)],nrm(add(F,head.L,s*.75)),{...nd(111+s,.36*fw),g:1,press:tap,face:.22,tol:.065},fa.lines*.64*np);}}}
+   else if(fc>.45)line3(o,fa.mouth.map(P),F,{...E(37,(fa.lines?.86:.56)*fw),press:tap,tol:fa.lines?.08:.055,...(fa.lines&&{taper:0})},fa.lines?.96:.80);else line3(o,fa.lines?[h(sL*.002,-.0465,.0820),h(sL*.012,-.0468,.0775),h(sL*.022,-.0452,.0700)]:[h(sL*.002,-.0495,.0820),h(sL*.013,-.0498,.0775),h(sL*.025,-.0485,.0695)],nM,{...E(37,(fa.lines?.74:.60)*fw),press:tap,tol:.065},.86); // mouth sits on the skin surface so profile views keep it; under a moustache one quiet shadow line
+   if(!fa.tache)line3(o,fa.lines?[h(-.009,-.0550,.079),h(.009,-.0556,.079)]:[h(-.009,-.0595,.0785),h(.009,-.0600,.0785)],F,{...E(38,(fa.lines?.46:.40)*fw),tol:.05},fa.lines?.54:.30);
+   if(!o.who.beard&&fc>.86){const dy=o.who.sweep?.003:0;line3(o,[h(-.031,-.078+dy,.055),h(-.014,-.089+dy,.064),h(.014,-.089+dy,.064),h(.031,-.078+dy,.055)],nrm(add(F,head.U,-.8)),{...E(109,.48*fw),g:1,face:.25},.42);}
+   if(near>.01){if(fa.frown&&fc>.55)line3(o,[h(.0040,.033,.0900),h(.0030,.019,.0915)],F,{...nd(108,.38*fw),c:soft(.44),g:1},fa.frown*np);if(fa.tache)line3(o,[h(-.026,.042,.081),h(0,.0435,.088),h(.026,.042,.081)],F,{...nd(107,.36*fw),c:soft(.48),g:1,press:tap},.40*np);if(fa.lines){line3(o,[h(-.024,.044,.080),h(0,.046,.087),h(.024,.044,.080)],F,{...nd(107,.32*fw),g:1,press:tap,tol:.06},fa.lines*.55*np);line3(o,[h(-.020,.055,.076),h(0,.057,.083),h(.020,.055,.076)],F,{...nd(110,.26*fw),g:1,press:tap,tol:.06},fa.lines*.42*np);line3(o,[h(.003,.025,.090),h(.002,.014,.091)],F,{...nd(108,.32*fw),g:1,tol:.06},fa.lines*.56*np);for(const s of[1,-1]){line3(o,[h(s*.036,-.026,.066),h(s*.042,-.042,.052),h(s*.034,-.058,.044)],nrm(add(F,head.L,s*.85)),{...nd(113+s,.26*fw),g:1,press:tap,face:.18,tol:.065},fa.lines*.44*np);line3(o,[h(s*.045,.003,.064),h(s*.052,.000,.057)],nrm(add(F,head.L,s*.85)),{...nd(143+s,.22*fw),g:1,face:.18,tol:.06},fa.lines*.45*np);}}}}
   if(o.small>.45)for(const s of[1,-1])line3(o,fr?[h(s*.082,.002,-.020),h(s*.080,-.010,-.016),h(s*.077,-.020,-.008)]:[h(s*.079,.018,-.008),h(s*.082,.006,-.020),h(s*.077,-.020,-.008)],mul(head.L,s),E(40+s,.56*fw),.6); // ear
   if(fr&&o.small>.45)for(const[i,q]of FRINGE.entries())line3(o,q.map(P),nrm(add(add(mul(head.L,q[1][0]*8),head.U,.8),F,.3)),{...E(50+i,.45*fw),c:soft(1.26),face:.05,tol:.05},.55); // the fringe, from the parting on her left across the brow
   else if(o.who.bun&&o.small>.45)for(let i=0;i<5;i++){const a=(i/4-.5)*2.1,sx=Math.sin(a),cz=Math.cos(a);line3(o,[h(sx*.078,.058+.032*cz,.055*cz-.010),h(sx*.080,.092+.018*cz,-.030),h(sx*.045,.098,-.086),h(sx*.012,.074,-.118)],nrm(add(add(mul(head.L,sx),head.U,.8),F,-.25)),{...E(50+i,.6),c:W.hair,face:.05,tol:.05},.7);} // pulled back to the knot
   if(o.who.beard&&o.small>.3){for(const[i,x]of[-.022,0,.022].entries()){const q=[h(x,-.074,.092-Math.abs(x)*.5),h(x*.97,-.084,.090-Math.abs(x)*.4),h(x*.9,-.094,.084)],m=pj(q[1]),k=look(m[0],m[1]);if(k>=0&&T.px[k+3]>127&&T.px[k+1]>>4===2)line3(o,q,nrm(add(F,head.U,-.6)),{...E(46+i,.42*fw),c:soft(.76),face:.2},.38);}
    for(const s of[1,-1])for(const[j,q]of[[[s*.042,-.042,.064],[s*.048,-.056,.058],[s*.044,-.070,.052]],[[s*.060,-.034,.044],[s*.063,-.048,.038],[s*.058,-.062,.034]]].entries()){const p3=q.map(P),m=pj(p3[1]),k=look(m[0],m[1]);if(k>=0&&T.px[k+3]>127&&T.px[k+1]>>4===2)line3(o,p3,nrm(add(mul(head.L,s),F,.4)),{...E(54+j*2+(s>0?1:0),.40*fw),c:soft(.78),face:.15,tol:.05},.36);} /* cheek-beard texture on beard pixels only */
    for(const s of[1,-1]){const p3=[h(s*.036,.078,.044),h(s*.052,.082,.008),h(s*.054,.068,-.036)],m=pj(p3[1]),k=look(m[0],m[1]);if(k>=0&&T.px[k+3]>127&&T.px[k+1]>>4===2)line3(o,p3,nrm(add(add(mul(head.L,s),head.U,.9),F,.2)),{...E(43+s,.40*fw),c:soft(.78),face:.05,tol:.05},.36);}} /* brushed-back hair texture on hair pixels only */
-  if(o.who.sweep&&o.small>.3){for(const[i,q]of SWEEP.entries()){const p3=q.map(P),m=pj(p3[1]),k=look(m[0],m[1]);if(k>=0&&T.px[k+3]>127&&T.px[k+1]>>4===2)line3(o,p3,nrm(add(add(mul(head.L,q[1][0]*6),head.U,.85),F,.25)),{...E(50+i,(i<4?.72:.58)*fw),c:soft(i<4?.45:.52),face:-.05,tol:.095,press:tap},i<4?.80:.68);}} /* swept-back silver hair waves on hair pixels only */
+  if(o.who.sweep&&o.small>.3){const zs=1/((cam.z-head.P[2])*cam.tan),pxH=.25*zs*T.h/2,gn=sstep(50,105,pxH),shc=o.who.flesh[0].map((v,i)=>v*.78+o.who.flesh[1][i]*.22),dkH=[.39,.41,.45],hiH=[.93,.94,.92],lnH=[.22,.24,.28];
+   const okM=(x,y,mat)=>{const k=look(x,y);return k>=0&&T.px[k+3]>127&&(T.px[k+1]>>4)===mat;};
+   const mLine=(pts,n,st,p0,mat)=>{if(n&&dot(n,nrm(sub(EYE(),pts[pts.length>>1])))<(st.face??.12))return;const q=pts.map(pj),c=[];for(let i=0;i<q.length-1;i++)for(let k=0;k<4;k++){const u=k/4,I=[i-1,i,i+1,i+2].map(j=>q[clamp(j,0,q.length-1)]),u2=u*u,u3=u2*u,w=[-.5*u3+u2-.5*u,1.5*u3-2.5*u2+1,-1.5*u3+2*u2+.5*u,.5*u3-.5*u2];c.push([0,1,2].map(j=>w[0]*I[0][j]+w[1]*I[1][j]+w[2]*I[2][j]+w[3]*I[3][j]));}c.push(q[q.length-1]);let r=[];const pd=st.pad??0,end=()=>{if(r.length>1)mark(r,{k:st.k,w:st.w,c:st.c,a:st.a,seed:st.id*13,taper:st.taper,flat:st.flat});r=[];};for(let i=0;i<c.length;i++){const v=c[i];if(!seen(v,st.tol??.065,1)||!okM(v[0],v[1],mat)||(pd>0&&(!okM(v[0]+pd,v[1],mat)||!okM(v[0]-pd,v[1],mat)||!okM(v[0],v[1]+pd,mat)||!okM(v[0],v[1]-pd,mat)))){end();continue;}r.push([v[0],v[1],p0*(st.press?st.press(i/(c.length-1)):1)]);}end();};
+   for(const[i,q]of SWEEP.dk.entries()){const sb=i===4||i===5,ww=(i<4?.010:sb?.0045:i<8?.011:.009)*zs;mLine(q.map(P),null,{k:1,w:ww,pad:sb?0:ww*.35,c:dkH,a:(i<4?.38:sb?.52:i<8?.36:.32),id:50+i,tol:.085,press:tap},1,2);}
+   for(const[i,q]of SWEEP.hi.entries()){const ww=(i<3?.011:.0085)*zs;mLine(q.map(P),null,{k:1,w:ww,pad:ww*.35,c:hiH,a:(i<3?.70:.54),id:60+i,tol:.085,press:tap},1,2);}
+   for(const[i,q]of SWEEP.ln.entries())mLine(q.map(P),nrm(add(add(mul(head.L,q[1][0]*6),head.U,.85),F,.25)),{k:0,w:Math.min(S.w*.40*fw*U,.0026*zs),c:lnH,a:(i<6?.76:i<10?.62:.52),id:70+i,face:-.22,tol:.085,press:tap},1,2);
+   if(fc>-.25)for(const s of[1,-1]){const n=nrm(add(F,head.L,s*.75));
+     mLine([h(s*.017,-.020,.085),h(s*.026,-.041,.074),h(s*.022,-.058,.065)],n,{k:0,w:Math.min(S.w*.30*fw*U,.0021*zs),c:S.c,a:S.a*(.18+.54*gn),id:111+s,face:.18,tol:.065,press:tap},1,0);
+     if(gn>.10)mLine([h(s*.017,.0092,.083),h(s*.030,.0112,.079),h(s*.043,.0070,.069)],n,{k:0,w:Math.min(S.w*.28*fw*U,.0019*zs),c:S.c,a:S.a*.58*gn,id:126+s,face:.25,tol:.055,press:tap},1,0);
+     if(gn>.10)mLine([h(s*.021,-.0015,.082),h(s*.031,-.0022,.079),h(s*.042,-.0005,.070)],n,{k:0,w:Math.min(S.w*.22*fw*U,.0015*zs),c:shc,a:.62*gn,id:132+s,face:.25,tol:.055,press:tap},1,0);}} /* swept hair shading/strands and Casimir's facial structure */
   if(o.who.bun)line3(o,[h(.030,.080,-.150),h(-.012,.103,-.150),h(-.034,.066,-.156)],mul(F,-1),{...E(58,.6),c:W.hair,face:-.6,tol:.06},.7);}
   const C=(x,y,z)=>at(chest.P,chest.L,chest.U,chest.F,x,y,z),H=(x,y,z)=>at(hips.P,hips.L,hips.U,hips.F,x,y,z),cB=mul(chest.F,-1);
   if(CLOTH&&o.small>.3)garment(o,E);if(o.who.wear[0]>.3&&o.who.wear[0]<.8&&!o.who.tunic&&o.small>.3){const F=chest.F,C=(x,y,z)=>at(chest.P,chest.L,chest.U,F,x,y,z);for(const s of[1,-1])line3(o,[C(s*.050,.068,.020),C(s*.026,.044,.060),C(0,.020,.082)],nrm(add(F,chest.U,.4)),{...E(174+s,.85),tol:.09,g:0},.7);line3(o,[C(0,.022,.080),C(0,-.06,.108)],F,{...E(176,.6),tol:.09,g:0},.55);} // a collar, and where it buttons
