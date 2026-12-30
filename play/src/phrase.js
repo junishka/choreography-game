@@ -7,7 +7,7 @@
 // A round is an entry in PHRASES. To make another: which counts, whether anybody dances it with her, and KEYS if its moves are other moves.
 import { TUNE } from './tuning.js';
 import { clamp, lerp, smooth } from './draw.js';
-import { frameAt, countAt, reach, SUNG } from './clip.js';
+import { frameAt, countAt, reach, stride, SUNG } from './clip.js';
 
 // what each count asks. press: the key goes down and stays down. on: it is still down. free: it comes up. tap: once. nothing: hands off everything
 // Two holds and two taps: five of the right arrow, up, down, four of the left arrow. Five and four are what the hands know from chapter one.
@@ -82,7 +82,7 @@ export class Phrase {
     const w = this.w, b = w.b; this.tick(dt); this.idle += dt; if (this.over) { this.show(); return; }
     if (this.state === 'place') {
       const dx = this.place.x - b.x, dz = this.place.z - b.z, dir = w.keys.left || w.keys.right; this.near = Math.abs(dx) < .45;
-      if (this.near && !dir) { b.face = w.passage.heading(w.m.at(this.place.ref / w.m.fps)); const k = Math.min(1, dt * 6); b.x += dx * k; b.z += dz * k; if (Math.hypot(dx, dz) < .05) this.state = 'ready'; }
+      if (this.near && !dir) { b.face = w.passage.heading(w.m.at(this.place.ref / w.m.fps)); const d = Math.hypot(dx, dz), v = Math.min(1.5, 3 * d + .05), k = Math.min(1, dt * 6); if (d > .3 || this.steps && d > .06) { this.steps = 1; stride(w, b, dt, Math.min(v, d / Math.max(dt, 1e-3)), false, Math.atan2(dz, dx)); } /* out on the square the cross may be two metres nearer to us than she is: those are steps, and not a slide */ else { this.steps = 0; b.x += dx * k; b.z += dz * k; } if (d < .05) this.state = 'ready'; }
     }
     if (this.state === 'wait') { if (this.keys[this.c0].do === 'press' && !this.held(this.keys[this.c0].key) && !this.auto && !this.data.canon) this.state = 'ready'; else if (this.clock >= this.at) { this.state = 'run'; this.off = this.at - this.c0; if (this.keys[this.c0].do !== 'press' || this.auto || this.held(this.keys[this.c0].key)) this.got[this.c0] = 1; /* let go of while the others counted three: it is late, and not too soon */ w.sound.make('breath', { level: .4 }); } }
     if (this.running) this.run(dt);
