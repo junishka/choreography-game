@@ -5,7 +5,7 @@ import { clamp, smooth } from './draw.js';
 import { stride } from './clip.js';
 import { HELD3 } from './chapter3-phrase.js';
 
-const LEN_FULL = 4.6, LEN_HALF = 2.5, MIN_X = 3.1, MAX_X = 14.3;
+const LEN_FULL = 4.6, LEN_HALF = 2.5; /* how far they may run, and where they begin, is the set's: rope in chapter3-sets.js */
 
 // Noor's fixed choreography: walk towards, walk away, stop + fold in half, run towards, run away, run towards, stop for lean
 const SCRIPT = [
@@ -28,17 +28,17 @@ export class Rope {
     const b = w.b, N = w.people?.Noor;
     this.noor = N;
     b.release();
-    // Place them cleanly inside the 14 m under the crane with the rope hanging clear
-    const z = w.set.z[1] - .45;
+    // Place them between the crane's front legs with the rope hanging clear
+    const R = this.room = w.set.rope, z = R.z;
     w.cut(() => {
-      b.place(10.8, z, Math.PI);
+      b.place(R.berit, z, Math.PI);
       b.face = Math.PI;
       if (N) {
         N.gone = 0;
         N.path = null;
         w.goes3?.('Noor', null);
         N.b.clip3 = null;
-        N.b.place(6.5, z, 0);
+        N.b.place(R.noor, z, 0);
         N.b.face = 0;
       }
     }, .4);
@@ -114,8 +114,8 @@ export class Rope {
     }
 
     // Keep Noor inside bounds and always to Berit's left
-    if (nb.x <= MIN_X && wantN < 0) wantN = 0;
-    if (nb.x >= Math.min(MAX_X - 2.2, b.x - 1.1) && wantN > 0) wantN = 0;
+    if (nb.x <= this.room.lo && wantN < 0) wantN = 0;
+    if (nb.x >= Math.min(this.room.hi - 2.2, b.x - 1.1) && wantN > 0) wantN = 0;
     this.nv += clamp(wantN - this.nv, -6 * dt, 6 * dt);
     if (Math.abs(this.nv) < .03) this.nv = 0;
     nb.face = 0;
@@ -170,8 +170,8 @@ export class Rope {
     } else {
       this.pullT = 0;
     }
-    if (b.x <= Math.max(MIN_X + 1.1, nb.x + .9) && wantB < 0) wantB = 0;
-    if (b.x >= MAX_X && wantB > 0) wantB = 0;
+    if (b.x <= Math.max(this.room.lo + 1.1, nb.x + .9) && wantB < 0) wantB = 0;
+    if (b.x >= this.room.hi && wantB > 0) wantB = 0;
 
     this.vx += clamp(wantB - this.vx, -7 * dt, 7 * dt);
     if (!kx && Math.abs(this.vx) < .04) this.vx = 0;

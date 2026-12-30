@@ -1,6 +1,7 @@
 # The stand-ins for chapter three's pictures: the quay under the crane, the crane cab, and the three things looked at closely.
 # Sized from design/chapter3/pictures.md (crane-quay 3000x1125, crane-cab 2000x1125, close-up cards 680x380).
-#   python3 standins3.py          writes play/art/chapter3/*.webp. It leaves alone any name for which there is a .png or .jpg
+#   python3 standins3.py          writes play/art/chapter3/*.webp. It leaves alone any name for which there is a .png or .jpg,
+#                                 and since tools/pictures3.py has put the developer's own pictures there, that is all of them
 import os
 from PIL import Image, ImageDraw, ImageFont
 
@@ -208,15 +209,6 @@ def draw_cards():
             d.line((x0, y0, x1, y1), fill=col, width=10)
             d.line((x0, y0, x1, y1), fill='#2b231d', width=2)
     card('egg-cup-a', 'egg cup with three pencils', egg_a)
-
-    def egg_b(d):
-        d.rectangle((0, 0, 680, 240), fill='#222b38')
-        d.rectangle((0, 240, 680, 380), fill='#626a73')
-        # Empty egg cup on its side
-        d.polygon(((240, 210), (430, 195), (450, 305), (255, 315)), fill='#f3ecda', outline='#38312b', width=3)
-        d.ellipse((218, 208, 278, 316), fill='#dcd3bc', outline='#38312b', width=3)
-        d.arc((226, 212, 286, 314), 260, 100, fill='#3b6496', width=6)
-    card('egg-cup-b', 'empty egg cup on its side', egg_b)
 
     # 2. Noor's envelope (fat square cheap envelope, dark blue metal surface, lighthouse stamp)
     def env_a(d):

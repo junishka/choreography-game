@@ -14,7 +14,7 @@ import { saveAs } from './saved.js';
 import { eightPairs } from './front.js';
 import { line, shape, clamp, smooth } from './draw.js';
 import { stride } from './clip.js';
-import { SETS3, CARDS3, fit3, drawQuaySky, drawCabBox, drawRope, drawFingersFall } from './chapter3-sets.js';
+import { SETS3, CARDS3, fit3, drawQuaySky, helmetOnCrate, drawCabBox, drawRope, drawFingersFall } from './chapter3-sets.js';
 import { PEOPLE3, PAINTED3, drawNoorDetails } from './chapter3-people.js';
 import { wear3, reachPost } from './chapter3-clip.js';
 import { Phrase3, PHRASES3, listen3, strip3 } from './chapter3-phrase.js';
@@ -173,7 +173,7 @@ export function tell3(l, { tale }) {
     synthHorn(w.sound);
     if (N) {
       const L = w.set.at.ladder;
-      w.goes3('Noor', { x: L.x + .25, z: L.z, face: -1.5, v: 1.55, then: () => { N.gone = 1; } });
+      w.goes3('Noor', { x: L.x, z: L.z, face: -1.5, v: 1.55, then: () => { N.gone = 1; } });
     }
   }
   if (act === 'box-swings') { w.cabSwing = { t: 0 }; S.handsOff = 1; }
@@ -276,10 +276,11 @@ if (THREE) {
     const X = this.shown ||= {};
     if (id === 'crane-quay') {
       this.person('Noor', A.noor);
+      if (X.cab) { X.visit2 = 1; X.shipNear = 0; } /* from the cab she comes down the ladder, on the other side from where she came in */
       if (X.visit2 && A.fromCab) {
         this.b.place(A.fromCab.x, A.fromCab.z, A.fromCab.face);
         this.b.face = A.fromCab.face;
-        this.people.Noor.b.place(9.6, A.noor.z, Math.PI);
+        this.people.Noor.b.place(A.fromCab.noor, A.noor.z, Math.PI);
         this.people.Noor.b.face = Math.PI;
         this.cam = this.camAt();
       }
@@ -289,8 +290,15 @@ if (THREE) {
       N.b.chair = N.b.want.chair = 1;
       X.handsOff = 0;
       X.knocking = 0;
+      X.cab = 1;
     }
   });
+
+  // how big somebody is at a depth: the size grows evenly down the picture from its horizon (as chapter two's square does it)
+  over('at', function (was, z) { const S = this.set; if (!ours(this)) return was(z); const V = this.view(), s = V.S * S.size(z), c = V.x(S.middle); return { S: s, x: x => c + (x - S.middle) * s, y: (y, w) => this.F - y * s + z * V.S * .28 + (w - z) * s * .28 }; });
+
+  // the near view stands a little lower here: her hands go down on the near side of the belt, and they have to be in the picture
+  over('aim', function (was, V) { const A = was(V); if (A && ours(this) && this.set.belt) A.y = Math.max(A.y - this.H * .075 * this.zk, this.H - (this.H - A.zy) * A.z); return A; });
 
   // Coat off during belt rounds on visit 1; coat off + barefoot from "Boots off, then." onward
   over('wearing', function (was) {
@@ -343,7 +351,8 @@ if (THREE) {
   over('dancing', function (was, dt) {
     was(dt);
     if (!ours(this)) return;
-    const X = this.shown ||= {}, N = this.people?.Noor;
+    const X = this.shown ||= {}, N = this.people?.Noor, S = this.set;
+    if (S.unlit) { S.look = X.lightsOut ? S.unlit : S.lit; for (const T of S.things) Object.assign(this.state(T.id), { on: X.lightsOut ? 1 : 0, since: -9 }); } /* when the lamp is out, whoever is there and whatever stands in front of them are as dark as the rest */
     watch3On(this, dt);
     walkOn3(this, dt);
 
@@ -362,12 +371,12 @@ if (THREE) {
         nb.face = Math.PI;
         if (X.knocking) {
           const k = (this.t * 2.5) % 3, tap = Math.max(0, Math.sin((k % 1) * Math.PI)) * .03;
-          nb.hands = { r: { p: [.28, .96 + tap, -.22], dir: [.8, .3, -.4], palm: [0, -1, 0], curl: .8 }, l: null };
+          nb.hands = { r: { p: [.37, .77 + tap, .24], dir: [.9, .1, 0], palm: [0, -1, 0], curl: .8 }, l: null };
         } else if (X.handsOff) {
           nb.hands = { r: { p: [.18, .98, .22], dir: [.4, .5, .4], palm: [.2, -.8, 0], curl: .1 }, l: { p: [.18, .98, -.22], dir: [.4, .5, -.4], palm: [.2, -.8, 0], curl: .1 } };
         } else {
-          // Holding the two crane levers
-          nb.hands = { r: { p: [.34, .88, .15], dir: [.9, .1, 0], palm: [0, -1, 0], curl: .9 }, l: { p: [.34, .88, -.15], dir: [.9, .1, 0], palm: [0, -1, 0], curl: .9 } };
+          // Holding the two crane levers: the far one in front of her, the near one beside her knee
+          nb.hands = { r: { p: [.37, .74, .24], dir: [.9, -.1, 0], palm: [0, -1, 0], curl: .9 }, l: { p: [.15, .53, -.30], dir: [.7, -.6, 0], palm: [0, -1, 0], curl: .9 } };
         }
       } else if (this.flatHand) {
         nb.face = this.b.x >= nb.x ? 0 : Math.PI;
@@ -460,6 +469,7 @@ if (THREE) {
     if (!ours(this)) return;
     if (this.set.id === 'crane-quay') {
       front.push([-9, () => drawQuaySky(this, g, V)]);
+      helmetOnCrate(this, front, g);
     }
     if (this.set.id === 'crane-cab') {
       front.push([-9, () => drawCabBox(this, g, V)]);
@@ -493,7 +503,7 @@ if (THREE) {
     // Rope during mooring-noor-remade
     if (this.watch3?.rope) {
       const R = this.watch3.rope;
-      front.push([3.5, () => drawRope(this, g, R.A, R.B, R.len, R.slack)]);
+      front.push([this.set.things.find(T => T.id === 'quay-bollard').front + .02, () => drawRope(this, g, R.A, R.B, R.len, R.slack)]); /* it comes off the near side of the bollard */
     }
   });
 

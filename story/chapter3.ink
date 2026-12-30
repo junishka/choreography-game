@@ -79,7 +79,7 @@ Noor: I wait for him.
 
 Berit: Your half is twenty-four counts. You wait for fourteen?
 
-Noor: I'm very patient. Get on the old coal belt. It's dry there, and it's softer than it looks.
+Noor: I'm very patient. Stay on the old coal belt. It's dry, and it's softer than it looks.
 
 // NEW: counts 1 to 6, with this chapter's own keys
 Noor: It goes in threes. Reach, kick, turn, and then step, spring, and long. # learn: mooring-out kind=phrase with=noor at=belt # aim: Learn the way out. Reach, kick, turn, then step, spring, and a long step.
@@ -127,7 +127,7 @@ Noor: Stand behind me, and talk if you like. I can lift and talk.
 
 * [Look at the egg cup. # at: egg-cup]
     -> eggcup
-* [Look at the envelope behind the lamp. # at: noor-envelope]
+* [Look at the envelope under the lamp. # at: noor-envelope]
     -> envelope_
 * [Look through the binoculars. # at: binoculars]
     -> window
@@ -153,7 +153,7 @@ Noor: The postbox is down there. # aim: Look at one more thing.
 -> things
 
 = window
-They're pointing across the river, at one lit window. There are very small chairs in it, upside down on the tables. # object: binoculars
+Across the river there's one lit window. There are very small chairs in it, upside down on the tables. # object: binoculars
 
 Berit: Whose window is that?
 
@@ -221,8 +221,8 @@ Noor: How is he?
 
 Noor: Good.
 
-// NEW: music table-tap is in the score. act knuckles: she knocks on the window frame, in threes
-Her knuckles are knocking on the window frame, in threes. She doesn't seem to know. # act: knuckles # music: table-tap # aim: See what your hand does with Noor's threes.
+// NEW: music table-tap is in the score. act knuckles: she knocks on the lever, in threes
+Her knuckles are knocking on the lever, in threes. She doesn't seem to know. # act: knuckles # music: table-tap # aim: See what your hand does with Noor's threes.
 
 HANDS: We know this. We did everybody's part, at the back, small.
 
@@ -402,7 +402,7 @@ Noor: I want to win on Saturday. # try: mooring
 {
 - mooring_noor == "restore":
     // NEW: dance mooring-noor-restored
-    You put your arm out for Piet, until there's a Piet. Noor goes to the far end of the belt, and for the first time she does all of it. # dance: mooring-noor-restored memory=0.1 at=belt # music: mooring-noor-certain # aim: Watch Noor's half, as it was.
+    You put your arm out for Piet, until there's a Piet. Noor goes back along the belt, and for the first time she does all of it. # dance: mooring-noor-restored memory=0.1 at=belt # music: mooring-noor-certain # aim: Watch Noor's half, as it was.
     She falls down at your feet, and you keep yours where they are. # beat
     Noor: You wanted to help me up.
     Berit: It's my job.
@@ -416,7 +416,7 @@ Noor: I want to win on Saturday. # try: mooring
     Noor: No. Finish it. I want to see how long it is.
 - else:
     // NEW: dance mooring-noor-remade
-    She ties one end to the bollard, without looking at the knot, and takes the other end out along the belt. # dance: mooring-noor-remade memory=0.1 at=belt # music: mooring-noor-remade # aim: Watch Noor's half, on a rope.
+    One end is tied to the bollard already. She doesn't look at the knot, and takes the other end out along the belt. # dance: mooring-noor-remade memory=0.1 at=belt # music: mooring-noor-remade # aim: Watch Noor's half, on a rope.
     On eight she drops the rope, and it lies there while she falls down and gets up. # beat
     Noor: It's a bit lonely.
     Berit: Is it wrong?
@@ -429,8 +429,8 @@ Noor: I want to win on Saturday. # try: mooring
 === lights_out ===
 ~ c03_stage = "end"
 
-// NEW: act lights-out. The cab's light, and the window across the river
-At eleven the light in the cab goes off by itself. Across the river one lit window goes off too. # act: lights-out # aim: Find out who could see you that night.
+// NEW: act lights-out. The lamp under the crane, and the window across the river
+At eleven the lamp under the crane goes off by itself. Across the river one lit window goes off too. # act: lights-out # aim: Find out who could see you that night.
 
 Noor: Goodnight.
 
@@ -484,14 +484,18 @@ EAR: You do that when you're about to go on.
 - what == "belt" && how == "near":
     HANDS: A conveyor belt. It used to move coal.
 - what == "belt" && how == "run":
-    Noor: Run on the belt all you like. Not off the end of it.
+    Noor: Run on the belt all you like. Not off the edge of it.
 - what == "water" && how == "near":
     KNEE: That's the edge.
 - what == "score-board" && how == "name":
     Look at what's chalked on the crane's leg.
 - what == "score-board" && how == "look":
-    East bank, three. West bank, eleven.
+    East bank, five. West bank, twenty-six.
     Noor: They've got a school. There's no end to them.
+- what == "flask" && how == "name":
+    Look at the flask.
+- what == "flask" && how == "look":
+    Noor: Soup. Have the lid. I had the lid last time.
 - what == "crane-ladder" && how == "early":
     Noor: Not yet. It's cold up there, and there's no room to kick.
 - what == "quay-end" && how == "early":
@@ -570,10 +574,6 @@ EAR: You do that when you're about to go on.
 - what == "seat-cushion" && how == "look":
     It's worn flat on the left side. She's been leaning on nobody for years.
     Noor: It's the levers.
-- what == "flask" && how == "name":
-    Look at the flask.
-- what == "flask" && how == "look":
-    Noor: Soup. Have the lid. I had the lid last time.
 - what == "radio" && how == "near":
     A voice on the radio: Noor, who's that up there with you?
 - what == "levers" && how == "touch":

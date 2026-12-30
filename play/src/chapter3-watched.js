@@ -6,6 +6,7 @@
 //   mooring-wrist-again    Short replay of 1744..1787 when the player chooses "Hold her wrist again, and don't let go at all."
 import { clamp, smooth, letter, INK } from './draw.js';
 import { FROM3, frame3, postSpot, reachPost, SUNG3, WRIST_GO } from './chapter3-clip.js';
+const ROPE3 = 5.15; /* from the bollard, a little more than as far as she goes before she lets go of it */
 
 export const WATCHED3 = {
   'mooring-short': {
@@ -14,7 +15,7 @@ export const WATCHED3 = {
       const O = w.set.belt.origin, N = w.people.Noor;
       S.noorPlace = { x: O.x, z: O.z, ref: FROM3, turn: 0, scale: N.b.scale };
       w.b.release();
-      w.b.place(5.4, 2.75, .2);
+      w.b.place(w.set.at.watch.x, w.set.at.watch.z, .2);
       w.b.face = .2;
       N.gone = 0;
       N.path = null;
@@ -92,7 +93,7 @@ export const WATCHED3 = {
       N.path = null;
       w.goes3?.('Noor', null);
       N.b.clip3 = null;
-      N.b.place(O.x + 2.4, O.z + .75, Math.PI);
+      N.b.place(w.set.at.audience.x, w.set.at.audience.z, Math.PI);
       N.b.face = Math.PI;
     },
     frame(w, S) {
@@ -123,7 +124,7 @@ export const WATCHED3 = {
       S.noorPlace = { x: O.x + .4, z: O.z, ref: FROM3, turn: 0, scale: N.b.scale };
       w.b.release();
       w.b.clip3 = null;
-      w.b.place(5.4, 2.75, .15);
+      w.b.place(w.set.at.watch.x, w.set.at.watch.z, .15);
       w.b.face = .15;
       N.gone = 0;
       N.path = null;
@@ -131,7 +132,7 @@ export const WATCHED3 = {
       S.c = 1;
     },
     frame(w, S, dt) {
-      const N = w.people.Noor, nb = N.b;
+      const N = w.people.Noor, nb = N.b, O = w.set.belt.origin;
       // Counts 9..18 run at two-thirds speed, otherwise full speed (0.8 s/count)
       const rate = S.c >= 9 && S.c < 18 ? 2 / 3 : 1;
       S.c = clamp(S.c + dt / SUNG3 * rate, 1, 25);
@@ -144,9 +145,9 @@ export const WATCHED3 = {
       if (f <= 1762) {
         const h = nb.joint('rHand');
         S.droppedAt = [h[0], .03, h[2]];
-        S.rope = { A: post, B: h, len: 4.9, slack: false };
+        S.rope = { A: post, B: h, len: ROPE3, slack: false };
       } else {
-        S.rope = { A: post, B: S.droppedAt || [9.2, .03, 3.0], len: 5.2, slack: true };
+        S.rope = { A: post, B: S.droppedAt || [O.x - 1, .03, O.z + .8], len: ROPE3 + .3, slack: true };
       }
     },
   },
