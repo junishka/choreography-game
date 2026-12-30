@@ -26,7 +26,7 @@ import { Lead, LEAD, NUMBER } from './lead.js';
 import { Rise, RISES, risen } from './rise.js';
 import { begin, watchOn, watchView, watchAt, endWatch, crowd as porters, theirs, learnt, lateOf, wayOf, WATCHED } from './watched.js';
 import { startElbow, elbowOn, elbowGrip } from './elbow.js';
-import { roam, places, shoes, off, SIDE } from './chapter2-walk.js'; /* and on the stage nobody vanishes */
+import { roam, places, shoes, off, teach, SIDE } from './chapter2-walk.js'; /* and on the stage nobody vanishes */
 import { joinBench, toBench, atBench } from './chapter2-bench.js'; /* after Herring they go and sit down, in sight */
 import { joinTop, fromTop } from './top.js'; /* from the top, or Herring once more: what Pell asks after the practice */
 
@@ -130,7 +130,7 @@ if (TWO) {
   over('zones', function (was, dt) { if (!this.finale && !this.watch && !this.leaving) was(dt); });
   over('dancing', function (was, dt) {
     was(dt); if (!ours(this)) return; const S = this.set, X = this.shown ||= {}, P = this.people || {}, C = P.Casimir;
-    if (S.edge_) { const e = S.edge_(this.b.z) - .35; this.b.x = clamp(this.b.x, S.middle - e, S.middle + e); if (X.sq !== 'gone' && !this.crowd) crowd(this, X.sq || 'left'); if (this.leaving) this.leaving.update(dt); else if (this.crowd && this.bout?.data.kind !== 'flock') { X.sq = this.crowd.where === 'going' ? X.sq : this.crowd.where; flockOn(this, dt, 0, [{ b: this.b, lane: -1 }]); }
+    if (S.edge_) { const e = S.edge_(this.b.z) - .35; this.b.x = clamp(this.b.x, S.middle - e, S.middle + e); if (X.sq !== 'gone' && !this.crowd) crowd(this, X.sq || 'left'); if (this.leaving) { this.leaving.update(dt); if (this.leaving?.shut && !this.leaving.taught) { this.leaving.taught = 1; teach(this); } /* the last of them is in, and the floor is clear */ } else if (this.crowd && this.bout?.data.kind !== 'flock') { X.sq = this.crowd.where === 'going' ? X.sq : this.crowd.where; flockOn(this, dt, 0, [{ b: this.b, lane: -1 }]); }
       if (this.crowd?.last) { const o = this.crowd.last, on = !this.leaving; if (on) { o.s = o.b.x > S.home + 1.3 ? -o.v : 0; o.b.going = o.s; } o.b.hands = { r: { p: [.3, 1.0, .12], dir: [1, -.1, 0], palm: [0, 1, 0], curl: .5 }, l: { p: [.3, 1.0, -.05], dir: [1, -.1, 0], palm: [0, 1, 0], curl: .5 } }; if (on) stride(this, o.b, dt, o.s, false); }
       for (const k of ['left', 'right']) { const T = this.trams[k]; if (T.go && Math.abs(T.x) > 1500) T.go = 0; if (X.sq === 'gone' && !T.go) { T.x = k === 'left' ? -1500 : 1500; } if (T.go) { T.v = (T.v || 0) + dt * (k === 'left' ? 480 : 260); T.x += T.go * T.v * dt; } T.open = k === 'left' ? !this.leaving?.shut && (X.sq === 'home' || X.sq === 'left') : X.sq === 'left' || X.sq === 'right'; } }
     watchOn(this, dt); walkOn(this, dt); elbowOn(this, dt);

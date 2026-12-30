@@ -4,6 +4,7 @@
 import { clamp, smooth } from './draw.js';
 import { stride } from './clip.js';
 import { PORTERS } from './chapter2-people.js';
+import { PHRASES } from './phrase.js';
 import { castOf } from './watched.js';
 
 export const SIDE = { x: 9.15 }; /* where Berit watches from, to the right of all of it */
@@ -29,4 +30,5 @@ export function places(w, way) { if (w.set.id !== 'weighhouse-stage' || !w.peopl
 
 // to find their shoes: each by the nearer side, not all at once and not in step, and whoever has further to go is quicker
 export function shoes(w) { const S = w.set, mid = S.width / 2 - .3, all = PORTERS.filter(n => w.people?.[n] && !w.people[n].gone), out = n => { const x = w.people[n].b.x; return x < mid ? x : S.width - x; }; all.sort((a, b) => out(a) - out(b)).forEach((n, i) => { const P = w.people[n], left = P.b.x < mid; send(w, n, { x: left ? -.8 : S.width + .8, z: clamp(P.b.z, .45, 1.2), v: clamp(.85 + out(n) * .09, 1.05, 1.4) + [.02, .1, -.03, .06, 0, .08, -.05, .04][PORTERS.indexOf(n)], then: () => { P.gone = 1; } }, i * 2.6); }); }
+export function teach(w) { const b = w.b, q = PHRASES['herring-far-side'].by; send(w, 'Casimir', { x: b.x + q.x, z: w.set.box[3] + q.z, face: .3, v: 1.35 }); } /* on the square: round behind her to where he will teach her from, which is the middle, before the round begins */
 export const off = w => { const P = w.people.Casimir, L = w.people.Pell; if (L && !L.gone && !w.b.clip) w.b.face = L.b.x > w.b.x ? .35 : Math.PI - .35; /* and Pell is speaking to her */ send(w, 'Casimir', { x: w.set.width + .8, z: w.set.z[0], v: 1.3, then: () => { P.gone = 1; } }, 3); };
