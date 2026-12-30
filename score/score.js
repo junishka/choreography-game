@@ -1,6 +1,6 @@
 /**
  * score.js: the generative score for "Marking" (in the fiction, Ruth Ebeling's
- * score for Inward: two organs, clarinet, bass clarinet, viola, marimba, voice).
+ * score for Inward: two organs, clarinet, French horn (and bass clarinet), viola, marimba, voice).
  *
  * One dependency-free ES module. Every sound has a synthesised version; recordings replace them when given.
  *
@@ -45,7 +45,7 @@ export const FIELDS = [
 export const VOICES = [
   { id: 'laying-out',   who: 'Ambrose', name: 'Laying Out',      role: 'keyboard: Ruth’s piano, first organ', counts: 'elevens at 75: five and six, or seven and four' },
   { id: 'herring',      who: 'Casimir', name: 'Herring',         role: 'clarinet',       counts: 'thirteens, entries three apart' },
-  { id: 'mooring-noor', who: 'Noor',    name: 'Mooring (Noor)',  role: 'bass clarinet',  counts: 'threes, twelve to meet' },
+  { id: 'mooring-noor', who: 'Noor',    name: 'Mooring (Noor)',  role: 'French horn',    counts: 'threes, twelve to meet' },
   { id: 'mooring-piet', who: 'Piet',    name: 'Mooring (Piet)',  role: 'viola',          counts: 'fours, twelve to meet' },
   { id: 'ebb',          who: 'Sunniva', name: 'Ebb',             role: 'voice, no words', counts: 'nines: out over five, back over four' },
   { id: 'reeds',        who: 'Hedda',   name: 'Reeds',           role: 'marimba',        counts: 'a pulse and no counts' },
@@ -266,12 +266,31 @@ const GROUPS = { '5+6': { 0: 6, 6: 4, 10: 6, 16: 6 }, '7+4': { 0: 6, 6: 4, 10: 4
 export const TUNE_SEVEN = [
   [{ 2: [76, 4, 1.2], 6: [72, 2, .5], 8: [71, 2, .62], 10: [76, 6, 1.1], 16: [72, 4, .78] }, { 2: [78, 4, 1.2], 6: [76, 2, .5], 8: [74, 2, .62], 10: [76, 6, 1.1], 16: [71, 4, .78] }],
   [[[72, 3], [74, 3], [76, 3], [79, 3], [0, 1]], [[76, 6], [74, 3], [72, 3], [0, 1]], [[74, 3], [71, 3], [69, 3], [76, 3], [0, 1]], [[74, 6], [71, 3], [69, 3], [0, 1]]],
-  [[[64, 3], [67, 3], [69, 6]], [[67, 6], [64, 6]], [[66, 3], [62, 3], [57, 3], [59, 3]], [[59, 3], [67, 6], [71, 3]]],
+  // Mooring (Noor), Version D ("The Brass Counterweight"): French horn, [midi, pulses, keep]
+  [[[57, 2, 1.2], [64, 1, .35], [67, 2, .72], [0, 1], [59, 2, .78], [64, 1, .38], [67, 2, .72], [0, 1]],
+    [[69, 2, 1.2], [0, 1], [60, 2, .68], [0, 1], [53, 2, .68], [0, 1], [57, 2, .74], [0, 1]],
+    [[66, 2, 1.2], [62, 1, .56], [57, 1, .54], [50, 2, 1.15], [54, 2, .66], [0, 1], [57, 2, .74], [59, 1, .4]],
+    [[62, 2, 1.2], [59, 1, .56], [55, 1, .54], [43, 2, 1.15], [59, 2, .66], [0, 1], [62, 2, 1.1], [64, 1, .36]]],
   [[[72, 4], [74, 4], [76, 4]], [[76, 4], [72, 4], [69, 4]], [[74, 4], [78, 4], [76, 4]], [[74, 4], [76, 4], [79, 4]]],
   [[[81, 3], [79, 2], [0, 4]], [[76, 5], [0, 4]], [[78, 3], [76, 2], [0, 4]], [[74, 3], [71, 2], [0, 4]]],
   [[[72, 1], [76, 1], [79, 2], [76, 1], [72, 1], [71, 2], [72, 1], [76, 2]], [[76, 2], [72, 1], [69, 1], [72, 2], [76, 1], [72, 1], [69, 2], [0, 1]],
     [[74, 1], [78, 1], [76, 2], [78, 1], [76, 1], [74, 2], [71, 1], [74, 2]], [[76, 2], [74, 1], [71, 1], [74, 2], [76, 1], [74, 1], [71, 2], [0, 1]]],
   [[[76, 5], [72, 3], [71, 2]], [[72, 5], [69, 5]], [[74, 5], [71, 3], [69, 2]], [[71, 3], [67, 2], [69, 5]]],
+];
+const MOORING_END = [[62, 2, 1.2], [59, 1, .56], [55, 1, .54], [43, 2, 1.15], [59, 2, .66], [0, 1], [62, 1, 1.1], [64, 2, 1.2, 1]];
+const MOORING_REMADE = [
+  [[57, 3, 1.2], [67, 2, .72], [0, 1], [59, 3, .78], [67, 2, .72], [0, 1]],
+  [[69, 2, 1.2], [0, 1], [60, 3, .75], [53, 2, .75], [0, 1], [57, 2, .75], [0, 1]],
+  [[66, 3, 1.2], [0, 1], [50, 2, 1.15], [54, 2, .75], [0, 1], [57, 3, .78]],
+  [[62, 3, 1.2], [0, 1], [43, 2, 1.15], [59, 2, .75], [0, 1], [62, 3, 1.1]],
+];
+const MOORING_REMADE_END = [[62, 3, 1.2], [0, 1], [43, 2, 1.15], [59, 2, .75], [0, 1], [62, 1, 1.1], [64, 2, 1.2, 1]];
+// First organ posts under Mooring (Version D): { pulse in bar: [len, vel, keep] }; silent on pulse 14 (bar 1, p=2) and both floor drops
+const MOORING_ORGAN = [
+  { 0: [5, .92, .88], 6: [5, .76, .52] },
+  { 0: [1.82, .9, 1.15], 6: [5, .76, .52] },
+  { 0: [3, .92, .88], 6: [5, .76, .52] },
+  { 0: [3, .92, .88], 6: [5, .76, .52] },
 ];
 // 44 + 52 + 48 + 48 + 36 + 44 + 40 = 312, twice, and one pulse: 625
 const LEN_SEVEN = [44, 52, 48, 48, 36, 44, 40], HALF = 312, STARTS = [LEN_SEVEN.map((_, i) => LEN_SEVEN.slice(0, i).reduce((a, b) => a + b, 0)), LEN_SEVEN.map((_, i) => LEN_SEVEN.slice(i + 1).reduce((a, b) => a + b, 0))];
@@ -307,7 +326,7 @@ function placeSeven(P, o) {
     if (n === 2) { const lp = (P - 2 * len) / STEPS; return { c: lp < 6 ? 2 : 3, a: 2 * len, b: 3 * len, own: 1, bar: 2, pass: 0, base: 0, sing: true, arc: 1, cadence: true }; }
   }
   const len = (o.square ? 12 : BARS[plan]) * STEPS, n = Math.floor(P / len), k = n - (o.intro ?? 2); // two chords to walk in, the phrase twice, and twice without it
-  return { c: ((k % 4) + 4) % 4, a: n * len, b: (n + 1) * len, own: plan, bar: ((k % 4) + 4) % 4, pass: Math.max(0, k >> 4), base: 0, sing: k >= 0 && k % 16 < 8, arc: k < 0 ? .7 : k % 16 < 8 ? 1 : .85 };
+  return { c: ((k % 4) + 4) % 4, a: n * len, b: (n + 1) * len, own: plan, bar: ((k % 4) + 4) % 4, pass: Math.max(0, k >> 4), base: 0, sing: plan === 2 ? k >= 0 : k >= 0 && k % 16 < 8, arc: k < 0 ? .7 : (plan === 2 || k % 16 < 8) ? 1 : .85 };
 }
 /** What sounds in the arrangement 'piano'. Events also carry `seat`, the chair a note of the first player's part comes from. */
 function writtenSeven(v, P, o) { return o.band && v < 7 && !(o.each || o.freeze != null) ? writtenChairs(v, P, o).map((e) => (e.inst?.startsWith('band-') ? e : toBand(v, e))).filter(Boolean) : writtenChairs(v, P, o); }
@@ -326,6 +345,25 @@ function writtenChairs(v, P, o) {
     const all = at.own === 6 && round && (v === 1 || v === 3 || v === 4), pair = round && at.time && (at.own === 2 || at.own === 3) && (v === 2 || v === 3), low = round && at.time && at.own === 4 && v === 1; // everybody takes the last phrase; the two halves of Mooring meet; the clarinet goes along under the voice
     const line = at.sing && (round ? (at.own === v || pair ? v : all ? 6 : low ? 4 : 0) : o.tunes?.includes(v) ? v : 0), hush = round && at.own === 6 && at.bar === 3 && p >= 5; // the last five is left to one organ
     if (line) {
+      if (line === 2) {
+        const endM = !round && o.ending === 'mooring-noor' && at.bar === 3;
+        const row = remade ? (endM ? MOORING_REMADE_END : MOORING_REMADE[at.bar]) : (endM ? MOORING_END : TUNE_SEVEN[2][at.bar]);
+        let t = 0; for (const [m, d, kv, fade] of row) {
+          if (m && p === t && !(hush && v !== 6)) {
+            const sp = at.bar * 12 + t, n = Math.min(d, (at.b - P) / STEPS), keep = kv ?? (t ? (d >= 3 ? .8 : .55) : 1.1);
+            if (o.knuckle) {
+              const kAcc = sp % 12 === 0 ? 1.12 : sp === 28 || sp === 40 ? 1.04 : sp % 3 === 0 ? .95 : .78;
+              add(null, n, m, kAcc * at.arc, keep, { inst: undefined, tune: true, start: !t, free: true, gain: 1 });
+            } else {
+              const acc = (sp % 12 === 0 ? 1.04 : sp % 3 === 0 ? .94 : .86) * (m < 51 ? 1.08 : 1);
+              const vel = LIFT[2] * acc * at.arc * (pair && at.own !== 2 ? .88 : 1);
+              add(null, n, m, vel, keep, { inst: undefined, tune: true, start: !t, free: true, gain: 1, ...(fade ? { ending: true, take: { fade: 1 } } : {}) });
+            }
+          }
+          t += d;
+        }
+        return out;
+      }
       const row = at.cadence && line === 1 ? HERRING_CADENCE : TUNE_SEVEN[line][at.bar];
       let t = 0; for (const [m, d] of row) {
         if (m && p === t && !(hush && v !== 6)) { const vel = LIFT[v] * at.arc * (hush ? .4 : 1) * (all ? .72 : low ? .7 : pair && at.own !== v ? .8 : 1), n = Math.min(d, (at.b - P) / STEPS); add(null, v === 5 ? 1 : n - .1, m - (low ? 12 : 0), vel, t ? (d >= 3 ? .8 : .55) : 1.1, { inst: undefined, tune: true, start: !t, free: v !== 5, ring: v === 5, gain: 1 });
@@ -361,6 +399,21 @@ function writtenChairs(v, P, o) {
     return out;
   }
   if (at.own !== 0) { // under somebody else's phrase, in that section's count; or slow chords under the solo and the wait
+    if (at.own === 2 && !at.frozen) { // Mooring (Version D): sparse first-organ posts only, silent on pulse 14 and both floor drops
+      if (o.tap) return out;
+      const noorRemade = o.state?.[2] === 'remade';
+      if (noorRemade && (at.bar > 1 || (at.bar === 1 && p > 0))) return out; // rope dropped on count 8: organ stays gone
+      const post = MOORING_ORGAN[at.bar]?.[p]; if (!post) return out;
+      const [len, bVel, kv] = post, isEnd = !round && o.ending === 'mooring-noor' && at.bar === 3 && p === 6 && !noorRemade;
+      const how = (round ? UNDER[at.time][2][0] : 1) * (round ? .5 + .5 * at.arc : at.arc);
+      if (o.band) {
+        const scale = round ? how * .68 : o.tunes?.length > 1 ? .68 * at.arc : 1.24 * at.arc;
+        out.push({ inst: 'band-chord', seat: 'band-organ', d: (isEnd ? 6 : len) * STEPS, midi: ORGAN_CHORDS[at.c][0], vel: bVel * scale, keep: isEnd ? 1.15 : kv, w: kv > .9 ? 1 : .8, start: p === 0, gain: 1, free: true, ...(isEnd ? { ending: true, sec: 2.56, take: { chord: at.c, fade: 1 } } : { take: { chord: at.c } }) });
+      } else {
+        ORGAN_CHORDS[at.c].forEach((m) => add('organ', isEnd ? 6 : len - .15, m, bVel * .26 * how, isEnd ? 1.15 : kv, { start: p === 0, free: true, ...(isEnd ? { ending: true, sec: 2.56 } : {}) }));
+      }
+      return out;
+    }
     const g = GROUPING[at.own] || [5, 5, 5, 5, 5], n = (at.b - at.a) / STEPS, how = (round ? UNDER[at.time][at.own][0] : 1) * (round ? .5 + .5 * at.arc : at.arc); let s = at.frozen ? Math.floor(p / 25) * 25 : 0;
     if (round && at.own === 6 && at.bar === 3 && p >= 5) return out;
     for (const [i, len] of (at.frozen ? [25] : at.own ? g : Array(Math.ceil(n / 5)).fill(5)).entries()) {
@@ -416,7 +469,7 @@ const CHAIR = [null, 'clarinet', 'bassclar', 'viola', null, 'marimba', 'combo'];
  * here (samples/make-band.py), so loudness inside a note is theirs too; and their room is loaded with them.
  */
 const BAND_LEVEL = .34; // brings the sketch to the level of the rest of the game
-const PAN_BAND = { marimba: [.46, .28], organ: [-.42, .4], bassclar: [-.1, .24], clarinet: [.1, .34], viola: [-.52, .48], voice: [.36, .58], organ2: [.3, .4] };
+const PAN_BAND = { marimba: [.46, .28], organ: [-.42, .4], bassclar: [-.1, .24], horn: [-.12, .36], clarinet: [.1, .34], viola: [-.52, .48], voice: [.36, .58], organ2: [.3, .4] };
 const ACCENT = { // how hard each note of the figure, each chord and each low note is played, in order
   '5+6': { fig: ['100 72 82 88 72 68 88 72 82 102 74 84 90 72 68 88 72 78 84 80', '100 72 86 90 76 68 88 72 86 102 74 84 92 74 68 88 72 78 82 80'], organ: ['95 70 100 74', '98 74 102 76'], bass: '100 76 102 78' },
   '7+4': { fig: ['100 72 82 88 72 68 88 72 84 70 98 76 88 105 76 88 72 90 74 86', '100 72 86 90 76 68 88 72 84 70 98 76 88 105 76 90 72 90 74 86'], organ: ['95 70 92 106 76', '98 72 94 106 78'], bass: '100 76 96 108 80' },
@@ -457,7 +510,7 @@ function writtenBand(P, at, p, o) {
   return out;
 }
 /** The other six in the same sounds. How loud each is when it plays as written for 'piano'. */
-const TO_BAND = [null, ['clarinet', 1.25], ['bassclar', 1.25], ['viola', 1.35], ['voice', 1.4], ['marimba', 1.75], ['organ2', 1.4]], UNDER_BAND = { organ: ['organ', 1.1], hand: ['organ', .75], pedal: ['bassclar', 1.1], marimba: ['marimba', 1.15], viola: ['viola', 1.05] };
+const TO_BAND = [null, ['clarinet', 1.25], ['horn', 1.25], ['viola', 1.35], ['voice', 1.4], ['marimba', 1.75], ['organ2', 1.4]], UNDER_BAND = { organ: ['organ', 1.1], hand: ['organ', .75], pedal: ['bassclar', 1.1], marimba: ['marimba', 1.15], viola: ['viola', 1.05] };
 function toBand(v, e) {
   const to = v ? !e.inst && TO_BAND[v] : UNDER_BAND[e.seat]; if (!to) return v ? e : null;
   return { ...e, inst: `band-${to[0]}`, seat: `band-${to[0]}`, vel: e.vel * to[1], gain: 1, as: undefined };
@@ -498,6 +551,26 @@ function pieceSecAt(stretches, P) {
   const s = stretchForStep(stretches, P);
   return s.secStart + (P - s.stepStart) * s.pd;
 }
+function buildTempoMap(segs, basePd) {
+  let sec = 0;
+  return segs.map(([p, rate], i) => {
+    const step = p * STEPS, pd = basePd / rate;
+    if (i > 0) { const prev = segs[i - 1]; sec += (p - prev[0]) * STEPS * (basePd / prev[1]); }
+    return { step, pd, rate, sec };
+  });
+}
+function mapTime(tm, step) {
+  let s = tm[0]; for (let i = 1; i < tm.length; i++) if (step >= tm[i].step) s = tm[i]; else break;
+  return s.sec + (step - s.step) * s.pd;
+}
+function mapStep(tm, sec) {
+  let s = tm[0]; for (let i = 1; i < tm.length; i++) if (sec >= tm[i].sec) s = tm[i]; else break;
+  return s.step + (sec - s.sec) / s.pd;
+}
+function mapPd(tm, step) {
+  let s = tm[0]; for (let i = 1; i < tm.length; i++) if (step >= tm[i].step) s = tm[i]; else break;
+  return s.pd;
+}
 function chordAtStretchStep(stretches, P) {
   const last = stretches[stretches.length - 1];
   if (P >= last.stepEnd) return 0; // final Am9 resolution
@@ -513,7 +586,7 @@ function chordAtStretchStep(stretches, P) {
 }
 /** Maps 'band-*' stretch events to recorded 'piano' seats when arrangement === 'piano'. */
 function bandToPiano(list) {
-  const map = { 'band-clarinet': ['clarinet', 'clarinet', .9], 'band-bassclar': ['bassclar', 'bassclar', .75], 'band-organ': ['organ', 'organ', .75], 'band-chord': ['organ', 'organ', .6], 'band-marimba': ['marimba', 'marimba', .7], 'band-viola': ['viola', 'viola', .8], 'band-voice': ['voice', 'voice', .8] };
+  const map = { 'band-clarinet': ['clarinet', 'clarinet', .9], 'band-bassclar': ['bassclar', 'bassclar', .75], 'band-horn': ['bassclar', 'bassclar', .8], 'band-organ': ['organ', 'organ', .75], 'band-chord': ['organ', 'organ', .6], 'band-marimba': ['marimba', 'marimba', .7], 'band-viola': ['viola', 'viola', .8], 'band-voice': ['voice', 'voice', .8] };
   return list.flatMap((e) => {
     if (e.inst === 'band-chord' && e.take?.chord != null) return ORGAN_CHORDS[e.take.chord].slice(0, 3).map((m) => ({ ...e, inst: 'organ', seat: 'organ', midi: m, vel: e.vel * .42, gain: .47, level: true }));
     const to = map[e.inst]; return to ? [{ ...e, inst: to[0], seat: to[1], vel: e.vel * to[2], gain: .47, level: true }] : [e];
@@ -610,7 +683,7 @@ function writtenVamp(w, vp, o) {
 export const PLAYERS = [
   { who: 'Ruth, first organ', touch: .08, hand: 2.5, tune: 0, why: 'Slows into the top of the six because she looks up at the wing, and is back by the one. Wide reaches cost her hands a moment. Her foot gets there first.' },
   { who: 'the clarinet', touch: .12, hand: 3, tune: 3, why: 'Wants to get there. Each note of a run is a little earlier than the last, and the breath before the next entry puts it right.' },
-  { who: 'the bass clarinet', touch: .10, hand: 3, tune: -3, why: 'Low notes take longer to speak, so the lower it goes the later it is.' },
+  { who: 'the French horn', touch: .10, hand: 3, tune: -3, why: 'Low notes take longer to speak, so the lower it goes the later it is.' },
   { who: 'the viola', touch: .11, hand: 3.5, tune: 1, why: 'Late by the size of the shift, and a shade sharp when the shift is upward.' },
   { who: 'the singer', touch: .10, hand: 5, tune: -3, why: 'Waits for air. High notes need more of it, and so does the end of a long stretch.' },
   { who: 'the marimba', touch: .16, hand: 3, tune: 0, why: 'Right hand leads left. The arms tire over a stretch, and she shakes them out and starts it again.' },
@@ -696,7 +769,7 @@ function stillHoles(states) {
 const ALL = [0, 1, 2, 3, 4, 5, 6];
 const BASE = { voices: 7, order: ALL, add: [], only: null, extra: [], play: {}, focus: null, remade: [], memory: null, density: 1, levels: [1, 1, 1, 1, 1, 1, 1],
   octave: [0, 0, 0, 0, 0, 0, 0], sustain: 1, bright: 1, room: 1, level: 1, bed: 0, tram: 0, rain: 0, tape: .25, human: 1, people: .7, top: false, length: 0,
-  freeze: null, field: 180, moveTo: null, plan: null, each: null, intro: null, tunes: null, backwards: false, turn: 125, rest: 0, rotate: 0, enter: null, leave: null, settle: null, hold: false, gap: false, square: false, full: false, shift: null, flat: false, eleven: '5+6', short: false, rate: 1, fade: 2.5, ending: null, stretches: null };
+  freeze: null, field: 180, moveTo: null, plan: null, each: null, intro: null, tunes: null, backwards: false, turn: 125, rest: 0, rotate: 0, enter: null, leave: null, settle: null, hold: false, gap: false, square: false, full: false, shift: null, flat: false, eleven: '5+6', short: false, rate: 1, fade: 2.5, ending: null, stretches: null, tempoMap: null };
 const CUE_TABLE = {
   // nobody playing: a section left as stillness. The room is still on
   'left': { only: [], tape: 0, people: 1, fade: 1 },
@@ -714,12 +787,12 @@ const CUE_TABLE = {
   // piece so far: one continuous cue built from STRETCHES
   'top-herring': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['laying-out', 'rise', 'herring'], ending: 'herring' },
   // Mooring
-  'table-tap': { only: [2], play: { 2: 'knuckle' }, memory: 0, room: .3, tape: .2, tunes: [], top: true, fade: .6 },
+  'table-tap': { only: [2], play: { 2: 'knuckle' }, memory: 0, room: .4, level: .82, tape: .05, tunes: [2], intro: 0, top: true, human: .25, people: .2, fade: .6 },
   'exercise-book': { only: [3], play: { 3: 'chime' }, memory: 0, human: 2.2, bright: .8, room: .5, tape: .2, intro: 0, top: true, level: .8, fade: 1 },
-  'mooring-noor-certain': { add: [2], focus: 2, voices: 2, memory: 0 },
+  'mooring-noor-certain': { add: [2], focus: 2, voices: 2, memory: 0, top: true, intro: 0, length: 48, ending: 'mooring-noor' },
   'mooring-piet-certain': { add: [3], focus: 3, voices: 2, memory: 0 },
-  'mooring-certain': { add: [2, 3], tunes: [2, 3], voices: 3, memory: 0, level: .72 },
-  'mooring-together': { only: [2, 3], tunes: [2, 3], settle: { from: .55, to: 0, over: 120 }, tape: .15, top: true },
+  'mooring-certain': { add: [2, 3], tunes: [2, 3], voices: 3, memory: 0, level: .72, top: true, intro: 0 },
+  'mooring-together': { only: [2, 3], tunes: [2, 3], settle: { from: .55, to: 0, over: 120 }, tape: .15, top: true, intro: 0 },
   // Ebb
   'ebb-hum': { only: [4], turn: 9, play: { 4: 'hum' }, memory: .06, room: 1.7, level: .6, people: .5, intro: 0, top: true, fade: 4 },
   'ebb-certain': { add: [4], focus: 4, voices: 3, memory: 0 },
@@ -749,18 +822,20 @@ for (const id of ['herring', 'mooring-noor', 'mooring-piet', 'mooring', 'ebb', '
   const c = CUE_TABLE[`${id}-certain`]; CUE_TABLE[`${id}-remade`] = { ...c, remade: c.add, full: false, tape: .08 };
 }
 CUE_TABLE['herring-remade'] = { ...CUE_TABLE['herring-remade'], rate: .734 };
+CUE_TABLE['mooring-noor-remade'] = { ...CUE_TABLE['mooring-noor-remade'], level: .90, tempoMap: [[0, 1], [16, 2 / 3], [34, 1]] };
 // for learning: the same music, but it follows setMemory while it plays
 for (const [id, from] of [['laying-out', 'laying-out-certain'], ['herring', 'herring-certain'], ['mooring-noor', 'mooring-noor-certain'], ['mooring-piet', 'mooring-piet-certain'], ['mooring', 'mooring-certain'],
-  ['ebb', 'ebb-certain'], ['reeds', 'reeds-certain'], ['holding', 'holding-certain'], ['inward', 'inward-solo']]) CUE_TABLE[`learn-${id}`] = { ...CUE_TABLE[from], memory: null, full: false, top: true, intro: 0, ...(id === 'herring' ? { length: 0, ending: null } : {}) };
+  ['ebb', 'ebb-certain'], ['reeds', 'reeds-certain'], ['holding', 'holding-certain'], ['inward', 'inward-solo']]) CUE_TABLE[`learn-${id}`] = { ...CUE_TABLE[from], memory: null, full: false, top: true, intro: 0, ...(id === 'herring' || id === 'mooring-noor' ? { length: 0, ending: null } : {}) };
 const DEFAULT_CUES = Object.fromEntries(Object.entries(CUE_TABLE).map(([k, c]) => [k, { ...BASE, turn: c.only?.length < 3 ? 22 : c.voices < 4 ? 60 : 125, ...c }]));
 const MADE = { patten: .5, knuckle: .65 }; /* sound(): wood on wood stood out over the quiet cues */
 /** What the arrangements 'piano' and 'band' ask of a cue that the others do not. The room and the brightness are the ones it was chosen in. */
 const SEVEN_CUES = { 'laying-out-certain': { room: .8, bright: 1.05, tape: 0, intro: 0, bar: true }, 'laying-out-remade': { room: .8, bright: 1.05, tape: 0, intro: 0, bar: true }, 'learn-laying-out': { room: .8, bright: 1.05, tape: 0, intro: 0 }, 'tape-laying-out': { intro: 1, bright: 1.05, level: .95 }, 'short-count': { level: .64, bright: .22, room: .95, people: 0 },
+  'mooring-noor-certain': { room: .8, bright: 1.05, tape: 0 }, 'mooring-noor-remade': { room: .8, bright: 1.05, tape: 0 }, 'learn-mooring-noor': { room: .8, bright: 1.05, tape: 0 }, 'mooring-certain': { room: .8, bright: 1.05, tape: .05 },
   'pulse-lost': { level: .42 }, performance: { level: .9 }, rehearsal: { level: .8 }, flood: { level: .9, enter: [268, 216, 168, 120, 84, 40, 0] } };
 /** And 'band' on top of that. The sketch opens softly for two elevens before the tune (intro: 2), but the dances on the stage are over in 27 and 19 counts, so here the tune starts at once. */
 /** How much louder a section's own cues have to be with 'band' to sit beside Laying Out: herring-certain, learn-herring and so on. */
-const BAND_LOUD = { herring: .66, shoal: .66, holding: 1.9, ebb: 1.35, reeds: 1.3 }, sectionOf = (id) => id.replace(/^learn-|-(certain|remade)$/g, '');
-const BAND_CUES = { 'laying-out-certain': { human: .3 }, 'laying-out-remade': { human: .3 }, 'learn-laying-out': { human: .3 }, 'pulse-lost': { level: .6 }, 'short-count': { play: { [SOLO]: 'band-organ' }, level: .4, bright: .2, room: 1.05, people: 0 } };
+const BAND_LOUD = { herring: .66, shoal: .66, 'mooring-noor': .52, mooring: .90, holding: 1.9, ebb: 1.35, reeds: 1.3 }, sectionOf = (id) => id.replace(/^learn-|-(certain|remade)$/g, '');
+const BAND_CUES = { 'laying-out-certain': { human: .3 }, 'laying-out-remade': { human: .3 }, 'learn-laying-out': { human: .3 }, 'mooring-noor-certain': { human: .3 }, 'mooring-noor-remade': { human: .3 }, 'learn-mooring-noor': { human: .3 }, 'mooring-certain': { human: .3 }, 'pulse-lost': { level: .6 }, 'short-count': { play: { [SOLO]: 'band-organ' }, level: .4, bright: .2, room: 1.05, people: 0 } };
 const FALLBACK_CUE = 'room-sparse';
 const ALIASES = { 'inward-wait': 'inward-wing', 'the-holding-certain': 'holding-certain', 'the-holding-remade': 'holding-remade' };
 
@@ -790,8 +865,8 @@ const PAN =  [-.06,   .56,  -.18, .3,   .03,  -.6,    .3,     0,   0,   .08, 0, 
 const SEND = [.8,     .95,  .6,   1,    1.35, .75,    .6,     .3,  .5,  .7,  .25,  .4];
 const CHORUS = [0,    0,    0,    0,    0,    0,      0,      0,   0,   0,   0,    0];
 const INST = ['organ', 'clarinet', 'bassclar', 'viola', 'voice', 'marimba', 'combo', 'piano', 'solo', 'foot', 'kick', 'rail'];
-const TRIM = { organ: .125, clarinet: .135, bassclar: .165, viola: .108, voice: .14, marimba: .23, combo: .22, piano: .22, solo: .2, foot: .16,
-  pedal: .15, inbreath: .05, gasp: .035, bow: .03, thump: .05, chair: .03, page: .02, knuckle: .3, fingertip: .13, chime: .12, hum: .13, kick: .3, rail: .2, patten: .2, switch: .06, phone: .34, 'tram-door': .28, 'tram-leave': .25, 'call-five': .2, 'call-six': .2, descent: .12 };
+const TRIM = { organ: .125, clarinet: .135, bassclar: .165, horn: .17, viola: .108, voice: .14, marimba: .23, combo: .22, piano: .22, solo: .2, foot: .16,
+  pedal: .15, inbreath: .05, gasp: .035, bow: .03, thump: .05, chair: .03, page: .02, knuckle: .3, fingertip: .13, chime: .12, hum: .13, kick: .3, rail: .2, patten: .2, switch: .06, phone: .34, 'tram-door': .28, 'tram-leave': .25, 'ship-horn': .35, 'call-five': .2, 'call-six': .2, descent: .12 };
 
 /** Recordings that will do for an instrument that has none of its own. */
 const STAND_IN = { bassclar: 'clarinet', solo: 'organ', descent: 'pedal' }, STRUCK = ['piano', 'marimba'];
@@ -850,7 +925,7 @@ class Rig {
     this.lfos = [5.05, 4.62, 5.43, .19].map((f) => { const o = ctx.createOscillator(); o.frequency.value = f; o.start(); return o; });
     this.strips = Array.from({ length: PARTS }, (_, v) => this.makeStrip(v));
     this.seats = {};
-    this.phoneBuf = null; this.phoneOut = null; this.tramBufs = {}; this.tramOut = null;
+    this.phoneBuf = null; this.phoneOut = null; this.tramBufs = {}; this.tramOut = null; this.quayBufs = {}; this.quayOut = {};
   }
 
   /** The cassette. In series and always present; at 0 it is transparent, so nothing combs or switches. */
@@ -946,7 +1021,7 @@ class Rig {
   playBand(inst, dest, n) {
     const all = this.takes[inst]; if (!all?.length) return null; this.bandRoom();
     const w = n.take || {}, off = (x) => Math.abs(x.midi - n.midi) * 100 + (x.chord !== w.chord ? 1e4 : 0) + (!!x.fade !== !!w.fade ? 20 : 0) + Math.abs(x.dur - n.full) * (x.dur < n.full ? 12 : 8) + (x.prev !== undefined && w.prev !== undefined && x.prev !== w.prev ? 2 : 0) + (x.br && w.br ? Math.abs(x.br - w.br) : 0);
-    const take = all.reduce((a, b) => (off(b) < off(a) ? b : a)), { ctx } = this, s = ctx.createBufferSource(), out = ctx.createGain(), rate = 2 ** ((n.midi - take.midi) / 12), length = (take.buffer.duration - take.from) / rate, ring = inst === 'band-marimba' && n.dur > .3, whole = ring || n.dur >= take.dur - .03, peak = n.vel * n.gain * take.gain;
+    const take = all.reduce((a, b) => (off(b) < off(a) ? b : a)), { ctx } = this, s = ctx.createBufferSource(), out = ctx.createGain(), rate = 2 ** ((n.midi - take.midi) / 12), length = (take.buffer.duration - take.from) / rate, ring = inst === 'band-marimba' && n.dur > .3, whole = ring || !!w.fade || n.dur >= take.dur - .03, peak = n.vel * n.gain * take.gain;
     s.buffer = take.buffer; s.playbackRate.value = rate; if (s.detune) { s.detune.setValueAtTime(n.det, n.t); s.detune.linearRampToValueAtTime(n.detEnd, n.t + n.dur); }
     out.gain.value = 0; out.gain.setValueAtTime(n.m > .02 ? 0 : peak, n.t); if (n.m > .02) out.gain.setTargetAtTime(peak, n.t, .03 * n.m); if (!whole) out.gain.setTargetAtTime(0, Math.max(n.t + .02, n.t + n.dur - .035), .045);
     s.connect(out).connect(dest); const end = n.t + (whole ? length : Math.min(length, n.dur + .36)); s.start(n.t, take.from); s.stop(end);
@@ -1120,6 +1195,154 @@ class Rig {
     s.onended = () => { out.disconnect(); note.done = true; }; return note;
   }
 
+  /** Offline biquad helpers for the synthesised Chapter 3 quay sounds (ship's horn and Berit's hum). */
+  bqRun(x, b0, b1, b2, a1, a2) {
+    const y = new Float64Array(x.length); let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+    for (let i = 0; i < x.length; i++) { const x0 = x[i], v = b0 * x0 + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; y[i] = v; x2 = x1; x1 = x0; y2 = y1; y1 = v; }
+    return y;
+  }
+  bqLP(x, fc, sr) { const w = 2 * Math.PI * clamp(fc, 20, .45 * sr) / sr, c = Math.cos(w), a = Math.sin(w) / Math.SQRT2, d = 1 + a; return this.bqRun(x, (1 - c) / 2 / d, (1 - c) / d, (1 - c) / 2 / d, -2 * c / d, (1 - a) / d); }
+  bqHP(x, fc, sr) { const w = 2 * Math.PI * clamp(fc, 20, .45 * sr) / sr, c = Math.cos(w), a = Math.sin(w) / Math.SQRT2, d = 1 + a; return this.bqRun(x, (1 + c) / 2 / d, -(1 + c) / d, (1 + c) / 2 / d, -2 * c / d, (1 - a) / d); }
+  bqBP(x, lo, hi, sr) { return this.bqLP(this.bqHP(x, lo, sr), hi, sr); }
+  bqFormant(x, freq, bw, sr) { const r = Math.exp(-Math.PI * bw / sr), w = 2 * Math.PI * freq / sr; return this.bqRun(x, 1 - r, 0, -(1 - r), -2 * r * Math.cos(w), r * r); }
+  bqNotch(x, freq, q, sr) { const w = 2 * Math.PI * freq / sr, a = Math.sin(w) / (2 * q), d = 1 + a; return this.bqRun(x, 1 / d, -2 * Math.cos(w) / d, 1 / d, -2 * Math.cos(w) / d, (1 - a) / d); }
+  gauss(n, seed) { const r = rng(seed), a = new Float64Array(n); for (let i = 0; i < n; i++) a[i] = (r() + r() + r()) * .8; return a; }
+
+  /** Container ship's deep pneumatic air horn (95.5 Hz + 96.3 Hz + 120.2 Hz chime, off concert pitch), wet quay slaps. */
+  makeShipHorn() {
+    const sr = this.ctx.sampleRate, n = Math.ceil(5.0 * sr), t0 = .08, t1 = 2.42;
+    const gate = new Float64Array(n), pitch = new Float64Array(n);
+    const flt = this.bqLP(this.gauss(n, 701), 8, sr);
+    for (let i = 0; i < n; i++) {
+      const t = i / sr;
+      if (t >= t0) {
+        const on = clamp((t - t0) / .18), off = clamp((t - t1) / .34);
+        gate[i] = t < t1 ? .5 * (1 - Math.cos(Math.PI * on)) : .5 * (1 + Math.cos(Math.PI * off));
+      }
+      const scoop = -.025 * Math.exp(-Math.max(0, t - t0) / .14);
+      const sag = t > t1 ? -.032 * clamp((t - t1) / .32) : 0;
+      pitch[i] = 1 + scoop + sag + .0022 * Math.sin(2 * Math.PI * 3.1 * t) + .0014 * flt[i];
+    }
+    const partials = [[1, 1], [2.001, .86], [3.004, .72], [4.009, .56], [5.016, .36], [6.025, .22], [7.036, .13], [8.05, .07], [9.07, .04]];
+    const pipe = (baseF, scale, seed) => {
+      const r = rng(seed), ph = new Float64Array(n), ph0 = partials.map(() => (r() + 1) * Math.PI);
+      let acc = 0; for (let i = 0; i < n; i++) { acc += 2 * Math.PI * baseF * pitch[i] / sr; ph[i] = acc; }
+      const y = new Float64Array(n);
+      for (let i = 0; i < n; i++) {
+        const dt = i / sr - t0; let s = 0;
+        if (dt > 0) {
+          for (let k = 0; k < partials.length; k++) {
+            const [m, amp] = partials[k], bloom = Math.min(1, dt / (.12 + .025 * m));
+            s += amp * bloom * Math.sin(m * ph[i] + ph0[k]);
+          }
+          y[i] = scale * Math.tanh(1.35 * s) / 1.35;
+        }
+      }
+      return y;
+    };
+    const p1 = pipe(95.5, 1, 702), p2 = pipe(96.3, .32, 703), p3 = pipe(120.2, .38, 704);
+    const raw = new Float64Array(n), rushN = this.bqBP(this.gauss(n, 705), 280, 1650, sr), mix0 = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      const t = i / sr, r = (p1[i] + p2[i] + p3[i]) * gate[i];
+      raw[i] = r;
+      const vEnv = t >= t0 ? Math.exp(-Math.max(0, t - t0) / .16) : 0;
+      mix0[i] = r + rushN[i] * (.18 * vEnv + .055 * gate[i]);
+    }
+    const base = this.bqLP(this.bqHP(mix0, 55, sr), 1250, sr);
+    const f1 = this.bqFormant(raw, 285, 85, sr), f2 = this.bqFormant(raw, 540, 130, sr);
+    const bell = new Float64Array(n);
+    for (let i = 0; i < n; i++) bell[i] = base[i] + .3 * f1[i] + .2 * f2[i];
+    const bellWet = this.bqLP(bell, 1200, sr);
+    const slaps = [[[.085, .34], [.165, -.26], [.295, .21], [.47, -.15], [.71, .1]], [[.102, .31], [.19, -.24], [.33, .19], [.52, -.14], [.78, .09]]];
+    const buf = this.ctx.createBuffer(2, n, sr), fi = Math.floor(.02 * sr), fo = Math.floor(.45 * sr);
+    let pk = .001;
+    const chs = [new Float64Array(n), new Float64Array(n)];
+    for (let ch = 0; ch < 2; ch++) {
+      const dryG = ch === 0 ? .72 : .56, out = chs[ch];
+      for (let i = 0; i < n; i++) out[i] = bell[i] * dryG;
+      for (const [dt, g] of slaps[ch]) {
+        const off = Math.round(dt * sr);
+        for (let i = off; i < n; i++) out[i] += bellWet[i - off] * g * .65;
+      }
+      for (let i = 0; i < fi; i++) out[i] *= i / fi;
+      for (let i = 0; i < fo; i++) out[n - fo + i] *= (fo - i) / fo;
+      for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(out[i]));
+    }
+    const sc = .85 / pk;
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch), out = chs[ch]; for (let i = 0; i < n; i++) d[i] = out[i] * sc; }
+    return buf;
+  }
+
+  /** Berit humming under her breath on the way home: closed-mouth A3 (220 Hz), solo count 1 | 1 2 | 1 2 3 at 0.4 s/pulse. */
+  makeBeritHum() {
+    const sr = this.ctx.sampleRate, n = Math.ceil(4.0 * sr), mono = new Float64Array(n), pulse = .4, f0 = 220;
+    const addAt = (x, startS, gain) => { const s0 = Math.round(startS * sr), s1 = Math.min(n, s0 + x.length); for (let i = s0; i < s1; i++) mono[i] += x[i - s0] * gain; };
+    const humGroup = (baseF, count, finalG, seed) => {
+      const r = rng(seed), dur = count * pulse + (finalG ? .34 : .14), m = Math.floor(dur * sr), body = count * pulse - (finalG ? .01 : .05);
+      const drift = this.bqLP(this.gauss(m, seed + 1), 3.5, sr), br = this.bqBP(this.gauss(m, seed + 2), 500, 1600, sr);
+      const ph0 = (r() + 1) * Math.PI, src = new Float64Array(m);
+      let ph = 0;
+      for (let i = 0; i < m; i++) {
+        const t = i / sr, scoop = -.014 * Math.exp(-t / .065), sag = -.01 * clamp((t - (body - .12)) / .2);
+        const vibOn = clamp((t - .42) / .4), vib = .0032 * vibOn * Math.sin(2 * Math.PI * 4.8 * t + ph0);
+        ph += 2 * Math.PI * baseF * (1 + scoop + sag + .0022 * drift[i] + vib) / sr;
+        src[i] = Math.sin(ph) + .32 * Math.sin(2 * ph) + .095 * Math.sin(3 * ph) + .032 * Math.sin(4 * ph) + .012 * Math.sin(5 * ph) + .0055 * br[i];
+      }
+      const n1 = this.bqFormant(src, 255, 95, sr), n2 = this.bqFormant(src, 1150, 190, sr), lo = this.bqLP(src, 380, sr);
+      const mur = new Float64Array(m); for (let i = 0; i < m; i++) mur[i] = .68 * n1[i] + .06 * n2[i] + .38 * lo[i];
+      const filt = this.bqLP(this.bqNotch(mur, 820, 2, sr), 1050, sr);
+      const att = Math.floor(.085 * sr), gateEnd = Math.floor(body * sr), rel = Math.min(m - gateEnd, Math.floor((finalG ? .26 : .12) * sr));
+      const y = new Float64Array(m);
+      for (let i = 0; i < m; i++) {
+        const t = i / sr;
+        let e = 1;
+        if (i < att) e = .5 * (1 - Math.cos(Math.PI * i / Math.max(1, att)));
+        else if (i >= gateEnd) e = i < gateEnd + rel ? .5 * (1 + Math.cos(Math.PI * (i - gateEnd) / Math.max(1, rel))) : 0;
+        let pm = 1;
+        if (count > 1) for (let k = 0; k < count; k++) {
+          const ct = k * pulse;
+          if (k > 0) pm *= 1 - .54 * Math.exp(-(((t - (ct - .03)) / .055) ** 2));
+          pm *= 1 + .14 * Math.exp(-(((t - (ct + .08)) / .12) ** 2));
+        }
+        const arc = 1 - (finalG ? .24 : .14) * clamp(t / Math.max(.1, body));
+        y[i] = filt[i] * e * pm * arc;
+      }
+      return y;
+    };
+    const inbreath = (dur, seed) => {
+      const m = Math.floor(dur * sr), x = this.bqBP(this.gauss(m, seed), 550, 1500, sr);
+      for (let i = 0; i < m; i++) x[i] *= .005 * (Math.sin(Math.PI * (i / sr) / dur) ** 1.6);
+      return x;
+    };
+    addAt(humGroup(f0 * .998, 1, false, 810), .12, .88);
+    addAt(inbreath(.18, 820), .66, .7);
+    addAt(humGroup(f0, 2, false, 830), .92, .95);
+    addAt(inbreath(.18, 840), 1.86, .75);
+    addAt(humGroup(f0 * 1.001, 3, true, 850), 2.12, 1);
+    const fi = Math.floor(.02 * sr), fo = Math.floor(.32 * sr);
+    for (let i = 0; i < fi; i++) mono[i] *= i / fi;
+    for (let i = 0; i < fo; i++) mono[n - fo + i] *= (fo - i) / fo;
+    let pk = .001; for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(mono[i]));
+    const buf = this.ctx.createBuffer(1, n, sr), d = buf.getChannelData(0), sc = .85 / pk;
+    for (let i = 0; i < n; i++) d[i] = mono[i] * sc;
+    return buf;
+  }
+  playQuay(kind, n) {
+    const { ctx } = this, horn = kind === 'ship-horn';
+    const buf = this.quayBufs[kind] ||= (horn ? this.makeShipHorn() : this.makeBeritHum());
+    const dest = this.quayOut[kind] ||= (() => {
+      const input = this.g(1), dry = this.g(horn ? .78 : .94), wet = this.g(horn ? .42 : .14), bus = this.g(1);
+      input.connect(dry).connect(bus); bus.connect(this.level); input.connect(wet).connect(this.wetIn);
+      return { input, bus };
+    })();
+    glide(dest.bus.gain, 1, Math.max(ctx.currentTime, n.t - .005), .004);
+    const s = ctx.createBufferSource(), out = ctx.createGain(), peak = (horn ? TRIM['ship-horn'] : .098) * n.vel * n.gain;
+    s.buffer = buf; out.gain.value = 0; out.gain.setValueAtTime(0, n.t); out.gain.linearRampToValueAtTime(peak, n.t + .004);
+    s.connect(out).connect(dest.input); const end = n.t + buf.duration; s.start(n.t); s.stop(end);
+    const note = { start: n.t, end, done: false, stop: (at, tau = .012) => { if (note.done) return; note.done = true; const k = Math.max(ctx.currentTime, at || 0); glide(out.gain, 0, k, tau); try { s.stop(k + tau * 7.5); } catch {} } };
+    s.onended = () => { out.disconnect(); note.done = true; }; return note;
+  }
+
   /** One note. Returns { stopAt, stop(t) }. */
   play(inst, dest, n) {
     if (inst.startsWith('band-')) { const x = this.playBand(inst, dest, n); if (x) return x; inst = { chord: 'organ', organ2: 'combo' }[inst.slice(5)] || inst.slice(5); n = { ...n, gain: n.gain * .5 }; } // not loaded: the synthesised stand-in
@@ -1188,6 +1411,11 @@ class Rig {
         end = env(.036, .5, .74, .15);
         osc(W.dark, f, -1.5, .62); osc(W.reed, f, 2, .3 * lerp(.6, 1, bright));
         air(700, 1.1, .12 * crisp, .008, .04, .012);
+        break;
+      case 'horn':
+        end = env(.06, .45, .82, .18);
+        osc(W.bass, f, -1.2, .72); osc(W.reed, f, 1.6, .28 * lerp(.65, 1, bright));
+        air(580, 1.2, .07 * crisp, .008, .035, .01);
         break;
       case 'viola':
         end = env(.075, .5, .85, .16);
@@ -1302,7 +1530,7 @@ class Engine {
     this.subs = new Set(); this.leanMs = 0; this.leanTo = 0; this.taps = []; this.lastMidi = []; this.ruth = 0;
     this.ctx = ctx; this.s = state; this.onNote = onNote;
     this.rig = new Rig(ctx);
-    this.layers = []; this.current = null; this.position = state.position || 0; this.phones = new Set();
+    this.layers = []; this.current = null; this.position = state.position || 0; this.phones = new Set(); this.quays = new Set();
     this.m = state.memory; this.lastTick = ctx.currentTime;
     this.recent = VOICES.map(() => []);
     this.toneKey = ''; this.reindex(); this.pd = 60 / PULSE_PER_MINUTE / STEPS; this.horizon = HORIZON;
@@ -1367,7 +1595,8 @@ class Engine {
       if (from == null) pulse = next;
     }
     const { g, strips } = this.rig, cueRate = rate != null ? clamp(rate, .25, 4) : cue.rate || 1;
-    const layer = { id, cue, t0: at, p0: pulse, next: pulse, pd: cueRate === 1 ? this.pd : this.pd / cueRate, rate: cueRate, notes: new Set(), joined: Array(PARTS).fill(false),
+    const basePd = cueRate === 1 ? this.pd : this.pd / cueRate;
+    const layer = { id, cue, t0: at, p0: pulse, next: pulse, pd: basePd, rate: cueRate, tempoMap: cue.tempoMap ? buildTempoMap(cue.tempoMap, basePd) : null, notes: new Set(), joined: Array(PARTS).fill(false),
       eleven: eleven || this.s.eleven || cue.eleven, end: Infinity, fresh: true, gains: [], tape: tape ?? cue.tape, holdAt: Infinity };
     if (memory !== undefined) layer.memory = memory === 'follow' ? null : clamp(memory);
     layer.on = this.pick(cue, layer.eleven, pulse); this.compose(layer);
@@ -1380,7 +1609,10 @@ class Engine {
       layer.stopAt = cue.length ? cue.length * STEPS : Infinity;
     }
     layer.gains = Array.from({ length: PARTS }, (_, v) => {
-      const gate = g(0), fade = g(0); gate.connect(fade).connect(this.s.g && (this.s.band ? TO_BAND[v] : CHAIR[v]) ? this.rig.seat(this.s.band ? `band-${TO_BAND[v][0]}` : CHAIR[v]).input : strips[v].input);
+      const gate = g(0), fade = g(0);
+      const knuckle = cue.play[v] === 'knuckle';
+      const bandSeat = this.s.band && TO_BAND[v] && !knuckle ? (v === 2 && (cue.each || cue.freeze != null) ? 'band-bassclar' : `band-${TO_BAND[v][0]}`) : null;
+      gate.connect(fade).connect(bandSeat ? this.rig.seat(bandSeat).input : this.s.g && !knuckle && CHAIR[v] ? this.rig.seat(CHAIR[v]).input : strips[v].input);
       // the first voice in should speak at once when nothing else is sounding
       glide(fade.gain, 1, at - .05, old && !bar ? cue.fade / 4 : .02);
       return { gate, fade };
@@ -1405,7 +1637,7 @@ class Engine {
   }
   compose(l) {
     const c = l.cue, tunes = c.tunes ?? (c.plan === 'round' ? ALL : [c.focus ?? (c.only ? (c.only.includes('tape') ? 0 : c.only.find((x) => x < 7)) : l.on.findIndex((x) => x))]), first = tunes[0] ?? c.focus ?? c.only?.find((x) => x < 7) ?? 0;
-    l.score = { g: this.s.g, band: this.s.band, tap: !!c.play[0], tape: !!c.only?.includes('tape'), plan: c.plan ?? (first > 0 && first < 7 ? first : 'laying'), each: c.each, intro: c.intro ?? undefined, backwards: c.backwards, tunes, piano: this.s.arrangement !== 'old-organ', F: l.cue.field * STEPS, freeze: l.cue.freeze, eleven: l.eleven, short: l.cue.short, square: l.cue.square, full: !!l.cue.full, hold: l.cue.hold, gap: l.cue.gap, moveTo: l.cue.moveTo, turn: l.cue.turn, ending: l.cue.ending, seed: this.s.visit,
+    l.score = { g: this.s.g, band: this.s.band, tap: !!c.play[0], knuckle: c.play[2] === 'knuckle', tape: !!c.only?.includes('tape'), plan: c.plan ?? (first > 0 && first < 7 ? first : 'laying'), each: c.each, intro: c.intro ?? undefined, backwards: c.backwards, tunes, piano: this.s.arrangement !== 'old-organ', F: l.cue.field * STEPS, freeze: l.cue.freeze, eleven: l.eleven, short: l.cue.short, square: l.cue.square, full: !!l.cue.full, hold: l.cue.hold, gap: l.cue.gap, moveTo: l.cue.moveTo, turn: l.cue.turn, ending: l.cue.ending, seed: this.s.visit,
       state: ALL.map((v) => (l.cue.remade.includes(v) || (!l.cue.only && !l.cue.add.includes(v) && this.s.voices[v] === 'remade') ? 'remade' : true)) };
   }
   setEleven(mode) {
@@ -1460,16 +1692,22 @@ class Engine {
     this.current = null;
   }
   timeAt(l, p) {
-    if (!l.stretches) return l.t0 + (p - l.p0) * l.pd;
-    let shift = 0;
-    for (const w of l.waits) if (p >= w.step) shift += w.dur;
-    if (l.activeWait && p >= l.activeWait.step) return Infinity;
-    return l.t0 + pieceSecAt(l.stretches, p) - pieceSecAt(l.stretches, l.p0) + shift;
+    if (l.stretches) {
+      let shift = 0;
+      for (const w of l.waits) if (p >= w.step) shift += w.dur;
+      if (l.activeWait && p >= l.activeWait.step) return Infinity;
+      return l.t0 + pieceSecAt(l.stretches, p) - pieceSecAt(l.stretches, l.p0) + shift;
+    }
+    if (l.tempoMap) return l.t0 + mapTime(l.tempoMap, p) - mapTime(l.tempoMap, l.p0);
+    return l.t0 + (p - l.p0) * l.pd;
   }
   pulseAt(l, t) {
-    if (!l.stretches) return Math.min(l.holdAt, Math.max(l.p0, l.p0 + (t - l.t0) / l.pd));
-    const info = this.stretchClockInfo(l, t);
-    return Math.min(l.holdAt, Math.max(l.p0, info.step));
+    if (l.stretches) {
+      const info = this.stretchClockInfo(l, t);
+      return Math.min(l.holdAt, Math.max(l.p0, info.step));
+    }
+    if (l.tempoMap) return Math.min(l.holdAt, Math.max(l.p0, mapStep(l.tempoMap, Math.max(0, t - l.t0) + mapTime(l.tempoMap, l.p0))));
+    return Math.min(l.holdAt, Math.max(l.p0, l.p0 + (t - l.t0) / l.pd));
   }
   heardTime(t) { return this.s.offline ? t * 1000 : this.toPerf(t); }
   stretchClockInfo(l, t) {
@@ -1641,7 +1879,7 @@ class Engine {
       for (; P < lim && this.timeAt(l, P) < until; P += STEPS) {
         const grid = this.timeAt(l, P), time = grid + this.leanFor(l) / 1000; if (grid < now - .25) continue;
         const heardAt = this.s.offline ? time * 1000 : this.toPerf(time), d = this.describe(l, P);
-        const pd = l.stretches ? stretchForStep(l.stretches, P).pd : l.pd;
+        const pd = l.stretches ? stretchForStep(l.stretches, P).pd : l.tempoMap ? mapPd(l.tempoMap, P) : l.pd;
         for (const c of d.counts) if (c.phrase) c.phrase.endHeardAt = heardAt + c.phrase.stepsToEnd * pd * 1000;
         let extra = null;
         if (l.stretches) {
@@ -1677,7 +1915,7 @@ class Engine {
     return { pulse, offset: off, habit: m, spread: sd, steadiness: this.taps.length < 3 ? null : 1 - clamp((sd - 15) / 125), lean: this.leanFor(l) };
   }
   pause() {
-    let t = this.ctx.currentTime; const l = this.current; this.stopPhone(t, .005, true);
+    let t = this.ctx.currentTime; const l = this.current; this.stopPhone(t, .005, true); this.stopQuay(t, .005, true);
     for (const x of this.layers) { x.holdAt = Math.min(x.holdAt, Math.ceil(Math.max(x.next, this.pulseAt(x, t)) / 10) * 10); }
     if (l) t = this.timeAt(l, l.holdAt); glide(this.rig.gate.gain, 0, t + .7, .12); return t + 1.5; /* the round finishes, then the room */
   }
@@ -1691,6 +1929,15 @@ class Engine {
     for (const p of this.phones) p.stop(at, tau);
     this.phones.clear();
     if (muteRoom && this.rig.phoneOut) glide(this.rig.phoneOut.bus.gain, 0, Math.max(this.ctx.currentTime, at || 0), tau);
+  }
+  playQuay(kind, n) {
+    const q = this.rig.playQuay(kind, n); q.kind = kind; this.quays.add(q);
+    for (const x of this.quays) if (x.done) this.quays.delete(x);
+    return q;
+  }
+  stopQuay(at = this.ctx.currentTime, tau = .008, muteBus = false, kind = null) {
+    for (const q of this.quays) if (!kind || q.kind === kind) { q.stop(at, tau); this.quays.delete(q); }
+    if (muteBus) for (const [k, d] of Object.entries(this.rig.quayOut)) if (!kind || k === kind) glide(d.bus.gain, 0, Math.max(this.ctx.currentTime, at || 0), tau);
   }
   unpause() {
     const now = this.ctx.currentTime;
@@ -1730,8 +1977,8 @@ class Engine {
             const endAt = this.timeAt(l, l.next);
             if (this.current === l) this.onEnd?.(l.id, endAt);
             if (l.cue.ending) {
-              l.endSilenceAt = endAt + 3.8;
-              if (l.bed) glide(l.bed.bus.gain, 0, l.endSilenceAt, .55);
+              l.endSilenceAt = endAt + (l.cue.ending === 'mooring-noor' ? 2.6 : 3.8);
+              if (l.bed) glide(l.bed.bus.gain, 0, l.endSilenceAt, l.cue.ending === 'mooring-noor' ? .35 : .55);
             }
           }
           if (!l.cue.ending) this.people(l, l.next, this.timeAt(l, l.next), now);
@@ -1759,7 +2006,7 @@ class Engine {
       if (P >= l.stretchEnd) return true;
       const st = stretchForStep(l.stretches, P), lp = Math.floor((P - st.stepStart) / STEPS);
       return (st.plan === 'herring' && lp % 13 === 12) || (st.plan === 'rise' && lp === 14);
-    })() || (!l.stretches && l.cue.ending === 'herring' && Math.floor(P / STEPS) % 13 === 12);
+    })() || (!l.stretches && l.cue.ending === 'herring' && Math.floor(P / STEPS) % 13 === 12) || (!l.stretches && l.score.plan === 2 && (Math.floor(P / STEPS) % 48) === 14);
     if (!quietBreath) this.people(l, P, t, now);
     if (l.cue.rotate && P > l.p0 && P % (l.cue.rotate * STEPS) === 0) this.voicesChanged(); // one player puts the instrument down, another picks one up
     for (const [a, b] of holes) if (sp >= a && sp < b) return;
@@ -1789,7 +2036,7 @@ class Engine {
   }
 
   note(l, v, e, P, k, t, now, meta = null) {
-    const { cue } = l, pd = e.pd || (l.stretches ? stretchForStep(l.stretches, P).pd : l.pd), m = this.memoryFor(l), long = e.d >= 8, handed = cue.play[v], inst = handed || e.inst || INST[v];
+    const { cue } = l, pd = e.pd || (l.stretches ? stretchForStep(l.stretches, P).pd : l.tempoMap ? mapPd(l.tempoMap, P) : l.pd), m = this.memoryFor(l), long = e.d >= 8, handed = cue.play[v], inst = handed || e.inst || INST[v];
     if (e.optional && !this.rig.takes[inst]?.length) return;
     if (handed && (e.inst === 'inbreath' || (e.inst === 'pedal' && handed !== 'fingertip'))) return;
     if (e.late || e.after) t += ((e.late || 0) + (e.after || 0)) * pd;
@@ -1806,14 +2053,15 @@ class Engine {
     const [ms, bent] = habit(v, P, F, e.midi, leap, this.ruth, e.inst); if (own && e.inst !== 'pedal') this.lastMidi[v] = e.midi;
     const late = ms + together(P, F) + who.hand * (1 + .8 * (P % F) / F) * this.bell(P, v, 20 + k); if (v === 0 && !e.inst) this.ruth = late;
     const body = (H * late + this.leanFor(l)) / 1000;
-    let at = t + shift + body, dur = e.sec ?? e.d * pd * (long ? 1 : cue.sustain * (e.d === 1 ? .94 : .97)) * (1 + .05 * H * this.bell(P, v, 30));
-    if (e.ring && inst === 'marimba') dur = .45; else if (inst.startsWith('band-') && e.sec == null) dur = e.d * pd; else if (['marimba', 'foot', 'knuckle', 'fingertip', 'kick', 'rail'].includes(inst)) dur = .2;
-    if (!long && cue.sustain > 1 && e.sec == null) dur = Math.min(dur, e.d * pd + 2.2);
+    const baseDur = l.tempoMap ? Math.max(pd * .5, this.timeAt(l, P + e.d) - t) : e.d * pd;
+    let at = t + shift + body, dur = e.sec ?? baseDur * (long ? 1 : cue.sustain * (e.d === 1 ? .94 : .97)) * (1 + .05 * H * this.bell(P, v, 30));
+    if (e.ring && inst === 'marimba') dur = .45; else if (inst.startsWith('band-') && e.sec == null) dur = baseDur; else if (['marimba', 'foot', 'knuckle', 'fingertip', 'kick', 'rail'].includes(inst)) dur = .2;
+    if (!long && cue.sustain > 1 && e.sec == null) dur = Math.min(dur, baseDur + 2.2);
     // no written note may ring across a change of harmony, or into a stillness
     let wall = Math.min(e.free ? Infinity : placeAt(P + (cue.shift?.[v] || 0), l.score).b - (cue.shift?.[v] || 0), e.ending ? Infinity : l.stopAt);
     const base = P - (P % STILL_SPAN);
     for (const [a] of this.holesFor(l)) for (const w of [base + a, base + a + STILL_SPAN]) if (w > P && w < wall) wall = w;
-    if (wall < Infinity) dur = Math.min(dur, Math.max(pd * .5, (wall - P) * pd - .02 - Math.max(0, body)));
+    if (wall < Infinity) { const wallSec = l.tempoMap ? this.timeAt(l, wall) - t : (wall - P) * pd; dur = Math.min(dur, Math.max(pd * .5, wallSec - .02 - Math.max(0, body))); }
     if (at < now + .004) { // woke late: a long tone may still enter, a short one is simply missed
       if (!long || at + dur - now < .8) { if (now - at > .03) return; }
       dur -= Math.max(0, now + .004 - at); at = now + .004;
@@ -1825,7 +2073,7 @@ class Engine {
     // weight: a figure fades a little as it turns to wallpaper and is played afresh when something changes; arms tire
     const half = (P % (F / 2)) / (F / 2), arms = v === 5 ? 1 - .14 * (P % 80) / 80 : 1;
     const vel = (cue.flat ? .72 : e.vel) * arms * Math.max(.35, 1 + H * (.05 - .1 * half + who.touch * .6 * this.bell(P, v, 32 + k))) * (1 - .3 * m * this.h(P, v, 7));
-    const note = this.rig.play(inst, (!handed && l.seats[v]?.[e.seat] || l.gains[v]).gate, { take: e.take, full: e.sec ?? e.d * pd, t: at, dur, midi, vel, gain: e.gain ?? 1, level: e.level, m, bright: cue.bright, det, detEnd, seed: this.h(P, v, 8) });
+    const note = this.rig.play(inst, (!handed && l.seats[v]?.[e.seat] || l.gains[v]).gate, { take: e.take, full: e.sec ?? baseDur, t: at, dur, midi, vel, gain: e.gain ?? 1, level: e.level, m, bright: cue.bright, det, detEnd, seed: this.h(P, v, 8) });
     if (meta) { if (meta.pieceStep != null) note.pieceStep = meta.pieceStep; if (meta.vamp) note.vamp = true; }
     l.notes.add(note);
     if (e.start && !handed && cue.people && P !== l.p0 && (v === 1 || v === 2 || v === 3)) { // the breath, or the bow, before the note
@@ -1836,7 +2084,7 @@ class Engine {
     if (meta) { if (meta.stretch) rec.stretch = meta.stretch; if (meta.vamp) rec.vamp = true; note.rec = rec; }
     if (v < 7) this.recent[v].push(rec); this.onNote?.(rec);
   }
-  dispose() { this.stopPhone(0); this.layers.forEach((l) => l.notes.forEach((n) => n.stop(0))); this.rig.dispose(); }
+  dispose() { this.stopPhone(0); this.stopQuay(0); this.layers.forEach((l) => l.notes.forEach((n) => n.stop(0))); this.rig.dispose(); }
 }
 
 // ───────────────────────────── public API ─────────────────────────────
@@ -1898,7 +2146,7 @@ function makeScore(options, offlineCtx) {
     const token = ++visToken;
     if (hidden()) {
       if (!pauses) { eng.horizon = HORIZON_HIDDEN; eng.tick(); return; }
-      eng.stopPhone(ctx.currentTime, .005, true);
+      eng.stopPhone(ctx.currentTime, .005, true); eng.stopQuay(ctx.currentTime, .005, true);
       glide(eng.rig.gate.gain, 0, ctx.currentTime, .06);
       await new Promise((r) => setTimeout(r, 420));
       if (token === visToken && !disposed) await ctx.suspend();
@@ -1995,11 +2243,11 @@ function makeScore(options, offlineCtx) {
      *  With now: stop where it is, in the middle of a note if need be, and resume() goes on from the same place. For a game that counts by it. */
     async pause({ now = false } = {}) {
       if (!eng || s.paused) return; s.paused = true; const token = ++pauseToken; let until;
-      if (now) { eng.stopPhone(ctx.currentTime, .005, true); glide(eng.rig.gate.gain, 0, ctx.currentTime, .012); until = ctx.currentTime + .055; } else until = eng.pause();
-      await new Promise((r) => setTimeout(r, Math.max(0, until - ctx.currentTime) * 1000)); if (token === pauseToken && !disposed) await ctx.suspend();
+      if (now) { eng.stopPhone(ctx.currentTime, .005, true); eng.stopQuay(ctx.currentTime, .005, true); glide(eng.rig.gate.gain, 0, ctx.currentTime, .012); until = ctx.currentTime + .055; } else until = eng.pause();
+      await new Promise((r) => setTimeout(r, Math.max(0, until - ctx.currentTime) * 1000)); if (token === pauseToken && !disposed && !s.offline) await ctx.suspend();
     },
     async resume() {
-      if (!eng || !s.paused) return; s.paused = false; pauseToken++; await ctx.resume(); if (disposed) return; eng.unpause(); eng.tick();
+      if (!eng || !s.paused) return; s.paused = false; pauseToken++; if (!s.offline) await ctx.resume(); if (disposed) return; eng.unpause(); eng.tick();
     },
     /**
      * Hear about each pulse a little before it sounds. fn receives { pulse, sinceCue, placeInFive, fives, counts, accents, solo,
@@ -2058,10 +2306,10 @@ function makeScore(options, offlineCtx) {
           waiting: info.waiting, waitPending: info.waitPending, waitHeardAt: info.waitHeardAt, resumeHeardAt: info.resumeHeardAt,
           waitedSeconds: info.waitedSeconds, vampPhase: info.vampPhase };
       }
-      const lean = eng.leanFor(l) / 1000, t = eng.toAudio(performance.now()) - lean, P = eng.pulseAt(l, t), whole = Math.floor(P / STEPS) * STEPS, next = eng.timeAt(l, t < l.t0 ? l.p0 : whole + STEPS) + lean;
-      const one = eng.timeAt(l, (Math.floor(P / 10) + 1) * 10) + lean;
-      return { ...eng.describe(l, whole), started: t >= l.t0, finished: !!l.finished, phase: (P - whole) / STEPS, period: l.pd * STEPS, rate: l.rate, lean: lean * 1000,
-        audioTime: ctx.currentTime, nextPulseAt: next, nextPulseHeardAt: eng.toPerf(next), nextFiveAt: one, nextFiveHeardAt: eng.toPerf(one), waiting: false };
+      const lean = eng.leanFor(l) / 1000, t = (offlineCtx ? ctx.currentTime : eng.toAudio(performance.now())) - lean, P = eng.pulseAt(l, t), whole = Math.floor(P / STEPS) * STEPS, next = eng.timeAt(l, t < l.t0 ? l.p0 : whole + STEPS) + lean;
+      const one = eng.timeAt(l, (Math.floor(P / 10) + 1) * 10) + lean, curPd = l.tempoMap ? mapPd(l.tempoMap, whole) : l.pd, curRate = l.tempoMap ? eng.pd / curPd : l.rate;
+      return { ...eng.describe(l, whole), started: t >= l.t0, finished: !!l.finished, phase: (P - whole) / STEPS, period: curPd * STEPS, rate: curRate, lean: lean * 1000,
+        audioTime: ctx.currentTime, nextPulseAt: next, nextPulseHeardAt: eng.heardTime(next), nextFiveAt: one, nextFiveHeardAt: eng.heardTime(one), waiting: false };
     },
     /**
      * The player has made a count. Pass event.timeStamp. Returns { pulse, offset, habit, spread, steadiness, lean }, or null.
@@ -2069,12 +2317,13 @@ function makeScore(options, offlineCtx) {
      */
     lead(timeStamp = performance.now()) { return eng && !s.paused ? eng.lead(timeStamp) : null; },
     leadEnd() { if (eng) { eng.taps = []; eng.leanTo = 0; } },
-    /** One sound for the play runtime: 'foot' (surface lino | stone | boards | wet), 'patten', 'knuckle', 'chair', 'breath', 'switch', 'phone' ({ stop: true } to silence), 'tram-door', 'tram-leave'. */
+    /** One sound for the play runtime: 'foot' (surface lino | stone | boards | wet), 'patten', 'knuckle', 'chair', 'breath', 'switch', 'phone' ({ stop: true } to silence), 'tram-door', 'tram-leave', 'ship-horn', 'hum'. */
     sound(kind, { surface = 'boards', level = 1, delay = 0, heardAt, stop = false } = {}) { /* heardAt: on performance.now(), when it should leave the loudspeakers. Ask at least latency() before it */
       const inst = kind === 'breath' ? 'gasp' : kind; if (!eng || !(inst in TRIM)) return false;
       const t = Math.max(ctx.currentTime + .005, heardAt == null ? 0 : eng.toAudio(heardAt)) + delay;
       if (inst === 'phone') { if (stop || level <= 0) { eng.stopPhone(t); return true; } if (s.paused) return false; eng.playPhone({ t, vel: level, gain: 1 }); return true; }
       if (inst === 'tram-door' || inst === 'tram-leave') { if (s.paused) return false; eng.rig.playTram(inst, { t, vel: level, gain: 1 }); return true; }
+      if (inst === 'ship-horn' || inst === 'hum') { if (stop || level <= 0) { eng.stopQuay(t, .012, false, inst); return true; } if (s.paused) return false; eng.playQuay(inst, { t, vel: level, gain: 1 }); return true; }
       eng.rig.play(inst, eng.rig.strips[FEET].input, { t, dur: .28, midi: inst === 'gasp' ? 82 : 45, vel: level * (MADE[kind] ?? 1) * (kind === 'foot' && surface === 'wet' ? .5 : 1), gain: 1, m: 0, bright: 1, det: 0, detEnd: 0, surface, seed: Math.random() }); return true;
     },
     /** { slot: url | [urls] | { midi: url } }, see README. Safe before unlock. Resolves to { loaded, failed }. */
@@ -2093,7 +2342,7 @@ function makeScore(options, offlineCtx) {
       const si = l?.stretches ? eng.stretchClockInfo(l, t) : null;
       const P = l ? Math.max(l.p0, eng.pulseAt(l, t)) : (eng?.position || 0), whole = Math.floor(P / STEPS) * STEPS, at = placeAt(whole, l?.score || {});
       const d = l ? eng.describe(l, whole) : { pulse: whole / STEPS, sinceCue: 0, placeInFive: 1, fives: 0, solo: null, accents: [], inStillness: false, field: at.c, counts: VOICES.map(() => ({ count: null, of: null })) };
-      const rate = si ? si.rate : (l?.rate ?? 1), chordIdx = si ? si.field : at.c;
+      const rate = si ? si.rate : (l?.tempoMap ? eng.pd / mapPd(l.tempoMap, whole) : (l?.rate ?? 1)), chordIdx = si ? si.field : at.c;
       return {
         ...d, context: ctx?.state || 'none', paused: s.paused, cue: wanted?.id ?? null, ended, memory: l ? eng.memoryFor(l) : s.memory, tape: l ? eng.tapeFor(l, eng.memoryFor(l)) : 0,
         bpm: rate !== 1 ? +(PULSE_PER_MINUTE * rate).toFixed(1) : PULSE_PER_MINUTE, phase: si ? si.phase : (P - whole) / STEPS, fieldPosition: at.b === Infinity ? 0 : (P - at.a) / (at.b - at.a), chord: (l?.score.g ? FIELDS_SEVEN : FIELDS)[chordIdx].name, singing: l && at.sing && l.score.tunes.length ? VOICES[at.own ?? 0].id : null, eleven: l?.eleven ?? '5+6', lean: l ? eng.leanFor(l) : 0,

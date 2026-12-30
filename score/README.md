@@ -12,19 +12,19 @@ This table is the reference for voice numbers, instruments and counts.
 |---|---|---|---|---|---|
 | 0 | `laying-out` | Laying Out, Ambrose | marimba, first organ, bass clarinet, and the tune on a clarinet (in `'piano'`, on the piano) | 11 counts of two pulses | 5, 6 (or 7, 4). A half-count figure that starts again from its low note at each group. |
 | 1 | `herring` | Herring, Casimir | clarinet | 13 pulses | 3, 3, 3, 3, 1. The thirteenth is empty. |
-| 2 | `mooring-noor` | Mooring, Noor | bass clarinet | 12 pulses | 3, 3, 3, 3 |
+| 2 | `mooring-noor` | Mooring, Noor | French horn (in `'piano'`, bass clarinet stand-in) | 12 pulses | 3, 3, 3, 3. Four bars of twelve pulses, forty-eight in all; pulse 14 is empty. |
 | 3 | `mooring-piet` | Mooring, Piet | viola | 12 pulses | 4, 4, 4. Meets Noor's line every twelfth. |
 | 4 | `ebb` | Ebb, Sunniva | woman's voice, no words | 9 pulses | 5, 4. A tone goes out over five, air comes back over four. |
 | 5 | `reeds` | Reeds, Hedda | marimba | none | A pulse and no count: a shake between two neighbouring bars. |
 | 6 | `the-holding` | The Holding, Emeric | second organ | 5 pulses | 5. It turns in place and never grows, one note to a pulse. |
 
-There is no flute and no separate bass. Low notes come from the bass clarinet, and in the Holding from the second organ's pedal. Pell's half a clarinet part is Casimir's line, and Piet's exercise books hold the viola.
+There are seven players, matching the seven sections: the reed player doubles clarinet and bass clarinet, freeing chair 2 for the French horn. There is no flute and no separate bass. Low notes in Laying Out and Herring come from the bass clarinet, and in the Holding from the second organ's pedal; Noor's half of Mooring is carried by the French horn with the first organ standing under it as sparse posts. Pell's half a clarinet part is Casimir's line, and Piet's exercise books hold the viola.
 
 ## The clock
 
 The score's base clock is 150 pulses to the minute (a pulse is 0.4 s). Chapter one and the whole-company cues keep this clock unchanged (`rate: 1`).
 
-A cue may set `rate` (or pass `rate` to `cue()`) to scale its pulse rate (`pd = 0.4 / rate`) while keeping recorded single notes at their own pitch and releasing held notes cleanly at the shorter duration so they do not pile up or bleed into rests. Chapter two's Herring cues (`shoal`, `herring-certain`, `learn-herring`, `count-lost`) run at `rate: 1.101`, giving a pulse of 0.3633 s and three pulses to a count of 1.090 s (matching Herring's captured 32.7-frame count at 30 fps). `herring-remade` runs at `rate: 0.734` (two thirds of that speed, 0.5450 s a pulse, 1.635 s a count, 21.25 s for thirteen counts).
+A cue may set `rate` (or pass `rate` to `cue()`) to scale its pulse rate (`pd = 0.4 / rate`) while keeping recorded single notes at their own pitch and releasing held notes cleanly at the shorter duration so they do not pile up or bleed into rests. Chapter two's Herring cues (`shoal`, `herring-certain`, `learn-herring`, `count-lost`) run at `rate: 1.101`, giving a pulse of 0.3633 s and three pulses to a count of 1.090 s (matching Herring's captured 32.7-frame count at 30 fps). `herring-remade` runs at `rate: 0.734` (two thirds of that speed, 0.5450 s a pulse, 1.635 s a count, 21.25 s for thirteen counts). Chapter three's Noor cues run at `rate: 1` (0.4 s a pulse, 0.8 s a count, 19.2 s for 24 counts), except `learn-mooring-noor` when the game passes `rate: 0.75` for the four learning rounds (0.5333 s a pulse, 1.0667 s a count, 25.6 s a round), and `mooring-noor-remade`, which uses a piecewise `tempoMap` to slow to `rate: 2/3` across counts 9 to 17 (pulses 16 to 33, 0.6 s a pulse, 1.2 s a count) and return to `rate: 1` on count 18 (pulse 34), finishing its 24 counts in 22.8 s.
 
 A piece-so-far cue (`top-herring`, built from the `STRETCHES` table) runs across several speeds in one unbroken cue without a gap or fade: Laying Out (34 counts of 2 pulses at `rate: 1`, 0.8 s a count, plus 4/30 s breath at the end of count 34, 27.333 s), the getting up (`rise`, 5 counts of 3 pulses at `rate: 45/46`, 1.2267 s a count, to 33.467 s), and Herring (13 counts of 3 pulses at `rate: 1.101`, 1.0899 s a count, ending at 47.636 s with a final chord, the room's tail and silence). Later chapters add a stretch entry in `STRETCHES` and one line in `CUE_TABLE`.
 
@@ -121,7 +121,7 @@ Nobody is on the clock, and nobody is off it without a reason.
 |---|---|
 | Piano, first organ | Slows into the top of the six because she looks up at the wing, and is back by the one. Wide reaches cost her hands a moment. |
 | Clarinet | Each note of a run is a little earlier than the last. The breath before the next entry puts it right. |
-| Bass clarinet | The lower the note, the later it speaks. |
+| French horn | The lower the note, the later it speaks. |
 | Viola | Late by the size of the shift, slightly sharp when it goes up. |
 | Voice | Waits for air. High notes need more of it. |
 | Marimba | Right hand leads left. The arms tire over a stretch. |
@@ -162,7 +162,7 @@ In `5+6` the groups are 3, 2 and 3, 3 counts. In `7+4` they are 3, 2, 2 and 2, 2
 | Section | Instrument | Pulses to a round | Am9 \| Fmaj7 \| D6/9 \| G6/9 |
 |---|---|---|---|
 | Herring | clarinet | 13 | C5 3, D5 3, E5 3, G5 3, rest 1 \| E5 6, D5 3, C5 3, rest 1 \| D5 3, B4 3, A4 3, E5 3, rest 1 \| D5 6, B4 3, A4 3, rest 1 |
-| Mooring (Noor) | bass clarinet | 12 | E4 3, G4 3, A4 6 \| G4 6, E4 6 \| F♯4 3, D4 3, A3 3, B3 3 \| B3 3, G4 6, B4 3 |
+| Mooring (Noor) | French horn | 12 | A3 2, E4 1, G4 2, rest 1, B3 2, E4 1, G4 2, rest 1 \| A4 2, rest 1 (pulse 14 empty), C4 2, rest 1, F3 2, rest 1, A3 2, rest 1 \| F♯4 2, D4 1, A3 1, D3 2, F♯3 2, rest 1, A3 2, B3 1 \| D4 2, B3 1, G3 1, G2 2, B3 2, rest 1, D4 2, E4 1 (stage ending: D4 1, E4 2 fading over held G6/9) |
 | Mooring (Piet) | viola | 12 | C5 4, D5 4, E5 4 \| E5 4, C5 4, A4 4 \| D5 4, F♯5 4, E5 4 \| D5 4, E5 4, G5 4 |
 | Ebb | voice | 9 | A5 3, G5 2, rest 4 \| E5 5, rest 4 \| F♯5 3, E5 2, rest 4 \| D5 3, B4 2, rest 4 |
 | Reeds | marimba | 11 | C5 1, E5 1, G5 2, E5 1, C5 1, B4 2, C5 1, E5 2 \| E5 2, C5 1, A4 1, C5 2, E5 1, C5 1, A4 2, rest 1 \| D5 1, F♯5 1, E5 2, F♯5 1, E5 1, D5 2, B4 1, D5 2 \| E5 2, D5 1, B4 1, D5 2, E5 1, D5 1, B4 2, rest 1 |
@@ -183,7 +183,7 @@ createScore({ arrangement: 'piano' })   // the same notes, with the recorded pia
 
 In the game this is the line `const LED_BY = 'band'` near the top of `play/src/sound.js`. The shop tape is a piano in both. `'old-piano'` and `'old-organ'` play the tune and chords from before (`TUNE` and `FIELDS` in `score.js`); nothing uses them.
 
-In `'band'` the marimba has the figure, the first organ plays a chord where each group starts, the bass clarinet is under it and the clarinet has the tune. Each note was made by the sketch's own program at the length it is played. If the score needs a new note or length, run `tools/need.mjs` and then `samples/make-band.py`.
+In `'band'` the marimba has the figure, the first organ plays a chord where each group starts (and sparse posts under Mooring), the bass clarinet carries the low notes in Laying Out and Herring, the clarinet has the tune in chapters one and two, and the French horn carries Noor's line in Mooring. Each note was made by the sketch's own program at the length it is played. If the score needs a new note or length, run `tools/need.mjs` and then `samples/make-band.py`.
 
 The material was checked against existing music on 29 December (`design/tune-check/`): the tune is in none of the open indexes of melodies searched, the low figure parts from its two nearest relations on the fourth note, and nothing needs changing. Music since about 1920 is in no open index, so for that the check rests on what the checker knows. The four-chord loop itself is common property.
 
@@ -221,7 +221,7 @@ The tune is the same in all three, so only the ground under it tells which divis
 | `wait()`, `go({ by })` | For stretch cues (`top-herring`): finishes the current count and holds quietly on the chord without advancing the count; `go()` resumes in time on the next count (default) or pulse (`{ by: 'pulse' }`). Both return the `performance.now()` time when heard. |
 | `latency()` | Seconds between asking for a sound and hearing it. Ask for a sound that belongs on a beat at least this long before the beat, with `heardAt`. |
 | `pause()`, `resume()` | Finishes the round of five, lets the room go quiet, then stops. Resumes on the next one. `pause({ now: true })` stops where it is and resumes from the same place: the game uses this. |
-| `sound(kind, { surface, level, delay, heardAt, stop })` | `heardAt` (on `performance.now()`) is when it should be heard; without it, as soon as possible, which is one output delay late against the picture and the music. One sound: `foot` (`lino`, `stone`, `boards`, `wet`), `patten`, `knuckle`, `chair`, `breath`, `switch`, `phone` (synthesised twin-gong studio telephone bell, two strokes and a tail across a room; `{ stop: true }` damps it cleanly when answered, and `pause()` silences it cleanly), `tram-door` (pneumatic door shut), `tram-leave` (traction rail roll and fade). |
+| `sound(kind, { surface, level, delay, heardAt, stop })` | `heardAt` (on `performance.now()`) is when it should be heard; without it, as soon as possible, which is one output delay late against the picture and the music. One sound: `foot` (`lino`, `stone`, `boards`, `wet`), `patten`, `knuckle`, `chair`, `breath`, `switch`, `phone` (synthesised twin-gong studio telephone bell, two strokes and a tail across a room; `{ stop: true }` damps it cleanly when answered, and `pause()` silences it cleanly), `tram-door` (pneumatic door shut), `tram-leave` (traction rail roll and fade), `ship-horn` (container ship's deep pneumatic air horn: 95.5 and 96.3 Hz twin pipes plus a 120.2 Hz chime pipe, off concert pitch, with air-valve rush, pitch scoop and sag, and wet quay slaps), `hum` (Berit humming "one, one two, one two three" on low A3 with closed-mouth vocal formants and breath). Both `ship-horn` and `hum` go through the score's room, volume, mute, pause and hidden-tab gate, and accept `{ stop: true }`. |
 | `loadRecordings(map)` | See below. |
 | `silence(seconds)`, `setMuted(bool)`, `setVolume(0..1)`, `dispose()` | |
 | `getState()` | The clock's fields, `chord`, `singing` (the voice whose phrase of the tune this is, or `null`), plus each voice's state and sounding notes. |
@@ -256,9 +256,11 @@ A hidden tab fades out at once and stops the clock; it resumes at the same pulse
 | `top-herring` | The piece so far in one unbroken cue (47.64 s danced, plus final chord and room tail): Laying Out (`laying-out`, 34 counts at 0.8 s, settling on Fmaj7), the getting up (`rise`, 5 counts at 1.227 s over D6/9 to G6/9 with a breath pulse before Herring), and Herring (`herring`, 13 counts at 1.090 s ending on Am9 and silence). Supports `wait()`/`go()` in all three stretches and `{ memory: 'follow' }`. |
 | `count-lost` | Every recovered voice right, none agreeing on where one is |
 | `rain-square` | Cold outdoor rain on cobbles and distant harbour air (no musical voices) |
-| `table-tap`, `table-keys` | Noor's line on knuckles; Laying Out's rhythm on fingertips |
+| `table-tap`, `table-keys` | Noor's 24 horn onsets on dry knuckles alone (silent on pulse 14, no accompaniment); Laying Out's rhythm on fingertips |
 | `exercise-book` | Piet's viola line on chime bars, played by a child |
-| `mooring-noor-…`, `mooring-piet-…`, `mooring-…` | One half, or both, each `-certain` and `-remade` |
+| `mooring-noor-certain`, `-remade` | Twenty-four counts of Noor's half (48 pulses) from pulse 0 with no introduction: French horn over sparse first-organ posts (no marimba motor, both silent on pulse 14). `mooring-noor-certain` runs 19.2 s at `rate: 1` and finishes on D4 to E4 over a fading G6/9 chord, then the room and silence. `mooring-noor-remade` drops the organ permanently on count 8, thins and lengthens the horn line, slows to two thirds speed across counts 9 to 17 (pulses 16 to 33), returns to full speed on count 18 and ends with the dance at 22.8 s, then the room and silence. |
+| `learn-mooring-noor` | Loops Noor's 48-pulse horn line and sparse organ posts from pulse 0, following `setMemory` (anchors stay while passing notes thin out). Pass `{ from: 0, now: true, rate: 0.75 }` for the four learning rounds (25.6 s a round) and `{ from: 0, now: true, rate: 1 }` for the full-speed half and post (19.2 s a round). |
+| `mooring-piet-…`, `mooring-certain`, `mooring-remade` | Piet's half (viola), or Noor's French horn and Piet's viola together over the sparse organ posts |
 | `mooring-together` | The two halves settling into each other over 48 s |
 | `ebb-hum`; `ebb-certain`, `-remade` | A hum in a corridor; the voice and up to two others |
 | `reeds-certain`, `-remade` | Marimba and up to two others. Remade starts from one note and spreads. |
@@ -284,9 +286,9 @@ To add one: `score.defineCue('kitchen', { like: 'room-sparse', voices: 3, order:
 In `samples/`, as MP3 inside scripts so that they load from a page opened as a file:
 
 - `chapter1.js` (5.5 MB): recorded piano, first organ, pedal, clarinet, viola and marimba. It also loads `band.js` (1.5 MB), the sketch's own notes and room.
-- `company.js` (0.5 MB): recorded second organ. It also loads `band-company.js` (2.2 MB), the band's notes for the other six sections. Both `chapter1.js` and `company.js` are now loaded by `play/src/sound.js` so chapter two's Herring cues play on the same band as chapter one.
+- `company.js` (0.5 MB): recorded second organ. It also loads `band-company.js` (3.1 MB), the band's notes for the other six sections, including chapter three's French horn (`band-horn`) and three extra Mooring organ chord takes. Both `chapter1.js` and `company.js` are loaded by `play/src/sound.js`; chapter one's `band.js` does not load them.
 
-In `'piano'` the bass clarinet uses the clarinet's notes played lower. A recording may also be `{ data, cents }`, where `cents` says how far out of tune it is, and a list under one pitch goes from soft to loud.
+In `'piano'` the bass clarinet and Noor's voice 2 line use the recorded clarinet notes played lower (and sparse recorded organ chords under Mooring). A recording may also be `{ data, cents }`, where `cents` says how far out of tune it is, and a list under one pitch goes from soft to loud.
 
 ### Still to record
 
@@ -326,6 +328,7 @@ In `preview/`, as the game plays them. BAND is the default, PIANO the other arra
 - `chapter2-from-the-top-BAND`: `top-herring`, the piece so far in one cue. Laying Out, the getting up from 0:27.4, Herring from 0:33.5, the last chord at 0:47.7.
 - `chapter2-from-the-top-three-waits-BAND`: the same with three waits: from 0:11.3 for three counts, from 0:32.2 for two, from 0:44.9 for four.
 - `stage-herring-restored-BAND`, `stage-herring-remade-BAND`: `herring-certain` and `herring-remade` as recut to the thirteen counts, 14.2 s and 21.3 s to the last chord.
+- Chapter three jobs in `tools/jobs.json` (`six_mooring-noor-certain`, `six_mooring-noor-remade`, `six_learn-mooring-noor-slow`, `six_learn-mooring-noor-full`, `six_table-tap`, `six_mooring-certain`, `ch3_ship-horn`, `ch3_hum`, `ch3_piece-so-far`): render Noor's French horn stage, remade, learning, knuckle, duet, harbour-sound and piece-so-far previews with `tools/render.cjs` or `tools/render-ws.cjs`.
 
 Kept from earlier rounds and no longer what the game plays: `g-laying-out-piano` and `g-laying-out` (the trials the choice was made from), `c-`, `a-`, `b-` and `old-laying-out`, and the numbered files without BAND or PIANO. The trials come from `pieces.js`, which is not in the game.
 

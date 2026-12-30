@@ -560,7 +560,7 @@
     ]
   },
   "six_mooring-noor-certain": {
-    "duration": 62,
+    "duration": 26,
     "samples": [
       "chapter1.js",
       "company.js"
@@ -767,6 +767,267 @@
       [
         48.7,
         "s=>s.go()"
+      ]
+    ]
+  },
+  "six_mooring-noor-remade": {
+    "duration": 30,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('mooring-noor-remade',{})"
+      ]
+    ]
+  },
+  "six_learn-mooring-noor-slow": {
+    "duration": 54,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8,
+      "memory": 0.55
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('learn-mooring-noor',{from:0,now:true,rate:0.75})"
+      ],
+      [
+        5,
+        "s=>s.setMemory(0.48)"
+      ],
+      [
+        10,
+        "s=>s.setMemory(0.42)"
+      ],
+      [
+        15,
+        "s=>s.setMemory(0.36)"
+      ],
+      [
+        20,
+        "s=>s.setMemory(0.30)"
+      ],
+      [
+        25,
+        "s=>s.setMemory(0.24)"
+      ],
+      [
+        30,
+        "s=>s.setMemory(0.18)"
+      ],
+      [
+        35,
+        "s=>s.setMemory(0.12)"
+      ],
+      [
+        40,
+        "s=>s.setMemory(0.10)"
+      ],
+      [
+        51.4,
+        "s=>s.silence(2.2)"
+      ]
+    ]
+  },
+  "six_learn-mooring-noor-full": {
+    "duration": 60,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8,
+      "memory": 0
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('learn-mooring-noor',{from:0,now:true,rate:1})"
+      ],
+      [
+        57.55,
+        "s=>s.silence(1.8)"
+      ]
+    ]
+  },
+  "six_table-tap": {
+    "duration": 22,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('table-tap',{from:0,now:true})"
+      ],
+      [
+        18.88,
+        "s=>s.silence(0.25)"
+      ]
+    ]
+  },
+  "six_mooring-certain": {
+    "duration": 42,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('mooring-certain',{from:0,now:true})"
+      ],
+      [
+        38.35,
+        "s=>s.silence(2.0)"
+      ]
+    ]
+  },
+  "ch3_ship-horn": {
+    "duration": 7.5,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8
+    },
+    "events": [
+      [
+        0.1,
+        "s=>s.sound('ship-horn')"
+      ]
+    ]
+  },
+  "ch3_hum": {
+    "duration": 5.5,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8
+    },
+    "events": [
+      [
+        0.1,
+        "s=>s.sound('hum')"
+      ]
+    ]
+  },
+  "ch3_piece-so-far": {
+    "duration": 63,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('laying-out-certain',{from:0,now:true})"
+      ],
+      [
+        17.5,
+        "s=>s.cue('herring-certain',{from:0,now:true})"
+      ],
+      [
+        36.6,
+        "s=>s.cue('mooring-noor-certain',{from:0,now:true})"
+      ]
+    ]
+  },
+  "six_exercise-book": {
+    "duration": 24,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('exercise-book',{})"
+      ]
+    ]
+  },
+  "six_ebb-hum": {
+    "duration": 24,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('ebb-hum',{})"
+      ]
+    ]
+  },
+  "six_table-keys": {
+    "duration": 24,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('table-keys',{})"
+      ]
+    ]
+  },
+  "six_short-count": {
+    "duration": 24,
+    "samples": [
+      "chapter1.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('short-count',{})"
       ]
     ]
   }
