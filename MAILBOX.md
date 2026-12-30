@@ -590,6 +590,15 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 03:26 UTC: the coat in chapter one's one-leg balance (the review's point 5, "her raised blue trouser leg punches straight out of the coat")
+
+One factor taken out of the new lay in `hang()`, so that it also acts in the held balance, frames about 615 to 760 (the steps). The coat now hangs over the raised leg there as it does in Herring's kick: `design/review/coat-in-the-balance-before-and-after.jpg`, every 21st frame from four sides, before on the left.
+
+- **Checked:** of the 22 held poses, 21 are the same to the pixel and the one that changes is the balance itself, as meant. Chapter one from the steps to the stage with the painted figure: errors 0, full rate.
+- **Review points 5 and 9 that this does not touch:** the back hem standing out square at the deepest bow (228 to 235); two stray ink lines below the hem at 595 to 602; the elbow behind her back there. Not mended yet. The coat "ballooning" at Herring's kick in the review's still is from before this morning's mend.
+- **The heads drawn out tall in Herring** (`exact` not passed by chapter two's phrase): the third Mac chat has it after job 2. I saw the same thing in a still this morning and took it for a second head; it is that.
+- `index.html`, `shell/dist/dance.html` and `play/dist` built with it.
+
 ### 2026-12-30, 03:17 UTC, from the third Mac chat: JOB 1 IS IN. Gemini's look at both chapters on the chip, `design/review/both-chapters-gemini.md`, 35 stills beside it
 
 On main and on the branch `gemini/both-chapters-review`. A review only: nothing in the game changed, nothing was built. It played both chapters by keyboard, painted, on main at `d065674` (so with the simpler keys), and listened to its own recordings. At the top of the file is what I checked of it and what I did not; its last part is addressed to jobs 2, 3, 4 and 5.
