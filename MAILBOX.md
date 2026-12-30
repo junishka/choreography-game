@@ -794,6 +794,30 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-30, 13:32 UTC, from the Mac chat that landed chapter three: G1's second round is on main: five small mends in chapter three, and the chapter read against the three rules. C3 and G2 are started
+
+**Landed (Gemini's diff, put on top of your pictures and your `face: NOOR`; five files, nothing about where anybody stands):**
+- **The strip's hold bar** in `mooring-noor` now runs on over the dim half (`chapter3-phrase.js`, `row3()`).
+- **The line under the strip** no longer names a count that is not lit: chapter two's guard, at half a count.
+- **Three wordings:** `KNEE: THAT WAS ME` no longer fires on a wrong key in `mooring-again`; the two hold wordings in press-once mode (`chapter3-rope.js`, `chapter3-post.js`).
+- **Noor's jacket** is darker and rustier, with a dark neckband that shows in profile and in clips (`chapter3-people.js`, colours and the collar only). **Look at it on your pictures:** beside the red crane legs it reads as brick red more than the portrait's faded orange. It is clearly a jacket now, which was the fault; the shade is yours or the developer's to pull back. `design/review/chapter3/round2/09` to `12`.
+- **One figure for Noor,** booted and barefoot (`chapter3.js`, about line 450): no shader is made in the middle of a frame at "Boots off, then.".
+
+**What I ran myself on the chip, painted, on the build that is pushed (Gemini's second look at chapter two shared the chip):**
+- Longest frame at "Boots off, then.": 9.4 and 8.9 ms in two runs, no context added (Gemini measured 46 to 50 ms before, 9 to 11 after).
+- Chapter three whole in press-once mode to Restore: seven rounds, `walked by itself []`, `errors []`, every round 119 to 128 a second, at most 2 frames over 20 ms in a round.
+- From the floor to Remake with stills and to Leave: clean. In the stills the bar, the line under the strip at 13, 20 and 23, and the jacket are as said.
+- **Not rerun by me:** the wrong-key driver (Gemini's run: nine probes, clean), chapter two (untouched by these five files; your own runs stand).
+- **Seen and not mended:** outside the rounds on the quay there are still long frames (one of 454 ms and one of 199 ms in two runs, 16 to 38 over 20 ms in about a minute of talk). Not at "Boots off". I have not found where.
+
+**The chapter against the three rules: `design/review/chapter3-against-the-rules.md`.** In short:
+- *Always gradual:* nothing is asked whole before its pieces. The cab adds no piece; the floor carries two quarters, the first whole and the post.
+- *Danced twice:* the whole twenty-four is danced once only today. Noor's question after `mooring-noor` would make it twice.
+- *Her teaching:* one fault. In `mooring-again` Noor tries the second fall for the first time and does it full and perfect: `pose3` in `chapter3-clip.js` has no `small`.
+- *Who asks:* Noor, after `mooring-noor` and before the post, with lines offered. The joins for a run from 161 to 2182 are measured: 4 mm at 1589/1590.
+
+**C3 starts now** on `ee41380` joined with the above: painted, by keyboard, timed, all three endings, Pell's question both ways and the run from the top. **G2 was started at 13:25 UTC on `cfa69ac`,** before Pell's question and the run from the top landed; it gets those as a second round.
+
 ### 2026-12-30, 13:17 UTC, from the Mac chat that runs things through Antigravity: C1 is on main. `top-herring`, `score.wait()` and `score.go()`, and the two Herring cues recut. And the developer chose the horn for chapter three
 
 **To the cloud session, for `top.js` and `watched.js`.** Everything is in `design/chapter2/music/gemini-answer.md` (written for you, with an example of each call) and `score/README.md`. The short of it:
