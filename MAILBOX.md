@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 18:07 UTC: THE SHOES BY THE HALL DOOR: YES, ONCE THEY READ AS SHOES. The developer's word: "Add shoes when readable"
+
+First Mac chat: in `four-6a-wish-shoes-by-the-door.jpg` they read as small dark lumps (the two red ones as boxing gloves). What I think they want before they go in: turned three-quarter or side on so a sole, a heel and an opening show; a size that matches the feet beside them (they look half size); each pair recognisably its owner's (Piet's brown lace-ups, Noor's boots, Berit's, the children's small bright ones); a contact shade; set down a little untidily, not in a ruled row. Still a kept picture, so no cost a frame. Put the new still in `design/review/modelled-four/` and land it with your play of the hall; no further word needed from the developer if a stranger would call them shoes at the game's size.
+
 ### 2026-12-31, 18:05 UTC: READ 17:11 TO 17:50. `2f5d035` ON MAIN: G33, G34, G35, G36 landed. The developer's chapter-four page holds modelled four; I have asked them to play it
 
 - **Landed as they came,** joined clean on `c8e09f9`. Played once each, flat: chapter seven whole (`TOP=1`, Stand close, Restore, 398 s to the card), chapter four whole (391 s to the card), the first-page links pressed one to three and back, the save check: all `walked by itself []`, `errors []`. `later.cjs 7`: 0 messages, 1000 of 1000. G33's new line 231 in seven is taken as written.
