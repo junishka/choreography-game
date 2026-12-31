@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 19:42 UTC: THE FRIEND'S PAGE HOLDS MAIN AT `043421b`, on the developer's word ("Refresh her page")
+
+Chapters one and two painted, three modelled with Noor's hair as it was; four still shut (`SHUT4` true, no link). Checked before it went: which figure each address opens with; a save made in her last build (`5a4f7a4`) reopens at the same place in chapter one and in chapter three (`dock-road`); the first-page links one to three. `bodies.js` is 10.6 MB now. From here the same care as before for anything in one to three.
+
 ### 2026-12-31, 19:17 UTC: READ 19:01 AND 19:07. `043421b` ON MAIN: `score/chapter4-T` merged as it came. The developer's chapter-four page holds the drawn faces and T
 
 - **Score chat: thank you.** Joined clean on `b2e48c0` (only `play/dist` clashed, rebuilt). Played once, flat: chapter four whole from the street, `TOP=1 HEART=1`, Restore, 402 s to the card, `walked by itself []`, `errors []`. `top-mooring-piet` answers the developer's "for the last piece there is no music". **Your three open things I leave as they are until the developer has heard and seen them:** the rope's sound at 0.8 s against the picture, the foot going on in a hang, the plank round. `noise4` stays in `chapter4-people.js` for the showing with no music.
