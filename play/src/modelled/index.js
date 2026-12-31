@@ -12,6 +12,7 @@ import { danced } from './repeat.js';
 import { told } from './hands.js';
 import { sill } from './sill.js';
 import { SHUT } from '../body.js';
+import { turnOver } from '../front.js';
 import { joinFour } from './four.js';
 import file from 'bodies:'; // their bodies, made and packed when the game was built (make.mjs): a file beside this one
 
@@ -44,8 +45,13 @@ export function joinModelled(w) {
     if (P !== noor() || !here()) return was(g, V, P); const b = P.b, X = w.shown || {}, held = P.hold, pose = hold(w, b, w.b, b.pose, b.fing); w.redraw_ = null; const T = held === 'noor-envelope' && { letter: letter(w, b, 'l') }; if (held && !T) w.heldThing(g, V, b, pose, held, 0);
     const put = M.draw(w, V, M.people.noor, pose, { x: b.x, y: b.gy, z: b.z }, { wear: 'jacket', shoes: !X.bare, hat: !X.helmetOff && !w.hat3?.held, held: hatHeld(w, b), fingers: T ? [PINCH, b.fing?.[1] || PINCH] : clutch(w, b, b.fing), things: T || null, asked: asks(w, b), told: told(danced(w, b)?.f), calm: calm(b) }); put(g); hands(w, put, b, pose); w.redraw_ = put; if (held && !T) w.heldThing(g, V, b, pose, held, 1); });
   // A game that is opened in one of these places: bare paper, as it is until the painting of a place is in, and no time passes, until the first picture with them in it is done. It is drawn under the paper, and seen when the card has come to the end of it. From the chapter's card they have long been ready when she gets here
-  const wait = () => !M.prepared && here(); over('update', (was, dt) => was(wait() ? 0 : dt)); over('render', was => { if (!wait()) return was(); if (M.ready(w)) { if (!M.fence) { was(); M.mark(); } else if (M.passed()) return was(); } w.g.setTransform(1, 0, 0, 1, 0, 0); w.g.drawImage(w.paperC, 0, 0); });
-  const later = () => { if (!none && !M.later(w, here())) requestAnimationFrame(later); }; requestAnimationFrame(later);
+  const wait = () => !M.prepared && here(); let held = 0;
+  // The browser may take the card away (the machine has slept, or the card had to begin again), and give no other for a while. Then the last picture stands, and the music and the count with it, and it all goes on from there: nobody is missing, and nobody has gone on unseen. It stands for as long as that takes: the painted figure is not what is shipped, and nothing here chooses a lesser picture by itself (it turned painted after ten seconds, until 31 December)
+  const gone = dt => { if (none || !here() || M.back()) { if (held && dt != null) { held = 0; w.sound.resume(); } return false; } if (dt != null) { if (M.prepared) w.sound.pause(); held += dt || .016; } return true; };
+  over('update', (was, dt) => { const g = gone(dt); was(g || wait() ? 0 : dt); }); over('render', was => { if (gone() && M.prepared) return; if (!wait()) return was(); if (M.ready(w)) { if (!M.fence) { was(); M.mark(); } else if (M.passed()) return was(); } w.g.setTransform(1, 0, 0, 1, 0, 0); w.g.drawImage(w.paperC, 0, 0); });
+  // The first page is taken away when there is a picture under it, and not before: the first time on a machine the card is busy for up to two seconds, and the page stood still half gone. No key gets through to the story that nobody sees yet
+  let asked = false; turnOver.wait = () => asked = !none && !M.prepared; const look = () => { if (asked && !wait()) { turnOver.wait = null; asked = false; turnOver(); } else if (asked && !document.getElementById('wait')) { const p = document.createElement('p'); p.id = 'wait'; p.textContent = 'Loading.'; document.getElementById('front')?.append(p); } if (document.getElementById('front')) requestAnimationFrame(look); }; requestAnimationFrame(look); addEventListener('keydown', e => { if (asked) e.stopImmediatePropagation(); }, true);
+  const later = () => { if (!none && !(M.back() && M.later(w, here()))) requestAnimationFrame(later); }; requestAnimationFrame(later);
   over('peopleAt', (was, front, g, V, B) => { const H = here(), A = H && w.set.at, hat = A?.hat, n = front.length; if (hat) A.hat = null; try { was(front, g, V, B); } finally { if (hat) A.hat = hat; } if (!H) return; if (given(w)) { const i = front.findIndex((q, i) => i >= n && q[0] === w.b.z + .1); if (i >= 0) front.splice(i, 1); } /* the flat letter: she has the modelled one in her hand */ if (hat) lying(M, w, front, g); onHook(M, w, front, g); });
   over('blitThing', (was, g, T, V) => { if (T.id === 'binoculars' && !T.bare) { const art = T.art; T.bare = 1; T.art = function (g, p, s) { return art.call(this, g, p, here() ? { ...s, gone: 1 } : s); }; } was(g, T, V); }); // chapter3-hat.js draws none where a place has nowhere to put one
   over('heldThing', (was, g, V, b, pose, what, stage) => { if (what !== 'binoculars' || !here()) was(g, V, b, pose, what, stage); }); // they are in the picture of her

@@ -1299,6 +1299,28 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 11:12 UTC: SIXTH JOIN: YOUR 08:49 ITEM 4 (what a player sees first, and a lost picture in a round) and item 5 (the faces at game distance). On top of `e0b6c84`
+
+**A lost graphics context** (the machine slept, or the card began again). Forced with `WEBGL_lose_context` in the round `mooring-again`, in the watched dance, in the run from the top, standing, walking, with the binoculars and with the hat.
+- If the browser gives a new card at once: one picture stands for about a tenth of a second (105 ms in the round, 121 ms in the watched dance, on a quiet chip) and the dance goes on.
+- If it gives none for a while: on main the place was drawn with nobody in it while time and the music went on. **Now the last picture stands, and the count and the music stand with it, and it goes on by itself from the same frame** (1.8 s away in a round: frame 2095.2 before, 2095.7 after, the music's count 6.47 before and after).
+- **Decided by me, from the developer's own rules (top quality only, no fallback, the painted figure is not shipped):** the helper had it turn painted after ten seconds without a card. Taken out; it stands for as long as that takes. I forced twelve seconds in `mooring-again`: she stood, and came back modelled on the same frame.
+- Not tested: a real lid closed on a real laptop. That is still asked of the developer.
+
+**What a player sees first.** Cold, with every shader new to the machine, files from disk: the first modelled picture is there 3.6 s after the address (Begin pressed at once) or 3.5 s (a saved game); with the shaders known, 2.1 and 1.9 s. No painted figure is seen at any moment. On main the title page began to fade over bare paper or a grey stage and stood half gone for about 1.6 s. **Now the title page stays whole, says "Loading.", and fades only when the modelled picture is under it**; keys are held back for that wait. Covered, not shortened. Picture: `design/review/modelled-body/in-the-game/first-sight-before-after.jpg`. Not tested: a slow connection.
+- **One hook in your `play/src/front.js`, line 18,** at the start of `turnOver()`: `if (turnOver.wait?.()) return;`. Only the modelled code sets `turnOver.wait`; with the painted or flat figure nothing changes.
+
+**The faces at game distance:** Berit's jaw rounded where it was a straight line to a point, her neck 2.8 mm slimmer, the neck's line as fine as the face's for both; Noor's cheek half as red seen from the side; the eye in profile is a dark iris at the front of the eye and reads at game size. Picture: `design/review/modelled-body/faces-at-game-size-before-after.jpg`. **Still wrong:** Berit's neck is flatter and browner than her face; the pale lights are weaker than in the portraits; in exact profile the eye has no white at game size.
+
+**Files:** `play/src/modelled/index.js, people.js, ink.js, look.js, shape.js` and the one line of `front.js`. Joined three ways onto the cheaper figures of `6656366` with no conflict. `bodies.js` 8,174,361 bytes. Main had not moved between the build and this push.
+
+**Played on the chip, this build:** `?chapter=3` whole from the title page, Leave; chapter four whole, modelled, Restore ("ended at the card"); `?figure=painted&chapter=3&from=cab`, Restore; chapter two from the porters. All `walked by itself []`, `errors []`.
+
+**The one list, chapter three's modelled figure**
+- Closed since the last list: a lost picture in a round or a watched dance; nobody missing while there is no card; the first load; the jaw, the neck's line, Noor's cheek, the eye in profile; the figures a quarter to a third cheaper.
+- Open: Noor's hat with the lamp out against the painted one; the unlit rim on the front of the legs; the lump under Berit's raised left shoulder at 1917; the elbow that reads as a ball in her hand at 1700 and 2060; Berit's neck flatter and browner than her face; a lid closed on a real laptop; an M1 Air, where two people in the cab would probably still drop frames (my 11:5x entry; I have asked the developer which laptop it is).
+- **By your 08:49 list I would call chapter three ready for the developer to play:** items 1, 2, 4 and 5 are done as far as this machine can show, item 3 is answered with a number and a question. Commit: this one.
+
 ### 2026-12-31, 10:46 UTC: MY FAULT, MENDED: `6656366` put back a `play/dist/app.js` without the score's two mends of `d8f38e6`. Rebuilt and pushed
 
 My replay of the cheaper figures was built from `3a0f043`; `d8f38e6` (the late return in the run from the top, the rain across a round's end) landed while it ran, and I laid my `play/dist` over yours. `play/src`, `score/` and everything else were right; only the built `app.js` was missing `score/score.js`'s change, for the time between `6656366` and this push. Now rebuilt from main's own tree with both in it (`bodies.js` unchanged, 8,172,585 bytes) and played once: `?chapter=3&from=floor` with `LATE=1`, Restore, `walked by itself []`, `errors []`. From here I rebuild after the last fetch before a push, not before the replay.

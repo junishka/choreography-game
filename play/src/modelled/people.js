@@ -51,8 +51,10 @@ export class Modelled {
   }
   // The card with all there is for it: the programs, the sheets of cloth, and the parts that need no opening. Done again when the browser has taken the card away from the page and given it back, as after the machine has slept: nobody is missing for more than the one picture
   fit() {
-    const ink = this.ink = new Ink(), B = this.people.berit; this.lost = false; ink.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (this.ink === ink) this.lost = true; }); this.sheets = {}; for (const k in B.cloths) this.sheets[k] = ink.sheet(B.cloths[k].COLS, B.cloths[k].ROWS);
+    const ink = this.ink = new Ink(), B = this.people.berit; this.lost = false; this.fence = null; ink.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); if (this.ink === ink) this.lost = true; }); this.sheets = {}; for (const k in B.cloths) this.sheets[k] = ink.sheet(B.cloths[k].COLS, B.cloths[k].ROWS);
     for (const id in this.people) { const p = this.people[id]; p.parts = id === 'berit' ? hanging().map(q => ink.part(q)) : []; p.packed = this.bodies ? this.bodies.filter(q => q.who === id) : []; } }
+  // Have they a card? If it has been taken away and there is a new one, everything is on it when this comes back. If there is none yet, no: asked again four times a second, and until then nobody can be drawn (index.js holds the game)
+  back() { if (!this.lost && !this.ink.gl.isContextLost()) return true; const t = performance.now(); if (!this.bodies || t < this.next) return false; this.next = t + 250; try { this.fit(); return true; } catch { return !(this.lost = true); } }
   // text: the bodies as the build has packed them (pack.js)
   give(text) { this.bodies = packed(text); for (const id in this.people) this.people[id].packed = this.bodies.filter(q => q.who === id); }
   // Parts are opened when they are first needed, and not all before anybody is seen. Whoever is drawn is drawn whole: what is still packed of what they have on is opened there and then
