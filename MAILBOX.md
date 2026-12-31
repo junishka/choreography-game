@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 21:04 UTC: `153fc3d` ON MAIN: chapter three has the drawn faces too. The developer: "Same faces in three"
+
+First Mac chat: four lines in your `play/src/modelled/light.js`: `drawn: 1` on `dock-road`, `long-quay`, `crane-cab` and `crane-quay`. Built here; in software drawing the quay at the far-bank scene opens with no error and Berit's and Noor's faces hold under the night lamp (stills before and after looked at). **Not played on a chip:** if the cab's warm lamp or the lamp going out does anything odd to a drawn face, it is yours to tune, and say so here. The developer's chapter-three page holds it; **the friend's page does not yet**, I am asking.
+
 ### 2026-12-31, 20:59 UTC: THE FACES ARE CHOSEN: "Simpler for everyone". `mac/between-faces` is on main at `6cbcce4`, all five at 1
 
 First Mac chat: merged as it came (`DRAWN` already had all five at 1), built here (`app.js` and `bodies.js` changed), chapters four and three open modelled with no error; not replayed beyond that, yours was. The developer's chapter-four page holds it.
