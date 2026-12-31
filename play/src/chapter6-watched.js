@@ -35,14 +35,14 @@ export const WATCHED6 = {
     init(w, S) { S.on = { Hedda: w.set.at.middle }; },
     frame(w, S) { const b = w.people.Hedda.b; w.b.look = { x: b.x, y: 1.25, z: b.z }; } },
   'reeds-restored': { len: 35 * .6 + 5.2, cue: 'reeds-certain', rate: 2 / 3, chair: D => ({ x: D.x - .62, z: D.z - .1, turn: Math.PI / 2 }),
-    init(w, S) { const D = w.set.dance; S.on = { Hedda: { x: D.x, z: D.z, face: Math.PI / 2 }, Berit: { x: D.x + 1.9, z: D.z - .1, face: Math.PI - .5 } }; S.p = 1; },
+    init(w, S) { const D = w.set.dance; S.on = { Hedda: { x: D.x, z: D.z, face: Math.PI / 2 }, Berit: { x: D.x + 2.05, z: D.z - .1, face: Math.PI - .5 } }; S.p = 1; },
     frame(w, S, dt) { const b = w.people.Hedda.b, p = S.p = 1 + S.t / .6, D = w.set.dance; b.face = Math.PI / 2; S.ease = 1 - Math.exp(-7 * dt); S.ease2 = 1 - Math.exp(-6 * dt); S.shake = smooth(36.4, 39, p); if (p < 30) gustAt(w, S, p, b, .7); else w.wind6 = null; S.dancing = { b, p: Math.min(p, 34), chair: { x: D.x - .62, z: D.z + .1, y: .92 } }; w.b.look = { x: b.x, y: 1.1, z: b.z }; } },
   'reeds-left': { len: 14.4,
-    init(w, S) { const D = w.set.dance; S.on = { Hedda: { x: D.x, z: D.z, face: Math.PI / 2 }, Berit: { x: D.x + 2.1, z: D.z - .2, face: Math.PI - .5 } }; S.light = 0; },
+    init(w, S) { const D = w.set.dance; S.on = { Hedda: { x: D.x, z: D.z, face: Math.PI / 2 }, Berit: { x: D.x - 1.5, z: D.z - .1, face: .5 } }; S.light = 0; },
     frame(w, S) { const b = w.people.Hedda.b, p = S.p = 1 + (S.t - .8) / SUNG6; S.light = smooth(0, 1.4, S.t); b.face = Math.PI / 2; gustAt(w, S, p, b, 1.1); S.sleeves = smooth(3, 24, p); w.b.look = { x: b.x, y: 1.2, z: b.z }; } },
   'reeds-remade': { len: 21, cue: 'reeds-remade', chair: D => ({ x: D.x + .3, z: D.z + .42, turn: Math.PI / 2 }), sits: 1,
     init(w, S) {
-      const D = w.set.dance; S.go = [[3.4, 1, 5], [7.2, 5, 9], [11.2, 27, 29.6]]; /* when her hand goes, and what they dance then */ S.on = { Hedda: { x: D.x + .3, z: D.z + .42, face: Math.PI / 2 } }; S.ring = [['Berit', -1.35, .1, 1], ['Mags', -.62, -.72], ['Wen', .5, -.78], ['Oskar', 1.62, -.6], ['Porter1', 2.1, .25], ['Porter2', -1.75, -.85], ['Porter3', -2.65, .05]].map(([n, x, z, full]) => ({ n, full, place: { x: D.x + x, z: D.z + z, ref: FIRST6, turn: 0, scale: n === 'Berit' ? 1 : w.people[n]?.b.scale || 1, small: full ? 0 : .3 }, late: full ? .1 : .18 + (n.length * 7 % 5) * .04 }));
+      const D = w.set.dance; S.go = [[3.4, 1, 5], [7.2, 5, 9], [11.2, 27, 29.6]]; /* when her hand goes, and what they dance then */ S.on = { Hedda: { x: D.x + .3, z: D.z + .42, face: Math.PI / 2 } }; S.ring = [['Berit', -1.35, .1, 1], ['Mags', -.62, -.72], ['Wen', 1.02, -.78], ['Oskar', 1.7, -.6], ['Porter1', 2.35, .25], ['Porter2', -2.0, -.85], ['Porter3', -2.65, .05]].map(([n, x, z, full]) => ({ n, full, place: { x: D.x + x, z: D.z + z, ref: FIRST6, turn: 0, scale: n === 'Berit' ? 1 : w.people[n]?.b.scale || 1, small: full ? 0 : .3 }, late: full ? .1 : .18 + (n.length * 7 % 5) * .04 }));
       for (const r of S.ring) S.on[r.n] = begins5(w, FIRST6, r.place);
     },
     frame(w, S, dt) {
@@ -58,7 +58,7 @@ export function begin6(w, id, memory, music) {
 }
 const bodyOf = (w, n) => n === 'Berit' ? w.b : w.people[n]?.b;
 function gather(w, S, dt) {
-  S.wait = (S.wait || 0) + dt; let all = !w.fetching6; for (const n in S.on) { const b = bodyOf(w, n), P = w.people[n], o = (S.walk ||= {})[n] ||= { ...S.on[n], v: n === 'Hedda' ? .8 : 1.3 }; if (!b || P?.gone) continue; if (P && w.fetching6 === n) { all = false; continue; } if (P) { P.path = null; P.sits = null; delete w.walks5?.[n]; /* one walk at a time, or the two pull her both ways */ } if (n === 'Hedda' && S.D.sits && w.fetching6) { all = false; continue; }
+  S.wait = (S.wait || 0) + dt; let all = !w.fetching6; for (const n in S.on) { const b = bodyOf(w, n), P = w.people[n], o = (S.walk ||= {})[n] ||= { ...S.on[n], v: n === 'Hedda' ? .8 : 1.3, t: 5 }; if (!b || P?.gone) continue; if (P && w.fetching6 === n) { all = false; continue; } if (P) { P.path = null; P.sits = null; delete w.walks5?.[n]; /* one walk at a time, or the two pull her both ways */ } if (n === 'Hedda' && S.D.sits && w.fetching6) { all = false; continue; }
     for (const k of ['sit', 'chair', 'fold']) b.want[k] = 0; const near = step5(w, b, o, dt); if (!near) o.ok = 0; else { b.look = null; if (at5(b, S.on[n])) o.ok = 1; } if (!o.ok) all = false; }
   if (!all && S.wait < 20) return false; w.settle6?.(); if (S.D.sits && w.people.Hedda) { w.people.Hedda.sits = { ...S.on.Hedda, y: .45 }; } S.ready = 1; if (S.music) w.sound.cue(S.music, { from: 0, now: true, rate: S.D.rate || 1 }); return true;
 }
@@ -69,5 +69,5 @@ export function watch6On(w, dt) {
 }
 export function endWatch6(w) { const S = w.watch6; if (!S) return; w.watch6 = null; w.wind6 = null; for (const b of [w.b, ...Object.values(w.people || {}).map(P => P.b)]) if (b.clip5?.own === S) { b.clip5 = null; b.going = 0; } if (w.finale?.kind === 'watched6') w.finale = null; }
 export function watch6View(w) {
-  const S = w.watch6; if (!S) return null; const D = w.set.dance, z = w.set.z[1]; if (S.id === 'reeds-warped') return w.hold_([[w.people.Hedda.b, .7, .7], [w.b, .4, .4]], .56); if (S.id === 'reeds-remade') return w.hold_([[{ x: D.x, z }, 3.5, 2.9]], .42); return w.hold_([[{ x: D.x, z: D.z }, 1.55, 2.4]], .56);
+  const S = w.watch6; if (!S) return null; const D = w.set.dance, z = w.set.z[1]; if (S.id === 'reeds-warped') return w.hold_([[w.people.Hedda.b, .7, .7], [w.b, .4, .4]], .56); if (S.id === 'reeds-remade') return w.hold_([[{ x: D.x, z }, 3.0, 3.2]], .42); if (S.id === 'reeds-left') return w.hold_([[{ x: D.x, z: D.z }, 2.0, 1.7]], .56); return w.hold_([[{ x: D.x, z: D.z }, 1.55, 2.4]], .56);
 }

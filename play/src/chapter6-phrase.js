@@ -60,6 +60,8 @@ export class Phrase6 {
   any() { return [...ARROWS, 'space'].some(k => this.held(k)); }
   after(p = this.p) { const N = this.data.next; return N && p > this.p1 - 1.6 && this.held(N.key); } /* what comes after it has been taken up already */
   get now_() { return this.moves.find(m => this.p >= m.a - 1e-6 && this.p < m.b - 1e-6); }
+  since() { const n = this.next(); return n == null ? -9 : this.hang?.what === 'wind' ? this.gust.t : this.p - n; } /* pulses since the next wind got to her: below 0 it's still coming */
+  took6(n) { this.done_[n] = 1; this.took = this.w.t; if (this.gust?.n === n) this.gust.done = 1; this.bad = null; }
   next(p = this.p) { return this.winds.find(n => !this.done_[n] && n >= p - .01); }
   say(what) { const k = this.data.off?.[what]; if (k && !this.told[k]) { this.told[k] = 1; this.w.remark(this.id, k); } }
   lean(k, much = 1, len = 1) { const d = SWAY[k]; if (d) this.sway = { d, t: 0, len, k: much }; }
@@ -78,10 +80,11 @@ export class Phrase6 {
     // an arrow has gone down. What is it for?
     const t = n == null ? -9 : this.hang?.what === 'wind' ? this.gust.t : p - n;
     if (M && t >= -HALF - .02) { if (k === M.key) { this.fresh = n; this.bad = null; return; } if (k === m?.key && this.hang?.what !== 'wind') return; this.wrong(k, M.key); return; }
-    if (M && k === M.key && k !== m?.key && t > -2.6) { this.wrongs++; this.fresh = null; this.lean(k, .8); this.bad = { t: 1.7, text: 'Too soon. Let go, and wait for it.' }; this.six?.lean?.(k); this.say('early'); if (press) V[k] = false; return; }
+    if (M && k === M.key && k !== m?.key && t > -2.6) { this.wrongs++; this.fresh = null; this.lean(k, .8); this.bad = { t: 1.7, until: 1, text: 'Too soon. Let go, and wait for it.' }; this.six?.lean?.(k); this.say('early'); if (press) V[k] = false; return; }
     const soon = this.moves.find(q => q.key === k && !q.wind && p > q.a - .8 && p < q.b); if (soon || k === m?.key) return; this.wrong(k, m?.key);
   }
-  wrong(k, right) { if (this.state !== 'run') return; this.wrongs++; this.lean(k, .9); this.bad = { t: 1.7, text: right ? `Not that way. ${this.Hold} ${NAME[right]}.` : 'Nothing to press. Let go.' }; if (TUNE.pressMode) this.virtual[k] = false; }
+  wrong(k, right) { if (this.state !== 'run') return; this.wrongs++; this.lean(k, .9); this.bad = { t: 1.7, until: !right, text: right ? `Not that way. ${this.Hold} ${NAME[right]}.` : 'Nothing to press. Let go.' }; if (TUNE.pressMode) this.virtual[k] = false; }
+  stuck(n, key) { return !TUNE.pressMode && this.held(key) && this.fresh !== n ? `Let go of ${NAME[key]}, and hold it again.` : ''; } /* it went down too soon and is still down. It has to be pressed again, and that is said */
   get Hold() { return TUNE.pressMode ? 'Press' : 'Hold'; }
   begin() { this.state = 'lead'; this.p = this.lead; this.speed = 1; this.idle = 0; this.w.sound.unlock?.(); }
 
@@ -89,7 +92,7 @@ export class Phrase6 {
   asked(p) {
     if (this.auto) return null; if (this.heart) return this.held('space') ? null : { what: 'let' }; const sp = this.held('space');
     if (this.state === 'lead') return sp || p > this.p0 - .3 ? null : { what: 'lead' };
-    const n = this.next(); if (n != null && p >= n - 1e-6) { if (this.fresh === n && this.held(this.moves.find(m => m.a === n).key) && sp) { this.done_[n] = 1; this.took = this.w.t; this.gust.done = 1; this.bad = null; return null; } return { what: 'wind', n, key: this.moves.find(m => m.a === n).key }; }
+    const n = this.next(); if (n != null && p >= n - 1e-6) { if (this.fresh === n && this.held(this.moves.find(m => m.a === n).key) && sp) { this.took6(n); return null; } return { what: 'wind', n, key: this.moves.find(m => m.a === n).key }; }
     const m = this.now_; if (!m) return null; const r = p - m.a, first = m.a === this.p0 && !this.data.from;
     if (m.up) { const e = m.a + m.up; if (p < e && r >= HALF && !this.lifted[m.a]) return { what: 'lift', n: m.a }; if (p >= e + .45 && !sp) return { what: 'set', n: m.a }; if (m.up === 2 && p > m.b - .5) return null; }
     else if (!sp && r > .25 && !this.after(p) && !(m.b - p < HALF && this.moves.find(q => q.a === m.b)?.up)) return { what: 'foot', n: m.a };
@@ -116,7 +119,7 @@ export class Phrase6 {
   }
 
   go(dt) {
-    const w = this.w; if (this.said6) { this.said6 -= dt; if (this.said6 <= 0) this.finish(1); return; } const H = this.asked(this.p), step = dt / this.pace; let p = this.p;
+    const w = this.w; if (this.said6) { this.said6 -= dt; if (this.said6 <= 0) this.finish(1); return; } if (this.bad?.until && this.since() >= -HALF) this.bad = null; /* what was said about a key that came too soon goes when the wind can be answered: it told her to wait while she had to press */ const H = this.asked(this.p), step = dt / this.pace; let p = this.p;
     if (H) {
       if (!this.hang || this.hang.what !== H.what || this.hang.n !== H.n) { this.hang = { ...H, t: 0 }; this.tick = 0; if (H.what === 'wind') { if (!this.gust || this.gust.n !== H.n) this.gust = { n: H.n, t: 0 }; } else if (!/lead|let/.test(H.what)) this.hung[H.what + H.n] = 1; }
       const h = this.hang; h.t += dt; if (h.t > .2 && !h.said && !/wind|lead|let/.test(h.what)) { h.said = 1; if (h.what === 'hand' && this.told[this.data.off?.hand]) this.say('again'); this.say(h.what); }
@@ -125,7 +128,7 @@ export class Phrase6 {
       this.speed = 0;
     } else {
       const late = this.hang?.what === 'wind' ? this.gust.t : 0; this.hang = null; this.speed += (1 - this.speed) * (1 - Math.exp(-12 * dt)); const d = clamp(this.beat(), -.35 * step, .35 * step), hurry = this.lag > 0 ? .16 : 0; if (late > .1) this.lag = Math.min(late, .6); if (this.lag > 0) this.lag -= step * hurry; /* taken a little late, she makes some of it up */
-      const was = Math.floor(p); p += step * (Math.max(this.speed, .3) + hurry) + d; const n = this.next(); if (n != null && p > n && !this.auto && !this.heart && !(this.fresh === n && this.held(this.moves.find(m => m.a === n).key) && this.held('space'))) p = n; if (Math.floor(p) !== was) this.tap(Math.floor(p));
+      const was = Math.floor(p); p += step * (Math.max(this.speed, .3) + hurry) + d; const n = this.next(); if (n != null && p > n && !this.auto && !this.heart && !(this.fresh === n && this.held(this.moves.find(m => m.a === n).key) && this.held('space'))) p = n; else if (n != null && p > n && !this.auto && !this.heart) this.took6(n); /* answered in the half pulse before it: it's taken as she goes through it */ if (Math.floor(p) !== was) this.tap(Math.floor(p));
       if (n != null && p > n - 2.05 && (!this.gust || this.gust.n !== n)) this.gust = { n, t: p - n }; if (this.gust) this.gust.t = this.gust.done || this.auto || this.heart ? this.gust.t + step : p - this.gust.n; if (this.auto || this.heart) { if (n != null && p >= n) { this.done_[n] = 1; } }
     }
     if (this.state === 'lead' && p >= this.p0) { this.state = 'run'; this.music(); }
@@ -156,7 +159,7 @@ export class Phrase6 {
   kept() { return { over: !!this.over || !!this.auto, value: this.auto ? this.o.most ?? .7 : this.value ?? null }; }
   take({ over, value }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(value); }); }
   view() {
-    const w = this.w, x = this.place.x, z = w.b.z; if (this.heart) return w.hold_([[w.b, 1.05, 1.05]], .5); if (this.six) return w.hold_([[{ x, z }, 3.1, 2.1]], .42); const L = [[{ x, z }, this.p1 < 10 ? 1.15 : 1.9, .95]]; if (this.hedda) L.push([this.hedda.b, .6, .6]); return w.hold_(L, .47); /* all that it needs, so that the picture stays where it is */
+    const w = this.w, x = this.place.x, z = w.b.z; if (this.heart) return w.hold_([[w.b, 1.05, 1.05]], .5); if (this.six) return w.hold_([[{ x, z }, 3.1, 2.4]], .42); const L = [[{ x, z }, this.p1 < 10 ? 1.15 : 1.9, .95]]; if (this.hedda) L.push([this.hedda.b, .6, .6]); return w.hold_(L, .47); /* all that it needs, so that the picture stays where it is */
   }
 
   // ---- what is said under the strip: one short thing at a time ----
@@ -166,17 +169,17 @@ export class Phrase6 {
     if (this.state === 'ready') return this.came ? `${Hold} space, to put a foot on the floor.` : ''; if (this.state === 'lead') return H ? `${press ? 'Press' : 'Keep holding'} space.` : COUNT_IN[clamp(Math.floor(p - this.lead) + 1, 1, 4)];
     if (this.bad) return this.bad.text;
     if (H) switch (H.what) {
-      case 'wind': { const t = this.gust.t; if (!this.held('space')) return `Foot on the floor first. ${Hold} space.`; if (t > .2) return `${Hold} ${NAME[H.key]}.`; return this.gust.missed ? `It went by. Wait for the next one, then ${NAME[H.key]}.` : this.data.next && H.n === this.p0 ? `Wait for the wind, then ${NAME[H.key]}.` : ''; }
+      case 'wind': { const t = this.gust.t, stuck = this.stuck(H.n, H.key); if (!this.held('space')) return `Foot on the floor first. ${Hold} space.`; if (stuck) return t < -HALF ? `It went by. Let go of ${NAME[H.key]}, and wait.` : stuck; if (t > .2) return `${Hold} ${NAME[H.key]}.`; return this.gust.missed ? `It went by. Wait for the next one, then ${NAME[H.key]}.` : this.data.next && H.n === this.p0 ? `Wait for the wind, then ${NAME[H.key]}.` : ''; }
       case 'arrow': return `${Hold} ${NAME[H.key]}${H.again ? ' again' : ''}.`; case 'lift': return H.n === 3 ? `${off} The floor lets go of you.` : `${off} The foot comes up.`; case 'set': return `${Hold} space. The foot goes down.`; case 'foot': return `Keep the foot on the floor. ${Hold} space.`; case 'hand': return `${this.data.next ? 'Keep the hand up.' : "She hasn't said so yet."} ${Hold} ↑.`;
     }
     const m = this.now_, n = this.next(); if (!m) return ''; const q = this.moves[this.moves.indexOf(m) + 1]; if (m.last) return this.data.next ? 'Keep the hand up.' : 'Until Hedda says.'; if (m.up && p < m.a + HALF && !this.lifted[m.a]) return off + (m.key ? ` ${Hold} ${NAME[m.key]}.` : ''); if (m.up && p >= m.a + m.up - .3 && !this.held('space')) return `${Hold} space.`;
-    if (m.key && !this.held(m.key) && p < m.b - HALF) return `${Hold} ${NAME[m.key]}.`; if (n != null && n - p < 3.2 && q?.wind) return `Wait for the wind, then ${NAME[q.key]}.`; { const N = this.data.next; if (N && p > this.p1 - 1.3 && !this.held('up')) return this.held(N.key) ? press ? '' : 'Let go of space.' : `Now ${NAME[N.key]}${press ? '.' : ', and then let go of space.'}`; } if (m.word === 'wait') return ARROWS.some(k => this.held(k)) ? 'Let go of the arrow.' : 'Nothing to press. Keep the foot down.'; if (q?.up && p > m.b - .9) return off; return '';
+    if (m.key && !this.held(m.key) && p < m.b - HALF) return `${Hold} ${NAME[m.key]}.`; if (n != null && n - p <= HALF && q?.wind && this.held('space') && this.stuck(n, q.key)) return this.stuck(n, q.key); if (n != null && n - p < 3.2 && q?.wind) return `Wait for the wind, then ${NAME[q.key]}.`; { const N = this.data.next; if (N && p > this.p1 - 1.3 && !this.held('up')) return this.held(N.key) ? press ? '' : 'Let go of space.' : `Now ${NAME[N.key]}${press ? '.' : ', and then let go of space.'}`; } if (m.word === 'wait') return ARROWS.some(k => this.held(k)) ? 'Let go of the arrow.' : 'Nothing to press. Keep the foot down.'; if (q?.up && p > m.b - .9) return off; return '';
   }
   strip6() { return { say: this.saying(), B: this, on: this.state === 'lead' || this.running }; }
 }
 
 // ---- the line on the slip under her feet ----
-const HIGH = 100, LEFT = 128, ONE = 35, PAST = 1.6, ink = '#2a2320', red = '#8a1c18', pale = '#85755f', slip = '#f2e8cc', SAYS = ['Not shown.', "You'll hear it coming."];
+const HIGH = 100, LEFT = 128, ONE = 35, PAST = 1.6, ink = '#2a2320', red = '#8a1c18', pale = '#85755f', slip = '#f2e8cc', SAYS = ['Not shown.', "You'll hear it,", 'and see it coming.'];
 let box = null, mine = false, cv = null, wide = '';
 export function strip6(B, counting) {
   const V = document.getElementById('verdict'), S = B?.strip6 && !B.over ? B.strip6() : null; if (B?.strip6 && B.over) document.getElementById('how').hidden = true;
@@ -190,28 +193,29 @@ function sole(g, x, y, s, down, c = ink) { // the print of a foot. Black: it is 
   g.save(); g.translate(x, y - (down ? 0 : 7 * s)); g.scale(s, s); g.beginPath(); g.ellipse(-4, 0, 7.5, 4.6, 0, 0, 7); g.moveTo(18, 0); g.ellipse(9, -.4, 9.5, 5.6, -.08, 0, 7); if (down) { g.fillStyle = c; g.fill(); } else { g.strokeStyle = c; g.lineWidth = 1.5 / Math.sqrt(s); g.setLineDash([3, 2.4]); g.stroke(); } g.restore();
 }
 function arrow(g, k, x, y, s, c) { const a = { left: Math.PI, right: 0, up: -Math.PI / 2, down: Math.PI / 2 }[k]; g.save(); g.translate(x, y); g.rotate(a); g.strokeStyle = c; g.lineWidth = Math.max(2, s * .13); g.beginPath(); g.moveTo(-s * .5, 0); g.lineTo(s * .46, 0); g.moveTo(s * .1, -s * .34); g.lineTo(s * .5, 0); g.lineTo(s * .1, s * .34); g.stroke(); g.restore(); }
-function big(g, B) { // the one thing to know: what is asked now if it hasn't been done, and otherwise what is next
-  const p = B.p, H = B.hang, run = B.running, M = B.shown; let m = B.now_, i = m ? M.indexOf(m) : 0; if (!run) { m = M[0]; i = 0; } const done = q => q.wind ? B.done_[q.a] && (B.held(q.key) || p > q.b - .5) : q.key ? B.held(q.key) || p > q.b - .5 : q.up ? B.lifted[q.a] && B.held('space') : true, urgent = run && (H && H.what !== 'wind' || H?.what === 'wind' && B.gust.t > (B.marks ? -.1 : .25)); if (run && m && !m.last && (H?.what === 'wind' ? false : done(m))) { m = M[i + 1] || m; if (m.word === 'wait' && M[i + 2]) m = M[i + 2]; }
-  g.fillStyle = slip; g.strokeStyle = urgent ? red : '#8d7a5c'; g.lineWidth = 1.6; g.beginPath(); g.roundRect(3, 3, LEFT - 16, HIGH - 8, 7); g.fill(); g.stroke(); const c = urgent ? red : ink; text(g, m === B.now_ && run ? 'now' : 'next', 12, 18, `italic 14px ${fell}`, pale, 'left');
-  if (m?.key) arrow(g, m.key, 40, 48, 42, c); else sole(g, 32, 50, 1.7, m?.up ? !(m === B.now_ && !B.held('space')) && p >= (m?.a ?? 0) + 1 : true, c); text(g, m?.word || '', LEFT / 2 - 6, 88, `17px ${rows}`, c); sole(g, 82, 52, 1.45, B.held('space') || B.auto); /* and her own foot, as it is */
+function big(g, B) { // the one thing to know: what is asked now if it hasn't been done, and otherwise what is next. Beside the arrow is the foot that goes with it, as it is asked for and never as it is: black, and space is held; an outline, and space is let go of
+  const p = B.p, H = B.hang, run = B.running, M = B.shown; let m = B.now_, i = m ? M.indexOf(m) : 0; if (!run) { m = M[0]; i = 0; } const done = q => q.key ? (!q.wind || p > q.a + .02) && B.held(q.key) || p > q.b - .5 : q.up ? B.lifted[q.a] && B.held('space') : true, urgent = run && (H && H.what !== 'wind' || H?.what === 'wind' && B.gust.t > (B.marks ? -.1 : .25)); if (run && m && !m.last && !/wind|foot|set|lift/.test(H?.what) && done(m)) { m = M[i + 1] || m; if (m.word === 'wait' && M[i + 2]) m = M[i + 2]; }
+  g.fillStyle = slip; g.strokeStyle = urgent ? red : '#8d7a5c'; g.lineWidth = 1.6; g.beginPath(); g.roundRect(3, 3, LEFT - 16, HIGH - 8, 7); g.fill(); g.stroke(); const c = urgent ? red : ink, now = m === B.now_ && run, up = H?.what === 'lift' || !!m?.up && H?.what !== 'set' && !(now && p >= m.a + m.up - .3); if (B.said6) { text(g, 'done', LEFT / 2 - 5, 54, `17px ${rows}`, ink); return; } text(g, now ? 'now' : 'next', 12, 18, `italic 14px ${fell}`, pale, 'left');
+  if (m?.key) arrow(g, m.key, 38, 46, 40, c); sole(g, m?.key ? 84 : 50, 47, m?.key ? 1.3 : 1.6, !up, c); text(g, up ? 'let go' : 'space', m?.key ? 86 : 57, 69, `12px ${rows}`, c); text(g, m?.word || '', LEFT / 2 - 5, 88, `17px ${rows}`, c);
 }
-const spread = (B, W) => B.place6 ||= (() => { let u = 0; const L = []; for (const m of B.shown) { if (m.word === 'wait' && B.shown[B.shown.indexOf(m) + 1]?.wind) continue; if (m.wind && m.a !== B.p0) { L.push({ gap: 1, a: m.a, u, w: 4.4 }); u += 4.5; } const w = Math.max(2, Math.min(2.6, m.b - m.a)); L.push({ m, u, w }); u += w + .1; } return L; })();
+const spread = (B, W) => B.place6 ||= (() => { let u = 0; const L = []; for (const m of B.shown) { if (m.word === 'wait' && B.shown[B.shown.indexOf(m) + 1]?.wind) continue; if (m.wind && m.a !== B.p0) { L.push({ gap: 1, a: m.a, u, w: 3.4 }); u += 3.5; } const w = m.last && !B.data.next ? 6.7 : Math.max(2, Math.min(2.6, m.b - m.a)); L.push({ m, u, w }); u += w + .1; } return L; })();
 function draw(B) {
-  const [g, W] = sheet(LEFT + ONE * 11.4), p = B.state === 'ready' ? B.lead : B.p; big(g, B); g.save(); g.beginPath(); g.rect(LEFT - 6, 0, W - LEFT + 6, HIGH); g.clip(); const X0 = LEFT + PAST * ONE; let X, L, here;
+  const [g, W] = sheet(LEFT + ONE * 12.8), p = B.state === 'ready' ? B.lead : B.p; big(g, B); g.save(); g.beginPath(); g.rect(LEFT - 6, 0, W - LEFT + 6, HIGH); g.clip(); const X0 = LEFT + PAST * ONE; let X, L, here;
   if (B.marks) { here = p; X = q => X0 + (q - here) * ONE; L = B.moves.map(m => ({ m, x: X(m.a), r: X(Math.min(m.b, m.last ? B.p1 : m.b)) })); }
   else { // which it is on, and not how much of it has gone: where the wind comes isn't shown, and nothing here may tell
     const A = spread(B, W), m = B.now_, wait = B.hang?.what === 'wind' || m?.word === 'wait' && A.every(c => c.m !== m), n = B.next(), c = A.find(c => wait ? c.gap && c.a === n : c.m === m) || A[0], to = p < B.p0 ? -(B.p0 - p) * .9 : c.u + (c.gap ? 1.2 : c.w * .35), now = performance.now(), dt = Math.min(.1, (now - (B.drawn6 || now)) / 1000); B.drawn6 = now; B.at6 = B.at6 == null ? to : B.at6 + (to - B.at6) * (1 - Math.exp(-9 * dt)); here = B.at6; X = q => X0 + (q - here) * ONE; L = A.map(c => ({ ...c, x: X(c.u), r: X(c.u + c.w) }));
   }
   for (let q = B.lead, i = 5; q < B.p0; q++, i++) { const x = B.marks ? X(q + .5) : X((q - B.p0 + .5) * .9); if (x > LEFT - 10 && x < W + 10) text(g, String(i), x, 38, `24px ${hand}`, Math.floor(p + 1e-6) === q && B.state === 'lead' ? red : ink); }
+  L.forEach((c, i) => { const N = L[i + 1]; if (c.m?.key && N?.m?.key === c.m.key && N.m.a === c.m.b) { c.on = N; N.of = c; } }); /* one key that stays down from one word to the next is one bar: two of them looked like letting go in between */
   for (const c of L) {
-    if (c.r < LEFT - 20 || c.x > W + 10) continue; if (c.gap) { g.fillStyle = '#d9caa6'; g.beginPath(); g.moveTo(c.x + 4, 6); for (let i = 0; i <= 8; i++) g.lineTo(c.x + 4 + (c.r - c.x - 8) * i / 8, 6 + (i % 2) * 3); for (let i = 8; i >= 0; i--) g.lineTo(c.x + 4 + (c.r - c.x - 8) * i / 8, 62 - (i % 2) * 3); g.closePath(); g.fill(); SAYS.forEach((s, i) => text(g, s, (c.x + c.r) / 2, 30 + i * 19, `italic 16px ${fell}`, ink)); continue; }
-    const m = c.m, on = B.running && B.now_ === m && !(B.hang?.what === 'wind'), was = p >= m.b, l = c.x + 1.5, w = c.r - c.x - 3, held = m.key && B.held(m.key); g.globalAlpha = was ? .38 : 1; const mid = clamp((Math.max(l, LEFT) + Math.min(l + w, m.last ? l + 96 : 1e9)) / 2, l + 15, l + w - 12);
-    if (m.key) { g.beginPath(); g.roundRect(l, 6, w, 34, 8); g.fillStyle = on ? held ? '#4a3b2a' : red : slip; g.fill(); g.strokeStyle = on ? held ? ink : red : '#8d7a5c'; g.lineWidth = 1.5; g.stroke(); arrow(g, m.key, mid, 23, 22, on ? '#fff7e4' : ink); } else if (m.word === 'wait') { g.setLineDash([2, 5]); g.strokeStyle = pale; g.lineWidth = 2; g.beginPath(); g.moveTo(l + 5, 23); g.lineTo(l + w - 5, 23); g.stroke(); g.setLineDash([]); }
-    { const s = m.last ? 'hold it' : m.word; g.font = `15px ${rows}`; text(g, s, mid, 57, `${Math.min(15, 15 * (w + 2) / g.measureText(s).width)}px ${rows}`, ink); } /* a long word is lettered smaller, or it runs into the next one */ if (m.last && B.marks !== undefined && w > 180) text(g, 'Until Hedda says.', l + 170, 28, `italic 16px ${fell}`, on ? '#fff7e4' : ink); g.globalAlpha = 1;
+    if ((c.on || c).r < LEFT - 20 || c.x > W + 10) continue; if (c.gap) { g.fillStyle = '#d9caa6'; g.beginPath(); g.moveTo(c.x + 4, 6); for (let i = 0; i <= 8; i++) g.lineTo(c.x + 4 + (c.r - c.x - 8) * i / 8, 6 + (i % 2) * 3); for (let i = 8; i >= 0; i--) g.lineTo(c.x + 4 + (c.r - c.x - 8) * i / 8, 62 - (i % 2) * 3); g.closePath(); g.fill(); SAYS.forEach((s, i) => text(g, s, (c.x + c.r) / 2, 22 + i * 17, `italic 15px ${fell}`, ink)); continue; }
+    const m = c.m, on = B.running && !B.said6 && (B.now_ === m || c.on && B.now_ === c.on.m || c.of && B.now_ === c.of.m) && !(B.hang?.what === 'wind'), was = p >= m.b, l = c.x + 1.5, w = c.r - c.x - 3, W1 = (c.on || c).r - c.x - 3, held = m.key && B.held(m.key); g.globalAlpha = was ? .38 : 1; const mid = clamp((Math.max(l, LEFT) + Math.min(l + w, m.last ? l + 96 : 1e9)) / 2, l + 15, l + w - 12);
+    if (c.of) { /* its bar is there already */ } else if (m.key) { g.globalAlpha = p >= (c.on?.m || m).b ? .38 : 1; g.beginPath(); g.roundRect(l, 6, W1, 34, 8); g.fillStyle = on ? held ? '#4a3b2a' : red : slip; g.fill(); g.strokeStyle = on ? held ? ink : red : '#8d7a5c'; g.lineWidth = 1.5; g.stroke(); arrow(g, m.key, c.on ? clamp(Math.max(l, LEFT) + 24, l + 24, l + W1 - 24) : mid, 23, 22, on ? '#fff7e4' : ink); g.globalAlpha = was ? .38 : 1; } else if (m.word === 'wait') { g.setLineDash([2, 5]); g.strokeStyle = pale; g.lineWidth = 2; g.beginPath(); g.moveTo(l + 5, 23); g.lineTo(l + w - 5, 23); g.stroke(); g.setLineDash([]); }
+    { const s = m.last ? 'hold it' : m.word; g.font = `15px ${rows}`; text(g, s, mid, 57, `${Math.min(15, 15 * (w + 2) / g.measureText(s).width)}px ${rows}`, ink); } /* a long word is lettered smaller, or it runs into the next one */ if (m.last && !B.data.next && w > 180 && l + 165 > LEFT + 104) text(g, 'Until Hedda says.', l + 165, 28, `italic 16px ${fell}`, on ? '#fff7e4' : ink); g.globalAlpha = 1;
     const n = m.up ? 2 : B.marks ? Math.min(12, Math.round(m.b - m.a)) : 2; for (let i = 0; i < n; i++) { const d = (i + .5) / n, x = c.x + (c.r - c.x) * d, down = !m.up || (m.up === 2 ? false : i > 0); if (x > LEFT - 12 && x < W + 12) { g.globalAlpha = was ? .35 : 1; sole(g, x - 5, 82, .92, down); g.globalAlpha = 1; } }
   }
   if (B.marks) for (const n of B.winds) { const G = B.gust, live = B.hang?.what === 'wind' && G?.n === n, x = X(live ? n - (G.t > 1 ? 1 : G.t) : n), gone = B.done_[n]; if (x < LEFT - 6 || x > W + 8 || gone && p > n + .8) continue; g.strokeStyle = gone ? pale : red; for (const [d, w] of [[0, 3.6], [7, 2.2], [13, 1.3]]) { g.globalAlpha = gone ? .4 : 1 - d * .04; g.lineWidth = w; g.beginPath(); g.moveTo(x + d + 11, 2); g.quadraticCurveTo(x + d + 5, 34, x + d - 7, 68); g.stroke(); } g.globalAlpha = 1; } /* the leaning mark */
-  if (B.marks || p < B.p0) { g.strokeStyle = red; g.lineWidth = 1.4; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(X0, 2); g.lineTo(X0, HIGH - 4); g.stroke(); g.setLineDash([]); } g.restore();
+  if (B.marks || p < B.p0) { g.strokeStyle = red; g.lineWidth = 1.4; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(X0, 2); g.lineTo(X0, HIGH - 4); g.stroke(); g.setLineDash([]); } g.globalCompositeOperation = 'destination-out'; for (const [x, a, z] of [[LEFT - 6, 1, 0], [W - 26, 0, 1]]) { const F = g.createLinearGradient(x, 0, x + 26, 0); F.addColorStop(0, `rgba(0,0,0,${a})`); F.addColorStop(1, `rgba(0,0,0,${z})`); g.fillStyle = F; g.fillRect(x, 0, 27, HIGH); } /* at both ends the line fades: half a word cut off there was read as a word */ g.restore();
 }
 
 // ---- the first round: four steps over tape, next to Hedda ----
@@ -220,7 +224,7 @@ export const TAPE6 = { 'reeds-tape': { kind: 'tape6', as: 'phrase', off: { set: 
 export class Tape6 {
   constructor(w, id, data, o) {
     Object.assign(this, { w, id, data, o, tape: 1, state: 'place', told: {}, idle: 0, over: null, auto: null, virtual: {}, i: 0, air: 0, lift: 0, clock: 0, knock: 0, waits: 0, h: { i: 0, up: 0, lift: 0, wait: 0 } }); Object.assign(this, { started: true, holding: false, seq: [], prints: [], pairs: [], changes: [], offs: 0, stage: 0, taught: 0, memory: .55, paint: 0 });
-    const S = w.set.tape; this.S = S; this.p0 = 0; this.startAt = this.stand = { x: S.x - .1 - 2 * S.one, z: S.berit, face: 0 }; w.b.release();
+    const S = w.set.tape; this.S = S; this.p0 = 0; this.startAt = this.stand = { x: S.x - .1 - 3 * S.one, z: S.berit, face: 0 }; w.b.release();
   }
   now() { return null; } down() {} up() {} floor() {}
   owns() { return this.state !== 'place'; } get running() { return this.state === 'run'; } held(k) { return TUNE.pressMode ? !!this.virtual[k] : !!HELD[k]; }
@@ -239,12 +243,12 @@ export class Tape6 {
       if (H.i < this.i || this.air || this.landing) { H.wait += dt; } if (!H.up && !H.land && H.i <= this.i && (H.i < this.i || this.air) && H.wait > .27) { H.up = 1; H.wait = 0; } if (H.up) { H.lift = Math.min(1, H.lift + dt / .4); if (H.lift >= 1 && (H.i < this.i || this.landing) && H.wait > .3) { H.up = 0; H.land = 1; } } if (H.land) { H.go = Math.min(1, (H.go || 0) + dt / .42); if (H.go >= 1) { H.land = 0; H.go = H.lift = 0; H.i++; H.wait = 0; w.sound.foot('boards', .22); } }
       if (!this.auto && this.clock > 5) this.say(this.air ? 'set' : 'lift'); if (this.idle > 12 && !this.told.help) { this.told.help = 1; w.remark(this.id, 'help'); } if (this.i >= 4 && H.i >= 4 && !this.over) this.finish(1);
     }
-    if (this.state !== 'place') { const f = (i, lift, go, up, s, z, off) => ({ x: S.x + off, z, i, lift, go: go || 0, up, one: S.one, s }); b.step6 = f(this.i, this.lift, this.go, this.air, 1, S.berit, -2 * S.one); } const P = w.people?.Hedda; if (P && this.state === 'run') { const H = this.h; P.b.step6 = { x: S.x, z: S.z, i: H.i, lift: H.lift, go: H.go || 0, up: H.up, one: S.one, s: P.b.scale }; }
+    if (this.state !== 'place') { const f = (i, lift, go, up, s, z, off) => ({ x: S.x + off, z, i, lift, go: go || 0, up, one: S.one, s }); b.step6 = f(this.i, this.lift, this.go, this.air, 1, S.berit, -3 * S.one); } const P = w.people?.Hedda; if (P && this.state === 'run') { const H = this.h; P.b.step6 = { x: S.x, z: S.z, i: H.i, lift: H.lift, go: H.go || 0, up: H.up, one: S.one, s: P.b.scale }; }
   }
   beat(dt) { this.knock += dt; const need = this.state === 'run' && !this.auto && this.i < 4 && this.clock > .55 && !this.landing ? .8 : .62; if (this.knock > need) { this.knock = 0; this.n = (this.n || 0) + 1; this.w.knock6?.(this.n); } }
   finish(v) { if (this.over) return; const w = this.w; this.over = 'done'; this.value = v; w.keys.left = w.keys.right = false; w.after_(.7, () => { this.done = w.t; for (const b of [w.b, w.people?.Hedda?.b]) if (b?.step6) { const s = b.step6; b.step6 = null; b.place(s.x + .3 + 2.5 * s.one, s.z, 0); b.face = 0; } this.o.finish(v); }); }
   mark() { if (!this.over) this.auto = true; } leave() { this.over = 'left'; this.o.finish(null); } kept() { return { over: !!this.over || !!this.auto, value: null }; } take({ over }) { if (!over) return; this.over = 'done'; this.done = this.w.t; this.w.after_(.4, () => this.o.finish(1)); }
-  view() { const w = this.w, S = this.S; return w.hold_([[{ x: S.x + 1, z: S.z }, 1.7, 1.7]], .47); }
+  view() { const w = this.w, S = this.S; return w.hold_([[{ x: S.x + .7, z: S.z }, 2.4, 1.7]], .47); }
   saying() { if (this.over || this.auto) return ''; const press = TUNE.pressMode; if (this.state === 'place') return this.near ? '' : aimed('Walk to the edge of the tape, next to Hedda.', this.w.where?.dir); if (this.state === 'ready') return `${press ? 'Press' : 'Hold'} space. Both feet are on the floor.`; if (this.i >= 4) return ''; return this.air ? `${press ? 'Press' : 'Hold'} space. The foot goes over, and down.` : `${press ? 'Press space' : 'Let go of space'}. The foot comes up.`; }
   strip6() { return { say: this.saying(), B: this, on: this.running }; }
 }

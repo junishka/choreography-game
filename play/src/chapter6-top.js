@@ -15,7 +15,7 @@ const more = Run => class extends Run {
     if (w.sound.score?.listCues?.()['top-reeds']) { this.cue5 = 'top-reeds'; this.full5 = true; } this.six6 = w.row6?.() || null;
   }
   finish() { // Ebb is over, and she is standing open with her arms wide
-    if (this.over || this.inner5) return; super.finish(); const E = this.inner5, w = this.w, kind = this.data.kind, by = kind === 'heart' || this.data.heart; if (!E) return; const over = w.after_;
+    if (this.over || this.inner5) return; super.finish(); const E = this.inner5, w = this.w, kind = this.data.kind, by = kind === 'heart' || this.data.heart; if (!E) return; E.data.then = { key: 'left', word: 'the wind,' }; const over = w.after_;
     E.finish = () => { if (E.over) return; const at = begins5(w, frame5(45.999), E.place); E.over = 'done'; this.k6 = this.six6; const I = this.inner5 = new Phrase6(w, this.id, { ...PHRASES6.reeds, pulses: [1, 35], pace: SUNG6, cue: null, off: {}, by: 0, marks: 0, from: 1, heart: by ? 1 : 0, kind, place: { x: at.x, z: at.z, ref: FIRST6, turn: 0, scale: 1 } }, { ...this.o, finish: () => {} }); I.outer = this; if (TUNE.pressMode) I.virtual = { space: true };
       I.six = this.six6; const end = I.finish.bind(I); I.finish = v => { if (I.over) return; end(v); this.over = 'done'; w.keys.left = w.keys.right = false; w.after_(1.6, () => { this.done = w.t; w.wind6 = null; this.o.finish(null); }); }; };
     void over;

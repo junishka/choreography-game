@@ -92,26 +92,26 @@ function curtain(T, k, t, a = 1) { // k: how much of a wind is in it
 }
 
 export const life = make('life-class', { k: 184, horizon: 300, rows: [772, 1000], ends: [330, 1840], middle: 1000 }, ({ X, Z, Y, spot, walk, wall }) => ({
-  start: { x: X(1770), z: walk, heading: Math.PI }, way: [X(1240), 1.2, walk], posing: 1, picture() { return this.posing && ok('life-class-ground') ? 'life-class' : ok('life-class-empty-ground') ? 'life-class-empty' : 'life-class-drawn'; }, painted() { return this.posing && ok('life-class-ground'); },
+  start: { x: X(1650), z: walk, heading: Math.PI }, way: [X(1240), 1.2, walk], posing: 1, picture() { return this.posing && ok('life-class-ground') ? 'life-class' : ok('life-class-empty-ground') ? 'life-class-empty' : 'life-class-drawn'; }, painted() { return this.posing && ok('life-class-ground'); },
   boxAt: { x: [wall(BOX.x[0]), wall(BOX.x[1])], y: (752 - BOX.top) / 184 / ((750 - 300) / 580), z: .5 },
   at: { box: { x: X(1000), z: .1, face: Math.PI / 2 }, off: { x: wall(1138) + .55, z: .75, face: Math.PI / 2 }, talk: { x: X(1410), z: Z(842), face: Math.PI - .4 }, door: { x: wall(1770) - .1, z: Z(790), face: -.6 }, out: { x: wall(1764), z: -.6 } },
   // the seven stools. The one that is free is the fifth
   seats: [[232, 'Pupil1'], [450, 'Pupil2'], [668, 'Pupil3'], [1330, 'Mags'], [1112, ''], [1548, 'Pupil4'], [1740, 'Pupil5']].map(([q, n], i) => ({ n, x: X(1000) + (q - 1000) / 184 * .93, z: Z(i === 4 ? 916 : 936 + i % 2 * 12), y: .46 })),
   zones: [['easels', X(1500), .5]],
-  spots: { 'empty-easel': spot(1105, [1112, 700], { z: Z(916), face: -1.5 }), 'class-door': spot(1770, [1770, 600], { face: -.9 }), 'plaster-foot': spot(680, [680, 520]), 'school-board': spot(1520, [1520, 460]), heater: spot(1296, [1296, 700]), 'class-window': spot(350, [310, 470]) },
+  spots: { 'empty-easel': spot(1105, [1112, 700], { z: Z(916), face: -1.5 }), 'class-door': spot(1650, [1770, 600], { face: -.9 }), 'plaster-foot': spot(680, [680, 520]), 'school-board': spot(1520, [1520, 460]), heater: spot(1296, [1296, 700]), 'class-window': spot(350, [310, 470]) },
 }));
 export const hall = make('brill-hall', { k: 204, horizon: 260, rows: [776, 1000], ends: [170, 1850] }, ({ X, Z, spot, walk, wall }) => { const one = .44, gap = X(1318); return {
   start: { x: X(270), z: walk, heading: 0 }, way: [X(1500), 1.2, walk], look: { ink: '#241f1e', light: '#dcc39a', much: .62 }, laid: 0,
-  // every strip lies across the way they walk. x: where the first of the four that are missing lies. berit: how deep in the hall Berit steps, beside her and two strips behind
+  // every strip lies across the way they walk. x: where the first of the four that are missing lies. berit: how deep in the hall Berit steps, beside her and three strips behind
   tape: { one, first: gap - one * 9 + .2, n: 9, x: gap - .12, z: Z(866), berit: Z(906), rows: [Z(836), Z(938)] },
   at: { hedda: { x: X(560), z: Z(866), face: 0 }, edge: { x: gap - .12, z: Z(866), face: 0 }, door: { x: X(1690), z: Z(840), face: -.5 }, in: { x: wall(1772), z: -.5 } },
   zones: [['hall-tape', X(900), .5]],
-  spots: { 'tape-gap': spot(1240, [1400, 880], { face: .3, z: Z(906) }), 'hall-tape': spot(1200, [1300, 880], { z: Z(906) }), 'kitchen-door': spot(1776, [1776, 600]), 'street-door': spot(210, [184, 600], { face: Math.PI }), 'coat-pegs': spot(440, [440, 520]), 'hall-mirror': spot(1283, [1283, 640]), mop: spot(1508, [1508, 680]) },
+  spots: { 'tape-gap': spot(1100, [1400, 880], { face: .3, z: Z(906) }), 'hall-tape': spot(1200, [1300, 880], { z: Z(906) }), 'kitchen-door': spot(1776, [1776, 600]), 'street-door': spot(210, [184, 600], { face: Math.PI }), 'coat-pegs': spot(440, [440, 520]), 'hall-mirror': spot(1283, [1283, 640]), mop: spot(1508, [1508, 680]) },
 }; });
 export const kitchen = make('brill-kitchen', { k: 230, horizon: 210, rows: [778, 1000], ends: [200, 1840] }, ({ X, Z, Y, spot, walk, wall }) => ({
-  start: { x: X(230), z: walk, heading: 0 }, way: [X(1100), 1.2, walk], floorOf: 'tiles', look: { ink: '#2b2220', light: '#f2d6a2', much: .58 }, window: WINDOW, cups: CUPS.map(q => [q, 566]), dance: { x: X(742), z: Z(890) },
+  start: { x: X(890), z: walk, heading: 0 }, way: [X(1100), 1.2, walk], floorOf: 'tiles', look: { ink: '#2b2220', light: '#f2d6a2', much: .58 }, window: WINDOW, cups: CUPS.map(q => [q, 566]), dance: { x: X(742), z: Z(890) },
   tableAt: { x: TABLE.x, top: 560, foot: 757 }, 
-  at: { middle: { x: X(1010), z: Z(872), face: 1.45 }, ruth: { x: wall(1716), z: .06, face: Math.PI / 2, y: .64 }, hedda: { x: wall(1560), z: .06, face: Math.PI / 2 - .15, y: .64 }, sit: { x: wall(1402), z: .22, face: 0, y: .46 }, come: { x: X(420), z: Z(846), face: .3 }, lean: { x: X(1330), z: Z(828), face: Math.PI / 2 + .3 }, door: { x: wall(186), z: -.5 } },
+  at: { middle: { x: X(1010), z: Z(872), face: 1.45 }, ruth: { x: wall(1716), z: .06, face: Math.PI / 2, y: .64 }, hedda: { x: wall(1560), z: .06, face: Math.PI / 2 - .15, y: .64 }, sit: { x: wall(1402), z: .22, face: 0, y: .46 }, come: { x: X(1110), z: Z(846), face: .3 }, lean: { x: X(1330), z: Z(828), face: Math.PI / 2 + .3 }, door: { x: wall(186), z: -.5 } },
   zones: [['kitchen-clock', X(1384), .25], ['kitchen-window', X(911), .35]],
   spots: { 'two-handled-cup': spot(1204, [1204, 465]), 'cigarette-case': spot(1302, [1292, 472]), 'solo-costume': spot(352, [352, 560]), 'kitchen-watch': spot(620, [1010, 600], { face: .3 }), 'kitchen-floor': spot(742, [742, 880], { face: .4 }), 'kitchen-chair': spot(1392, [1450, 640], { face: 0, z: Z(790) }), 'gas-bill': spot(1402, [1450, 580], { face: 0, z: Z(790) }), 'bill-pocket': spot(1490, [1500, 580], { face: Math.PI / 2, z: Z(790) }), 'kitchen-out': spot(238, [186, 600], { face: Math.PI }), 'turned-piano': spot(560, [606, 600]), 'drawn-keyboard': spot(1500, [1640, 604]), 'kitchen-radio': spot(1100, [1112, 452]) },
 }));

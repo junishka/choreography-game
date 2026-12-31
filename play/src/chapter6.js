@@ -2,6 +2,7 @@
 // The story is story/chapter6.ink. What is danced and how is in design/chapter6/plan.md. The files: chapter6-clip (the tracked passage), -air (the wind and the other sounds), -phrase (the rounds, the tape and their slip), -top (from the top), -watched (what Hedda does), -people, -sets.
 // It touches nothing while another chapter is open. TO LET PLAYERS IN set SHUT6 to false: there is then a button for it on chapter five's closing card
 import { World } from './world.js';
+import { TUNE } from './tuning.js';
 import { SETS, CARDS } from './sets.js';
 import { rooms } from './rooms.js';
 import { BOUTS, KINDS } from './bout.js';
@@ -59,7 +60,7 @@ const showing = (id, memory, music) => ({ id, memory,
   end(w) { endWatch6(w); w.fall6 = null; w.dance6 = null; w.walks5 = {}; for (const P of Object.values(w.people)) P.sits = null; } });
 const SHOWINGS = { restore: showing('reeds-restored', .1, 'reeds-certain'), leave: showing('reeds-left', 1, null), remake: showing('reeds-remade', .1, 'reeds-remade') };
 export function closing6(tale, sheet, again) {
-  if (!SIX) return false; const { c, el } = sheet('close', '6. Reeds'), way = tale.get('reeds'); el('p', '', ENDINGS6[way] || ''); el('p', '', CLOSE6.knee); c.append(eightPairs(6)); el('p', 'last', CLOSE6.last);
+  if (!SIX) return false; if (the6) { the6.said = null; the6.next = ''; } /* the last thing her back said is on the page. Beside her it lay over the card's first button */ const { c, el } = sheet('close', '6. Reeds'), way = tale.get('reeds'); el('p', '', ENDINGS6[way] || ''); el('p', '', CLOSE6.knee); c.append(eightPairs(6)); el('p', 'last', CLOSE6.last);
   const b = el('button', '', 'Begin it again'); b.onclick = again; if (the6?.set.id === 'weighhouse-stage' && SHOWINGS[way]) offerAgain(the6, c, b, SHOWINGS[way]); const f = el('button', '', 'Back to the first chapter'); f.onclick = first; f.style.marginLeft = '8px'; c.tabIndex = -1; c.focus({ preventScroll: true }); return true;
 }
 export function onward6() { // a button on chapter five's closing card
@@ -68,11 +69,11 @@ export function onward6() { // a button on chapter five's closing card
 export function before6(l, w) { return SIX && l.tags.by ? waits(l, w) || null : null; }
 
 // ---- six people who go when she goes ----
-// Round her, and a little behind: three at the back, one at each side, and one in front of her on the left. In the run from the top they stand in a line at the back until it is their part
-const ROUND = [['Wen', -.95, -.85, .30], ['Mags', .15, -1.0, .22], ['Oskar', 1.2, -.8, .42], ['Porter1', -1.75, -.1, .26], ['Porter2', 1.75, -.05, .36], ['Porter3', -1.05, .72, .48]];
+// Round her, and a little behind: three at the back, one at each side, and one in front of her on the left, each of them in a gap between two others, so that all seven are seen. In the run from the top they stand in a line at the back until it is their part
+const ROUND = [['Wen', -.72, -.85, .30], ['Mags', .66, -1.0, .22], ['Oskar', 1.36, -.8, .42], ['Porter1', -2.1, -.1, .26], ['Porter2', 2.04, -.05, .36], ['Porter3', -1.42, .72, .48]];
 function six(w, B, row) {
   const wide = w.shown?.apart || 1, A = w.set.at, G = { wait: 0, sway: null, spots: {} }; for (const [i, [n, x, z, late]] of ROUND.entries()) { const P = w.people?.[n]; if (!P || P.gone) continue; const at = row ? A.line[i] : null, place = { x: (B?.place?.x ?? 0) + x * wide, z: (B?.place?.z ?? 0) + z, ref: FIRST6, turn: 0, scale: P.b.scale, small: .3 }; if (at) { const s = begins5(w, FIRST6, { ...place, x: at.x, z: at.z }); place.x = at.x * 2 - s.x; place.z = at.z * 2 - s.z; } G.spots[n] = { place, late, at }; place.own = (w_, q) => { const S = G.sway, k = S && (i === 0 || i === 3) ? Math.sin(clamp(S.t / .9) * Math.PI) * .16 * S.d : 0; bend6(w_, q, Math.sin(w.t * 1.7 + i * 2.2) * .012 + k); if (G.hands) { const [a, c] = tremble(w.t, i * 1.9); for (const j of ['lHand', 'lIndex', 'lPinky', 'lThumb']) { const o = w.m.i[j] * 3; q[o] += a * 7 * G.hands * (.5 + i % 3 * .3); q[o + 1] += c * 5 * G.hands; } } }; }
-  G.there = dt => { let all = true; G.wait += dt; for (const n in G.spots) { const P = w.people[n], s = G.spots[n], to = s.at || begins5(w, frame6(1), s.place); if (P.gone) continue; P.path = null; if (Math.hypot(P.b.x - to.x, P.b.z - to.z) < .1) { P.b.face = to.face; continue; } all = false; if (!w.walks5?.[n]) go5(w, n, { ...to, v: 1.25 }); } return all || G.wait > 14; };
+  G.there = dt => { let all = true; G.wait += dt; for (const n in G.spots) { const P = w.people[n], s = G.spots[n], to = s.at || begins5(w, frame6(1), s.place); if (P.gone) continue; P.path = null; if (Math.hypot(P.b.x - to.x, P.b.z - to.z) < .1) { P.b.face = to.face; continue; } all = false; if (!w.walks5?.[n]) go5(w, n, { ...to, v: 1.25, t: 6 }); } return all || G.wait > 14; };
   G.lean = k => { G.sway = { t: 0, d: k === 'left' ? -1 : k === 'right' ? 1 : .4 }; };
   G.dance = (B, on, dt) => { if (G.sway && (G.sway.t += dt) > .9) G.sway = null; if (B.state === 'place') return; G.hands = B.p > 32.4 && on ? smooth(32.4, 34, B.p) : 0; for (const n in G.spots) { const P = w.people[n], s = G.spots[n]; if (P.gone || w.walks5?.[n]) continue; const p = Math.max(B.p0, B.p - s.late); s.p = (s.p ?? p) + (p - (s.p ?? p)) * (1 - Math.exp(-14 * dt)); P.b.clip5 = { f: frame6(s.p, B.more), place: s.place, own: B }; P.b.going = .5; P.b.look = null; } };
   return G;
@@ -82,12 +83,19 @@ function six(w, B, row) {
 // free: how far a hand is out. shake: how much it shakes. The one under her left arm is the worse, so while both are away it is the left sleeve that moves
 const HANDS = () => ({ free: { l: 0, r: 0 }, want: { l: 0, r: 0 }, shake: 0, wantShake: 0 });
 
+// ---- what is chosen where she sits ----
+// Two things at the one easel, and two at the table with the bill: by walking only one of them could ever be reached, and she had to get up for it. While she sits there (or stands there again) they are answers with a number, and when she has walked away from them they are places again
+const SEATED6 = /^(empty-easel|gas-bill|bill-pocket)$/;
+function seated6(tale, w) { const choices = tale.choices; tale.choices = function () { const L = choices.call(this); if (L.length > 1) for (const c of L) { const at = c.at; if (!SEATED6.test(at)) continue; Object.defineProperty(c, 'at', { configurable: true, enumerable: true, get: () => L.some(o => { const s = w.set.spots[o === c ? at : o.at6]; return s && Math.abs(s.x - w.b.x) < TUNE.near + .15; }) || w.sit6 ? undefined : at }); c.at6 = at; } return L; }; }
+
 // ---- before every line from show() in main.js ----
 export function tell6(l, { tale }) {
   if (!SIX || !the6) return; const t = l.tags, w = the6, act = t.act, X = w.shown ||= {}, A = w.set.at, S = w.set, P = n => w.people?.[n], text = l.text || '', H = P('Hedda'), R = P('Ruth'), hd = w.hands6 ||= HANDS(), go = (n, s, o = {}) => { const q = P(n); if (!q || q.gone) return; q.sits = null; w.goes5(n, { v: n === 'Hedda' ? .95 : 1.25, ...s, ...o }); }, sits = (n, s, o) => go(n, s, { ...o, then: () => { P(n).sits = s; } });
-  if (!tale.six6) { const bark = tale.bark; tale.six6 = 1; tale.bark = function (scene, what, how) { const f = 'c06_bark_' + String(scene).replace(/-/g, '_'); try { if (this.ink?.HasFunction?.(f)) return String(this.ink.EvaluateFunction(f, [what, how], true).output || '').trim(); } catch { /* then as in every chapter */ } return bark.call(this, scene, what, how); }; }
+  if (!tale.six6) { const bark = tale.bark; tale.six6 = 1; tale.bark = function (scene, what, how) { const f = 'c06_bark_' + String(scene).replace(/-/g, '_'); try { if (this.ink?.HasFunction?.(f)) return String(this.ink.EvaluateFunction(f, [what, how], true).output || '').trim(); } catch { /* then as in every chapter */ } return bark.call(this, scene, what, how); }; seated6(tale, w); }
   X.stage = tale.get('c06_stage'); w.dance6 = null; if (t.dance && t.music && t.music !== 'off') { w.dance6 = t.music; delete t.music; } else if (t.music && t.music !== 'off' && !fits6(w, t.music, t.music === 'table-keys' ? [8, 35] : [35])) delete t.music; /* table-keys is still the phrase of the first score */
   if (w.watch6?.done && (t.learn || t.act || t.scene || t.dance || /^That's enough|^It was me/.test(text))) { if (w.watch6.id === 'reeds-restored') w.fall6 = w.watch6; endWatch6(w); }
+  // what stands at the top of the page as `now:`, where the story's own is about something that is over, or that nobody is to do
+  if (t.dance === 'reeds-remade') t.aim = 'Watch them all go when Hedda\'s hand goes.'; if (/^You can walk me home/.test(text)) t.aim = 'Walk home with Hedda.'; if (/^As long as a cigarette|puts the telephone back/.test(text)) t.aim = 'none'; w.says6 = l.who || null;
   // the class
   if (/^Start anywhere/.test(text) || S === life && /^You (draw|look for)|^Her left sleeve|^I can hear/.test(text)) w.sit6 ||= { ...S.seats[4], face: -Math.PI / 2, id: 'empty-easel' };
   if (/^You draw a nose/.test(text)) X.drewFace = 1; if (/^You look for her hands/.test(text)) X.drewHands = 1;
@@ -112,12 +120,12 @@ export function tell6(l, { tale }) {
   if (act === 'reeds-places') { const G = six(w, { place: { x: S.dance.x, z: S.dance.z } }); G.there(0); }
   if (act === 'tea') { X.tea = 1; const C = P('Casimir'); go('Casimir', A.tea, { then: () => { if (C) C.hold = 'cup6'; } }); w.ambWalk6 = { ...A.ambTea, v: .8 }; PORTERS6.forEach((n, i) => go(n, A.line[i])); sound6(w, 'cup'); }
   if (act === 'casimir-goes') { const C = P('Casimir'); X.casimirGone = 1; if (C) { C.hold = null; sound6(w, 'cup'); go('Casimir', { ...A.lobby, v: 1.5 }, { then: () => { C.gone = 1; } }); } }
-  if (act === 'places-reeds') { PORTERS6.forEach((n, i) => { if (tale.get('reeds') !== 'remake') go(n, A.line[i]); }); w.ambWalk6 = { ...A.ambTea, v: .8 }; }
+  if (act === 'places-reeds') { PORTERS6.forEach((n, i) => { if (tale.get('reeds') !== 'remake') go(n, A.line[i]); }); w.ambWalk6 = { x: 2.7, z: 1.6, face: .4, v: 1.1 }; } /* back to his pairs: where he had his tea he was half in the picture */
   if (act === 'hedda-phone' && H && R) { X.rings = 1; sound6(w, 'phone'); hd.want.l = hd.want.r = 0; hd.wantShake = 0; const x = H.b.x, z = H.b.z; R.hold = null; go('Ruth', { x: x + .62, z: z - .12, face: Math.PI - .35 }, { then: () => { if (!w.shown.rings) return; /* the page has gone on, and it's back in the pocket */ w.phone6 = { t: 0 }; R.hold = 'phone6'; } }); }
   if (/puts the telephone back/.test(text)) { X.rings = 0; w.phone6 = null; if (R) R.hold = null; }
   if (act === 'drawing-given' && H) { const M = P('Mags'); if (M) { M.hold = 'sheet6'; go('Mags', { x: H.b.x - .85, z: H.b.z + .05, face: .2 }); w.gives6 = { t: 0 }; } }
   if (/^It can hang over/.test(text)) { const M = P('Mags'); if (M) M.hold = null; if (R) R.hold = 'sheet6'; w.gives6 = null; }
-  if (act === 'hedda-goes') { w.phone6 = null; X.gone = 1; go('Hedda', { x: 9.35, z: 1.75, v: 1 }, { through: 1, then: () => go('Hedda', A.lobby, { through: 1, then: () => { H.gone = 1; } }) }); w.after_(1.3, () => go('Ruth', { x: 9.2, z: 1.8, v: .92 }, { through: 1, then: () => go('Ruth', A.lobby, { through: 1, then: () => { R.gone = 1; } }) })); }
+  if (act === 'hedda-goes') { w.phone6 = null; X.gone = 1; const on = (L, end) => { const [s, ...more] = L; go('Hedda', s, { through: 1, v: 1, then: more.length ? () => on(more, end) : end }); }; on([{ x: H.b.x + .5, z: 2.6 }, { x: Math.max(8.3, H.b.x + 1.6), z: 1.72 }, { x: 9.35, z: 1.7 }, A.lobby], () => { H.gone = 1; }); /* round Ruth, and not through her */ w.after_(1.3, () => go('Ruth', { x: 9.2, z: 1.8, v: .92 }, { through: 1, then: () => go('Ruth', A.lobby, { through: 1, then: () => { R.gone = 1; } }) })); }
   if (act === 'porters-go') { PORTERS6.filter(n => P(n) && !P(n).gone).sort((a, b) => P(a).b.x - P(b).b.x).forEach((n, i) => w.after_(i * .5, () => go(n, { ...A.wing, v: 1.4 }, { then: () => { P(n).gone = 1; } }))); w.after_(2.2, () => { w.ambWalk6 = { ...A.wing, v: .95, then: () => { w.ambHere = false; } }; }); w.wipes6 = 1; X.left6 = 1; }
 }
 
@@ -126,19 +134,19 @@ export const strip6 = (B, counting) => { if (!SIX) return; const I = B?.inner5 &
 if (SIX) {
   window.MARKING_STORY = window.MARKING_STORY_6; saveAs(KEY6); { let how = ''; try { how = performance.getEntriesByType('navigation')[0].type; } catch { /* then it is new */ } if (asked === '6' && !/reload|back/.test(how)) shelf.set(KEY6, null); } /* asked for by name it is new each time, but the same page loaded again goes on where it was */
   Object.assign(OPEN, { chapter: '6. Reeds', other: { label: 'or go back to the first chapter', go: first } }); Object.assign(CARDS, CARDS6); Object.assign(OTHERS, PEOPLE6); Object.assign(rooms, SETS6); Object.assign(SETS, SETS6);
-  const same = s => ({ hold: s, press: s }), all = 'All five winds, at their own speed. Listen for each one, and go when it gets to you.';
+  const same = s => ({ hold: s, press: s }), all = 'All five winds, at their own speed. Listen for each one, and watch the curtain. Go when it gets to you.', six6 = 'All five winds. Listen, and watch for the dust in the air. They go when you go.'; HOW.turn = ''; /* no picture in this chapter has a back */
   Object.assign(HOW, {
     'reeds-tape': { hold: 'Let go of space, and a foot comes up. Hold it, and the foot goes down.', press: 'Press space, and a foot comes up. Press it again, and the foot goes down.' },
-    'reeds-one': { hold: 'Hold space to keep a foot on the floor. When the wind gets to you, hold the arrow it takes you.', press: 'Press space to put a foot on the floor. When the wind gets to you, press the arrow it takes you.' },
-    'reeds-two': same('Wait for each wind, with a foot on the floor. Then ↓, then →.'), 'reeds-three': { hold: 'Let go of space for each foot. Then the last wind, ↓, and then ↑ until Hedda says.', press: 'Press space for each foot, up and down. Then the last wind, ↓, and then ↑ until Hedda says.' },
-    reeds: same(all), 'reeds-six': same('All five winds. They go when you go.'), 'reeds-again': same('All five winds. They go when you go.'), 'reeds-top': same('Each part has the keys you learned it with.'), 'reeds-heart': BY_HEART, 'reeds-top-heart': BY_HEART,
+    'reeds-one': { hold: 'Hold space to keep a foot on the floor. The red strokes are the wind. When it gets to you, hold the arrow it takes you.', press: 'Press space to put a foot on the floor. The red strokes are the wind. When it gets to you, press the arrow it takes you.' },
+    'reeds-two': same('Wait for each wind, with a foot on the floor. The one that you know is →. Then ↓, and then the slow →.'), 'reeds-three': { hold: 'First ↑. Then let go of space for each foot. Then the last wind, ↓, and then ↑ until Hedda says.', press: 'First ↑. Then press space for each foot, up and down. Then the last wind, ↓, and then ↑ until Hedda says.' },
+    reeds: same(all), 'reeds-six': same(six6), 'reeds-again': same(six6), 'reeds-top': same('Each part has the keys you learned it with.'), 'reeds-heart': BY_HEART, 'reeds-top-heart': BY_HEART,
   });
   Object.assign(KINDS, { phrase6: Phrase6, tape6: Tape6, top: Top6, heart: function (w, id, data, o) { return id === 'reeds-heart' ? new Phrase6(w, id, data, o) : new TopHeart6(w, id, data, o); } }); for (const k in PHRASES6) BOUTS[k] = { kind: 'phrase6', as: 'phrase', ...PHRASES6[k] }; Object.assign(BOUTS, TAPE6);
   BOUTS['reeds-top'] = { kind: 'top' }; BOUTS['reeds-heart'] = { ...PHRASES6['reeds-six'], more: 0, kind: 'heart', heart: 1, off: {} }; BOUTS['reeds-top-heart'] = { kind: 'heart' };
   // the stage, as it is this Sunday
   const stage = rooms['weighhouse-stage'], back = stage.z[0] + .12, box = stage.box[3], sp = (x, z, face, look, o = {}) => ({ x, z, face, look, ...o });
-  Object.assign(stage, { dance: { x: 6.1, z: 2.3 }, stageMid: 5.1 }); Object.assign(stage.at, { hedda: { x: 8.15, z: 2.62, face: Math.PI - .55, y: .45 }, ruth: { x: 8.95, z: 2.55, face: Math.PI - .75, y: .45 }, casimir: { x: 8.35, z: back - .1, face: Math.PI / 2 + .4 }, tea: { x: 5.35, z: 1.7, face: .4 }, ambTea: { x: 4.4, z: 1.5, face: .35 }, pairs: { x: 2.85, z: 1.6, face: .9 }, lobby: { x: 10.95, z: 1.5, face: 0 }, wing: { x: .7, z: 1.45, face: Math.PI }, line: [2.35, 3.05, 3.75, 6.3, 7.0, 7.7].map((x, i) => ({ x, z: back - .02 + i % 2 * .06, face: Math.PI / 2 + (x < 5 ? -.35 : .35) })), porters: [[3.4, 1.7], [4.15, 1.55], [5.0, 1.75], [5.75, 1.5], [6.5, 1.7], [7.15, 1.5]] });
-  Object.assign(stage.spots, { hedda: sp(7.35, box, .1, [8.15, 1.1, 2.6]), 'tea-cup': sp(9.15, box, 0, [10.2, 1, 2]), }); stage.zones = [['ruth', 8.95, .3], ['casimir', 8.35, .25], ['oskar', 5.0, .3], ['ambrose-pairs', 2.9, .35], ['tape-cross', 2.19, .3], ['hedda', 8.0, .35]];
+  Object.assign(stage, { dance: { x: 6.1, z: 2.3 }, stageMid: 5.1 }); Object.assign(stage.at, { hedda: { x: 8.15, z: 2.62, face: Math.PI - .55, y: .45 }, ruth: { x: 8.95, z: 2.55, face: Math.PI - .75, y: .45 }, casimir: { x: 9.6, z: back - .1, face: Math.PI / 2 + .5 }, tea: { x: 5.75, z: 1.7, face: .4 }, ambTea: { x: 4.5, z: 1.5, face: .35 }, pairs: { x: 2.85, z: 1.6, face: .9 }, lobby: { x: 10.95, z: 1.5, face: 0 }, wing: { x: .7, z: 1.45, face: Math.PI }, /* nobody of them behind the middle, where Hedda is watched, nor behind Ambrose */ line: [2.25, 3.4, 3.95, 5.15, 6.95, 7.5].map((x, i) => ({ x, z: back - .02 + i % 2 * .06, face: Math.PI / 2 + (x < 5 ? -.35 : .35) })), porters: [[4.55, 1.7], [5.05, 1.5], [5.5, 1.75], [5.95, 1.5], [6.4, 1.72], [6.85, 1.5]], comes: 7.5 });
+  Object.assign(stage.spots, { hedda: sp(7.35, box, .1, [8.15, 1.1, 2.6]), 'tea-cup': sp(9.15, box, 0, [10.2, 1, 2]), }); stage.zones = [['ruth', 8.95, .3], ['casimir', 9.4, .25], ['oskar', 5.0, .3], ['ambrose-pairs', 2.9, .35], ['tape-cross', 2.19, .3], ['hedda', 8.0, .35]];
 
   const W = World.prototype, over = (name, f) => { const was = W[name]; W[name] = function (...a) { return f.call(this, (...b) => was.apply(this, b), ...a); }; }, mine = w => w.set.id in SETS6, ours = w => mine(w) || w.set === stage; let heard = false;
   const DECIDE = { 'bare-stage': 'restore', 'work-light': 'leave', hedda: 'remake' };
@@ -167,7 +175,7 @@ if (SIX) {
     else if (S === hall) { P('Hedda', X.tape6 ? A.edge : A.hedda); }
     else if (S === kitchen) { sat('Ruth', A.ruth); if (X.talk) w.sit6 = { ...A.sit, id: 'kitchen-chair' }; /* the three of them, at the table */ if (X.stage === 'things' || X.talk) sat('Hedda', A.hedda); else P('Hedda', X.middle ? A.middle : A.come); }
     else { // everybody is there from the first
-      w.chairs6 = { hedda: { ...A.hedda, turn: A.hedda.face }, ruth: { ...A.ruth, turn: A.ruth.face } }; if (!X.gone) { sat('Hedda', A.hedda); sat('Ruth', A.ruth); } if (!X.casimirGone) P('Casimir', X.tea ? A.tea : A.casimir); for (const n of [X.casimirGone && 'Casimir', X.gone && 'Hedda', X.gone && 'Ruth', ...(X.left6 ? PORTERS6 : [])]) if (n && w.people[n]) w.people[n].gone = 1; /* who had left before */ if (!X.left6) PORTERS6.forEach((n, i) => P(n, X.tea ? A.line[i] : { x: A.porters[i][0], z: A.porters[i][1], face: .25 })); w.ambHere = !X.left6; const a = X.tea ? A.ambTea : A.pairs; w.amb.place(a.x, a.z, a.face); w.amb.face = a.face;
+      if (X.stage !== 'end' && !X.tea) { w.b.place(A.comes, w.b.z, Math.PI); } /* she comes in on the near side of the two chairs, and not between them */ w.chairs6 = { hedda: { ...A.hedda, turn: A.hedda.face }, ruth: { ...A.ruth, turn: A.ruth.face } }; if (!X.gone) { sat('Hedda', A.hedda); sat('Ruth', A.ruth); } if (!X.casimirGone) P('Casimir', X.tea ? A.tea : A.casimir); for (const n of [X.casimirGone && 'Casimir', X.gone && 'Hedda', X.gone && 'Ruth', ...(X.left6 ? PORTERS6 : [])]) if (n && w.people[n]) w.people[n].gone = 1; /* who had left before */ if (!X.left6) PORTERS6.forEach((n, i) => P(n, X.tea ? A.line[i] : { x: A.porters[i][0], z: A.porters[i][1], face: .25 })); w.ambHere = !X.left6; const a = X.tea ? A.ambTea : A.pairs; w.amb.place(a.x, a.z, a.face); w.amb.face = a.face;
     }
   }
   over('enter_', function (was, id) { was(id); if (ours(this)) arrive(this); });
@@ -175,12 +183,14 @@ if (SIX) {
   // ---- every frame ----
   const taken = w => w.bout?.owns?.() || w.bout?.inner5 || !!w.watch6 && !w.watch6.done;
   over('update', function (was, dt) { const K = this.keys; if (ours(this) && taken(this)) this.keys = {}; try { was(dt); } finally { if (this.keys !== K) this.keys = K; } });
-  over('zones', function (was, dt) { if (!this.finale && !this.watch6) was(dt); });
+  over('zones', function (was, dt) { if (!this.finale && !this.watch6 && !(ours(this) && this.set === stage && this.shown?.gone)) was(dt); }); /* once Hedda has gone home nobody says that you are in her light */
   over('others', function (was, dt) { const o = ours(this) && this.set === stage && this.ambHere && this.ambWalk6; if (!o) return was(dt); this.ambPath = []; if (step5(this, this.amb, o, dt)) { if (this.ambWalk6 === o) this.ambWalk6 = null; o.then?.(); } this.amb.update(dt * .001, null); was(0); });
   over('dancing', function (was, dt) {
     was(dt); if (!ours(this)) return; if (this.shownWas !== this.shown) { const at = [this.b.x, this.b.z, this.b.heading]; if (!this.bout) { arrive(this); this.b.place(...at); } this.shownWas = this.shown; } const X = this.shown, S = this.set, b = this.b, H = this.people?.Hedda, h = H && !H.gone ? H.b : null, R = this.people?.Ruth;
     watch6On(this, dt); aside(this); walk5(this, dt); seats(this, dt); stale6(this); if (S === life) pencils(this);
     if (this.laying6) { const L = this.laying6; L.t += dt; b.want.kneel = L.t < 1.9 ? 1 : 0; if (L.t >= 2) { X.tape6 = 1; this.laying6 = null; b.want.kneel = 0; } }
+    if (S === kitchen && h && this.busy && !this.bout && !this.sit6 && !this.watch6 && !this.path && !this.keys.left && !this.keys.right) b.face = h.x > b.x ? .35 : Math.PI - .35; /* a dance may leave her with her back to them */
+    { const e = document.getElementById('said'), q = this.says6 && this.who(this.says6); if (q) { const V = this.view(), J = q.joint('head'), x = this.toScreen(V, this.at(J[2]).x(J[0]), 0)[0]; e.style.visibility = x < -10 || x > this.W + 10 ? 'hidden' : ''; } else e.style.visibility = ''; } /* somebody who isn't in the picture has no box in it: it hung over whoever stood nearest. The words are on the page */
     if (this.knocks6 && !this.bout) { this.knocks6.t += dt; if (this.knocks6.t > .8) { this.knocks6.t = 0; this.knock6(++this.knocks6.n); } }
     if (this.sit6) { const s = this.sit6, moves = !!this.keys.left !== !!this.keys.right; if (moves || this.path && Math.abs(this.path.x - s.x) > .6 || this.bout || this.watch6) { this.sit6 = null; b.want.chair = 0; b.hands = { l: null, r: null }; } else { const k = 1 - Math.exp(-5 * dt); b.want.chair = 1; b.seatY = s.y; b.face = null; { const d = Math.atan2(Math.sin(s.face - b.heading), Math.cos(s.face - b.heading)); b.heading += clamp(d * (1 - Math.exp(-6 * dt)), -5 * dt, 5 * dt); } /* a body left to itself always turns round by our side, and here she has her back to us */ b.x += (s.x - b.x) * k; b.z += (s.z - b.z) * k; b.look = S === life ? { x: life.at.box.x, y: 1.6, z: .3 } : { x: s.x + 1.5, y: 1.2, z: .1 }; } } else if (b.want.chair && !this.bout && !this.finale) b.want.chair = 0;
     for (const n in this.people || {}) hands(this, n, this.people[n], dt);
@@ -236,8 +246,8 @@ if (SIX) {
   over('near', function (was) {
     const v = this.bout?.view?.() || this.watch6 && watch6View(this); if (v) return v; if (this.finale?.kind === 'watched6') return null; if (!ours(this)) return was(); const P = this.people || {}, b = this.b, S = this.set, h = P.Hedda && !P.Hedda.gone ? P.Hedda.b : null, X = this.shown;
     if (S === life) { if (this.sit6) return this.hold_([[h, 1.1, 1.1], [b, 1.0, 1.5]], .42); if (!X.off && h) return this.hold_([[h, 1.7, 1.0], [b, .5, .4]], .5); return h ? this.hold_([[h, .8, .8], [b, .8, .8]], .46) : null; }
-    if (S === hall && h && Math.abs(h.x - b.x) < 5) return this.hold_([[b, .8, .8], [h, .8, 1.0]], .44); if (S === kitchen) { if (this.sit6) return this.hold_([[b, .7, .4], [P.Ruth.b, .5, .7]], .62); if (h && (this.hands6?.want.l || this.hands6?.want.r)) return this.hold_([[b, .4, .4], [h, .7, 1.2]], .5); if (h && this.busy && Math.abs(h.x - b.x) < 5) return this.hold_([[b, .7, .7], [h, .7, .7], [P.Ruth.b, .4, .7]], .42); return null; }
-    if (S === stage) { if (h && !X.gone && (this.phone6 || this.gives6 || X.stage === 'end')) return this.hold_([[b, .5, .5], [h, .9, 1.1]], .5); if (Object.values(this.hot).some(c => c.decision)) return this.hold_([[{ x: 6.1, z: S.z[1] }, 1.9, 2.7]], .44); return null; } return was();
+    if (S === hall && h && Math.abs(h.x - b.x) < 5) return this.hold_([[b, .8, .8], [h, .8, 1.0]], .44); if (S === kitchen) { if (this.sit6) return this.hold_([[b, .7, .4], [P.Ruth.b, .5, .7]], .62); if (h && (this.hands6?.want.l || this.hands6?.want.r)) return this.hold_([[b, .4, .4], [h, .7, .7]], .5); if (h && this.busy && Math.abs(h.x - b.x) < 5) return this.hold_([[b, .5, .5], [h, .6, .6], ...(Math.min(b.x, h.x) > 2.95 ? [[P.Ruth.b, .4, .4]] : [])], .42); return null; } /* Ruth too, where there is room for all three: when there isn't it was Berit who was out of the picture */
+    if (S === stage) { if (h && !X.gone && (this.phone6 || this.gives6 || X.stage === 'end')) return this.hold_([[b, .5, .5], [h, 1.3, 1.1]], .5); if (Object.values(this.hot).some(c => c.decision)) return this.hold_([[{ x: 6.1, z: S.z[1] }, 1.9, 3.3]], .44); const c = X.gone || X.stage === 'asks' ? 8.1 : { stage: 7.45, tell: 6.6, decide: 7 }[X.stage]; return c && !this.bout ? { z: 1, x: clamp(c, b.x - 2.55, b.x + 2.55) } : null; } /* whoever is talking is in the picture, and she always is */ return was();
   });
 
   // ---- drawing ----
