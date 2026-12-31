@@ -104,6 +104,9 @@ Berit: Your half is twenty-four counts. You wait for fourteen?
 
 Noor: I'm very patient. Your turn. Stay on the old coal belt. It's dry, and it's softer than it looks.
 
+// NEW: act coat-off. In sight, and it lies there for as long as it is off
+You take your coat off, and put it down out of the rain. # act: coat-off
+
 // NEW: counts 1 to 6, with this chapter's own keys
 Noor: It goes in threes. Reach, kick, turn, and then step, spring, and a long one. # learn: mooring-out kind=phrase with=noor at=belt # aim: Learn the way out. Reach, kick, turn, then step, spring, and a long step.
 

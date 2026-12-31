@@ -5,7 +5,7 @@ import { build } from './model.js';
 import { pack } from './pack.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), FILES = ['skeleton.js', 'shape.js', 'piet.js', 'model.js', 'cloth.js', 'order.js', 'pack.js', 'make.mjs'].map(f => path.join(HERE, f));
-const WORK = [['noor', 'hair'], ['berit', 'hair'], ['noor', 'head'], ['berit', 'head'], ['noor', 'ends'], ['berit', 'ends'], ['berit', 'tunic'], ['noor', 'jacket'], ['berit', 'coat'], ['berit', 'arms'], ['noor', 'grip'], ...['trousers', 'inner', 'shins', 'collar', 'wisps'].flatMap(k => [['noor', k], ['berit', k]]), ['noor', 'arms'], ...['hair', 'wisps', 'head', 'ends', 'jacket', 'trousers', 'inner', 'collar', 'shins', 'arms'].map(k => ['piet', k])]; // the longest first
+const WORK = [['noor', 'hair'], ['berit', 'hair'], ['noor', 'head'], ['berit', 'head'], ['noor', 'ends'], ['berit', 'ends'], ['berit', 'tunic'], ['noor', 'jacket'], ['berit', 'coat'], ['berit', 'arms'], ['noor', 'grip'], ...['trousers', 'inner', 'shins', 'collar', 'wisps'].flatMap(k => [['noor', k], ['berit', k]]), ['noor', 'arms'], ['berit', 'held'], ...['hair', 'wisps', 'head', 'ends', 'jacket', 'trousers', 'inner', 'collar', 'shins', 'arms'].map(k => ['piet', k])]; // the longest first
 const BODY = ['pelvis', 'spine', 'chest', 'neck', 'head', 'nose', ...['l', 'r'].flatMap(s => ['Shoulder', 'Elbow', 'Wrist', 'Hand', 'Hip', 'Knee', 'Ankle', 'Heel', 'Toe', 'Thumb', 'Index', 'Pinky', 'Ear'].map(n => s + n))]; // the joints of the pose they are made in; in the game the order is that of the motion
 const make = i => { const K = new Skeleton(BODY), rest = K.frames(restJoints(BODY)), [who, what] = WORK[i]; return build(who, rest, k => k === what).map(p => ({ who, p })); };
 
