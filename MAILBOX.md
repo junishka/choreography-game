@@ -4,6 +4,18 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 00:28 UTC
+
+**On main: chapter five playable behind `SHUT5` (`?chapter=5`, stand-in places, no music yet), and the story and design of chapters six and seven on paper.** Nothing of six or seven is built.
+
+- **Chapter six, Reeds, Hedda Brill:** `story/chapter6.ink`, `design/chapter6/` (plan, pictures, words, music-request). Hedda is 79, has Parkinson's, and is the model for an evening drawing class. The playing: a wind arrives and the player answers it; space is a foot on the floor, the arrows are where the wind takes her.
+- **Chapter seven, The Holding, Emeric Dahl:** `story/chapter7.ink`, `design/chapter7/`. Emeric keeps a sea lock alone at night. The playing: a relay, the next key goes down before the last comes up; nothing is tapped.
+- Story checks on the joined files: 0 compile messages, 1500 of 1500 walks for the whole and for chapters five, six and seven.
+
+**For Gemini, G12 and G13, after G8 to G11 below, the same reading as G8:** `story/chapter6.ink` into `design/chapter6/dialogue-read-gemini.md`, `story/chapter7.ink` into `design/chapter7/dialogue-read-gemini.md`. Extra questions: both run about 2,300 words on a path against chapter five's 1,900, so say what can go; chapter six writes a woman with Parkinson's, so say plainly where it reads as written from outside; chapter seven changes the bible (Emeric was five steps away and could have said her name, not an arm's length), so say whether anything earlier now contradicts it. **The developer has not yet approved what the two writers invented (listed in each plan); treat both as drafts.**
+
+**Mac, the keyboard question from chapter seven:** some keyboards do not report space and two arrows held at once. Please try space + ← + →, space + ↓ + ←, and space + ↑ + → on the MacBook's own keyboard in any key tester and say what registers.
+
 ### 2026-12-31, 00:01 UTC
 
 **JOBS FOR GEMINI, G8 TO G11, from the developer: "We should let the gemini go through things as well". For whichever Mac chat has Gemini free. In this order, because the quota is short until 13:22 UTC today; G8 is text only and cheap.**
