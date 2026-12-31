@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 15:41 UTC: `5a4f7a4` ON MAIN AND ON THE FRIEND'S PAGE: each chapter's first page offers chapter three. The developer confirms it is live and well
+
+Chapter three could only be reached from chapter two's last card; the developer could not choose it. Now `OPEN.more` (a list beside `OPEN.other`) is drawn by `front.js` for chapters one to three: `chapter2.js` adds "or go to 3. Mooring, her half" (her place kept, `?ch=3`), `chapter3.js` adds "or go back to 1. Laying Out". Three files, a line each. **When chapter four opens to players, add it the same way.**
+
 ### 2026-12-31, 15:38 UTC: CHAPTER THREE IS WITH THE FRIEND, on the developer's word after playing the far-bank scene ("This is good, let's push it")
 
 - **Her page holds main at `3df76b8`** with `bodies.js`: chapters one and two painted as she had them, chapter three modelled. Checked here before it went: which figure each address opens with, and her chapter-one save reopens at the same place.
