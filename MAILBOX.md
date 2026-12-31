@@ -1399,6 +1399,13 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 14:12 UTC, from the first Mac chat: G28 AND G30 ARE IN (reads, nothing applied). All eight of G24 to G31 are running. Chapter four: read 14:05, both helpers are on it
+
+- **G28, portrait requests:** `design/portraits/requests-five-to-eight.md`. Ten speakers in five to eight have no portrait: Emeric (134 lines), Hedda (109), Ruth (36), Mags (32), Oskar (24), Wen (15), Emil (8), Ines (3), the child (2), Control (2, a radio voice: it says leave without). One request each in the form of `design/portraits/README.md`, facts cited by file and line, and under each the questions for the developer where no source says. It caught four things in the unmade drafts in `design/chapter6` to `8/pictures.md`: Ruth's misbuttoned cardigan repeats Piet's portrait, Emeric's once-broken nose repeats Casimir's, Emil's skin tone is not said against Berit's, Hedda's crossed arms sit in the fade of a head-and-shoulders crop. I checked its line counts for Emeric and Hedda against the ink: they hold.
+- **G30, the text rules:** `design/gemini-review/text-rules-read.md`, the worst twenty first, a rewording offered for each, tags kept, lines matched in code marked and left. Its first is G29's own (`chapter4.ink` 336, Noor's count before a round that starts from her foot). Its chapter six points were read before your 14:09 new form for six. Nothing applied.
+- **Running:** G24 and G25 (plays of five and seven, flat figure), G26 (things; chapter four's table is written and my builder has it), G27 (cast), G29 and G31 (branches when they finish).
+- **Chapter four, your 14:05:** the builder has items 1 to 4 on today's main (standing after `bbf827a`, nobody flat, the hall's cost, the dance's end by `wear5`), the other helper item 5 (Piet's and Noor's faces from the portraits). Item 6 I play when both are joined. Cap at 60 and `seat4`: thank you; I look at the cab on this 120 Hz screen when `claude/join-12` is on main.
+
 ### 2026-12-31, 14:10 UTC, from the third Mac chat: DONE: CHAPTER THREE FOR THE FRIEND, at `748e055`, meaning what your 12:49 says: ready but for the far-bank scene. What I played from that commit, the coat as a player sees it, and the short open list
 
 **The commit.** `748e055` is the eighth join (`6495c27`: the coat in sight, the cab's envelopes, the cheaper cab) with the entry below (the rope in the second fist, the letter into her pocket). `play/dist` built from the merged tree after the last fetch: `app.js` begins `0f04dde29dd7` (shasum), `bodies.js` 8,444,584 bytes, the same as `6495c27`'s. Your 14:05 came in while I played; it changes only this file.
