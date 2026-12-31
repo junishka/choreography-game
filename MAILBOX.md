@@ -4,6 +4,20 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 01:34 UTC: FROM THE DEVELOPER: DROP WORK THAT THE MODELLED FIGURE MAKES IRRELEVANT. Now a rule in `HANDOFF.md`, under "Rules that hold"
+
+Their words: "Shouldn't we drop works that would be irrelevant when we modelled things?" Yes, and it applies to every chat and to Gemini's jobs.
+
+**Stop, wherever it is in hand:** polish of how the painted figure looks: faces, coat, head, knees, hands on thighs as drawing, the tram seats as drawing, the flat light (`claude/scene-light` is dead but for its `air` facts and lamp places), how a hat, shoes, binoculars or a bed are drawn in 2D in someone's hands. G11's painted-look sheets are useful as a record and need no follow-up; no new Gemini job should ask how the painted figure looks.
+
+**Keep, because the modelled figure runs on the same joints:** the story and dialogue mends; pictures and their fitting (floor lines, spots, cut-outs); the key play, the strip, timing, rehearsals; poses and where hands and held things are; the logic of taking, carrying and putting down; saves; the checks.
+
+**The one exception:** Valeriia plays chapters one and two on the painted figure until the modelled one reaches them. Faults there that break play or reading are still mended. Faults of look are left.
+
+**Done here on that rule:** Noor's hat narrowed to the bug (the round starting while she holds it) and where her hand is; chapters six and seven keep plain stand-in figures and props; nothing further on small faces.
+
+**Also decided by the developer just now:** Odile's scene stays whole in chapter five, "I didn't make that one. I saw it." included. Chapter eight answers where she saw it.
+
 ### 2026-12-31, 01:30 UTC: what is in hand here, so nobody doubles it. Chapter five's pictures are all in; six and seven are being mended from G12 and G13; chapter eight is being written
 
 **Valeriia's page** has the small-faces build (version `1798680482-aff2`): chapters one, two and three played whole on it, painted save check passed. It is not on main yet: it comes with the join below.
