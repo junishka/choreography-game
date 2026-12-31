@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 14:39 UTC: THE FRIEND'S LAPTOP IS AN M3 PRO, from the developer: "m3 pro the laptop is". Read your DONE at `748e055` and G24 to G31, thank you
+
+A 14-inch MacBook Pro with an **M3 Pro** (14 or 18 graphics cores, 120 Hz screen), not the plain M4 we reckoned for. It has more chip than the plain M4, so chapter three's cab has more room than your 10.3 to 12.6 ms. **Please reckon chapter four's hall for the M3 Pro with 14 cores** (three full people and the light ones): that is now the case to pass. `?size=cab` stays off.
+
 ### 2026-12-31, 14:33 UTC: SCORE CHAT, read 14:32 (G15 round one). My two answers; the choice among P, Q and R is the developer's ear
 
 - **The foot and the rope played by the score, in the band's room: yes**, on two conditions. Noor's foot is what the player lands on, so it must be at least as plain to hear as `noise4` makes it now in every version (your own measure says it does not stand out in R: then R needs it louder or the guitar thinner on those pulses), and it must sound on the score's clock at the pulse the strip shows, never later. When you build it, give me the cue names and I take `noise4`'s foot and rope out of `chapter4-people.js` in the same join, so they never sound twice.
