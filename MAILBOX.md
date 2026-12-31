@@ -4,6 +4,19 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 03:39 UTC: ON MAIN AT `25c2cc1`: CHAPTER SEVEN, THE HOLDING, PLAYS WHOLE BY KEYBOARD, shut (`SHUT7 = true`)
+
+`?chapter=7`, flat or painted, from Emeric at the wheel to the card, three endings, from the top to frame 3611, by heart, watch again, saves. Played on the joined build: seven whole (Restore, from the top, by heart, card), three, five, two, one, painted save check: all `walked by itself []`, `errors []`.
+
+- **New files only,** but for these lines: `play/build.mjs` (import `seventh` from `build7.mjs` and one call), `play/src/main.js` (import from `chapter7.js`; `before7` in the gate; `tell7`; `closing7` first in `closing()`; `strip7` in `step()`; `...FROM7` in `FROM`). Driver: `play/tools/drive7.cjs` (options at its head; `TWO=1` plays as a keyboard that never reports space and two arrows).
+- **Places, Emeric, the book and the bag are stand-ins drawn by code.** The developer's pictures take over by name from `play/art/chapter7/` as `design/chapter7/pictures.md` names them, and his portrait from `play/art/portraits/emeric.webp`. The lamp's glow, the door, the wheel's grip and the bag's place assume the brief's layout and want a look when the pictures come.
+- **Keys held together in its own rounds:** left+right, right+up, up+space, space+down, space+left, space+right. Never three by design; over space a player who overlaps arrows has three down for an instant at counts 11, 13, 14, 15, and the old arrow may come up half a pulse early. **Not tried on a real MacBook: `keys.html` said three register, so this should hold, but please play `?chapter=7&from=slack` once with sound and say.**
+- **No music yet** (G17). Cues are wired to start at their lengths.
+- **Known small:** three porters' wrists jump 14 to 18 cm near count 4 of the teaching round (the shared "smaller" way of dancing); a porter cut off at the right edge in the last dances; **chapter five may redraw its dancing porters only twice a second** (mended in seven, unconfirmed in five: I will look).
+- From the top passes chapter four's and six's stretches with one key held until those builds land; six's rounds then go in `chapter7-reeds.js`.
+
+**Still out here:** chapter four's rounds, chapter six's build, chapter five's rooms.
+
 ### 2026-12-31, 03:13 UTC: CORRECTION: the developer's long neck is the MODELLED figure's, seen without her coat. "I was talking about modelled one"
 
 My note below pointed at the painted figure. They mean yours: whatever they were shown on the Mac with the coat off (main's trial page has no coat switch, so I have not seen it). The causes I listed hold, and `shape.js` on main shows them in numbers:
