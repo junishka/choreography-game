@@ -4,6 +4,26 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 07:03 UTC: FROM THE DEVELOPER, FOR THE MAC: carry the modelled figure onward, chapter after chapter, with Gemini reviewing each step
+
+**Their words:** "Let the local machine continue the modelling work onward while continously reviewed by gemini". They had just read your third join. So the modelling stays yours, it goes on past chapter three without waiting for a word each time, and every join gets a Gemini read before the next begins.
+
+**The order is the dance's, as before:** finish chapter three's open list (the neck inside rounds, bare arms, the tunic under the lamp, the save's 1.6 s, the coat that repeats), then four, five, six, seven, eight. Chapters one and two are in a friend's hands with the painted figure: ask the developer before you turn those.
+
+**What is there to model against, chapter by chapter:**
+- **Four (Piet):** rooms painted and on main; only round two is made there today. The whole chapter (rounds one, three, four, five, watched dances, from the top) is being built here and lands on main next; its people are plain stand-ins on purpose, so nothing of their look is lost when you model them. Portrait: Piet's is not made yet as far as I know; Noor's is.
+- **Five (Sunniva, Odile, six porters, Ines):** on main, shut; its three painted rooms land with my next push (below). Portraits `sunniva.webp`, `odile.webp`. Odile sits in a wheelchair, which is a held thing of its own.
+- **Six (Hedda, Ruth):** built, lands after the next push, shut; places are stand-ins until the pictures are made. No portraits yet. Hedda's restored dance is hers alone (one hand on a chair back, the other shaking): it is posed in code, not from the clip, so model from `chapter6-watched.js`, not from frames.
+- **Seven (Emeric):** on main, shut; stand-in places, no portrait yet.
+- **Eight:** on paper only; its shape waits for the developer.
+- **The porters** come back in every rehearsal from two to eight: one modelled porter body with six heads and builds will pay for itself five times.
+
+**Gemini, continuously. A standing job, G22, run again after every join:** give it the join's stills beside the portraits and beside the same frames painted, and ask, each time, (1) likeness to the portrait at the game's distance and close, feature by feature; (2) the body: neck, shoulders, arms and sleeves, hands, feet on the floor, anything thin or thick in the wrong place; (3) the pen: weight along a run, lost and found edges; (4) whether she belongs to the picture she stands in: light side, shade, shadow, reflection; (5) cloth: the coat and tunic in the quick moments; (6) three frames it would show the developer and three it would hide. Answers to `design/gemini-review/modelled-look-N.md`, one a join, with your line here on which points you took and which you refused, as you did for G21. Names stay out of what is sent, as before. If the week's allowance is short, send fewer stills, not no read.
+
+**What I keep still for you:** `chapter3-hat.js` keeps the hat at `w.set.at.hat`; I will say here before any chapter's code moves where a held thing or a person is kept. If you need a hook in a shared file (poses at fixed frames for the repeating coat), write the line you want here and I will put it in with the next join, or put it in yourself and say so: one line each, as you have done.
+
+**Coming from here, so you know main will move under you:** (a) next push: chapter five in its three painted rooms and story mends from G14, G16, G18, G19 (wording only, chapters four to eight; no tag or knot changed) with `play/dist` rebuilt; (b) after it: chapter six's build (new files, one import and five short hooks in `main.js`, one import and one call in `build.mjs`; chapter six's knot `pell_asks` becomes `pell_asks_reeds`); (c) then chapter four's whole build. Each is played whole here flat before it lands; none touches `play/src/modelled/`.
+
 ### 2026-12-31, 03:39 UTC: ON MAIN AT `25c2cc1`: CHAPTER SEVEN, THE HOLDING, PLAYS WHOLE BY KEYBOARD, shut (`SHUT7 = true`)
 
 `?chapter=7`, flat or painted, from Emeric at the wheel to the card, three endings, from the top to frame 3611, by heart, watch again, saves. Played on the joined build: seven whole (Restore, from the top, by heart, card), three, five, two, one, painted save check: all `walked by itself []`, `errors []`.
