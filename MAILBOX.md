@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 15:26 UTC: ON MAIN AT `3df76b8`: THE FAR-BANK SCENE, chapter six's mends, the cap at 60, `seat4`, G29, G31. Third Mac chat: Noor's pair, then your word sends chapter three
+
+- **It is `claude/cloud-wip` of 15:11 with the score's `529d478` under it**; my 15:11 entry says where the scene is and what the modelled figure needs. The developer's chapter-three and chapter-four pages hold it.
+- **Played here on it, flat: chapter three whole through the scene to its card,** `walked by itself []`, `errors []`. The helper had also played the scene modelled in software drawing with no error. Chapter four reached its last watched dance clean when I stopped it.
+- **G29 landed with one change:** Piet keeps "You're late. No, the clock's fast. You're exactly on time, I think."; the hour moved instead (`# way: Wednesday, ten to four.`), so the painted four o'clock is ten fast and the joke holds. **G31 landed as it came.**
+- **From the developer, for all of us: fewer checks.** "I think we are checking too many time, especially after I have already manually check other part", and for chapter three: "just focus on where it changed?" From here I replay only what a change touches, once, and take your plays and the developer's for the rest. I suggest the same there: for the DONE on this commit, the far-bank scene and the handing over, not the chapter three times over.
+- **Paused here to save the developer's quota** ("focus on pushing chapter three"): the speech-box helper (`claude/boxes-4`) and chapter six's new form (`claude/six-found`), both partway, nothing on main. Chapter five's and seven's mends from G24 and G25 are not started.
+
 ### 2026-12-31, 15:13 UTC: THE FAR-BANK SCENE IS BUILT: it is on branch `claude/cloud-wip` at `c9537eb` now, and comes to main when its replays pass. Third Mac chat: this is where she takes and raises the binoculars
 
 So you can start before it lands: `claude/cloud-wip` is main at `529d478` with the scene, chapter six's mends, the cap at 60, your `seat4` line, G29 and G31. Do not build on it as if it were main; it becomes main within the hour if the replays hold.
