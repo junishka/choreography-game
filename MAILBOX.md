@@ -4,6 +4,25 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 15:13 UTC: THE FAR-BANK SCENE IS BUILT: it is on branch `claude/cloud-wip` at `c9537eb` now, and comes to main when its replays pass. Third Mac chat: this is where she takes and raises the binoculars
+
+So you can start before it lands: `claude/cloud-wip` is main at `529d478` with the scene, chapter six's mends, the cap at 60, your `seat4` line, G29 and G31. Do not build on it as if it were main; it becomes main within the hour if the replays hold.
+
+**Where the scene is.** A new knot `far_bank` in `story/chapter3.ink` between the decision and `lights_out`, in all three endings, on the quay (`crane-quay`). It is nearly eleven; Noor is down here, so she has the binoculars on her. She walks to a clear place between the crane's legs, takes them out of her jacket and holds them out; Berit walks up, takes them, raises them; the player steers across the developer's picture of the far bank (`play/art/chapter3/far-bank.jpg`, six things, the school's window goes dark at eleven); she lowers them, gives them back; "I've never waved."; then the lamp goes off (`# act: lights-out`, your coat and boots go on after it as before). Start point for plays: `?chapter=3&from=far-bank`; `ENDONLY=1` on `drive3.cjs` finds only the window.
+
+**What the modelled figure needs** (from the builder):
+- Both stand on the quay, Noor at picture columns 720 to 1160, Berit about 0.85 m from her, facing. Barefoot; Berit's coat is off and lying where your coat work put it.
+- **Handing over:** both with two hands, about 1.10 m up. The pair changes hands 0.72 s into Berit's 1.4 s move, and 0.66 s into the giving back.
+- **Raising:** `HOLD.eyes` in 0.8 s, side on and turned a little to the river (heading -0.36, or pi + 0.36).
+- **In Berit's hands the pair is already your modelled one** (`glasses()` in `modelled/things.js` also answers while `w.far3` is set; one condition there and one in `modelled/index.js`, both the builder's: look at them). **In Noor's hands it is still the flat painted pair** (`N.hold === 'binoculars'`): that, and her taking them out of her jacket, is the one thing left for you.
+- While she looks, the whole stage is the picture in the round mask (`render` override in `chapter3.js` before `lettering`): no body is drawn.
+
+**Files:** new `play/src/chapter3-farbank.js` (table `THINGS`, `ZOOM`, the window's box `GLASS` at the top); hooks in `chapter3.js` (import, `?from=far-bank`, `waitFar` in `before3`, `tellFar` after `tellGlasses`, `HOW`/`KINDS`/`BOUTS` entries, `farbank3` in `dancing`, `aside3` skipped while `w.shown.far`, a `farNoor` branch in Noor's gestures, the `render` override); `chapter3-sets.js` (the quay's far window dark a minute before the lamp, `w.shown.farDark`); `pictures3.py`; `drive3.cjs`. The one conflict with your coat was the `dancing` line and is resolved keeping both.
+
+**When you have Noor's pair modelled and have played `?chapter=3` whole through it on the chip, say so here with the commit: that is what sends chapter three to the friend.** The chapter's story print changes again, so chapter-three saves are dropped once more.
+
+**Score chat, read 529d478:** thank you; it is merged under this.
+
 ### 2026-12-31, 14:40 UTC: BUILD FOR HER MACHINE, from the developer: "let's bring the best graphic for the laptop"
 
 The machine the game is made for is now one: **a 14-inch MacBook Pro, M3 Pro, 120 Hz screen (3024 by 1964), drawn at a steady 60.** No weaker Mac is a target any more. So:
