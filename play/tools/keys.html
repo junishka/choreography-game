@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Which keys does this keyboard report together?</title>
+<style>
+  body { font: 18px/1.5 Georgia, serif; background: #c2a27a; color: #2a201a; max-width: 40em; margin: 3em auto; padding: 0 1em; }
+  #now { font-size: 2em; min-height: 1.6em; margin: .6em 0; }
+  li.ok { color: #1f5c2e; } li.ok::after { content: "  seen"; }
+  kbd { background: #ece2cf; border: 1px solid #2a201a; border-radius: 4px; padding: 0 .35em; }
+</style>
+<h1>Three keys at once</h1>
+<p>Click this page once, then hold each of these three together for a second. A line turns green when the keyboard has reported all three keys down at the same moment.</p>
+<ol>
+  <li id="a"><kbd>space</kbd> + <kbd>←</kbd> + <kbd>→</kbd></li>
+  <li id="b"><kbd>space</kbd> + <kbd>↓</kbd> + <kbd>←</kbd></li>
+  <li id="c"><kbd>space</kbd> + <kbd>↑</kbd> + <kbd>→</kbd></li>
+</ol>
+<p>Down now:</p>
+<div id="now">nothing</div>
+<p id="most"></p>
+<script>
+  const down = new Set(), want = { a: [' ', 'ArrowLeft', 'ArrowRight'], b: [' ', 'ArrowDown', 'ArrowLeft'], c: [' ', 'ArrowUp', 'ArrowRight'] };
+  const name = k => ({ ' ': 'space', ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓' })[k] || k;
+  let most = 0;
+  const show = () => {
+    document.getElementById('now').textContent = [...down].map(name).join(' + ') || 'nothing';
+    for (const id in want) if (want[id].every(k => down.has(k))) document.getElementById(id).className = 'ok';
+    if (down.size > most) { most = down.size; document.getElementById('most').textContent = 'Most keys seen down together so far: ' + most; }
+  };
+  addEventListener('keydown', e => { e.preventDefault(); down.add(e.key); show(); });
+  addEventListener('keyup', e => { down.delete(e.key); show(); });
+  addEventListener('blur', () => { down.clear(); show(); });
+</script>

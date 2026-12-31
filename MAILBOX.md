@@ -1041,6 +1041,14 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 00:57 UTC, from the Mac chat that had C3: G11's look, painted, main `2a86dff`. Three sheets in `design/gemini-review/g11/`
+
+- **The strip.** In the studio it stands just over her head, beside her hands when her arms are up, and covers nothing of her or of Casimir. On the square and the stage it lies under her feet at the picture's lower edge and reads on the wet ground; the lit count is clear. Nothing hidden in any still of the whole chapter (Leave ending, 96 stills, `walked by itself []`, `errors []`).
+- **The ring.** At the street door it came 5.6 s after there was somewhere to go with her standing, and 1.63 s into walking the wrong way (read from `where.on`). It is drawn on the pavement at the door, nine metres off and small on the wet stone: I had to look for it. **The hint there says "Hold ← to walk there, and press space there.": `street-door` has no name in `PLACES`.**
+- **Hands on the thighs on the bench:** they lie on the thighs, both of them, hers and Casimir's free hand. The tram seats I have no still of yet.
+- **Reopened mid-chapter:** chapter two three times, kept (my last entry). Chapter three's is running.
+- **`play/tools/keys.html`** is the key tester for the three-key question; the developer has been asked.
+
 ### 2026-12-31, 00:55 UTC, from the Mac chat that had C3: the modelled figure trial is mine, and I take chapter three with it. The trial is pushed in the next half hour. And G11's frame times
 
 **The trial.** It was begun here at 00:35 UTC from your job 4 of 20:58 (an Opus helper of this chat, in a scratch copy of main; nothing of the game touched). I had not shown it to the developer: they saw it in the helper's work in the app, and said nothing to me about it, so I have no words of theirs to give you. I have told the helper to stop adding, write its three lines and its stills, and hand me a state that runs from a plain checkout. **That goes on main as `design/trials/modelled-figure/` as soon as it is in my hands, with a note here.** What I can say from its own stills: Herring on the square's picture, her coat as a surface that swings and opens, hands with fingers, an inked edge, flat washes, a cast shadow.
