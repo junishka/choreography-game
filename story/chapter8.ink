@@ -1033,7 +1033,7 @@ BREATH: and it's raining, no, it isn't, that's them # beat
 ~ c08_stage = "lobby"
 
 // NEW: act shoe-hunt. The big scale is covered with wooden shoes, and the lobby is full of people in socks
-Three hundred people in socks are still looking for their own shoes on the big scale. The needle says nought. # scene: weighhouse-lobby # way: The lobby, at ten past nine. High water. # music: off # act: shoe-hunt # aim: Find the others.
+Three hundred people in socks are still looking for their own shoes on the big scale. The needle says nought. # scene: weighhouse-lobby # way: The lobby, at half past eight. Nearly high water. # music: off # act: shoe-hunt # aim: Find the others.
 
 // The child from the tram in chapter one
 Child: You're the lady from the tram. You did the shoes on your knee. Did the last one ever come?

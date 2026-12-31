@@ -9,7 +9,7 @@ import { PORTERS7 } from './chapter7-people.js';
 
 const LATE = { Wen: .1, Mags: .22, Oskar: .16, Porter1: .13, Porter2: .25, Porter3: .19 }, LOST = { Mags: .75, Oskar: .6, Porter2: .8 };
 // from where she begins, in metres. close: an arm's length from one another, in two rows, and she is in the middle. Nobody is ever between her and us
-const FORM = { close: { Wen: [-.95, -1.15], Oskar: [.1, -1.25], Porter1: [1.15, -1.15], Mags: [-1.15, -.1], Porter2: [1.2, -.05], Porter3: [2.2, -.55] }, scattered: { Wen: [-1.3, -1.2], Oskar: [.75, -1.3], Porter1: [2.35, -1.2], Mags: [-1.3, .75], Porter2: [1.5, .85], Porter3: [2.6, .1] } };
+const FORM = { close: { Wen: [-1.3, -1.1], Oskar: [-.3, -1.15], Porter1: [1.15, -1.1], Mags: [-.75, 0], Porter2: [.85, .15], Porter3: [1.55, -.35] }, scattered: { Wen: [-1.45, -1.15], Oskar: [-.25, -1.2], Porter1: [1.35, -1.15], Mags: [-.95, .75], Porter2: [.85, .8], Porter3: [1.65, .15] } };
 const WALL = [2.7, 3.7, 4.7, 5.9, 6.9, 7.9];
 const behind = (n, p) => { const l = LATE[n] + (LOST[n] || 0) * smooth(12.6, 13.6, p) * (1 - smooth(14.6, 16.4, p)); return clamp(p - l * smooth(1, 1.6, p) * (1 - smooth(30, 30.9, p)), 1, 31); };
 const less = f => .62 * (1 - smooth(3405, 3429, f)); /* how much smaller. On the floor there is nothing to make smaller */

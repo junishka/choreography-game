@@ -286,6 +286,41 @@ const MOORING_REMADE = [
   [[62, 2, 1.2, 0, 1.10, 1], [59, 1, .56, 0, .96], [55, 1, .54, 0, .96], [43, 2, 1.15, 0, 1.18], [59, 1, .58, 0, .98], [64, 1, .62, 0, 1.02], [62, 1, .58, 0, 1.00], [59, 1, .54, 0, .96], [64, 2, 1.2, 0, 1.04]],
 ];
 const MOORING_REMADE_END = [[62, 2, 1.2, 0, 1.10, 1], [59, 1, .56, 0, .96], [55, 1, .54, 0, .96], [43, 2, 1.15, 0, 1.18], [59, 1, .58, 0, .98], [64, 1, .62, 0, 1.02], [62, 1, .58, 0, 1.00], [59, 1, .54, 0, .96], [64, 2, 1.2, 1, 1.04]];
+// Mooring (Piet), Version T ("Phased Cycles: Six Against Eight"): 36 pulses (0..35), pulse 0 = Noor's foot (or rope).
+// Viola: [p0, lenPulses, midi, vel, keep]; Cello: 36 pulses [midi, vel, keep]; Horn (together): [p0, midi, vel, keep].
+const PIET_T_VIOLA = [
+  [4, 2, 60, .92, 1.18], [6, 1, 57, .84, .64], [7, 1, 60, .86, .42], [8, 2, 64, .94, 1.06], [10, 1, 60, .84, .80],
+  [12, 2, 60, .92, 1.16], [14, 1, 57, .84, .58], [15, 1, 60, .86, .38], [16, 2, 65, .94, 1.02], [18, 1, 60, .84, .54],
+  [20, 2, 65, .94, 1.04], [22, 1, 60, .86, .48], [23, 1, 65, .88, .36], [24, 2, 69, .96, 1.25], [26, 1, 66, .88, .72],
+  [28, 2, 66, .94, 1.08], [30, 1, 62, .86, .62], [31, 1, 67, .88, .46], [32, 2, 71, .96, 1.14], [34, 1, 67, .90, 1.18],
+];
+const PIET_T_CELLO = [
+  [45, .74, 1.2], [48, .54, .3], [52, .62, .52], [48, .54, .3], [45, .7, .52], [40, .56, .3],
+  [45, .8, .88], [48, .58, .3], [52, .66, .52], [48, .58, .3], [45, .7, .52], [40, .56, .3],
+  [41, .8, 1.2], [45, .58, .3], [48, .66, .52], [45, .58, .3], [41, .7, .52], [48, .56, .3],
+  [41, .8, .88], [45, .58, .3], [48, .66, .52], [45, .58, .3], [41, .7, .52], [48, .56, .3],
+  [38, .8, 1.2], [42, .58, .3], [45, .66, .52], [42, .58, .3], [38, .7, .52], [45, .56, .3],
+  [43, .8, 1.2], [47, .58, .3], [50, .66, .52], [47, .58, .3], [43, .7, .52], [50, .56, .3],
+];
+const PIET_T_HORN = [
+  [0, 64, .82, 1.2], [5, 64, .74, .58], [6, 57, .80, .92], [11, 64, .74, .58], [12, 57, .80, 1.2], [17, 60, .74, .58],
+  [18, 53, .88, .92], [23, 57, .76, .58], [24, 50, .94, 1.25], [29, 62, .76, .58], [30, 55, .86, 1.2], [35, 62, .82, 1.15],
+];
+const PIET_T_REMADE_VIOLA = [
+  [4, 1, 64, .9], [5, 1, 60, .86], [6, 2, 57, .92], [8, 1, 60, .86], [9, 2, 64, .92],
+  [12, 1, 65, .92], [13, 1, 60, .86], [14, 2, 57, .92], [16, 1, 60, .86], [17, 2, 65, .92],
+  [20, 1, 69, .94], [21, 1, 65, .88], [22, 2, 60, .92], [24, 1, 66, .92], [25, 2, 69, .96],
+  [28, 1, 69, .92], [29, 1, 66, .88], [30, 2, 62, .92], [32, 1, 67, .9], [33, 2, 71, .94],
+];
+const PIET_T_REMADE_CELLO = [
+  [52, .78], [48, .58], [45, .66], [48, .58], [52, .7], [45, .56],
+  [52, .78], [48, .58], [45, .66], [48, .58], [52, .7], [45, .56],
+  [48, .78], [45, .58], [41, .66], [45, .58], [48, .7], [41, .56],
+  [48, .78], [45, .58], [41, .66], [45, .58], [48, .7], [41, .56],
+  [45, .78], [42, .58], [38, .66], [42, .58], [45, .7], [38, .56],
+  [50, .78], [47, .58], [43, .66], [47, .58], [50, .7],
+];
+const PIET_T_FEET = new Set([0, 8, 16, 24, 32]);
 // Herring remade ("The Answered Line"): equal call-and-response duet between viola and clarinet, walking bass clarinet, shimmering 1-pulse marimba arpeggio, half-bar organ posts
 const ORG_PADS_PURE_F = [[60, 64, 67], [57, 60], [54, 57, 59], [59, 62, 64]]; // Am9, pure Fmaj (leaves E5/F5 clean), D6/9, G6/9
 const HERRING_REMADE = {
@@ -332,6 +367,11 @@ const SCENES = [{ fig: 'marimba', f: .6, hold: 1, bass: .95, viola: [0, 1.2], tu
   { fig: 'marimba', f: .66, hold: 1.1, bass: 1.05, viola: [.8, 1.25], tune: [1.02, 1.18] }, { fig: 'organ', f: .53, bass: .82, viola: [0, 0] }];
 
 function placeSeven(P, o) {
+  if (o.piet36) {
+    const p = Math.floor(P / STEPS), lp = ((p % 36) + 36) % 36, base = (p - lp) * STEPS;
+    const [c, a, b] = lp < 12 ? [0, 0, 12] : lp < 24 ? [1, 12, 24] : lp < 30 ? [2, 24, 30] : [3, 30, 36];
+    return { c, a: base + a * STEPS, b: base + b * STEPS, own: 3, bar: c, pass: Math.floor(p / 36), base, sing: o.piet36 !== 'foot', arc: 1 };
+  }
   if (o.moveTo && P >= o.moveTo.at * STEPS) return { c: 3, a: o.moveTo.at * STEPS, b: Infinity, pass: 0, bar: 1, arc: .9, sing: false, frozen: true, base: 0 };
   if (o.freeze != null) return { c: 0, a: 0, b: o.moveTo ? o.moveTo.at * STEPS : Infinity, pass: 0, bar: 0, arc: .85, sing: false, frozen: true, base: 0 };
   if (o.each) { const n = Math.floor(P / (o.each * STEPS)); return { c: n % 4, a: n * o.each * STEPS, b: (n + 1) * o.each * STEPS, pass: n >> 2, bar: n % 4, arc: .85, sing: false, base: 0 }; }
@@ -404,7 +444,32 @@ function writtenHerringRemade(v, P, o) {
   }
   return out;
 }
+function writtenMooringPiet(P, o) {
+  if (P % STEPS) return [];
+  const p = ((P / STEPS) % 36 + 36) % 36, mode = o.piet36, out = [], sc = o.pietScale ?? 1;
+  const post = o.post ?? (mode === 'alone' ? 'none' : mode === 'remade' ? 'rope' : 'foot');
+  const wrist = o.wrist ?? (mode === 'together' || mode === 'loop');
+  const isStage = mode !== 'loop' && mode !== 'foot';
+  const add = (inst, pulses, midi, vel, keep, x) => out.push({ inst: `band-${inst}`, seat: `band-${inst}`, d: pulses * STEPS, midi, vel: vel * sc, keep, w: keep > .9 ? 1 : keep > .5 ? .8 : .4, start: false, gain: 1, free: true, ...x });
+  if (post === 'foot' && PIET_T_FEET.has(p)) {
+    const lvl = p === 24 ? 1.18 : 1;
+    out.push({ inst: 'band-bare-foot', seat: 'band-bare-foot', d: STEPS, midi: 0, vel: 3.9 * lvl * sc, keep: 2, w: 1, start: p === 0, gain: 1, free: true, exact: true, ending: isStage && p === 32 });
+  } else if (post === 'rope' && p === 0) {
+    out.push({ inst: 'band-rope', seat: 'band-rope', d: 2 * STEPS, midi: 0, vel: 4.0 * sc, keep: 2, w: 1, start: true, gain: 1, free: true, exact: true });
+  }
+  if (mode === 'foot') return o.band ? out : bandToPiano(out);
+  const rem = mode === 'remade';
+  const vList = rem ? PIET_T_REMADE_VIOLA : PIET_T_VIOLA;
+  for (const [st, d, m, vel, kv] of vList) if (st === p) add('soloviola', d, m, vel * 1.05, kv ?? 1.1, { tune: true, start: st === 4 || st === 12 || st === 20 || st === 28, ending: isStage && st >= 33 });
+  const cRow = rem ? PIET_T_REMADE_CELLO[p] : (p < 35 || wrist ? PIET_T_CELLO[p] : null);
+  if (cRow) add('cello', 1, cRow[0], cRow[1] * 1.14, cRow[2] ?? (p % 6 === 0 ? 1.1 : .55), { start: p === 0 || p === 12 || p === 24 || p === 30, ending: isStage && p >= 34 });
+  if (mode === 'together') {
+    for (const [st, m, vel, kv] of PIET_T_HORN) if (st === p && (st < 35 || wrist)) add('horn', 1, m, vel * .88, kv, { start: st === 0 || st === 6 || st === 12 || st === 18 || st === 24 || st === 30, ending: isStage && st === 35 });
+  }
+  return o.band ? out : bandToPiano(out);
+}
 function writtenChairs(v, P, o) {
+  if (o.piet36) return v === 0 ? writtenMooringPiet(P, o) : [];
   if (o.ending === 'herring' && o.plan === 1 && o.state?.[1] === 'remade') return writtenHerringRemade(v, P, o);
   const at = placeSeven(P, o), C = FIELDS_SEVEN[at.c], out = [], tape = v === TAPE, round = o.plan === 'round', p = (P - (at.start ?? at.a)) / STEPS, remade = o.state?.[v] === 'remade';
   const add = (seat, pulses, midi, vel, keep, x) => out.push({ seat, inst: SEATS[seat]?.[0], d: pulses * STEPS, midi, vel, keep, w: keep > .9 ? 1 : keep > .5 ? .8 : .4, start: false, gain: .47, level: true, ...x });
@@ -544,7 +609,7 @@ const CHAIR = [null, 'clarinet', 'bassclar', 'viola', null, 'marimba', 'combo'];
  * here (samples/make-band.py), so loudness inside a note is theirs too; and their room is loaded with them.
  */
 const BAND_LEVEL = .34; // brings the sketch to the level of the rest of the game
-const PAN_BAND = { marimba: [.46, .28], organ: [-.42, .4], bassclar: [-.1, .24], horn: [-.12, .36], clarinet: [.1, .34], viola: [-.52, .48], voice: [.36, .58], organ2: [.3, .4] };
+const PAN_BAND = { marimba: [.46, .28], organ: [-.42, .4], bassclar: [-.1, .24], horn: [-.12, .36], clarinet: [.1, .34], viola: [-.52, .48], soloviola: [-.14, .36], cello: [.18, .28], 'bare-foot': [.15, .30], rope: [-.16, .28], voice: [.36, .58], organ2: [.3, .4] };
 const ACCENT = { // how hard each note of the figure, each chord and each low note is played, in order
   '5+6': { fig: ['100 72 82 88 72 68 88 72 82 102 74 84 90 72 68 88 72 78 84 80', '100 72 86 90 76 68 88 72 86 102 74 84 92 74 68 88 72 78 82 80'], organ: ['95 70 100 74', '98 74 102 76'], bass: '100 76 102 78' },
   '7+4': { fig: ['100 72 82 88 72 68 88 72 84 70 98 76 88 105 76 88 72 90 74 86', '100 72 86 90 76 68 88 72 84 70 98 76 88 105 76 90 72 90 74 86'], organ: ['95 70 92 106 76', '98 72 94 106 78'], bass: '100 76 96 108 80' },
@@ -605,6 +670,7 @@ export const STRETCHES = {
   'rise':       { id: 'rise',       counts: 5,  unit: 3, rate: 45 / 46, tail: 0,      plan: 'rise' },
   'herring':    { id: 'herring',    counts: 13, unit: 3, rate: 1.101,   tail: 0,      plan: 'herring' },
   'mooring-noor': { id: 'mooring-noor', counts: 24, unit: 2, rate: 1,   tail: 0,      plan: 'mooring-noor' },
+  'mooring-piet': { id: 'mooring-piet', counts: 18, unit: 2, rate: 1,   tail: 0,      plan: 'mooring-piet' },
 };
 function buildStretches(list, basePd) {
   let step = 0, sec = 0;
@@ -649,7 +715,7 @@ function mapPd(tm, step) {
 }
 function chordAtStretchStep(stretches, P) {
   const last = stretches[stretches.length - 1];
-  if (P >= last.stepEnd) return last.plan === 'mooring-noor' ? 3 : 0; // Mooring ends on G, everything before it resolves to Am9
+  if (P >= last.stepEnd) return last.plan === 'mooring-noor' || last.plan === 'mooring-piet' ? 3 : 0; // Mooring ends on G, everything before it resolves to Am9
   const s = stretchForStep(stretches, P), lp = Math.floor((P - s.stepStart) / STEPS);
   if (s.plan === 'laying-out') {
     if (lp >= 66) return 1; // Fmaj7 seated cadence at pulses 66-67
@@ -659,12 +725,14 @@ function chordAtStretchStep(stretches, P) {
   if (s.plan === 'rise') return lp < 6 ? 2 : 3; // D6/9 (counts 1-2) -> G6/9 (counts 3-5)
   if (s.plan === 'herring') return lp < 13 ? 0 : lp < 26 ? 1 : lp < 32 || !s.isLast ? 2 : 3;
   if (s.plan === 'mooring-noor') return Math.floor(lp / 12) % 4;
+  if (s.plan === 'mooring-piet') return lp < 12 ? 0 : lp < 24 ? 1 : lp < 30 ? 2 : 3;
   return 0;
 }
 /** Maps 'band-*' stretch events to recorded 'piano' seats when arrangement === 'piano'. */
 function bandToPiano(list) {
-  const map = { 'band-clarinet': ['clarinet', 'clarinet', .9], 'band-bassclar': ['bassclar', 'bassclar', .75], 'band-horn': ['bassclar', 'bassclar', .8], 'band-organ': ['organ', 'organ', .75], 'band-chord': ['organ', 'organ', .6], 'band-marimba': ['marimba', 'marimba', .7], 'band-viola': ['viola', 'viola', .8], 'band-voice': ['voice', 'voice', .8] };
+  const map = { 'band-clarinet': ['clarinet', 'clarinet', .9], 'band-bassclar': ['bassclar', 'bassclar', .75], 'band-horn': ['bassclar', 'bassclar', .8], 'band-organ': ['organ', 'organ', .75], 'band-chord': ['organ', 'organ', .6], 'band-marimba': ['marimba', 'marimba', .7], 'band-viola': ['viola', 'viola', .8], 'band-soloviola': ['viola', 'viola', .85], 'band-cello': ['pedal', 'pedal', .65], 'band-voice': ['voice', 'voice', .8] };
   return list.flatMap((e) => {
+    if (e.inst === 'band-bare-foot' || e.inst === 'band-rope') return [{ ...e, inst: e.inst.slice(5), seat: null, gain: .47 }];
     if (e.inst === 'band-chord' && e.take?.chord != null) return ORGAN_CHORDS[e.take.chord].slice(0, 3).map((m) => ({ ...e, inst: 'organ', seat: 'organ', midi: m, vel: e.vel * .42, gain: .47, level: true }));
     const to = map[e.inst]; return to ? [{ ...e, inst: to[0], seat: to[1], vel: e.vel * to[2], gain: .47, level: true }] : [e];
   });
@@ -737,9 +805,13 @@ function writtenStretch(l, v, P) {
     return o.band ? out : bandToPiano(out);
   }
   if (s.plan === 'mooring-noor') { // the horn's line and the organ's posts, exactly as 'mooring-noor-certain' has them
-    const at = P - s.stepStart, noor = { ...o, band: true, plan: 2, intro: 0, tunes: [2], ending: s.isLast ? l.cue.ending : null, state: null };
+    const at = P - s.stepStart, noor = { ...o, band: true, plan: 2, intro: 0, tunes: [2], ending: s.isLast ? l.cue.ending : l.stretches[s.idx + 1]?.plan === 'mooring-piet' ? 'mooring-noor' : null, state: null }; // when his half follows, her half still ends as it does alone (D4 for one pulse, E4 for two, on her last count): his first pulse comes on the pulse after
     const list = [2, 0].flatMap((who) => writtenSeven(who, at, noor));
     return o.band ? list : bandToPiano(list);
+  }
+  if (s.plan === 'mooring-piet') { // Piet's half (Version T, together_wrist), joined straight onto Noor's last pulse
+    const at = P - s.stepStart;
+    return writtenMooringPiet(at, { ...o, piet36: 'together', post: 'foot', wrist: true, pietScale: .64 });
   }
   return [];
 }
@@ -851,7 +923,7 @@ function stillHoles(states) {
 const ALL = [0, 1, 2, 3, 4, 5, 6];
 const BASE = { voices: 7, order: ALL, add: [], only: null, extra: [], play: {}, focus: null, remade: [], memory: null, density: 1, levels: [1, 1, 1, 1, 1, 1, 1],
   octave: [0, 0, 0, 0, 0, 0, 0], sustain: 1, bright: 1, room: 1, level: 1, bed: 0, tram: 0, rain: 0, tape: .25, human: 1, people: .7, top: false, length: 0,
-  freeze: null, field: 180, moveTo: null, plan: null, each: null, intro: null, tunes: null, backwards: false, turn: 125, rest: 0, rotate: 0, enter: null, leave: null, settle: null, hold: false, gap: false, square: false, full: false, shift: null, flat: false, eleven: '5+6', short: false, rate: 1, fade: 2.5, cut: 0, ending: null, stretches: null, tempoMap: null };
+  freeze: null, field: 180, moveTo: null, plan: null, each: null, intro: null, tunes: null, backwards: false, turn: 125, rest: 0, rotate: 0, enter: null, leave: null, settle: null, hold: false, gap: false, square: false, full: false, shift: null, flat: false, eleven: '5+6', short: false, rate: 1, fade: 2.5, cut: 0, ending: null, stretches: null, tempoMap: null, piet36: null, post: null, wrist: null };
 const CUE_TABLE = {
   // nobody playing: a section left as stillness. The room is still on
   'left': { only: [], tape: 0, people: 1, fade: 1 },
@@ -869,15 +941,18 @@ const CUE_TABLE = {
   // piece so far: one continuous cue built from STRETCHES
   'top-herring': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['laying-out', 'rise', 'herring'], ending: 'herring' },
   'top-mooring-noor': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['laying-out', 'rise', 'herring', 'mooring-noor'], ending: 'mooring-noor' },
+  'top-mooring-piet': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['laying-out', 'rise', 'herring', 'mooring-noor', 'mooring-piet'], ending: 'mooring-piet' },
   'heart-herring': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['herring'], ending: 'herring' },
   'heart-mooring-noor': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['mooring-noor'], ending: 'mooring-noor' },
+  'heart-mooring-piet': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['mooring-piet'], ending: 'mooring-piet' },
   // Mooring
   'table-tap': { only: [2], play: { 2: 'knuckle' }, memory: 0, room: .4, level: .82, tape: .05, tunes: [2], intro: 0, top: true, human: .25, people: .2, fade: .6 },
   'exercise-book': { only: [3], play: { 3: 'chime' }, memory: 0, human: 2.2, bright: .8, room: .5, tape: .2, intro: 0, top: true, level: .8, fade: 1 },
   'mooring-noor-certain': { add: [2], focus: 2, voices: 2, memory: 0, top: true, intro: 0, length: 48, ending: 'mooring-noor' },
-  'mooring-piet-certain': { add: [3], focus: 3, voices: 2, memory: 0 },
+  'mooring-piet-certain': { only: [0], piet36: 'alone', post: 'none', wrist: false, memory: 0, level: .41, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, intro: 0, length: 36, ending: 'mooring-piet' },
   'mooring-certain': { add: [2, 3], tunes: [2, 3], voices: 3, memory: 0, level: .72, top: true, intro: 0 },
-  'mooring-together': { only: [2, 3], tunes: [2, 3], settle: { from: .55, to: 0, over: 120 }, tape: .15, top: true, intro: 0 },
+  'mooring-together': { only: [0], piet36: 'together', post: 'foot', wrist: true, memory: 0, level: .385, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, intro: 0, length: 36, ending: 'mooring-piet' },
+  'mooring-foot': { only: [0], piet36: 'foot', post: 'foot', wrist: false, memory: 0, level: .68, bright: 1.05, room: .8, tape: 0, human: 0, people: 0, top: true, intro: 0, length: 0, ending: null, cut: .42 },
   // Ebb
   'ebb-hum': { only: [4], turn: 9, play: { 4: 'hum' }, memory: .06, room: 1.7, level: .6, people: .5, intro: 0, top: true, fade: 4 },
   'ebb-certain': { add: [4], focus: 4, voices: 3, memory: 0 },
@@ -903,14 +978,16 @@ const CUE_TABLE = {
   'threshold': { turn: 30, rest: .24, top: true, voices: 2, order: [4, 2, 3, 0, 6, 5, 1], density: .3, sustain: 2.2, bright: .45, room: 1.4, level: .75, bed: .2, tape: 0, people: 1, fade: 6 },
   'ground': { voices: 0, bed: 1, room: 1.1, bright: .5, fade: 5 },
 };
-for (const id of ['herring', 'mooring-noor', 'mooring-piet', 'mooring', 'ebb', 'reeds']) {
+for (const id of ['herring', 'mooring-noor', 'mooring', 'ebb', 'reeds']) {
   const c = CUE_TABLE[`${id}-certain`]; CUE_TABLE[`${id}-remade`] = { ...c, remade: c.add, full: false, tape: .08 };
 }
 CUE_TABLE['herring-remade'] = { ...CUE_TABLE['herring-remade'], rate: .734, level: 1.08 };
 CUE_TABLE['mooring-noor-remade'] = { ...CUE_TABLE['mooring-noor-remade'], level: .85, tempoMap: [[0, 1], [16, 2 / 3], [34, 1]] };
+CUE_TABLE['mooring-piet-remade'] = { ...CUE_TABLE['mooring-piet-certain'], piet36: 'remade', post: 'rope', wrist: false, level: .415, tempoMap: [[0, 1], [28, 2 / 3]] };
 // for learning: the same music, but it follows setMemory while it plays
-for (const [id, from] of [['laying-out', 'laying-out-certain'], ['herring', 'herring-certain'], ['mooring-noor', 'mooring-noor-certain'], ['mooring-piet', 'mooring-piet-certain'], ['mooring', 'mooring-certain'],
+for (const [id, from] of [['laying-out', 'laying-out-certain'], ['herring', 'herring-certain'], ['mooring-noor', 'mooring-noor-certain'], ['mooring', 'mooring-certain'],
   ['ebb', 'ebb-certain'], ['reeds', 'reeds-certain'], ['holding', 'holding-certain'], ['inward', 'inward-solo']]) CUE_TABLE[`learn-${id}`] = { ...CUE_TABLE[from], memory: null, full: false, top: true, intro: 0, ...(id === 'herring' || id === 'mooring-noor' ? { length: 0, ending: null, cut: .42 } : {}) };
+CUE_TABLE['learn-mooring-piet'] = { ...CUE_TABLE['mooring-piet-certain'], piet36: 'loop', post: 'foot', wrist: true, memory: null, level: .42, length: 0, ending: null, cut: .42 };
 CUE_TABLE['learn-herring-rain'] = { ...CUE_TABLE['learn-herring'], rain: 1 }; // the same, learned out of doors: the rain of rain-square goes on under it
 const DEFAULT_CUES = Object.fromEntries(Object.entries(CUE_TABLE).map(([k, c]) => [k, { ...BASE, turn: c.only?.length < 3 ? 22 : c.voices < 4 ? 60 : 125, ...c }]));
 const MADE = { patten: .5, knuckle: .65 }; /* sound(): wood on wood stood out over the quiet cues */
@@ -952,7 +1029,7 @@ const SEND = [.8,     .95,  .6,   1,    1.35, .75,    .6,     .3,  .5,  .7,  .25
 const CHORUS = [0,    0,    0,    0,    0,    0,      0,      0,   0,   0,   0,    0];
 const INST = ['organ', 'clarinet', 'bassclar', 'viola', 'voice', 'marimba', 'combo', 'piano', 'solo', 'foot', 'kick', 'rail'];
 const TRIM = { organ: .125, clarinet: .135, bassclar: .165, horn: .17, viola: .108, voice: .14, marimba: .23, combo: .22, piano: .22, solo: .2, foot: .16,
-  pedal: .15, inbreath: .05, gasp: .035, bow: .03, thump: .05, chair: .03, page: .02, knuckle: .3, fingertip: .13, chime: .12, hum: .13, kick: .3, rail: .2, patten: .2, switch: .06, phone: .34, 'tram-door': .28, 'tram-leave': .25, 'ship-horn': .35, 'call-five': .2, 'call-six': .2, descent: .12 };
+  pedal: .15, inbreath: .05, gasp: .035, bow: .03, thump: .05, chair: .03, page: .02, knuckle: .3, fingertip: .13, chime: .12, hum: .13, kick: .3, rail: .2, patten: .2, switch: .06, phone: .34, 'tram-door': .28, 'tram-leave': .25, 'ship-horn': .35, 'bare-foot': 2.75, rope: 2.15, 'call-five': .2, 'call-six': .2, descent: .12 };
 
 /** Recordings that will do for an instrument that has none of its own. */
 const STAND_IN = { bassclar: 'clarinet', solo: 'organ', descent: 'pedal' }, STRUCK = ['piano', 'marimba'];
@@ -1011,7 +1088,7 @@ class Rig {
     this.lfos = [5.05, 4.62, 5.43, .19].map((f) => { const o = ctx.createOscillator(); o.frequency.value = f; o.start(); return o; });
     this.strips = Array.from({ length: PARTS }, (_, v) => this.makeStrip(v));
     this.seats = {};
-    this.phoneBuf = null; this.phoneOut = null; this.tramBufs = {}; this.tramOut = null; this.quayBufs = {}; this.quayOut = {};
+    this.phoneBuf = null; this.phoneOut = null; this.tramBufs = {}; this.tramOut = null; this.quayBufs = {}; this.quayOut = {}; this.hallBufs = {}; this.lastHall = {};
   }
 
   /** The cassette. In series and always present; at 0 it is transparent, so nothing combs or switches. */
@@ -1295,7 +1372,79 @@ class Rig {
   bqBP(x, lo, hi, sr) { return this.bqLP(this.bqHP(x, lo, sr), hi, sr); }
   bqFormant(x, freq, bw, sr) { const r = Math.exp(-Math.PI * bw / sr), w = 2 * Math.PI * freq / sr; return this.bqRun(x, 1 - r, 0, -(1 - r), -2 * r * Math.cos(w), r * r); }
   bqNotch(x, freq, q, sr) { const w = 2 * Math.PI * freq / sr, a = Math.sin(w) / (2 * q), d = 1 + a; return this.bqRun(x, 1 / d, -2 * Math.cos(w) / d, 1 / d, -2 * Math.cos(w) / d, (1 - a) / d); }
+  bqPeak(x, fc, q, gainDb, sr) { const A = 10 ** (gainDb / 40), w = 2 * Math.PI * clamp(fc, 20, .45 * sr) / sr, c = Math.cos(w), a = Math.sin(w) / (2 * q), d = 1 + a / A; return this.bqRun(x, (1 + a * A) / d, -2 * c / d, (1 - a * A) / d, -2 * c / d, (1 - a / A) / d); }
   gauss(n, seed) { const r = rng(seed), a = new Float64Array(n); for (let i = 0; i < n; i++) a[i] = (r() + r() + r()) * .8; return a; }
+
+  /** Noor's bare foot flat on varnished hall floorboards (from design/chapter4/music/sketch/instruments4.py). */
+  makeBareFoot(seed, variation = 0) {
+    const sr = this.ctx.sampleRate, n = Math.floor(.24 * sr), v = 1 + .04 * variation;
+    const cav = this.bqBP(this.gauss(n, seed), 62 * v, 195 * v, sr);
+    const wood = this.bqBP(this.gauss(n, seed + 1), 210 * v, 540 * v, sr);
+    const slap = new Float64Array(n);
+    [[0, 1, .0075, 2], [.0055, .72, .0095, 4]].forEach(([dt, amp, tau, off]) => {
+      const i0 = Math.floor(dt * sr), m = Math.min(n - i0, Math.floor(.05 * sr));
+      if (m <= 12) return;
+      const sm = this.bqBP(this.gauss(m, seed + off), 520, 2100, sr), sh = this.bqBP(this.gauss(m, seed + off + 1), 1900, 4400, sr);
+      for (let i = 0; i < m; i++) slap[i0 + i] += amp * (.85 * sm[i] + .34 * sh[i]) * Math.exp(-(i / sr) / tau);
+    });
+    let y = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      const t = i / sr, att = Math.min(1, t / .0014);
+      const board = .62 * Math.sin(2 * Math.PI * 86 * v * t) * Math.exp(-t / .018);
+      y[i] = (cav[i] * 1.45 * Math.exp(-t / .024) + board + wood[i] * 1.15 * Math.exp(-t / .014) + slap[i]) * att;
+    }
+    y = this.bqLP(this.bqPeak(this.bqHP(y, 48, sr), 920, 1.3, 2.5, sr), 4600, sr);
+    let pk = 1e-6; for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(y[i]));
+    const buf = this.ctx.createBuffer(1, n, sr), d = buf.getChannelData(0), sc = .80 / pk;
+    for (let i = 0; i < n; i++) d[i] = y[i] * sc;
+    return buf;
+  }
+  /** Heavy 9 m braided hemp rope dropped onto wooden floorboards (from instruments4.py). */
+  makeFallingRope(seed, variation = 0) {
+    const sr = this.ctx.sampleRate, n = Math.floor(.78 * sr), v = 1 + .04 * variation;
+    let y = new Float64Array(n);
+    const coils = [
+      [0, .58, 120, 380, .013, .016], [.068, .44, 140, 460, .011, .014], [.132, .96, 82, 300, .018, .022],
+      [.215, .72, 105, 360, .015, .019], [.308, .50, 130, 440, .013, .016], [.405, .34, 155, 520, .011, .014], [.495, .20, 180, 620, .009, .012],
+    ];
+    coils.forEach(([dt, amp, lo, hi, tb, tf], ci) => {
+      const i0 = Math.floor(dt * sr), m = Math.min(n - i0, Math.floor(.16 * sr));
+      if (m < 20) return;
+      const wd = this.bqBP(this.gauss(m, seed + ci * 3), lo * v, hi * v, sr);
+      const hm = this.bqBP(this.gauss(m, seed + ci * 3 + 1), 480, 1850, sr);
+      const fb = this.bqBP(this.gauss(m, seed + ci * 3 + 2), 1850, 3600, sr);
+      for (let i = 0; i < m; i++) {
+        const tt = i / sr, att = Math.min(1, tt / .0038);
+        y[i0 + i] += amp * att * (.95 * wd[i] * Math.exp(-tt / tb) + .58 * hm[i] * Math.exp(-tt / tf) + .16 * fb[i] * Math.exp(-tt / (tf * .55)));
+      }
+    });
+    const sl = this.bqBP(this.gauss(n, seed + 50), 620, 2600, sr);
+    for (let i = 0; i < n; i++) {
+      const t = i / sr, env = clamp((t - .04) / .08) * Math.exp(-Math.max(0, t - .20) / .18);
+      y[i] += .16 * sl[i] * env;
+    }
+    y = this.bqLP(this.bqHP(y, 55, sr), 3500, sr);
+    let pk = 1e-6; for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(y[i]));
+    const buf = this.ctx.createBuffer(1, n, sr), d = buf.getChannelData(0), sc = .36 / pk;
+    for (let i = 0; i < n; i++) d[i] = y[i] * sc;
+    return buf;
+  }
+  hallTakes(kind) {
+    return this.hallBufs[kind] ||= (kind === 'bare-foot'
+      ? [-.6, 0, .6].map((v, i) => this.makeBareFoot(910 + i * 20, v))
+      : [-.5, .5].map((v, i) => this.makeFallingRope(970 + i * 60, v)));
+  }
+  playHall(kind, dest, n) {
+    this.bandRoom();
+    const { ctx } = this, takes = this.hallTakes(kind), last = this.lastHall[kind] ?? -1;
+    const idx = takes.length === 1 ? 0 : (last + 1 + Math.floor((n.seed || 0) * (takes.length - 1))) % takes.length;
+    this.lastHall[kind] = idx;
+    const buf = takes[idx], s = ctx.createBufferSource(), out = ctx.createGain(), peak = n.vel * n.gain;
+    s.buffer = buf; out.gain.value = 0; out.gain.setValueAtTime(peak, n.t);
+    s.connect(out).connect(dest); const end = n.t + buf.duration; s.start(n.t); s.stop(end);
+    const note = { start: n.t, end, done: false, fadeAt: (at, tau = .02) => { if (note.done) return; glide(out.gain, 0, Math.max(ctx.currentTime, at || 0), tau); }, stop: (at) => { if (note.done) return; const k = Math.max(ctx.currentTime, at || 0); if (k < n.t) { out.gain.cancelScheduledValues(0); out.gain.setValueAtTime(0, k); try { s.stop(k); } catch {} note.done = true; } else { glide(out.gain, 0, k, .006); try { s.stop(k + .045); } catch {} } } };
+    s.onended = () => { out.disconnect(); note.done = true; }; return note;
+  }
 
   /** Container ship's deep pneumatic air horn (95.5 Hz + 96.3 Hz + 120.2 Hz chime, off concert pitch), wet quay slaps. */
   makeShipHorn() {
@@ -1434,7 +1583,8 @@ class Rig {
 
   /** One note. Returns { stopAt, stop(t) }. */
   play(inst, dest, n) {
-    if (inst.startsWith('band-')) { const x = this.playBand(inst, dest, n); if (x) return x; inst = { chord: 'organ', organ2: 'combo' }[inst.slice(5)] || inst.slice(5); n = { ...n, gain: n.gain * .5 }; } // not loaded: the synthesised stand-in
+    if (inst === 'band-bare-foot' || inst === 'band-rope' || inst === 'bare-foot' || inst === 'rope') return this.playHall(inst.replace(/^band-/, ''), dest, n);
+    if (inst.startsWith('band-')) { const x = this.playBand(inst, dest, n); if (x) return x; inst = { chord: 'organ', organ2: 'combo', soloviola: 'viola', cello: 'pedal' }[inst.slice(5)] || inst.slice(5); n = { ...n, gain: n.gain * .5 }; } // not loaded: the synthesised stand-in
     const taken = this.recording(inst, n); if (taken) return this.playRecording(taken, inst, dest, n);
     const { ctx, waves: W } = this, { t, dur, midi, vel, m, bright, det, detEnd } = n;
     const f = mtof(midi), peak = TRIM[inst] * vel * n.gain, soft = m * m;
@@ -1669,9 +1819,10 @@ class Engine {
 
   /** Open or close voice v. The first player's part comes from several chairs, which open and close together. */
   open(l, v, x, t, tau) { glide(l.gains[v].gate.gain, x, t, tau); if (v === 0 || v === TAPE) for (const s of Object.values(l.seats[v] || {})) glide(s.gate.gain, x, t, tau); }
-  startCue(id, cue, { from, now = false, eleven, tape, memory, rate } = {}) {
+  startCue(id, cue, { from, now = false, eleven, tape, memory, rate, post, wrist } = {}) {
     if (this.s.g && SEVEN_CUES[id]) cue = { ...cue, ...SEVEN_CUES[id], ...(this.s.band && BAND_CUES[id]) };
     if (this.s.band && BAND_LOUD[sectionOf(id)]) cue = { ...cue, level: cue.level * BAND_LOUD[sectionOf(id)] };
+    if (post !== undefined || wrist !== undefined) cue = { ...cue, ...(post !== undefined ? { post } : {}), ...(wrist !== undefined ? { wrist: !!wrist } : {}) };
     const bar = cue.bar && !now && this.current?.score.plan === 'laying' && !this.current.cue.freeze && from == null; // it waits for the end of the eleven that is playing
     const old = this.current, cutOld = !!(old && old.cue.cut), t = this.ctx.currentTime + (old || !cue.people || now ? .06 : .5); // from silence, leave time for somebody to breathe in
     if (id === 'inward-wing' && this.s.tape == null) this.s.tape = 0; // the tape comes off here and stays off
@@ -1711,7 +1862,8 @@ class Engine {
       glide(fade.gain, 1, at - .05, old && !bar && !cutOld ? cue.fade / 4 : .02);
       return { gate, fade };
     });
-    layer.seats = {}; if (this.s.g) for (const v of [0, TAPE]) if (cue.only ? layer.on[v] : v === 0) layer.seats[v] = Object.fromEntries((this.s.band && v === 0 ? ['organ', 'pedal', ...['marimba', 'organ', 'bassclar', 'clarinet', 'viola', 'voice', ...(cue.stretches ? ['horn'] : [])].map((x) => `band-${x}`)] : ['lead', 'hand', 'low', 'organ', 'pedal', 'bassclar', 'viola', 'marimba']).map((k) => {
+    const pietSeats = cue.piet36 || cue.stretches?.includes('mooring-piet') ? ['horn', 'soloviola', 'cello', 'bare-foot', 'rope'] : [];
+    layer.seats = {}; if (this.s.g) for (const v of [0, TAPE]) if (cue.only ? layer.on[v] : v === 0) layer.seats[v] = Object.fromEntries((this.s.band && v === 0 ? ['organ', 'pedal', ...[...new Set(['marimba', 'organ', 'bassclar', 'clarinet', 'viola', 'voice', ...(cue.stretches ? ['horn'] : []), ...pietSeats])].map((x) => `band-${x}`)] : ['lead', 'hand', 'low', 'organ', 'pedal', 'bassclar', 'viola', 'marimba']).map((k) => {
       const gate = g(0), fade = g(0); gate.connect(fade).connect(this.rig.seat(k).input); glide(fade.gain, 1, at - .05, old && !bar && !cutOld ? cue.fade / 4 : .02); return [k, { gate, fade }]; }));
     if (cue.bed || cue.tram || cue.people || cue.rain) this.startBed(layer, old);
     if (old) {
@@ -1732,7 +1884,7 @@ class Engine {
   }
   compose(l) {
     const c = l.cue, tunes = c.tunes ?? (c.plan === 'round' ? ALL : [c.focus ?? (c.only ? (c.only.includes('tape') ? 0 : c.only.find((x) => x < 7)) : l.on.findIndex((x) => x))]), first = tunes[0] ?? c.focus ?? c.only?.find((x) => x < 7) ?? 0;
-    l.score = { g: this.s.g, band: this.s.band, tap: !!c.play[0], knuckle: c.play[2] === 'knuckle', tape: !!c.only?.includes('tape'), plan: c.plan ?? (first > 0 && first < 7 ? first : 'laying'), each: c.each, intro: c.intro ?? undefined, backwards: c.backwards, tunes, piano: this.s.arrangement !== 'old-organ', F: l.cue.field * STEPS, freeze: l.cue.freeze, eleven: l.eleven, short: l.cue.short, square: l.cue.square, full: !!l.cue.full, hold: l.cue.hold, gap: l.cue.gap, moveTo: l.cue.moveTo, turn: l.cue.turn, ending: l.cue.ending, seed: this.s.visit,
+    l.score = { g: this.s.g, band: this.s.band, tap: !!c.play[0], knuckle: c.play[2] === 'knuckle', tape: !!c.only?.includes('tape'), plan: c.plan ?? (first > 0 && first < 7 ? first : 'laying'), each: c.each, intro: c.intro ?? undefined, backwards: c.backwards, tunes, piano: this.s.arrangement !== 'old-organ', F: l.cue.field * STEPS, freeze: l.cue.freeze, eleven: l.eleven, short: l.cue.short, square: l.cue.square, full: !!l.cue.full, hold: l.cue.hold, gap: l.cue.gap, moveTo: l.cue.moveTo, turn: l.cue.turn, ending: l.cue.ending, piet36: c.piet36, post: c.post, wrist: c.wrist, seed: this.s.visit,
       state: ALL.map((v) => (l.cue.remade.includes(v) || (!l.cue.only && !l.cue.add.includes(v) && this.s.voices[v] === 'remade') ? 'remade' : true)) };
   }
   setEleven(mode) {
@@ -1945,6 +2097,7 @@ class Engine {
       else if (n.end > resumeTime + .04) n.fadeAt?.(resumeTime, .025);
     }
     w.end = resumeTime; w.dur = resumeTime - w.start; w.resumed = false; w.faded = null;
+    w.returnEnd = w.step < l.stretchEnd ? w.step + stretchForStep(l.stretches, w.step).unit * STEPS : l.stopAt;
     l.waits.push(w); l.activeWait = null;
     this.tick();
     return this.heardTime(resumeTime);
@@ -1959,7 +2112,7 @@ class Engine {
       const list = writtenStretch(l, 0, Q);
       list.forEach((e, k) => {
         const inst = l.cue.play[0] || e.inst || INST[0];
-        if (e.ring || inst === 'band-marimba' || inst === 'marimba' || inst === 'piano') return;
+        if (e.ring || inst === 'band-marimba' || inst === 'marimba' || inst === 'piano' || inst === 'band-cello' || inst === 'band-bare-foot' || inst === 'band-rope' || inst === 'bare-foot' || inst === 'rope') return;
         const startSec = tQ + ((e.late || 0) + (e.after || 0)) * sQ.pd;
         const origDur = e.sec ?? e.d * sQ.pd, rem = startSec + origDur - tH;
         if (rem <= .08) return;
@@ -2113,8 +2266,9 @@ class Engine {
             const endAt = this.timeAt(l, l.next);
             if (this.current === l) this.onEnd?.(l.id, endAt);
             if (l.cue.ending) {
-              l.endSilenceAt = endAt + (l.cue.ending === 'mooring-noor' ? 2.6 : 3.8);
-              if (l.bed) for (const p of Object.values(l.bed.parts)) glide(p.bus.gain, 0, l.endSilenceAt, l.cue.ending === 'mooring-noor' ? .35 : .55);
+              const shortEnd = l.cue.ending === 'mooring-noor' || l.cue.ending === 'mooring-piet';
+              l.endSilenceAt = endAt + (shortEnd ? 2.6 : 3.8);
+              if (l.bed) for (const p of Object.values(l.bed.parts)) glide(p.bus.gain, 0, l.endSilenceAt, shortEnd ? .35 : .55);
             }
           }
           if (!l.cue.ending) this.people(l, l.next, this.timeAt(l, l.next), now);
@@ -2173,7 +2327,8 @@ class Engine {
   }
 
   note(l, v, e, P, k, t, now, meta = null) {
-    const { cue } = l, pd = e.pd || (l.stretches ? stretchForStep(l.stretches, P).pd : l.tempoMap ? mapPd(l.tempoMap, P) : l.pd), m = this.memoryFor(l), long = e.d >= 8, handed = cue.play[v], inst = handed || e.inst || INST[v];
+    const returnFull = !!(l.stretches && !meta?.vamp && l.waits.some((w) => P >= w.step && P < w.returnEnd));
+    const { cue } = l, pd = e.pd || (l.stretches ? stretchForStep(l.stretches, P).pd : l.tempoMap ? mapPd(l.tempoMap, P) : l.pd), m = returnFull ? 0 : this.memoryFor(l), long = e.d >= 8, handed = cue.play[v], inst = handed || e.inst || INST[v];
     if (e.optional && !this.rig.takes[inst]?.length) return;
     if (handed && (e.inst === 'inbreath' || (e.inst === 'pedal' && handed !== 'fingertip'))) return;
     if (e.late || e.after) t += ((e.late || 0) + (e.after || 0)) * pd;
@@ -2185,12 +2340,12 @@ class Engine {
     // passing notes. The low notes and the first and last note of each phrase stay, so that the count can always be found
     if (m > 0 && m + (r1 - .5) * .16 > (e.keep ?? .3 + .5 * e.w)) return;
     const c = hP / 2, wander = Math.sin(c * (.071 + v * .0113) + v * 2.1) * .65 + Math.sin(c * (.173 + v * .017) + v * 4.4) * .35;
-    const shift = e.tie ? 0 : m ** 1.5 * pd * (e.start || e.keep > 1 ? .12 : .4) * (wander + (r2 - .5) * .7); // unsure hands hesitate; they do not lose the pulse
+    const shift = e.tie || e.exact ? 0 : m ** 1.5 * pd * (e.start || e.keep > 1 ? .12 : .4) * (wander + (r2 - .5) * .7); // unsure hands hesitate; they do not lose the pulse
     // and before any of that, people (see PLAYERS)
-    const who = PLAYERS[v], H = cue.human * 1.6, F = l.score.F, own = !e.inst || v === 0, leap = !e.tie && own && this.lastMidi[v] ? e.midi - this.lastMidi[v] : 0;
-    const [ms, bent] = e.tie ? [0, 0] : habit(v, P, F, e.midi, leap, this.ruth, e.inst); if (!e.tie && own && e.inst !== 'pedal') this.lastMidi[v] = e.midi;
-    const late = e.tie ? 0 : ms + together(P, F) + who.hand * (1 + .8 * (P % F) / F) * this.bell(P, v, 20 + k); if (!e.tie && v === 0 && !e.inst) this.ruth = late;
-    const body = e.tie ? 0 : (H * late + this.leanFor(l)) / 1000;
+    const who = PLAYERS[v], H = cue.human * 1.6, F = l.score.F, own = !e.inst || v === 0, leap = !e.tie && !e.exact && own && this.lastMidi[v] ? e.midi - this.lastMidi[v] : 0;
+    const [ms, bent] = e.tie || e.exact ? [0, 0] : habit(v, P, F, e.midi, leap, this.ruth, e.inst); if (!e.tie && !e.exact && own && e.inst !== 'pedal') this.lastMidi[v] = e.midi;
+    const late = e.tie || e.exact ? 0 : ms + together(P, F) + who.hand * (1 + .8 * (P % F) / F) * this.bell(P, v, 20 + k); if (!e.tie && !e.exact && v === 0 && !e.inst) this.ruth = late;
+    const body = e.tie || e.exact ? 0 : (H * late + this.leanFor(l)) / 1000;
     const baseDur = l.tempoMap ? Math.max(pd * .5, this.timeAt(l, P + e.d) - t) : e.d * pd;
     let at = t + shift + body, dur = e.sec ?? baseDur * (long ? 1 : cue.sustain * (e.d === 1 ? .94 : .97)) * (1 + .05 * H * this.bell(P, v, 30));
     if (e.ring && inst === 'marimba') dur = .45; else if (inst.startsWith('band-') && e.sec == null) dur = baseDur; else if (['marimba', 'foot', 'knuckle', 'fingertip', 'kick', 'rail'].includes(inst)) dur = .2;
@@ -2210,7 +2365,7 @@ class Engine {
     const midi = e.midi + 12 * (cue.octave[v] || 0);
     // weight: a figure fades a little as it turns to wallpaper and is played afresh when something changes; arms tire
     const half = (hP % (F / 2)) / (F / 2), arms = v === 5 ? 1 - .14 * (hP % 80) / 80 : 1;
-    const vel = (cue.flat ? .72 : e.vel) * arms * Math.max(.35, 1 + H * (.05 - .1 * half + who.touch * .6 * this.bell(hP, v, 32 + hK))) * (1 - .3 * m * this.h(hP, v, 7));
+    const vel = e.exact ? e.vel : (cue.flat ? .72 : e.vel) * arms * Math.max(.35, 1 + H * (.05 - .1 * half + who.touch * .6 * this.bell(hP, v, 32 + hK))) * (1 - .3 * m * this.h(hP, v, 7));
     const note = this.rig.play(inst, (!handed && l.seats[v]?.[e.seat] || l.gains[v]).gate, { take: e.take, full: e.full ?? e.sec ?? baseDur, offset: e.offset || 0, tie: !!e.tie, t: at, dur, midi, vel, gain: e.gain ?? 1, level: e.level, m, bright: cue.bright, det, detEnd, seed: this.h(hP, v, 8) });
     if (meta) { if (meta.pieceStep != null) note.pieceStep = meta.pieceStep; if (meta.vamp) note.vamp = true; }
     l.notes.add(note);
@@ -2366,7 +2521,7 @@ function makeScore(options, offlineCtx) {
       if (id == null || id === 'off') { wanted = null; eng?.silence(2.5, true); return 'off'; }
       const k = resolveCue(id);
       if (opts.eleven && wanted?.id === k && opts.from == null) { wanted.opts = opts; eng?.setEleven(opts.eleven); return k; }
-      if (wanted?.id === k && opts.from == null && ended !== k) return k;
+      if (wanted?.id === k && opts.from == null && opts.post == null && opts.wrist == null && ended !== k) return k;
       wanted = { id: k, opts }; ended = null;
       if (eng) { eng.startCue(k, cues[k], opts); eng.tick(); }
       return k;
@@ -2462,8 +2617,9 @@ function makeScore(options, offlineCtx) {
       const t = Math.max(ctx.currentTime + .005, heardAt == null ? 0 : eng.toAudio(heardAt)) + delay;
       if (inst === 'phone') { if (stop || level <= 0) { eng.stopPhone(t); return true; } if (s.paused) return false; eng.playPhone({ t, vel: level, gain: 1 }); return true; }
       if (inst === 'tram-door' || inst === 'tram-leave') { if (s.paused) return false; eng.rig.playTram(inst, { t, vel: level, gain: 1 }); return true; }
-      if (ready) { const r = eng.rig, k = ['ship-horn', 'hum'].find(q => !r.quayBufs[q]); if (k) r.quayBufs[k] = k === 'hum' ? r.makeBeritHum() : r.makeShipHorn(); return true; } /* ready: build one of the quay's two long sounds ahead of its moment, and play nothing. Each takes a quarter of a second to make, which was a stopped picture as the ship's horn began */
+      if (ready) { const r = eng.rig; if (inst === 'bare-foot' || inst === 'rope') { r.hallTakes(inst); r.bandRoom(); return true; } const k = ['ship-horn', 'hum'].find(q => !r.quayBufs[q]); if (k) r.quayBufs[k] = k === 'hum' ? r.makeBeritHum() : r.makeShipHorn(); return true; } /* ready: build one of the quay's two long sounds ahead of its moment, and play nothing. Each takes a quarter of a second to make, which was a stopped picture as the ship's horn began */
       if (inst === 'ship-horn' || inst === 'hum') { if (stop || level <= 0) { eng.stopQuay(t, .012, false, inst); return true; } if (s.paused) return false; eng.playQuay(inst, { t, vel: level, gain: 1 }); return true; }
+      if (inst === 'bare-foot' || inst === 'rope') { if (s.paused) return false; const dest = eng.rig.takes['band-room']?.length ? eng.rig.seat(`band-${inst}`).input : eng.rig.strips[FEET].input; eng.rig.playHall(inst, dest, { t, vel: level * TRIM[inst], gain: 1, seed: Math.random() }); return true; }
       eng.rig.play(inst, eng.rig.strips[FEET].input, { t, dur: .28, midi: inst === 'gasp' ? 82 : 45, vel: level * (MADE[kind] ?? 1) * (kind === 'foot' && surface === 'wet' ? .5 : 1), gain: 1, m: 0, bright: 1, det: 0, detEnd: 0, surface, seed: Math.random() }); return true;
     },
     /** { slot: url | [urls] | { midi: url } }, see README. Safe before unlock. Resolves to { loaded, failed }. */

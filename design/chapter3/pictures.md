@@ -87,6 +87,16 @@ Wanted only if there is time. The decision to remake is made beside it, and the 
 
 ---
 
+## 8. The far bank at eleven (`far-bank`)
+
+**What the game needs:** the whole far bank in one picture, which is seen only in part and much larger, through the two barrels of Noor's binoculars, near the end of the chapter. The player steers over it, left and right and up and down. The game shows it 2.35 times as tall as the stage (`ZOOM` in `play/src/chapter3-farbank.js`; plan for 2.2 to 3). Where each thing is stands in one table at the top of that file. The school's window goes dark in code.
+
+> ONE picture at the widest shape and largest size the tool gives (21:9 if it can, otherwise 16:9, 4K if it can), with NO paper margin, NO frame and NO binocular circles. It is the whole far (west) bank at night seen from high up across a wide river. In it, well apart from each other, left to right: (1) far left, a bridge with one modern low-floor tram crossing, windows lit, nearly empty; (2) left of the middle, at the water's edge, a squat old brick weigh-house with one lamp over a big door; (3) right of the middle, a long old brick school, dark but for ONE lit upper window, a plain upright rectangle, with one small man standing in it facing us; (4) right, a tall plain hospital block with a few rows of windows lit; (5) on the river, a small ferry with a string of lights; (6) on the empty quay under a street lamp, a fox. Offices dark, a little rain, the top third dark plain sky. No lettering, nobody else readable.
+
+**In:** `design/chapter3/art/far-bank-2.jpg`, 2000 by 857, the second version. It also has a second bridge far off at the upper left with its two middle leaves raised for the night, a thin gilded spire, a dome, a pale building with columns, and a granite embankment with steps and lamps. `play/tools/pictures3.py` copies it as it is. If a larger one is made, only the file changes: the table is in pixels of a picture 2000 wide, whatever size the file is.
+
+---
+
 ## Not needed
 
 - The stage. This is the one chapter that doesn't go there.

@@ -21,7 +21,7 @@ export const WATCHED7 = {
     init(w, S) { const D = w.set.dance, B = w.set.beside; S.place = solo(w, D.x + B.x, D.z + B.z); S.on = { Emeric: begins7(w, 3248, S.place) }; },
     frame(w, S) { const b = w.people.Emeric.b, p = Math.min(10, 1 + S.t / SUNG7); five(w, p, 9); b.clip5 = { f: Math.min(3357, frame7(p)), place: S.place, own: S, loud: p < 9.9 ? .5 : 0 }; w.b.look = { x: b.x, y: 1, z: b.z }; } },
   'holding-place': { len: 30 * SUNG7 + .6, held: 3611, wing: 1,
-    init(w, S) { S.place = solo(w, w.set.seven.emeric[0], w.set.seven.emeric[1]); S.on = { Emeric: begins7(w, 3248, S.place) }; },
+    init(w, S) { S.place = solo(w, w.set.seven.emeric[0], w.set.seven.emeric[1]); S.on = { Emeric: begins7(w, 3248, S.place), Berit: wing(w) }; },
     frame(w, S) { const p = Math.min(31, 1 + S.t / SUNG7); five(w, p, 30, .6); w.people.Emeric.b.clip5 = { f: frame7(p), place: S.place, own: S, loud: p < 17 ? .5 : 0 }; } },
   'holding-restored': { len: 45 * SUNG7, cue: 'holding-certain', wing: 1, init: seven,
     frame(w, S, dt) { const p = 1 + S.t / SUNG7, q = Math.min(31, p); five(w, p, 45, .7); w.people.Emeric.b.clip5 = { f: frame7(q), place: S.place, own: S, loud: p < 17 ? .5 : 0 }; S.six.show(S, q, dt, lift(p)); } },
@@ -53,6 +53,9 @@ export function watch7On(w, dt) {
 }
 export function endWatch7(w) { const S = w.watch7; if (!S) return; w.watch7 = w.watch3 = null; for (const b of [w.b, ...Object.values(w.people || {}).map(P => P.b)]) { if (b.clip5?.own === S) b.clip5 = null; b.air5 = null; b.head7 = null; } if (w.finale?.kind === 'watched7') w.finale = null; void clamp; }
 export function watch7View(w) {
-  const S = w.watch7; if (!S) return null; if (S.D.wing) return w.hold_([[{ x: w.set.at.wing.x, z: 2.4 }, .3, 0], [{ x: 7.75, z: 2.4 }, 0, .4]], .5); if (S.id === 'holding-left') return w.hold_([[{ x: w.set.at.wing.x, z: 2.4 }, .3, 0], [{ x: 7.75, z: 2.4 }, 0, .4]], .46);
-  const D = w.set.dance, B = w.set.beside, x = D.x + B.x; return w.hold_([[{ x, z: D.z + B.z }, 1.3, 0], [{ x: x + 3.8, z: D.z + B.z }, 0, 1.2]], .5);
+  const S = w.watch7; if (!S) return null; if (S.D.wing) return w.hold_([[{ x: 1.25, z: 2.4 }, .05, 0], [{ x: 7.55, z: 2.4 }, 0, .2]], .5); if (S.id === 'holding-left') return w.hold_([[{ x: 1.25, z: 2.4 }, .05, 0], [{ x: 7.55, z: 2.4 }, 0, .2]], .46);
+  const D = w.set.dance, B = w.set.beside, x = D.x + B.x, E = w.people?.Emeric;
+  if (S.id === 'holding-short' && !S.ready && E && E.b.x < x - .8) return w.hold_([[E.b, 1.1, 1.6]], .5);
+  if (S.id === 'holding-short' && S.done && E) return w.hold_([[E.b, .9, .6], [w.b, .6, .9]], .52);
+  return w.hold_([[{ x, z: D.z + B.z }, 1.3, 0], [{ x: x + 3.8, z: D.z + B.z }, 0, 1.2]], .5);
 }

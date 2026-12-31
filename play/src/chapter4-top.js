@@ -1,7 +1,7 @@
 // "From the top" in the school hall: everything Berit has got back so far in one run, frames 160 to 2561. It is chapter five's run (chapter5-top.js) without Ebb, and with his half danced with its keys, in the middle of a hall twelve metres long.
-//   Top4        from the top. The cue `top-mooring-noor` plays to the end of her half, and his half is danced to the page's own count, because the score has no cue that goes on into it
+//   Top4        from the top. Plays `top-mooring-piet` all the way through his half on its stretch
 //   TopHeart4   the same by heart
-//   HisHeart4   his half alone, by heart. The page keeps the count, and Piet's own music plays along with it and waits when she waits
+//   HisHeart4   his half alone, by heart, on `heart-mooring-piet` (starting at pulse 4, his count 1)
 import { Top } from './top.js';
 import { heart } from './heart.js';
 import { Top5 } from './chapter5-top.js';
@@ -19,7 +19,7 @@ const ALONE = [{ ...HIS, frames: [2183, 2183], per: 24, counts: 2, way: 'rest' }
 
 export class Top4 extends Top5 {
   constructor(w, id, data, o) {
-    super(w, id, { parts: PARTS4, ...data }, o); this.cue5 = 'top-mooring-noor'; this.full5 = false; const dz = w.set.dance.z - this.stand.z, dx = data.shift || 0; for (const P of new Set(this.parts.map(p => p.place))) { P.z += dz; P.x += dx; } this.stand = this.startAt = begins5(w, this.parts[0].frames[0], this.parts[0].place); this.z5 = this.stand.z;
+    super(w, id, { parts: PARTS4, ...data }, o); this.cue5 = data.cue5 || 'top-mooring-piet'; this.full5 = true; const dz = w.set.dance.z - this.stand.z, dx = data.shift || 0; for (const P of new Set(this.parts.map(p => p.place))) { P.z += dz; P.x += dx; } this.stand = this.startAt = begins5(w, this.parts[0].frames[0], this.parts[0].place); this.z5 = this.stand.z;
   }
   down1(k, swap) { return TUNE.pressMode ? !!this.virtual?.[k] : !!HELD4[k] && (!swap || this.order.filter(q => HELD4[q]).at(-1) === k); }
   held(k) { return TUNE.pressMode ? !!this.virtual?.[k] : !!HELD4[k]; }
@@ -37,9 +37,7 @@ export class Top4 extends Top5 {
 }
 export const TopHeart4 = heart(Top4);
 export class HisHeart4 extends TopHeart4 {
-  constructor(w, id, data, o) { super(w, id, { ...data, parts: ALONE, shift: 0 }, o); }
-  begin() { this.cued = 1; this.lost = 0; this.mute(); this.plays(0); }
-  plays(g) { this.on4 = 1; this.w.sound.cue('mooring-piet-certain', { from: Math.round(2 * Math.max(0, g)) % 48, now: true }); }
-  update(dt) { super.update(dt); if (!this.running || this.over || !this.silent) return; if (this.hang?.said && this.on4) { this.on4 = 0; this.w.sound.cue('off'); } else if (!this.on4 && !this.hang && !this.waiting) this.plays(this.g - 2); }
+  constructor(w, id, data, o) { super(w, id, { ...data, parts: ALONE, shift: 0, cue5: 'heart-mooring-piet' }, o); }
+  begin() { const s = this.w.sound; this.cued = 1; this.lost = 0; if (s.score?.context?.state === 'running') s.cue(this.cue5, { from: 4, now: true, memory: 'follow' }); else this.mute(); }
   view() { const w = this.w; return w.hold_([[w.b, 1.6, 1.7]], .5); }
 }

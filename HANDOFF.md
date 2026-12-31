@@ -40,6 +40,7 @@ Commit `d674546` is the last build of the shop slice alone. Main now holds the w
 
 - The branch `render/gpu-quality` is merged. Main holds everything, and work goes on there.
 - Top quality only: no automatic quality choice by the game, no frame-rate watchdog, no fallback to a lower level. `?figure=plain` by address is for testing.
+- Top quality is not photographic: **the hand must show** (the developer, 31 December: "imperfection as artistic hallmark"). A line that wobbles, a wash that misses its outline, two eyes that are not quite a pair are the look, not faults to mend. Who a person is comes from their portrait; how they are drawn comes from the game: a face is drawn with the same few lines and flat washes as a hand or a foot. Where a mend would make something more exact and less drawn, choose drawn. This does not loosen the body's rules: nothing through anything, feet on the floor, hands on what they hold.
 - She moves only while the player holds a direction key. Nothing may walk her anywhere. The exceptions are in `play/README.md` under "Hands".
 - Do not download footage, models or programs without asking the developer. The build's one dependency, esbuild, is the exception where npm works.
 - `play/dist/`, `index.html`, `cg.html` and `shell/dist/dance.html` are built, never edited or merged by hand. Rebuild them after any change to `play/src/`, `src/`, `score/`, `story/` or `motion/`.

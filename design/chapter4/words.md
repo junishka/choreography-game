@@ -4,9 +4,11 @@ Counted as chapter three's is counted: every line of the story, and the answers 
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 1429 | piet-classroom 635, school-hall 794 |
-| leave | 1424 | piet-classroom 635, school-hall 789 |
-| remake | 1439 | piet-classroom 635, school-hall 804 |
+| restore | 1449 | school-street 28, piet-classroom 609, school-hall 812 |
+| leave | 1444 | school-street 28, piet-classroom 609, school-hall 807 |
+| remake | 1459 | school-street 28, piet-classroom 609, school-hall 822 |
+
+The table was counted again on 31 December, when the street was put before the classroom (`node story/check/words.cjs 4`): the street took the chapter's first two sentences from the classroom, and what is looked at on the way is said in passing and not counted. The numbers in the next paragraph are from before that.
 
 All 108 different paths were walked, with each of the three decisions about Noor's half and with her letter carried or not. The shortest is 1415 words, the longest 1455, the mean 1433. Chapter three as it stands today, counted the same way, has a mean of 1,417. Whether Berit found the egg cup in Noor's cab, and whether she offered Oskar for the rope, change one line each.
 
@@ -14,10 +16,18 @@ The path below went before: Noor's half restored, and her letter carried across 
 
 ## One whole path, ending in "restore"
 
+### school-street
+
+*[Over the picture: Wednesday, ten to four. School is over.]*  
+Piet Sorley danced the other half of Mooring, and he was looking straight at you that night. He teaches ten-year-olds now, on the far side of the river.  
+*[Aim: Find the way in to Piet's school.]*  
+
+- **Go in at the gate.**
+
+
 ### piet-classroom
 
-*[Over the picture: Wednesday, four o'clock. School is over.]*  
-Piet Sorley danced the other half of Mooring, and he was looking straight at you that night. He teaches ten-year-olds now, on the far side of the river.  
+*[Over the picture: In at the gate, and up the stairs.]*  
 *[Aim: Find out what Piet saw that night.]*  
 Piet: You're late. No, the clock's fast. You're exactly on time, I think.  
 Berit: Hello, Piet.  

@@ -11,7 +11,7 @@ import { KEYS4, HELD4, NAME4, FOLD_FRAME, frame4, FROM4, TO4, SUNG4, LEARN4 } fr
 import { begins4 } from './chapter4-clip.js';
 import { step5, at5 } from './chapter5-move.js';
 import { aimed } from './whereto.js';
-import { go4, stay4, walking4, lifted, noise4 } from './chapter4-people.js';
+import { go4, stay4, walking4, lifted } from './chapter4-people.js';
 
 const LEAD = 2, MISS = 4;
 const AHEAD = { ahead: .2 };
@@ -41,6 +41,7 @@ export class Round4 extends Phrase3 {
   any() { return TUNE.pressMode ? Object.values(this.virtual || {}).some(Boolean) : Object.values(HELD4).some(Boolean); }
   get b() { return this.clock - this.callAt; } /* counts since the foot that calls her */
   here() { if (this.came) return true; this.wait4 += .016; if (!walking4(this.w) || this.wait4 > 14) this.came = 1; return !!this.came; }
+  cue(lead) { const d = this.data; this.w.sound.cue(d.cue, { from: (2 * ((this.c0 || 1) + 1 - lead) + 36) % 36, now: true, rate: SUNG4 / this.pace, post: d.feet ? 'foot' : 'none' }); }
   count_in() { this.state = 'wait'; if (this.data.cue) { this.cue(4); this.clock = -.08; } this.at = Math.ceil(this.clock + .06) + 4; }
 
   key(k, on) {
@@ -63,14 +64,14 @@ export class Round4 extends Phrase3 {
     else { this.state = 'next'; this.goAt = Math.ceil(this.clock + .12); this.hung[this.c0] = 1; this.lateIn = 1; }
   }
   call(dt) { // Noor's foot, and two
-    void dt; const b = this.b, was = this.callStep; if (!this.fallen && b >= 0) { this.fallen = 1; this.stomp(); if (this.data.cue) this.cue(LEAD); this.callStep = 1; } /* the music begins with her foot, two counts before the first of hers */
+    void dt; const b = this.b, was = this.callStep; if (!this.fallen && b >= 0) { this.fallen = 1; if (this.data.cue) this.cue(LEAD); else this.stomp(); this.callStep = 1; } /* the music begins with her foot, two counts before the first of hers */
     if (this.fallen) this.callStep = b >= LEAD - .5 ? 3 : b >= 1 ? 2 : 1; if (this.bad?.soon && this.callStep !== was && this.callStep !== 2) this.bad = null; /* once her foot has fallen, or it is time, `Too soon` is no longer true, and what to do now has to be read */
     if (this.state === 'next') { const f = this.keys[this.c0]; if (f.do === 'press' && !this.auto && !this.held(f.key)) this.state = 'call'; else if (this.clock >= this.goAt) { this.state = 'run'; this.c = this.c0; this.off = this.goAt - this.c0; this.got[this.c0] = 1; } }
     else if (this.auto && this.callStep === 3 && b >= LEAD - .04) this.enter();
     else if (this.fallen && b >= LEAD + MISS && !this.auto) { this.say('missed-entry', this.c0); this.fallen = 0; this.callStep = 0; this.callAt = Math.ceil(this.clock) + 4; }
     this.q = this.c0 - LEAD + Math.min(b, LEAD);
   }
-  stomp() { noise4(this.w.sound, 'foot', 1) || this.w.sound.make('thump', { level: .7 }); }
+  stomp() { this.w.sound.make('bare-foot', { level: 1 }); }
 
   update(dt) {
     const w = this.w, b = w.b; this.tick(dt); this.idle += dt; if (this.bad && (this.bad.t -= dt) <= 0) this.bad = null; this.shake = Math.max(0, this.shake - dt / .7);
@@ -82,7 +83,7 @@ export class Round4 extends Phrase3 {
     if (this.state === 'wait') { const f = this.keys[this.c0]; this.q = this.c0 + this.clock - this.at; if (this.clock >= this.at && here) { this.state = 'run'; this.off = this.at - this.c0; if (f.do !== 'press' || this.auto || this.held(f.key)) this.got[this.c0] = 1; w.sound.make('breath', { level: .4 }); } }
     if (this.state === 'call' || this.state === 'next') this.call(dt);
     const was = this.q; if (this.stay) this.staying(dt); else if (this.running) { this.run(dt); this.q = Math.max(this.q, this.c); this.goesOn(); }
-    if (this.running) for (const f of this.data.feet || []) if (was < f && this.q >= f) this.stomp();
+    if (this.running && !(this.data.cue && this.w.sound.playing(this.data.cue))) for (const f of this.data.feet || []) if (was < f && this.q >= f) this.stomp();
     if (this.idle > 14 && !this.told.help && this.state !== 'run' || this.hang?.t > 6 && !this.told.help) { this.told.help = 1; w.remark(this.id, 'help'); }
     const done = Object.keys(this.got).length / (this.c1 - this.c0 + 1); this.memory += ((this.hang ? .78 : .52 * (1 - done)) - this.memory) * (1 - Math.exp(-3 * dt)); w.sound.memory(this.memory); this.show();
   }
