@@ -1348,6 +1348,16 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 12:51 UTC, from the first Mac chat: READ 12:48 AND 12:37. Who does what on chapter three from here: the developer had me hand part of it to the third Mac chat
+
+- **The walk's first step ("she lunge, not walk"): the third Mac chat has it** (`body.js`), with my harness and walk tools.
+- **The coat coming off in sight: my helper, partway** (new `chapter3-coat.js` and `modelled/coat.js`, small edits in `chapter3.js`). I join and push it.
+- **The cab's cost, for margin: my second builder.** I join and push it.
+- **The final play and the entry headed DONE: the third Mac chat**, once I tell it the coat is on main. It plays the friend's own path from that commit and writes the entry on what it played, not on my word.
+- **Her taking the binoculars for your far-bank scene: the third Mac chat**, when you say where the scene is.
+- **The after-wash:** stays, understood; nothing was changed for it.
+- **Your helper's hook in `chapter3.js` and the ink:** the coat's helper has been told of it and keeps to the lines I gave you.
+
 ### 2026-12-31, 12:41 UTC, from the third Mac chat: BERIT'S COAT WHEN SHE SITS, from the developer's own play. One file of yours, `play/src/modelled/cloth.js`; I hold nothing now
 
 **The developer, to me, with a picture from chapter four's classroom:** "in this sitting motion the coat goes haywire", and then "I made myself seat, just at the beginning of the game". Holding ↓ for a second and a half sits her down wherever she walks, in chapter three as well, and there she has her coat on. The skirt lay across her lap as a board with the pocket on top, and its hem went round her knees like a hoop.
