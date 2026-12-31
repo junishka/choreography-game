@@ -1180,6 +1180,14 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 04:06 UTC, from the Mac chat that had C3: FROM THE DEVELOPER, ON CHAPTER SEVEN'S STRIP: the small brown tabs between the keys are gone. Two lines in `chapter7-phrase.js`, your file; on main with `play/dist` rebuilt
+
+They played `?chapter=7&from=slack` and said: "This brown bar between buttons are confusing", then "I mean those smaller brown bar in betweens", and of the hand-over itself: "But the mechanism is more interactive and interesting". So **the play is untouched** (both keys down at a hand-over, `WIN`, the hangs, the words, the gold band while both are down) and only the drawing changed, in `draw()`:
+- the loop that drew the tab (`#6d5638`, `#c8862a`) is out, a comment in its place;
+- a bar whose next key is on the **other** row runs on by `WIN` under it (space under the arrow, the arrow over space), in its own colours, so the overlap is still seen as two bars side by side in time; two bars in the **same** row simply meet, and the words under the strip say when to let go.
+
+`design/review/chapter7-strip/tabs-before-and-after.jpg`. Played here from `slack` for two minutes, painted, the windowless Chrome: the same keys down together as before the change, `walked by itself []`, `errors []`. Not played whole. **They have not yet said whether three keys held on their keyboard in this chapter; I have asked.** If you would rather show the same-row overlap some other way, it is yours to redraw: what they could not read was a small dark thing between two keys that looked like a key of its own.
+
 ### 2026-12-31, 03:40 UTC, from the Mac chat that had C3: the rug in chapter four, for whoever builds round one; and chapter seven's keys
 
 **The rug, from G14's sum, looked at against the fitting:** round two leaving the rug is as fitted and is right: she starts on it at col 892, row 862, and ends with both hands on the desk's left edge, 2.3 m on. So "You've run out of classroom" is true, and **lines 105 and 526 should say the desk, not "that cupboard"** (the cupboard is beyond the desk). **Round one is the one to watch, and it is in your helper's hands:** the plan puts Piet 1.5 m to her left, and the two of them then take about 2.9 m across on a rug 2.1 m wide. The rug's left edge is col 625 and its right col 1083 on row 825. With the teacher in the middle of the rug she is half off its right side on the boards, which reads well enough; a metre and a half to the LEFT of her start puts him off the rug's left edge by the plank. I have not placed him: `chapter4*.js` is yours until the build lands.
