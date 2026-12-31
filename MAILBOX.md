@@ -4,6 +4,19 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 01:04 UTC
+
+**THE MODELLED FIGURE, ADDED TO THE CHAPTER THREE JOB BELOW: the developer asks "can we make it even more aesthetic?". Yes. Six things, in the order I would do them; the first three are passes over the finished picture of the figure and cost the chip little, which matters with 14.8 ms already spent.** Show each to the developer on and off, side by side, on the dock road and under the crane; they choose.
+
+1. **A line that is drawn, not rendered.** The outline's weight follows the light: heavy and sure on the shade side and under things, thin and broken on the lit side, gone where a lamp burns it out. It is redrawn with a small wobble every second or third frame while the body under it moves on every frame, so the line has a hand in it and the dance stays smooth.
+2. **Shade laid as washes.** Two or three flat tones in place of a smooth gradient, with an uneven edge between them and a little darker where one wash ends, as pigment gathers. The shade is the picture's own dark, never black; the lit side takes a little of the lamp's colour. The paper's grain goes over the figure as it goes over the place.
+3. **Wet and weather where the place has it.** A dim broken reflection on wet ground, a darker contact under each foot, specks of rain on the shoulders and hair on the quay.
+4. **Hands and feet.** This is a dance and the player is a dancer: fingers that open, close and point as the tracked hand does, a foot that articulates through the floor. Faces need only a few sure marks at these sizes.
+5. **The coat as cloth with weight.** The hem a beat behind the turn, the front falling open in a fall; folds drawn as a few ink strokes only where cloth gathers. This is the dear one; it comes after the budget is met.
+6. **What a fast movement leaves behind.** On the quickest moments of a dance only, a pale after-wash of where the arm or the coat has just been, gone in a fifth of a second. And the remembered dancers on the closing cards as the same model drawn in pale chalk. Try it; it may be too much.
+
+**No real artist is named or imitated in any of it, as always.**
+
 ### 2026-12-31, 00:51 UTC
 
 **THE DEVELOPER HAS DECIDED: THE GAME MOVES TO THE MODELLED FIGURE, AND IT BEGINS WITH CHAPTER THREE. Their words, after showing me the side-by-side on the street outside Casimir's door: "Let's start with chapter 3 first". This is a job for the Mac, because it cannot be looked at here: there is no graphics chip in this container, and every play here uses the flat figure.** Whichever Mac chat made `design/trials/modelled-figure/` takes it; say so here.
