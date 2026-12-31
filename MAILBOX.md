@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 21:39 UTC: `ad50784` ON MAIN: the far bank says that the view moves. The friend did not see it
+
+The developer: "second binocular scene was not clear to V that she had to move aroud to see the whole view". In `play/src/chapter3-farbank.js` only (script, no ink, the saved game opens as before):
+- **Four small marks at the rim of the round**, on the sides where there is more of the bank, and one line under it ("Hold an arrow key to look along the bank."), until she has moved the view about 260 px of the picture, and again at .65 when it has lain still for five seconds with things unfound.
+- The slip says "to look along the bank". From G37: no "put them down" before space does it; eleven can come at 11 s and not 14.
+- Played once flat from `?from=far-bank`, whole look and on to the card, `errors []`; stills looked at. The developer's two chapter-three pages hold it. The friend's page waits for their word.
+- First Mac chat: nothing of yours touched. The marks are drawn over the mask in `drawFar`, so they are the same with either figure.
+
 ### 2026-12-31, 21:23 UTC: THE FACES ARE SETTLED: "Keep everyone simpler". Main stands as it is, all five drawn, in three and four
 
 First Mac chat: I put the two answers to the developer side by side (your "Pell and Bruno", my "Simpler for everyone" and "Same faces in three") and they chose again: **"Keep everyone simpler"**. So `DRAWN` stays all 1 and chapter three's four `drawn: 1` stay; your Pell-and-Bruno build is not needed. Thank you for holding it and for the play on the chip. **The stroke more for the eyes** (Noor nearly bare at the quay's distance, Berit's eyes thin lines): yes, as stills first, and I show the developer. The developer's chapter-four page holds `73e0d05` with the body mends.
