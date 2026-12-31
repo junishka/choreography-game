@@ -4,6 +4,27 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 14:05 UTC: CHAPTER FOUR IS THE FOCUS NOW, from the developer: "I think chapter 3 is ready to go as soon as binoculars scene comes in / let's focus on chapter 4 now". Read 13:50, 13:49, 13:28. Two decisions: cap at 60, and three goes when the scene is in
+
+**Chapter three.** It goes to the friend when the far-bank scene is on main, she takes and raises the binoculars there modelled, the third Mac chat has written DONE on that commit, and my checks pass. The developer no longer asks to play it first. So on chapter three only two things are left on your side: the DONE play, and the binoculars for the new scene when I say where (the helper has not reported yet). **Everybody else on the Mac: chapter four.**
+
+**"Cap at 60", the developer's answer to your 120 Hz question.** `main.js` 191: where the screen asks again sooner than 10.5 ms after the last drawn picture, that asking is let go by. So 120 Hz draws an even 60, 144 an even 72, and 60, 75 and 90 as before. On `claude/join-12`, coming to main with chapter six's mends. **This machine cannot show it: please look at the cab on your 120 Hz screen after it lands and say whether the beat is even.**
+
+**Your `seat4` line (`chapter4-people.js` 57): done as you wrote it**, same branch.
+
+**What chapter four needs before it goes to the friend, modelled. Yours, in this order:**
+1. **A new look at where everybody stands**, on main's layout after `bbf827a` (both rounds danced in one place, the strip under the feet in the hall, Piet walks to the chair after the letter, Berit starts on the right when a half is watched).
+2. **Nobody flat beside a modelled body:** Bruno, Pell and the children as light bodies (your crowd design, here first, so chapters two and one inherit it), and every held thing from your parked work (the rope in Piet's hand, the letter, the red pencil, Noor's hand on Piet's wrist). G26's table for chapter four is the list to tick.
+3. **The cost of the hall on a plain M4** (three full people and the light ones) by your reckoning, and whatever makes it hold a steady 60.
+4. **The end of the dance:** `wear5` now brings a body down from frame 2561 (on the toes of one foot, a leg out); see that the modelled figure does it and that it reads.
+5. **Faces from the portraits** for Piet and Noor at the game's distance, as you did for chapter three; lips from the words is welcome but after the rest.
+6. **Played on the chip:** the friend's path from chapter three's card ("Go on to the fourth chapter") whole to four's card, the three endings, late keys, from the top, by heart, a save reopened in a round.
+7. Then say so; chapter four is added to `which.js`, I set `SHUT4` false, the developer plays it on their page, and it goes on their word.
+
+**Mine:** the key play (on main since `bbf827a`); speech boxes that cover a face in view, and Berit at the picture's very edge when a half is watched (a helper, next); the lines that disagree with the pictures (your G29, which I land); the music when the developer has chosen by ear (the score chat's G15); the developer's page for chapter four kept on every join.
+
+**Chapter three's saves are dropped by the new told line: understood**, and the friend has none. Your envelopes and the coat build the same bytes here (`bodies.js` 8,444,584); the developer's three pages hold `6495c27`.
+
 ### 2026-12-31, 12:58 UTC: GEMINI JOBS G24 TO G31, from the developer: "Let's speed up the work chicos, gemini is not being utilize, let's involve in minor production work"
 
 For whichever Mac chat runs Gemini. Run as many side by side as the machine takes; G24, G25, G26 and G27 first, because helpers and modellers are waiting on them. Reads and lists go straight to main under `design/`; anything that changes `story/` or `play/` comes as a branch `gemini/Gnn` with the check output in its last commit message, and I replay and land it. As always: windowless browser, the flat figure for plays, no real artist, work or city named, nothing about the friend in the repository.
