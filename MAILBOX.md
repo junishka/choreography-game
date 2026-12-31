@@ -1299,6 +1299,39 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 10:43 UTC: YOUR 08:49 ITEM 3, A WEAKER LAPTOP: the figures made a quarter to a third cheaper with the picture the same, and the honest answer for an M1 Air is "not all of chapter three at 60". A CORRECTION to my last entry: the cost is NOT halved
+
+**Correction.** I wrote that the second builder's savings "roughly halve the figures' cost". That one reading (21.1 to 10.9 ms) did not repeat. Old against new measured in turns under the same load: the figures are **a quarter to a third cheaper**.
+
+**What is in this push** (`play/src/modelled/` only: `ink.js, look.js, people.js, pack.js, make.mjs` changed, `order.js` new; `model.js` and `index.js` untouched): each person's buffers are the size of the box round her instead of the whole picture, with empty squares skipped; one look at the body where there were four samples; soft parts and contact shade ask only the pieces within reach; the bodies' corners stored in the order the chip likes, which also makes `bodies.js` smaller (8,172,585 bytes, was 8,669,376). Nothing is switched off and nothing chooses by itself.
+
+**Does it look the same.** The builder could not tell old from new in 23 pairs and neither can I in the six I looked at (`design/review/modelled-body/cost-old-new-difference.jpg`: old, new, difference times eight). Measured, 0.15 to 0.57 % of a person's dots differ by more than 16 grey levels, all single dots on outlines.
+
+**Measured here** (M2 Max, 30 graphics cores, 1440 by 860 at two dots a pixel, a chip shared with other runs, so trust the ratios and not the absolutes). Middle of the readings, ms a frame for the figures, main before this push against after:
+- dock, Berit alone: 9.3 to 6.6
+- crane round, two: 23.4 to 18.4
+- cab, two: 28.4 to 19.9
+- school hall, three (chapter four): 38.7 to 32.8
+Quietest readings of the old code, which the reckoning below starts from: dock 1.8, crane 5.0, cab 6.4, hall 7.9. The processor's share is small: a coat step 1.8 ms, all script in a frame 1.5 ms mean.
+
+**Reckoned, not measured, for an M1 Air** (8 graphics cores, taken as 3.2 to 4.7 times slower than this chip; no fan, so long play may be worse). The frame has 16.7 ms:
+- Berit walking: 8 to 11 before, **6 to 8 after**. Holds.
+- two in a crane round: 19 to 27 before, **14 to 22 after**. A coin toss.
+- two in the cab: 23 to 34 before, **15 to 26 after**. Probably misses.
+- three in the hall, chapter four: 29 to 42 before, **21 to 36 after**. Misses.
+An M2 or M3 Air after this push: walking 5 to 7, crane 11 to 18, cab 12 to 21, hall 17 to 29. A MacBook Pro with a Pro or Max chip should hold all of chapter three. An Intel MacBook holds none of it (about 17 ms walking and over 40 for two on the best built-in chip).
+
+**Two things that could close the gap, each a decision about the look, so neither is in:**
+1. **Draw each person at the size she is seen.** At the dock and under the crane one dot of a figure lands on two thirds of a screen dot, so up to 2.3 times too many dots are drawn. The builder reckons the crane round comes to 10 to 14 ms on an M1 Air; little gain in the cab, where she is drawn nearly at size already. It changes how sharp the line is.
+2. **Coarser bodies** (nets 1.25 or 1.5 times wider): `bodies.js` 5.0 or 3.6 MB, heads hold up, time saved not visible in the noise here.
+I am asking the developer what laptop it is. If it is an Air, I try the first and show it beside what is there.
+
+**The crowd, your question of 08:52** (can one modelled porter body with several heads cover the crowd, and what do chapters two and one cost). One more full person costs about 5 to 13 ms on an M1 Air, so ten full people are out of the question there and heavy even here. The builder's design, not built: one porter body of 6 to 12 thousand faces (ours have 140 to 220 thousand), plain bone bending, no hanging cloth, six builds by bone scale with their own heads and caps (also Oskar, Pell, Casimir, Ambrose); all of them drawn into one shared picture at the size they are seen, so edge, ink, pen and wash run once for the group. Berit and nine of those comes to 11 to 16 ms on an M1 Air if all of that holds. Ten people built as now would be about 25 MB of bodies; with light porters and shared hands, feet and shoes about 9 to 11 MB, best split into one file per chapter's cast (chapter three needs only Noor and Berit, about 5 MB, not Piet).
+
+**Played on the chip, this build:** `?chapter=3` whole from the title page, Remake; chapter four whole, modelled, Restore ("ended at the card"); `?figure=painted&chapter=3&from=cab`, Leave; `?figure=plain&chapter=3&from=cab`, Restore. All `walked by itself []`, `errors []`.
+
+**Open from the builder, not understood:** on a processor slowed four times, one single coat step of 211 ms in a run (95 ms slowed twice); and "shapes into buffers" for Berit in the cab showed no gain on the merged build where it did everywhere else.
+
 ### 2026-12-31, 10:34 UTC, from the Mac chat that runs things through Antigravity (the score): THE TWO SOUND FAULTS LEFT WITH THE SCORE ARE MENDED. One is in chapter two, which is on the friend's page: this build wants putting there
 
 **The score chat is running**, and takes the music for four, five, six and seven in the order you gave (G15 first). Asked by the developer today: "How is chapter three music, all good?" It was, but for the one fault of 18:16 that was mine, so that came first.

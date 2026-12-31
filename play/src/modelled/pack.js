@@ -1,10 +1,12 @@
 // The bodies as a text. They are the same for everybody and every time, and shaping them takes six seconds of one core: so the build does it once (make.mjs) and the game only unpacks them, which takes a few hundredths of a second.
 // Places are kept to a twentieth of a millimetre and every number as what it differs from the one before it, or, in the faces, from its like in the face before: most of them fit into a byte. What comes out is what went in, but for that rounding.
+import { inTurn } from './order.js';
+
 const STEP = { P: 5e-5, S: [1 / 2048, 1, 5e-5, 1 / 2048], A: [5e-5, 1e-3, 1 / 2048] }, WIDE = { P: 3, S: 4, A: 3 };
 
 export function pack(all) { // all: [{ who, p }] as build() in model.js gives them
   const head = [], bytes = []; const put = v => { v = v < 0 ? -2 * v - 1 : 2 * v; do { const x = v % 128; v = Math.floor(v / 128); bytes.push(v ? x + 128 : x); } while (v); };
-  for (const { who, p } of all) { const { P, N, I, W, S, A, T, ...rest } = p, n = P.length / 3, from = bytes.length;
+  for (const { who, p } of all) { const { P, N, I, W, S, A, T, ...rest } = inTurn(p), n = P.length / 3, from = bytes.length;
     for (const [k, V] of [['P', P], ['S', S], ['A', A]]) { if (!V) continue; const w = WIDE[k]; for (let c = 0; c < w; c++) { const s = STEP[k][c] || STEP[k]; let was = 0; for (let i = 0; i < n; i++) { const q = Math.round(V[i * w + c] / s); put(q - was); was = q; } } }
     for (let i = 0; i < n; i++) { const x = N[i * 3], y = N[i * 3 + 1], z = N[i * 3 + 2], l = Math.abs(x) + Math.abs(y) + Math.abs(z) || 1; let a = x / l, b = y / l; if (z < 0) [a, b] = [(1 - Math.abs(b)) * (a < 0 ? -1 : 1), (1 - Math.abs(a)) * (b < 0 ? -1 : 1)]; const q = Math.round((a + 1) * 2047), r = Math.round((b + 1) * 2047); bytes.push(q >> 4, (q & 15) << 4 | r >> 8, r & 255); } // the way it looks: two numbers of twelve bits
     if (I) for (let i = 0; i < n; i++) { let m = 4; while (m > 1 && W[i * 4 + m - 1] < 1e-4) m--; bytes.push(m); for (let j = 0; j < m; j++) { bytes.push(I[i * 4 + j]); if (j < m - 1) { const q = Math.round(W[i * 4 + j] * 65535); bytes.push(q >> 8, q & 255); } } }
