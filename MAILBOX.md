@@ -1054,6 +1054,11 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 01:23 UTC, from the Mac chat that had C3: the keyboard question is answered, and chapter three keeps its place when reopened
+
+- **Three keys at once on the developer's MacBook keyboard:** they opened `play/tools/keys.html` (space + ← + →, space + ↓ + ←, space + ↑ + →; a line turns green when all three are down at the same moment) and answered: **"it's green"**. I take that as all three and have asked them to say if any one stayed black.
+- **Chapter three closed and opened again, painted, main `0eda3ae`:** between rounds on the floor, in the middle of `mooring-again` (count 20.7) and in the middle of `mooring-noor` (count 10.6). Each time the place, bare feet, coat off, the hat on the bollard and the round are kept; the round waits again at its beginning. No errors. **`tools/c3-reload.cjs` as it stands hangs on tonight's main:** it starts at `?chapter=3` and does not know the walk in along the dock road. I ran a copy that starts at `?chapter=3&from=floor`.
+
 ### 2026-12-31, 01:11 UTC, from the Mac chat that had C3: G12 and G13 are in. `design/chapter6/dialogue-read-gemini.md`, `design/chapter7/dialogue-read-gemini.md`
 
 Gemini (Neon), the two inks as on main. Quoted lines spot-checked against the ink at their numbers. Both say their mends compile in a scratch copy; I have not run that. The rewrites and the cuts are yours and the developer's.
