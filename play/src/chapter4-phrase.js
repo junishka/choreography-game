@@ -774,20 +774,13 @@ export class Phrase4 {
 // ---- Two-row strip on the slip, under her feet as in the other chapters (beside.js) ----
 const WAIT4 = 'Wait for the bang.';
 let box4 = null, band4 = null /* the part of a long strip that goes along with her */, drawn4 = '', mine4 = false;
-// With the slip over her head, what is said while a round begins goes above the slip: under it, it would be over her face
-function above4(B) {
-  const e = document.getElementById('said'), h = document.getElementById('how');
-  const y = B?.tall && !e.hidden && !h.hidden && h.classList.contains('beside') ? Math.max(6, h.offsetTop - e.offsetHeight - 8) - e.offsetTop : 0;
-  e.style.translate = y ? `0 ${Math.round(y)}px` : '';
-}
-
 export function strip4(B, counting) {
   const V = document.getElementById('verdict');
   const S = B?.strip4 && !B.over ? B.strip4() : null;
   // Danced: what to press isn't said again
   if (B?.strip4 && B.over) document.getElementById('how').hidden = true;
   if (!S) {
-    if (mine4) { above4(null); box4.replaceChildren(); band4 = null; document.getElementById('how').classList.remove('plain4', 'now4'); unbeside(); V.textContent = drawn4 = ''; mine4 = false; }
+    if (mine4) { box4.replaceChildren(); band4 = null; document.getElementById('how').classList.remove('plain4', 'now4'); unbeside(); V.textContent = drawn4 = ''; mine4 = false; }
     return;
   }
   mine4 = true;
@@ -902,5 +895,4 @@ export function strip4(B, counting) {
   E.classList.toggle('plain4', plain);
   E.classList.toggle('now4', !!S.say && !plain && B.state !== 'place');
   beside(B);
-  above4(B);
 }

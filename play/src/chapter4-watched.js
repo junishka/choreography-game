@@ -11,10 +11,10 @@ import { begins4 } from './chapter4-clip.js';
 import { step5, at5 } from './chapter5-move.js';
 import { lifted, noise4, stay4 } from './chapter4-people.js';
 
-const RATE = COUNT4 / SUNG4, piet = (w, x, z = 1.75) => ({ x, z, ref: FOLD_FRAME, turn: 0, scale: w.people.Piet.b.scale }), MID = 4.6, SEES = { x: 8.9, z: 2.2, face: Math.PI }; /* SEES: where Berit watches all of it from, so that she is in the picture with him from the first count. Her part of the floor begins at 1.89, and a place further back than that is one she never comes to */ /* frames to a second at the dance's own speed. MID: where he sits down when he dances all of it, so that what he puts his wrist into isn't the bench */
+const RATE = COUNT4 / SUNG4, piet = (w, x, z = 1.75) => ({ x, z, ref: FOLD_FRAME, turn: 0, scale: w.people.Piet.b.scale }), MID = 4.6, SEES = { x: 8.2, z: 2.2, face: Math.PI }; /* SEES: where Berit watches all of it from, so that all of her is in the picture with him from the first count: it shows a little over five metres (at 8.9 its edge cut her in half). He is over by 4.6 until eight, and she goes back just before he runs: any sooner and she walks out of the picture. Her part of the floor begins at 1.89, and a place further back than that is one she never comes to */ /* frames to a second at the dance's own speed. MID: where he sits down when he dances all of it, so that what he puts his wrist into isn't the bench */
 const once = (S, k, t, f) => { if (S.t >= t && !S[k]) { S[k] = 1; f(); } }, foot = w => noise4(w.sound, 'foot', 1) || w.sound.make('thump', { level: .7 });
 const dances = (w, S, f, loud = .4) => { w.people.Piet.b.clip4 = { f: clamp(f, 2183, 2560), place: S.place, own: S, loud, end: 1 }; };
-const room4 = (w, S, c, x, dt) => { if (c >= 6.5) step5(w, w.b, S.back4 ||= { ...SEES, x, v: 1.2 }, dt); }; /* he comes at her when he runs, and she goes back out of his way: not as far when Noor is there */
+const room4 = (w, S, c, x, dt) => { if (c >= 8) step5(w, w.b, S.back4 ||= { ...SEES, x, v: 1.6 }, dt); }; /* he comes at her when he runs, and she goes back out of his way: not as far when Noor is there */
 const watches = (w, n, b, y = 1) => { const q = n === 'Berit' ? w.b : w.people[n]?.b; if (q) q.look = { x: b.x, y, z: b.z }; };
 // the rope from her hand to his, or to the bars
 const farEnd = (w, S) => { if (S.tied) return [11.35, 1.25, 1]; const h = w.people.Noor.b.joint('rHand'); return [h[0], h[1], h[2]]; };
@@ -39,7 +39,7 @@ export const WATCHED4 = {
       S.light = smooth(0, 1.4, S.t); S.c = 1 + (S.t - 2.4) / SUNG4; const at = { x: S.x, z: S.z }; for (const n of ['Berit', 'Noor', 'Piet']) watches(w, n, at, .4); S.lips = S.c >= 1 && S.c < 17 ? Math.floor(S.c) : 0;
       if (S.noor === 'restore') { S.lift = lifted(S.c, [-1]); once(S, 'foot', .8, () => foot(w)); } if (S.noor === 'remake') { S.rope.drop = clamp((S.t - .8) / .55); S.rope.hold = S.t < .8; once(S, 'rope1', 1.15, () => noise4(w.sound, 'rope')); } } },
   'mooring-piet-remade': { len: 2.4 + 12 * SUNG4 + 4 * SUNG4 * 1.5 + 1.8,
-    init(w, S) { S.place = piet(w, MID); S.noor = w.noor4 || 'restore'; S.tied = S.noor === 'leave'; S.on = { Piet: begins4(w, 2183, S.place), Berit: SEES, Noor: S.tied ? { x: 7.35, z: .4, face: Math.PI - .5 } : { x: 8.6, z: 1.2, face: Math.PI - .1 } }; S.rope = { drop: 0, his: 1 }; S.c = -2; },
+    init(w, S) { S.place = piet(w, MID); S.noor = w.noor4 || 'restore'; S.tied = S.noor === 'leave'; S.on = { Piet: begins4(w, 2183, S.place), Berit: S.tied ? SEES : { ...SEES, x: 7.7 } /* on this side of Noor, who has the far end of the rope */, Noor: S.tied ? { x: 7.35, z: .4, face: Math.PI - .5 } : { x: 8.6, z: 1.2, face: Math.PI - .1 } }; S.rope = { drop: 0, his: 1 }; S.c = -2; },
     frame(w, S, dt) {
       if (S.t < 2.4) S.c = 1 + (S.t - 2.4) / SUNG4; else S.c = Math.max(1, S.c) + dt / SUNG4 * (S.c >= 13 ? 2 / 3 : 1); const c = clamp(S.c, 1, 16.95), P = w.people.Piet.b; dances(w, S, frame4(c), .4); room4(w, S, c, S.tied ? 9.7 : 9.3, dt); watches(w, 'Berit', P); watches(w, 'Noor', P);
       S.rope.drop = clamp((S.t - .8) / .55); S.rope.hold = S.t < .8; S.rope.mine = c < 1.3; if (!S.tied && S.t > 2.6 && !S.away) S.away = step5(w, w.people.Noor.b, S.back ||= { x: 10.6, z: 1.2, face: Math.PI - .1, v: 1 }, dt); /* out of the way of his leg */ once(S, 'rope1', 1.15, () => noise4(w.sound, 'rope')); } },

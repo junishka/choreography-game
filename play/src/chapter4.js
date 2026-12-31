@@ -165,7 +165,7 @@ export function tell4(l, { tale } = {}) {
   // ---- and out ----
   if (/^(You both landed|I could have reached|You didn.t say sorry)/.test(said) || /^When does he come on/.test(said)) w.focus4 = 'both'; if (/^He comes down on one leg/.test(said)) w.focus4 = 'both'; if (act === 'wrong-doors') w.focus4 = 'Piet'; if (/^They get to it together/.test(said)) w.focus4 = 'door'; if (act === 'report-out' || t.scene) w.focus4 = null;
   if (act === 'wrong-doors') { w.lips4 = null; through(w, 'Noor', 0); through(w, 'Piet', 2); }
-  if (act === 'right-door') { backOut(w, 'Piet', 2, () => through(w, 'Piet', 1, { gone: 1 })); w.after_(.5, () => backOut(w, 'Noor', 0, () => through(w, 'Noor', 1, { gone: 1 }))); X.who.Piet = X.who.Noor = 'gone'; }
+  if (act === 'right-door') { const out4 = (n, i) => { const P = w.people?.[n]; if (P && !P.gone && w.walks4[n] && P.door4 === -1 && P.b.z > .5) through(w, n, 1, { gone: 1, v: 1.6 }); /* not at the wrong door yet: turned round where they are. Noor used to go all the way to the cupboard first, and was still on her way out on the closing card */ else backOut(w, n, i, () => through(w, n, 1, { gone: 1, v: 1.75 })); }; out4('Piet', 2); w.after_(.5, () => out4('Noor', 0)); X.who.Piet = X.who.Noor = 'gone'; }
   if (/^They get to it together/.test(said) && P('Bruno')) { hold('Bruno', 'shoes4'); through(w, 'Bruno', 1, { gone: 1, v: 2.5 }); }
   if (act === 'report-out' && P('Pell')) { go4(w, 'Pell', { x: clamp(w.b.x + (w.b.x > 6 ? -1 : 1), .8, 11), z: 1.65, face: w.b.x > 6 ? .3 : Math.PI - .3 }, { then: () => { hold('Pell', 'report4'); does(w, 'Pell', 2, b => { b.hands = { l: out([.42, 1.1, -.12], [0, 0, 1]), r: null }; }); } }); }
   if (/^Good\? Ambrose thinks/.test(said)) hold('Pell', null);
