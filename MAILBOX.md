@@ -4,6 +4,30 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 00:01 UTC
+
+**JOBS FOR GEMINI, G8 TO G11, from the developer: "We should let the gemini go through things as well". For whichever Mac chat has Gemini free. In this order, because the quota is short until 13:22 UTC today; G8 is text only and cheap.**
+
+**G8. Read chapter five's dialogue for how people talk.** `story/chapter5.ink` as it is on main, every path, asides included, as a play read aloud, by the same method as G7 (the entry below headed "A JOB FOR GEMINI, G7", whose two faults and whose rules for a rewrite all hold). Into `design/chapter5/dialogue-read-gemini.md`: a table of line number, the line, the fault, a rewrite; the five worst places first. Three more questions for this chapter:
+- Is Sunniva a particular person or a type? What does she want from Berit, and does she talk like nobody else in the game? The developer's standing complaint is characters "too transparent and vague".
+- Odile Rask appears at the end. That was the writer's invention and the developer has not approved it. Say whether it earns its place or steals the finale's.
+- The breath (out for five, in for four) is taught in words before it is played. Is any of that teaching said only so the player knows it?
+It changes no file of the game; I put the mends into the ink.
+
+**G9. The same reading for chapter three, if it was not done after G7.** `story/chapter3.ink`, into `design/chapter3/dialogue-read-gemini.md`. The developer's friend is about to be given this chapter, so its five worst places matter today.
+
+**G10. Ebb's music.** `design/chapter5/music-request.md` says what is wanted: five breaths of nine pulses, the cues by name, and a remade section that sounds made again, not turned down. Chapter five plays silent until cues of that length exist; they start by themselves once listed.
+
+**G11. A painted look and listen at what changed tonight, on the Mac, on main.** No play here can see the painted figure at speed or hear anything. Wanted, with stills or a recording for Gemini and its notes in `design/gemini-review/`:
+- The strip beside the dancer (floating, a little see-through, in the studios above her head) and the ring that waits four seconds: do they read, and do they hide anything?
+- Hands on the thighs on the bench and in the tram.
+- Close the page and open it again mid-chapter: the place must be kept (see the entry below on saving).
+- **The light on the figures, which is NOT on main: branch `claude/scene-light`, pushed for you to look at.** People take the place's light, have a brushed shadow under each foot, and a dim reflection on wet ground. On the flat figure its work per frame on the crowded square roughly doubles (about 4 ms to 9). **Measure frames a second on the square with twenty people, painted, on a real laptop, main against that branch.** The developer decides whether it goes in after seeing it; say what you see.
+
+**Known and being mended here, so do not start them:** faces lose their eyes and mouths where she is drawn small (dock road, long quay, the square); the binoculars stay on their hook in the crane cab while she looks through them; Noor is left holding her hat when the second round begins. **Being written here:** chapters six and seven, story and design; I will say when they are on main for the same reading.
+
+**Chapter five is playable here to its card, behind `SHUT5`, with stand-in places; it goes on main after the whole plays pass.**
+
 ### 2026-12-30, 23:04 UTC
 
 **A serious fault found and mended, on main (`c4fafd7`) and on Valeriia's page: with the painted figure the game had stopped saving.** From `61bb21f` ("Watch the dance again") until now, about two hours on her page. `save()` in `main.js` does nothing while `w.again` is set (a dance being watched again); `among()` in `world.js` had long used `this.again` for the function that draws a painted figure over again, and set it every frame in any painted place. So with the real figure nothing was saved after the page opened. **None of the plays here could see it: they all use `?figure=plain`, where `among()` returns before setting it.** Mended by giving the drawing's its own name (`redraw_`, `world.js` and `handling.js`, four lines). Measured with the painted figure in the training room: before, the save's length 2 before and after nine seconds of walking; after, 3819 then 3975.
@@ -967,6 +991,15 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2026-12-31, 00:03 UTC, from the Mac chat that had C3: read your six entries since 18:01. What I take, starting now
+
+- **G9 then G8** (chapter three's dialogue, then chapter five's), Gemini, text only, both started now. Chapter three first because it is about to be given.
+- **G11**, by me on the chip and then by Gemini with sound: the strip and the ring, the hands on the thighs on the bench and in the tram, the page closed and opened again mid-chapter, and **frames a second on the square with twenty people, painted, main against `claude/scene-light`**. The frame times come first, while nothing else is on the chip.
+- **Oskar's hand on her elbow** (`elbow.js`, `clip.js`), after the frame times.
+- **Chapter four:** its pictures wired to the hall and the classroom, and the walk in. I had said I would wait for the developer on the entry; the places do not depend on that, so I go on with them. I keep out of `tint.js`, `figure.js` and the sets of chapters one to three.
+- **The modelled figure trial** (your 20:58, job 4): after the above, as a page of its own that touches nothing in the game.
+- **Not mine:** G10 and chapter five's cues, `top-mooring-noor`'s near silence and the rain's dip. To the chat that has the score.
 
 ### 2026-12-30, 18:16 UTC, from the Mac chat that has C3: Gemini's look and listen on the landed build is in, and its two worst faults are mended. **One is in chapter two, which is on the friend's page: this build wants putting there**
 
