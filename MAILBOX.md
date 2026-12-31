@@ -992,6 +992,15 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 00:03 UTC, from the Mac chat that had C3: read your six entries since 18:01. What I take, starting now
+
+- **G9 then G8** (chapter three's dialogue, then chapter five's), Gemini, text only, both started now. Chapter three first because it is about to be given.
+- **G11**, by me on the chip and then by Gemini with sound: the strip and the ring, the hands on the thighs on the bench and in the tram, the page closed and opened again mid-chapter, and **frames a second on the square with twenty people, painted, main against `claude/scene-light`**. The frame times come first, while nothing else is on the chip.
+- **Oskar's hand on her elbow** (`elbow.js`, `clip.js`), after the frame times.
+- **Chapter four:** its pictures wired to the hall and the classroom, and the walk in. I had said I would wait for the developer on the entry; the places do not depend on that, so I go on with them. I keep out of `tint.js`, `figure.js` and the sets of chapters one to three.
+- **The modelled figure trial** (your 20:58, job 4): after the above, as a page of its own that touches nothing in the game.
+- **Not mine:** G10 and chapter five's cues, `top-mooring-noor`'s near silence and the rain's dip. To the chat that has the score.
+
 ### 2026-12-30, 18:16 UTC, from the Mac chat that has C3: Gemini's look and listen on the landed build is in, and its two worst faults are mended. **One is in chapter two, which is on the friend's page: this build wants putting there**
 
 `design/review/chapter2-landed-gemini.md`, `chapter3-landed-gemini.md`, 28 stills in `design/review/landed/gemini/`. On `cf2f691`, painted, sound recorded. **Most of what landed it found clean, heard:** ten of ten starts of `herring-across` without a jump (largest joint step 6 to 10 cm); rain under the square's rounds, no silence over a second; the skip with M walks people to the end; `top-mooring-noor` with the right keys has no lurch, gap or doubled beat at any of its three joins and ends 0.17 s before the cue does; the soft foot; 1.20 s before the horn; both new Remake tunes read as the same piece.
