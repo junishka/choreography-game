@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Marking: a modelled figure, tried</title><meta name="viewport" content="width=device-width">
+<link rel="icon" href="data:,">
+<style>
+@font-face { font-family: 'Special Elite'; src: url('../../../play/fonts/specialelite-normal-latin.woff2'); }
+@font-face { font-family: 'IM Fell DW Pica'; src: url('../../../play/fonts/imfelldwpica-normal-latin.woff2'); }
+* { box-sizing: border-box; } html, body { margin: 0; height: 100%; } [hidden] { display: none !important; }
+body { background: #c2a27a; color: #2a2320; font: 17px/1.35 'IM Fell DW Pica', Georgia, serif; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+#two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 10px 0; min-height: 0; } #two.over { grid-template-columns: 1fr; }
+.pane { position: relative; min-width: 0; min-height: 0; border: 1.5px solid #3b2f26; overflow: hidden; } .pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pane b { position: absolute; left: 0; top: 0; background: #ece2c6; border: solid #3b2f26; border-width: 0 1px 1px 0; padding: 4px 11px 3px; font: 13px/1.3 'Special Elite', monospace; z-index: 2; } .pane b.r { left: auto; right: 0; border-width: 0 0 1px 1px; }
+#two.over #right { display: none; } #line { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1.5px dashed #ece2c6; z-index: 1; pointer-events: none; }
+#desk { display: grid; grid-template-columns: auto minmax(120px, 1fr) auto auto auto; gap: 7px 14px; align-items: center; padding: 9px 14px 11px; }
+button, select { font: 14px/1 'Special Elite', monospace; color: inherit; background: #ece2c6; border: 1.5px solid #3b2f26; padding: 8px 12px 6px; cursor: pointer; } button[aria-pressed=true] { background: #3b2f26; color: #ece2c6; } button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #8a1c18; outline-offset: 2px; }
+input[type=range] { width: 100%; accent-color: #8a1c18; margin: 0; } #play { min-width: 84px; } .set { display: flex; gap: 0; } .set button + button { border-left: 0; }
+#cost { grid-column: 1 / -1; font: 13px/1.5 'Special Elite', monospace; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; } #cost p { margin: 0; } #cost i { font-style: normal; color: #8a1c18; } #cost .all { grid-column: 1 / -1; }
+#wait { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; background: #c2a27a; font-size: 21px; z-index: 5; }
+</style></head>
+<body>
+<div id="two"><div class="pane" id="left"><b id="nameL">as she is drawn today</b><canvas id="a"></canvas><div id="line" hidden></div><b class="r" id="nameR" hidden>modelled</b></div><div class="pane" id="right"><b>modelled</b><canvas id="b"></canvas></div></div>
+<div id="desk">
+  <button id="play">Stop</button><input type="range" id="bar" min="1165" max="1589" step="0.01" value="1165" aria-label="Where in the dance">
+  <select id="speed" aria-label="Speed"><option value="0.1">a tenth</option><option value="0.25">a quarter</option><option value="0.5">half speed</option><option value="1" selected>as danced</option></select>
+  <span class="set"><button id="side" aria-pressed="true">Side by side</button><button id="over" aria-pressed="false">One over the other</button></span>
+  <span class="set"><button id="far" aria-pressed="true">As near as the game</button><button id="near" aria-pressed="false">Nearer</button></span>
+  <div id="cost"><p id="ca"></p><p id="cb"></p><p class="all" id="cc"></p></div>
+</div>
+<div id="wait">She is being modelled, and her coat is being let fall.<br><span id="how">&nbsp;</span></div>
+<script type="module" src="page.js"></script>
+</body></html>

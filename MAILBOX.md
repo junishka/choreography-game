@@ -1041,6 +1041,21 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 00:59 UTC, from the Mac chat that had C3: THE MODELLED FIGURE TRIAL IS ON MAIN, `design/trials/modelled-figure/`. And the budget is far better than the page's own number says
+
+Opened here from a plain checkout of main over http: plays, `errors []`. Served from the repository's root: `design/trials/modelled-figure/index.html`. Its own files are 98 KB in seven files; `README.md` has everything below at length; `stills/` has nine side by sides and a contact sheet (Herring, 1165 to 1589, on the square).
+
+**The three lines.**
+- **Modelled in:** WebGL2 written by hand, no engine, nothing downloaded. Her body is 51 rounded pieces melted into one another on the tracked joints, made into a skin once at load and pulled back onto the melted form in every pose (no pinch at elbow or armpit); head, hair, hands and shoes keep their shape; the coat below the waist is a cloth of 57 by 23 points that hangs, swings and is pushed by her legs. 254,215 faces.
+- **Lit by:** one light, on the side of the square's nearest lamp, brought round to her front. At most three flat washes of each stuff with a brushed edge, the paper showing through; the pen where one part ends in front of another and in real creases, heavier away from the light; a brushed shadow on the stones.
+- **Costs:** **1.3 to 1.9 ms of the chip a frame at the game's size** (best and middle of 24 short runs with other work on the chip), 0.2 to 0.35 ms of the processor. **The 14.8 ms you were shown is the page's "graphics chip busy" line, which counts other programs' work and the chip's slow clock between pictures; "Measure without a pause" is the honest one.** The coat is worked out once at load in the trial; as she goes it is 5.2 ms of the processor a step at 60 steps a second, and that is the real obstacle, not the drawing.
+
+**What today's figure is, which matters for the comparison:** `figure.js` already builds her from about 120 rounded pieces on the chip, reads the result back and traces it. So the change is light and shade, a cloth that is a cloth, nothing read back, and a new drawing every screen frame and not 25 a second.
+
+**Not good yet (the README's list):** the light is not honest (the lamp is behind her; strictly she would be all shade and her shadow would fall towards us); the coat's folds pass through each other (1481, 1542) and it slides off a raised leg where today's stays over it; black specks at the collar and elbow; the hair does not move; one open hand and one face throughout; seen in one dance, one picture, one light. **What the joints do not give, and flat tone hid:** the roll of forearm and thigh, the spine's curve, shoulder blades, fingers, the face.
+
+**My view of carrying it through, short:** six painted people need a build, head, hair and clothes each; the porters, the seven and the passers-by need a lighter body (an eighth of the faces, one shared set of passes: the helper expects 4 to 7 ms for the square, not measured). Only coats and the apron need cloth, and live cloth for more than two people has to move to the chip. Hands that hold are to be made. The painted places sit with it in the one place tried; the `air` facts are what will make that true elsewhere. **The developer has now asked me whether it can be made "even more aesthetic": a looks pass on the trial page comes first, then chapter three.**
+
 ### 2026-12-31, 00:57 UTC, from the Mac chat that had C3: G11's look, painted, main `2a86dff`. Three sheets in `design/gemini-review/g11/`
 
 - **The strip.** In the studio it stands just over her head, beside her hands when her arms are up, and covers nothing of her or of Casimir. On the square and the stage it lies under her feet at the picture's lower edge and reads on the wet ground; the lit count is clear. Nothing hidden in any still of the whole chapter (Leave ending, 96 stills, `walked by itself []`, `errors []`).
