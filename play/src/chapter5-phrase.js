@@ -15,7 +15,7 @@ import { beside, unbeside } from './beside.js';
 import { aimed } from './whereto.js';
 import { clamp, lerp, smooth } from './draw.js';
 import { HELD3 as HELD, NAME3 as NAME, COUNT_IN } from './chapter3-phrase.js';
-import { frame5, begins5, lowArm, SUNG5, LEARN5, PULSES5 } from './chapter5-clip.js';
+import { frame5, begins5, lowArm, SUNG5, LEARN5, PULSES5, LAST5 } from './chapter5-clip.js';
 import { step5, at5, go5 } from './chapter5-move.js';
 import { breathOf } from './chapter5-air.js';
 
@@ -153,7 +153,7 @@ export class Phrase5 {
     this.dress(dt, B, live);
   }
   dress(dt, B, live) {
-    const w = this.w, b = w.b, on = this.running && !this.over; if (this.state !== 'place') b.clip5 = { f: frame5(Math.max(this.p, this.p0)), place: this.place, own: this, loud: on && !this.hang ? .45 : 0, join: this.data.from };
+    const w = this.w, b = w.b, on = this.running && !this.over; if (this.state !== 'place') b.clip5 = { f: frame5(Math.max(this.p, this.p0)), place: this.place, own: this, loud: on && !this.hang ? .45 : 0, join: this.data.from, end: this.over === 'done' ? LAST5 : 0 };
     const q = this.by; if (q && this.came) {
       const a = q.P.b, p = Math.max(this.p0, this.p + (on && !this.hang ? .25 * smooth(this.p0, this.p0 + .6, this.p) * (1 - smooth(this.p1 - .5, this.p1, this.p)) : 0)), c = q.p = Math.max(q.p || 0, p); /* a hair before her, so that she can be followed */
       if (c >= 37 && this.p1 > 38) { if (a.clip5) { a.clip5 = null; q.bent = 1; } a.face = q.stand.face > 1.2 ? 1.2 : .5; a.want.fold = c < 42 ? .62 : 0; a.air5 = { k: B.full, shrug: 0 }; } /* the hands she leaves out: she bends over her knees and waits there */

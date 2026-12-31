@@ -27,7 +27,7 @@ import { ART, ok, sheet, piece } from './art.js';
 import { letter, clamp, shape, line } from './draw.js';
 
 // horizon: the row where somebody would be no size at all. ref: the row people walk along, where k pixels are a metre. see, cols: the rows and columns of the picture that are shown. at, spot: as in chapter3-sets.js
-const make = (id, { k, f, horizon, see, cols, rows, ends, ref, middle, ...o }, more) => {
+const make = (id, { k, f, horizon, see, cols, rows, ends, ref, middle, under = 0, ...o }, more) => {
   const X = q => (q - 79) / k, Z = r => (r - f) / (k * .28), Y = r => (f - r) / k, walk = Z(ref);
   const size = z => (f + z * k * .28 - horizon) / (ref - horizon);
   const at = (q, r) => X(middle) + (q - middle) / k / size(Z(r));
@@ -36,7 +36,7 @@ const make = (id, { k, f, horizon, see, cols, rows, ends, ref, middle, ...o }, m
   const reach = (q, r, row, z) => { const s = k * size(z), foot = f + z * k * .28; return [X(middle) + (q - middle) / s, (row - r) / s, z + (row - foot) / (s * .28)]; };
   return {
     id, art: id, k, f, wide: 2000, paper: '#c2a27a', width: X(cols[1]), from: X(cols[0]), size, reach, middle: X(middle), pixel: [X, Y],
-    tall: [(f - see[0]) / k, (see[1] - f) / k],
+    tall: [(f - see[0]) / k, (see[1] - f) / k], under: under / k,
     box: [X(middle), 1.5, Z(see[1]), walk],
     z: rows.map(Z), bounds: ends.map(X),
     ground: () => 0, wet: () => false, top: null, hang: [], things: [], zones: [], way: null,
@@ -59,7 +59,7 @@ export const pietClassroom = make('piet-classroom', { k: 284, f: 780, horizon: 5
   look: { ink: '#2a2420', light: '#ece2cf', much: .5 },
   shade: .34,
   rug: { x0: at(625, 825), x1: at(1083, 825), z0: Z(825), z1: Z(967) },
-  dance: { x: at(892, 862), z: Z(862) },
+  dance: { x: at(892, 862), z: Z(862) }, /* where she sits down for both fours */
   desk: { side: X(1205), front: Z(884), corner: at(1244, 884), hands: [[1193, 680, 846], [1210, 691, 866]] }, /* hands: on its left edge, the far one and the near one, and the row of the floor that each is over */
   plank: { ends: [287, 500], up: 89, down: 37, z: Z(866), near: [286, 941], left: at(262, 938), leftZ: Z(938) },
   // what Piet has drawn on the board: from 578, 443, and 300 wide, so that it is over the chair, which stands in front of the lower edge
@@ -68,8 +68,7 @@ export const pietClassroom = make('piet-classroom', { k: 284, f: 780, horizon: 5
   at: {
     desk: { x: at(1292, 826), z: Z(826), face: 2.1 },
     board: { x: at(1112, 838), z: Z(838), face: Math.PI - .5 },
-    middle: { x: at(845, 840), z: Z(840), face: .4, sit: 1 }, beside: { x: at(1108, 862), z: Z(862) }, /* the first four: the teacher in the middle of the rug, and she is half off its right side */
-    rug: { x: at(622, 840), z: Z(840), face: .4, sit: 1 }, /* where he sits for the second four, which she does from the middle. At a metre and a half straight to her left he would be on the plank */
+    rug: { x: at(622, 840), z: Z(840), face: .4, sit: 1 }, /* where he sits for both fours, and she in the middle, on `dance`: she needs the whole of the rug to run over in the second, and nobody is moved between them. At a metre and a half straight to her left he would be on the plank */
     chair: { x: at(729, 822), z: Z(822), face: 1.25, chair: .45 }, /* the only chair on the floor that isn't behind the desk */
     pattern: { x: at(392, 874), z: Z(874), face: .7, sit: 1, up: .13 }, /* on the plank, over its brick: the tables have their chairs on them */
     marked: { x: at(1420, 900), z: Z(900), face: -1.35 }, /* in front of the desk, to put his pattern on it */
@@ -93,7 +92,7 @@ export const pietClassroom = make('piet-classroom', { k: 284, f: 780, horizon: 5
   },
 }));
 
-export const schoolHall = make('school-hall', { k: 153, f: 549, horizon: 370, see: [70, 681], cols: [70, 1930], rows: [630, 668] /* the last four of his half begin on 637, and all of it on 656 */, ends: [150, 1862], ref: 648, middle: 1000 }, ({ X, Z, at, spot, walk }) => ({
+export const schoolHall = make('school-hall', { k: 153, f: 549, horizon: 370, see: [70, 681], cols: [70, 1930], rows: [630, 668] /* the last four of his half begin on 637, and all of it on 656 */, ends: [150, 1862], under: 160, ref: 648, middle: 1000 }, ({ X, Z, at, spot, walk }) => ({
   start: { x: X(1182), z: walk, heading: Math.PI }, /* in front of the door that she has just come in by */
   way: [X(1000), 1.2, walk],
   look: { ink: '#251f1c', light: '#ead9c0', much: .52 },
@@ -213,6 +212,13 @@ export function drawFoldShade(w, g, V, amount) {
   g.fillStyle = grad;
   g.fillRect(0, 0, W0, H0);
   g.restore();
+}
+
+// ---- the hall's own paper, under its frame: while a strip is under her feet the picture goes up until some of it is seen, and the strip lies on it (`under`, as in chapter five). As much of it as there is, and then the same paper again, turned over ----
+export function below4(w, g, V) {
+  const S = w.set, A = ART[S.id + '-ground'], u = V.S / S.k, [PX, PY] = S.pixel; if (!A?.ready || !w.stripUp) return;
+  const n = A.img.width / S.wide, [r0, r1, r2] = [680, 698, 749.5], x = V.x(PX(0)), W = S.wide * u, Y = r => V.y(PY(r), 0), h = (r2 - r1) * u; g.drawImage(A.img, 0, r0 * n, A.img.width, (r2 - r0) * n, x, Y(r0), W, (r2 - r0) * u);
+  for (let i = 0; i < 4; i++) { g.save(); g.translate(0, Y(r2) + h * i - .5); if (i % 2 === 0) { g.translate(0, h); g.scale(1, -1); } g.drawImage(A.img, 0, r1 * n, A.img.width, (r2 - r1) * n, x, 0, W, h + .7); g.restore(); }
 }
 
 // ---- the desk, over whoever stands behind it, and Bruno's pattern once he has put it there ----

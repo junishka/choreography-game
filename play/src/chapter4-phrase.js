@@ -8,6 +8,7 @@
 import { TUNE } from './tuning.js';
 import { clamp, lerp, smooth } from './draw.js';
 import { beside, unbeside } from './beside.js';
+import { roll } from './roll.js';
 
 export const FROM4 = 2183;
 export const TO4 = 2561;
@@ -355,7 +356,7 @@ export class Phrase4 {
     this.peek = { t: 0, dur: .85 };
     this.earlyTries.push({ b: +this.sinceBang.toFixed(2), step: this.callStep, key: k });
     this.bad = {
-      t: 1.6,
+      t: 1.6, soon: 1,
       text: !this.bangFallen ? 'Too soon. Wait for the bang.' : 'Too soon. Count two after the bang.',
     };
     this.say('early-entry', this.c0);
@@ -475,7 +476,7 @@ export class Phrase4 {
     const missAfter = this.data.missCounts ?? 4;
 
     if (this.state === 'folded') {
-      const b = this.sinceBang;
+      const b = this.sinceBang, step = this.callStep;
       // Quiet pre-bang room sound: Bruno's breath and the plank taking his weight just before the bang
       if (!this.bangFallen && b >= -.45 && this.creakFor !== this.bangCount) {
         this.creakFor = this.bangCount;
@@ -491,6 +492,7 @@ export class Phrase4 {
         if (b >= lead - .5) this.callStep = 3;
         else if (b >= 1.0) this.callStep = 2;
         else this.callStep = 1;
+        if (this.bad?.soon && this.callStep !== step && this.callStep !== 2) this.bad = null; /* once it has banged, or it is time, `Too soon` is no longer true, and what to do now has to be read */
       }
       // Partner's row moves on when she is late, up to its next mark (col 5 = index 4)
       if (this.bangFallen && b >= lead + .5) {
@@ -771,7 +773,7 @@ export class Phrase4 {
 
 // ---- Two-row strip on the slip, under her feet as in the other chapters (beside.js) ----
 const WAIT4 = 'Wait for the bang.';
-let box4 = null, drawn4 = '', mine4 = false;
+let box4 = null, band4 = null /* the part of a long strip that goes along with her */, drawn4 = '', mine4 = false;
 // With the slip over her head, what is said while a round begins goes above the slip: under it, it would be over her face
 function above4(B) {
   const e = document.getElementById('said'), h = document.getElementById('how');
@@ -785,20 +787,21 @@ export function strip4(B, counting) {
   // Danced: what to press isn't said again
   if (B?.strip4 && B.over) document.getElementById('how').hidden = true;
   if (!S) {
-    if (mine4) { above4(null); box4.replaceChildren(); document.getElementById('how').classList.remove('plain4', 'now4'); unbeside(); V.textContent = drawn4 = ''; mine4 = false; }
+    if (mine4) { above4(null); box4.replaceChildren(); band4 = null; document.getElementById('how').classList.remove('plain4', 'now4'); unbeside(); V.textContent = drawn4 = ''; mine4 = false; }
     return;
   }
   mine4 = true;
   if (!box4) {
     const s = document.createElement('style');
     s.textContent = `#how.beside.walking #steps4 { display: none; }
-#steps4 b.pale, #steps4 i.pale, #steps4 em.pale { opacity: .38; }
+#steps4.band { display: flex; align-items: flex-start; } #steps4.band .names { display: grid; flex: none; width: 48px; row-gap: 3px; } #steps4.band .names .lbl { grid-column: 1; } #steps4 .rolls { margin: 0; } #steps4 .rolls > div { row-gap: 3px; align-items: center; }
+#steps4 .four { margin-left: 7px; } #steps4 i.bar.wide { font-size: 12px; padding: 0 1px; }
 #steps4 i.plus { grid-row: 4; box-sizing: border-box; height: 22px; margin: 1px 8px 0; border: 1.5px solid #8d7a5c; border-radius: 4px; color: #2a2320; background: #f2e8cc; font: normal 12.5px/19px 'Special Elite', monospace; }
 #steps4 i.plus.was { background: #cdbb8c; }
 #steps4 i.plus.lit { color: #fff7e4; background: #8a1c18; border-color: #8a1c18; }
-#steps4 { display: grid; grid-template-columns: 48px repeat(6, 72px); justify-content: center; align-items: center; gap: 3px 4px; padding-top: 6px; }
+#steps4 { display: grid; grid-template-columns: 48px repeat(6, 78px); justify-content: center; align-items: center; gap: 3px 4px; padding-top: 6px; }
 #steps4:empty { display: none; }
-#steps4 > * { text-align: center; color: #85755f; white-space: nowrap; }
+#steps4 > *, #steps4 .rolls > div > * { text-align: center; color: #85755f; white-space: nowrap; }
 #steps4 .lbl { grid-column: 1; text-align: right; padding-right: 6px; font: italic 13px/18px 'IM Fell DW Pica', serif; color: #6c5d49; }
 #steps4 .lbl.p { grid-row: 1; }
 #steps4 .lbl.u { grid-row: 2; }
@@ -826,6 +829,7 @@ export function strip4(B, counting) {
 #steps4 i.bar.held { background: #4a3b2a; border-color: #2a2320; color: #fff7e4; }
 #steps4 b.lit, #steps4 i.bar.lit { color: #fff7e4; background: #8a1c18; border-color: #8a1c18; border-style: solid; }
 #how.beside #steps4 { padding-top: 2px; gap: 1px 4px; }
+#how.beside #steps4 .names, #how.beside #steps4 .rolls > div { row-gap: 1px; } #how.beside #steps4 .names .lbl.p { line-height: 21px; } #how.beside #steps4 .names .lbl.u { line-height: 25px; }
 #how.beside #steps4 span.p { height: 21px; }
 #how.beside #steps4 span.p.mark { line-height: 18px; box-sizing: border-box; }
 #how.beside #steps4 b { line-height: 25px; }
@@ -838,11 +842,12 @@ export function strip4(B, counting) {
     box4.setAttribute('aria-hidden', 'true');
     document.getElementById('counts').after(box4);
   }
-  const key = counting ? JSON.stringify({ p: S.partner?.items, h: S.hers, c: S.cols }) : '';
+  const key = counting ? JSON.stringify({ p: S.partner?.items, h: S.hers, c: S.cols }) : '', band = !!(counting && S.rolls), wide = 78;
+  let cells = null;
   if (key !== drawn4) {
     drawn4 = key;
     if (!counting) {
-      box4.replaceChildren();
+      box4.replaceChildren(); band4 = null;
     } else {
       const put = (tag, text, cls, col, span = 1) => {
         const e = document.createElement(tag);
@@ -851,15 +856,16 @@ export function strip4(B, counting) {
         e.style.gridColumn = `${col} / span ${span}`;
         return e;
       };
-      const cols = S.cols || 6, two = !!S.partner;
-      box4.style.gridTemplateColumns = `${two ? '48px ' : ''}repeat(${cols}, ${cols > 7 ? 62 : 72}px)`;
-      const nodes = two ? [
+      const cols = S.cols || 6, two = !!S.partner, first = two && !band ? 2 : 1; /* the column that its first cell is in: the names stand beside a band and are not on it */
+      box4.classList.toggle('band', band);
+      if (!band) box4.style.gridTemplateColumns = `${two ? '48px ' : ''}repeat(${cols}, ${wide}px)`;
+      const names = two ? [
         put('span', S.partner.label || 'plank', 'lbl p', 1),
         put('span', 'you', 'lbl u', 1),
-      ] : [];
+      ] : [], nodes = [];
       for (const p of S.partner?.items || []) {
         const cls = 'p ' + (p.mark ? 'mark' : 'dot') + (p.lit ? ' lit' : p.wait ? ' wait' : p.was ? ' was' : '');
-        nodes.push(put('span', p.mark ? S.partner.word || 'bang' : '', cls, p.i + 2));
+        nodes.push(put('span', p.mark ? S.partner.word || 'bang' : '', cls, p.i + first));
       }
       const how = q => {
         if (q.lit || q.on) return q.held ? 'held' : 'lit';
@@ -868,17 +874,29 @@ export function strip4(B, counting) {
         return '';
       };
       for (const q of S.hers) {
-        const col = q.col + (two ? 2 : 1), pale = q.pale ? ' pale' : '';
-        nodes.push(put('b', q.n, how(q) + pale, col));
-        if (q.bar) nodes.push(put('i', q.bar.text, `bar ${q.bar.kind} ${how(q.bar)}${pale}`, col, q.bar.span));
-        if (q.plus) nodes.push(put('i', q.plus, `plus ${how(q)}${pale}`, col));
-        if (q.word) nodes.push(put('em', q.word, (q.was || q.lit ? 'was' : '') + pale, col));
+        const col = q.col + first, four = q.gap ? ' four' : '', small = q.bar?.span === 1 && q.bar.text.length > 7 ? ' wide' : '';
+        nodes.push(put('b', q.n, how(q) + four, col));
+        if (q.bar) {
+          const long = q.bar.span > 1, e = put('i', long ? '' : q.bar.text, `bar ${q.bar.kind} ${how(q.bar)}${four}${small}`, col, q.bar.span);
+          if (long) e.append(Object.assign(document.createElement('span'), { className: 'ride', textContent: q.bar.text }));
+          nodes.push(e);
+        }
+        if (q.plus) nodes.push(put('i', q.plus, `plus ${how(q)}${four}`, col));
+        if (q.word) nodes.push(put('em', q.word, (q.was || q.lit ? 'was' : '') + four, col));
       }
-      box4.replaceChildren(...nodes);
+      if (band) {
+        if (!band4) {
+          const n = Object.assign(document.createElement('div'), { className: 'names' });
+          n.append(...names);
+          box4.replaceChildren(n, band4 = document.createElement('div'));
+        }
+        cells = nodes;
+      } else { band4 = null; box4.replaceChildren(...names, ...nodes); }
     }
   }
   if (V.textContent !== S.say) V.textContent = S.say;
   if (counting || S.say) document.getElementById('how').hidden = false;
+  if (band && band4) roll(band4, cells, Array(S.cols).fill(wide), S.at, B, S.rolls * (wide + 3) - 3); /* all of the round on one band, as in the other chapters: once it is showing, because what is hidden can't be rolled */
   // One sentence at a time under the strip, because two rows leave room for no more: what the round asks for until the bang, and from then on what to do now
   const E = document.getElementById('how'), plain = S.say === WAIT4 && !!document.getElementById('words').textContent;
   E.classList.toggle('plain4', plain);

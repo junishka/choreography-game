@@ -66,11 +66,12 @@ export function breathe5(w, b, k, shrug = 0, big = 1) {
 }
 
 // ---- on a body ----
+// N.end: the last frame of a dance that is over. The film is cut there too, and she is on her toes in it with her arms out: as wear3() has it in chapter three, a body that has come to that frame is let go of, and comes down on to its feet over a second and a half
 export function wear5(w, b, dt) {
-  const N = b.clip5, was = b.clip5Was; if (!N && !was && !b.clip5Fade) return; b.stir = true;
+  let N = b.clip5; const was = b.clip5Was; b.clip5End = N?.end && N.f >= N.end - .01 ? (b.clip5End || 0) + dt : 0; const ended = b.clip5End > .1; if (ended) N = null; if (!N && !was && !b.clip5Fade) return; b.stir = true;
   const n = w.m.n * 3, M = b.clip5Made ||= new Float32Array(n); let at = null, to = b.pose; if (N) { at = pose5(w, N.f, N.place, M); to = M; }
   if (b.clip5Cut) { b.clip5Fade = null; b.clip5Cut = false; }
-  else if (N ? !was || Math.abs(N.f - was.f) > 16 || N.place !== was.place && !N.join : was) b.clip5Fade = { t: 0, len: .55, from: (b.soft3?.shown || b.pose).slice() };
+  else if (N ? !was || Math.abs(N.f - was.f) > 16 || N.place !== was.place && !N.join : was) b.clip5Fade = { t: 0, len: ended ? 1.5 : .55, from: (b.soft3?.shown || b.pose).slice() };
   if (!N && was) { b.place(b.x, b.z, b.heading); b.face = Math.cos(b.heading) < 0 ? Math.PI : 0; }
   b.clip5Was = N ? { f: N.f, place: N.place } : null;
   const F = b.clip5Fade; if (F) { F.t += dt; if (F.t >= F.len) b.clip5Fade = null; else to = w.passage.mix(F.from, to, smooth(0, F.len, F.t), b.clip5Mix ||= new Float32Array(n)); }

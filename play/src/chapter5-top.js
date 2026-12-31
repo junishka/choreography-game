@@ -50,7 +50,7 @@ export class Top5 extends Top {
   }
   get c() { return this.g - (this.moor?.at ?? 1e9) + 1; } set c(_) {} /* where she is in Mooring's own count */
   others() { const P = this.w.people?.Sunniva; if (P && !P.gone && !this.w.walks5?.Sunniva) P.b.look = { x: this.w.b.x, y: 1.2, z: this.w.b.z }; }
-  show() { const b = this.w.b; if (this.inner5 || this.state === 'place' || this.over === 'done' && !b.clip5) return; const p = this.part; this.f = this.frame(); const moving = this.running && !this.over && !this.hang; if (this.running) this.frames.push(this.f); b.clip5 = { f: this.f, place: p.place, own: this, loud: moving ? .4 : 0, join: 1 }; }
+  show() { const b = this.w.b; if (this.inner5 || this.state === 'place' || this.over === 'done' && !b.clip5) return; const p = this.part; this.f = this.frame(); const moving = this.running && !this.over && !this.hang; if (this.running) this.frames.push(this.f); b.clip5 = { f: this.f, place: p.place, own: this, loud: moving ? .4 : 0, join: 1, end: this.over ? this.last.frames[1] : 0 }; }
   // the last count of his half is over, and she is in the first shape of Ebb
   finish() {
     if (this.over || this.inner5) return; const w = this.w, by = this.data.kind === 'heart' || this.data.heart, o = { ...this.o, finish: () => {} }; this.g = this.end; this.frames.push(FIRST5);
@@ -65,7 +65,7 @@ export class Top5 extends Top {
   get mooring() { return this.running && this.c > .4 && this.g < this.moor.end + .5; }
   strip() { return null; }
   strip3() {
-    if (this.inner5) return null; const S = super.strip(), [, names] = this.telling(), at = this.moor.at, lit = this.mooring ? Math.max(0, Math.min(24, (names ?? this.lit()) - at + 1)) : 0, g = this.g - at + 1, to = this.moor.end;
+    if (this.inner5) return null; const S = super.strip(), [, names] = this.telling(), at = this.moor.at, lit = this.mooring ? Math.max(0, Math.min(25 /* past the last of them none is lit */, (names ?? this.lit()) - at + 1)) : 0, g = this.g - at + 1, to = this.moor.end;
     return { ...S, list: [...S.list.slice(0, at).map(q => ({ ...q, wide: 41 })), ...row3(KEYS3, 1, 24, lit, n => n < lit || g > 24.5 || lit > 0 && this.asks.some((a, i) => a.at === at + n - 1 && (i < this.k || a.hit)) && g > n - .5, k => this.held(k)), ...S.list.slice(to).map(q => ({ ...q, wide: 41 }))] };
   }
   telling() { const T = super.telling(); if (this.over) return T; if (this.state === 'ready' && !this.clear()) return ['They are going to the lifts.']; if (this.g > this.end - .6) return [TUNE.pressMode ? 'Press space to let go, and press ←.' : 'Let go of space, and hold ←.', T[1]]; const n = Math.floor(this.c + .5); if (!this.hang && this.running && n >= 9 && n <= 12 && !this.any()) return ['Stay up. Press nothing.', T[1]]; return T; }

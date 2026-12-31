@@ -1,7 +1,7 @@
 // Chapter four's tracked passage, frames 2183 to 2561, on any body: pose4 makes one frame of it at a place, wear4 puts on a body what it is dancing (b.clip4) and takes it off again in half a second, begins4 says where somebody stands at a frame
 import { armTo, OPEN as OPEN_HAND } from './body.js';
 import { clamp, lerp, smooth } from './draw.js';
-import { FOLD_FRAME, CUT4, CUT4_OFF, CUT4_END } from './chapter4-phrase.js';
+import { FOLD_FRAME, TO4, CUT4, CUT4_OFF, CUT4_END } from './chapter4-phrase.js';
 import { tilt3 } from './chapter3-move.js';
 
 export function begins4(w, f, place) { const q = w.c4T ||= new Float32Array(w.m.n * 3), s = pose4(w, f, place, q); return { x: s.x, z: s.z, face: w.passage.heading(q) }; }
@@ -140,8 +140,10 @@ function contactSounds4(w, b, level) {
   }
 }
 
+// The passage stops where the film cuts, and at that frame (2560) he is on the toes of one foot with the other leg out at the height of the hip. As wear3() has it in chapter three: once the dance is over (N.end), a body that has come to the last frame is let go of there, and comes down on to its feet over a second and a half
 export function wear4(w, b, dt) {
-  const N = b.clip4, was = b.clip4Was;
+  let N = b.clip4; const was = b.clip4Was;
+  b.clip4End = N?.end && N.f >= TO4 - 1.01 ? (b.clip4End || 0) + dt : 0; const ended = b.clip4End > .1; if (ended) N = null;
   if (!N && !was && !b.clip4Fade) return;
   b.stir = true;
   const M = b.clip4Made ||= new Float32Array(w.m.n * 3);
@@ -153,7 +155,7 @@ export function wear4(w, b, dt) {
   }
   if (b.clip4Cut) { b.clip4Fade = null; b.clip4Cut = false; }
   else if (N ? !was || Math.abs(N.f - was.f) > 16 || N.place !== was.place : was) {
-    b.clip4Fade = { t: 0, len: N ? .45 : .55, from: (b.clip4Shown || b.pose).slice() };
+    b.clip4Fade = { t: 0, len: N ? .45 : ended ? 1.5 : .55, from: (b.clip4Shown || b.pose).slice() };
   }
   if (!N && was) { b.place(b.x, b.z, b.heading); b.face = Math.cos(b.heading) < 0 ? Math.PI : 0; }
   b.clip4Was = N ? { f: N.f, place: N.place } : null;

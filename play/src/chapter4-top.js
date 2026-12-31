@@ -6,7 +6,7 @@ import { Top } from './top.js';
 import { heart } from './heart.js';
 import { Top5 } from './chapter5-top.js';
 import { TOP } from './top.js';
-import { KEYS3 } from './chapter3-phrase.js';
+import { KEYS3, row3 } from './chapter3-phrase.js';
 import { COUNT3, COUNTS3, SUNG3, FROM3, TO3 } from './chapter3-clip.js';
 import { KEYS4, HELD4, COUNT4, SUNG4 } from './chapter4-phrase.js';
 import { begins5 } from './chapter5-clip.js';
@@ -27,8 +27,12 @@ export class Top4 extends Top5 {
   clear() { return !walking4(this.w) || (this.wait || 0) > 14; }
   others() { for (const P of Object.values(this.w.people || {})) if (!P.gone && !this.w.walks4?.[P.name]) P.b.look = { x: this.w.b.x, y: 1.2, z: this.w.b.z }; }
   finish() { Top.prototype.finish.call(this, null); this.w.topped = null; }
-  strip3() { const S = super.strip3(); if (S) S.list = S.list.map((q, i) => i >= this.moor.end ? { ...q, wide: 66 } : q); return S; }
-  telling() { const T = Top.prototype.telling.call(this); if (this.over) return T; if (this.state === 'ready' && !this.clear()) return ['They are going to the wall.']; const n = Math.floor(this.c + .5); if (!this.hang && this.running && n >= 9 && n <= 12 && !this.any()) return ['Stay up. Press nothing.', T[1]]; return T; }
+  // his sixteen are written as in the round they were learned in: a hold says hold, and a key pressed while another is down has a box of its own under it. They stand in fours
+  strip3() {
+    const S = super.strip3(), at = this.last.at; if (!S) return S; const L = S.list.slice(at), lit = L.findIndex(q => q.lit) + 1;
+    return { ...S, list: [...S.list.slice(0, at), ...row3(KEYS4, 1, 16, lit, n => L[n - 1].was, k => this.running && this.held(k)).map((q, i) => ({ ...q, gap: i % 4 === 0 }))] };
+  }
+  telling() { const T = Top.prototype.telling.call(this); if (this.over) return T; if (this.state === 'ready' && !this.clear()) return ['Piet is going to the bench.']; const n = Math.floor(this.c + .5); if (!this.hang && this.running && n >= 9 && n <= 12 && !this.any()) return ['Stay up. Press nothing.', T[1]]; return T; }
   view() { const w = this.w, z = this.z5; if (this.state === 'place' && Math.abs(w.b.x - this.stand.x) > 2.5) return w.hold_([[w.b, 1.6, 1.6]], .44); if (this.g < this.parts.find(p => p.stretch === 'herring').at - .5) return w.hold_([[{ x: this.stand.x - 1.7, z }, .3, 0], [{ x: this.stand.x + 2.2, z }, 0, .3]], .46); return w.hold_([[w.b, 1.25, 1.25]], .46); }
 }
 export const TopHeart4 = heart(Top4);

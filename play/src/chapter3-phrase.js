@@ -359,7 +359,7 @@ export class Phrase3 {
       const d = Math.min(dt / this.pace * .1, Math.max(0, .3 - H.crept));
       if (H.what !== 'early-foot') { H.crept += d; this.c += d; }
       let ok = false;
-      if (H.what === 'early') ok = this.held(H.key) && !e.tap;
+      if (H.what === 'early') ok = this.held(H.key);
       else if (e.tap) ok = false;
       else if (e.do === 'nothing') ok = !this.any();
       else if (e.do === 'free') ok = !this.held(e.key);
@@ -367,6 +367,7 @@ export class Phrase3 {
       if (ok) {
         if (H.what !== 'early') this.got[H.n] = 1;
         this.resume();
+        if (e.tap && this.go.m > H.n && this.c < H.n) { this.go.m = H.n; if (this.go.T - this.clock < .35) this.go.T++; } /* she let go before a count with two keys: holding it again is what was asked for, and it goes on to that count */
       }
       return;
     }

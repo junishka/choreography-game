@@ -11,9 +11,10 @@ import { begins4 } from './chapter4-clip.js';
 import { step5, at5 } from './chapter5-move.js';
 import { lifted, noise4, stay4 } from './chapter4-people.js';
 
-const RATE = COUNT4 / SUNG4, piet = (w, x, z = 1.75) => ({ x, z, ref: FOLD_FRAME, turn: 0, scale: w.people.Piet.b.scale }), MID = 4.6; /* frames to a second at the dance's own speed. MID: where he sits down when he dances all of it, so that what he puts his wrist into isn't the bench */
+const RATE = COUNT4 / SUNG4, piet = (w, x, z = 1.75) => ({ x, z, ref: FOLD_FRAME, turn: 0, scale: w.people.Piet.b.scale }), MID = 4.6, SEES = { x: 8.9, z: 2.2, face: Math.PI }; /* SEES: where Berit watches all of it from, so that she is in the picture with him from the first count. Her part of the floor begins at 1.89, and a place further back than that is one she never comes to */ /* frames to a second at the dance's own speed. MID: where he sits down when he dances all of it, so that what he puts his wrist into isn't the bench */
 const once = (S, k, t, f) => { if (S.t >= t && !S[k]) { S[k] = 1; f(); } }, foot = w => noise4(w.sound, 'foot', 1) || w.sound.make('thump', { level: .7 });
-const dances = (w, S, f, loud = .4) => { w.people.Piet.b.clip4 = { f: clamp(f, 2183, 2560), place: S.place, own: S, loud }; };
+const dances = (w, S, f, loud = .4) => { w.people.Piet.b.clip4 = { f: clamp(f, 2183, 2560), place: S.place, own: S, loud, end: 1 }; };
+const room4 = (w, S, c, x, dt) => { if (c >= 6.5) step5(w, w.b, S.back4 ||= { ...SEES, x, v: 1.2 }, dt); }; /* he comes at her when he runs, and she goes back out of his way: not as far when Noor is there */
 const watches = (w, n, b, y = 1) => { const q = n === 'Berit' ? w.b : w.people[n]?.b; if (q) q.look = { x: b.x, y, z: b.z }; };
 // the rope from her hand to his, or to the bars
 const farEnd = (w, S) => { if (S.tied) return [11.35, 1.25, 1]; const h = w.people.Noor.b.joint('rHand'); return [h[0], h[1], h[2]]; };
@@ -26,9 +27,9 @@ export const WATCHED4 = {
     init(w, S) { S.place = piet(w, 2.3, 1.9); S.on = { Piet: begins4(w, 2325, S.place), Berit: { x: 8.3, z: 2.4, face: Math.PI }, Noor: w.set.at.foot }; S.f = 2325; },
     frame(w, S, dt) { S.f = Math.min(2443, S.f + dt * RATE * (S.f > 2372 && S.f < 2420 ? 1.35 : .987)); dances(w, S, S.f, .3); if (S.f > 2392 && S.up == null) S.up = S.t; if (S.f >= 2423 && S.land == null) S.land = S.t; if (S.land != null) once(S, 'foot', S.land + .8, () => foot(w)); S.lift = S.up == null ? 0 : smooth(0, .35, S.t - S.up) * (S.land == null ? 1 : 1 - smooth(.66, .8, S.t - S.land)); watches(w, 'Berit', w.people.Piet.b); const P = w.people.Piet.b; watches(w, 'Noor', P); } },
   'mooring-piet-restored': { len: 2.4 + 16 * SUNG4 + 1.7,
-    init(w, S) { S.place = piet(w, MID); S.noor = w.noor4 || 'restore'; S.on = { Piet: begins4(w, 2183, S.place), Berit: { x: 2.5, z: 2.45, face: .1 }, Noor: w.set.at.post2 }; S.c = -2; if (S.noor === 'remake') S.rope = { drop: 0 }; },
-    frame(w, S) {
-      S.c = 1 + (S.t - 2.4) / SUNG4; const c = Math.max(1, S.c), N = w.people.Noor.b, P = w.people.Piet.b; dances(w, S, frame4(Math.min(c, 16.95)), .4); watches(w, 'Berit', P); if (c < 14) watches(w, 'Noor', P);
+    init(w, S) { S.place = piet(w, MID); S.noor = w.noor4 || 'restore'; S.on = { Piet: begins4(w, 2183, S.place), Berit: SEES, Noor: w.set.at.post2 }; S.c = -2; if (S.noor === 'remake') S.rope = { drop: 0 }; },
+    frame(w, S, dt) {
+      S.c = 1 + (S.t - 2.4) / SUNG4; const c = Math.max(1, S.c), N = w.people.Noor.b, P = w.people.Piet.b; dances(w, S, frame4(Math.min(c, 16.95)), .4); room4(w, S, c, 9.7, dt); watches(w, 'Berit', P); if (c < 14) watches(w, 'Noor', P);
       if (S.noor === 'restore') { S.lift = lifted(S.c, [-1, 3, 7, 11, 15]); for (const f of [-1, 3, 7, 11, 15]) once(S, 'f' + f, 2.4 + (f - 1) * SUNG4, () => foot(w)); }
       if (S.noor === 'remake') { S.rope.drop = clamp((S.t - .8) / .55); once(S, 'rope1', 1.15, () => noise4(w.sound, 'rope')); S.rope.hold = S.t < .8; }
       S.grip = S.noor !== 'leave' && c > 15.35 ? { of: P, step: 1, closed: c > 16.25 } : null; } },
@@ -38,9 +39,9 @@ export const WATCHED4 = {
       S.light = smooth(0, 1.4, S.t); S.c = 1 + (S.t - 2.4) / SUNG4; const at = { x: S.x, z: S.z }; for (const n of ['Berit', 'Noor', 'Piet']) watches(w, n, at, .4); S.lips = S.c >= 1 && S.c < 17 ? Math.floor(S.c) : 0;
       if (S.noor === 'restore') { S.lift = lifted(S.c, [-1]); once(S, 'foot', .8, () => foot(w)); } if (S.noor === 'remake') { S.rope.drop = clamp((S.t - .8) / .55); S.rope.hold = S.t < .8; once(S, 'rope1', 1.15, () => noise4(w.sound, 'rope')); } } },
   'mooring-piet-remade': { len: 2.4 + 12 * SUNG4 + 4 * SUNG4 * 1.5 + 1.8,
-    init(w, S) { S.place = piet(w, MID); S.noor = w.noor4 || 'restore'; S.tied = S.noor === 'leave'; S.on = { Piet: begins4(w, 2183, S.place), Berit: { x: 2.5, z: 2.45, face: .1 }, Noor: S.tied ? { x: 7.35, z: .4, face: Math.PI - .5 } : { x: 8.6, z: 1.2, face: Math.PI - .1 } }; S.rope = { drop: 0, his: 1 }; S.c = -2; },
+    init(w, S) { S.place = piet(w, MID); S.noor = w.noor4 || 'restore'; S.tied = S.noor === 'leave'; S.on = { Piet: begins4(w, 2183, S.place), Berit: SEES, Noor: S.tied ? { x: 7.35, z: .4, face: Math.PI - .5 } : { x: 8.6, z: 1.2, face: Math.PI - .1 } }; S.rope = { drop: 0, his: 1 }; S.c = -2; },
     frame(w, S, dt) {
-      if (S.t < 2.4) S.c = 1 + (S.t - 2.4) / SUNG4; else S.c = Math.max(1, S.c) + dt / SUNG4 * (S.c >= 13 ? 2 / 3 : 1); const c = clamp(S.c, 1, 16.95), P = w.people.Piet.b; dances(w, S, frame4(c), .4); watches(w, 'Berit', P); watches(w, 'Noor', P);
+      if (S.t < 2.4) S.c = 1 + (S.t - 2.4) / SUNG4; else S.c = Math.max(1, S.c) + dt / SUNG4 * (S.c >= 13 ? 2 / 3 : 1); const c = clamp(S.c, 1, 16.95), P = w.people.Piet.b; dances(w, S, frame4(c), .4); room4(w, S, c, S.tied ? 9.7 : 9.3, dt); watches(w, 'Berit', P); watches(w, 'Noor', P);
       S.rope.drop = clamp((S.t - .8) / .55); S.rope.hold = S.t < .8; S.rope.mine = c < 1.3; if (!S.tied && S.t > 2.6 && !S.away) S.away = step5(w, w.people.Noor.b, S.back ||= { x: 10.6, z: 1.2, face: Math.PI - .1, v: 1 }, dt); /* out of the way of his leg */ once(S, 'rope1', 1.15, () => noise4(w.sound, 'rope')); } },
 };
 
@@ -65,6 +66,6 @@ export function endWatch4(w, quick) {
   const S = w.watch4; if (!S) return; if (!quick || S.id !== 'mooring-piet-left') w.watch4 = w.watch3 = null; for (const n of ['Berit', 'Piet', 'Noor']) { const b = bodyOf4(w, n); if (!b) continue; if (b.clip4?.own === S) b.clip4 = null; b.look = null; b.hands = { l: null, r: null }; if (n !== 'Berit') { if (S.sit && n === 'Piet') (w.shown.who ||= {}).Piet = S.sit; else if (S.ready) stay4(w, n); } } if (w.finale?.kind === 'watched4') w.finale = null;
 }
 export function watch4View(w) {
-  const S = w.watch4; if (!S) return null; const P = w.people.Piet.b, N = w.people.Noor.b, id = S.id; if (id === 'mooring-piet-left') return w.hold_([[{ x: 5.35, z: 2.1 }, .45, 0], [{ x: 8.8, z: 1.4 }, 0, .4]], .5); if (/restored/.test(id) || /remade/.test(id) && !S.tied && S.c < 3) return w.hold_([[P, .8, .8], [N, .5, .5]], .5); return w.hold_([[P, 1.6, 2.1]], .5); /* the picture goes along with him */
+  const S = w.watch4; if (!S) return null; const P = w.people.Piet.b, N = w.people.Noor.b, id = S.id; if (id === 'mooring-piet-left') return w.hold_([[{ x: 5.35, z: 2.1 }, .45, 0], [{ x: 8.8, z: 1.4 }, 0, .4]], .5); if (/restored/.test(id) || /remade/.test(id) && !S.tied && S.c < 3) return w.hold_([[P, .8, .8], [N, .5, .5], [w.b, .35, .35]], .5); if (/remade/.test(id) && S.c < 7) return w.hold_([[P, .8, .8], [w.b, .35, .35]], .5); return w.hold_([[P, 1.6, 2.1], ...(/remade/.test(id) ? [[w.b, .35, .35]] : [])], .5); /* the picture goes along with him */
 }
 export { farEnd };

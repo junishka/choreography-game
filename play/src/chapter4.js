@@ -14,7 +14,7 @@ import { clamp, lerp, smooth, letter } from './draw.js';
 import { joinBeside } from './beside.js';
 import { offerAgain } from './again.js';
 import { BY_HEART } from './heart.js';
-import { SETS4, CARDS4, fit4, drawPlank, drawFoldShade, drawDesk, drawPaperOnDesk, drawDoor4 } from './chapter4-sets.js';
+import { SETS4, CARDS4, fit4, drawPlank, drawFoldShade, below4, drawDesk, drawPaperOnDesk, drawDoor4 } from './chapter4-sets.js';
 import { Phrase4, PHRASES4, listen4, strip4, view4, FOLD_FRAME, LAST4, TO4 } from './chapter4-phrase.js';
 import { wear4 } from './chapter4-clip.js';
 import { Round4, ROUNDS4, sitView } from './chapter4-rounds.js';
@@ -150,10 +150,10 @@ export function tell4(l, { tale } = {}) {
   if (act === 'late-hand') { does(w, 'Berit', .9, b => { b.hands = { l: null, r: out([.4, 1.05, .14]) }; }); does(w, 'Piet', 2.4, b => { b.look = { x: w.b.x, y: 1.4, z: w.b.z }; b.hands = { l: null, r: out([.46, 1.1, .12]) }; }, 1); }
   if (/^It's two pairs of feet and an arrow/.test(said)) go4(w, 'Piet', 'board');
   if (/^That's me, coming down/.test(said)) does(w, 'Piet', 2.6, b => { b.hands = { l: null, r: { p: [.42, 1.4, .3], dir: [.8, .4, -.4], palm: [0, -1, 0], curl: .1 } }; }, .6);
-  if (act === 'plank-up') { if (X.beside) w.cut(() => { X.beside = 0; const D = w.set.dance, q = P('Piet'), h = w.set.at.rug; w.b.place(D.x, D.z, 0); w.b.clip4 = still4(D, FOLD_FRAME); w.b.clip4Cut = true; X.who.Piet = 'rug'; delete w.walks4.Piet; q.b.x = h.x; q.b.z = h.z; }, .45); /* both of them the same metre to the left, so that she has the whole of the rug to run over */ X.plank = 1; w.sound.make('chair', { level: .2 }); }
+  if (act === 'plank-up') { X.beside = 0; /* the picture goes over to the plank, and she and Piet are where they were */ X.who.Piet = 'rug'; X.plank = 1; w.sound.make('chair', { level: .2 }); }
   if (/^Sit down and finish your pattern/.test(said)) { X.plank = 0; go4(w, 'Bruno', 'pattern'); go4(w, 'Piet', 'desk'); w.plankState.target = -1; }
   if (act === 'bruno-off' && P('Bruno')) { noise4(w.sound, 'horn', 1); X.plank = 0; hold('Bruno', 'pattern4'); X.coat4 = 1; go4(w, 'Bruno', 'marked', { v: 1.6, last: 'gone', then: () => { does(w, 'Bruno', .7, b => { b.hands = { l: null, r: { p: [.42, .78, .1], dir: [1, -.3, 0], palm: [0, -1, 0], curl: .3 } }; }); w.acts4.at(-1).end = () => { X.paper = 1; hold('Bruno', 'coat4'); go4(w, 'Bruno', 'out', { v: 1.9, last: 'gone', then: () => { P('Bruno').gone = 1; } }); }; } }); }
-  if (act === 'letter-given' && P('Piet')) { does(w, 'Berit', 1.1, b => { b.hands = { l: null, r: out() }; }); does(w, 'Piet', 1.4, b => { b.hands = { l: null, r: out() }; }, .4); w.after_(.9, () => hold('Piet', 'letter4')); X.letter4 = 1; w.after_(2, () => { if (w.set.id === 'piet-classroom') go4(w, 'Piet', 'chair'); }); (X.who ||= {}).Piet = 'chair'; }
+  if (act === 'letter-given' && P('Piet')) { does(w, 'Berit', 1.1, b => { b.hands = { l: null, r: out() }; }); does(w, 'Piet', 1.4, b => { b.hands = { l: null, r: out() }; }, .4); w.after_(.9, () => hold('Piet', 'letter4')); X.letter4 = 1; w.after_(2, () => { if (w.set.id === 'piet-classroom') go4(w, 'Piet', 'chair'); }); } /* the chair is his place once he sets out for it: said at once, he was put on it without a walk */
   // ---- the hall ----
   if (act === 'letter-back') { hold('Piet', 'letter4'); does(w, 'Piet', 5, b => { b.look = { x: w.b.x, y: 1.4, z: w.b.z }; b.hands = { l: null, r: out([.4, 1.2, .16]) }; }); } if (/^It's wrong, though/.test(said)) hold('Piet', null);
   if (act === 'note-over' && P('Noor')) { hold('Noor', 'note4'); go4(w, 'Noor', 'byPiet', { then: () => { does(w, 'Noor', 1.2, b => { b.hands = { l: null, r: out() }; }); w.after_(.8, () => { hold('Noor', null); hold('Piet', 'note4'); does(w, 'Piet', 5, b => { b.hands = { l: null, r: { p: [.34, 1.3, .06], dir: [.6, .6, 0], palm: [-1, 0, 0], curl: .4 } }; }); }); } }); }
@@ -187,6 +187,7 @@ if (FOUR) {
   Object.assign(rooms, SETS4);
   Object.assign(SETS, SETS4);
 
+  const ALL16 = { hold: 'All sixteen. Noor\u2019s foot comes two counts before each four. Keep → down from seven to twelve.', press: 'All sixteen. Noor\u2019s foot comes two counts before each four. → lasts from seven to twelve.' }; /* nine is a four that begins in the middle of a hold */
   // One sentence on the page, said once (section 11 & brief)
   Object.assign(HOW, {
     'mooring-wait': {
@@ -196,7 +197,7 @@ if (FOUR) {
     'mooring-sit': 'One key at a time, as you know it: down, up, and space to fold.',
     'mooring-leap': { hold: 'Keep → down all the way. Up on ten, and down on her foot.', press: 'Press → once. Up on ten, and down on her foot.' },
     'mooring-back': 'Wait for Noor\u2019s foot. Count two. Then ↑, space, and →.',
-    'mooring-piet': 'All sixteen. Each four begins two counts after Noor\u2019s foot.', 'piet-again': 'All sixteen. Each four begins two counts after Noor\u2019s foot.',
+    'mooring-piet': ALL16, 'piet-again': ALL16,
     'piet-top': 'Each part has the keys you learned it with.', 'piet-heart': BY_HEART, 'piet-top-heart': BY_HEART,
   });
 
@@ -274,7 +275,7 @@ if (FOUR) {
   over('playDance', function (was, id, memory) { if (!ours(this) || !begin4(this, id, memory, this.dance4)) { if (ours(this)) this.touching = null; else was(id, memory); } });
   over('startBout', function (was, id, args, fn) {
     if (ours(this)) { if (id === 'mooring-wait') this.shown.beside = 0; endWatch4(this); this.keep4 = null; this.touching = null; this.acts4 = []; if (/top|heart/.test(id)) { go4(this, 'Piet', 'bench2'); go4(this, 'Noor', 'post2'); } if (this.set.id === 'school-hall' && this.shown.atDesk) this.shown.atDesk = 0; }
-    const got = was(id, args, fn); if (ours(this) && this.set.doors && this.bout) this.bout.tall ||= () => 2.3; return got;
+    return was(id, args, fn);
   });
 
   const taken4 = w => w.bout?.owns?.() || !!w.shown?.folded || !!w.watch4 && !w.watch4.done;
@@ -310,8 +311,8 @@ if (FOUR) {
     this.doorO4.forEach((_, i) => { const n = ps.some(q => q.door4 === i && this.set.doors && Math.abs(q.b.x - this.set.at['door' + i].x) < .8 && q.b.z < 1.2); /* open for whoever is on the way through it, and shut again behind them */ this.doorO4[i] += clamp((n ? 1 : 0) - this.doorO4[i], -dt / .5, dt / .35); });
     watch4On(this, dt); acts4(this, dt); aside4(this); walk4(this, dt); seat4(this, dt); if (this.set.plank) onPlank(this, dt); late(this);
     for (const q of [b, ...ps.map(p => p.b)]) { const own = q.clip4?.own; if (own && own !== B && own !== this.watch4 && own !== this.keep4) q.clip4 = null; if (q.clip5 && q.clip5.own !== B) q.clip5 = null; }
-    if (this.keep4 && !B) b.clip4 = { f: this.keep4.f, place: this.keep4.place, own: this.keep4, loud: 0 };
-    if (D && this.set.desk && !b.clip4 && !B) { if (X.folded) b.clip4 = still4(X.beside ? this.set.at.beside : D, FOLD_FRAME); else if (X.atDesk) b.clip4 = still4(D, LAST4, 1); } /* a game opened again finds her there */
+    if (this.keep4 && !B) b.clip4 = { f: this.keep4.f, place: this.keep4.place, own: this.keep4, loud: 0, end: 1 };
+    if (D && this.set.desk && !b.clip4 && !B) { if (X.folded) b.clip4 = still4(D, FOLD_FRAME); else if (X.atDesk) b.clip4 = still4(D, LAST4, 1); } /* a game opened again finds her there */
     if (P && !B) P.tilt += clamp(P.target - P.tilt, -18 * dt, 3.4 * dt);
     if (this.lips4 && (this.lips4.t += dt) > 13.5) this.lips4 = null;
     wear4(this, b, dt); for (const q of ps) wear4(this, q.b, dt); wear5(this, b, dt);
@@ -323,7 +324,7 @@ if (FOUR) {
     const v = this.bout?.view?.() || ours(this) && watch4View(this);
     if (v) return v;
     if (this.finale?.kind === 'watched4') return null;
-    if (this.set.desk && this.shown?.folded && this.shown.beside) return sitView(this, this.set.at.beside);
+    if (this.set.desk && this.shown?.folded && this.shown.beside) return sitView(this, this.set.dance);
     if (this.set.desk && this.set.dance && (this.shown?.folded || this.shown?.atDesk)) return view4(this);
     if (ours(this) && this.keep4) return this.hold_([[this.b, 1.6, 1.6]], .5);
     if (ours(this) && this.set.doors && this.meet4 && !this.bout && this.people.Piet) return this.hold_([[this.people.Piet.b, .45, .3], [this.people.Noor.b, .3, .45]], .5);
@@ -338,6 +339,7 @@ if (FOUR) {
   const saysNumber = (w, g, n, q, big) => { if (!n || !q || q.gone) return; const h = q.b.joint('head'), A = w.at(h[2]); letter(g, String(n), A.x(h[0]), A.y(h[1] + .3 * (q.b.scale || 1), h[2]), Math.max(16, (big ? .34 : .2) * A.S), { color: '#2a2320', align: 'center', a: big ? 1 : .8 }); };
   over('peopleAt', function (was, front, g, V, B) {
     was(front, g, V, B); if (!ours(this)) return; const S = this.set, P = S.plank, Q = this.people || {}, W4 = this.watch4, R = this.bout;
+    if (S.under) front.push([-10, () => below4(this, g, V)]);
     if (P) front.push([P.z - .3, () => drawPlank(this, g, V, this.bout?.plank || this.plankState)]);
     if (S.cut) { front.push([S.cut.z, () => drawDesk(this, g, V)]); if (this.shown?.paper) front.push([S.cut.z + .001, () => drawPaperOnDesk(this, g, V)]); }
     if (S.doors) S.doors.forEach((d, i) => front.push([-8 + i * .1, () => drawDoor4(this, g, V, i, this.doorO4[i], () => { for (const q of Object.values(Q)) if (!q.gone && q.b.z < 0 && Math.abs(q.b.x - S.at['door' + i].x) < .8) { this.inside4 = q.inside = 1; try { this.drawPerson(g, this.at(q.b.z), q); } finally { this.inside4 = q.inside = 0; } } })]));
