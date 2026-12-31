@@ -233,14 +233,29 @@ Hedda: My head. My head goes, and there's always one foot that stays exactly whe
 
 Berit: Show me that. Never mind about the end.
 
-Hedda: Then stand next to me. How did Sunniva leave you?
+Hedda: No. I can't start it, and if I did, I couldn't stop it. # aim: Find out how Reeds begins.
+
+Ruth: I can tell you how long it is. What it is, you'd have to ask her.
+
+Hedda: Don't.
+
+* [Then I'll try things, Hedda, and you tell me when I'm wrong. # say]
+
+- Hedda: Oh, I can do that. How did Sunniva leave you?
 
 Berit: On my feet, with my arms open.
 
-Hedda: Stay like that, and wait for it. Don't go to meet it.
+// NEW: kind=find. Ruth taps four on the table, and Berit looks for what comes next (play/src/chapter6-find.js). What is said in it is in bark_brill_kitchen, under find-one, find-two and find-three
+Ruth: Start from there, then. It's four. Listen. # learn: find-one kind=find with=hedda at=kitchen-floor # aim: Find out what comes next. Ruth is tapping how long it is.
+
++ [Go on. # learned]
+
+- Berit: One hand goes down, and it turns me round. So then it must be the other hand, and up.
+
+Ruth: That's another four.
 
 // NEW: pulses 1 to 8. The wind is seen and heard coming, passes Hedda, and gets to Berit
-Hedda: One hand goes down, and it turns you round. Then the other hand goes down, and you're up again. # learn: reeds-one kind=phrase with=hedda at=kitchen-floor # aim: Keep a foot on the floor with space. When the wind gets to you, go down with it, and then come up.
+Hedda: Now do it properly. Wait till the wind gets to you. Don't go to meet it. # learn: reeds-one kind=phrase with=hedda at=kitchen-floor # aim: Keep a foot on the floor with space. When the wind gets to you, go down with it, and then come up.
 
 + [Go on. # learned]
 
@@ -251,8 +266,18 @@ Ruth: You don't. I saw to that. There's a beat in it, but there isn't a count. T
 // NEW: act table-play. She plays the pencil keys, and rings come in every cup on the table
 She plays the table with two fingers. In all the cups, the tea starts to shiver. # act: table-play # music: table-keys
 
+Ruth: The next one's longer. It's seven. # learn: find-two kind=find with=hedda at=kitchen-floor # aim: Find the third wind. Ruth is tapping seven.
+
++ [Go on. # learned]
+
+- Berit: Both hands, and it throws me out long, and I hang there.
+
+Ruth: And after that there's a slow one. She never liked the slow one.
+
+Berit: It must go over my front leg. There's nowhere else to go from here.
+
 // NEW: pulses 5 to 22. It starts from the second wind, which she knows
-Hedda: This time it's both hands, and it throws you out long, and you hang there. Then there's a slow one. I never liked the slow one. # learn: reeds-two kind=phrase with=hedda at=kitchen-floor # aim: Learn the next two. Both hands down, and out long. Wait for it. Then the slow one, and up tall.
+Hedda: Nobody likes the slow one. It gives people time to look at you. # learn: reeds-two kind=phrase with=hedda at=kitchen-floor # aim: Learn the next two. Both hands down, and out long. Wait for it. Then the slow one, and up tall.
 
 + [Go on. # learned]
 
@@ -263,9 +288,14 @@ Hedda has gone to lean on the table. Her right hand's out, and it's beating time
 
 Berit: And then there's one more. # aim: Find out how Reeds ends.
 
-Hedda: There's a silly bit with the feet first. I've forgotten how it goes.
+Ruth: There's a bit before it. It's only four.
 
-Berit: You showed it to me in the hall.
+// She stays at the table for this one, and her right hand goes on beating time there
+Hedda: It's a silly bit. You won't get it. # learn: find-three kind=find with=hedda at=kitchen-floor # aim: Find the silly bit. Ruth is tapping four.
+
++ [Go on. # learned]
+
+- Berit: But that's the tape! You showed me that in the hall.
 
 Hedda: I did not.
 
@@ -326,7 +356,7 @@ Berit: My arm's shaking.
 Hedda: Yes. They do that. # beat
 
 // NEW: pulses 1 to 35 at the dance's own speed, with Ruth at the table
-Ruth: All of it, then. I've got two fingers that still do as they're told. # learn: reeds kind=phrase writes=sure_reeds most=0.7 with=hedda at=kitchen-floor # aim: Dance all of Reeds with Hedda, at its own speed. Five winds, and then your hand.
+Ruth: All of it, then. I've got two fingers that still do as they're told. # learn: reeds kind=phrase writes=sure_reeds most=0.7 with=hedda at=kitchen-floor # aim: Dance all of Reeds for Hedda, at its own speed. Five winds, and then your hand.
 
 + [Go on. # learned]
 ~ c06_stage = "talk"
@@ -753,6 +783,46 @@ SPINE: One has been meaning to.
     }
 - what == "thing" && how == "early":
     Hedda: I said don't admire it.
+- what == "find-one" && how == "leg1":
+    Hedda: I would never move like that. That's Ambrose. He had his feet together for it, and look at yours.
+- what == "find-one" && how == "leg2":
+    Hedda: It's still Ambrose. He's sixty, and he does it better.
+- what == "find-one" && how == "right":
+    Hedda doesn't say anything. She points at you with her chin.
+- what == "find-one" && how == "hint":
+    Hedda's chin goes down, and a little to one side. She'd say that it hadn't.
+- what == "find-one" && how == "hint2":
+    Ruth: She's looking at the floor, Berit.
+- what == "find-two" && how == "lean1":
+    Hedda: That's Noor. She's leaning on somebody. I never had anybody to lean on.
+- what == "find-two" && how == "lean2":
+    Hedda: Noor again. There's still nobody there.
+- what == "find-two" && how == "leap1":
+    Ruth: That was only three.
+    Hedda: And it was Piet. He left the floor whenever he could. I always had a foot on it.
+- what == "find-two" && how == "leap2":
+    Ruth: Three again. It has to last me seven.
+- what == "find-two" && how == "right":
+    Hedda: I suppose you can keep that.
+- what == "find-two" && how == "hint":
+    Ruth taps seven. The last three are so quiet that you can hardly hear them.
+- what == "find-two" && how == "hint2":
+    Ruth puts both her hands flat on the table, and looks at you.
+- what == "find-three" && how == "walk1":
+    Ruth: I stopped at four. You're still walking.
+    Hedda: That's Casimir, crossing a room so that people look up. It began all right.
+- what == "find-three" && how == "walk2":
+    Ruth: That's six again. You went straight past me.
+- what == "find-three" && how == "shut1":
+    Hedda: That's Sunniva, shutting herself like a handbag. It starts in the stomach, and there's no stomach in this.
+- what == "find-three" && how == "shut2":
+    Hedda: Sunniva. Breathe out, and try something else.
+- what == "find-three" && how == "right":
+    Hedda: Yes, all right. Anybody would have got it.
+- what == "find-three" && how == "hint":
+    Ruth stops at four, and lifts her hands right off the table.
+- what == "find-three" && how == "hint2":
+    Under the table Ruth's slippers are going. One, and then the other.
 - what == "reeds-one" && how == "off1":
     Hedda: You went before it got to you. Don't be keen.
 - what == "reeds-one" && how == "off2":
@@ -760,7 +830,7 @@ SPINE: One has been meaning to.
 - what == "reeds-one" && how == "off3":
     Hedda looks at the window, as if there were more coming from there.
 - what == "reeds-one" && how == "help":
-    Hedda: Watch me. It gets to me first.
+    Hedda: Watch the curtain. It moves before you have to.
 - what == "reeds-two" && how == "off1":
     Hedda: Wait. You're only hanging there. That's the nice part.
 - what == "reeds-two" && how == "off2":

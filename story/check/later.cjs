@@ -15,7 +15,7 @@ const CHAPTERS = {
   8: { who: 'Emeric Pell Mags Oskar Wen Ambrose Casimir Noor Piet Sunniva Hedda Ruth Odile Emil Child', last: 'You go in.', until: { voice: 'KNEE', line: 'Berit: Are you still there?' }, decision: 'inward', before: { laying_out: 3, herring: 3, mooring_noor: 3, mooring_piet: 3, ebb: 3, reeds: 3, holding: 3 },
     from: { facing: ['home', 'out', 'his'], kept_programme: [true, false], sum_done: [true, false], heed_knee: [0, 1, 5], heed_spine: [0, 2, 8], heed_breath: [0, 2, 8], heed_hands: [0, 2, 8], heed_ear: [0, 1, 2] } },
 };
-const TAG = /^(chapter: .+|scene: [a-z-]+|object: [a-z-]+|music: [a-z-]+|dance: [a-z-]+ memory=(0(\.\d+)?|1)( at=[a-z-]+)?|beat|auto|aim: .+|until: .+|way: .+|by: [a-z-]+|act: [a-z-]+|try: [a-z]+|learn: [a-z-]+ kind=(rope|post|far|add|night|wheel|bed|breathe|phrase|top|heart)( writes=sure_[a-z_]+)?( most=0\.\d+)?( with=[a-z]+)?( at=[a-z-]+)?)$/;
+const TAG = /^(chapter: .+|scene: [a-z-]+|object: [a-z-]+|music: [a-z-]+|dance: [a-z-]+ memory=(0(\.\d+)?|1)( at=[a-z-]+)?|beat|auto|aim: .+|until: .+|way: .+|by: [a-z-]+|act: [a-z-]+|try: [a-z]+|learn: [a-z-]+ kind=(find|rope|post|far|add|night|wheel|bed|breathe|phrase|top|heart)( writes=sure_[a-z_]+)?( most=0\.\d+)?( with=[a-z]+)?( at=[a-z-]+)?)$/;
 const CTAG = /^(voice: (KNEE|SPINE|BREATH|HANDS|EAR)|decision|at: [a-z-]+|do: (hold|stand|lie|sit)|say|learned)$/;
 module.exports = function later(n, walks = 1000) {
   walks = Math.max(walks, CHAPTERS[n]?.least || 0); /* fewer walks than that and some line of it is missed by chance */
