@@ -1945,6 +1945,7 @@ class Engine {
       else if (n.end > resumeTime + .04) n.fadeAt?.(resumeTime, .025);
     }
     w.end = resumeTime; w.dur = resumeTime - w.start; w.resumed = false; w.faded = null;
+    w.returnEnd = w.step < l.stretchEnd ? w.step + stretchForStep(l.stretches, w.step).unit * STEPS : l.stopAt;
     l.waits.push(w); l.activeWait = null;
     this.tick();
     return this.heardTime(resumeTime);
@@ -2173,7 +2174,8 @@ class Engine {
   }
 
   note(l, v, e, P, k, t, now, meta = null) {
-    const { cue } = l, pd = e.pd || (l.stretches ? stretchForStep(l.stretches, P).pd : l.tempoMap ? mapPd(l.tempoMap, P) : l.pd), m = this.memoryFor(l), long = e.d >= 8, handed = cue.play[v], inst = handed || e.inst || INST[v];
+    const returnFull = !!(l.stretches && !meta?.vamp && l.waits.some((w) => P >= w.step && P < w.returnEnd));
+    const { cue } = l, pd = e.pd || (l.stretches ? stretchForStep(l.stretches, P).pd : l.tempoMap ? mapPd(l.tempoMap, P) : l.pd), m = returnFull ? 0 : this.memoryFor(l), long = e.d >= 8, handed = cue.play[v], inst = handed || e.inst || INST[v];
     if (e.optional && !this.rig.takes[inst]?.length) return;
     if (handed && (e.inst === 'inbreath' || (e.inst === 'pedal' && handed !== 'fingertip'))) return;
     if (e.late || e.after) t += ((e.late || 0) + (e.after || 0)) * pd;

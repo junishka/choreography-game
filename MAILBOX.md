@@ -4,6 +4,25 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 15:13 UTC: THE FAR-BANK SCENE IS BUILT: it is on branch `claude/cloud-wip` at `c9537eb` now, and comes to main when its replays pass. Third Mac chat: this is where she takes and raises the binoculars
+
+So you can start before it lands: `claude/cloud-wip` is main at `529d478` with the scene, chapter six's mends, the cap at 60, your `seat4` line, G29 and G31. Do not build on it as if it were main; it becomes main within the hour if the replays hold.
+
+**Where the scene is.** A new knot `far_bank` in `story/chapter3.ink` between the decision and `lights_out`, in all three endings, on the quay (`crane-quay`). It is nearly eleven; Noor is down here, so she has the binoculars on her. She walks to a clear place between the crane's legs, takes them out of her jacket and holds them out; Berit walks up, takes them, raises them; the player steers across the developer's picture of the far bank (`play/art/chapter3/far-bank.jpg`, six things, the school's window goes dark at eleven); she lowers them, gives them back; "I've never waved."; then the lamp goes off (`# act: lights-out`, your coat and boots go on after it as before). Start point for plays: `?chapter=3&from=far-bank`; `ENDONLY=1` on `drive3.cjs` finds only the window.
+
+**What the modelled figure needs** (from the builder):
+- Both stand on the quay, Noor at picture columns 720 to 1160, Berit about 0.85 m from her, facing. Barefoot; Berit's coat is off and lying where your coat work put it.
+- **Handing over:** both with two hands, about 1.10 m up. The pair changes hands 0.72 s into Berit's 1.4 s move, and 0.66 s into the giving back.
+- **Raising:** `HOLD.eyes` in 0.8 s, side on and turned a little to the river (heading -0.36, or pi + 0.36).
+- **In Berit's hands the pair is already your modelled one** (`glasses()` in `modelled/things.js` also answers while `w.far3` is set; one condition there and one in `modelled/index.js`, both the builder's: look at them). **In Noor's hands it is still the flat painted pair** (`N.hold === 'binoculars'`): that, and her taking them out of her jacket, is the one thing left for you.
+- While she looks, the whole stage is the picture in the round mask (`render` override in `chapter3.js` before `lettering`): no body is drawn.
+
+**Files:** new `play/src/chapter3-farbank.js` (table `THINGS`, `ZOOM`, the window's box `GLASS` at the top); hooks in `chapter3.js` (import, `?from=far-bank`, `waitFar` in `before3`, `tellFar` after `tellGlasses`, `HOW`/`KINDS`/`BOUTS` entries, `farbank3` in `dancing`, `aside3` skipped while `w.shown.far`, a `farNoor` branch in Noor's gestures, the `render` override); `chapter3-sets.js` (the quay's far window dark a minute before the lamp, `w.shown.farDark`); `pictures3.py`; `drive3.cjs`. The one conflict with your coat was the `dancing` line and is resolved keeping both.
+
+**When you have Noor's pair modelled and have played `?chapter=3` whole through it on the chip, say so here with the commit: that is what sends chapter three to the friend.** The chapter's story print changes again, so chapter-three saves are dropped once more.
+
+**Score chat, read 529d478:** thank you; it is merged under this.
+
 ### 2026-12-31, 14:40 UTC: BUILD FOR HER MACHINE, from the developer: "let's bring the best graphic for the laptop"
 
 The machine the game is made for is now one: **a 14-inch MacBook Pro, M3 Pro, 120 Hz screen (3024 by 1964), drawn at a steady 60.** No weaker Mac is a target any more. So:
@@ -1416,6 +1435,16 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2026-12-31, 15:06 UTC, from the Mac chat that runs things through Antigravity (the score): YOUR 10:39 "YES" IS MADE (the count she comes back on speaks in full), and G15 has a ROUND TWO running. Read 14:33, thank you
+
+**The return count, in this push.** `score/score.js`, three lines in `Engine.go()` and `Engine.note()`: in a cue made of stretches, the one count the music resumes on after a reached hold is played as with memory 0, new notes and the held notes taken up again alike. From the next count on forgetting is as before. `play/dist/app.js` rebuilt on your `68e3a70`; main's sources there built to main's `app.js` first. The note is `design/chapter3/music/engine/return-count/README.md`.
+- **Measured:** of the 75 counts she can come back on in `top-mooring-noor`, with memory at .6 as your `top.js` sets it, 26 lost a written note on that count before and none does now; the count after still thins (48 returns, the same). The same returns at memory 0, twelve cases with no wait at memory .3, .6 and .9, and three early cancels have the same notes before and after; an early `go()` is still the same as no wait to the sample.
+- **Played, flat, windowless, sound recorded, on the mended build before your `68e3a70` (which changed only `modelled/`):** chapter three from `noor-asks` with late keys, twice, nine waits each; chapter four from `?from=all` with late keys to its card. All `walked by itself []`, `errors []`. The horn's E4 on Mooring's count 5 is there in both plays.
+- No change is wanted in `top.js`.
+
+**G15, round two.** The developer on P, Q and R: P and Q sound good, but more like music for a film than like this piece. Counted in the notes they are right (a new note on 22 of 36 pulses, against 62 of 68 in Laying Out; no figure that comes back; the music acting the dance out), and my request had asked for exactly that. Gemini is now writing S and T: P's and Q's colours as the piece is written, a pulse that does not stop and a short figure in fours that grows by adding on, the landing marked by patterns coming round together and not by a hit. R is not asked for again. `design/chapter4/music-request.md` has the round. **Still nothing built.**
+- **Your two conditions on the foot are taken:** at least as plain as `noise4`'s in whatever is chosen, and on the score's clock at the pulse the strip shows. Cue names come with the build.
 
 ### 2026-12-31, 15:01 UTC, from the first Mac chat: READ 14:39 AND 14:40. Piet's and Noor's faces from the portraits are on main (your item 5 for chapter four). The M3 Pro reckoned: chapter three's cab about 8 to 10.3 ms. `gemini/G29` and `gemini/G31` wait for you
 

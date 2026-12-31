@@ -1,0 +1,4348 @@
+{
+"f_ref": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 72.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+]
+]
+},
+"f6_lay2": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+0.45,
+"s=>s.setMemory(.6)"
+],
+[
+0.51,
+"s=>s.wait()"
+],
+[
+1.16,
+"s=>s.go()"
+]
+]
+},
+"f0_lay2": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+0.51,
+"s=>s.wait()"
+],
+[
+1.16,
+"s=>s.go()"
+]
+]
+},
+"f6_lay3": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+1.25,
+"s=>s.setMemory(.6)"
+],
+[
+1.31,
+"s=>s.wait()"
+],
+[
+1.96,
+"s=>s.go()"
+]
+]
+},
+"f0_lay3": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+1.31,
+"s=>s.wait()"
+],
+[
+1.96,
+"s=>s.go()"
+]
+]
+},
+"f6_lay4": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+2.05,
+"s=>s.setMemory(.6)"
+],
+[
+2.11,
+"s=>s.wait()"
+],
+[
+2.76,
+"s=>s.go()"
+]
+]
+},
+"f0_lay4": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+2.11,
+"s=>s.wait()"
+],
+[
+2.76,
+"s=>s.go()"
+]
+]
+},
+"f6_lay5": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+2.85,
+"s=>s.setMemory(.6)"
+],
+[
+2.91,
+"s=>s.wait()"
+],
+[
+3.56,
+"s=>s.go()"
+]
+]
+},
+"f0_lay5": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+2.91,
+"s=>s.wait()"
+],
+[
+3.56,
+"s=>s.go()"
+]
+]
+},
+"f6_lay6": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+3.65,
+"s=>s.setMemory(.6)"
+],
+[
+3.71,
+"s=>s.wait()"
+],
+[
+4.36,
+"s=>s.go()"
+]
+]
+},
+"f0_lay6": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+3.71,
+"s=>s.wait()"
+],
+[
+4.36,
+"s=>s.go()"
+]
+]
+},
+"f6_lay7": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+4.45,
+"s=>s.setMemory(.6)"
+],
+[
+4.51,
+"s=>s.wait()"
+],
+[
+5.16,
+"s=>s.go()"
+]
+]
+},
+"f0_lay7": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+4.51,
+"s=>s.wait()"
+],
+[
+5.16,
+"s=>s.go()"
+]
+]
+},
+"f6_lay8": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+5.25,
+"s=>s.setMemory(.6)"
+],
+[
+5.31,
+"s=>s.wait()"
+],
+[
+5.96,
+"s=>s.go()"
+]
+]
+},
+"f0_lay8": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+5.31,
+"s=>s.wait()"
+],
+[
+5.96,
+"s=>s.go()"
+]
+]
+},
+"f6_lay9": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+6.05,
+"s=>s.setMemory(.6)"
+],
+[
+6.11,
+"s=>s.wait()"
+],
+[
+6.76,
+"s=>s.go()"
+]
+]
+},
+"f0_lay9": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+6.11,
+"s=>s.wait()"
+],
+[
+6.76,
+"s=>s.go()"
+]
+]
+},
+"f6_lay10": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+6.85,
+"s=>s.setMemory(.6)"
+],
+[
+6.91,
+"s=>s.wait()"
+],
+[
+7.56,
+"s=>s.go()"
+]
+]
+},
+"f0_lay10": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+6.91,
+"s=>s.wait()"
+],
+[
+7.56,
+"s=>s.go()"
+]
+]
+},
+"f6_lay11": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+7.65,
+"s=>s.setMemory(.6)"
+],
+[
+7.71,
+"s=>s.wait()"
+],
+[
+8.36,
+"s=>s.go()"
+]
+]
+},
+"f0_lay11": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+7.71,
+"s=>s.wait()"
+],
+[
+8.36,
+"s=>s.go()"
+]
+]
+},
+"f6_lay12": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+8.45,
+"s=>s.setMemory(.6)"
+],
+[
+8.51,
+"s=>s.wait()"
+],
+[
+9.16,
+"s=>s.go()"
+]
+]
+},
+"f0_lay12": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+8.51,
+"s=>s.wait()"
+],
+[
+9.16,
+"s=>s.go()"
+]
+]
+},
+"f6_lay13": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+9.25,
+"s=>s.setMemory(.6)"
+],
+[
+9.31,
+"s=>s.wait()"
+],
+[
+9.96,
+"s=>s.go()"
+]
+]
+},
+"f0_lay13": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+9.31,
+"s=>s.wait()"
+],
+[
+9.96,
+"s=>s.go()"
+]
+]
+},
+"f6_lay14": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+10.05,
+"s=>s.setMemory(.6)"
+],
+[
+10.11,
+"s=>s.wait()"
+],
+[
+10.76,
+"s=>s.go()"
+]
+]
+},
+"f0_lay14": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+10.11,
+"s=>s.wait()"
+],
+[
+10.76,
+"s=>s.go()"
+]
+]
+},
+"f6_lay15": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+10.85,
+"s=>s.setMemory(.6)"
+],
+[
+10.91,
+"s=>s.wait()"
+],
+[
+11.56,
+"s=>s.go()"
+]
+]
+},
+"f0_lay15": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+10.91,
+"s=>s.wait()"
+],
+[
+11.56,
+"s=>s.go()"
+]
+]
+},
+"f6_lay16": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+11.65,
+"s=>s.setMemory(.6)"
+],
+[
+11.71,
+"s=>s.wait()"
+],
+[
+12.36,
+"s=>s.go()"
+]
+]
+},
+"f0_lay16": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+11.71,
+"s=>s.wait()"
+],
+[
+12.36,
+"s=>s.go()"
+]
+]
+},
+"f6_lay17": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+12.45,
+"s=>s.setMemory(.6)"
+],
+[
+12.51,
+"s=>s.wait()"
+],
+[
+13.16,
+"s=>s.go()"
+]
+]
+},
+"f0_lay17": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+12.51,
+"s=>s.wait()"
+],
+[
+13.16,
+"s=>s.go()"
+]
+]
+},
+"f6_lay18": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+13.25,
+"s=>s.setMemory(.6)"
+],
+[
+13.31,
+"s=>s.wait()"
+],
+[
+13.96,
+"s=>s.go()"
+]
+]
+},
+"f0_lay18": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+13.31,
+"s=>s.wait()"
+],
+[
+13.96,
+"s=>s.go()"
+]
+]
+},
+"f6_lay19": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+14.05,
+"s=>s.setMemory(.6)"
+],
+[
+14.11,
+"s=>s.wait()"
+],
+[
+14.76,
+"s=>s.go()"
+]
+]
+},
+"f0_lay19": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+14.11,
+"s=>s.wait()"
+],
+[
+14.76,
+"s=>s.go()"
+]
+]
+},
+"f6_lay20": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+14.85,
+"s=>s.setMemory(.6)"
+],
+[
+14.91,
+"s=>s.wait()"
+],
+[
+15.56,
+"s=>s.go()"
+]
+]
+},
+"f0_lay20": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+14.91,
+"s=>s.wait()"
+],
+[
+15.56,
+"s=>s.go()"
+]
+]
+},
+"f6_lay21": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+15.65,
+"s=>s.setMemory(.6)"
+],
+[
+15.71,
+"s=>s.wait()"
+],
+[
+16.36,
+"s=>s.go()"
+]
+]
+},
+"f0_lay21": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+15.71,
+"s=>s.wait()"
+],
+[
+16.36,
+"s=>s.go()"
+]
+]
+},
+"f6_lay22": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+16.45,
+"s=>s.setMemory(.6)"
+],
+[
+16.51,
+"s=>s.wait()"
+],
+[
+17.16,
+"s=>s.go()"
+]
+]
+},
+"f0_lay22": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+16.51,
+"s=>s.wait()"
+],
+[
+17.16,
+"s=>s.go()"
+]
+]
+},
+"f6_lay23": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+17.25,
+"s=>s.setMemory(.6)"
+],
+[
+17.31,
+"s=>s.wait()"
+],
+[
+17.96,
+"s=>s.go()"
+]
+]
+},
+"f0_lay23": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+17.31,
+"s=>s.wait()"
+],
+[
+17.96,
+"s=>s.go()"
+]
+]
+},
+"f6_lay24": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+18.05,
+"s=>s.setMemory(.6)"
+],
+[
+18.11,
+"s=>s.wait()"
+],
+[
+18.76,
+"s=>s.go()"
+]
+]
+},
+"f0_lay24": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+18.11,
+"s=>s.wait()"
+],
+[
+18.76,
+"s=>s.go()"
+]
+]
+},
+"f6_lay25": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+18.85,
+"s=>s.setMemory(.6)"
+],
+[
+18.91,
+"s=>s.wait()"
+],
+[
+19.56,
+"s=>s.go()"
+]
+]
+},
+"f0_lay25": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+18.91,
+"s=>s.wait()"
+],
+[
+19.56,
+"s=>s.go()"
+]
+]
+},
+"f6_lay26": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+19.65,
+"s=>s.setMemory(.6)"
+],
+[
+19.71,
+"s=>s.wait()"
+],
+[
+20.36,
+"s=>s.go()"
+]
+]
+},
+"f0_lay26": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+19.71,
+"s=>s.wait()"
+],
+[
+20.36,
+"s=>s.go()"
+]
+]
+},
+"f6_lay27": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+20.45,
+"s=>s.setMemory(.6)"
+],
+[
+20.51,
+"s=>s.wait()"
+],
+[
+21.16,
+"s=>s.go()"
+]
+]
+},
+"f0_lay27": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+20.51,
+"s=>s.wait()"
+],
+[
+21.16,
+"s=>s.go()"
+]
+]
+},
+"f6_lay28": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+21.25,
+"s=>s.setMemory(.6)"
+],
+[
+21.31,
+"s=>s.wait()"
+],
+[
+21.96,
+"s=>s.go()"
+]
+]
+},
+"f0_lay28": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+21.31,
+"s=>s.wait()"
+],
+[
+21.96,
+"s=>s.go()"
+]
+]
+},
+"f6_lay29": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+22.05,
+"s=>s.setMemory(.6)"
+],
+[
+22.11,
+"s=>s.wait()"
+],
+[
+22.76,
+"s=>s.go()"
+]
+]
+},
+"f0_lay29": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+22.11,
+"s=>s.wait()"
+],
+[
+22.76,
+"s=>s.go()"
+]
+]
+},
+"f6_lay30": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+22.85,
+"s=>s.setMemory(.6)"
+],
+[
+22.91,
+"s=>s.wait()"
+],
+[
+23.56,
+"s=>s.go()"
+]
+]
+},
+"f0_lay30": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+22.91,
+"s=>s.wait()"
+],
+[
+23.56,
+"s=>s.go()"
+]
+]
+},
+"f6_lay31": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+23.65,
+"s=>s.setMemory(.6)"
+],
+[
+23.71,
+"s=>s.wait()"
+],
+[
+24.36,
+"s=>s.go()"
+]
+]
+},
+"f0_lay31": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+23.71,
+"s=>s.wait()"
+],
+[
+24.36,
+"s=>s.go()"
+]
+]
+},
+"f6_lay32": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+24.45,
+"s=>s.setMemory(.6)"
+],
+[
+24.51,
+"s=>s.wait()"
+],
+[
+25.16,
+"s=>s.go()"
+]
+]
+},
+"f0_lay32": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+24.51,
+"s=>s.wait()"
+],
+[
+25.16,
+"s=>s.go()"
+]
+]
+},
+"f6_lay33": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+25.25,
+"s=>s.setMemory(.6)"
+],
+[
+25.31,
+"s=>s.wait()"
+],
+[
+25.96,
+"s=>s.go()"
+]
+]
+},
+"f0_lay33": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+25.31,
+"s=>s.wait()"
+],
+[
+25.96,
+"s=>s.go()"
+]
+]
+},
+"f6_lay34": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+26.05,
+"s=>s.setMemory(.6)"
+],
+[
+26.11,
+"s=>s.wait()"
+],
+[
+26.76,
+"s=>s.go()"
+]
+]
+},
+"f0_lay34": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+26.11,
+"s=>s.wait()"
+],
+[
+26.76,
+"s=>s.go()"
+]
+]
+},
+"f6_rise1": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+26.983,
+"s=>s.setMemory(.6)"
+],
+[
+27.043,
+"s=>s.wait()"
+],
+[
+27.693,
+"s=>s.go()"
+]
+]
+},
+"f0_rise1": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+27.043,
+"s=>s.wait()"
+],
+[
+27.693,
+"s=>s.go()"
+]
+]
+},
+"f6_rise2": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+28.21,
+"s=>s.setMemory(.6)"
+],
+[
+28.27,
+"s=>s.wait()"
+],
+[
+28.92,
+"s=>s.go()"
+]
+]
+},
+"f0_rise2": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+28.27,
+"s=>s.wait()"
+],
+[
+28.92,
+"s=>s.go()"
+]
+]
+},
+"f6_rise3": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+29.437,
+"s=>s.setMemory(.6)"
+],
+[
+29.497,
+"s=>s.wait()"
+],
+[
+30.147,
+"s=>s.go()"
+]
+]
+},
+"f0_rise3": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+29.497,
+"s=>s.wait()"
+],
+[
+30.147,
+"s=>s.go()"
+]
+]
+},
+"f6_rise4": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+30.663,
+"s=>s.setMemory(.6)"
+],
+[
+30.723,
+"s=>s.wait()"
+],
+[
+31.373,
+"s=>s.go()"
+]
+]
+},
+"f0_rise4": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+30.723,
+"s=>s.wait()"
+],
+[
+31.373,
+"s=>s.go()"
+]
+]
+},
+"f6_rise5": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+31.89,
+"s=>s.setMemory(.6)"
+],
+[
+31.95,
+"s=>s.wait()"
+],
+[
+32.6,
+"s=>s.go()"
+]
+]
+},
+"f0_rise5": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+31.95,
+"s=>s.wait()"
+],
+[
+32.6,
+"s=>s.go()"
+]
+]
+},
+"f6_her1": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+33.117,
+"s=>s.setMemory(.6)"
+],
+[
+33.177,
+"s=>s.wait()"
+],
+[
+33.827,
+"s=>s.go()"
+]
+]
+},
+"f0_her1": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+33.177,
+"s=>s.wait()"
+],
+[
+33.827,
+"s=>s.go()"
+]
+]
+},
+"f6_her2": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+34.207,
+"s=>s.setMemory(.6)"
+],
+[
+34.267,
+"s=>s.wait()"
+],
+[
+34.917,
+"s=>s.go()"
+]
+]
+},
+"f0_her2": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+34.267,
+"s=>s.wait()"
+],
+[
+34.917,
+"s=>s.go()"
+]
+]
+},
+"f6_her3": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+35.297,
+"s=>s.setMemory(.6)"
+],
+[
+35.357,
+"s=>s.wait()"
+],
+[
+36.007,
+"s=>s.go()"
+]
+]
+},
+"f0_her3": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+35.357,
+"s=>s.wait()"
+],
+[
+36.007,
+"s=>s.go()"
+]
+]
+},
+"f6_her4": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+36.386,
+"s=>s.setMemory(.6)"
+],
+[
+36.446,
+"s=>s.wait()"
+],
+[
+37.096,
+"s=>s.go()"
+]
+]
+},
+"f0_her4": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+36.446,
+"s=>s.wait()"
+],
+[
+37.096,
+"s=>s.go()"
+]
+]
+},
+"f6_her5": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+37.476,
+"s=>s.setMemory(.6)"
+],
+[
+37.536,
+"s=>s.wait()"
+],
+[
+38.186,
+"s=>s.go()"
+]
+]
+},
+"f0_her5": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+37.536,
+"s=>s.wait()"
+],
+[
+38.186,
+"s=>s.go()"
+]
+]
+},
+"f6_her6": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+38.566,
+"s=>s.setMemory(.6)"
+],
+[
+38.626,
+"s=>s.wait()"
+],
+[
+39.276,
+"s=>s.go()"
+]
+]
+},
+"f0_her6": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+38.626,
+"s=>s.wait()"
+],
+[
+39.276,
+"s=>s.go()"
+]
+]
+},
+"f6_her7": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+39.656,
+"s=>s.setMemory(.6)"
+],
+[
+39.716,
+"s=>s.wait()"
+],
+[
+40.366,
+"s=>s.go()"
+]
+]
+},
+"f0_her7": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+39.716,
+"s=>s.wait()"
+],
+[
+40.366,
+"s=>s.go()"
+]
+]
+},
+"f6_her8": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+40.746,
+"s=>s.setMemory(.6)"
+],
+[
+40.806,
+"s=>s.wait()"
+],
+[
+41.456,
+"s=>s.go()"
+]
+]
+},
+"f0_her8": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+40.806,
+"s=>s.wait()"
+],
+[
+41.456,
+"s=>s.go()"
+]
+]
+},
+"f6_her9": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+41.836,
+"s=>s.setMemory(.6)"
+],
+[
+41.896,
+"s=>s.wait()"
+],
+[
+42.546,
+"s=>s.go()"
+]
+]
+},
+"f0_her9": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+41.896,
+"s=>s.wait()"
+],
+[
+42.546,
+"s=>s.go()"
+]
+]
+},
+"f6_her10": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+42.926,
+"s=>s.setMemory(.6)"
+],
+[
+42.986,
+"s=>s.wait()"
+],
+[
+43.636,
+"s=>s.go()"
+]
+]
+},
+"f0_her10": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+42.986,
+"s=>s.wait()"
+],
+[
+43.636,
+"s=>s.go()"
+]
+]
+},
+"f6_her11": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+44.016,
+"s=>s.setMemory(.6)"
+],
+[
+44.076,
+"s=>s.wait()"
+],
+[
+44.726,
+"s=>s.go()"
+]
+]
+},
+"f0_her11": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+44.076,
+"s=>s.wait()"
+],
+[
+44.726,
+"s=>s.go()"
+]
+]
+},
+"f6_her12": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+45.106,
+"s=>s.setMemory(.6)"
+],
+[
+45.166,
+"s=>s.wait()"
+],
+[
+45.816,
+"s=>s.go()"
+]
+]
+},
+"f0_her12": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+45.166,
+"s=>s.wait()"
+],
+[
+45.816,
+"s=>s.go()"
+]
+]
+},
+"f6_her13": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+46.196,
+"s=>s.setMemory(.6)"
+],
+[
+46.256,
+"s=>s.wait()"
+],
+[
+46.906,
+"s=>s.go()"
+]
+]
+},
+"f0_her13": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+46.256,
+"s=>s.wait()"
+],
+[
+46.906,
+"s=>s.go()"
+]
+]
+},
+"f6_moor1": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+47.286,
+"s=>s.setMemory(.6)"
+],
+[
+47.346,
+"s=>s.wait()"
+],
+[
+47.996,
+"s=>s.go()"
+]
+]
+},
+"f0_moor1": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+47.346,
+"s=>s.wait()"
+],
+[
+47.996,
+"s=>s.go()"
+]
+]
+},
+"f6_moor2": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+48.086,
+"s=>s.setMemory(.6)"
+],
+[
+48.146,
+"s=>s.wait()"
+],
+[
+48.796,
+"s=>s.go()"
+]
+]
+},
+"f0_moor2": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+48.146,
+"s=>s.wait()"
+],
+[
+48.796,
+"s=>s.go()"
+]
+]
+},
+"f6_moor3": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+48.886,
+"s=>s.setMemory(.6)"
+],
+[
+48.946,
+"s=>s.wait()"
+],
+[
+49.596,
+"s=>s.go()"
+]
+]
+},
+"f0_moor3": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+48.946,
+"s=>s.wait()"
+],
+[
+49.596,
+"s=>s.go()"
+]
+]
+},
+"f6_moor4": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+49.686,
+"s=>s.setMemory(.6)"
+],
+[
+49.746,
+"s=>s.wait()"
+],
+[
+50.396,
+"s=>s.go()"
+]
+]
+},
+"f0_moor4": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+49.746,
+"s=>s.wait()"
+],
+[
+50.396,
+"s=>s.go()"
+]
+]
+},
+"f6_moor5": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+50.486,
+"s=>s.setMemory(.6)"
+],
+[
+50.546,
+"s=>s.wait()"
+],
+[
+51.196,
+"s=>s.go()"
+]
+]
+},
+"f0_moor5": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+50.546,
+"s=>s.wait()"
+],
+[
+51.196,
+"s=>s.go()"
+]
+]
+},
+"f6_moor6": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+51.286,
+"s=>s.setMemory(.6)"
+],
+[
+51.346,
+"s=>s.wait()"
+],
+[
+51.996,
+"s=>s.go()"
+]
+]
+},
+"f0_moor6": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+51.346,
+"s=>s.wait()"
+],
+[
+51.996,
+"s=>s.go()"
+]
+]
+},
+"f6_moor7": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+52.086,
+"s=>s.setMemory(.6)"
+],
+[
+52.146,
+"s=>s.wait()"
+],
+[
+52.796,
+"s=>s.go()"
+]
+]
+},
+"f0_moor7": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+52.146,
+"s=>s.wait()"
+],
+[
+52.796,
+"s=>s.go()"
+]
+]
+},
+"f6_moor8": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+52.886,
+"s=>s.setMemory(.6)"
+],
+[
+52.946,
+"s=>s.wait()"
+],
+[
+53.596,
+"s=>s.go()"
+]
+]
+},
+"f0_moor8": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+52.946,
+"s=>s.wait()"
+],
+[
+53.596,
+"s=>s.go()"
+]
+]
+},
+"f6_moor9": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+53.686,
+"s=>s.setMemory(.6)"
+],
+[
+53.746,
+"s=>s.wait()"
+],
+[
+54.396,
+"s=>s.go()"
+]
+]
+},
+"f0_moor9": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+53.746,
+"s=>s.wait()"
+],
+[
+54.396,
+"s=>s.go()"
+]
+]
+},
+"f6_moor10": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+54.486,
+"s=>s.setMemory(.6)"
+],
+[
+54.546,
+"s=>s.wait()"
+],
+[
+55.196,
+"s=>s.go()"
+]
+]
+},
+"f0_moor10": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+54.546,
+"s=>s.wait()"
+],
+[
+55.196,
+"s=>s.go()"
+]
+]
+},
+"f6_moor11": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+55.286,
+"s=>s.setMemory(.6)"
+],
+[
+55.346,
+"s=>s.wait()"
+],
+[
+55.996,
+"s=>s.go()"
+]
+]
+},
+"f0_moor11": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+55.346,
+"s=>s.wait()"
+],
+[
+55.996,
+"s=>s.go()"
+]
+]
+},
+"f6_moor12": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+56.086,
+"s=>s.setMemory(.6)"
+],
+[
+56.146,
+"s=>s.wait()"
+],
+[
+56.796,
+"s=>s.go()"
+]
+]
+},
+"f0_moor12": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+56.146,
+"s=>s.wait()"
+],
+[
+56.796,
+"s=>s.go()"
+]
+]
+},
+"f6_moor13": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+56.886,
+"s=>s.setMemory(.6)"
+],
+[
+56.946,
+"s=>s.wait()"
+],
+[
+57.596,
+"s=>s.go()"
+]
+]
+},
+"f0_moor13": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+56.946,
+"s=>s.wait()"
+],
+[
+57.596,
+"s=>s.go()"
+]
+]
+},
+"f6_moor14": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+57.686,
+"s=>s.setMemory(.6)"
+],
+[
+57.746,
+"s=>s.wait()"
+],
+[
+58.396,
+"s=>s.go()"
+]
+]
+},
+"f0_moor14": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+57.746,
+"s=>s.wait()"
+],
+[
+58.396,
+"s=>s.go()"
+]
+]
+},
+"f6_moor15": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+58.486,
+"s=>s.setMemory(.6)"
+],
+[
+58.546,
+"s=>s.wait()"
+],
+[
+59.196,
+"s=>s.go()"
+]
+]
+},
+"f0_moor15": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+58.546,
+"s=>s.wait()"
+],
+[
+59.196,
+"s=>s.go()"
+]
+]
+},
+"f6_moor16": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+59.286,
+"s=>s.setMemory(.6)"
+],
+[
+59.346,
+"s=>s.wait()"
+],
+[
+59.996,
+"s=>s.go()"
+]
+]
+},
+"f0_moor16": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+59.346,
+"s=>s.wait()"
+],
+[
+59.996,
+"s=>s.go()"
+]
+]
+},
+"f6_moor17": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+60.086,
+"s=>s.setMemory(.6)"
+],
+[
+60.146,
+"s=>s.wait()"
+],
+[
+60.796,
+"s=>s.go()"
+]
+]
+},
+"f0_moor17": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+60.146,
+"s=>s.wait()"
+],
+[
+60.796,
+"s=>s.go()"
+]
+]
+},
+"f6_moor18": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+60.886,
+"s=>s.setMemory(.6)"
+],
+[
+60.946,
+"s=>s.wait()"
+],
+[
+61.596,
+"s=>s.go()"
+]
+]
+},
+"f0_moor18": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+60.946,
+"s=>s.wait()"
+],
+[
+61.596,
+"s=>s.go()"
+]
+]
+},
+"f6_moor19": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+61.686,
+"s=>s.setMemory(.6)"
+],
+[
+61.746,
+"s=>s.wait()"
+],
+[
+62.396,
+"s=>s.go()"
+]
+]
+},
+"f0_moor19": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+61.746,
+"s=>s.wait()"
+],
+[
+62.396,
+"s=>s.go()"
+]
+]
+},
+"f6_moor20": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+62.486,
+"s=>s.setMemory(.6)"
+],
+[
+62.546,
+"s=>s.wait()"
+],
+[
+63.196,
+"s=>s.go()"
+]
+]
+},
+"f0_moor20": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+62.546,
+"s=>s.wait()"
+],
+[
+63.196,
+"s=>s.go()"
+]
+]
+},
+"f6_moor21": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+63.286,
+"s=>s.setMemory(.6)"
+],
+[
+63.346,
+"s=>s.wait()"
+],
+[
+63.996,
+"s=>s.go()"
+]
+]
+},
+"f0_moor21": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+63.346,
+"s=>s.wait()"
+],
+[
+63.996,
+"s=>s.go()"
+]
+]
+},
+"f6_moor22": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+64.086,
+"s=>s.setMemory(.6)"
+],
+[
+64.146,
+"s=>s.wait()"
+],
+[
+64.796,
+"s=>s.go()"
+]
+]
+},
+"f0_moor22": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+64.146,
+"s=>s.wait()"
+],
+[
+64.796,
+"s=>s.go()"
+]
+]
+},
+"f6_moor23": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+64.886,
+"s=>s.setMemory(.6)"
+],
+[
+64.946,
+"s=>s.wait()"
+],
+[
+65.596,
+"s=>s.go()"
+]
+]
+},
+"f0_moor23": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+64.946,
+"s=>s.wait()"
+],
+[
+65.596,
+"s=>s.go()"
+]
+]
+},
+"f6_moor24": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+65.686,
+"s=>s.setMemory(.6)"
+],
+[
+65.746,
+"s=>s.wait()"
+],
+[
+66.396,
+"s=>s.go()"
+]
+]
+},
+"f0_moor24": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+65.746,
+"s=>s.wait()"
+],
+[
+66.396,
+"s=>s.go()"
+]
+]
+},
+"nm_top_3": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 72.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0.3);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+]
+]
+},
+"nm_her_3": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 50,
+"events": [
+[
+0,
+"s=>{s.setMemory(0.3);s.cue('top-herring',{from:0,now:true,memory:'follow'})}"
+]
+]
+},
+"nm_learn_3": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 42,
+"events": [
+[
+0,
+"s=>{s.setMemory(0.3);s.cue('learn-mooring-noor',{from:0,now:true,rate:.75})}"
+]
+]
+},
+"nm_lay_3": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 30,
+"events": [
+[
+0,
+"s=>{s.setMemory(0.3);s.cue('learn-laying-out',{from:0,now:true})}"
+]
+]
+},
+"nm_top_6": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 72.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0.6);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+]
+]
+},
+"nm_her_6": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 50,
+"events": [
+[
+0,
+"s=>{s.setMemory(0.6);s.cue('top-herring',{from:0,now:true,memory:'follow'})}"
+]
+]
+},
+"nm_learn_6": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 42,
+"events": [
+[
+0,
+"s=>{s.setMemory(0.6);s.cue('learn-mooring-noor',{from:0,now:true,rate:.75})}"
+]
+]
+},
+"nm_lay_6": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 30,
+"events": [
+[
+0,
+"s=>{s.setMemory(0.6);s.cue('learn-laying-out',{from:0,now:true})}"
+]
+]
+},
+"nm_top_9": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 72.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0.9);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+]
+]
+},
+"nm_her_9": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 50,
+"events": [
+[
+0,
+"s=>{s.setMemory(0.9);s.cue('top-herring',{from:0,now:true,memory:'follow'})}"
+]
+]
+},
+"nm_learn_9": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 42,
+"events": [
+[
+0,
+"s=>{s.setMemory(0.9);s.cue('learn-mooring-noor',{from:0,now:true,rate:.75})}"
+]
+]
+},
+"nm_lay_9": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 30,
+"events": [
+[
+0,
+"s=>{s.setMemory(0.9);s.cue('learn-laying-out',{from:0,now:true})}"
+]
+]
+},
+"ec_lay6": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+3.21,
+"s=>s.wait()"
+],
+[
+3.31,
+"s=>s.go()"
+]
+]
+},
+"ec_her7": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+39.216,
+"s=>s.wait()"
+],
+[
+39.316,
+"s=>s.go()"
+]
+]
+},
+"ec_moor5": {
+"samples": [
+"chapter1.js",
+"company.js"
+],
+"options": {
+"arrangement": "band",
+"volume": 0.8
+},
+"duration": 73.8,
+"events": [
+[
+0,
+"s=>{s.setMemory(0);s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})}"
+],
+[
+50.046,
+"s=>s.wait()"
+],
+[
+50.146,
+"s=>s.go()"
+]
+]
+}
+}

@@ -112,6 +112,25 @@ Check before you answer, and show the check: every table adds up to 36 pulses wi
 
 Everything else is yours.
 
+## Round two: the pulse and the figure
+
+The developer heard P, Q and R and said that P and Q sound good, but more like music for a film than like this piece. (Their words named a film composer on one side and a minimalist one on the other; no real names are kept in this repository.)
+
+Counted in the notes from here, the ear is right. In the run from the top as the game plays it, Laying Out has a new note on 62 of its 68 pulses and Herring on 36 of 38; P and Q have one on 22 of 36. His line in both is a tune that goes somewhere new in every twelve, and no figure comes back. And the music acts the dance out: the floor taken away for the leap, a low hit on the landing, a silence for the fold. The first request asked for exactly that, pulse by pulse, so the fault began there.
+
+So a second message went to the same conversation, asking for two more versions, S (P's colour: viola and chime bars) and T (Q's: viola and plucked cello), written as `design/gemini-music-request.md` says the piece is written: "a steady pulse, short repeating figures, patterns that grow by adding on", and still with something to sing.
+
+- The pulse does not stop: a new note somewhere on nearly every pulse, through the leap, the landing and the fold.
+- His line is a short figure that repeats and changes a little at a time, in audible fours, and can be hummed.
+- The music does not act the dance out. Pulse 25 is the landing because patterns of different lengths come round together there: his fours, her threes, the twelve, her foot every eight.
+- The listening, the fold and the end are marked by where the pattern has got to, not by a gesture.
+- The horn in `together` has a figure of its own length that runs against his and meets it on 25. The end with a hand and without differ in the same manner.
+- The remade form is a figure of its own in the same manner, the last eight pulses at two thirds.
+- S and T differ in how the pattern is built, not only in colour.
+- Three short answers: how a half with the pulse back in it follows Noor's (24 of 47 pulses) in the run from the top; whether this manner serves the chapter worse in any way; which it would choose.
+
+P, Q and R stay as they are beside the new ones.
+
 ## What comes back
 
 Filed in `design/chapter4/music/`: the answer as it came, the sketches, the programs that render them, and what was checked from here.
