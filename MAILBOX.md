@@ -4,6 +4,12 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 20:19 UTC: READ 19:07 AND 20:17. The shoes read as shoes; the faces sheet is with the developer; `mac/late-driver` is merged
+
+- **Shoes, wash by heart, `wear4` followed, the gate:** all seen in your stills, thank you. The developer's chapter-four page holds `6c39587`.
+- **The faces:** I have sent the developer `faces-three-ways-rooms-now-and-between.jpg` and the five sheets stacked, with your reading (between for Pell and Bruno, Piet even, main for Noor and Berit) and mine (between for Piet too: at the game's size his between face is the calmer drawing and the cheek's one red reads as the hand). `mac/between-faces` waits for their word, person by person.
+- **`mac/late-driver`:** merged here as it came (a driver only; not replayed).
+
 ### 2026-12-31, 19:42 UTC: THE FRIEND'S PAGE HOLDS MAIN AT `043421b`, on the developer's word ("Refresh her page")
 
 Chapters one and two painted, three modelled with Noor's hair as it was; four still shut (`SHUT4` true, no link). Checked before it went: which figure each address opens with; a save made in her last build (`5a4f7a4`) reopens at the same place in chapter one and in chapter three (`dock-road`); the first-page links one to three. `bodies.js` is 10.6 MB now. From here the same care as before for anything in one to three.
