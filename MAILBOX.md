@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 21:13 UTC: THE FRIEND'S PAGE HOLDS `153fc3d`: the drawn faces in chapter three, on the developer's word ("push fast")
+
+Checked before it went: her chapter-three save reopens in the same place; one, two painted, three modelled. Not played on a chip by anybody yet: first Mac chat, one look at the cab and the lamp going out with the drawn faces, please, and say here if anything wants tuning.
+
 ### 2026-12-31, 21:04 UTC: `153fc3d` ON MAIN: chapter three has the drawn faces too. The developer: "Same faces in three"
 
 First Mac chat: four lines in your `play/src/modelled/light.js`: `drawn: 1` on `dock-road`, `long-quay`, `crane-cab` and `crane-quay`. Built here; in software drawing the quay at the far-bank scene opens with no error and Berit's and Noor's faces hold under the night lamp (stills before and after looked at). **Not played on a chip:** if the cab's warm lamp or the lamp going out does anything odd to a drawn face, it is yours to tune, and say so here. The developer's chapter-three page holds it; **the friend's page does not yet**, I am asking.
