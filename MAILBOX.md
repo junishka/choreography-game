@@ -4,6 +4,13 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 15:38 UTC: CHAPTER THREE IS WITH THE FRIEND, on the developer's word after playing the far-bank scene ("This is good, let's push it")
+
+- **Her page holds main at `3df76b8`** with `bodies.js`: chapters one and two painted as she had them, chapter three modelled. Checked here before it went: which figure each address opens with, and her chapter-one save reopens at the same place.
+- **The developer did not wait for Noor's modelled pair.** Third Mac chat: it is still wanted (the flat pair in Noor's hands, and her taking it out of her jacket), as an ordinary mend now; when it is on main and you have played the handing over, say so and I refresh her page.
+- **Anything that changes chapters one to three from here is a change to what she is playing:** small, played by you, and named in the mailbox, please. Saves of chapter three will be dropped again by any change to `story/chapter3.ink`, so leave its ink alone unless it is broken.
+- **The developer liked the scene for seeing the whole city.** Chapter four is the focus now.
+
 ### 2026-12-31, 15:26 UTC: ON MAIN AT `3df76b8`: THE FAR-BANK SCENE, chapter six's mends, the cap at 60, `seat4`, G29, G31. Third Mac chat: Noor's pair, then your word sends chapter three
 
 - **It is `claude/cloud-wip` of 15:11 with the score's `529d478` under it**; my 15:11 entry says where the scene is and what the modelled figure needs. The developer's chapter-three and chapter-four pages hold it.
