@@ -1,12 +1,12 @@
 // The parts of them as meshes, made once (make.mjs, when the game is built): which bones carry each corner, and what each part is of. ink.js draws them. `when` says with which clothes a part is there.
 import { add, sub, mul, dot, cross, len, unit, mixv, at, clamp, lerp, step, ID, NAMES } from './skeleton.js';
-import { pieces, distance, melt, nets, normals, keep, slope, G, K, WEAR, NECKLINE, WAIST, headShape, hairLocks, noorHair, gripShape, hatShape, wisps, handShape, shoeShape, bootShape, footShape } from './shape.js';
+import { pieces, distance, melt, nets, normals, keep, slope, G, K, WEAR, NECKLINE, WAIST, headShape, hairLocks, noorHair, gripShape, hatShape, wisps, handShape, shoeShape, ankleBoot, bootShape, footShape, glassesShape, letterShape } from './shape.js';
 import { WIDE as ROUND, LONG } from './cloth.js';
 import { PIET } from './piet.js';
 
-export const OF = { coat: 1, lining: 2, tunic: 3, skin: 4, hair: 5, trousers: 6, shoes: 7, hat: 9, grip: 10 };
+export const OF = { coat: 1, lining: 2, tunic: 3, skin: 4, hair: 5, trousers: 6, shoes: 7, hat: 9, grip: 10, glass: 11, paper: 12 };
 // the parts that get a line round them where one lies in front of another. The coat above and below the waist is one part
-const PART = { coat: 1, collar: 2, inner: 3, head: 4, hair: 5, lHand: 6, rHand: 7, lLeg: 8, rLeg: 9, lShin: 10, rShin: 11, lShoe: 12, rShoe: 13, lArm: 14, rArm: 15 };
+const PART = { thing: 0, coat: 1, collar: 2, inner: 3, head: 4, hair: 5, lHand: 6, rHand: 7, lLeg: 8, rLeg: 9, lShin: 10, rShin: 11, lShoe: 12, rShoe: 13, lArm: 14, rArm: 15 };
 export const HEM = .950, SLEEVE = -.098; // where Noor's jacket ends, and how far above her elbow the sleeve of Berit's tunic does
 export const V_LOW = 1.215, V_TOP = 1.445, V_WIDE = .066; // the opening of the coat: where it ends below, where it meets the collar, and how far it is from the middle there
 
@@ -64,11 +64,12 @@ export function build(who, R, what = () => true) {
 
   if (what('head')) rigid('head', 'head', man ? man.head() : headShape(noor), [-.1, -.115, -.12], [.1, .135, man ? .131 : .125], .0031, { of: 'skin', e: .0018 });
   if (what('hair')) rigid(noor ? 'hair' : 'locks', 'head', man ? man.hair() : noor ? noorHair() : hairLocks(), [-.125, noor ? -.13 : -.10, noor ? -.185 : -.15], [.125, .165, .125], .0033, { of: 'hair', e: .0014, part: 'hair' });
-  if (noor && !man && what('grip')) { rigid('grip', 'head', gripShape(), [-.045, -.005, -.170], [.045, .11, -.105], .0028, { of: 'grip', e: .0014, part: 'hair' }); rigid('hat', 'head', hatShape(), [-.13, .045, -.17], [.13, .185, .215], .0050, { of: 'hat', e: .002, part: 'hair', when: 'hat' }); }
+  if (noor && !man && what('grip')) { rigid('grip', 'head', gripShape(), [-.056, -.005, -.172], [.056, .11, -.088], .0028, { of: 'grip', e: .0014, part: 'hair' }); rigid('hat', 'head', hatShape(), [-.13, .045, -.17], [.13, .185, .215], .0050, { of: 'hat', e: .002, part: 'hair', when: 'hat' }); }
+  if (who === 'berit' && what('hair')) rigid('glasses', 'head', glassesShape(), [-.084, -.096, -.036], [.084, .084, .036], .0026, { of: 'glass', e: .0012, part: 'thing', when: 'glasses' }); if (who === 'berit' && what('hair') || who === 'noor' && what('grip')) rigid('letter', 'head', letterShape(), [-.094, -.066, -.006], [.094, .066, .012], .0022, { of: 'paper', e: .0009, part: 'thing', when: 'letter' }); // what they have in their hands (things.js)
   if (what('wisps')) { const P = [], N = [], A = [], T = []; for (const { P: C, w } of man ? man.wisps() : wisps(noor, noor ? noorHair() : hairLocks(), headShape(noor))) C.forEach((c, i) => { const o = P.length / 3, d = unit(sub(C[Math.min(i + 1, C.length - 1)], C[Math.max(i - 1, 0)])), u = unit(cross(d, Math.abs(d[1]) > .9 ? [1, 0, 0] : [0, 1, 0])), v = cross(d, u); for (let k = 0; k < 3; k++) { const n = add(mul(u, Math.cos(k * 2.0944)), mul(v, Math.sin(k * 2.0944))); P.push(...add(c, mul(n, .0002))); N.push(...n); A.push(i / (C.length - 1), w, 0); if (i) { const a = o - 3 + k, b = o - 3 + (k + 1) % 3; T.push(a, b, o + k, o + k, b, o + (k + 1) % 3); } } }); // single hairs: tubes of three sides, which the card makes as wide as a dot
     if (T.length) parts.push({ name: 'wisps', kind: 0, bone: ID.head, wire: true, P: new Float32Array(P), T: new Uint32Array(T), N: new Float32Array(N), A: new Float32Array(A), of: OF.hair, back: OF.hair, part: PART.hair, n: P.length / 3, two: true }); }
   if (what('ends')) for (const [s, g] of [['l', 1], ['r', -1]]) { const w = g > 0 ? [-.055, .075] : [-.075, .055]; { const hand = handShape(g), at = parts.length; rigid(s + 'Hand', s + 'Hand', hand, [w[0], -.215, -.045], [w[1], .055, .080], .0030, { of: 'skin', e: .0016 }); fingers(parts[at], hand.chains, g > 0 ? 0 : 16); }
-    rigid(s + 'Shoe', s + 'Foot', noor && !man ? bootShape(g) : shoeShape(g), [-.065, -.025, -.06], [.065, noor ? .145 : .09, .255], .0044, { of: 'shoes', e: .003, when: 'shoes' }); rigid(s + 'Bare', s + 'Foot', footShape(g), [-.06, -.025, -.055], [.06, .085, .215], .0033, { of: 'skin', e: .0018, part: s + 'Shoe', when: 'bare' }); }
+    rigid(s + 'Shoe', s + 'Foot', man ? shoeShape(g) : noor ? bootShape(g) : ankleBoot(g), [-.065, -.025, -.06], [.065, noor ? .145 : .125, .255], .0044, { of: 'shoes', e: .003, when: 'shoes' }); rigid(s + 'Bare', s + 'Foot', footShape(g), [-.06, -.025, -.055], [.06, .085, .215], .0033, { of: 'skin', e: .0018, part: s + 'Shoe', when: 'bare' }); }
 
   return parts;
 }

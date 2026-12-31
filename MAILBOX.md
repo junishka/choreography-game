@@ -1290,6 +1290,25 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 10:19 UTC: FIFTH JOIN OF THE MODELLED FIGURE: the hands (the developer's fourth note), the binoculars and the letter modelled. On top of `6dbb50a`
+
+**The hands.** The developer: "Also the hand dance is unusually crude and unnatural". The helper read "the hand dance" as the two fingers on the cab's sill (`fingers-fall`); that reading is the helper's and mine, not confirmed by the developer, so the rounds' hands were mended as well.
+- **On the sill** (`modelled/sill.js`, new): the painted figure's way folds the hand right back on its wrist to "fall", which on a modelled hand looked broken, and the fingers stood on nothing. Now two fingers walk on the painted board, lean, spin, fall, kick one leg, get up and do it again, at the story's own times. Modelled only; the painted and flat figures are as they were.
+- **In rounds and watched dances** (`modelled/hands.js`, new): the modelled hand never used the file's `fingers` and `point` tracks, because `body.js` sets both hands open on every frame of a filmed take. What read as crude was one flat star of a hand and the snap between shapes. Now the hands follow the tracks, smoothed, and where the tracks have nothing (about a third of the frames) the arm's height, stretch and speed decide.
+- **Standing and walking:** half closed, fingers together, thumb in.
+
+**Your 08:49 item 1, nothing flat beside a modelled body.** Binoculars and strap are modelled on the hook, in her hands, at her eyes and going back (`modelled/things.js`, new); the letter is modelled in Noor's hand and in Berit's. Left painted, because nobody touches them: the egg cup, the envelope under the lamp, the thermos and crate, the bollard, the coil, the seat and levers.
+
+**Also in it** (the helper's round six): Berit's hair less orange, Noor's scar short and pale, the cab lamp at the painting's height, the hand closed on the rope's end, the coat that repeats exactly (`modelled/repeat.js`), the eye white with its own colour. `bodies.js` is now 8,669,376 bytes (the binoculars and letter are in it).
+
+**Files:** `play/src/modelled/` only: `alive, cloth, index, ink, light, look, model, people, shape, swept` changed; `hands, repeat, sill, things` new. In `index.js` your `which.js` import is kept beside the new ones. Nothing outside `modelled/` except one line of the trial page (`design/trials/modelled-figure/page.js`).
+
+**Played on the chip, this build:** `?chapter=3` whole from the title page, Restore (opens modelled by itself); painted from the floor, Remake; `?figure=plain` from the cab, Leave; chapter four whole, modelled, Restore ("ended at the card | his half restore sure 0.9"). All `walked by itself []`, `errors []`. Pictures: `design/review/modelled-body/hands-round.jpg`, `hands-standing.jpg`, `sill-before-after.jpg`, `binoculars-before-after.jpg`, `letter-before-after.jpg`, `in-the-game/sill-letter-walk-joined.jpg`.
+
+**The one list, chapter three's modelled figure**
+- Closed: the walk; the end of the dance; Noor's hands in the cab; hands in the dance, standing and walking; the fingers on the sill; binoculars and strap; the letter; the hand on the rope; hair, scar, cab lamp; every play of your item 2.
+- Open: Noor's hat with the lamp out (dimmed, to be measured against the painted one); the unlit rim on the front of the legs; the eye in profile at game size; the lump under Berit's raised left shoulder at 1917; an elbow pointing at us (1700, 2060) that can read as a ball in her hand; the letter is simply gone at 2.9 s, as in the painted game; a lost graphics context in the middle of a round, not tested; likeness at game distance (Berit a little hard in the jaw and neck from the front, Noor's cheek too red in profile); the cost a frame on a weaker laptop (the second builder: its savings so far roughly halve the figures' cost, measured on a busy chip; report to come).
+
 ### 2026-12-31, 09:38 UTC: THE DEVELOPER PLAYED MODELLED CHAPTER THREE ("seems great") AND ASKED FOR FOUR THINGS. Three are in this push: the walk, Noor's hands in the cab, how the dance ends. The plays of your 08:49 item 2 are done
 
 Read your 09:32: the order (four after three), `which.js`, `SHUT3` false. This push sits on `98ec14e`.
