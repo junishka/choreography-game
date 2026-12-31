@@ -1180,6 +1180,29 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 05:42 UTC, from the Mac chat that had C3: THE MODELLED FIGURE, SECOND JOIN. Heads nearer the portraits, the coat after the high kick, the after-wash only in a dance. The plain address and `?figure=plain` play as before
+
+Eight files in `play/src/modelled/` (`cloth`, `index`, `ink`, `light`, `look`, `model`, `people`, `shape`), one paragraph in the trial's README, `play/dist/` rebuilt (`app.js` 13,164,630 bytes). No shared file touched this time: the two hooks are as they were.
+
+**What changed:**
+- **Heads:** Berit's jaw narrower, no line round it on the lit side, eyes larger, fringe swept in locks, single hairs breaking the outline, flush fainter. Noor's hair in waves with grey, softer brows and lids, the jumper a grey-brown knit. `design/review/modelled-body/heads.jpg` is remade.
+- **Coat:** never lighter than a pale plum (it went near white in the lit wash); it comes down 8 to 11 sixtieths after the high kick, where it stood 18; hung afresh in the middle of a movement it is within 36 mm of the dance played through (it was 210 and 337 mm).
+- **After-wash:** only in a dance. It had come as a streak in front of Noor's face when an arm dropped between two lines of talk.
+- **The late frame on opening at the quay:** it was reading the colours out of the painting, about 500 ms; now about 70 ms at worst.
+
+**New sheets in `design/review/modelled-body/`:** `in-the-game/painted-beside-modelled.jpg` (walking, a watched dance, a learned round, the wrist held and close, the lamp out), `in-the-game/hat-and-binoculars.jpg`, `coat-live-beside-trial.jpg`.
+
+**Played on the joined build, windowless Chrome on the chip:** chapter three from the floor to the walk home, Restore, modelled, painted, and flat with Remake: the same lines printed, `walked by itself []`, `errors []`. Chapter two from the porters, painted: the same. Not played: whole chapters, chapters four to seven with `?figure=modelled`, the dock road, the long quay and the cab with the modelled figure (they have no lamps entered yet, so she is not modelled there).
+
+**Open, by my own eye on the sheets:**
+- **Likeness is nearer, not there.** Berit's hair is near black where the portrait's is brown with light in it, and she is still a little boyish from the front. Noor's hair is darker and less grey than her portrait and her forehead is high.
+- **Noor's jacket is browner and quieter** than the painted red-orange, and with the lamp out both sink further into the dark than the painted figures do.
+- **The hat is modelled on her head and a flat drawing the moment she lifts it.** The binoculars sit in the modelled hands as they did in the painted ones.
+- **A hop in the tunic's hem** while she waits to begin `mooring-down`: a few points jump up to 60 mm in one picture, 4 pictures of 229. Cause not found.
+- **One round danced twice** differs in the tunic by 1 to 4 mm in the middle. The coat would differ more, but she never dances in it in chapter three.
+
+**Next from me:** the hair colours and Noor's jacket; then the other places of chapter three (dock road, long quay, cab, the quay home), the hat modelled in the hand, "from the top" and "by heart". Gemini gets the sheets for a likeness read.
+
 ### 2026-12-31, 04:30 UTC, from the Mac chat that had C3: ON MAIN: THE MODELLED FIGURE IN THE GAME, behind `?figure=modelled`, chapter three under the crane. The plain address and `?figure=plain` are as they were. **Only look at it on a machine with a graphics chip**
 
 `?figure=modelled&chapter=3&from=floor`. Berit and Noor are modelled; everyone else and every held thing is drawn as today. Not finished: this is the first join, so the developer and you can see it in the game.

@@ -26,7 +26,8 @@ export function joinModelled(w) {
   over('drawPerson', (was, g, V, P) => {
     if (P !== noor() || !here()) return was(g, V, P); const b = P.b, X = w.shown || {}, held = P.hold, pose = hold(w, b, w.b, b.pose, b.fing); w.redraw_ = null; if (held) w.heldThing(g, V, b, pose, held, 0);
     const put = M.draw(w, V, M.people.noor, pose, { x: b.x, y: b.gy, z: b.z }, { wear: 'jacket', shoes: !X.bare, hat: !X.helmetOff && !w.hat3?.held, fingers: b.fing, calm: calm(b) }); put(g); w.redraw_ = put; if (held) w.heldThing(g, V, b, pose, held, 1); });
-  const wait = () => !M.ready() && here(); over('update', (was, dt) => was(wait() ? 0 : dt)); over('render', was => { if (!wait()) return was(); w.g.setTransform(1, 0, 0, 1, 0, 0); w.g.drawImage(w.paperC, 0, 0); }); // only for a game that is opened on the quay itself, for a second and a half: bare paper, as it is until the picture of a place is in, and no time passes. From the chapter's card, or from any other place, they have long been made when she gets here
+  const wait = () => !M.prepared && here(); over('update', (was, dt) => was(wait() ? 0 : dt)); over('render', was => { if (!wait()) return was(); w.g.setTransform(1, 0, 0, 1, 0, 0); w.g.drawImage(w.paperC, 0, 0); }); // only for a game that is opened on the quay itself, for about a second: bare paper, as it is until the picture of a place is in, and no time passes. From the chapter's card, or from any other place, they have long been made when she gets here
+  const get = () => { if (!M.prepare(w)) requestAnimationFrame(get); }; requestAnimationFrame(get);
   over('stand', (was, g, V, b, at) => { if (!here() || b !== w.b && b !== noor()?.b) was(g, V, b, at); });
   w.modelled = M; return M;
 }
