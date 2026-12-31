@@ -1,0 +1,553 @@
+{
+ "six_mooring-piet-certain-remade-noor": {
+  "duration": 19,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('mooring-piet-certain',{from:0,now:true,post:'rope',wrist:true})"
+   ]
+  ]
+ },
+ "six_mooring-together": {
+  "duration": 19,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('mooring-together',{from:0,now:true})"
+   ]
+  ]
+ },
+ "six_mooring-together-empty": {
+  "duration": 19,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('mooring-together',{from:0,now:true,wrist:false})"
+   ]
+  ]
+ },
+ "six_mooring-piet-remade": {
+  "duration": 20.5,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('mooring-piet-remade',{from:0,now:true})"
+   ]
+  ]
+ },
+ "six_learn-mooring-piet-full": {
+  "duration": 31,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:0,now:true,rate:1})"
+   ],
+   [
+    28.75,
+    "s=>s.cue('off')"
+   ]
+  ]
+ },
+ "six_learn-mooring-piet-slow": {
+  "duration": 40.5,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:0,now:true,rate:0.75})"
+   ],
+   [
+    38.35,
+    "s=>s.cue('off')"
+   ]
+  ]
+ },
+ "six_mooring-foot": {
+  "duration": 16,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('mooring-foot',{from:0,now:true,rate:1})"
+   ],
+   [
+    14.35,
+    "s=>s.cue('off')"
+   ]
+  ]
+ },
+ "top_mooring-piet": {
+  "duration": 86,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('top-mooring-piet',{from:0,now:true})"
+   ]
+  ]
+ },
+ "heart_mooring-piet": {
+  "duration": 19,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('heart-mooring-piet',{from:0,now:true})"
+   ]
+  ]
+ },
+ "certain_alone": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 19,
+  "events": [
+   [
+    0,
+    "s=>s.cue('mooring-piet-certain',{from:0,now:true})"
+   ]
+  ]
+ },
+ "ref_noor": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 25,
+  "events": [
+   [
+    0,
+    "s=>s.cue('mooring-noor-certain',{from:0,now:true})"
+   ]
+  ]
+ },
+ "learn_from4_slow": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 22,
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:4,now:true,rate:0.75})"
+   ]
+  ]
+ },
+ "learn_from12_slow": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 22,
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:12,now:true,rate:0.75})"
+   ]
+  ]
+ },
+ "learn_from20_slow": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 22,
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:20,now:true,rate:0.75})"
+   ]
+  ]
+ },
+ "learn_from28_slow": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 22,
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:28,now:true,rate:0.75})"
+   ]
+  ]
+ },
+ "learn_from8_nofoot": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 16,
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:8,now:true,rate:1,post:'none'})"
+   ]
+  ]
+ },
+ "learn_mem06": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 16,
+  "events": [
+   [
+    0,
+    "s=>{s.cue('learn-mooring-piet',{from:0,now:true,rate:1});s.setMemory(0.6)}"
+   ]
+  ]
+ },
+ "top_wait_c3_m0": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 88,
+  "events": [
+   [
+    0,
+    "s=>s.cue('top-mooring-piet',{from:0,now:true,memory:'follow'})"
+   ],
+   [
+    69.656,
+    "s=>{s.setMemory(0);s.wait();}"
+   ],
+   [
+    70.906,
+    "s=>s.go()"
+   ]
+  ]
+ },
+ "top_wait_c3_m6": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 88,
+  "events": [
+   [
+    0,
+    "s=>s.cue('top-mooring-piet',{from:0,now:true,memory:'follow'})"
+   ],
+   [
+    69.656,
+    "s=>{s.setMemory(0.6);s.wait();}"
+   ],
+   [
+    70.906,
+    "s=>s.go()"
+   ]
+  ]
+ },
+ "top_wait_c11_m0": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 88,
+  "events": [
+   [
+    0,
+    "s=>s.cue('top-mooring-piet',{from:0,now:true,memory:'follow'})"
+   ],
+   [
+    76.056,
+    "s=>{s.setMemory(0);s.wait();}"
+   ],
+   [
+    77.306,
+    "s=>s.go()"
+   ]
+  ]
+ },
+ "top_wait_c11_m6": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 88,
+  "events": [
+   [
+    0,
+    "s=>s.cue('top-mooring-piet',{from:0,now:true,memory:'follow'})"
+   ],
+   [
+    76.056,
+    "s=>{s.setMemory(0.6);s.wait();}"
+   ],
+   [
+    77.306,
+    "s=>s.go()"
+   ]
+  ]
+ },
+ "top_wait_c16_m0": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 88,
+  "events": [
+   [
+    0,
+    "s=>s.cue('top-mooring-piet',{from:0,now:true,memory:'follow'})"
+   ],
+   [
+    80.056,
+    "s=>{s.setMemory(0);s.wait();}"
+   ],
+   [
+    81.306,
+    "s=>s.go()"
+   ]
+  ]
+ },
+ "top_wait_c16_m6": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 88,
+  "events": [
+   [
+    0,
+    "s=>s.cue('top-mooring-piet',{from:0,now:true,memory:'follow'})"
+   ],
+   [
+    80.056,
+    "s=>{s.setMemory(0.6);s.wait();}"
+   ],
+   [
+    81.306,
+    "s=>s.go()"
+   ]
+  ]
+ },
+ "top_early": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 88,
+  "events": [
+   [
+    0,
+    "s=>s.cue('top-mooring-piet',{from:0,now:true,memory:'follow'})"
+   ],
+   [
+    69.656,
+    "s=>s.wait()"
+   ],
+   [
+    69.856,
+    "s=>s.go()"
+   ]
+  ]
+ },
+ "top_nowait": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 88,
+  "events": [
+   [
+    0,
+    "s=>s.cue('top-mooring-piet',{from:0,now:true,memory:'follow'})"
+   ]
+  ]
+ },
+ "top_noor_now": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 72,
+  "events": [
+   [
+    0,
+    "s=>s.cue('top-mooring-noor',{from:0,now:true})"
+   ]
+  ]
+ },
+ "sounds": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 6,
+  "events": [
+   [
+    0.5,
+    "s=>s.sound('bare-foot',{level:1})"
+   ],
+   [
+    3,
+    "s=>s.sound('rope',{level:1})"
+   ]
+  ]
+ }
+}
