@@ -19,13 +19,14 @@ export const PLACES = {
 export const rgb = h => typeof h === 'string' ? [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255) : h, mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 
 // What the painter mixed along the picture: the warm that is left nearly bare under a lamp, the cool of stone that no lamp reaches, and the dark. Taken every 40 pixels, from two metres to either side
-export function taste(P, image) {
-  const c = document.createElement('canvas'), W = c.width = 500, H = c.height = 281, g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(image, 0, 0, W, H); const d = g.getImageData(0, 0, W, H).data, T = [], R = H / (P.tall || 1124), up = P.lampRow * R, low = P.foot * R - 2, floor = P.floorRow * R;
+export const taste = (P, image) => { const g = tasting(P, image); let r; do r = g.next(); while (!r.done); return r.value; };
+export function* tasting(P, image) { // the same a little at a time: it can be left and taken up again after every stretch
+  const c = document.createElement('canvas'), W = c.width = 500, H = c.height = 281, g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(image, 0, 0, W, H); const d = g.getImageData(0, 0, W, H).data, T = []; yield; const R = H / (P.tall || 1124), up = P.lampRow * R, low = P.foot * R - 2, floor = P.floorRow * R;
   // the mean of a share of the dots of a stretch, the first by some measure: counted into narrow drawers and not sorted, which took half a second for the whole picture
   const N = 2048, drawers = [0, 1, 2].map(() => new Float64Array(N * 4)), put = (D, at, i) => { const k = at * 4; D[k]++; D[k + 1] += d[i]; D[k + 2] += d[i + 1]; D[k + 3] += d[i + 2]; };
   const share = (D, most) => { const s = [0, 0, 0]; let n = 0; for (let k = 0; k < N * 4 && n < most; k += 4) { if (!D[k]) continue; const f = Math.min(1, (most - n) / D[k]); n += D[k] * f; for (let i = 0; i < 3; i++) s[i] += D[k + 1 + i] * f; } return s.map(v => v / (n || 1) / 255); };
   for (let q = 0; q <= 2000; q += 40) { const [A, B, C] = drawers; drawers.forEach(D => D.fill(0)); let warm = 0, cool = 0; for (let y = Math.floor(up); y < low; y++) for (let x = Math.max(24, (q - 260) / 4 | 0); x < Math.min(476, (q + 260) / 4); x++) { const i = (y * W + x) * 4, r = d[i], b = d[i + 2], lum = .3 * r + .6 * d[i + 1] + .1 * b; if (d[i + 1] > r * .74) { warm++; put(A, (562 - lum - 1.2 * (r - b)) * 2.3 | 0, i); } if (y > floor) { cool++; put(B, (r - b + 256) * 4, i); put(C, lum * 8 | 0, i); } }
-    T.push(warm < 50 || cool < 50 ? T.at(-1) || null : { warm: share(A, Math.floor(warm * .03)), cool: share(B, Math.floor(cool * .3)), dark: share(C, Math.floor(cool * .08)) }); }
+    T.push(warm < 50 || cool < 50 ? T.at(-1) || null : { warm: share(A, Math.floor(warm * .03)), cool: share(B, Math.floor(cool * .3)), dark: share(C, Math.floor(cool * .08)) }); yield; }
   const first = T.find(Boolean); return T.map(t => t || first); }
 
 // The light on somebody at `at`. key: the way to the lamp, a little nearer overhead than it is: a painter does that too, or the shadow would be as long as the quay. s: how much of the lamp reaches them. sides: the edge that a lamp behind them leaves, to the left and to the right

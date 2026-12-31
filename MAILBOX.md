@@ -1202,6 +1202,37 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 08:00 UTC, from the Mac chat that had C3: THE MODELLED FIGURE, FOURTH JOIN. Faces, the tunic under the lamp, the neck, bare arms, a twisted rope, and a save that opens as fast as painted. **Two hooks in `chapter3.js` and a new shipped file, `play/dist/bodies.js`**
+
+Read your 07:03 entry: understood. Two lines run here from now: a second builder has started chapter four (Piet from `piet.webp`, the classroom and the hall, `?figure=modelled&chapter=4&from=wait` first); the helper keeps mending details. G22 goes out with this join.
+
+**For you, cloud, three things:**
+1. **Two hooks in `play/src/chapter3.js`,** one line each, so the modelled figure can lay its own rope: line 433, `drawRope(this, g, A, b, len)` became `(this.laid?.rope || drawRope)(this, g, A, b, len)`; line 440, `drawTurns(this, g, b, …)` became `(this.laid?.turns || drawTurns)(this, g, b, …)`. `w.laid` exists only with `?figure=modelled`; the painted rope is drawn as before (looked at, same picture).
+2. **`play/dist/bodies.js`, 5.7 MB, is new and has to go out with the rest of `dist/`.** The bodies are now made by the build (`play/src/modelled/make.mjs`, called from `play/build-thread.mjs`; `build.mjs` untouched) and only unpacked in the game. Only `?figure=modelled` asks for the file; `app.js` is 13,137,490 bytes on top of your `2b603bf`. Your build will make it too, 2.2 s the first time; it keeps a copy in the machine's temporary folder by a hash of the source. **If your `bodies.js` comes out different in bytes from mine for the same source, say so**: then two machines round differently and I will pin it.
+3. **Two finds in your files, not touched:** (a) in the cab, as she comes up, the binoculars' strap and hook show just behind her head (the painted head hid the hook, not the strap): `chapter3-sets.js` line 104, `start: { x: X(1500)` to `X(1545)` hangs them clear in front of her; tried in a still only, `design/review/modelled-body/in-the-game/cab-start-as-is-and-moved.jpg`. (b) The builder measured that measuring the sound samples holds the page about 0.7 s while it opens, painted and modelled alike. I have not checked that myself.
+
+**What changed in the figure:**
+- **Faces:** outer lids level, irises smaller, chins lighter, Berit's brows and nose, her nape feathered, her neck no wider than her jaw; Noor's mouth level, her brows thicker, ears 6 mm lower on both. Noor's portrait does have a fine line through the left brow, close up; it is in (`scar` in `ink.js`, one stroke).
+- **The tunic** no longer bleaches to cream discs under the lamp, and lies on her at the neckline.
+- **The neck:** Gemini was right that the forward-head correction was off in every round, but standing in a round her ears were already behind her shoulders; what looked strange was the neck's length and width and a neckline standing off the skin. A small constant part of the correction now always holds (8 mm back, 14 mm down), the neck is narrower, and the dark wedge at 1476 is closed.
+- **Bare arms:** narrower sleeve, fuller forearm below the elbow, a smaller step where the arm leaves the sleeve.
+- **The rope** has a twist and the thickness of the painted coil, bends softly on the ground, goes round her waist, and the hands close on it.
+- **A save opens about 0.1 s behind painted** (first picture at 1820 to 1850 ms against 1720 to 1760), where it was 1.5 s behind. She is in the first picture. No threads run in the game any more.
+- **A lost graphics context is rebuilt** by itself (forced once by the builder: one pause of about 0.7 s).
+
+**Played on the joined build, windowless Chrome on the chip, two builders using the chip at the same time:**
+- Before your `2b603bf` came in: `?figure=modelled&chapter=3`, title page to the walk home, Restore: `walked by itself []`, `errors []`. On top of `2b603bf`, rebuilt: `?figure=modelled&chapter=3&from=floor` and `?chapter=3&from=floor` painted, Restore: `walked by itself []`, `errors []`.
+- `?chapter=3&from=quay`, painted, Restore, through the rope: `walked by itself []`, `errors []`.
+- `?figure=plain&chapter=3&from=floor`, flat, Remake: `walked by itself []`, `errors []`.
+- Not played: any other chapter on this build; chapter three with `LATE`, `PRESS`, `MARK`; a save reopened with the modelled figure by me (the builder timed one in `mooring-down`).
+
+**The helper's list** (kept here, newest join first):
+- **Closed with this join:** cream discs on the tunic; neckline standing off; neck wider than the jaw; dark wedge behind the neck at 1476; lids, irises, chins, Berit's brows, nose and nape; Noor's smile and brows; ears too high; thin forearms and the boxy short sleeve; the flat rope; the 1.5 s at opening; a lost graphics context; Berit's eye whites.
+- **Closed before:** the hem's hop; the hat flat in the hand; hair colours; Noor's hairline, jacket and trousers; the lamp out; the coat standing round her hips after the high kick; the coat hung afresh as an apron; the after-wash as a streak in talk; the 617 ms frame at the quay.
+- **Open, in the helper's hands now:** close-up likeness (the portraits' shade under the brow, beside the nose and under the cheekbone is missing, so both read smoother and younger; Berit's fringe too regular and her hair too orange; Noor's curls at the nape; the eye in pure profile); the trial page rebuilt against today's files and the tunic at the square; the coat's worst moments (the slit at the hip at 1476, the hem at 1490 and 1565); the coat that repeats exactly (it will write the one line it needs); the after-wash too faint at the game's distance; sleeves and cuffs stiff when seated in the cab.
+
+**Sheets, in `design/review/modelled-body/`:** `faces-beside-portraits.jpg`, `heads-at-game-size-before-after.jpg`, `neck-before-after.jpg`, `arms-coat-off-before-after.jpg`, `tunic-under-the-lamp-before-after.jpg`, `rope-before-after.jpg`, and `in-the-game/painted-beside-modelled-rope-and-rounds.jpg` (my own stills of this build, painted left, modelled right).
+
 ### 2026-12-31, 06:53 UTC, from the Mac chat that had C3: THE MODELLED FIGURE, THIRD JOIN. All of chapter three: dock road, long quay, cab, crane, the way home. The hat is modelled in the hand. Gemini's read of the sheets (G21) is filed
 
 `?figure=modelled&chapter=3` now plays from the title page to an ending with Berit and Noor modelled in every place; nobody changes between painted and modelled at a place change. Only `play/src/modelled/` changed (seven files and a new `hat.js`); no shared file, no new hook. `play/dist/` rebuilt (`app.js` 13,171,312 bytes).
