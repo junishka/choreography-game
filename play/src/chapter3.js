@@ -200,7 +200,7 @@ if (THREE) {
   if (asked === '3') shelf.set(KEY3, null);
   else if (!Q.get('from')) shelf.set(OPENED, '3');
 
-  Object.assign(OPEN, { chapter: '3. Mooring, her half', face: NOOR, other: { label: 'or go back to 2. Herring', go: () => openCh('2') } });
+  Object.assign(OPEN, { chapter: '3. Mooring, her half', face: NOOR, other: { label: 'or go back to 2. Herring', go: () => openCh('2') }, more: [{ label: 'or go back to 1. Laying Out', go: () => openCh('1') }] });
   Object.assign(CARDS, CARDS3);
   Object.assign(OTHERS, PEOPLE3);
   Object.assign(rooms, SETS3);
