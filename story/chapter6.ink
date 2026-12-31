@@ -803,7 +803,7 @@ SPINE: One has been meaning to.
 - what == "find-two" && how == "leap2":
     Ruth: Three again. It has to last me seven.
 - what == "find-two" && how == "right":
-    Hedda looks at Ruth, and then out of the window. Then she points with her chin.
+    Hedda: I suppose you can keep that.
 - what == "find-two" && how == "hint":
     Ruth taps seven. The last three are so quiet that you can hardly hear them.
 - what == "find-two" && how == "hint2":
@@ -818,7 +818,7 @@ SPINE: One has been meaning to.
 - what == "find-three" && how == "shut2":
     Hedda: Sunniva. Breathe out, and try something else.
 - what == "find-three" && how == "right":
-    It takes Hedda a while. Then up comes the chin.
+    Hedda: Yes, all right. Anybody would have got it.
 - what == "find-three" && how == "hint":
     Ruth stops at four, and lifts her hands right off the table.
 - what == "find-three" && how == "hint2":
