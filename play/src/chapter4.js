@@ -35,7 +35,7 @@ const shelf = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* private window */ } },
 };
-const KEY4 = 'marking-play-4-1';
+const OPENED = 'marking-chapter', KEY4 = 'marking-play-4-1';
 const alone4 = { laying_out: 'restore', herring: 'restore', letter: 'taken', theory: 'count', mooring_noor: 'restore', envelope: 'taken', saw_eggcup: true };
 
 // The way in is shut to players: no button on chapter three's closing card, and no saved-chapter hijack.
@@ -78,17 +78,18 @@ export const FROM4 = {
   report: ['report', 'school-hall', { ...alone4, c04_stage: 'decide', c04_objects: 2, sure_mooring_piet: .9, mooring_piet: 'restore' }, inHall()],
 };
 
-const test = Q.get('test'), asked = Q.get('chapter');
-export const FOUR = !test && !!window.MARKING_STORY_4 && (asked === '4' || Q.get('from') in FROM4);
+const test = Q.get('test'), asked = Q.get('chapter'), ch = Q.get('ch');
+export const FOUR = !test && !!window.MARKING_STORY_4 && (asked === '4' || Q.get('from') in FROM4 || (!SHUT4 && !asked && !Q.get('from') && (ch === '4' || (!ch && shelf.get(OPENED) === '4'))));
 
-const openCh = n => {
+const openCh = (n, keep) => {
   const u = new URL(location.href);
   for (const k of ['from', 'as', 'chapter', 'ch']) u.searchParams.delete(k);
-  if (n === '3') u.searchParams.set('chapter', '3');
-  else if (n === '2') u.searchParams.set('ch', '2');
-  else u.searchParams.set('ch', '1');
+  u.searchParams.set('ch', n);
+  shelf.set(OPENED, n === '1' ? null : n);
+  if (n === '4' && !keep) shelf.set(KEY4, null);
   location.replace(u);
 };
+if (!SHUT4 && !FOUR && window.MARKING_STORY_4 && !test) (OPEN.more ||= []).push({ label: 'or go to 4. Mooring, his half', go: () => openCh('4', true) });
 
 const showing = (id, memory, music) => ({ id, memory,
   dress(w) { endWatch4(w); w.keep4 = null; w.walks4 = {}; for (const P of [{ b: w.b }, ...Object.values(w.people || {})]) { const b = P.b; P.gone = 0; b.release(); b.clip4 = b.clip4Was = b.clip4Fade = b.clip5 = null; b.clip4Cut = true; if (b.soft3) b.soft3.cut = null; } Object.assign(w.shown ||= {}, { coatOff: 1, bare: 1, pietBare: 1, who: { Piet: 'bench2', Noor: 'byNoor', Bruno: 'bench1', Pell: 'bench3' } }); place4(w); w.dance4 = music; },
@@ -180,10 +181,12 @@ if (FOUR) {
   window.MARKING_STORY = window.MARKING_STORY_4;
   saveAs(KEY4);
   if (asked === '4') shelf.set(KEY4, null);
+  else if (!SHUT4 && !Q.get('from')) shelf.set(OPENED, '4');
 
   Object.assign(OPEN, {
     chapter: '4. Mooring, his half', face: PIET,
-    other: { label: 'or go back to 1. Laying Out', go: () => openCh('1') },
+    other: SHUT4 ? { label: 'or go back to 1. Laying Out', go: () => openCh('1') } : { label: 'or go back to 3. Mooring, her half', go: () => openCh('3') },
+    more: SHUT4 ? [] : [{ label: 'or go back to 2. Herring', go: () => openCh('2') }, { label: 'or go back to 1. Laying Out', go: () => openCh('1') }],
   });
   Object.assign(CARDS, CARDS4); Object.assign(OTHERS, PEOPLE4);
   Object.assign(rooms, SETS4);
