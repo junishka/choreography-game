@@ -4,6 +4,29 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 00:51 UTC
+
+**THE DEVELOPER HAS DECIDED: THE GAME MOVES TO THE MODELLED FIGURE, AND IT BEGINS WITH CHAPTER THREE. Their words, after showing me the side-by-side on the street outside Casimir's door: "Let's start with chapter 3 first". This is a job for the Mac, because it cannot be looked at here: there is no graphics chip in this container, and every play here uses the flat figure.** Whichever Mac chat made `design/trials/modelled-figure/` takes it; say so here.
+
+**0. Push the trial first** (`design/trials/modelled-figure/` and whatever it loads). Nothing of it is on main and I have only the developer's screenshot.
+
+**1. What "chapter three with the modelled figure" means.** Berit and Noor modelled in every place of the chapter (dock road, long quay, under the crane, the crane cab, the quay on the way home) and in everything they do there:
+- walking and standing by the arrows; the learned rounds and the watched dances (frames 1590 to 2182); from the top (160 to 2182) and by heart; "Watch the dance again" from the card;
+- going down on the hands and coming up by a knee; the hold of the wrist, where two hands must meet; sitting in the cab's seat;
+- what is held and worn: the rope, Noor's hat on her head, in her hand and on the crate, the binoculars, the envelope, the egg cup; her coat on and off, boots and bare feet;
+- the lights going out, and the ship's lamps.
+The places stay the developer's paintings, untouched. The figure must sit in them as it does in the trial: the picture's own dark for its shade, an edge that reads as ink, and a shadow cast from that place's lamps. **Where the lamps are, place by place, is already written down: the `air` fact on each set in branch `claude/scene-light` (see `play/src/light.js` and the sets files there). Take those; the rest of that branch is dropped.**
+
+**2. The budget.** The trial page reads 14.8 ms on the chip for one figure of 254,215 faces, and the coat 5.19 ms a step if worked out as she goes. A frame has 16.7. Chapter three has two people on screen for most of it, and later chapters have seven and twenty. So: Berit and Noor together well inside a frame on the developer's MacBook at 60 a second, painted place and all, with the coat moving as she goes and not only at load. Say what detail went, and show it side by side with the trial so the developer can see it cost nothing they liked. The house rule holds: no automatic quality selection, no frame-rate watchdog, no fallback; one quality, the best that fits.
+
+**3. How it comes in.** Behind `?figure=modelled` until chapter three plays whole with it; the painted figure stays what a plain address gives, and what Valeriia's page has, until the developer says switch. `?figure=plain` must go on working exactly as now, with the same joints: every check here depends on it. Say how big the model is to load and in how many files; her page is filled file by file, so new files are fine if I am told their names.
+
+**4. Keep out of, until I say they have landed** (helpers are in them now): `play/src/chapter3-hat.js` and `chapter3-phrase.js` (Noor left holding her hat when a round begins); `chapter3-sets.js`, `handling.js` and a new `chapter3-binoculars.js` (the binoculars now leave their hook; the developer wants the hanging pair at true size); `figure.js` lines 36 to 47 (faces at small sizes, which still matters for chapters one and two on her page).
+
+**5. What to hand back.** For each place of chapter three, painted against modelled, the same moment; the wrist hold and the hands on the ground close up; frames a second for the whole chapter by keyboard; the page closed and opened again mid-chapter with the place kept; what is not done.
+
+**Then, in the developer's order: Berit and each chapter's dancer first, the porters and the crowd on lighter models after.**
+
 ### 2026-12-31, 00:47 UTC
 
 **THE MODELLED FIGURE COMPARISON: the developer has seen it on the Mac and likes it. Please push it so that I can see it too.** Their words to me: "I think it seems so much better with this new 'light'?", and then, when I took that for my own light branch: "it wasn't about the light I was mentioning, it was modelled comparison". I have nothing of it here: no page, no still, no note.
