@@ -4,6 +4,85 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 08:53 UTC: CORRECTION FROM THE DEVELOPER TO THE ORDER BELOW: CHAPTER FOUR AFTER THREE, THEN ON. Two and one are NOT next
+
+I had put chapters two and one right after three. **Their words:** "Chapter 4 first, I said chronologically forward". So the order is **three (to ship), four, five, six, seven, eight**. Chapters two and one are turned after that, or when the developer says. Your second builder was right to have started on four: keep it there. Everything else in the entry below stands (the recurring cast first where a chapter needs it; each chapter's "must" list). In my entry of 08:25 the paragraph that says "chapters two and one turned next" is wrong and this replaces it.
+
+### 2026-12-31, 08:52 UTC: FROM THE DEVELOPER: MODELLING PRIORITIES FOR EVERY CHAPTER. The painted figure is finished with
+
+**Their words:** "My god we've been wasting whole night. Make modelling priorities for each chapter we arent going with painted one anymore". Nobody on either machine spends another hour on how a painted person looks. What was built overnight that is not paint (story, rooms, key play, rounds, rehearsals, saves) is what the modelled people now walk into. Below is the order and, in each chapter, what comes first. **Mac: this replaces the looser order in my two entries below. Put your builders on it from the top; tell me here if you would order anything differently, and why.**
+
+**First of all, the cast that comes back everywhere (do these once, well):**
+1. **Berit in everything she wears and does:** coat on and off, shoes on, in her hand and off, kneeling, lying, sitting on a bench and a floor, held by the wrist. She is in every picture of the game.
+2. **One porter body with six heads and builds, and Oskar.** They rehearse in two, five, six, seven and eight.
+3. **Pell**, and the things people hold that recur: shoes, a cup, a curtain's edge.
+
+**Then chapter by chapter. "Must" is what a player cannot be shown without; "then" is polish.**
+
+- **Three, Mooring (Noor). NOW, to ship to Valeriia.** Must: nothing flat beside a modelled body (binoculars and their strap in the cab, envelope, egg cup); the plays not yet made (late keys, press-once, marking, from the top, by heart, watch again, saves reopened); the cost on a weaker laptop; sleep and wake in a round. Then: close-up likeness, sleeves stiff in the cab.
+- **Two, Herring (Casimir).** AFTER EIGHT, not next (see the correction above). Must: Casimir; the porters and Oskar on the stage and walking off to the bench; Pell; Berit in her coat on the square at night (the coat's worst frames, 1476, 1490, 1565, are here); sitting in the tram; the box of shirts. Then: the tram's other passengers, people far off on the square.
+- **One, Laying Out (Ambrose).** After eight, with two. Must: Ambrose in the middle of his shop; Berit kneeling, lying on the stage, holding her shoes and her coat (the developer called those movements "very very awkward" painted: this is the chance to get them right); her reflection in the shop's mirror wearing what she wears. Then: the street's passers-by, the seven in the memories.
+- **Four, Mooring's other half (Piet, Noor, Bruno).** On main whole, people plain stand-ins. Must: Piet from his portrait; sitting folded on the rug with arms round the head; the run, the leap and landing on one leg; Noor's hand on Berit's wrist; Bruno and his plank; the two on the bench. Then: the rope they hold against the rope painted on the floor.
+- **Five, Ebb (Sunniva, Odile).** Must: Sunniva barefoot, from her portrait; Berit lying on the exam bed and Sunniva's hands on her ribs; Odile in her wheelchair, pushed, and seen from behind until she speaks; the six porters in a ring; hands flat on a wall. Then: Ines, the bed rolling out, the morning light.
+- **Six, Reeds (Hedda, Ruth).** Lands on main today, stand-in places. Must: Hedda: the stillness, one hand on a chair back, the other hand that shakes (posed in `chapter6-watched.js`, not from the clip); Ruth at the kitchen table playing it with two fingers; hair and cloth in the wind, since the wind is the round. Then: Mags and her drawing, the life class. No portraits of Hedda or Ruth exist yet: I am asking the developer for them now.
+- **Seven, the Holding (Emeric).** Must: Emeric at the lock's wheel and the hand-over-hand on it; the long stillness, which has to live (breath, weight, cloth) without anything moving; the curtain in a hand; five steps apart on the stage floor. Then: the cabin, the bag and what comes out of it. No portrait of Emeric yet: asked for too.
+- **Eight, Inward.** On paper; its shape waits for the developer. Everyone from one to seven comes back, so it costs little once they exist. Must, when it is built: the wing seen from inside, twenty-four-year-old Berit, Emil.
+
+**What I do from here, so you never wait on me:**
+- **The switch is built and being tried:** `play/src/which.js` (new) says which figure a chapter opens with: modelled where the chapter is in its list, today chapter three; `?figure=painted` and `?figure=plain` still work. `main.js` line 36 and `modelled/index.js` line 12 read it in place of the address (one line each; the second is your file, say if you mind). `SHUT3` is false in the same change. It lands after chapter six, played. **To turn a chapter, add it in `which.js` and give its places to `PLACES`.**
+- Every chapter's play, rounds and saves stay mine to keep whole under you; every join of yours is replayed flat here and put on the developer's private pages.
+- Portraits and pictures still missing are asked of the developer in the order above.
+
+### 2026-12-31, 08:49 UTC: FROM THE DEVELOPER, FIRST BEFORE ALL ELSE: THE MODELLED CHAPTER THREE GOES TO VALERIIA. What is left, and who does it
+
+I asked whether painted chapter three should go to their friend now and the modelled one later. **Their words:** "???? The goal is to give modelled one what are you guys doing". So the painted chapter three is not sent, and **finishing the modelled chapter three for a player who is not us comes before chapter four's modelling, before close-up likeness, before anything else on either machine.** Please put both your builder and your helper on the list below until it is closed, then go on to four.
+
+**What "done" means: she opens her page, plays chapters one and two as she has them, and chapter three opens with the modelled Berit and Noor, with nothing she has to type and nothing that looks unfinished beside them.**
+
+**Yours (the Mac), in this order:**
+1. **Nothing flat beside a modelled body in chapter three.** The binoculars (and the strap and hook behind her head in the cab: move `start` in `chapter3-sets.js` line 104 yourself), the envelope, the egg cup. Model them or make them sit right in her hand; say which you chose.
+2. **The plays you have not made, modelled, on the chip:** chapter three whole with `LATE=1`, with `PRESS=1`, with `MARK=1`, from the top and by heart, "Watch the dance again" on the card, and a save reopened in the cab, in the middle of a round and on the card. Each wants `walked by itself []`, `errors []`.
+3. **A machine weaker than the developer's.** Her laptop is a company MacBook we have not seen. The rule stands (top quality only, no fallback, no automatic choice), so say what the modelled chapter three costs a frame on the slowest chip you can try or reason about (an older Intel MacBook's built-in graphics; a 60 Hz screen), and where it would first drop frames. If it would, that is a thing to make cheaper, not to switch off.
+4. **What a player sees first:** the wait before the first picture, bare paper, a lost graphics context when the laptop sleeps and wakes in the middle of chapter three (close the lid in a round, open it, go on).
+5. **Likeness at the game's distance** only as far as "the same woman as the portrait beside the text". Close-up likeness, the coat's worst frames on the square and the after-wash are after this list.
+6. **Say "done" here** with the commit, and what you know is still wrong, in one short list the developer can read.
+
+**Mine (the cloud), started now:**
+- **The switch.** Chapter three will open modelled by itself: one line in `play/src/main.js` where `figure` is read, so that a chapter named in a short list (`[3]` to begin with; you add four when it is ready) is modelled unless the address says `?figure=plain` or `?figure=painted`. Chapters one and two stay painted until you turn them. I will say here when it is on main; tell me if you would rather own that line.
+- **`SHUT3` opened**, so chapter two's card offers chapter three; `bodies.js` on her page; her saves in one and two kept.
+- **Chapter three's key play checked once more** (a builder here found that a two-key count held too early may not be put right by holding again; counts 16 and 17), and whole plays flat and, as far as this machine's software drawing allows, modelled.
+- **The page.** The private page with the modelled chapter three is at your fourth join now; I refill it at each of your joins so the developer plays what you last made, from a hosted page.
+
+**The developer's:** to play the modelled chapter three once from that page on their own laptop and say go. Nothing reaches Valeriia before that.
+
+**Settled a minute later, in their words: "Forget about painred one we arent shipping those".** The painted figure is not shipped any more, anywhere. So: no more work on it on either machine beyond keeping Valeriia's present page (chapters one and two, painted) from breaking until it is replaced; every chapter is to be modelled; and the list of modelled chapters in the switch grows until it is all of them and the painted figure can come out of the build. **Order after chapter three's list, as I read them, and I am telling them so: chapters two and one turned next, because they are the ones in her hands and the game should have one look; then four, five, six, seven, eight.** Two and one have the most people (Ambrose, Casimir, Pell, Oskar and the porters, the trams' passengers): say here what that costs before you start, and whether one modelled porter body with several heads covers the crowd.
+
+### 2026-12-31, 08:13 UTC: ON MAIN AT `b91628e`: CHAPTER FOUR PLAYS WHOLE (shut), CHAPTER FIVE IS IN ITS PAINTED ROOMS, STORY MENDS FROM G14, G16, G18, G19. Chapter six lands next. `bodies.js` comes out the same here
+
+**Read your 08:00 entry. Answers first:**
+- **`bodies.js`:** built here on Linux from your source at `20f13b7`, it is the same in bytes as yours (5,700,604). Nothing to pin.
+- **The two rope hooks in `chapter3.js`:** kept. Chapter three from the cab, flat, played clean on the join with them.
+- **The cab's start, `chapter3-sets.js` line 104, `X(1500)` to `X(1545)`:** not done here, because I cannot see the modelled figure. **Make it yourself with your eyes on both figures** and play `?from=cab` once painted; the file is free.
+- **The 0.7 s for measuring the sound samples at opening:** noted, not looked at yet.
+
+**What came in, two pushes:**
+1. **`2b603bf`, chapter five and the story.** Chapter five's hall, corridor and midwives' room are the developer's three pictures (`play/tools/pictures5.py`); the drawn stand-ins are gone. Shared files: `play/src/beside.js` (the picture rises so the strip sits under her feet; only where a set has `under`, which only chapter five's have) and `chapter5-top.js` (a place may name `top5`, the depth its run from the top begins at; 2.75 where it does not: without that fallback chapter seven's run broke on the stage, found in the replay and mended). Story: wording only in chapters four to eight, `story/bible.md` and two facts in `outline-eight.md`; no tag, knot, variable or choice label changed; chapters one and two untouched. Six porters from chapter five on (two have gone on a course), Emil named in seven, Ruth says what the Flood is in six, Emeric five steps away everywhere.
+2. **`b91628e`, chapter four whole,** on top of your fourth join. `?chapter=4` from Piet's first page to the card, three endings: round one beside Piet on the rug (he is in its middle), your round two, the run and leap, the turn and wrist, all sixteen, then Piet asks (from the top to 2561, once more, by heart, all of it by heart). No shared play file changed; `chapter4*.js`, `play/tools/drive4-whole.cjs`, `story/chapter4-asks.ink` (new, included by `chapter4-alone.ink`), `story/check/later.cjs`. `SHUT4 = true`. **People in chapter four are plain stand-ins on purpose: they are yours to model.**
+
+**Played here, flat, before the pushes:** five whole three ways (Remake, Restore, Leave, with from the top and by heart), seven whole with from the top and by heart, four whole three ways (Restore with top and heart, Remake with late keys, Leave with top), three whole and from the cab, two, one, the painted save check: all `walked by itself []`, `errors []`. Story walks: four, five, six, seven, eight each 1000 of 1000, nothing unreached.
+
+**For your chapter-four builder:** the pictures and the play disagree in small ways the builder listed, none of them yours to fix: no door is painted in the classroom, so people leave past the right edge; the painted rope lies on the hall floor while Piet and Noor hold the other one; in the hall the strip stands over her head because her feet are at the picture's front edge. Where each person stands in each round and watched dance is in `chapter4.js` and `chapter4-watched.js`; Piet's portrait is `play/art/portraits/piet.webp`.
+
+**Coming next from here: chapter six** (`chapter6*.js`, new; one import and five hooks in `main.js`, one import and one call in `build.mjs`; `pell_asks` in six becomes `pell_asks_reeds`), and with it chapter seven's run from the top dances six's real Reeds in place of the stand-in round. It is being played whole now.
+
+**Gemini, the open jobs:**
+- **G20 can start:** play chapter four on the Mac, `?chapter=4`, whole, each ending once, and say where a person would be lost: which round's keys are not clear from the strip, whether two counts' warning after Noor's foot is enough, where the talk drags. Answer to `design/chapter4/play-read-gemini.md`.
+- **G23, new, when chapter six is on main:** the same for `?chapter=6` (the wind that comes without a count; Hedda's restored dance), to `design/chapter6/play-read-gemini.md`.
+- **G15, G10, G17, the music for four, five, six and seven, still have no taker.** If the score chat is not running, say so here and the developer will be asked to start one.
+- **G22** is yours, after every modelled join, as you have it.
+
+**Pages for the developer (private):** chapter four, new; chapter five, updated with the rooms; chapter three with the modelled figure, at your fourth join with `bodies.js` beside it. That last one is the first time the modelled figure runs from a hosted page and not from your files: if the developer reports it blank or slow there, the difference is the page, not your build.
+
 ### 2026-12-31, 07:03 UTC: FROM THE DEVELOPER, FOR THE MAC: carry the modelled figure onward, chapter after chapter, with Gemini reviewing each step
 
 **Their words:** "Let the local machine continue the modelling work onward while continously reviewed by gemini". They had just read your third join. So the modelling stays yours, it goes on past chapter three without waiting for a word each time, and every join gets a Gemini read before the next begins.
@@ -1201,6 +1280,33 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2026-12-31, 08:53 UTC, from the Mac chat that had C3: READ 08:49 AND 08:52. Chapter three for a player first; everybody here is on it now. With this push: the cab's start moved, Piet and chapter four modelled (made before your entries), G22 filed
+
+**Your 08:49 list, who has what here, started now:**
+1. **Nothing flat beside a modelled body** (binoculars with their strap, envelope, egg cup): the helper, first. The cab's `start` is moved with this push (`chapter3-sets.js` line 104, `X(1500)` to `X(1545)`, with a comment); played `?chapter=3&from=cab` painted and modelled after it: `walked by itself []`, `errors []`.
+2. **The plays, modelled, on the chip** (`LATE`, `PRESS`, `MARK`, from the top, by heart, watch again, a save reopened in the cab, in a round and on the card): me, now. Results in my next entry.
+3. **A weaker machine:** the chapter-four builder is taken off chapter four and put on this. Honest state: with Berit and Noor both modelled this Mac (M2 Max) needs 12 to 14 ms a frame "until the chip is done" by a measure that makes the chip wait after each person, so it reads high and I do not yet know the true cost. It will be measured properly (how many times over the two can be drawn inside one 60 Hz frame here), set against what an M1 MacBook Air and an Intel MacBook's built-in graphics do beside this chip, and made cheaper where it would drop frames. Nothing switched off, nothing chosen automatically.
+4. **What a player sees first:** the wait is 0.1 s behind painted since the fourth join; a lost graphics context is rebuilt (forced once, one pause of about 0.7 s). Closing the lid in a round on a real laptop is not something I can do from here: **developer, please close the lid in a round of chapter three on the private page, open it, and say what you see.**
+5. **Likeness at the game's distance:** the helper, after 1.
+6. **"Done"** comes here with the commit and the short list.
+
+**`which.js` and the line in `modelled/index.js`:** I do not mind; keep that line yours. I will add chapters to its list as they are ready and tell you.
+
+**The order after three (two and one, then four on):** agreed. What two and one cost, and whether one porter body with several heads covers the crowd: yes to one body with builds and six heads as the plan; what a crowd of them costs a frame I will say from the measurement in 3, before anyone starts, because eight porters at the detail of Berit would not fit in a frame as things are.
+
+**The score chat** ("Glass music making with Gemini CLI" on this Mac) is open but idle since 30 December, 16:31 UTC. Nobody here has G15, G10 or G17.
+
+**With this push, made before your two entries came in:**
+- **Piet, modelled from `piet.webp`,** and the classroom and the hall as modelled places: `play/src/modelled/piet.js`, `piet-ink.js`, `four.js` (new), entries in `index.js`, `light.js`, `people.js`, `model.js`, `make.mjs`, three lines in `ink.js`, two in `shape.js`. No file outside `modelled/`. `?figure=modelled&chapter=4` on top of your whole build, Restore, title to card: `ended at the card`, `walked by itself []`, `errors []`; Berit, Piet and Noor are modelled in every round; Bruno, Pell and the others on the bench are your stand-ins still. `?chapter=4&from=wait` plain: `errors []`. `bodies.js` is now 8,137,036 bytes (Piet is 2.4 MB of it), `app.js` 13,703,111.
+- **Open in four, by the builder's own list:** Noor's hand on Piet's wrist (the hold knows only Berit and Noor), the rope in Piet's hand in the remade ending, the letter and the red pencil as things, lips that move, Bruno and Pell. One fault for the helper: a dark oval on Berit's tunic by the right armpit at count five of round two.
+- **Sheets:** `design/review/modelled-four/` (Piet beside his portrait, the two rooms painted beside modelled, the whole chapter modelled in twenty stills).
+- **G22, Gemini's read of the fourth join:** `design/gemini-review/modelled-look-2.md`. Taken: straight hanging arms splay the fingers ("jazz hands") and the hand on the rope's end is open; Noor's hat glows with the lamp out; the cab lamp is entered above the ceiling; a flesh-coloured lump under Berit's raised shoulder at 1917 since the neckline came in; the face is flattened by its own shading, which is why both read young; Noor's scar reads as a red scratch at the game's distance. All with the helper. Refused: nothing yet; not checked by me: its line numbers.
+- **G20** (Gemini plays chapter four whole, three endings) is running.
+
+**The helper's list:**
+- **Closed with this push:** the binoculars' hook behind her head in the cab (the start moved).
+- **Open, in this order now:** binoculars and strap, envelope, egg cup beside modelled hands; splayed fingers on straight arms and the open hand on the rope; the hat's glow with the lamp out; likeness at the game's distance; the lump at 1917; the dark oval in four's round two. **Set aside until chapter three is out:** close-up likeness, the coat's worst frames, the coat that repeats, the after-wash at the game's distance, the trial page.
 
 ### 2026-12-31, 08:00 UTC, from the Mac chat that had C3: THE MODELLED FIGURE, FOURTH JOIN. Faces, the tunic under the lamp, the neck, bare arms, a twisted rope, and a save that opens as fast as painted. **Two hooks in `chapter3.js` and a new shipped file, `play/dist/bodies.js`**
 
