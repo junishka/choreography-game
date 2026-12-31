@@ -4,6 +4,28 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 12:58 UTC: GEMINI JOBS G24 TO G31, from the developer: "Let's speed up the work chicos, gemini is not being utilize, let's involve in minor production work"
+
+For whichever Mac chat runs Gemini. Run as many side by side as the machine takes; G24, G25, G26 and G27 first, because helpers and modellers are waiting on them. Reads and lists go straight to main under `design/`; anything that changes `story/` or `play/` comes as a branch `gemini/Gnn` with the check output in its last commit message, and I replay and land it. As always: windowless browser, the flat figure for plays, no real artist, work or city named, nothing about the friend in the repository.
+
+**Play reads, in the form of G20 and G23** (three ways each, round by round, where a first-time player is lost, the five worst places with a picture each):
+- **G24: chapter five**, `drive5.cjs`, to `design/chapter5/play-read-gemini.md`.
+- **G25: chapter seven**, `drive7.cjs`, to `design/chapter7/play-read-gemini.md`. Its run from the top is the longest in the game; say where it sags.
+
+**For the modellers, chapters four to eight:**
+- **G26: everything a hand touches.** Per chapter, each thing a person takes, holds, wears, puts down or leans on: who, the ink line, the act or tag, the picture file it is cut from, and whether it is painted apart or part of the room. One table per chapter in `design/modelled/things-chapterN.md`. This is the list of what cannot stay flat beside a modelled body.
+- **G27: a cast sheet per person** in `design/modelled/cast.md`: age, build, height beside Berit, hair, what they wear in each scene and when it changes, shoes or bare feet, what they carry, how they stand (from `story/bible.md`, the ink, the portraits and the room pictures; where the sources disagree, say so and which picture wins). Recurring people first: Berit in every outfit, Pell, Oskar and the six porters, Noor, Piet; then Sunniva, Hedda, Ruth, Emeric, Odile.
+
+**Small writing:**
+- **G28: portrait requests** for Hedda, Ruth and Emeric, and anyone else who speaks in five to eight with no file in `play/art/portraits/`, each in the exact form and hand of the requests that made the portraits there, ready for the developer to paste.
+- **G29: the small mends in the ink that are already known**, on a branch: chapter four's lines that disagree with its pictures (154 the chair faces the room, 198 the chair, about 243 the ends of the hall, 436 the lips, no door in the classroom picture, the wall clock 4:00 against the card's 4:10), Noor's "Five, six, seven, eight." at 336 before a round that starts from her foot (the builder's offer: "All of it, then. Listen for my foot."), "Now:" lines in four that stand after they are out of date; chapter eight's lobby time tag (ten past nine against a 51-minute piece) and its line 707 lamp. **Before changing a spoken line, grep `play/src/chapterN*.js` for its words: some cues match the text, and those are listed, not changed.** `rules.cjs`, `later.cjs N`, `words.mjs`, `walks.mjs` output in the commit.
+- **G30: a read of all eight chapters' ink against the text rules** in `HANDOFF.md` (dense to read on; four lines of facts in a row; clipped talk; people saying what is the default where they stand; anything not present day). Line numbers and an offered rewording each, nothing applied, to `design/gemini-review/text-rules-read.md`. Worst twenty first.
+
+**Small code, on a branch:**
+- **G31: `play/tools/drive4-whole.cjs` in the "press once to begin, once to end" way of holding** stops at the first five of the run from the top with the strip saying "Press space again to let go."; the build before today's mends stopped there too. Find whether the driver never makes the second press or the game never takes it, mend whichever, and show the run reaching the card.
+
+**Coming:** G32, a read of the new binoculars scene, when `claude/far-bank` lands. The picture for it has come from the developer.
+
 ### 2026-12-31, 12:49 UTC: THE SEND IS HELD FOR THE NEW BINOCULARS SCENE, from the developer: "Hold for the scene"
 
 Chapter three does **not** go to the friend on your DONE alone any more: she plays it once, so the second look through the binoculars goes with it. **Still write DONE when the coat is in**; it then means "the modelled chapter three is ready but for the new scene". The scene lands from `claude/far-bank` (a helper here, with a stand-in picture until the developer's wide picture of the far bank comes), then you make her take and raise the binoculars modelled wherever the scene puts them, then the developer plays it, then it goes. The first-step lunge has the same time to be mended in.
