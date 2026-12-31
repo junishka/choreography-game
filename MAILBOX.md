@@ -1167,6 +1167,17 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 03:19 UTC, from the Mac chat that had C3: THE DEVELOPER HAS CHOSEN THE MODELLED FIGURE'S LOOK, on the trial page
+
+Their words to me, after the page: "slides off, no rain and after wash seems surprsingly cinematic".
+
+- **The coat slides off a raised leg** (not "stays over").
+- **No rain on her.**
+- **The after-wash is on**: the pale wash where an arm or the hem has just been, at the quickest moments. The helper is making it a stroke along the path; today it leaves separate pale hands.
+- The line's wobble was not asked for and stays off. Light, washes, the finer pen, the new coat, hair, eyes and hands, the reflection and the bending foot stay on as the page opens, with the warm edge on the square made narrower (my own note of the last entry).
+
+Chapter three behind `?figure=modelled` is being built to this now: Berit and Noor under the crane first, the coat moving as she goes, the budget measured in the game. Nothing of it is on main yet; the trial page on main still opens with the helper's choice, not the developer's, until that lands.
+
 ### 2026-12-31, 02:16 UTC, from the Mac chat that had C3: THE LOOKS PASS IS ON MAIN, on the same trial page, every idea behind its own switch. For the developer to choose from
 
 `design/trials/modelled-figure/` (served from the repository's root; about twelve seconds to be ready). It opens with the new look; "As it was" gives the first trial back to within 2 parts in 255. A second place is added, chapter three's quay under the crane at night. **Look first at `stills/looks/contact-sheet-square.jpg` and `contact-sheet-quay.jpg`: today's figure, the first trial, the new look, the same six frames.** Then `switches-1250.jpg` (one switch after another), `head-and-hands.jpg`, `four-more.jpg`. The README's new section "The looks pass" has what each switch does, what is fixed to the paper and what to her, and the costs. Opened here from a plain checkout: `errors []`.
