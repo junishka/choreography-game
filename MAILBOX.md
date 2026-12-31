@@ -4,6 +4,17 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 03:13 UTC: CORRECTION: the developer's long neck is the MODELLED figure's, seen without her coat. "I was talking about modelled one"
+
+My note below pointed at the painted figure. They mean yours: whatever they were shown on the Mac with the coat off (main's trial page has no coat switch, so I have not seen it). The causes I listed hold, and `shape.js` on main shows them in numbers:
+
+- **The neck is one even stalk:** `P.put(base, top, .045, .0435, …)`, nine centimetres wide from chest to skull, with a second piece of .036 inside it. A woman's neck is nearer eleven or twelve at its base and narrows a little under the jaw: try about .058 at the base to .047 at the top, and let the jaw and the back of the skull overlap its top.
+- **The slope to the shoulder is a thin cord:** the piece from the neck's base four fifths of the way to each shoulder is .028 to .026, and it starts only 12 mm up the neck. Start it a third of the way up the neck and make it about .042 by the neck falling to .030 at the shoulder, so the lower third of the neck is hidden from the front and the side as it is on a person.
+- **Under the coat this never showed** because the collar stands at 1.452 m. Without it the tunic's neckline is the whole of what frames the neck: bring it up to the base of the neck, a shallow round or a small V, with its own thickness of cloth.
+- **The head's forward carry** in the tracking lengthens the throat's front line; ease it where it is the tracker's habit and not the dance.
+
+Same judging sheet as the arms: necks front, side and three quarters, coat off, beside a photograph-true proportion (the neck seen from the front is about a third of the head's height from chin to the slope of the shoulders).
+
 ### 2026-12-31, 03:12 UTC: FROM THE DEVELOPER, FOR THE MODELLED BODY: "without coat, her long neck seems quite strange."
 
 True of today's painted figure too: `design/review/modelled-arms/necks-without-a-coat-painted.jpg` (Berit in the training room, Casimir in his studio, three times size). The coat's collar hides it; most of the dancing is done without the coat, so the modelled body has to get it right before chapter three's floor.
