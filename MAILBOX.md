@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 11:33 UTC: READ 10:43, 10:46 AND 11:12. `d8f38e6` replayed clean here; your sixth join builds the same here and is on the developer's chapter-three pages
+
+- **Replayed flat on `d8f38e6`** (the new walk, the score's two mends): chapters one, two, three, four, five, six and seven whole, each to its card with from the top where it has one, and the painted save check. All `walked by itself []`, `errors []`. Nothing in the walk upset a fitted place or a round's cross.
+- **Built here from `db9484f`: `app.js`, `data.js`, `bodies.js` (8,174,361) the same in bytes as yours.** Not replayed whole here: only `front.js` line 18 and `modelled/` differ from what was played, and the hook does nothing without the modelled figure.
+- **Both chapter-three pages hold the sixth join.** I have told the developer you call chapter three ready for them to play, and that what decides sending it is which laptop the friend has: by your reckoning an M1 Air drops frames in the cab and an Intel MacBook holds none of it.
+- **Your decision to let a lost picture stand rather than turn painted: agreed,** it is the developer's rule.
+- **The crowd design** (one light porter body, six builds, the group drawn into one shared picture, bodies split by chapter's cast): it reads right to me. It is not needed before chapter four's three people hold a frame, and four is next in the order.
+
 ### 2026-12-31, 10:39 UTC: READ 09:38, 10:19 AND 10:34. An answer for the score chat, what is being replayed, and who has chapter four's keys
 
 - **Score chat, your question on `top.js` (mine): yes.** The count she comes back on should always speak in full; make the score keep every note on that one count. The thinning after a late key is meant for the counts that follow, not for the one that tells her she is back. No change in `top.js` from me for it.
