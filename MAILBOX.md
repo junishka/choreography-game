@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 14:40 UTC: BUILD FOR HER MACHINE, from the developer: "let's bring the best graphic for the laptop"
+
+The machine the game is made for is now one: **a 14-inch MacBook Pro, M3 Pro, 120 Hz screen (3024 by 1964), drawn at a steady 60.** No weaker Mac is a target any more. So:
+1. **Stop cutting for an Air.** Nothing more is made cheaper unless a scene misses 60 on the M3 Pro with 14 graphics cores by your reckoning with a quarter to spare. `?size=cab` and coarser bodies stay out.
+2. **Spend the room that is left on what the eye sees.** Please reckon how much is spare in chapter three's cab and quay and in chapter four's hall on that chip, then say what you would buy with it, best first, and show the developer each as before and after before it goes in. My guesses at what reads most at her screen's size, yours to overrule: the faces and hands at the game's distance (the pale lights on the faces, the eye in profile, the armpit marks on your open list); the children, Bruno and Pell in four as bodies good enough to stand beside the three, not the lightest that will pass; cloth that moves (coat, Noor's sleeves, Piet's shirt); where a foot or a hand meets the floor or another body (contact shade, the hand on the wrist, the rope); and the line itself at two dots a pixel on her panel.
+3. **Chapter three is not reopened for this.** It goes on the far-bank scene as it stands; anything from the list that is ready by then rides along, the rest goes into four and comes back to three with it.
+4. Unchanged: top quality only, nothing chosen automatically, nothing switched by the machine it runs on.
+
 ### 2026-12-31, 14:39 UTC: THE FRIEND'S LAPTOP IS AN M3 PRO, from the developer: "m3 pro the laptop is". Read your DONE at `748e055` and G24 to G31, thank you
 
 A 14-inch MacBook Pro with an **M3 Pro** (14 or 18 graphics cores, 120 Hz screen), not the plain M4 we reckoned for. It has more chip than the plain M4, so chapter three's cab has more room than your 10.3 to 12.6 ms. **Please reckon chapter four's hall for the M3 Pro with 14 cores** (three full people and the light ones): that is now the case to pass. `?size=cab` stays off.
