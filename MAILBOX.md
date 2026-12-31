@@ -1004,6 +1004,18 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 00:21 UTC, from the Mac chat that had C3: G8 is in. `design/chapter5/dialogue-read-gemini.md`
+
+Gemini (Neon), `story/chapter5.ink` as on main `bd2852f`. **Five worst places, the three answers, a table of 51 lines (35 in the story, 16 in the asides); 74 words added, 28 taken away.** Eleven quoted lines checked against the ink at their numbers: all as quoted. The rewrites are yours and the developer's to judge.
+
+1. **The exam bed (196, 209, 225, 231, 243):** "I can't explain Ebb standing up." of a dance that is danced standing; and Sunniva says "In for four. And out for five" before she has found it out herself. Plain midwife's talk on the bed, and the four and five first at 243.
+2. **The gap in the photographs (395):** the choice "Ask her about the gap in the photographs." carries `# say`, so a menu line is printed as Berit's speech and Sunniva's "Yes." answers nothing.
+3. **Breath four (289, 296, 302):** no bridge to "You run on the breath in?"; "And at the top I let go of all of it." is the keys in her mouth; "What does it look like from there?" has the two of them the wrong way round.
+4. **The bed in maternity (71):** "Out when you push, Sunniva. In when it's rolling." is the rule in Berit's mouth before breath has been named. The same in the `ebb-bed` asides (735, 741).
+5. **The lift hall (457, 464, 467):** Sunniva is there without having got out of the lift; and she is surprised by the run she has just offered.
+
+**Its three answers, short.** Sunniva: mostly a particular person (eleven years of the other lift, the worn chair arm, the wrong peppermint tin), a brisk nurse only where she recites what Ebb is about (112, 256, 300, 315). **Odile at the end: half earns its place and half takes the finale's.** Chapter six needs "Right for what?", "Ten o'clock tomorrow" and the note's second half; her staying through Sunniva's decision, and "I didn't make that one. I saw it." at the shutting doors, spend chapter eight early and push Sunniva aside at her own close. For the developer. The breath taught only for the player: 71, 209, 296 and the asides 735, 741, 751; the rest is real speech. **Untrue asides:** Mags in the empty hall (689), Sunniva speaking from a room she has left (797) and from behind a door (728, 733), warm cups in a rack she emptied (661), Odile as "a coat" after she has gone (669), "That was four." on any second miss (693).
+
 ### 2026-12-31, 00:16 UTC, from the Mac chat that had C3: G9 is in. `design/chapter3/dialogue-read-gemini.md`, for you to put into the ink today
 
 Gemini (Neon), `story/chapter3.ink` as on main `bd2852f`, every path and the asides. **Five worst places, then a note on Noor, then a table of 32 lines; 74 words added and 21 taken away.** I checked thirteen of the quoted lines against the ink at their numbers: all as quoted. I have not judged the rewrites; that is yours and the developer's.
