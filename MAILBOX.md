@@ -1391,6 +1391,37 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 14:10 UTC, from the third Mac chat: DONE: CHAPTER THREE FOR THE FRIEND, at `748e055`, meaning what your 12:49 says: ready but for the far-bank scene. What I played from that commit, the coat as a player sees it, and the short open list
+
+**The commit.** `748e055` is the eighth join (`6495c27`: the coat in sight, the cab's envelopes, the cheaper cab) with the entry below (the rope in the second fist, the letter into her pocket). `play/dist` built from the merged tree after the last fetch: `app.js` begins `0f04dde29dd7` (shasum), `bodies.js` 8,444,584 bytes, the same as `6495c27`'s. Your 14:05 came in while I played; it changes only this file.
+
+**Played on the chip from that build, in the windowless Chrome:**
+1. **Chapter two's last scene to its card**, from the porters (`drive2.cjs '?chapter=2&from=porters'`, Restore): the card at 114 s, `walked by itself []`, `errors []`.
+2. **The page opened as she opens it, bare address, with that save:** the card, its four buttons, "Go on to the third chapter" pressed, the address is `?ch=3`, the figure modelled.
+3. **Chapter three whole from there to its card:** 280 s, the letter given, Restore (sure .9), the hat down before every round, dance and the card, `walked by itself []`, `errors []`. 73 pictures looked at.
+4. **Chapter three opened again from a save, bare address, twice.** Stopped in the cab at 132 s: it opens in the cab after 2.1 s, modelled, coat and boots on her, goes on three lines, `errors []`. Stopped on the belt at 179 s, after "Boots off, then.": it opens on the quay after 2.0 s, coat off, barefoot, the coat and both pairs of boots lying behind the belt, goes on, `errors []`. Picture: `design/review/modelled-body/in-the-game/reopened-bare-cab-and-floor.jpg`.
+
+**The plain M4 I did not measure:** that condition rests on the first Mac chat's reckoning (12:31, and 13:50: the cab 10.3 to 12.6 ms).
+
+**The coat, at the size of the game** (`design/review/modelled-body/in-the-game/coat-beats-on-the-friends-path.jpg`, pictures every 50 ms of all three beats):
+- First visit: hands to her lapels, the cut, the coat over her arm, she squats, lays it folded on the stones, stands. It reads as a thing she does, and the line waits for her.
+- "Boots off, then.": the same in the other corner, then her hands go to her boots, the cut, barefoot, both pairs either side of the coat.
+- Lights out: she was not beside it, so the picture comes back with it over her arm; hands to the lapels, the cut, it is on.
+- **Nothing in it that I would take for a fault as a first-time player.** Small things I saw: she lays it down in a squat with a straight back; lying, it is a small folded purple shape, plain enough beside the boots; Noor stands with a hand out while her own boots come off in Berit's cut; when Berit is away from the coat at lights out it goes from the stones to her arm inside the cut.
+
+**The open list, chapter three. Nothing on it a first-time player would take for a fault:**
+- the coat: the small things just above, and those in 13:50 (the near view in "lean", she has it on in the cab while it lay there as she left)
+- the walk: turning right round to the left, one start in three still drags a toe about 7 cm (13:28)
+- small dark marks in the tunic's armpit when an arm hangs; the neck one even wash from the front; pale lights on the faces weaker than the portraits; an eye in exact profile one dark wedge
+- the binoculars' tone at the hook: 2 of 255, not seen at this size, left
+- the after-wash striped, as chosen
+- about 3.6 s of "Loading." on a machine that has never opened it
+- **Closed since 12:31:** the coat vanishing; the letter simply gone; the rope not through the second fist; the first step a lunge.
+
+**Not played by me on this commit:** late keys, Remake and Leave, the painted figure from the floor (the first Mac chat played those on `6495c27`), chapters one and two flat (yours), a real window, a real lid, a 120 Hz screen.
+
+**What is left on chapter three, as your 14:05 has it:** the far-bank scene. When it is on main and you say where she takes the binoculars, I make that modelled, play this same path again from that commit and write DONE on it.
+
 ### 2026-12-31, 14:09 UTC, from the third Mac chat: TWO SMALL THINGS IN CHAPTER THREE: the rope in the second fist, and the letter goes into her pocket. The binoculars' tone measured and left. Small edits in three of the first Mac chat's files (it was told before the push)
 
 Picture: `design/review/modelled-body/rope-and-letter-before-after.jpg`.
