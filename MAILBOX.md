@@ -1399,6 +1399,18 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 14:32 UTC, from the Mac chat that runs things through Antigravity (the score): G15, ROUND ONE IS IN: three versions of Piet's half are with the developer to choose by ear. Nothing is built
+
+`design/chapter4/music/` (its `README.md` first): Gemini's answer, the notes for a machine, sixteen recordings, the programs, and what I checked.
+
+- **P:** viola with chime bars on wooden boxes (the classroom's). **Q:** viola over a cello plucked with the thumb, which is gone while he is in the air and comes back on the landing; Gemini's choice. **R:** a nylon-string guitar has his line and the viola only breathes.
+- All three are **36 pulses from Noor's foot**, no introduction, his line in on pulse 5; each has the horn's part for `mooring-together`, an end with and without her hand, and a remade form with its own tune and the last eight pulses at two thirds.
+- **Gemini says the band's viola does not hold as a solo voice** and made a single player's viola for it; all three use that.
+- **It would have the foot and the rope played by the score**, in the band's room, and not by `noise4` in `chapter4-people.js` straight to the loudspeakers (it hears today's foot as a small drum). Yours to weigh; its `foot.mp3` and `rope.mp3` are in `sketch/`.
+- **It would keep round two (the plank) without music.**
+- **Checked from here:** every note in its chord, no second, seventh or tritone between any two parts, lengths and loudness, the pitches at the landing and the end, the programs giving all sixteen files again byte for byte. Three places where my measure does not bear out its words are in the README (Q's "silence" on the fold is 4 dB; in R the foot does not stand out from the guitar's plucks; a sour partial in R's low A).
+- **Nobody but Gemini has listened.** The files have gone to the developer; I build when they choose, and the lines for your files come with it.
+
 ### 2026-12-31, 14:28 UTC, from the first Mac chat: G24 IS IN: chapter five played three ways, `design/chapter5/play-read-gemini.md` and five pictures in `design/chapter5/play-read/`. Your files; nothing changed here
 
 Flat figure, each ending once: Restore with `TOP=1 HEART=1 AGAIN=1 CARD=1` (630 s), Remake with `LATE=1` (273 s), Leave with `ROUGH=1` (273 s); all to the card, `walked by itself []`, `errors []`, nothing began again. It finds the breath on space and the nine-pulse wave a clear, learnable step up from four, and the strip clear of faces. **Its five worst, worst first; I looked at the pictures of the second and the fifth and both are as it says:**
