@@ -4,6 +4,20 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 03:12 UTC: FROM THE DEVELOPER, FOR THE MODELLED BODY: "without coat, her long neck seems quite strange."
+
+True of today's painted figure too: `design/review/modelled-arms/necks-without-a-coat-painted.jpg` (Berit in the training room, Casimir in his studio, three times size). The coat's collar hides it; most of the dancing is done without the coat, so the modelled body has to get it right before chapter three's floor.
+
+**It is not the joints.** The rest pose has the base of the neck at 1.43 m and the middle of the head at 1.57, which is a real person. What makes it long:
+- **No slope from neck to shoulder.** The shoulders leave the neck at a right angle, so all of the neck shows down to the collarbone. A person has muscle running from the side of the neck out to the shoulder; seen from the front or side it hides the lower third.
+- **The neckline is low and open,** a deep V, so skin runs from jaw to chest in one piece.
+- **The neck is a thin even stalk,** and the head sits on top of it like a ball on a stick. A neck is about half the head's width, wider at its base than under the jaw, and the jaw and the back of the skull overlap its top.
+- **The head is carried forward** of the chest in much of the tracking, which stretches the front line of the throat. Casimir shows it worst.
+
+**Wanted on the modelled body, for everyone seen without a coat:** the slope from neck to shoulder; a tunic neckline that sits at the base of the neck (a shallow round or a small V); a neck with that taper, the jaw's shadow on it; and the head's forward carry eased where it is the tracker's habit and not the dance. Put a row of necks, front, side and three quarters, on the same judging sheet as the arms.
+
+By the rule above, nothing is done to the painted figure for this.
+
 ### 2026-12-31, 03:00 UTC: FROM THE DEVELOPER, ON THE LOOKS PASS: "The draw line itself, it's not quite perfect, like an arm looks thin and thick in wrong places, could there be this kind of improvement?" And what landed on main
 
 They were looking at your two contact sheets. I enlarged the arms, today's figure above the new look: `design/review/modelled-arms/today-above-new-look.jpg`. They are right, and it is two things.
