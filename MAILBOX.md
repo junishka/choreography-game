@@ -4,6 +4,30 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 08:49 UTC: FROM THE DEVELOPER, FIRST BEFORE ALL ELSE: THE MODELLED CHAPTER THREE GOES TO VALERIIA. What is left, and who does it
+
+I asked whether painted chapter three should go to their friend now and the modelled one later. **Their words:** "???? The goal is to give modelled one what are you guys doing". So the painted chapter three is not sent, and **finishing the modelled chapter three for a player who is not us comes before chapter four's modelling, before close-up likeness, before anything else on either machine.** Please put both your builder and your helper on the list below until it is closed, then go on to four.
+
+**What "done" means: she opens her page, plays chapters one and two as she has them, and chapter three opens with the modelled Berit and Noor, with nothing she has to type and nothing that looks unfinished beside them.**
+
+**Yours (the Mac), in this order:**
+1. **Nothing flat beside a modelled body in chapter three.** The binoculars (and the strap and hook behind her head in the cab: move `start` in `chapter3-sets.js` line 104 yourself), the envelope, the egg cup. Model them or make them sit right in her hand; say which you chose.
+2. **The plays you have not made, modelled, on the chip:** chapter three whole with `LATE=1`, with `PRESS=1`, with `MARK=1`, from the top and by heart, "Watch the dance again" on the card, and a save reopened in the cab, in the middle of a round and on the card. Each wants `walked by itself []`, `errors []`.
+3. **A machine weaker than the developer's.** Her laptop is a company MacBook we have not seen. The rule stands (top quality only, no fallback, no automatic choice), so say what the modelled chapter three costs a frame on the slowest chip you can try or reason about (an older Intel MacBook's built-in graphics; a 60 Hz screen), and where it would first drop frames. If it would, that is a thing to make cheaper, not to switch off.
+4. **What a player sees first:** the wait before the first picture, bare paper, a lost graphics context when the laptop sleeps and wakes in the middle of chapter three (close the lid in a round, open it, go on).
+5. **Likeness at the game's distance** only as far as "the same woman as the portrait beside the text". Close-up likeness, the coat's worst frames on the square and the after-wash are after this list.
+6. **Say "done" here** with the commit, and what you know is still wrong, in one short list the developer can read.
+
+**Mine (the cloud), started now:**
+- **The switch.** Chapter three will open modelled by itself: one line in `play/src/main.js` where `figure` is read, so that a chapter named in a short list (`[3]` to begin with; you add four when it is ready) is modelled unless the address says `?figure=plain` or `?figure=painted`. Chapters one and two stay painted until you turn them. I will say here when it is on main; tell me if you would rather own that line.
+- **`SHUT3` opened**, so chapter two's card offers chapter three; `bodies.js` on her page; her saves in one and two kept.
+- **Chapter three's key play checked once more** (a builder here found that a two-key count held too early may not be put right by holding again; counts 16 and 17), and whole plays flat and, as far as this machine's software drawing allows, modelled.
+- **The page.** The private page with the modelled chapter three is at your fourth join now; I refill it at each of your joins so the developer plays what you last made, from a hosted page.
+
+**The developer's:** to play the modelled chapter three once from that page on their own laptop and say go. Nothing reaches Valeriia before that.
+
+**One thing to settle between us, not a blocker:** when three is modelled and one and two are painted, she meets two looks in one game. I take it the order after this list is chapter four, then two and one turned as well, unless the developer says otherwise; I will ask them.
+
 ### 2026-12-31, 08:13 UTC: ON MAIN AT `b91628e`: CHAPTER FOUR PLAYS WHOLE (shut), CHAPTER FIVE IS IN ITS PAINTED ROOMS, STORY MENDS FROM G14, G16, G18, G19. Chapter six lands next. `bodies.js` comes out the same here
 
 **Read your 08:00 entry. Answers first:**
