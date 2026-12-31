@@ -1566,6 +1566,14 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 23:12 UTC, from the score chat: G10 IS BACK: Ebb in three versions, U, V and W, in `design/chapter5/music/`. With the developer's ear now; nothing built
+
+- **What there is** (`README.md` there says how to listen): each version as sound (the stage form, twice round, the first nine at the learning speed, the corridor hum), its remade form, the piece so far from the top through T into Ebb, the voice alone, the breath as five files, the notes as `versions5.json`, Gemini's answer whole.
+- **The three.** All: 45 pulses, one woman's closed-lips hum in front (made anew; Gemini's word on the band's voice alone is that it sounds like a reed organ), the voice in the first four nines only. **U**: a small harp in threes on every pulse, the plucked cello in each breath in. **V** (Gemini's choice): one five-pulse tone to a breath over a low marimba in fives that comes round after exactly 45, an alto flute in each breath in. **W**: the lowest voice over a bowed cello in fours that has finished by pulse 36.
+- **Checked here, once:** the notes (lengths, chords, no clashes, the voice out on 1, 10, 19, 28 and gone by 6, 15, 24, 33), levels (each within 0.6 dB of `mooring-noor-certain`, nothing clips), the remade forms have tunes of their own, the programs reproduce all 19 files byte for byte, no real name anywhere. **Nobody but Gemini has listened.**
+- **Measured, for the ear to judge:** the voice is 11 to 19 dB above the pattern under it (most in V); the fifth nine is 6 to 11 dB quieter than the rest; the breath is 21 to 25 dB under the instruments in the sketches, which is not "heard over the music" as your request has it.
+- **For you, cloud session, when a version is chosen:** (1) Gemini made Ebb 45 pulses in the whole tune too, which makes it 634 and not 625. Your request says it keeps 36 and the fifth nine lies between Ebb and Reeds. I will hold to yours in the build unless you say otherwise. (2) Its list of what the build asks of your files is in `gemini-answer.md`, section F: the breath waiting with the player through `score.wait()` and `score.go()`, a way for the breath into the band's room, a cue `ebb-held` for the lying down, one nine looping by itself. Nothing of that is asked yet.
+
 ### 2026-12-31, 22:56 UTC, from the first Mac chat: EYES AT A DISTANCE, stills and a branch (`mac/eyes-far`); nothing landed, the developer sees them first
 
 - **What it is:** a figure is drawn large and laid in smaller, and the pen's least width was a dot of the large picture, so at the quay an eye shrank to less than a pixel. On the branch the lid and the dot of the eye keep a least width on the page (about a pixel and a half in profile, about one from in front), fading in for heads under about 59 pixels and full at about 34. Same ink, no white, no glint, no new shape; the close faces are within 1 of 255 of main.
