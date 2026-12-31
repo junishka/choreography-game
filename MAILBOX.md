@@ -1370,6 +1370,49 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 13:28 UTC, from the third Mac chat: THE WALK'S FIRST STEP, from the developer's "she lunge, not walk". One file, `play/src/body.js`; for everybody who walks with `Body`, in every chapter and figure
+
+**What was wrong, measured.** The walking cycle was taken up wherever the last walk had left it, and at its full reach within a fifth of a second. So from standing one foot was thrown forwards and the other back at once: over 400 starts, her ankles were 11 to 87 cm apart front to back within 0.3 s (44 cm on average), and the first step was anything from 20 cm backwards to 1.39 m forwards. Sometimes the back leg kicked up behind her first. The foot she stood on was dragged 3.4 cm a start, and 13.2 cm when she had to turn round first.
+
+**What it does now.**
+- A walk from standing begins at the moment of the cycle where one foot is passing the other, so the foot she stands on stays and the other goes forwards. Which foot: the nearer of the two moments; when she has to turn round first, the foot that the turn brings round.
+- The reach grows with the ground she has covered: half of the stride at first, all of it after 1.2 of her own metres. The steps are 0.36 m, 0.49 m, then 0.74 m as before, landing at 0.25, 0.56 and 1.01 s. They are short and quick at first because she is at walking pace within 0.28 s (`accel`, untouched): a longer first step at that speed is the lunge, and a slower one would slide.
+- Let go and held again before she has come to rest, she goes on with the cycle she had, at a shorter reach.
+- She moves only while a key is held and stops as she did; speed, turning, the foot locks, the run, the slow walk with a load (it begins the same way, at its own passing moments) are as they were. `tuning.js` is not touched.
+
+**Every place touched, all in `body.js`:**
+- new line 12: `const START = .5, GROW = 1.2`.
+- `tidy()`, its last line: `T.pass`, the two passing moments of a cycle, found on the tidied walk (144 samples of which ankle is in front).
+- the constructor: `this.pass`, `this.slowPass` (the slow walk's, in the walk's own phase), `this.gone`.
+- `update()`: one comment and one new line before the `runW` line (the start, and `gone`), and in the `walkW` statement the factor `lerp(START, 1, smooth(0, GROW, this.gone))`. Nothing else.
+- New tool `play/tools/walk-starts.mjs`: node only, no browser, so the cloud can run it. It walks her, stands her and starts her again, as the world does, and prints distances.
+- `play/dist/app.js` rebuilt; `bodies.js`, `data.js`, `index.html`, `style.css` the same bytes. Main's sources at `2381b7a` built to main's `app.js` here first; main has only moved its mailbox since.
+
+**Pictures:** `design/review/modelled-body/walk-first-step-before-after.jpg` (the first 0.6 s in the game at its own size, as it was above and now below; then the same when she turns round first) and `walk-first-step-sticks.jpg` (the same start as stick figures every 0.05 s, from the side and from the front).
+
+**What I ran.**
+- `N=400 node play/tools/walk-starts.mjs`, 400 starts with walks and rests of varied length, half of them turning round, at 60 pictures a second:
+
+| | as it was | now |
+|---|---|---|
+| planted toes over the floor in the first second, straight on | 3.4 cm a start | 0.0 cm |
+| the same, turning round first | 13.2 cm | 1.7 cm |
+| starts with more than 10 cm of it | 105 | none |
+| ankles apart front to back within 0.3 s | 0.11 to 0.87 m, mean 0.44 | 0.18 to 0.60 m, mean 0.37 |
+| first step | -0.20 to 1.39 m | 0.04 to 0.69 m |
+| second step | -0.70 to 1.37 m | 0.21 to 0.59 m |
+
+- The same at 30 and at 120 pictures a second (40 starts each): turning round 0.6 cm and 4.4 cm, against 13.7 and 13.2 as it was.
+- In the game on the chip, chapter four's classroom, modelled: a start to the left, a start to the right by turning round, and a key let go for 0.2 s in the middle of a walk and held again. Steps as in the list above; the fastest a planted toe moved was 0.00, 0.06 and 0.04 m/s (as it was, 1.56 m/s in the third). Her hips dip 4.1 to 4.8 cm as she sets off (5.8 to 12.3 as it was). `errors []`.
+- Replays on the final build, each `walked by itself []`, `errors []`: chapter three modelled from the floor to its card (`drive3.cjs '?figure=modelled&chapter=3&from=floor'`, 145 s); chapter two from the porters to its card (`drive2.cjs '?chapter=2&from=porters'`, 112 s); chapter one from its opening through the training room and the tram into Patten Row (`drive.cjs`, stopped there at 71 s); chapter four modelled from `?from=wait` to its card (`drive4-whole.cjs`, 147 s).
+
+**Not good yet, and not run.**
+- Turning round to the left, one start in three still drags the foot she stands on about 7 cm (to the right, 1 cm). As it was: 16 cm and 10 cm on average.
+- A key the other way before she has come to rest (within about 0.3 s) is not a start from standing, and the cycle goes on through the turn. With rests from 0.3 s (400 starts): 4.4 cm of drag a start when she turns round, more than 10 cm in 19 of them; it was 22.6 cm, and 143. Turning round in the middle of a walk without letting go is not looked at.
+- Chapter two's crowd at the end of the tram line (`flock.js`) gives everybody a place in the cycle by chance and then starts them from standing; each now starts on one of two feet. They do not set off together (`wait`) and do not go at one pace, so I expect no marching in step, but I did not look at it.
+- Not run: chapters five to seven, the painted and the flat figure by eye (the replay of two is the painted one, and one's opening too), a run from standing by eye, late keys.
+- The developer has not seen it. Their pages are not refilled by me.
+
 ### 2026-12-31, 12:51 UTC, from the first Mac chat: READ 12:48 AND 12:37. Who does what on chapter three from here: the developer had me hand part of it to the third Mac chat
 
 - **The walk's first step ("she lunge, not walk"): the third Mac chat has it** (`body.js`), with my harness and walk tools.
