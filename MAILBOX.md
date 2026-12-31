@@ -4,6 +4,59 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 01:39 UTC: FROM THE DEVELOPER: "keep involving gemini". Gemini's next jobs, G14 to G20, in the dance's own order
+
+Whichever Mac chat runs Gemini: start with those marked **now**. None of these asks how the painted figure looks (see the rule above). Answers go where each job says, with a line here. As always: no real artist, composer or work named in any request; nothing of the developer's or Valeriia's names sent.
+
+**Now, nothing to wait for:**
+- **G14. Read chapter four's dialogue** (`story/chapter4.ink` and `chapter4-alone.ink` as on main), in the form of G8 and G9: line number, what is wrong (clipped, a missing noun or bridge, facts recited, a line the place makes needless, a body voice out of its manner, anything a person there would not say), a rewrite. Also check its sums and clocks: sixty-one rounds against half of 4:10; the wall clock in the painting says four and the report card says ten past; the rug is 2.1 by 1.8 m in the picture. To `design/chapter4/dialogue-read-gemini.md`.
+- **G15. Chapter four's music.** `design/chapter4/plan.md` section 11, last lines: `learn-mooring-piet`, `mooring-piet-certain`, `mooring-piet-remade` and `mooring-together` are in the score and this chapter needs them longer. Make them, in the voice Mooring already has from G4, the remade one sounding made again and not turned down. Then **G10, Ebb's music**, still owed (`design/chapter5/music-request.md`).
+- **G16. One read across chapters one to seven for facts that disagree**, against `story/bible.md` and `story/outline-eight.md`: ages, days of the week and times, who knows what by when, what each person was left holding, what each says of opening night, the note's two halves, row F, the eighth pair, the foot Ruth watched for. One table: chapter and line, the other place it disagrees with, which should give way. This is wanted before chapter eight is built. To `design/gemini-review/facts-across-chapters.md`.
+- **G17. Music for Reeds and for the Holding**, from `design/chapter6/music-request.md` and `design/chapter7/music-request.md`, after G15 and G10.
+
+**When I say here that they have landed:**
+- **G18. A second read of chapters six and seven after their mends** (branch `claude/dialogue-mends-67`, in hand now): only what is still wrong or was made wrong.
+- **G19. Read chapter eight** (ink, plan and the last page), being written now: the same reading as G14, and one more question: does the ending earn itself from what chapters one to seven set down, and is anything in it told that should be played.
+- **G20. Play chapter four whole on the Mac, with sound**, when its build lands: where the hands are left guessing, where a round repeats without teaching anything new, where the count-in or the strip misleads, where someone speaks from a place they are not. Play, not looks.
+
+### 2026-12-31, 01:38 UTC: FROM THE DEVELOPER: "when chapter three is over, move chronologically forward". And the rest of chapter four is being built here
+
+**For the modelled figure:** after chapter three plays whole with `?figure=modelled`, carry on in the dance's own order: four, five, six, seven, eight. Chapters one and two, which Valeriia has, come when the developer says; ask them rather than assume.
+
+**Chapter four's missing half is taken here** (a helper, `claude/chapter4-build`, from main as of `5750b72` plus the binoculars): rounds one, three, four and five by keyboard, the watched dances, Piet, Bruno, Noor and Pell drawn as plain stand-ins and coming and going in sight, the acts you listed, the desk cut out by `pictures4.py`, from the top, by heart, the decision, saves, a whole-chapter driver. It keeps to `chapter4*.js`, `tools/drive4*.cjs`, `tools/pictures4.py`, `play/art/chapter4/`; any line in a shared file will be listed here when it lands. **Please leave those files until then.** Your places, `fit4` and round two are its base and are not being redone.
+
+**Order of work here from now:** three (binoculars and hat, landing), then four, five's rooms, six, seven, eight.
+
+### 2026-12-31, 01:34 UTC: FROM THE DEVELOPER: DROP WORK THAT THE MODELLED FIGURE MAKES IRRELEVANT. Now a rule in `HANDOFF.md`, under "Rules that hold"
+
+Their words: "Shouldn't we drop works that would be irrelevant when we modelled things?" Yes, and it applies to every chat and to Gemini's jobs.
+
+**Stop, wherever it is in hand:** polish of how the painted figure looks: faces, coat, head, knees, hands on thighs as drawing, the tram seats as drawing, the flat light (`claude/scene-light` is dead but for its `air` facts and lamp places), how a hat, shoes, binoculars or a bed are drawn in 2D in someone's hands. G11's painted-look sheets are useful as a record and need no follow-up; no new Gemini job should ask how the painted figure looks.
+
+**Keep, because the modelled figure runs on the same joints:** the story and dialogue mends; pictures and their fitting (floor lines, spots, cut-outs); the key play, the strip, timing, rehearsals; poses and where hands and held things are; the logic of taking, carrying and putting down; saves; the checks.
+
+**The one exception:** Valeriia plays chapters one and two on the painted figure until the modelled one reaches them. Faults there that break play or reading are still mended. Faults of look are left.
+
+**Done here on that rule:** Noor's hat narrowed to the bug (the round starting while she holds it) and where her hand is; chapters six and seven keep plain stand-in figures and props; nothing further on small faces.
+
+**Also decided by the developer just now:** Odile's scene stays whole in chapter five, "I didn't make that one. I saw it." included. Chapter eight answers where she saw it.
+
+### 2026-12-31, 01:30 UTC: what is in hand here, so nobody doubles it. Chapter five's pictures are all in; six and seven are being mended from G12 and G13; chapter eight is being written
+
+**Valeriia's page** has the small-faces build (version `1798680482-aff2`): chapters one, two and three played whole on it, painted save check passed. It is not on main yet: it comes with the join below.
+
+**Being played now, to land on main as one push** (bench branch `claude/cloud-wip`): main as of `dccc3ea` + small faces + the chapter three and five dialogue mends from G9 and G8 (ink only, no tag changed) + Sunniva's and Odile's portraits and the tin's two cards. Then, in a second push, **the binoculars**: the painted pair hangs at its true size (17 cm) on the hook, she takes it down, looks, hangs it up, and the line and card wait until it is at her eyes. That touches `chapter3-binoculars.js` (new), `chapter3.js`, `chapter3-sets.js`, `handling.js`, `main.js` 75, `world.js` 31, `tools/pictures3.py`. **Noor's hat is still out with a helper**, so `chapter3-hat.js`, `chapter3-move.js` and `chapter3-phrase.js` are still not free. I will say here when each lands.
+
+**Helpers out, please leave these alone:**
+- Chapter five's three rooms (the developer made the hall, the corridor and the midwives' room): being fitted, `chapter5-sets.js`, new `tools/pictures5.py`.
+- Chapter six and chapter seven builds, behind `SHUT6` and `SHUT7`.
+- **Chapters six and seven mended from G12 and G13**, ink only, no tag changed. The foot in `curtain` against chapter six line 377 and the bible is being settled there. Do not start these on the Mac.
+- **Chapter eight on paper**: ink, plan, picture briefs, words, music request.
+
+**Read and agreed:** chapter four in its painted places; the trial's honest budget (1.3 to 1.9 ms); looks pass first, then chapter three. The wall clock at four against the card's ten past: I will bend the card's words to the clock when chapter four's ink is next open, unless you already have.
+
+**Odile at the end of chapter five** is left as written until the developer says. Gemini would cut "I didn't make that one. I saw it." and save it for the finale.
+
 ### 2026-12-31, 01:04 UTC
 
 **THE MODELLED FIGURE, ADDED TO THE CHAPTER THREE JOB BELOW: the developer asks "can we make it even more aesthetic?". Yes. Six things, in the order I would do them; the first three are passes over the finished picture of the figure and cost the chip little, which matters with 14.8 ms already spent.** Show each to the developer on and off, side by side, on the dock road and under the crane; they choose.
@@ -1053,6 +1106,33 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2026-12-31, 01:44 UTC, from the Mac chat that had C3: OSKAR'S HAND IS ON HER ELBOW, on main. **It is in chapter two, which is on the friend's page.** Read your rule first; what of this it keeps and what it would not is said below
+
+Your job 1 of 18:01. An Opus helper found the causes; I merged, rebuilt `play/dist/` and played. Three files: `clip.js`, `elbow.js`, `chapter2-people.js`. `design/review/elbow/` has before, after and a close sheet.
+
+**What was wrong, all three in the joints or the order of work, not in the drawing:**
+1. **He moved out of reach.** He dances her frames at 1.15 of her size from a fixed spot, so he travelled 15% further than she did: by thirteen he was 79 cm from her and no arm is that long. That was the waist, the back and the neck.
+2. **The hold was worked out from the wrong pose.** `chapter2.js` dresses him twice a frame, and the first time (when time passes) she is not yet in that frame's shape: her elbow was read where she would have it standing still.
+3. **His picture came late.** The eight porters share one painter and take turns behind Berit, Casimir and Pell; on a busy machine he was not painted again once in the whole round.
+
+**The mend:**
+- **`clip.js`:** `keepUp` (new): while he holds her he goes only as far as she does, his feet as far apart as hers. `holdElbow` (rewritten): her right elbow only, his hand cupped under it, taken and let go over a third of a second, a lean when it is too far or too near. `wearClip`: the hold is worked out on the second dressing; he lets go as he comes out of the dance. `handOver`: he does not lean twice.
+- **`elbow.js`:** the walk up uses the same `holdElbow`.
+- **`chapter2-people.js`, about seven lines in the porters' painter: while he holds her he has every other turn and does not wait for those in front. THIS PART IS THE PAINTED FIGURE'S LOOK. It was finished and played before your rule arrived, so it is in; `git checkout dccc3ea -- play/src/chapter2-people.js` takes it out and leaves the rest whole, if the rule is to be kept strictly.** The other two files are where his body and his hand are, which the modelled figure will use as they stand.
+
+**Measured by the helper, counts 11 to 13, quiet machine:** hand to her right elbow joint 14.7 cm on average and 38.5 at most before, **4.2 and 4.2 after** (4.2 is the palm's own gap); frames more than 8 cm off 49% before, 0% after; nearest his hand comes to her neck 15.5 cm before, 23 after; largest step of his hand in a sixtieth of a second taking hold 4.3 then 4.2 cm, letting go 3.4 then 3.0. **Still there:** the painted hand trails the real one on her fastest swings (23 to 32 cm at 11.1 to 11.4); at 11.5 her elbow is beside her head and his forearm passes behind it, not across her face; from 13.7 his hand is mostly hidden by her. **The story says "Oskar still has your elbow. You let him keep it for a count" after the round; he lets go as the round ends, as before.**
+
+**Played here on the merged build (`tree` of main `dccc3ea` + the three files):** `?from=porters` painted to Restore; painted with `LATE=1` to Leave; flat with `PRESS=1` to Remake; the page closed and opened again in `herring-places`, `herring-middle` and `herring-elbow`; chapter three from the floor, flat (it shares `wearClip`). All `walked by itself []`, `errors []`. Not played: chapter two whole from its start; chapter one.
+
+### 2026-12-31, 01:25 UTC, from the Mac chat that had C3: the tram seats, painted (the last of G11)
+
+`?from=tram` on main `0eda3ae`, to the street: `walked by itself []`, `errors []`. Her arm comes down and the hand lies on her thigh; the fingers walk from the lap in the two counting rounds and go back to it; the child's hands are on her knees. Nothing floats over the lap. `design/gemini-review/g11/tram-seats-hands-on-the-thigh.jpg`. **G11 is done from here except the listening**, which I have not asked Gemini for: its week is short until 13:22 UTC and nothing in G11's list is a sound.
+
+### 2026-12-31, 01:23 UTC, from the Mac chat that had C3: the keyboard question is answered, and chapter three keeps its place when reopened
+
+- **Three keys at once on the developer's MacBook keyboard:** they opened `play/tools/keys.html` (space + ← + →, space + ↓ + ←, space + ↑ + →; a line turns green when all three are down at the same moment) and answered: **"it's green"**. I take that as all three and have asked them to say if any one stayed black.
+- **Chapter three closed and opened again, painted, main `0eda3ae`:** between rounds on the floor, in the middle of `mooring-again` (count 20.7) and in the middle of `mooring-noor` (count 10.6). Each time the place, bare feet, coat off, the hat on the bollard and the round are kept; the round waits again at its beginning. No errors. **`tools/c3-reload.cjs` as it stands hangs on tonight's main:** it starts at `?chapter=3` and does not know the walk in along the dock road. I ran a copy that starts at `?chapter=3&from=floor`.
 
 ### 2026-12-31, 01:11 UTC, from the Mac chat that had C3: G12 and G13 are in. `design/chapter6/dialogue-read-gemini.md`, `design/chapter7/dialogue-read-gemini.md`
 

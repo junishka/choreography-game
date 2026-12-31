@@ -1,14 +1,12 @@
 // Visible choreography for `elbow` on the stage: when the count is lost, Oskar walks to Berit and takes her elbow,
 // while the seven other porters and Casimir walk out of the way to the back wall. Nobody jumps, and Berit is never moved.
-import { OPEN, SHUT } from './body.js';
-import { clamp, lerp, smooth } from './draw.js';
+import { clamp } from './draw.js';
 import { stride, holdElbow } from './clip.js';
 import { PORTERS } from './chapter2-people.js';
 import { endWatch } from './watched.js';
 
 const OTHERS = PORTERS.filter(n => n !== 'Oskar');
 const WALL_X = [1.7, 2.2, 2.7, 3.2, 3.7, 4.2, 4.7];
-const ARM_JOINTS = ['rElbow', 'rWrist', 'rHand', 'rIndex', 'rPinky', 'rThumb'];
 
 // Where Oskar stands to hold Berit's elbow: matches herring-elbow's `by: { x: -.42, z: -.12 }` when she fits in stage bounds
 function oskarSpot(w) {
@@ -179,23 +177,9 @@ export function elbowOn(w, dt) {
   }
 }
 
-// Applied right after wearClip(w, w.b, dt): places Oskar's right hand onto Berit's nearer elbow with the holdElbow() of clip.js, as the round does
+// Applied right after wearClip(w, w.b, dt): Oskar's right hand on Berit's right elbow, by the holdElbow() of clip.js, as in the round. When he lets go it is asked for until the hand is back
 export function elbowGrip(w) {
-  const E = w.elbow;
-  if (!E || E.done || !(E.oskar.gripW > .01)) return;
-  const O = w.people?.Oskar?.b;
-  if (!O || O.clip?.grip) return;
-  const k = smooth(0, 1, E.oskar.gripW);
-  const I = w.m.i, tmp = O.pose.slice(); holdElbow(w, O, w.b.pose, tmp, w.dt2 || 1 / 60);
-  for (const n of ARM_JOINTS) {
-    if (!(n in I)) continue;
-    const m = I[n] * 3;
-    O.pose[m] = lerp(O.pose[m], tmp[m], k);
-    O.pose[m + 1] = lerp(O.pose[m + 1], tmp[m + 1], k);
-    O.pose[m + 2] = lerp(O.pose[m + 2], tmp[m + 2], k);
-  }
-  if (O.fing?.[1]) {
-    for (let i = 0; i < 9; i++) O.fing[1][i] = lerp(OPEN[i], SHUT[i], .55 * k);
-  }
-  O.stir = true;
+  const O = w.people?.Oskar?.b, E = w.elbow, want = E && !E.done ? E.oskar.gripW : 0;
+  if (!O || O.clip?.grip || !(want > 0 || w.t - O.onElbow?.t < .2 && O.onElbow.k > 0)) return;
+  holdElbow(w, O, w.b.pose, O.pose, w.dt2 || 1 / 60, want); O.stir = true;
 }

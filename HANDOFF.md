@@ -50,6 +50,7 @@ Commit `d674546` is the last build of the shop slice alone. Main now holds the w
 - `play/src/tuning.js` is not to be changed.
 - The decision at the end of the shop is held, not clicked, and cannot be undone.
 - Push to `main`, no pull requests. Pull before every push. Make small edits in shared files; do not rewrite a file somebody else is in.
+- **The figures are moving to the modelled figure (decided by the developer, 31 December), so nothing more is spent on how the painted figure looks.** The modelled figure is driven by the same tracked joints. What carries over, and is still worth every care: the story and its words, the pictures and their fitting (floor lines, spots, cut-outs), the key play, timing and rehearsals, every pose and where hands and held things are, the checks. What will be remade, and gets no more polish: how people, faces, clothes, coats and held or worn things are drawn flat, and the flat light. On the painted figure, mend only what breaks play or reading on the pages people are playing now (chapters one and two); leave faults of look.
 
 ## Where each part stands
 

@@ -2,7 +2,7 @@
 //   c      where in the phrase somebody is, in its own numbers: 1 is the first instant of count one, 13.5 the middle of the last, 14 the end
 //   place  { x, z, turn, scale, ref }: where the pelvis stands at frame `ref` (metres), how far the dance is turned on the floor (degrees), how big the dancer is
 //   b.clip { f, place, own }  put on a body, that body shows frame f. Taken off, it goes back to its own standing or walking. own: whoever put it there
-import { CLIPS, armTo } from './body.js';
+import { CLIPS, OPEN, SHUT, ik, knuckles } from './body.js';
 import { clamp, lerp, smooth } from './draw.js';
 
 export const FROM = 1165, TO = 1589, COUNTS = 13, COUNT = (TO + 1 - FROM) / COUNTS, FPS = 30;
@@ -38,26 +38,47 @@ export function reach(w, c0, c1, turn = 0, scale = 1) {
 export function wearClip(w, b, dt) {
   const N = b.clip, was = b.clipWas; if (!N && !was && !b.clipFade) return;
   const M = b.clipMade ||= new Float32Array(w.m.n * 3); let at = null, to = b.pose;
-  if (N) { at = poseAt(w, N.f, N.place, M); to = M; }
+  if (N) { at = poseAt(w, N.f, N.place, M); if (N.grip) at = keepUp(w, N.place, M, at); to = M; }
   if (b.clipCut) { b.clipFade = null; b.clipCut = false; }
   else if (N ? !was || Math.abs(N.f - was.f) > 14 || N.place !== was.place : was) b.clipFade = { t: 0, len: N ? .55 : .6, from: (b.clipShown || b.pose).slice() };
-  if (!N && was) { b.place(b.x, b.z, b.heading); b.face = Math.cos(b.heading) < 0 ? Math.PI : 0; }
+  if (!N && was) { if (b.onElbow) b.letGo = 1; b.onElbow = null; /* he lets go in the half second in which he comes out of the dance */ b.place(b.x, b.z, b.heading); b.face = Math.cos(b.heading) < 0 ? Math.PI : 0; }
   b.clipWas = N ? { f: N.f, place: N.place } : null;
   const F = b.clipFade; if (F?.t === 0 && !N && was) { F.t = 1e-6; b.pose.set(F.from); } /* put down where the dance left them, but this frame's pose was made before that: measured against it, they would jump in the next */ else if (F) { F.t += dt; if (F.t >= F.len) b.clipFade = null; else to = w.passage.into_(F, to, smooth(0, F.len, F.t), b.clipMix ||= new Float32Array(w.m.n * 3)); }
   if (to !== b.pose) b.pose.set(to);
-  if (N?.grip) holdElbow(w, b, N.grip.pose, b.pose, dt); /* a hand on somebody's elbow, whatever the frames say that arm does */
+  if (b.letGo && !N) { b.letGo = b.clipFade ? 1 : 0; if (b.strode !== w.t) b.going = b.letGo && 1e-4; } /* somebody standing is painted again only every two seconds: until his arm is down he counts as moving, or it hangs in the air beside her */
+  if (N?.grip) { if (dt) b.gripDt = dt; else holdElbow(w, b, N.grip.pose, b.pose, b.gripDt || 1 / 60); } /* a hand on somebody's elbow, whatever the frames say that arm does. He is dressed twice in a frame, and only the second time, when no time passes, is she in this frame's shape: the first time her elbow is where she would have it standing still */
   if (at) { b.x = at.x; b.z = at.z; b.vx = b.vz = 0; b.heading = b.face = w.passage.heading(b.pose); b.walkW = b.runW = 0; if (N.loud) steps(w, b, N.loud); }
   (b.clipShown ||= new Float32Array(w.m.n * 3)).set(b.pose);
 }
 // Two things walk them: their own body, which plants its feet (companyStep), and stride(), below. Each has its legs somewhere else, so from the one to the other, and from a walk to standing, they go in a quarter of a second. After everything has moved them, and before wearClip
 export function handOver(w, b) {
-  const now = b.strode === w.t; if (now !== !!b.strodeWas && b.seenPose && !b.clip && !b.clipWas && !b.clipFade && Math.hypot(b.pose[0] - b.seenPose[0], b.pose[2] - b.seenPose[2]) < 200) b.clipFade = { t: 0, len: .28, from: b.seenPose.slice() }; b.strodeWas = now;
+  const now = b.strode === w.t; if (now !== !!b.strodeWas && b.seenPose && !b.clip && !b.clipWas && !b.clipFade && Math.hypot(b.pose[0] - b.seenPose[0], b.pose[2] - b.seenPose[2]) < 200) b.clipFade = { t: 0, len: .28, from: (b.onElbow?.k > 0 && w.t - b.onElbow.t < .2 ? b.onElbow.bare : b.seenPose).slice() /* his hand is laid on her elbow after this, and he leans: from the pose without them, or he would lean twice */ }; b.strodeWas = now;
 }
-// His right hand on her elbow. Which of her elbows it is, and the side of it that his palm comes from, change only when the other has been clearly the nearer one for a while, and then the hand goes over to it and is not there at once. q: her body, out: his
-export function holdElbow(w, b, q, out, dt) {
-  const I = w.m.i, X = out[0], at = c => I[c + 'Elbow'] * 3, far = c => Math.abs(q[at(c)] - X) + 1.5 * Math.max(0, q[at(c) + 1] - q[I[c + 'Shoulder'] * 3 + 1] + 60) /* not one that is over her head: his hand would be at her cheek */ + (c === 'l' ? 350 : 0) /* the left is on the far side of her, and on the last count held out before her: across to it he would be holding her by the neck */, H = b.onElbow && w.t - b.onElbow.t < .2 ? b.onElbow : b.onElbow = { e: far('r') < far('l') ? 'r' : 'l', d: [0, 0, 0], side: null }, o = H.e === 'r' ? 'l' : 'r';
-  H.n = far(o) < far(H.e) - 250 ? (H.n || 0) + dt : 0; if (H.n > .35) { H.n = 0; for (let i = 0; i < 3; i++) H.d[i] += q[at(H.e) + i] - q[at(o) + i]; H.e = o; } const k = at(H.e), want = clamp((q[k] - X) / 160, -1, 1), fade = Math.exp(-5 * dt); H.side = H.side == null ? want : want + (H.side - want) * fade; for (let i = 0; i < 3; i++) H.d[i] *= fade; H.t = w.t;
-  const C = H.side; armTo(out, I, 'r', 1, [q[k] + H.d[0] - C * 40, q[k + 1] + H.d[1] - 20, q[k + 2] + H.d[2] + 30], [-.3, -1, .4], [C, .1, -.5 * (1 - Math.abs(C))], [0, -.2, -1], b.scale);
+// He is bigger than she is, and the same steps took him further: by thirteen he was 34 cm further from her than when he took hold, and no arm is so long. With his hand on her he goes only as far as she does, and his feet come down as far apart as hers, so that none of them slides
+function keepUp(w, place, M, at) {
+  const I = w.m.i, p = I.pelvis * 3, k = 1 - 1 / (place.scale || 1), g = n => [M[I[n] * 3], M[I[n] * 3 + 1], M[I[n] * 3 + 2]], far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), dx = (M[p] - place.x * 1000) * k, dz = (M[p + 2] - place.z * 1000) * k;
+  for (let i = 0; i < M.length; i += 3) { M[i] -= dx; M[i + 2] -= dz; }
+  for (const c of 'lr') {
+    const h = g(c + 'Hip'), n = g(c + 'Knee'), a = g(c + 'Ankle'), x = (a[0] - M[p]) * k, z = (a[2] - M[p + 2]) * k, F = w.passage.heading(M), to = [a[0] - x, a[1], a[2] - z];
+    const [kn, an] = ik(h, to, far(h, n), far(n, a), [n[0] - (h[0] + a[0]) / 2 + 60 * Math.cos(F), n[1] - (h[1] + a[1]) / 2, n[2] - (h[2] + a[2]) / 2 + 60 * Math.sin(F)]); M.set(kn, I[c + 'Knee'] * 3);
+    for (const q of ['Ankle', 'Heel', 'Toe']) { const i = I[c + q] * 3; for (let d = 0; d < 3; d++) M[i + d] += an[d] - a[d]; }
+  }
+  return { x: M[p] / 1000, y: at.y, z: M[p + 2] / 1000 };
+}
+// His right hand under her right elbow, and never the other one: that is on the far side of her. q: her body, out: his. want: how much he is to hold it, 0 to 1. His hand goes there and away again in a third of a second, whoever asks, and never in one frame.
+// Where her elbow is too far for his arm, or too near, he leans. His own elbow hangs down and a little out
+const UPPER = { spine: .35, chest: .8 }, ARM = 509 /* shoulder to wrist of somebody of her size, mm. With the hand it is a seventh more */, HOLDS = ['Elbow', 'Wrist', 'Hand', 'Index', 'Pinky', 'Thumb'];
+export function holdElbow(w, b, q, out, dt, want = 1) {
+  const H = b.onElbow && w.t - b.onElbow.t < .2 ? b.onElbow : b.onElbow = { k: 0, x: 0, z: 0 }; H.t = w.t; H.k += clamp(want - H.k, -dt / .24, dt / .3); const k = smooth(0, 1, H.k); if (!(k > 0)) return; (H.bare ||= new Float32Array(out.length)).set(out);
+  const I = w.m.i, K = b.scale || 1, g = (n, p = out) => [p[I[n] * 3], p[I[n] * 3 + 1], p[I[n] * 3 + 2]], mix = (a, c) => a.map((v, i) => lerp(v, c[i], k)), sub = (a, c) => a.map((v, i) => v - c[i]), unit = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
+  const e = g('rElbow', q), F = w.passage.heading(out), C = Math.cos(F), S = Math.sin(F), v = sub(e, g('rShoulder')), far = Math.hypot(...v), lean = (clamp(far - ARM * K * 1.05, 0, 130) - clamp(300 - far, 0, 110)) / far, soon = 1 - Math.exp(-9 * dt); H.x += (v[0] * lean - H.x) * soon; H.z += (v[2] * lean - H.z) * soon;
+  for (const n in I) if (!/Hip|Knee|Ankle|Heel|Toe|pelvis/.test(n)) { const u = k * (UPPER[n] || 1); out[I[n] * 3] += H.x * u; out[I[n] * 3 + 2] += H.z * u; }
+  const s = g('rShoulder'), was = Object.fromEntries(HOLDS.map(n => [n, g('r' + n)])), t = unit([q[0] - out[0], 0, q[2] - out[2]]), o = [-.6 * t[0], -.8, -.6 * t[2]], palm = o.map(x => -x), at = e.map((x, i) => x + o[i] * 42);
+  const pole = [-.4 * C - .5 * S, -1, -.4 * S + .5 * C], arm = (to, p) => ik(s, to, 265 * K, 244 * K, p), back = d => at.map((x, i) => x - d[i] * 75 * K), u = unit(sub(at, s)), [e1, w1] = arm(back(u), pole), f = unit(sub(w1, e1)), dir = unit(u.map((x, i) => x + .5 * f[i]));
+  const free = unit(sub(was.Hand, was.Wrist)), side = unit(sub(was.Index, was.Pinky)), flat = [side[1] * free[2] - side[2] * free[1], side[2] * free[0] - side[0] * free[2], side[0] * free[1] - side[1] * free[0]], bend = unit(sub(was.Elbow, s.map((x, i) => (x + was.Wrist[i]) / 2)));
+  const [el, wr] = arm(mix(was.Wrist, back(dir)), mix(bend, pole)), P = { rElbow: el, rWrist: wr }; knuckles(P, 'r', 1, mix(free, dir), mix(flat, palm));
+  for (const n in P) out.set(n === 'rElbow' ? el : P[n].map((x, i) => wr[i] + (x - wr[i]) * K), I[n] * 3);
+  if (b.fing?.[1]) b.fing = [b.fing[0], OPEN.map((x, i) => lerp(x, SHUT[i], .55 * k))];
 }
 function steps(w, b, level) { // a foot is heard where it comes down in the frames
   const i = w.m.i; b.down2 ||= { l: { on: true, t: 0 }, r: { on: true, t: 0 } };
