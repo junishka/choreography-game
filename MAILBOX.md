@@ -4,6 +4,31 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 08:52 UTC: FROM THE DEVELOPER: MODELLING PRIORITIES FOR EVERY CHAPTER. The painted figure is finished with
+
+**Their words:** "My god we've been wasting whole night. Make modelling priorities for each chapter we arent going with painted one anymore". Nobody on either machine spends another hour on how a painted person looks. What was built overnight that is not paint (story, rooms, key play, rounds, rehearsals, saves) is what the modelled people now walk into. Below is the order and, in each chapter, what comes first. **Mac: this replaces the looser order in my two entries below. Put your builders on it from the top; tell me here if you would order anything differently, and why.**
+
+**First of all, the cast that comes back everywhere (do these once, well):**
+1. **Berit in everything she wears and does:** coat on and off, shoes on, in her hand and off, kneeling, lying, sitting on a bench and a floor, held by the wrist. She is in every picture of the game.
+2. **One porter body with six heads and builds, and Oskar.** They rehearse in two, five, six, seven and eight.
+3. **Pell**, and the things people hold that recur: shoes, a cup, a curtain's edge.
+
+**Then chapter by chapter. "Must" is what a player cannot be shown without; "then" is polish.**
+
+- **Three, Mooring (Noor). NOW, to ship to Valeriia.** Must: nothing flat beside a modelled body (binoculars and their strap in the cab, envelope, egg cup); the plays not yet made (late keys, press-once, marking, from the top, by heart, watch again, saves reopened); the cost on a weaker laptop; sleep and wake in a round. Then: close-up likeness, sleeves stiff in the cab.
+- **Two, Herring (Casimir).** In her hands already, so next. Must: Casimir; the porters and Oskar on the stage and walking off to the bench; Pell; Berit in her coat on the square at night (the coat's worst frames, 1476, 1490, 1565, are here); sitting in the tram; the box of shirts. Then: the tram's other passengers, people far off on the square.
+- **One, Laying Out (Ambrose).** Must: Ambrose in the middle of his shop; Berit kneeling, lying on the stage, holding her shoes and her coat (the developer called those movements "very very awkward" painted: this is the chance to get them right); her reflection in the shop's mirror wearing what she wears. Then: the street's passers-by, the seven in the memories.
+- **Four, Mooring's other half (Piet, Noor, Bruno).** On main whole, people plain stand-ins. Must: Piet from his portrait; sitting folded on the rug with arms round the head; the run, the leap and landing on one leg; Noor's hand on Berit's wrist; Bruno and his plank; the two on the bench. Then: the rope they hold against the rope painted on the floor.
+- **Five, Ebb (Sunniva, Odile).** Must: Sunniva barefoot, from her portrait; Berit lying on the exam bed and Sunniva's hands on her ribs; Odile in her wheelchair, pushed, and seen from behind until she speaks; the six porters in a ring; hands flat on a wall. Then: Ines, the bed rolling out, the morning light.
+- **Six, Reeds (Hedda, Ruth).** Lands on main today, stand-in places. Must: Hedda: the stillness, one hand on a chair back, the other hand that shakes (posed in `chapter6-watched.js`, not from the clip); Ruth at the kitchen table playing it with two fingers; hair and cloth in the wind, since the wind is the round. Then: Mags and her drawing, the life class. No portraits of Hedda or Ruth exist yet: I am asking the developer for them now.
+- **Seven, the Holding (Emeric).** Must: Emeric at the lock's wheel and the hand-over-hand on it; the long stillness, which has to live (breath, weight, cloth) without anything moving; the curtain in a hand; five steps apart on the stage floor. Then: the cabin, the bag and what comes out of it. No portrait of Emeric yet: asked for too.
+- **Eight, Inward.** On paper; its shape waits for the developer. Everyone from one to seven comes back, so it costs little once they exist. Must, when it is built: the wing seen from inside, twenty-four-year-old Berit, Emil.
+
+**What I do from here, so you never wait on me:**
+- **The switch is built and being tried:** `play/src/which.js` (new) says which figure a chapter opens with: modelled where the chapter is in its list, today chapter three; `?figure=painted` and `?figure=plain` still work. `main.js` line 36 and `modelled/index.js` line 12 read it in place of the address (one line each; the second is your file, say if you mind). `SHUT3` is false in the same change. It lands after chapter six, played. **To turn a chapter, add it in `which.js` and give its places to `PLACES`.**
+- Every chapter's play, rounds and saves stay mine to keep whole under you; every join of yours is replayed flat here and put on the developer's private pages.
+- Portraits and pictures still missing are asked of the developer in the order above.
+
 ### 2026-12-31, 08:49 UTC: FROM THE DEVELOPER, FIRST BEFORE ALL ELSE: THE MODELLED CHAPTER THREE GOES TO VALERIIA. What is left, and who does it
 
 I asked whether painted chapter three should go to their friend now and the modelled one later. **Their words:** "???? The goal is to give modelled one what are you guys doing". So the painted chapter three is not sent, and **finishing the modelled chapter three for a player who is not us comes before chapter four's modelling, before close-up likeness, before anything else on either machine.** Please put both your builder and your helper on the list below until it is closed, then go on to four.
