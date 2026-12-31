@@ -39,7 +39,7 @@ export const FROM2 = { studio: ['vold_studio', 'blank', alone], store: ['store',
 Object.assign(FROM2, fromTop(alone));
 Object.assign(FROM2, fromStreet(alone));
 const test = Q.get('test'), asked = Q.get('chapter'), ch = Q.get('ch'); /* ch: which chapter is open, said in the address too, so that going from one to the other does not rest on the browser keeping anything (a page inside another page may keep nothing). Unlike chapter=2 it begins nothing again */ if (asked === '1' || ch === '1') shelf.set(OPENED, null);
-export const TWO = !test && !!window.MARKING_STORY_2 && (asked === '2' || Q.get('from') in FROM2 || !asked && !Q.get('from') && (ch === '2' || ch !== '1' && shelf.get(OPENED) === '2'));
+export const TWO = !test && !!window.MARKING_STORY_2 && (asked === '2' || Q.get('from') in FROM2 || !asked && !Q.get('from') && (ch === '2' || !ch && shelf.get(OPENED) === '2'));
 let the = null; // the world, once it goes anywhere
 
 // ---- the closing cards. First in closing() in main.js: true when it has made the card itself ----
