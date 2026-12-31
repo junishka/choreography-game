@@ -1,6 +1,7 @@
 // The two places of chapter three, each one picture walked along, as in rooms.js and chapter2-sets.js. Every place is given in pixels of its picture, 2000 by 1125.
 //   crane-quay, crane-cab                         the two places: the developer's pictures (play/art/chapter3/*.jpg, as they were made)
 //   quay-leg-left, quay-leg-right, quay-crate, quay-bollard, cab-seat, cab-seat-arm     what stands in front of somebody, cut out of those two by tools/pictures3.py and laid exactly over itself
+//   cab-binoculars, -hung, -wall                  Noor's binoculars: cut out, for Berit's hands; on their hook at their true size; and the wall and the hook without them. By the same program
 //   binoculars-a, egg-cup-a, noor-envelope-a, -b  the things looked at closely, cut to 680 by 380 by the same program. The egg cup has one side: no picture of its other side was made
 // Also draws the moving pieces that belong to these places: rain outside the crane legs, the passing ship, the hanging box under the cab glass, the pale rope, the lights that go out at eleven, and the finger-walk on the cab sill.
 //
@@ -42,7 +43,7 @@ export const fit3 = S => {
   if (!S?.wide) return;
   const A = ART[S.id + '-ground'];
   if (A?.ready && A.x0 == null) Object.assign(A, { px: A.img.width / S.wide * S.k, x0: -79 / S.k, top: S.f / S.k });
-  for (const T of S.things) if (T.origin && ART[T.id]) Object.assign(ART[T.id], { px: S.k, x: T.origin[0], y: T.origin[1], shade: false });
+  for (const T of S.things) if (T.origin) for (const n of T.pieces || [T.id]) if (ART[n]) Object.assign(ART[n], { px: S.k, x: T.origin[0], y: T.origin[1], shade: false });
 };
 
 // The quay. Under the crane is from 435 to 1567 between the front legs, 8.3 m; the back legs stand at 540 to 650 and 1351 to 1463, behind the belt
@@ -111,6 +112,7 @@ export const craneCab = make('crane-cab', { k: 283, f: 790, horizon: 442, see: [
     noor: { x: at(1078, 866), z: Z(866), y: up(722, 866), face: Math.PI },
   },
   things: [
+    { id: 'binoculars', pieces: ['cab-binoculars-hung', 'cab-binoculars-wall'], origin: [(79 - 1420) / 283, -380 / 283], box: [X(1420), Y(380), X(1556), Y(645)], art(g, p, s) { piece(g, s.gone ? 'cab-binoculars-wall' : 'cab-binoculars-hung', ...p(0, 790 / 283, 0), p(1, 0, 0)[0] - p(0, 0, 0)[0]); return true; }, draw() {} }, /* always over the painted pair, which is twice too large: the same pair at its true size, and while she has it the bare wall and the hook. chapter3-binoculars.js */
     over('cab-seat', [895, 450, 1250, 900], 850), /* in front of whoever stands behind it, and behind whoever sits in it */
     over('cab-seat-arm', [1010, 655, 1210, 830], 880),
   ],
@@ -124,7 +126,7 @@ export const craneCab = make('crane-cab', { k: 283, f: 790, horizon: 442, see: [
     'cab-sill': spot(965, [900, 578], { face: -2.2 }),
     'seat-cushion': spot(1110, [1060, 720], { face: 1.4 }),
     'noor-envelope': spot(1238, [1378, 485], { face: -.5 }),
-    binoculars: spot(1395, [1482, 565], { face: -.6 }),
+    binoculars: spot(1395, [1484, 478], { face: -.6, hook: 1 }),
     'cab-hatch': spot(1535, [1500, 870], { face: 1.4 }),
   },
 }));

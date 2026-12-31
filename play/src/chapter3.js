@@ -27,6 +27,7 @@ import { heart, BY_HEART } from './heart.js';
 import { joinBeside } from './beside.js';
 import { offerAgain } from './again.js';
 import { hatOff, hatOn, hatHand, drawHat } from './chapter3-hat.js';
+import { waitGlasses, tellGlasses, glasses3, drawGlasses } from './chapter3-binoculars.js';
 import { begin3, watch3On, watch3View, endWatch3 } from './chapter3-watched.js';
 import { joinWalks, fromWalks, before3walks } from './chapter3-walks.js'; /* the dock road and the long quay: they put themselves into SETS3 */
 
@@ -120,6 +121,7 @@ export function onward3(tale) {
 export function before3(l, w, took) {
   if (!THREE) return null;
   { const G = before3walks(l, w); if (G) return G; } /* a line said halfway along a walk */
+  { const G = waitGlasses(w, l); if (G) return G; } /* what is seen in the binoculars, when they are at her eyes */
   const s = l.tags.scene, now = w.set.id;
   if (s === 'crane-quay' && l.tags.until && (now !== s || (took?.gated && w.b.x >= SETS3['crane-quay'].at.gate))) {
     if (now !== s) w.go(s);
@@ -138,6 +140,7 @@ export function tell3(l, { tale }) {
     try { v = JSON.parse(shelf.get(CARRY3)); } catch { /* none */ }
     if (v && asked !== '3') for (const k in v) tale.set(k, v[k]);
   }
+  tellGlasses(w, l);
   if (t.scene === 'crane-quay' && !t.until) {
     // Second visit (ten o'clock, after cab): ship has gone
     S.visit2 = 1;
@@ -239,7 +242,7 @@ if (THREE) {
     const S = this.set, A = S.at;
     this.ambHere = false;
     this.dance3 = this.watch3 = this.flatHand = this.palms = this.cabSwing = this.fingersFall = this.envTimer = this.humming = null;
-    this.walks3 = {}; this.hat3 = null;
+    this.walks3 = {}; this.hat3 = null; this.eyes = this.hooking = this.inHand3 = 0;
     const X = this.shown ||= {};
     if (id === 'crane-quay') {
       this.person('Noor', A.noor);
@@ -301,7 +304,7 @@ if (THREE) {
     const X = this.shown ||= {}, N = this.people?.Noor, S = this.set;
     if (S.unlit) { S.look = X.lightsOut ? S.unlit : S.lit; for (const T of S.things) Object.assign(this.state(T.id), { on: X.lightsOut ? 1 : 0, since: -9 }); } /* when the lamp is out, whoever is there and whatever stands in front of them are as dark as the rest */
     watch3On(this, dt);
-    aside3(this); walk3(this, dt);
+    aside3(this); walk3(this, dt); glasses3(this);
 
     if (this.flatHand) { this.flatHand.t += dt; if (this.flatHand.t > 2.6) this.flatHand = null; }
     if (this.palms) { this.palms.t += dt; if (this.palms.t > 3.2) this.palms = null; }
@@ -465,6 +468,7 @@ if (THREE) {
 
   // Envelope held by Noor on act: letter-over
   over('heldThing', function (was, g, V, b, pose, what, when) {
+    if (what === 'binoculars') return drawGlasses(this, g, V, b, pose, when);
     if (what !== 'noor-envelope') return was(g, V, b, pose, what, when);
     if (!when) return;
     const h = b.joint('lHand', pose), x = V.x(h[0]), y = V.y(h[1], h[2]), u = V.S;

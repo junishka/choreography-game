@@ -69,6 +69,96 @@ for name, (src, box, polys) in PIECES.items():
     m = m.resize(im.size, Image.LANCZOS).filter(ImageFilter.GaussianBlur(.5))
     im.putalpha(m)
     im.save(os.path.join(OUT, name + '.webp'), quality=92, method=6, exact=True)
+# The binoculars on their hook in the cab, which she takes down. They are painted 35 cm wide there, twice too large (the developer, 31 December), so the picture is always covered at that place, by one of two pieces:
+# cab-binoculars-hung, the same pair at its true size, 17 cm, on a strap of half a metre, and cab-binoculars-wall, the bare wall and the empty hook, while she has them. cab-binoculars is the pair by itself, for her hands, at twice the size of the painted one's pixels.
+# The two pieces are in the picture's own pixels and lie exactly over it (see binoculars in play/src/chapter3-sets.js and chapter3-binoculars.js).
+# At half its size the pair's ink would be half as heavy as the hook's: its outline and the main lines inside it are drawn again over the small one, as heavy as the lines round it, and it is given back the grain that is lost in making it small.
+# The wall is the wall right round them: its wash is carried in evenly from the edge of the hole, and its grain is small torn pieces of the bare wall beside, no two from one place.
+import numpy as np
+BINO = [(370, 1200), (385, 1181), (430, 1174), (480, 1184), (496, 1206), (491, 1265), (482, 1292), (503, 1298), (514, 1284), (535, 1276), (556, 1286), (566, 1298), (580, 1294), (565, 1262), (564, 1220), (580, 1197), (630, 1192), (680, 1203), (692, 1226), (683, 1290), (674, 1306), (735, 1323), (766, 1346), (767, 1560), (757, 1577), (766, 1640), (773, 1700), (766, 1752), (720, 1783), (660, 1786), (600, 1772), (561, 1738), (567, 1690), (583, 1630), (600, 1582), (560, 1550), (532, 1556), (505, 1563), (478, 1556), (468, 1541), (420, 1548), (384, 1562), (389, 1640), (388, 1700), (376, 1746), (330, 1758), (260, 1756), (205, 1737), (178, 1702), (190, 1650), (224, 1532), (220, 1500), (240, 1420), (268, 1310), (300, 1290), (384, 1290), (368, 1262)]
+HOLE = [  # it, its strap, and the shadows of both. Measured in a print six times as large, from 1400, 320
+    [(160, 1500), (215, 1280), (290, 1270), (290, 1160), (700, 1160), (800, 1240), (850, 1330), (890, 1500), (895, 1830), (860, 1885), (780, 1905), (600, 1850), (540, 1760), (490, 1840), (390, 1878), (290, 1850), (160, 1740)],
+    [(445, 425), (470, 425), (560, 440), (545, 520), (500, 720), (478, 860), (468, 1180), (285, 1300), (290, 1200), (330, 960), (362, 830), (385, 690), (425, 500)],
+    [(540, 425), (600, 425), (625, 440), (668, 440), (672, 560), (705, 760), (758, 1010), (800, 1240), (660, 1260), (625, 1010), (580, 780), (540, 520)],
+]
+LINES = [[(275, 1312), (305, 1338), (400, 1358), (468, 1332)], [(222, 1505), (260, 1534), (330, 1554), (390, 1557), (430, 1540)], [(190, 1652), (240, 1680), (310, 1688), (388, 1670)], [(572, 1680), (640, 1714), (720, 1712), (770, 1690)],
+         [(592, 1334), (640, 1358), (720, 1362), (765, 1350)], [(562, 1545), (620, 1570), (700, 1580), (757, 1562)], [(370, 1262), (430, 1280), (490, 1266)], [(565, 1268), (620, 1291), (682, 1289)], [(436, 1386), (520, 1400), (608, 1386)], [(422, 1506), (510, 1527), (598, 1510)], [(490, 1400), (490, 1512)], [(556, 1400), (556, 1512)]]
+SMALL = 283 * .17 / 99  # of its painted size
+def rounded(q, shut=False):  # the corners of a line taken off, twice
+    for _ in range(2):
+        n = [((a[0] * (3 - 2 * t) + b[0] * (1 + 2 * t)) / 4, (a[1] * (3 - 2 * t) + b[1] * (1 + 2 * t)) / 4) for a, b in zip(q, q[1:] + q[:1] if shut else q[1:]) for t in (0, 1)]; q = n if shut else [q[0]] + n[1:-1] + [q[-1]]
+    return q
+def strokes(size, k, ox, oy, lines, wide, ink=(27, 22, 15)):  # lines of ink on nothing: a picture of the colour, and how much of it there is
+    m = Image.new('L', (size[0] * 8, size[1] * 8), 0); d = ImageDraw.Draw(m)
+    for q, w in zip(lines, wide):
+        p = [((x - ox) * k * 8, (y - oy) * k * 8) for x, y in q]; d.line(p, fill=255, width=round(w * 8), joint='curve')
+        for x, y in (p[0], p[-1]): d.ellipse((x - w * 4, y - w * 4, x + w * 4, y + w * 4), fill=255)
+    return np.array(ink, float), np.asarray(m.resize(size, Image.LANCZOS))[..., None] / 255.
+def pair(scale):  # the pair by itself. scale: pixels to one of the picture's. Its colour, and where it is
+    src = Image.open(at('crane-cab-2')).convert('RGB').crop((1424, 510, 1534, 624)); W, H = round(110 * scale), round(114 * scale); c = np.asarray(src.resize((W, H), Image.LANCZOS)).astype(float)
+    m = Image.new('L', (W * 8, H * 8), 0); ImageDraw.Draw(m).polygon([((x / 6 - 24) * scale * 8, (y / 6 - 190) * scale * 8) for x, y in rounded(BINO, True)], fill=255); a = np.asarray(m.resize((W, H), Image.LANCZOS))[..., None] / 255.
+    one = scale / SMALL; out = rounded(BINO, True); out += out[:2]
+    for q, w in [([out], [1.9 * one])] + [([l], [1.25 * one]) for l in map(rounded, LINES)]:
+        ink, k = strokes((W, H), scale / 6, 144, 1140, q, w); c = c * (1 - k) + ink * k; a = np.maximum(a, k) if q[0] is out else a
+    return c, a
+def wall():
+    x0, y0, x1, y1 = box = (1396, 280, 1562, 760)
+    im = Image.open(at('crane-cab-2')).convert('RGB').crop(box)
+    a = np.asarray(im).astype(float); h, w = a.shape[:2]
+    big = 4
+    def mask(polys, k, ox, oy):
+        m = Image.new('L', (w * big, h * big), 0); d = ImageDraw.Draw(m)
+        for p in polys: d.polygon([((x / k + ox - x0) * big, (y / k + oy - y0) * big) for x, y in p], fill=255)
+        return m.resize((w, h), Image.LANCZOS)
+    cover = np.asarray(mask(HOLE, 6, 1400, 320)) / 255.
+    prong = np.asarray(mask([[(345, 1200), (362, 1248), (400, 1296), (450, 1318), (505, 1296), (548, 1236), (584, 1172), (622, 1100), (650, 960), (600, 880), (520, 890), (480, 960), (470, 1090)]], 20, 1465, 330)) / 255.; cover = cover * (1 - prong); hole = cover > .02  # the end of the hook, in front of the strap
+    def blur(v, r):
+        k = np.exp(-(np.arange(-3 * r, 3 * r + 1) / r) ** 2 / 2); k /= k.sum(); q = np.pad(v, [(3 * r, 3 * r)] * 2 + [(0, 0)] * (v.ndim - 2))
+        return np.apply_along_axis(np.convolve, 1, np.apply_along_axis(np.convolve, 0, q, k, 'valid'), k, 'valid')
+    # what is wall and nothing else: not the hole, the hook, the envelopes, the edge of the room, or any line of ink
+    lum = a.mean(2); other = np.zeros((h, w), bool)
+    other[:, 1552 - x0:] = 1; other[:12] = 1; other[332 - y0:396 - y0, 1470 - x0:1514 - x0] = 1; other[430 - y0:530 - y0, :1438 - x0] = 1; other[:415 - y0, :1408 - x0] = 1
+    ok = ~hole & ~other; near = blur(np.where(ok, lum, 0), 6) / np.maximum(blur(ok * 1., 6), 1e-3); ink = ok & (lum < near - 17)
+    ink = np.asarray(Image.fromarray((ink * 255).astype('uint8')).filter(ImageFilter.MaxFilter(3))) > 0; ok &= ~ink
+    k = blur(ok * 1., 5)[..., None]; low = blur(a * ok[..., None], 5) / np.maximum(k, 1e-3)
+    # the wash: from the edge inwards, as evenly as it can go
+    v = np.where(ok[..., None], low, a[ok].mean(0)); free = ~ok
+    for step in (16, 8, 4, 2, 1):
+        for _ in range(1500):
+            q = np.pad(v, ((step, step), (step, step), (0, 0)), 'edge'); m = (q[2 * step:, step:-step] + q[:-2 * step, step:-step] + q[step:-step, 2 * step:] + q[step:-step, :-2 * step]) / 4; v[free] = m[free]
+    # the grain
+    fine = a - low; R = np.random.default_rng(3); n = 26; g = np.zeros_like(a); used = []
+    t = np.sin((np.arange(n) + .5) / n * np.pi) ; W = (t[:, None] * t[None])[..., None]; tot = np.zeros((h, w, 1))
+    fit = [(y, x) for y in range(0, h - n) for x in range(0, w - n) if ok[y:y + n, x:x + n].all()]
+    for y in range(-n, h, n // 2):
+        for x in range(-n, w, n // 2):
+            Y0, X0, Y1, X1 = max(0, y), max(0, x), min(h, y + n), min(w, x + n)
+            if Y1 <= Y0 or X1 <= X0 or not hole[Y0:Y1, X0:X1].any(): continue
+            best = max((fit[i] for i in R.integers(0, len(fit), 40)), key=lambda c: min([abs(c[0] - u[0]) + abs(c[1] - u[1]) for u in used[-60:]] + [99])); used.append(best)
+            p = fine[best[0]:best[0] + n, best[1]:best[1] + n]; p = np.rot90(p, 2) if R.random() < .5 else p; p = p - p.mean((0, 1)); s = (slice(Y0 - y, Y1 - y), slice(X0 - x, X1 - x))
+            g[Y0:Y1, X0:X1] += (p * W)[s]; tot[Y0:Y1, X0:X1] += (W ** 2)[s]
+    made = v + g / np.sqrt(np.maximum(tot, 1e-3)); cover = np.clip(blur(cover, 1) * 1.6, 0, 1) * (1 - prong); hole = cover > .02; out = a + (made - a) * cover[..., None]
+    # the pair at its true size, on the hook
+    hung, sh = out.copy(), np.median((a / np.maximum(made, 1))[1786 // 6 + 320 - y0:1840 // 6 + 320 - y0, 310 // 6 + 1400 - x0:430 // 6 + 1400 - x0], (0, 1)); c, k = pair(SMALL); H, W_ = k.shape[:2]; X, Y = 1483 - 55 * SMALL - x0, 479 - 57 * SMALL - y0; ix, iy = round(X), round(Y)
+    full = np.zeros((h, w, 1)); full[iy:iy + H, ix:ix + W_] = k; col = np.zeros((h, w, 3)); col[iy:iy + H, ix:ix + W_] = c
+    lug = lambda x, y: (ix + x0 + (x + 55) * SMALL, iy + y0 + (y + 57) * SMALL); L, Rr = lug(-25, -30), lug(40, -28)
+    strap = [[(1478.7, 390.5), (1477, 404), (1473.6, 432), L], [(1494.4, 390.5), (1496.4, 408), (1499.8, 436), Rr]]  # from where the painted one comes off the hook
+    _, s1 = strokes((w, h), 1, x0, y0, strap, [5.8, 5.8]); tone, s2 = strokes((w, h), 1, x0, y0, strap, [2.1, 2.1], (92, 82, 72))
+    cast = np.maximum(full, s1); cast = np.roll(cast, (8, 7), (0, 1)); cast = blur(cast, 1); cast[:393 - y0] = 0; hung *= 1 - cast * (1 - sh)  # its shadow falls where the painted one's did, nearer, because it is smaller and hangs closer to the wall
+    hatch = [[(1503 + i * 2.6, 486 + i * 2.2), (1499.5 + i * 2.6, 494 + i * 2.2)] for i in range(4)]; ink, few = strokes((w, h), 1, x0, y0, hatch, [.8] * 4); hung = hung * (1 - few * .5) + ink * few * .5
+    rough = np.clip(g / np.sqrt(np.maximum(tot, 1e-3)), -25, 25) * .55
+    for colour, much in ((np.array([27., 22, 15]), s1), (tone, s2), (col, full)): hung = hung * (1 - much) + (colour + rough * np.clip(np.asarray(colour) / 90, .25, 1)) * much
+    # the hook without the strap round it. Measured in a print twenty times as large, from 1465, 330: the iron of the plate from just above, and the plate's lower edge
+    plate = np.asarray(mask([[(222, 1215), (232, 1040), (330, 1010), (440, 1010), (490, 1075), (478, 1105), (380, 1205), (366, 1250), (300, 1240)]], 20, 1465, 330)) / 255.; up = np.roll(out, 9, 0); up[:, 1485 - x0:] = up[:, 1480 - x0:1481 - x0]
+    out = out * (1 - plate[..., None]) + up * plate[..., None]
+    m = Image.new('L', (w * 8, h * 8), 0); d = ImageDraw.Draw(m); P = lambda q: [((x / 20 + 1465 - x0) * 8, (y / 20 + 330 - y0) * 8) for x, y in q]
+    for q in ([(213, 1190), (222, 1222), (300, 1243), (362, 1246)], [(428, 990), (438, 1050), (482, 1098)], [(480, 1096), (430, 1160), (376, 1212), (366, 1240), (392, 1282)]): d.line(P(q), fill=235, width=13, joint='curve')
+    line = (np.asarray(m.resize((w, h), Image.LANCZOS)) / 255.)[..., None]; out = out * (1 - line) + np.array([28., 23, 16]) * line
+    all_ = hole | (plate > .02) | (line[..., 0] > .02); soft = Image.fromarray((all_ * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1))
+    res = Image.fromarray(np.clip(out + .5, 0, 255).astype('uint8')); res.putalpha(soft); b = (1420 - x0, 380 - y0, 1556 - x0, 645 - y0); res.crop(b).save(os.path.join(OUT, 'cab-binoculars-wall.webp'), lossless=True, exact=True)
+    res = Image.fromarray(np.clip(hung + .5, 0, 255).astype('uint8')); more = hole | ((np.maximum(np.maximum(full, s1), cast))[..., 0] > .02) | (few[..., 0] > .02); res.putalpha(Image.fromarray((more * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1))); res.crop(b).save(os.path.join(OUT, 'cab-binoculars-hung.webp'), lossless=True, exact=True)
+    c, k = pair(2); im = Image.fromarray(np.clip(c + .5, 0, 255).astype('uint8')); im.putalpha(Image.fromarray((k[..., 0] * 255).astype('uint8'))); im.save(os.path.join(OUT, 'cab-binoculars.webp'), quality=95, method=6, exact=True)
+wall()
 # nothing, so that the game takes each place for a finished picture and puts no paper grain of its own over it: on a night sky that is snow. Chapter one's places have the same
 for name in ('crane-quay-line', 'crane-cab-line'):
     Image.new('RGBA', (4, 4), (0, 0, 0, 0)).save(os.path.join(OUT, name + '.webp'), lossless=True, exact=True)

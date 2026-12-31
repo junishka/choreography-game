@@ -58,6 +58,8 @@ To use filmed movement instead, put the footage through `../motion` as usual and
 
 Seconds of `motion.json`. `grip` is when the hand closes or lets go, `turn` the degrees that make her face the thing. The hands are still led to the thing itself, so the take needn't match its height exactly. Take the line out and the coded action is back.
 
+In chapter three the binoculars in the crane cab are taken off their hook, raised, lowered and hung up again with the same `lift`, `drop` and `Body.do()` (`src/chapter3-binoculars.js`). They are `carry` while she has them. In the developer's picture they are twice too large, so that place is always covered, by the same pair at its true size or, while she has it, by the bare wall (`cab-binoculars-hung`, `cab-binoculars-wall`, made by `tools/pictures3.py`). The line with `# object: binoculars`, and its card, wait until they are at her eyes, whatever is pressed; what is said after it, she says with them lowered; then she hangs them up. An arrow held while she has them makes her hang them up first, and then she goes.
+
 | Name | Replaces |
 |---|---|
 | `berit-take-waist`, `berit-take-high`, `berit-take-floor` | `lift()`, by how high the thing is |
