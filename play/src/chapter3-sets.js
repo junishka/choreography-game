@@ -101,7 +101,7 @@ export const craneQuay = make('crane-quay', { k: 137, f: 712, horizon: 530, see:
 export const craneCab = make('crane-cab', { k: 283, f: 790, horizon: 442, see: [112, 1062], cols: [195, 1805], rows: [806, 818], ends: [958, 1545], ref: 812 }, ({ X, Y, Z, at, up, spot, over, walk }) => ({
   floorOf: 'boards',
   indoors: true,
-  start: { x: X(1500), z: walk, heading: Math.PI },
+  start: { x: X(1545), z: walk, heading: Math.PI }, /* a step nearer the hatch she has come up through: at 1500 the binoculars' strap and hook stood just behind her head */
   way: [X(1078), 1.2, walk],
   look: { ink: '#21262e', light: '#dfd5c0', much: .55 },
   shade: .34,

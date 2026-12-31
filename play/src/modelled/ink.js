@@ -9,6 +9,7 @@ import { G, SLIM } from './shape.js';
 import { NAMES } from './skeleton.js';
 import { WIDE as ROUND, LONG } from './cloth.js';
 import { OF, V_LOW, V_TOP, V_WIDE, HEM, SLEEVE } from './model.js';
+import { PIET_INK } from './piet-ink.js';
 import { HEAD, NOISE, TONE, PEN, RUN, DISCS, WASH, SWEEP, LAY, STUFFS } from './look.js';
 
 const NB = NAMES.length, glsl = String.raw, f = v => { const s = String(v); return v < 0 ? `(${/[.e]/.test(s) ? s : s + '.'})` : /[.e]/.test(s) ? s : s + '.'; };
@@ -67,8 +68,10 @@ float arc(vec2 p, vec2 a, vec2 c, vec2 b){ float m=1.; vec2 o=a; for(int i=1;i<=
 vec2 lids(float x){ float t=(x-.0176)/.0288, n=float(uWho), h=4.*t*(1.-t), l=mix(.0086-.0004*n,.0104-.0014*n,t); return vec2(l+(.0078-.0014*n)*h*(1.24-.48*t),l-.0034*h*(.80+.40*t)); } // how high the upper and the lower edge of her eye are, between its two corners. The upper one is highest a third of the way out and comes down slowly
 float open_(float y){ return mix(-.012,${f(V_WIDE)},(y-${f(V_LOW)})/(${f(V_TOP - V_LOW)})); }
 float open2(float y){ return mix(.020,.060,clamp((y-${f(HEM)})/(${f(V_TOP - HEM)}),0.,1.)); } // the jacket is not done up
+${PIET_INK}
 void main(){ DOT=clamp(.55*(length(dFdx(vP))+length(dFdy(vP))),1e-6,.006); bool front=gl_FrontFacing; float heavy=0., join=0.; vec2 flesh=vec2(0);
   if(uKind==2) front=vR.z<.995; int of=front?uOf:uBack; vec3 n=normalize(vN), v=normalize(vec3(uCam.xy,uCam.z)-vP); if(uKind!=2&&(uPart==2?dot(n,v)<0.:!front)) n=-n; float mark=0., tint=0.; vec2 b=vec2(vR.x+vR.z*.7,vR.y); vec3 r=vR; int part=uPart;
+  if(uWho==2&&piet(of,part,mark,tint,heavy,join,flesh,b,front)){} else
   if(uPart==1&&uKind==1){ // ---- what they have on above the waist
     float in_=uDress==1?${f(SLEEVE - .03)}:.09; if(!front&&vA.z>.02&&vA.x<in_) discard; // where a sleeve is folded into itself at the arm or the elbow, its inside is not to be seen: these were the black specks
     b.x=mod(atan(r.x,r.z)-.20,6.28319)*.1961; if(vA.z>.5) b=vec2(vA.y*.042,vA.x*.30); // round her, as it is below the waist, so that the brush does not start again there. On a sleeve it is dragged along: with strokes as short as on her back, the edge of the light went in and out down the arm, and the arm looked thick and thin

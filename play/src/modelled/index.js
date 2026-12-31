@@ -6,6 +6,7 @@ import { PLACES } from './light.js';
 import { Modelled } from './people.js';
 import { held as hatHeld, lying } from './hat.js';
 import { rope, turns } from './rope.js';
+import { joinFour } from './four.js';
 import file from 'bodies:'; // their bodies, made and packed when the game was built (make.mjs): a file beside this one
 
 // It is asked for at once, and only when the address says so: it is there before the world is
@@ -22,7 +23,7 @@ function hold(w, b, other, pose, fing) {
 // Hands that have hold of the rope close over it, and the rope is drawn after both of the women: so the two hands of whoever is near its end are kept, and laid over it again (rope.js)
 const roped = w => w.wound || w.watch3?.rope && !w.watch3.rope.gone || w.bout?.ropePoints, HANDS = new Map(), SPARE = [];
 function hands(w, put, b, pose) { if (!roped(w)) { HANDS.clear(); return; } const V = w.at(b.z); HANDS.set(b, ['lHand', 'rHand'].map((n, i) => { const k = w.m.i[n] * 3, q = w.seen_(V, b, [pose[k] / 1000, pose[k + 1] / 1000, pose[k + 2] / 1000]); return put.piece(q[0], q[1], .085 * V.S, SPARE[(b === w.b ? 0 : 2) + i] ||= document.createElement('canvas')); })); }
-const calm = b => b.clip || b.clip3 || b.kneel > .3 || b.lie > .3 ? 0 : 1; // standing and walking about, as against a dance: see move() in people.js
+const calm = b => b.clip || b.clip3 || b.clip4 || b.kneel > .3 || b.lie > .3 ? 0 : 1; // standing and walking about, as against a dance: see move() in people.js
 
 export function joinModelled(w) {
   let M, none = false; const no = e => { console.error('no modelled figure here:', e); none = true; }; try { M = new Modelled(w.m.names || window.MARKING_MOTION.joints); } catch (e) { no(e); return; } bodies.then(text => M.give(text)).catch(no); const over = (name, fn) => { w[name] = function (...a) { const was = (...b) => Object.getPrototypeOf(w)[name].apply(w, b); return fn(was, ...a); }; }, here = () => !!PLACES[w.set?.id] && !w.plainFigure && !none, noor = () => w.people?.Noor;
@@ -38,5 +39,6 @@ export function joinModelled(w) {
   over('peopleAt', (was, front, g, V, B) => { const A = here() && w.set.at, hat = A?.hat; if (!hat) return was(front, g, V, B); A.hat = null; try { was(front, g, V, B); } finally { A.hat = hat; } lying(M, w, front, g); }); // chapter3-hat.js draws none where a place has nowhere to put one
   over('stand', (was, g, V, b, at) => { if (!here() || b !== w.b && b !== noor()?.b) was(g, V, b, at); });
   Object.defineProperty(w, 'laid', { configurable: true, get: () => here() ? { rope: (w, g, A, B, len) => rope(w, g, A, B, len, [...HANDS.values()].flat()), turns } : null }); // asked for in chapter3.js, where the rope is drawn
+  joinFour(w, M, here, calm); // Piet, and chapter four's two places
   w.modelled = M; return M;
 }

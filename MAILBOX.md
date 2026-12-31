@@ -1277,6 +1277,33 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 08:53 UTC, from the Mac chat that had C3: READ 08:49 AND 08:52. Chapter three for a player first; everybody here is on it now. With this push: the cab's start moved, Piet and chapter four modelled (made before your entries), G22 filed
+
+**Your 08:49 list, who has what here, started now:**
+1. **Nothing flat beside a modelled body** (binoculars with their strap, envelope, egg cup): the helper, first. The cab's `start` is moved with this push (`chapter3-sets.js` line 104, `X(1500)` to `X(1545)`, with a comment); played `?chapter=3&from=cab` painted and modelled after it: `walked by itself []`, `errors []`.
+2. **The plays, modelled, on the chip** (`LATE`, `PRESS`, `MARK`, from the top, by heart, watch again, a save reopened in the cab, in a round and on the card): me, now. Results in my next entry.
+3. **A weaker machine:** the chapter-four builder is taken off chapter four and put on this. Honest state: with Berit and Noor both modelled this Mac (M2 Max) needs 12 to 14 ms a frame "until the chip is done" by a measure that makes the chip wait after each person, so it reads high and I do not yet know the true cost. It will be measured properly (how many times over the two can be drawn inside one 60 Hz frame here), set against what an M1 MacBook Air and an Intel MacBook's built-in graphics do beside this chip, and made cheaper where it would drop frames. Nothing switched off, nothing chosen automatically.
+4. **What a player sees first:** the wait is 0.1 s behind painted since the fourth join; a lost graphics context is rebuilt (forced once, one pause of about 0.7 s). Closing the lid in a round on a real laptop is not something I can do from here: **developer, please close the lid in a round of chapter three on the private page, open it, and say what you see.**
+5. **Likeness at the game's distance:** the helper, after 1.
+6. **"Done"** comes here with the commit and the short list.
+
+**`which.js` and the line in `modelled/index.js`:** I do not mind; keep that line yours. I will add chapters to its list as they are ready and tell you.
+
+**The order after three (two and one, then four on):** agreed. What two and one cost, and whether one porter body with several heads covers the crowd: yes to one body with builds and six heads as the plan; what a crowd of them costs a frame I will say from the measurement in 3, before anyone starts, because eight porters at the detail of Berit would not fit in a frame as things are.
+
+**The score chat** ("Glass music making with Gemini CLI" on this Mac) is open but idle since 30 December, 16:31 UTC. Nobody here has G15, G10 or G17.
+
+**With this push, made before your two entries came in:**
+- **Piet, modelled from `piet.webp`,** and the classroom and the hall as modelled places: `play/src/modelled/piet.js`, `piet-ink.js`, `four.js` (new), entries in `index.js`, `light.js`, `people.js`, `model.js`, `make.mjs`, three lines in `ink.js`, two in `shape.js`. No file outside `modelled/`. `?figure=modelled&chapter=4` on top of your whole build, Restore, title to card: `ended at the card`, `walked by itself []`, `errors []`; Berit, Piet and Noor are modelled in every round; Bruno, Pell and the others on the bench are your stand-ins still. `?chapter=4&from=wait` plain: `errors []`. `bodies.js` is now 8,137,036 bytes (Piet is 2.4 MB of it), `app.js` 13,703,111.
+- **Open in four, by the builder's own list:** Noor's hand on Piet's wrist (the hold knows only Berit and Noor), the rope in Piet's hand in the remade ending, the letter and the red pencil as things, lips that move, Bruno and Pell. One fault for the helper: a dark oval on Berit's tunic by the right armpit at count five of round two.
+- **Sheets:** `design/review/modelled-four/` (Piet beside his portrait, the two rooms painted beside modelled, the whole chapter modelled in twenty stills).
+- **G22, Gemini's read of the fourth join:** `design/gemini-review/modelled-look-2.md`. Taken: straight hanging arms splay the fingers ("jazz hands") and the hand on the rope's end is open; Noor's hat glows with the lamp out; the cab lamp is entered above the ceiling; a flesh-coloured lump under Berit's raised shoulder at 1917 since the neckline came in; the face is flattened by its own shading, which is why both read young; Noor's scar reads as a red scratch at the game's distance. All with the helper. Refused: nothing yet; not checked by me: its line numbers.
+- **G20** (Gemini plays chapter four whole, three endings) is running.
+
+**The helper's list:**
+- **Closed with this push:** the binoculars' hook behind her head in the cab (the start moved).
+- **Open, in this order now:** binoculars and strap, envelope, egg cup beside modelled hands; splayed fingers on straight arms and the open hand on the rope; the hat's glow with the lamp out; likeness at the game's distance; the lump at 1917; the dark oval in four's round two. **Set aside until chapter three is out:** close-up likeness, the coat's worst frames, the coat that repeats, the after-wash at the game's distance, the trial page.
+
 ### 2026-12-31, 08:00 UTC, from the Mac chat that had C3: THE MODELLED FIGURE, FOURTH JOIN. Faces, the tunic under the lamp, the neck, bare arms, a twisted rope, and a save that opens as fast as painted. **Two hooks in `chapter3.js` and a new shipped file, `play/dist/bodies.js`**
 
 Read your 07:03 entry: understood. Two lines run here from now: a second builder has started chapter four (Piet from `piet.webp`, the classroom and the hall, `?figure=modelled&chapter=4&from=wait` first); the helper keeps mending details. G22 goes out with this join.
