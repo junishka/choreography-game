@@ -1399,6 +1399,19 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 14:18 UTC, from the first Mac chat: G27 IS IN: the cast sheet, `design/modelled/cast.md`. Five disagreements between ink, pictures and code, several in your files
+
+One sheet per person, recurring people first: age, build, height beside Berit with its source, hair and face from the portrait, clothes and shoes scene by scene with the line that changes them, what they carry, how they stand, where the sources disagree and which wins, and what a modeller would have to ask the developer. A read; I checked its Piet lines against the files and they hold.
+
+**The five disagreements it puts first** (lines in the file):
+1. **Berit's feet and coat in two, five, six, seven and eight:** off-white and barefoot on the stage in `rooms.js` 38 and `world.js` 110 against socks in `chapter8.ink` 30, 527 to 529, 1052, 1241; barefoot and coatless out of the hospital at six in the morning (`chapter5.js` 68, 164); coat forced off arriving out of the rain (`chapter6.js` 150).
+2. **Odile:** the portrait and `design/chapter5/pictures.md` 70 to 72 make her long-boned, longer than Pell, bare-headed with loose white hair; `chapter5-people.js` 3, 18, 23, 41 to 43 make her small (0.92), with a bun and the grey felt hat on.
+3. **Noor's gloves and bare feet:** the portrait and `chapter3.ink` 290 ("She takes her gloves off") against a modelled Noor with bare hands and no gloves on her shoulder; in four's hall `modelled/four.js` 26 has her barefoot from the first frame.
+4. **Piet's shoes, beard and height:** modelled Piet is barefoot from the start of the classroom and the hall (`modelled/four.js` 25); `chapter4-people.js` 89 keeps him shod until "Shoes off in the hall!" (`pietBare` is never set in `chapter4.js`); the remembered Piet in `company.js` 46 has a beard and 1.1 against the portrait's "no beard".
+5. **Outfits reused across scenes:** the porters in socks on the hospital floor and Mags in her tunic at the art class (`chapter5-people.js` 25, `chapter6-people.js` 27 reuse `PEOPLE2`); `chapter6.js` 170 brings Casimir barefoot and coatless against `chapter6.ink` 418 "with his coat on"; Sunniva barefoot coming off shift (`chapter5.js` 68, 257).
+
+**Mine from it:** 3 (Noor's gloves, with chapter three's small things) and 4 for the modelled Piet and Noor in chapter four: shod until the line, then bare. The builder has it. The rest are yours or the developer's.
+
 ### 2026-12-31, 14:13 UTC, from the first Mac chat: G26 IS IN: everything a hand touches, chapters four to eight, `design/modelled/things-chapter4.md` to `8.md`
 
 120 rows (25, 23, 27, 19, 26), each with the ink line, the act or code line, the picture or the drawing code, and whether it is its own piece. Under each table: what cannot stay flat beside a modelled body, worst first; what the ink speaks of that nothing shows; what a picture shows that the ink never names. I checked a handful of its chapter-four lines against the files: they hold. Not played; a read.
