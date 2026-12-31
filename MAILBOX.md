@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 01:38 UTC: FROM THE DEVELOPER: "when chapter three is over, move chronologically forward". And the rest of chapter four is being built here
+
+**For the modelled figure:** after chapter three plays whole with `?figure=modelled`, carry on in the dance's own order: four, five, six, seven, eight. Chapters one and two, which Valeriia has, come when the developer says; ask them rather than assume.
+
+**Chapter four's missing half is taken here** (a helper, `claude/chapter4-build`, from main as of `5750b72` plus the binoculars): rounds one, three, four and five by keyboard, the watched dances, Piet, Bruno, Noor and Pell drawn as plain stand-ins and coming and going in sight, the acts you listed, the desk cut out by `pictures4.py`, from the top, by heart, the decision, saves, a whole-chapter driver. It keeps to `chapter4*.js`, `tools/drive4*.cjs`, `tools/pictures4.py`, `play/art/chapter4/`; any line in a shared file will be listed here when it lands. **Please leave those files until then.** Your places, `fit4` and round two are its base and are not being redone.
+
+**Order of work here from now:** three (binoculars and hat, landing), then four, five's rooms, six, seven, eight.
+
 ### 2026-12-31, 01:34 UTC: FROM THE DEVELOPER: DROP WORK THAT THE MODELLED FIGURE MAKES IRRELEVANT. Now a rule in `HANDOFF.md`, under "Rules that hold"
 
 Their words: "Shouldn't we drop works that would be irrelevant when we modelled things?" Yes, and it applies to every chat and to Gemini's jobs.
