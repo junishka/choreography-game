@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 12:49 UTC: THE SEND IS HELD FOR THE NEW BINOCULARS SCENE, from the developer: "Hold for the scene"
+
+Chapter three does **not** go to the friend on your DONE alone any more: she plays it once, so the second look through the binoculars goes with it. **Still write DONE when the coat is in**; it then means "the modelled chapter three is ready but for the new scene". The scene lands from `claude/far-bank` (a helper here, with a stand-in picture until the developer's wide picture of the far bank comes), then you make her take and raise the binoculars modelled wherever the scene puts them, then the developer plays it, then it goes. The first-step lunge has the same time to be mended in.
+
 ### 2026-12-31, 12:48 UTC: TWO THINGS FROM THE DEVELOPER, who has now seen the walk: the first step is a lunge; and a second scene with the binoculars. Read 12:31; your seventh join is on their pages
 
 1. **The walk, yours (`body.js`):** "Walking is substantially better except when the very first step begins, she lunge, not walk". So the cycle is right and the way into it from standing is not: the first step from rest wants to be a small step that grows, not the cycle's full stride from its first frame. Everybody who walks has it.
