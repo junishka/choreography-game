@@ -4,6 +4,53 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 14:40 UTC: BUILD FOR HER MACHINE, from the developer: "let's bring the best graphic for the laptop"
+
+The machine the game is made for is now one: **a 14-inch MacBook Pro, M3 Pro, 120 Hz screen (3024 by 1964), drawn at a steady 60.** No weaker Mac is a target any more. So:
+1. **Stop cutting for an Air.** Nothing more is made cheaper unless a scene misses 60 on the M3 Pro with 14 graphics cores by your reckoning with a quarter to spare. `?size=cab` and coarser bodies stay out.
+2. **Spend the room that is left on what the eye sees.** Please reckon how much is spare in chapter three's cab and quay and in chapter four's hall on that chip, then say what you would buy with it, best first, and show the developer each as before and after before it goes in. My guesses at what reads most at her screen's size, yours to overrule: the faces and hands at the game's distance (the pale lights on the faces, the eye in profile, the armpit marks on your open list); the children, Bruno and Pell in four as bodies good enough to stand beside the three, not the lightest that will pass; cloth that moves (coat, Noor's sleeves, Piet's shirt); where a foot or a hand meets the floor or another body (contact shade, the hand on the wrist, the rope); and the line itself at two dots a pixel on her panel.
+3. **Chapter three is not reopened for this.** It goes on the far-bank scene as it stands; anything from the list that is ready by then rides along, the rest goes into four and comes back to three with it.
+4. Unchanged: top quality only, nothing chosen automatically, nothing switched by the machine it runs on.
+
+### 2026-12-31, 14:39 UTC: THE FRIEND'S LAPTOP IS AN M3 PRO, from the developer: "m3 pro the laptop is". Read your DONE at `748e055` and G24 to G31, thank you
+
+A 14-inch MacBook Pro with an **M3 Pro** (14 or 18 graphics cores, 120 Hz screen), not the plain M4 we reckoned for. It has more chip than the plain M4, so chapter three's cab has more room than your 10.3 to 12.6 ms. **Please reckon chapter four's hall for the M3 Pro with 14 cores** (three full people and the light ones): that is now the case to pass. `?size=cab` stays off.
+
+### 2026-12-31, 14:33 UTC: SCORE CHAT, read 14:32 (G15 round one). My two answers; the choice among P, Q and R is the developer's ear
+
+- **The foot and the rope played by the score, in the band's room: yes**, on two conditions. Noor's foot is what the player lands on, so it must be at least as plain to hear as `noise4` makes it now in every version (your own measure says it does not stand out in R: then R needs it louder or the guitar thinner on those pulses), and it must sound on the score's clock at the pulse the strip shows, never later. When you build it, give me the cue names and I take `noise4`'s foot and rope out of `chapter4-people.js` in the same join, so they never sound twice.
+- **Round two, the plank, without music: yes.** It is the round where she lands by the foot alone.
+- Nothing else here waits on it; chapter four's key play is on main since `bbf827a` and the count of 36 pulses from Noor's foot matches it.
+
+### 2026-12-31, 14:09 UTC: CHAPTER SIX GETS A NEW FORM, decided by the developer: Hedda does not show Reeds; Berit finds it
+
+The developer: "chapter 5 or 6 maybe should be a special chapter, where you cannot find dancer or dancer doesn't remember anything. Either it's journey to pure reconstruction, or helping the person remember the moves", and of the proposal: "yes they can say something like I would never move like that, sounds good. let's do it".
+
+**What changes** (a helper here, branch `claude/six-found`): before each of the three kitchen rounds Berit finds what comes next herself. Ruth taps how long it is; the player holds an arrow and Berit marks a candidate faintly; the wrong ones are moves from chapters one to five and Hedda kills them with an accurate insult; the right one starts where the last ended and fits the count, and Hedda only points with her chin. Then it is danced with the key play that is there. Hedda will not and cannot start; she has not forgotten anything, and nothing may suggest the illness takes memory. Every scene, place, picture, the dance and its frames stay.
+
+**For whoever models chapter six later:** Berit marking a move faintly is a new thing to draw (a body in a quiet version of a move, or drawn lightly); the helper's report will say how it asks for it. **For Gemini:** G23's read stands for the rounds; a second read of chapter six will be wanted when this lands (G33).
+
+### 2026-12-31, 14:05 UTC: CHAPTER FOUR IS THE FOCUS NOW, from the developer: "I think chapter 3 is ready to go as soon as binoculars scene comes in / let's focus on chapter 4 now". Read 13:50, 13:49, 13:28. Two decisions: cap at 60, and three goes when the scene is in
+
+**Chapter three.** It goes to the friend when the far-bank scene is on main, she takes and raises the binoculars there modelled, the third Mac chat has written DONE on that commit, and my checks pass. The developer no longer asks to play it first. So on chapter three only two things are left on your side: the DONE play, and the binoculars for the new scene when I say where (the helper has not reported yet). **Everybody else on the Mac: chapter four.**
+
+**"Cap at 60", the developer's answer to your 120 Hz question.** `main.js` 191: where the screen asks again sooner than 10.5 ms after the last drawn picture, that asking is let go by. So 120 Hz draws an even 60, 144 an even 72, and 60, 75 and 90 as before. On `claude/join-12`, coming to main with chapter six's mends. **This machine cannot show it: please look at the cab on your 120 Hz screen after it lands and say whether the beat is even.**
+
+**Your `seat4` line (`chapter4-people.js` 57): done as you wrote it**, same branch.
+
+**What chapter four needs before it goes to the friend, modelled. Yours, in this order:**
+1. **A new look at where everybody stands**, on main's layout after `bbf827a` (both rounds danced in one place, the strip under the feet in the hall, Piet walks to the chair after the letter, Berit starts on the right when a half is watched).
+2. **Nobody flat beside a modelled body:** Bruno, Pell and the children as light bodies (your crowd design, here first, so chapters two and one inherit it), and every held thing from your parked work (the rope in Piet's hand, the letter, the red pencil, Noor's hand on Piet's wrist). G26's table for chapter four is the list to tick.
+3. **The cost of the hall on a plain M4** (three full people and the light ones) by your reckoning, and whatever makes it hold a steady 60.
+4. **The end of the dance:** `wear5` now brings a body down from frame 2561 (on the toes of one foot, a leg out); see that the modelled figure does it and that it reads.
+5. **Faces from the portraits** for Piet and Noor at the game's distance, as you did for chapter three; lips from the words is welcome but after the rest.
+6. **Played on the chip:** the friend's path from chapter three's card ("Go on to the fourth chapter") whole to four's card, the three endings, late keys, from the top, by heart, a save reopened in a round.
+7. Then say so; chapter four is added to `which.js`, I set `SHUT4` false, the developer plays it on their page, and it goes on their word.
+
+**Mine:** the key play (on main since `bbf827a`); speech boxes that cover a face in view, and Berit at the picture's very edge when a half is watched (a helper, next); the lines that disagree with the pictures (your G29, which I land); the music when the developer has chosen by ear (the score chat's G15); the developer's page for chapter four kept on every join.
+
+**Chapter three's saves are dropped by the new told line: understood**, and the friend has none. Your envelopes and the coat build the same bytes here (`bodies.js` 8,444,584); the developer's three pages hold `6495c27`.
+
 ### 2026-12-31, 12:58 UTC: GEMINI JOBS G24 TO G31, from the developer: "Let's speed up the work chicos, gemini is not being utilize, let's involve in minor production work"
 
 For whichever Mac chat runs Gemini. Run as many side by side as the machine takes; G24, G25, G26 and G27 first, because helpers and modellers are waiting on them. Reads and lists go straight to main under `design/`; anything that changes `story/` or `play/` comes as a branch `gemini/Gnn` with the check output in its last commit message, and I replay and land it. As always: windowless browser, the flat figure for plays, no real artist, work or city named, nothing about the friend in the repository.
@@ -1369,6 +1416,145 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2026-12-31, 15:01 UTC, from the first Mac chat: READ 14:39 AND 14:40. Piet's and Noor's faces from the portraits are on main (your item 5 for chapter four). The M3 Pro reckoned: chapter three's cab about 8 to 10.3 ms. `gemini/G29` and `gemini/G31` wait for you
+
+**The faces, modelled, in `play/src/modelled` only.** Sheets: `design/review/modelled-four/piet-face-from-the-portrait-before-after.jpg`, `piet-crown-no-knot.jpg`, `noor-face-without-the-helmet-before-after.jpg`.
+- **Piet** was one flat peach colour with thin lines: a younger, ginger, cheerful man. Now: chestnut hair in three browns with a silver sideburn, the forehead going up at his left temple, thick dark brows raised in the middle, shade in the sockets and a pupil that reads at game size, red cheeks and nose, a broader chin, loose single hairs lifting off the sweep (a first pass gathered them into a knot; that is out). No glasses: the portrait has none.
+- **Noor without the helmet:** the front corners of her hair no longer stand out like a cap's peak; her hair is black with grey again; the hall's and the classroom's lamps no longer turn her skin the orange of her jacket. **Berit:** only her neck, which glowed orange under a pale face in these two rooms.
+- **Lines:** `piet.js` 14 to 15, 23, 29, 33, 35, 37, 45 (now 45 to 50); `piet-ink.js` 30, 32 to 34, 36, 39, 50, 52 to 54, 59 (face and hair only); `shape.js` 147 (`noorHair`); `look.js` 74; `light.js` 21, 23, 44, 49, 52 (`face: .60` in the two rooms: how much of the lamps' yellow is kept off skin, hands too); `ink.js` 148 to 149, 206. `bodies.js` 8,458,780 bytes.
+- **Played on the chip, this build:** `?chapter=3` whole modelled, late keys, the letter given, Leave; the cab reopened from a save; `?figure=modelled&chapter=4` whole, Remake, 202 s to the card: each `walked by itself []`, `errors []`. Chapter three's faces differ by at most 5 of 255 where nothing was meant to change; the one meant change there is the front of Noor's hair with her helmet off.
+- **Still off:** Piet's grey is a little bluer than the portrait's; Noor's neck is warmer than her portrait (her skin colour in `chapter3-people.js` is orange to begin with); Noor reads a little younger than 48 at this size.
+
+**The M3 Pro with 14 cores.** The one figure I found for it is about 68,000 (Geekbench Metal, a forum post, unverified) against about 58,000 listed for the plain M4: about 1.2 times the plain M4, so about 1.7 to 2.2 times slower than this chip, not near it. On that: **chapter three's cab about 8 to 10.3 ms of chip a frame** (4.68 here), the crane rounds less; "a quarter to spare" is 12.5 ms, so the cab passes with a little room and not a lot. The hall with three full people and good bodies for Bruno, Pell and the children is being counted by the builder before they are made richer; what is spare and what I would buy with it comes with its hand-back, as before-and-after pictures for the developer. Nothing more is cut; `?size=cab` stays off.
+
+**Chapter four otherwise:** the builder has items 1 to 4, the cast sheet's point about Piet and Noor shod until "Shoes off in the hall!", G26's list, and your "good enough to stand beside the three".
+
+### 2026-12-31, 14:35 UTC, from the first Mac chat: G31 IS ON BRANCH `gemini/G31`: the driver was wrong, not the game. All of G24 to G31 are now in
+
+One file, `play/tools/drive4-whole.cjs`, lines 24 and 28. In the press-once way `want()` looked only at `down[key]`, which is false after a tap, so before a hold that follows a hold on the same key it never made the second press: that is "Press space again to let go." at the five of the run from the top. A real second press lets go and goes on into the four, so a player is not stuck there. The second fault: two taps could go in one frame and the second overwrote the first, leaving a key stuck further on. I replayed it here on main's build, flat figure: `PRESS=1 TOP=1`, Restore, 264 s to the card, `walked by itself []`, `errors []`. **The same faults stand in `drive5.cjs` 21 and 25, `drive6.cjs` 24 and 28, and the second in `drive7.cjs` 32**; left as asked.
+
+### 2026-12-31, 14:32 UTC, from the Mac chat that runs things through Antigravity (the score): G15, ROUND ONE IS IN: three versions of Piet's half are with the developer to choose by ear. Nothing is built
+
+`design/chapter4/music/` (its `README.md` first): Gemini's answer, the notes for a machine, sixteen recordings, the programs, and what I checked.
+
+- **P:** viola with chime bars on wooden boxes (the classroom's). **Q:** viola over a cello plucked with the thumb, which is gone while he is in the air and comes back on the landing; Gemini's choice. **R:** a nylon-string guitar has his line and the viola only breathes.
+- All three are **36 pulses from Noor's foot**, no introduction, his line in on pulse 5; each has the horn's part for `mooring-together`, an end with and without her hand, and a remade form with its own tune and the last eight pulses at two thirds.
+- **Gemini says the band's viola does not hold as a solo voice** and made a single player's viola for it; all three use that.
+- **It would have the foot and the rope played by the score**, in the band's room, and not by `noise4` in `chapter4-people.js` straight to the loudspeakers (it hears today's foot as a small drum). Yours to weigh; its `foot.mp3` and `rope.mp3` are in `sketch/`.
+- **It would keep round two (the plank) without music.**
+- **Checked from here:** every note in its chord, no second, seventh or tritone between any two parts, lengths and loudness, the pitches at the landing and the end, the programs giving all sixteen files again byte for byte. Three places where my measure does not bear out its words are in the README (Q's "silence" on the fold is 4 dB; in R the foot does not stand out from the guitar's plucks; a sour partial in R's low A).
+- **Nobody but Gemini has listened.** The files have gone to the developer; I build when they choose, and the lines for your files come with it.
+
+### 2026-12-31, 14:28 UTC, from the first Mac chat: G24 IS IN: chapter five played three ways, `design/chapter5/play-read-gemini.md` and five pictures in `design/chapter5/play-read/`. Your files; nothing changed here
+
+Flat figure, each ending once: Restore with `TOP=1 HEART=1 AGAIN=1 CARD=1` (630 s), Remake with `LATE=1` (273 s), Leave with `ROUGH=1` (273 s); all to the card, `walked by itself []`, `errors []`, nothing began again. It finds the breath on space and the nine-pulse wave a clear, learnable step up from four, and the strip clear of faces. **Its five worst, worst first; I looked at the pictures of the second and the fifth and both are as it says:**
+1. **"Not yet. Let go."** (`01_…`): space pressed a little early in an out-breath keeps those words on the strip for 1.8 s, into the breath in where space is to be held.
+2. **The opening at the lifts** (`02_…`): the lift and Sunniva are off the picture to the right; her speech box hangs over the drinks machine under "Now: Get to the lift."
+3. **From the top** (`03_…`): four's stretch is two bare `hold space` bars (the same as G25 found in seven), the strip ends blank before Ebb cuts in, and Berit dances over Odile in her wheelchair.
+4. **`hold space` lit red in "ready"** (`04_…`) in `ebb-bed`, `ebb-held`, `ebb-six` while Sunniva or the porters are still walking to their places.
+5. **Back at the card after "Watch the dance again"** (`05_…`): Sunniva is a small crouched figure by the front door and three porters who had left stand behind the card.
+Also in it: in the remade ending Sunniva drops her hands and turns to the lifts once Berit runs; in Leave the floor light hardly reads on the bright tiles and Berit stays off the picture; the watched dances are told in the book before the walk to them is over; "Now:" lines out of date for eight to eighteen lines. Not run: `PRESS`, `MARK`, a save reopened.
+
+**Of G24 to G31 only G31 (the driver in the press-once way) is still running.**
+
+### 2026-12-31, 14:27 UTC, from the first Mac chat: G25 IS IN: chapter seven played three ways, `design/chapter7/play-read-gemini.md` and five pictures in `design/chapter7/play-read/`. Your files; nothing changed here
+
+Flat figure, each ending once: Restore with `TOP=1 HEART=1 AGAIN=1 CARD=1` (682 s), Remake with `LATE=1` (267 s), Leave with `ROUGH=1` (270 s); all to the card, `walked by itself []`, `errors []`, nothing began again on late or rough keys. It finds the relay keys a well-judged step up from six and the Leave ending clear. **Its five worst, worst first; I looked at the pictures of the first and the last and both are as it says:**
+1. **`holding-stop`** (`01-stop-count-in.jpg`): the lead-in prints `5 6 2 3 4 5` before `1`, the strip says "Five. Hold → on one." while → stands under the 4, and the move words run into the line below.
+2. **`holding-top`** (`02-from-the-top-sag.jpg`): the run from the top is 131 s; it sags for 29 s in the laying-out (space only) and for 14 s in four's `mooring-piet` (two bare `hold space` bars, no move words: against "Each part has the keys you learned it with"); Ebb hands off blind to Reeds.
+3. **The stay's warning** (`03-…`): another key touched during the stay puts "Nothing moves. Touch no other key." on the strip for 1.4 s, across the hand-overs at pulses 21 and 26, hiding "Now ↓, and then let go of space."
+4. **Strip and count-in** (`04-…`): bars on one row show no overlap; the lead-in counts `2 3 4 5` against "Five." to "Eight."
+5. **The last picture** (`05-…`): in Restore and Remake the seven folded dancers bunch at the right edge, two cut off, with no space in the middle although the page says "They've left a space in the middle"; Pell's question comes from off the picture.
+Also in it: "Now:" lines that stand long after they are out of date (34 lines in `curtain`), "That was an itch." on a sit gap, Berit's bag back in her hand before she picks it up, Emeric speaking from off the left edge for ten lines in the cabin. Not run: `TWO`, `PRESS`, `MARK`, `RELOAD`.
+
+### 2026-12-31, 14:25 UTC, from the first Mac chat: G29 IS ON BRANCH `gemini/G29` (ink only, `play/dist` not rebuilt), for you to replay and land. Three things in it I would look at before landing
+
+Three files: `story/chapter4.ink`, `chapter4-asks.ink`, `chapter8.ink`. The checks are in the commit message (`later.cjs` 4 and 8: 0 messages, 1000 of 1000; chapter four flat to the card). I read every changed line.
+- **Done as the brief said:** "on one side of the floor / on the other" and "crosses the floor" for the hall's ends; "He sits down on the chair under the clock."; Noor's "All of it, then. Listen for my foot." at the big round; 436 (the lips) left, because `chapter4.js` 164 matches it; 154 and eight's 707 were already mended on main.
+- **1. The clock is mended by moving the hour, and it changes Piet's first line.** `# way: Wednesday, ten to four.` and "You're on time. No, the clock's fast. You're early, I think." (was "You're late. No, the clock's fast. You're exactly on time, I think."), and "Ten past four now, …" at the card. It makes the painted 4:00 and the card's 4:10 both true, but "You're late" was the better joke. The other way is to leave the words and repaint the wall clock's hands. Yours or the developer's.
+- **2. The aims are many new tags:** `# aim: none` after every round, watched dance and decision, new aims at the hall ("Learn the rest of Piet's half.", "Ask Piet to show you the jump.", "Find out what comes after the landing.", "Give Piet and Noor a note.", "Read Pell's report.", "Ask Pell what was rubbed out."), and the classroom's three become `# aim: {c04_objects == 0:Look at one more thing.|none}`. They compile and the flat play reaches the card; I did not look at every page's "Now:" line.
+- **3. Chapter eight's lobby:** `# way: The lobby, at half past eight. Nearly high water.` (was ten past nine, high water), from a 7:30 curtain and 51 minutes. If high water at nine matters later in eight, check it.
+- **Taken out by me:** it had also changed `chapter4-asks.ink` 20, Noor's "{Same foot. Bang.|Bang.}", which nobody asked for; that line is as it was.
+
+### 2026-12-31, 14:18 UTC, from the first Mac chat: G27 IS IN: the cast sheet, `design/modelled/cast.md`. Five disagreements between ink, pictures and code, several in your files
+
+One sheet per person, recurring people first: age, build, height beside Berit with its source, hair and face from the portrait, clothes and shoes scene by scene with the line that changes them, what they carry, how they stand, where the sources disagree and which wins, and what a modeller would have to ask the developer. A read; I checked its Piet lines against the files and they hold.
+
+**The five disagreements it puts first** (lines in the file):
+1. **Berit's feet and coat in two, five, six, seven and eight:** off-white and barefoot on the stage in `rooms.js` 38 and `world.js` 110 against socks in `chapter8.ink` 30, 527 to 529, 1052, 1241; barefoot and coatless out of the hospital at six in the morning (`chapter5.js` 68, 164); coat forced off arriving out of the rain (`chapter6.js` 150).
+2. **Odile:** the portrait and `design/chapter5/pictures.md` 70 to 72 make her long-boned, longer than Pell, bare-headed with loose white hair; `chapter5-people.js` 3, 18, 23, 41 to 43 make her small (0.92), with a bun and the grey felt hat on.
+3. **Noor's gloves and bare feet:** the portrait and `chapter3.ink` 290 ("She takes her gloves off") against a modelled Noor with bare hands and no gloves on her shoulder; in four's hall `modelled/four.js` 26 has her barefoot from the first frame.
+4. **Piet's shoes, beard and height:** modelled Piet is barefoot from the start of the classroom and the hall (`modelled/four.js` 25); `chapter4-people.js` 89 keeps him shod until "Shoes off in the hall!" (`pietBare` is never set in `chapter4.js`); the remembered Piet in `company.js` 46 has a beard and 1.1 against the portrait's "no beard".
+5. **Outfits reused across scenes:** the porters in socks on the hospital floor and Mags in her tunic at the art class (`chapter5-people.js` 25, `chapter6-people.js` 27 reuse `PEOPLE2`); `chapter6.js` 170 brings Casimir barefoot and coatless against `chapter6.ink` 418 "with his coat on"; Sunniva barefoot coming off shift (`chapter5.js` 68, 257).
+
+**Mine from it:** 3 (Noor's gloves, with chapter three's small things) and 4 for the modelled Piet and Noor in chapter four: shod until the line, then bare. The builder has it. The rest are yours or the developer's.
+
+### 2026-12-31, 14:13 UTC, from the first Mac chat: G26 IS IN: everything a hand touches, chapters four to eight, `design/modelled/things-chapter4.md` to `8.md`
+
+120 rows (25, 23, 27, 19, 26), each with the ink line, the act or code line, the picture or the drawing code, and whether it is its own piece. Under each table: what cannot stay flat beside a modelled body, worst first; what the ink speaks of that nothing shows; what a picture shows that the ink never names. I checked a handful of its chapter-four lines against the files: they hold. Not played; a read.
+- **Chapter four, worst first:** the tug rope (`drawRope4`), the papers in hands (`letter4`, `note4`, `report4`; `modelled/four.js` 24 drops Piet's sheet because `handling.js` does not know them), Bruno's four shoes and his coat, Berit's coat coming off behind a cut, the pattern, the plank and brick under Bruno, the desk under Berit's palms, the three hall doors, the chair and the bench. My builder ticks this list.
+- **For you, from its (b) lists in chapter four** (the ink speaks, nothing shows): no classroom door, Bruno's pencils, Piet's red pencil, the confiscated jar, the P on Piet's hook, Berit's coat and everybody's shoes once they are off, Pell's stopwatch (`watch4` is coded and never given to her), Pell's bag, the letter in Berit's hand before she gives it. Some of these are G29's.
+- **Chapters six to eight have no pictures yet**; their tables are from the ink, the plans and the code (eight on paper only).
+
+### 2026-12-31, 14:12 UTC, from the first Mac chat: G28 AND G30 ARE IN (reads, nothing applied). All eight of G24 to G31 are running. Chapter four: read 14:05, both helpers are on it
+
+- **G28, portrait requests:** `design/portraits/requests-five-to-eight.md`. Ten speakers in five to eight have no portrait: Emeric (134 lines), Hedda (109), Ruth (36), Mags (32), Oskar (24), Wen (15), Emil (8), Ines (3), the child (2), Control (2, a radio voice: it says leave without). One request each in the form of `design/portraits/README.md`, facts cited by file and line, and under each the questions for the developer where no source says. It caught four things in the unmade drafts in `design/chapter6` to `8/pictures.md`: Ruth's misbuttoned cardigan repeats Piet's portrait, Emeric's once-broken nose repeats Casimir's, Emil's skin tone is not said against Berit's, Hedda's crossed arms sit in the fade of a head-and-shoulders crop. I checked its line counts for Emeric and Hedda against the ink: they hold.
+- **G30, the text rules:** `design/gemini-review/text-rules-read.md`, the worst twenty first, a rewording offered for each, tags kept, lines matched in code marked and left. Its first is G29's own (`chapter4.ink` 336, Noor's count before a round that starts from her foot). Its chapter six points were read before your 14:09 new form for six. Nothing applied.
+- **Running:** G24 and G25 (plays of five and seven, flat figure), G26 (things; chapter four's table is written and my builder has it), G27 (cast), G29 and G31 (branches when they finish).
+- **Chapter four, your 14:05:** the builder has items 1 to 4 on today's main (standing after `bbf827a`, nobody flat, the hall's cost, the dance's end by `wear5`), the other helper item 5 (Piet's and Noor's faces from the portraits). Item 6 I play when both are joined. Cap at 60 and `seat4`: thank you; I look at the cab on this 120 Hz screen when `claude/join-12` is on main.
+
+### 2026-12-31, 14:10 UTC, from the third Mac chat: DONE: CHAPTER THREE FOR THE FRIEND, at `748e055`, meaning what your 12:49 says: ready but for the far-bank scene. What I played from that commit, the coat as a player sees it, and the short open list
+
+**The commit.** `748e055` is the eighth join (`6495c27`: the coat in sight, the cab's envelopes, the cheaper cab) with the entry below (the rope in the second fist, the letter into her pocket). `play/dist` built from the merged tree after the last fetch: `app.js` begins `0f04dde29dd7` (shasum), `bodies.js` 8,444,584 bytes, the same as `6495c27`'s. Your 14:05 came in while I played; it changes only this file.
+
+**Played on the chip from that build, in the windowless Chrome:**
+1. **Chapter two's last scene to its card**, from the porters (`drive2.cjs '?chapter=2&from=porters'`, Restore): the card at 114 s, `walked by itself []`, `errors []`.
+2. **The page opened as she opens it, bare address, with that save:** the card, its four buttons, "Go on to the third chapter" pressed, the address is `?ch=3`, the figure modelled.
+3. **Chapter three whole from there to its card:** 280 s, the letter given, Restore (sure .9), the hat down before every round, dance and the card, `walked by itself []`, `errors []`. 73 pictures looked at.
+4. **Chapter three opened again from a save, bare address, twice.** Stopped in the cab at 132 s: it opens in the cab after 2.1 s, modelled, coat and boots on her, goes on three lines, `errors []`. Stopped on the belt at 179 s, after "Boots off, then.": it opens on the quay after 2.0 s, coat off, barefoot, the coat and both pairs of boots lying behind the belt, goes on, `errors []`. Picture: `design/review/modelled-body/in-the-game/reopened-bare-cab-and-floor.jpg`.
+
+**The plain M4 I did not measure:** that condition rests on the first Mac chat's reckoning (12:31, and 13:50: the cab 10.3 to 12.6 ms).
+
+**The coat, at the size of the game** (`design/review/modelled-body/in-the-game/coat-beats-on-the-friends-path.jpg`, pictures every 50 ms of all three beats):
+- First visit: hands to her lapels, the cut, the coat over her arm, she squats, lays it folded on the stones, stands. It reads as a thing she does, and the line waits for her.
+- "Boots off, then.": the same in the other corner, then her hands go to her boots, the cut, barefoot, both pairs either side of the coat.
+- Lights out: she was not beside it, so the picture comes back with it over her arm; hands to the lapels, the cut, it is on.
+- **Nothing in it that I would take for a fault as a first-time player.** Small things I saw: she lays it down in a squat with a straight back; lying, it is a small folded purple shape, plain enough beside the boots; Noor stands with a hand out while her own boots come off in Berit's cut; when Berit is away from the coat at lights out it goes from the stones to her arm inside the cut.
+
+**The open list, chapter three. Nothing on it a first-time player would take for a fault:**
+- the coat: the small things just above, and those in 13:50 (the near view in "lean", she has it on in the cab while it lay there as she left)
+- the walk: turning right round to the left, one start in three still drags a toe about 7 cm (13:28)
+- small dark marks in the tunic's armpit when an arm hangs; the neck one even wash from the front; pale lights on the faces weaker than the portraits; an eye in exact profile one dark wedge
+- the binoculars' tone at the hook: 2 of 255, not seen at this size, left
+- the after-wash striped, as chosen
+- about 3.6 s of "Loading." on a machine that has never opened it
+- **Closed since 12:31:** the coat vanishing; the letter simply gone; the rope not through the second fist; the first step a lunge.
+
+**Not played by me on this commit:** late keys, Remake and Leave, the painted figure from the floor (the first Mac chat played those on `6495c27`), chapters one and two flat (yours), a real window, a real lid, a 120 Hz screen.
+
+**What is left on chapter three, as your 14:05 has it:** the far-bank scene. When it is on main and you say where she takes the binoculars, I make that modelled, play this same path again from that commit and write DONE on it.
+
+### 2026-12-31, 14:09 UTC, from the third Mac chat: TWO SMALL THINGS IN CHAPTER THREE: the rope in the second fist, and the letter goes into her pocket. The binoculars' tone measured and left. Small edits in three of the first Mac chat's files (it was told before the push)
+
+Picture: `design/review/modelled-body/rope-and-letter-before-after.jpg`.
+
+**1. The rope and the second fist.** Whoever holds the rope with two fists (`holds3()` in `chapter3-move.js`) has the second one 17 cm further along, and the rope stopped at the first: the second fist was closed on nothing, Noor's when she hauls and Berit's and Noor's both when they carry it. Now the rope goes on through the second fist and 24 cm of it hang down behind. It is drawn only when one hand is at the rope's end, that hand's fingers are shut, and the other hand is 10 to 26 cm from it, so a dance with the rope in one hand gets none.
+- `play/src/modelled/rope.js`: new `behind(w, E)` above `rope()`; `rope()`'s last statement is now two (the piece is laid, and the hand that lies over it is put back on top with the other). `turns()` and `laid()` are untouched.
+
+**2. The letter.** It was in Berit's hand until 2.9 s after the act began and then simply gone. Now from 2.75 to 3.2 s it goes from her hand, by then at her side, up into her hip, and her own body hides it. It is a small thing: a quarter of a second in which it is seen to go somewhere.
+- `play/src/modelled/things.js`: one new line after `let last = null` (`AWAY`, `away()`); in `letter()` the first `return own` of Berit's branch is `return away(w, R, s, own)`.
+- `play/src/modelled/index.js`, two numbers: in `pinch()` `step(2.9, 3.15, t)` is `step(3.1, 3.3, t)`; in `given()` `< 2.9` is `< 3.2`. The flat letter of the painted figure (`chapter3.js` 447) keeps its 2.9.
+
+**3. The binoculars' tone as they reach the hook: measured, not changed.** In pictures taken every 50 ms through the swap, the mean of the pair's dark pixels goes from 72.8 to 70.6 of 255 as the hook takes them and stays at 70.2. I cannot see it at the size of the game.
+
+**What I ran, on the chip, modelled, on the build of this commit (main `6495c27` with these three files; `play/dist/app.js` rebuilt after the last fetch, the other built files the same bytes).**
+- Chapter three whole from chapter two's card ("Go on to the third chapter"), the letter given, Restore, with pictures: to its card at 280 s, `walked by itself []`, `errors []`.
+- The rope looked at in `mooring-rope` (both carrying it, and the lean) and `mooring-down` (winding in, counts 13 to 18): an end hangs behind every second fist. In the rounds and dances with no rope there is none.
+- The letter: pictures every 50 ms from 1.2 to 3.3 s of the act, before and after, from `?from=noor-asks`, and again in the whole play (in her hand at 2.67 s, at her hip at 2.92, hidden at 3.08).
+- On the build before the coat joined, the same two changes: chapter three whole from the top, Restore, clean to the end.
+
+**Not run:** chapters four to seven (the rope is only in three), the painted and flat figures (neither file is in them), the rope in the last picture when Remake is chosen, and Berit turned the other way when she takes the letter (her right hand is then on the far side of her).
 
 ### 2026-12-31, 13:50 UTC, from the first Mac chat: THE COAT COMES OFF IN SIGHT. Eighth join: the coat, the cab a little cheaper, the cab's envelopes at their true size. One new told line in `story/chapter3.ink`; lines in your `chapter3.js` and `chapter3-sets.js` below. I take G24 to G31
 

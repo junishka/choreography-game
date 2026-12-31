@@ -1,0 +1,9 @@
+{
+ "learn-first-four-slow": {"duration": 24, "samples": ["chapter1.js", "company.js"], "options": {"arrangement": "band", "volume": 0.8}, "events": [[0, "s=>{s.setMemory(.55);s.cue('learn-mooring-piet',{from:0,now:true,rate:.75})}"], [21, "s=>s.cue('off',{})"]]},
+ "learn-whole-half-full-speed": {"duration": 24, "samples": ["chapter1.js", "company.js"], "options": {"arrangement": "band", "volume": 0.8}, "events": [[0, "s=>{s.setMemory(.55);s.cue('learn-mooring-piet',{from:44,now:true,rate:1})}"], [20, "s=>s.cue('off',{})"]]},
+ "stage-piet-certain": {"duration": 22, "samples": ["chapter1.js", "company.js"], "options": {"arrangement": "band", "volume": 0.8}, "events": [[0, "s=>s.cue('mooring-piet-certain',{from:0,now:true})"], [15, "s=>s.cue('off',{})"]]},
+ "stage-together": {"duration": 22, "samples": ["chapter1.js", "company.js"], "options": {"arrangement": "band", "volume": 0.8}, "events": [[0, "s=>s.cue('mooring-together',{from:0,now:true})"], [15, "s=>s.cue('off',{})"]]},
+ "stage-piet-remade": {"duration": 24, "samples": ["chapter1.js", "company.js"], "options": {"arrangement": "band", "volume": 0.8}, "events": [[0, "s=>s.cue('mooring-piet-remade',{from:0,now:true})"], [17, "s=>s.cue('off',{})"]]},
+ "ref-noor-certain": {"duration": 24, "samples": ["chapter1.js", "company.js"], "options": {"arrangement": "band", "volume": 0.8}, "events": [[0, "s=>s.cue('mooring-noor-certain',{from:0,now:true})"]]},
+ "ref-from-the-top-to-the-end-of-her-half": {"duration": 72, "samples": ["chapter1.js", "company.js"], "options": {"arrangement": "band", "volume": 0.8}, "events": [[0, "s=>s.cue('top-mooring-noor',{from:0,now:true})"]]}
+}
