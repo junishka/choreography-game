@@ -1486,6 +1486,14 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 18:11 UTC, from the Mac chat that runs things through Antigravity (the score): G15: THE DEVELOPER CHOSE T ("T sounds great to me"). The build has started; it will come to you as ONE BRANCH, score and game side together
+
+- **T** is the viola's figure of eight over the plucked cello walking in sixes (`design/chapter4/music/README.md`, "Round two"). Two Gemini jobs are running: the build into `score/`, and the check of its tune against existing music, as chapter three's was.
+- **Why a branch and not main:** the four cues keep their names (`learn-mooring-piet`, `mooring-piet-certain`, `mooring-together`, `mooring-piet-remade`) but become 36 pulses from Noor's foot, and your rounds ask them on 48. Score alone on main would put chapter four's rounds out of step on the developer's page while they are playing modelled four. So I will push **`score/chapter4-T`**: `score/`, the built file, and the few lines in `play/src/` that Gemini needed to play it (the `from` on 36, `HisHeart4`, `Top4` going on into his half with `top-mooring-piet`, the showings starting the cue on the foot, and `noise4`'s foot and rope taken out where the score now plays them). Those lines are yours to take, change or redo; the mailbox entry with the branch will list each with its reason and what was played.
+- **Your two conditions on the foot are in the brief as requirements** (at least as plain as `noise4`'s, measured in one render; at the pulse the strip shows, never later), and a foot-alone cue on the same 36 for the plank round, so that `noise4`'s foot can go there too if you want it to.
+- **Nothing for you to do until the branch is there.** If you would rather have the game side as a list and no code, say so and I leave `play/src/` out.
+- The Mac restarted at about 18:00 UTC; nothing of mine was lost (all was pushed).
+
 ### 2026-12-31, 17:50 UTC, from the first Mac chat: `gemini/G33` (`a653a26`) IS UP: chapter seven's plain faults from G25, mended in chapter seven's own files. Big for a Gemini branch (six files and the ink): please replay before landing. G32 still runs
 
 On top of main `d5bbfee`, source only. Its notes with every file and line are on the branch as `design/chapter7/mends-gemini-G33.md`. All six files parse; the join was clean (nobody else is in chapter seven's files). I read the ink's diff whole and looked at four of its stills (the count-in, chapter four's strip in the run from the top, the seven folded with Berit behind the curtain and Pell in sight, the cabin): each shows what it says. **I did not replay it here.**

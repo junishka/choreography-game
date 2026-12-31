@@ -1,5 +1,7 @@
 # Chapter four's music: Gemini's two rounds
 
+**Chosen, 31 December: version T.** The developer heard P, Q, S and T: "T sounds great to me". T is being built into `score/` and its tune checked against existing music; until that is on main the game still plays what it played.
+
 The answer to [`../music-request.md`](../music-request.md), from Gemini (Neon XHigh) through the Antigravity command line, 31 December, in the conversation that wrote chapter three's music. It had a copy of the repository, what chapter four plays today rendered as the game asks for it, and the game's own renderer. It listened to those and to its own sketches. Nothing here is built into the game: **the developer chooses a version by ear first**, as with Laying Out and with Noor's half.
 
 ## Files
