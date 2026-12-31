@@ -64,7 +64,7 @@ function fold4(w) {
 }
 const still4 = (D, f, desk = 0) => ({ f, place: { x: D.x, z: D.z, ref: FOLD_FRAME, turn: 0, scale: 1 }, own: null, loud: 0, peek: 0, desk });
 
-const bare4 = o => { if (the4) Object.assign(the4.shown ||= {}, o); }, inHall = (who = {}) => () => { bare4({ coatOff: 1, bare: 1, who: { Piet: 'byPiet', Noor: 'foot', Pell: 'bench3', Bruno: 'bench1', ...who } }); if (the4) place4(the4); };
+const bare4 = o => { if (the4) Object.assign(the4.shown ||= {}, o); }, inHall = (who = {}) => () => { bare4({ coatOff: 1, bare: 1, pietBare: 1, who: { Piet: 'byPiet', Noor: 'foot', Pell: 'bench3', Bruno: 'bench1', ...who } }); if (the4) place4(the4); };
 export const FROM4 = {
   classroom: ['piet_classroom', 'blank', { ...alone4 }],
   wait: ['piet_classroom', 'piet-classroom', { ...alone4, c04_stage: 'learn' }, skipTo(/do the bang/, () => { if (the4) { fold4(the4); the4.shown.who = { Piet: 'rug', Bruno: 'pattern' }; place4(the4); } })],
@@ -91,7 +91,7 @@ const openCh = n => {
 };
 
 const showing = (id, memory, music) => ({ id, memory,
-  dress(w) { endWatch4(w); w.keep4 = null; w.walks4 = {}; for (const P of [{ b: w.b }, ...Object.values(w.people || {})]) { const b = P.b; P.gone = 0; b.release(); b.clip4 = b.clip4Was = b.clip4Fade = b.clip5 = null; b.clip4Cut = true; if (b.soft3) b.soft3.cut = null; } Object.assign(w.shown ||= {}, { coatOff: 1, bare: 1, who: { Piet: 'bench2', Noor: 'byNoor', Bruno: 'bench1', Pell: 'bench3' } }); place4(w); w.dance4 = music; },
+  dress(w) { endWatch4(w); w.keep4 = null; w.walks4 = {}; for (const P of [{ b: w.b }, ...Object.values(w.people || {})]) { const b = P.b; P.gone = 0; b.release(); b.clip4 = b.clip4Was = b.clip4Fade = b.clip5 = null; b.clip4Cut = true; if (b.soft3) b.soft3.cut = null; } Object.assign(w.shown ||= {}, { coatOff: 1, bare: 1, pietBare: 1, who: { Piet: 'bench2', Noor: 'byNoor', Bruno: 'bench1', Pell: 'bench3' } }); place4(w); w.dance4 = music; },
   stands(w) { const S = w.watch4; for (const n of Object.keys(S.on)) if (w.people[n]) w.people[n].b.release(); return Object.entries(S.on).map(([n, s]) => [n === 'Berit' ? w.b : w.people[n].b, s]); },
   end(w) { endWatch4(w); w.dance4 = null; w.walks4 = {}; for (const P of Object.values(w.people)) { P.b.clip4 = null; P.b.release(); } } });
 const SHOWINGS = { restore: w => showing('mooring-piet-restored', .1, w.noor4 === 'restore' ? 'mooring-together' : 'mooring-piet-certain'), leave: () => showing('mooring-piet-left', 1, null), remake: () => showing('mooring-piet-remade', .1, 'mooring-piet-remade') };
@@ -146,7 +146,7 @@ export function tell4(l, { tale } = {}) {
   if (w.keep4 && !/^She has you by the wrist|^This is how we.d do it/.test(said)) w.keep4 = null;
   // What she takes off, and puts on again to go. Each behind a held picture, and everybody is where they were
   if (/^Of course\. That's Bruno/.test(said) && !X.coatOff) w.modelled ? coatOff(w) : w.cut(() => { X.coatOff = 1; }, .45); /* a modelled one takes it off in sight, and lays it down: chapter3-coat.js */
-  if (/^Shoes off in the hall/.test(said) && !X.bare) w.cut(() => { X.bare = 1; }, .45);
+  if (/^Shoes off in the hall/.test(said) && (!X.bare || !X.pietBare)) w.cut(() => { X.bare = X.pietBare = 1; }, .45);
   if (/^Don't look at me/.test(said) && w.set.id === 'school-hall') w.cut(() => { if (w.modelled) coatOn(w); else X.coatOff = X.bare = 0; }, .45);
   // ---- the classroom ----
   if (act === 'late-hand') { does(w, 'Berit', .9, b => { b.hands = { l: null, r: out([.4, 1.05, .14]) }; }); does(w, 'Piet', 2.4, b => { b.look = { x: w.b.x, y: 1.4, z: w.b.z }; b.hands = { l: null, r: out([.46, 1.1, .12]) }; }, 1); }
@@ -238,7 +238,7 @@ if (FOUR) {
     if (!ours(this)) return;
     this.ambHere = false;
     this.plankState = { tilt: -1, target: -1, wobble: 0, impact: 0, bounce: 0 }; /* as it is painted, until Bruno steps up */
-    Object.assign(this.shown ||= {}, { folded: 0, beside: 0, atDesk: 0, bare: 0, coatOff: id === 'school-hall' ? 1 : 0 }); /* in the hall she has been pulling on a rope, and her coat is off already */
+    Object.assign(this.shown ||= {}, { folded: 0, beside: 0, atDesk: 0, bare: 0, pietBare: 0, coatOff: id === 'school-hall' ? 1 : 0 }); /* in the hall she has been pulling on a rope, and her coat is off already */
     this.b.clip4 = this.b.clip5 = null; this.watch4 = this.watch3 = this.keep4 = this.lips4 = null; this.acts4 = []; this.doorO4 = [0, 0, 0]; this.bruno4 = null; delete this.shown.who; this.shown.plank = 0;
     place4(this); this.shownWas = this.shown;
   });
