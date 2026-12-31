@@ -12,9 +12,9 @@ Piet: {I've never seen what comes before me. From the top, or this once more?|Ag
     ++ [Go on. # learned]
     ~ c04_tops++
     { c04_tops:
-    - 1: Piet: So that's what it's for. I only ever heard it.
+    - 1: Piet: So that's what it's for. I only ever heard it. # aim: none
         Noor: You had your arms round your head.
-    - 2: Bruno: That's a lot of counting.
+    - 2: Bruno: That's a lot of counting. # aim: none
     }
 + [{This once more.|Your half once more.} # say]
     Noor: {Same foot. Bang.|Bang.} # learn: piet-again kind=phrase writes=sure_mooring_piet most=0.9 with=piet at=hall-floor # aim: Dance all of Piet's half once more, two counts after Noor's foot.
