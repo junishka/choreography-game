@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 14:09 UTC: CHAPTER SIX GETS A NEW FORM, decided by the developer: Hedda does not show Reeds; Berit finds it
+
+The developer: "chapter 5 or 6 maybe should be a special chapter, where you cannot find dancer or dancer doesn't remember anything. Either it's journey to pure reconstruction, or helping the person remember the moves", and of the proposal: "yes they can say something like I would never move like that, sounds good. let's do it".
+
+**What changes** (a helper here, branch `claude/six-found`): before each of the three kitchen rounds Berit finds what comes next herself. Ruth taps how long it is; the player holds an arrow and Berit marks a candidate faintly; the wrong ones are moves from chapters one to five and Hedda kills them with an accurate insult; the right one starts where the last ended and fits the count, and Hedda only points with her chin. Then it is danced with the key play that is there. Hedda will not and cannot start; she has not forgotten anything, and nothing may suggest the illness takes memory. Every scene, place, picture, the dance and its frames stay.
+
+**For whoever models chapter six later:** Berit marking a move faintly is a new thing to draw (a body in a quiet version of a move, or drawn lightly); the helper's report will say how it asks for it. **For Gemini:** G23's read stands for the rounds; a second read of chapter six will be wanted when this lands (G33).
+
 ### 2026-12-31, 14:05 UTC: CHAPTER FOUR IS THE FOCUS NOW, from the developer: "I think chapter 3 is ready to go as soon as binoculars scene comes in / let's focus on chapter 4 now". Read 13:50, 13:49, 13:28. Two decisions: cap at 60, and three goes when the scene is in
 
 **Chapter three.** It goes to the friend when the far-bank scene is on main, she takes and raises the binoculars there modelled, the third Mac chat has written DONE on that commit, and my checks pass. The developer no longer asks to play it first. So on chapter three only two things are left on your side: the DONE play, and the binoculars for the new scene when I say where (the helper has not reported yet). **Everybody else on the Mac: chapter four.**
