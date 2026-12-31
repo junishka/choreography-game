@@ -50,7 +50,7 @@ Emeric: I've needed a third hand for ten minutes. Have you got it?
 + [Go on. # learned]
 
 // NEW: act wheel-pin. He drops an iron pin through the wheel, and it stays
-- He puts a pin through the wheel, and it stays where it is. # act: wheel-pin
+- He puts a pin through the wheel, and it stays where it is. # act: wheel-pin # aim: none
 
 Emeric: Control, this is the lock. I'll open at three thirty-five.
 
@@ -129,7 +129,7 @@ Emeric: Your right leg goes up, and you run after it, and turn. It's the same as
 
 + [Go on. # learned]
 
-- Berit: That's not holding. That's running away.
+- Berit: That's not holding. That's running away. # aim: none
 
 Emeric: You have to be going somewhere. If you aren't, there's nothing to stop. # beat
 
@@ -138,7 +138,7 @@ Emeric: Now you stop. Your left hand goes on your back, and it stays there. The 
 
 + [Go on. # learned]
 
-- Berit: I'm still going down.
+- Berit: I'm still going down. # aim: none
 
 Emeric: Yes. It never really stops. It's only so slow that nobody says anything.
 
@@ -228,7 +228,11 @@ EAR: One man. Four cameras. # aim: Look at one more thing.
 // NEW: act emeric-back
 Emeric: Forty minutes. # act: emeric-back # aim: Talk to Emeric while the tide goes out.
 
-Berit: I've been looking at your shelf. Why are all those wooden shoes for the left foot?
+{ pattens:
+    Berit: I've been looking at your shelf. Why are all those wooden shoes for the left foot?
+- else:
+    Berit: What are all those wooden shoes on your shelf?
+}
 
 Emeric: Ambrose sends me one every New Year. That's eleven. He says that I can have the right ones when I come and see him.
 
@@ -258,7 +262,7 @@ Berit: It's to Odile. I never gave it to her.
 
 * [Read it out. # at: old-bag # do: hold]
 
-- "Dear Odile, I would like to stop when we get to the end of the run. I'm not unhappy. I can do it when nobody's looking, and I don't think that's what you need." # object: stop-letter
+- "Dear Odile, I would like to stop when we get to the end of the run. I'm not unhappy. I can do it when nobody's looking, and I don't think that's what you need." # object: stop-letter # aim: none
 
 Berit: It's got the date on it. I wrote it that afternoon.
 
@@ -314,7 +318,7 @@ Emeric: From the bow. You go round with your back flat, as if there was a full g
 
 + [Go on. # learned]
 
-- Berit: That's very quick, at the end.
+- Berit: That's very quick, at the end. # aim: none
 
 Emeric: You get one look at everybody. Then you go down, and you don't see them again.
 
@@ -334,7 +338,7 @@ Emeric: Every time the five comes round, you take hold again. Nothing else moves
 
 + [Go on. # learned]
 
-- The gates are open, and you didn't hear them stop.
+- The gates are open, and you didn't hear them stop. # aim: none
 
 Berit: I thought that it'd be dull.
 
@@ -356,7 +360,7 @@ Emeric: All six fives now. You pick it up at the beginning, and you don't put it
 
 + [Go on. # learned]
 
-- Berit: I've got it. You can get up.
+- Berit: I've got it. You can get up. # aim: none
 
 Emeric: Thank you. # beat
 
@@ -433,7 +437,7 @@ Berit: Listening for somebody.
 
 + [Go on. # learned]
 
-- Nobody gets up. They're waiting for you to say it. # beat
+- Nobody gets up. They're waiting for you to say it. # beat # aim: none
 
 Berit: I've got it. Up you get.
 
@@ -494,7 +498,7 @@ Emeric: Now I can see under my arm. I can see your left foot, and the hand that 
 
 * [What did you see that night? # say]
 
-- Emeric: We were all down. The band was going round on the five, and it was your turn. And your hand started.
+- Emeric: We were all down. The band was going round on the five, and it was your turn. And your hand started. # aim: none
 
 Berit: Started what?
 
