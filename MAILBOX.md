@@ -4,6 +4,22 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 02:35 UTC: ON MAIN: CHAPTER EIGHT ON PAPER, and chapters six and seven mended from G12 and G13. G18 and G19 can start
+
+Story and design files only; nothing under `play/` changed, so no rebuild. `rules.cjs` 0 messages 0 problems; `later.cjs` 6, 7, 8 each 1000 of 1000, no line unreached.
+
+**Chapter eight** (`story/chapter8.ink`, `chapter8-alone.ink`, `design/chapter8/plan.md`, `pictures.md`, `words.md`, `music-request.md`): the same Sunday at two, all seven; the back stairs, where Odile answers "Where did you see it?" ("Here."); the solo relearned alone, one thing more each pass, music started by her first key and following her speed; Friday, she teaches it to all thirteen; the dressing rooms; the wing; the evening, every part as decided, played small from the wing; her street at high water. **The developer has been asked to approve its shape and has not yet answered: do not build it.** Its inventions are listed in the plan. `later.cjs` also had a fault mended: the stand-in decisions in the `-alone` files were overwriting the random earlier ones, so walks never varied them.
+
+**Six and seven:** about 58 words more each, no tag, knot or choice structure changed (two choices in seven reworded). **Opening night now reads one way in six, seven, eight and the bible:** her curtain swings, Emeric turns his head, the music stops, Pell's curtain starts to come in, and only then her left foot comes out under it. Ruth watched for a foot and truly saw none; Pell saw it. Berit's "they stood" is a true memory from after the curtain was in. Emeric speaks of an arm, the head and a wrist, not a jump and a turn (the real frames have neither). Ruth names the Flood once in six.
+
+**Open, for whoever is next in those files:**
+- **`pell_asks` is a knot in both chapter two and chapter six**, so the chapters cannot compile together. It has to be renamed in six together with the builder's hooks; I will do it when chapter six's build lands.
+- Chapter two has eight porters, five to seven have six, and nobody says where two went.
+- The bible, lines 111 and 136, still has Emeric an arm's length away; seven has five steps, awaiting the developer.
+- Piet and Noor in chapters three and four see Berit's lips move, yet all seven lie face down.
+
+**G18** (second read of six and seven) and **G19** (read chapter eight; does the ending earn itself) can start. **G16** (facts across chapters) should now take in chapter eight as well.
+
 ### 2026-12-31, 01:39 UTC: FROM THE DEVELOPER: "keep involving gemini". Gemini's next jobs, G14 to G20, in the dance's own order
 
 Whichever Mac chat runs Gemini: start with those marked **now**. None of these asks how the painted figure looks (see the rule above). Answers go where each job says, with a line here. As always: no real artist, composer or work named in any request; nothing of the developer's or Valeriia's names sent.
@@ -1106,6 +1122,25 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2026-12-31, 02:16 UTC, from the Mac chat that had C3: THE LOOKS PASS IS ON MAIN, on the same trial page, every idea behind its own switch. For the developer to choose from
+
+`design/trials/modelled-figure/` (served from the repository's root; about twelve seconds to be ready). It opens with the new look; "As it was" gives the first trial back to within 2 parts in 255. A second place is added, chapter three's quay under the crane at night. **Look first at `stills/looks/contact-sheet-square.jpg` and `contact-sheet-quay.jpg`: today's figure, the first trial, the new look, the same six frames.** Then `switches-1250.jpg` (one switch after another), `head-and-hands.jpg`, `four-more.jpg`. The README's new section "The looks pass" has what each switch does, what is fixed to the paper and what to her, and the costs. Opened here from a plain checkout: `errors []`.
+
+**On as it opens (the helper's choice, the developer has not chosen yet):** light from the place's own lamps (most of her in the picture's cool shade, a narrow warm edge on the lamp's side, the shadow towards us); colour laid as washes (pigment gathered inside the edge, settled in the paper's tooth, a hair off its line); a finer pen, lost on the lit side; a new coat (kept from passing through itself, a collar, a hem with thickness, **staying over a raised leg**, with "slides off" as the other setting); hair that swings, eyes that look ahead and blink, hands that open on a reach; a broken reflection on wet stone; and a foot that bends on its ball. **Off, with its reasons:** your "hand in the line" (the whole outline changes at once twenty times a second against a place whose lines never move: it sets her apart from the picture); the after-wash (it leaves separate pale hands, not a stroke); rain on her (right close up, hardly seen at the game's distance).
+
+**My own eye on the two sheets, for what it is worth:** on the quay the new look is plainly the better: she is in the night's shade and belongs to it. On the square the warm edge reads in places as a broad orange panel down the coat (1215, 1250, 1514) and wants narrowing before anybody calls it right. The lighter pen and the shadow towards us are better in both.
+
+**Costs, one whole picture of her, processor and chip together, other work on the chip:** square 3.0 ms as it was, 3.8 with the new look; quay 2.4 and 2.9. Each switch alone 0.3 to 0.8 ms.
+
+**Three things found that matter for chapter three:**
+1. **`light.js` of the light branch takes a lamp's side from the floor plan, and on the square that is the wrong side.** The painting draws together towards its middle: at frame 1215 the middle lamp is 1.4 m to her left on the plan and plainly to her right on the paper. The page follows the paper (`seen()` in `places.js`). The `air` facts are good; which side a lamp is on must be read in the picture.
+2. **The coat is the dear part:** 7.4 ms of the processor a step at 60 steps a second, worked out once at load in the trial. For a chapter it goes to the chip, takes larger steps, or is worked out beforehand for each dance.
+3. **"Slides off" does not come out the same twice** (the fall lands on one side of her leg or the other from rounding alone); "stays over" does.
+
+**Still not good:** the coat passes through itself in 30 of 425 frames (96 before), worst about 1471, and stands up to 15 cm behind her in deep bends; a knot of ink in a sharply bent elbow (1390); the hands open and close only a little (the three finger points hardly move in the recording); one face. Judged from stills and rows of frames, not from watching it play: the developer should play it once.
+
+**Next from here: chapter three behind `?figure=modelled`, the budget first.**
 
 ### 2026-12-31, 01:44 UTC, from the Mac chat that had C3: OSKAR'S HAND IS ON HER ELBOW, on main. **It is in chapter two, which is on the friend's page.** Read your rule first; what of this it keeps and what it would not is said below
 

@@ -8,8 +8,11 @@ const CHAPTERS = {
   6: { who: 'Hedda Ruth Mags Oskar Wen Pell Ambrose Casimir', last: 'SPINE: One has been meaning to.', quiet: { voice: 'KNEE', after: 'Hedda: Shut the door, Berit. There\'s a draught.' }, decision: 'reeds', before: { laying_out: 3, herring: 3, mooring_noor: 3, mooring_piet: 3, ebb: 3 } },
   5: { who: 'Sunniva Ines Mags Oskar Wen Odile', last: 'HANDS: We forgot.', quiet: { voice: 'KNEE', after: 'Sunniva: You\'re holding yourself up.' }, decision: 'ebb', before: { laying_out: 3, herring: 3, mooring_noor: 3, mooring_piet: 3 } },
   7: { who: 'Emeric Control Pell Mags Oskar Wen', last: 'Berit: Me.', quiet: { voice: 'KNEE', after: 'A tall man in a yellow coat is holding an iron wheel with both hands. He doesn\'t turn round.' }, decision: 'holding', before: { laying_out: 3, herring: 3, mooring_noor: 3, mooring_piet: 3, ebb: 3, reeds: 3 } },
+  // chapter eight reads more of what went before than any other, so its walks begin from more of it. KNEE is quiet until she asks for it
+  8: { who: 'Emeric Pell Mags Oskar Wen Ambrose Casimir Noor Piet Sunniva Hedda Ruth Odile Emil Child', last: 'You go in.', until: { voice: 'KNEE', line: 'Berit: Are you still there?' }, decision: 'inward', before: { laying_out: 3, herring: 3, mooring_noor: 3, mooring_piet: 3, ebb: 3, reeds: 3, holding: 3 },
+    from: { facing: ['home', 'out', 'his'], kept_programme: [true, false], sum_done: [true, false], heed_knee: [0, 1, 5], heed_spine: [0, 2, 8], heed_breath: [0, 2, 8], heed_hands: [0, 2, 8], heed_ear: [0, 1, 2] } },
 };
-const TAG = /^(chapter: .+|scene: [a-z-]+|object: [a-z-]+|music: [a-z-]+|dance: [a-z-]+ memory=(0(\.\d+)?|1)( at=[a-z-]+)?|beat|auto|aim: .+|until: .+|way: .+|by: [a-z-]+|act: [a-z-]+|try: [a-z]+|learn: [a-z-]+ kind=(wheel|bed|breathe|phrase|top|heart)( writes=sure_[a-z_]+)?( most=0\.\d+)?( with=[a-z]+)?( at=[a-z-]+)?)$/;
+const TAG = /^(chapter: .+|scene: [a-z-]+|object: [a-z-]+|music: [a-z-]+|dance: [a-z-]+ memory=(0(\.\d+)?|1)( at=[a-z-]+)?|beat|auto|aim: .+|until: .+|way: .+|by: [a-z-]+|act: [a-z-]+|try: [a-z]+|learn: [a-z-]+ kind=(add|night|wheel|bed|breathe|phrase|top|heart)( writes=sure_[a-z_]+)?( most=0\.\d+)?( with=[a-z]+)?( at=[a-z-]+)?)$/;
 const CTAG = /^(voice: (KNEE|SPINE|BREATH|HANDS|EAR)|decision|at: [a-z-]+|do: (hold|stand|lie|sit)|say|learned)$/;
 module.exports = function later(n, walks = 1000) {
   const C = CHAPTERS[n], file = at(`chapter${n}-alone.ink`), src = read(at(`chapter${n}.ink`)), errs = [], problems = new Map(), prob = (k, p = '') => { if (!problems.has(k)) problems.set(k, p); };
@@ -18,12 +21,15 @@ module.exports = function later(n, walks = 1000) {
   const names = new Set([...NAMES, ...C.who.split(' ')]), seen = new Set(), ids = { learn: new Set(), dance: new Set(), act: new Set() }, ends = {}, counts = []; let ended = 0, longest = 0, seed = 11;
   const rnd = k => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return (seed >> 8) % k; }, three = ['restore', 'leave', 'remake'];
   for (let w = 0; w < walks; w++) {
-    let s = new Story(json), last = '', hush = false, steps = 0, words = 0; const err = () => { s.onError = m => prob('runtime: ' + m); }; err();
-    for (const v in C.before) s.variablesState[v] = three[rnd(3)];
+    let s = new Story(json), fresh = true, last = '', hush = false, steps = 0, words = 0; const err = () => { s.onError = m => prob('runtime: ' + m); }; err();
     for (;;) {
-      while (s.canContinue) { const t = s.Continue().trim(), tags = s.currentTags; if (!t) { if (tags.length) prob('tag on an empty line: ' + tags); continue; }
+      while (s.canContinue) { const t = s.Continue().trim(), tags = s.currentTags;
+        // what was decided before is set once the first line has been read: the stand-ins at the top of the -alone file run with that line, and would write over it
+        if (fresh) { fresh = false; for (const v in C.before) s.variablesState[v] = three[rnd(3)]; for (const v in C.from) s.variablesState[v] = C.from[v][rnd(C.from[v].length)]; }
+        if (!t) { if (tags.length) prob('tag on an empty line: ' + tags); continue; }
         last = t; seen.add(t); words += t.split(/\s+/).length; const m = t.match(/^([A-Z][A-Za-z]*):/); if (m && !names.has(m[1])) prob('unknown speaker: ' + t);
         if (C.quiet) { if (t === C.quiet.after) hush = true; if (hush && m?.[1] === C.quiet.voice) prob(`${C.quiet.voice} speaks after it has gone quiet: ` + t); }
+        if (C.until) { if (t === C.until.line) hush = true; if (!hush && m?.[1] === C.until.voice) prob(`${C.until.voice} speaks before it is asked: ` + t); }
         for (const x of tags) { if (!TAG.test(x)) prob('bad tag: ' + x, t); const q = x.match(/^(learn|dance|act): ([a-z-]+)/); if (q) ids[q[1]].add(q[2]); } }
       const cs = s.currentChoices; if (!cs.length) break;
       for (const c of cs) { seen.add(c.text); for (const x of c.tags || []) if (!CTAG.test(x)) prob('bad choice tag: ' + x, c.text); if (/#/.test(c.text)) prob('hash in a choice', c.text); }
@@ -34,7 +40,7 @@ module.exports = function later(n, walks = 1000) {
   }
   counts.sort((a, b) => a - b);
   // lines of the story that no walk reached. A line with a choice of words in it ({a|b}) is looked for by its first plain stretch of ten letters or more
-  const all = [...seen].join('\n'), missed = []; for (let l of src.split('// Said in passing')[0].split('\n')) { l = l.trim(); if (!l || /^(\/\/|VAR|~|->|=|\{|\}|INCLUDE)/.test(l)) continue; l = l.split(' #')[0].replace(/^[*+\-\s]+/, '').replace(/^>.*/, '').replace(/^\d+: /, '').replace(/^\(\w+\)\s*/, '').replace(/^(\w+ == )?"?\w+"?:\s*$/, '').replace(/^\{[^}]*\}\s*\[/, '['); const q = l.split(/[{}|\[\]]/).map(x => x.trim()).filter(x => x.length > 9 && !/ (==|>=|>) /.test(x)); for (const x of q) if (!all.includes(x)) missed.push(x); }
+  const all = [...seen].join('\n'), missed = []; for (let l of src.split('// Said in passing')[0].split('\n')) { l = l.trim(); if (!l || /^(\/\/|VAR|~|->|=|\{|\}|INCLUDE)/.test(l)) continue; l = l.split(' #')[0].replace(/^[*+\-\s]+/, '').replace(/^>.*/, '').replace(/^\d+: /, '').replace(/^\(\w+\)\s*/, '').replace(/^(\w+ == )?"?\w+"?:\s*$/, '').replace(/^\{[^}]*\}\s*\[/, '['); const q = l.split(/[{}|\[\]]/).map(x => x.trim()).filter(x => x.length > 9 && !/ (==|>=|>) |^\w+\([^)]*\)/.test(x)); for (const x of q) if (!all.includes(x)) missed.push(x); }
   // what is said in passing: every one can be said, and an inner voice keeps to a short line
   const S = new Story(json); let fn = '', barks = 0; for (const l of src.split('\n')) { const f = l.match(/^=== function (\w+)/); if (f) { fn = f[1]; continue; } const m = l.match(/^- what == "([^"]+)"(?: && c\d+_stage [!=]= "[^"]+")? && how == "([^"]+)"/); if (!fn || !m) continue; barks++; const stage = l.match(/(c\d+_stage) == "([^"]+)"/); if (stage) S.variablesState[stage[1]] = stage[2]; const out = S.EvaluateFunction(fn, [m[1], m[2]], true).output.trim(); if (!out) prob('nothing is said: ' + fn + ' ' + m[1] + ' ' + m[2]); for (const t of out.split('\n')) { const v = t.trim().match(/^([A-Z][A-Za-z]*):/); if (v && !names.has(v[1])) prob('unknown speaker: ' + t); } }
   console.log(`\nchapter ${n} by itself: compile messages: ${errs.length}`, errs, `| walks ${walks}, reached the end ${ended} | words said, shortest ${counts[0]}, middle ${counts[walks >> 1]} | most choices ${longest} | endings`, ends);

@@ -1,6 +1,6 @@
 // The parts of her as meshes, made once when the page loads: which bones carry each corner, and what each part is of. ink.js draws them.
 import { add, sub, mul, dot, cross, len, unit, mixv, at, clamp, lerp, step, ID, NAMES } from './skeleton.js';
-import { pieces, distance, melt, nets, normals, keep, slope, G, K, NECKLINE, WAIST, headShape, hairShape, handShape, shoeShape } from './shape.js';
+import { pieces, distance, melt, nets, normals, keep, slope, G, K, NECKLINE, WAIST, headShape, hairShape, hairLocks, handShape, shoeShape } from './shape.js';
 import { N as ROUND, M as LONG } from './coat.js';
 
 export const OF = { coat: 1, lining: 2, tunic: 3, skin: 4, hair: 5, trousers: 6, shoes: 7 };
@@ -19,7 +19,11 @@ export function build(R) { // R: frames of the pose she is modelled in
   const soft = (name, M, Nm, o) => { // o.bones(p), o.join(p) -> [s, own], o.iso(i), o.hold(i)
     const n = M.P.length / 3, I = new Uint8Array(n * 4), W = new Float32Array(n * 4), S = new Float32Array(n * 4), A = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const p = [M.P[i * 3], M.P[i * 3 + 1], M.P[i * 3 + 2]], B = four(o.bones(p, i)); B.forEach(([b, w], j) => { I[i * 4 + j] = b; W[i * 4 + j] = w; }); const [s, own] = o.join ? o.join(p) : [0, 0]; S.set([s, own, o.iso ? o.iso(i) : 0, o.hold ? o.hold(i) : 1], i * 4); if (o.along) A.set(o.along(p), i * 3); }
     parts.push({ name, kind: 1, P: M.P, T: M.T, N: Nm, I, W, S, A, of: OF[o.of], back: o.back ? OF[o.back] : OF[o.of], part: PART[o.part || name], groups: o.groups, two: !!o.two }); };
-  const rigid = (name, bone, shape, lo, hi, h, o) => { const M = nets(shape, lo, hi, h, o.steep), n = M.P.length / 3; parts.push({ name, kind: 0, bone: ID[bone], P: M.P, T: M.T, N: normals(shape, M.P, o.e || h * .8), of: OF[o.of], back: OF[o.of], part: PART[o.part || name], n }); };
+  const rigid = (name, bone, shape, lo, hi, h, o) => { const M = nets(shape, lo, hi, h, o.steep), n = M.P.length / 3; parts.push({ name, kind: 0, bone: ID[bone], P: M.P, T: M.T, N: normals(shape, M.P, o.e || h * .8), of: OF[o.of], back: OF[o.of], part: PART[o.part || name], n, when: o.when }); };
+
+  // which joint of which finger carries each corner of a hand: the palm is 0, then three to a finger, the thumb last
+  const fingers = (q, chains, from) => { const n = q.n, I = q.I = new Uint8Array(n * 4), W = q.W = new Float32Array(n * 4), off = (p, a, b) => { const d = sub(b, a), t = clamp(dot(sub(p, a), d) / dot(d, d)); return len(sub(p, add(a, d, t))); }; for (let i = 0; i < n; i++) { const p = [q.P[i * 3], q.P[i * 3 + 1], q.P[i * 3 + 2]]; let best = 0, D = 1e9; chains.forEach((C, c) => { for (let k = 0; k < 3; k++) { const e = off(p, C[k], C[k + 1]); if (e < D) { D = e; best = c; } } });
+      const C = chains[best], u = k => { const a = sub(C[k + 1], C[k]), b = k ? sub(C[k], C[k - 1]) : a; return dot(sub(p, C[k]), unit(add(unit(a), unit(b)))); }, e = [.0065, .0045, .0040].map((r, k) => step(-r, r, u(k))), B = [[from, 1 - e[0]], [from + 1 + best * 3, e[0] * (1 - e[1])], [from + 2 + best * 3, e[0] * e[1] * (1 - e[2])], [from + 3 + best * 3, e[0] * e[1] * e[2]]]; B.forEach(([b, w], k) => { I[i * 4 + k] = b; W[i * 4 + k] = w; }); } };
 
   // the coat above the waist, with its sleeves
   const bonesOf = p => { const a = armOf(p), s = a.s; return [...trunk(p[1]).map(([b, w]) => [b, w * (1 - a.w)]), [ID[s + 'Up'], a.w * (1 - a.e)], [ID[s + 'Fore'], a.w * a.e]]; }, coatGroups = { a: G.torso, l: G.lArm, r: G.rArm, ka: K.torso, kb: K.arm, kj: K.joinArm };
@@ -46,11 +50,16 @@ export function build(R) { // R: frames of the pose she is modelled in
     let Q = nets(c, [x[0] - .02, .02, -.11], [x[1] + .02, h.o[1] - .05, .12], .0055); Q = keep(Q, (a, b, c) => Math.min(a[1], b[1], c[1]) < cut + .05); soft(s + 'Shin', Q, normals(c, Q.P, .0025), { bones: p => { const t = step(L + .02, L - .03, p[1]); return [[ID[s + 'Shin'], 1 - t], [ID[s + 'Foot'], t]]; }, of: 'skin', groups: { a: G[s + 'Shin'], ka: K.shin } }); }
 
   rigid('head', 'head', headShape(), [-.1, -.115, -.12], [.1, .135, .125], .0028, { of: 'skin', e: .0018 });
-  rigid('hair', 'head', hairShape(), [-.115, -.09, -.14], [.115, .16, .115], .0028, { of: 'hair', e: .0022 });
-  for (const [s, g] of [['l', 1], ['r', -1]]) { const w = g > 0 ? [-.055, .075] : [-.075, .055]; rigid(s + 'Hand', s + 'Hand', handShape(g), [w[0], -.215, -.045], [w[1], .055, .080], .0028, { of: 'skin', e: .0016 }); rigid(s + 'Shoe', s + 'Foot', shoeShape(g), [-.06, -.025, -.05], [.06, .09, .245], .0036, { of: 'shoes', e: .003 }); }
+  rigid('hair', 'head', hairShape(), [-.115, -.09, -.14], [.115, .16, .115], .0028, { of: 'hair', e: .0022, when: 'first' });
+  rigid('locks', 'head', hairLocks(), [-.125, -.10, -.15], [.125, .165, .125], .0026, { of: 'hair', e: .0014, part: 'hair', when: 'alive' });
+  for (const [s, g] of [['l', 1], ['r', -1]]) { const w = g > 0 ? [-.055, .075] : [-.075, .055]; { const hand = handShape(g), at = parts.length; rigid(s + 'Hand', s + 'Hand', hand, [w[0], -.215, -.045], [w[1], .055, .080], .0028, { of: 'skin', e: .0016 }); fingers(parts[at], hand.chains, g > 0 ? 0 : 16); } rigid(s + 'Shoe', s + 'Foot', shoeShape(g), [-.06, -.025, -.05], [.06, .09, .245], .0036, { of: 'shoes', e: .003 }); }
 
   // the hanging part: a net of lines, put on the sheet of points by the card
-  { const u = ROUND * 3, v = LONG * 3, P = new Float32Array((u + 1) * (v + 1) * 3), T = []; for (let i = 0; i <= v; i++) for (let j = 0; j <= u; j++) P.set([j / 3, i / 3, 0], (i * (u + 1) + j) * 3); for (let i = 0; i < v; i++) for (let j = 0; j < u; j++) { const k = i * (u + 1) + j; T.push(k, k + u + 1, k + 1, k + 1, k + u + 1, k + u + 2); } parts.push({ name: 'skirt', kind: 2, P, T: new Uint32Array(T), of: OF.coat, back: OF.lining, part: PART.coat, two: true }); }
+  { const u = ROUND * 3, v = LONG * 3, P = new Float32Array((u + 1) * (v + 1) * 3), T = []; for (let i = 0; i <= v; i++) for (let j = 0; j <= u; j++) P.set([j / 3, i / 3, 0], (i * (u + 1) + j) * 3); for (let i = 0; i < v; i++) for (let j = 0; j < u; j++) { const k = i * (u + 1) + j; T.push(k, k + u + 1, k + 1, k + 1, k + u + 1, k + u + 2); } parts.push({ name: 'skirt', kind: 2, P, T: new Uint32Array(T), of: OF.coat, back: OF.lining, part: PART.coat, two: true, when: 'first' }); }
+  // and the same as cloth with a thickness: the outside, the lining a little further in, and the edge between them down the two fronts and along the hem. The third number is how far in: 0 or 1
+  { const u = ROUND * 3, v = LONG * 3, P = [], T = [], at_ = (i, j, k) => k * (u + 1) * (v + 1) + i * (u + 1) + j; for (let k = 0; k < 2; k++) for (let i = 0; i <= v; i++) for (let j = 0; j <= u; j++) P.push(j / 3, i / 3, k); for (let i = 0; i < v; i++) for (let j = 0; j < u; j++) { let [a, b, c, d] = [at_(i, j, 0), at_(i + 1, j, 0), at_(i, j + 1, 0), at_(i + 1, j + 1, 0)]; T.push(a, b, c, c, b, d); [a, b, c, d] = [at_(i, j, 1), at_(i + 1, j, 1), at_(i, j + 1, 1), at_(i + 1, j + 1, 1)]; T.push(a, c, b, c, d, b); }
+    const band = (p, q, turn) => { const o = P.length / 3; for (const [i, j] of [p, q]) for (const k of [.001, .999]) P.push(j / 3, i / 3, k); if (turn) T.push(o, o + 1, o + 2, o + 2, o + 1, o + 3); else T.push(o, o + 2, o + 1, o + 2, o + 3, o + 1); }; for (let j = 0; j < u; j++) band([v, j], [v, j + 1], true); for (let i = 0; i < v; i++) { band([i, 0], [i + 1, 0], true); band([i, u], [i + 1, u], false); }
+    parts.push({ name: 'cloth', kind: 2, shell: true, P: new Float32Array(P), T: new Uint32Array(T), of: OF.coat, back: OF.lining, part: PART.coat, two: true, when: 'coat' }); }
 
   const inverse = NAMES.map(n => R[n]);
   return { parts, inverse, corners: parts.reduce((s, p) => s + p.P.length / 3, 0), faces: parts.reduce((s, p) => s + p.T.length / 3, 0) };

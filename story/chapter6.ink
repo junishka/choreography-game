@@ -50,11 +50,11 @@ Mags: Fridays. It was this or Italian.
     You draw a nose. It's a very good nose, and it isn't hers.
     Hedda: I can hear that it's wrong.
 * [Draw her hands. # at: empty-easel # do: hold]
-    You look for her hands, and there aren't any. She's got them both shut away under her arms.
+    You look for her hands, and there aren't any. She's got them both shut away under her arms, so you draw the jacket.
 
 - HANDS: Her left sleeve's moving. Only the sleeve.
 
-Hedda: It's Parkinson's. I've had it for eight years. You can draw it, or you can stop looking at it.
+Hedda: You've stopped drawing, Berit. Yes, it's Parkinson's. Eight years. You can draw it, or you can stop looking at it.
 
 * [I'm drawing it. # say]
     Hedda: Good. Kind people always leave it out.
@@ -64,7 +64,7 @@ Hedda: It's Parkinson's. I've had it for eight years. You can draw it, or you ca
 // NEW: act off-box. She gets down by herself, and goes along the easels, pointing at each drawing with her chin
 - Mags: That's half past eight, everybody. # act: off-box # beat
 
-Hedda: Berit's done a jacket with nobody in it. It's quite like me.
+Hedda: Berit's done a very nice jacket. I don't seem to be in it.
 
 Mags has drawn the left sleeve four times, one on top of the other. # object: mags-drawing
 
@@ -95,36 +95,36 @@ Hedda shares a ground-floor flat with Ruth Ebeling, who wrote the music for Inwa
 Hedda: Mind the tape. It isn't for you. # act: over-tape
 
 // NEW: act freeze. Her feet stop dead and the rest of her is still going, a little
-Halfway along the hall the tape stops, and so does she. # act: freeze # beat
+Halfway along the hall the floor's still wet. The tape stops there, and so does she. # act: freeze # beat
 
-Berit: What's happened?
+Berit: Are your feet stuck?
 
-Hedda: My feet have stopped. The rest of me is quite ready to go. Don't push me, and don't say "come on".
+Hedda: They are. Don't push me, and don't say "come on".
 
-Berit: What would help?
+Berit: I teach people not to. Do you want a line to step over, or somebody to count?
 
-Hedda: A line on the floor. I can step over a line. I can't step over nothing. There were four more of them this morning. # aim: Give Hedda something to step over.
+Hedda: A line. There were four more of them this morning. # aim: Give Hedda something to step over.
 
 Ruth: I washed the floor!
 
-Hedda: That's Ruth. She washed the floor, and she's washed away my kitchen.
+Hedda: That's Ruth. She washed the floor, and she's washed away my kitchen. The tape's on the nail, by the coats.
 
 // NEW: act tape-down. The roll hangs on a nail by the coats
 * [Put down four new strips of tape, a step apart. # at: tape-gap # do: hold]
 
-- HANDS: Four. As far apart as her feet, not ours. # act: tape-down
+- HANDS: Four. As far apart as her steps, not ours. # act: tape-down
 
-Hedda: Now do it next to me. I'll go when you go. Ruth! Make a noise!
+Hedda: Now step over them with me. I'll go when you go. Ruth! Make a noise!
 
 // NEW: act table-knock, unseen
-In the kitchen somebody starts to knock on a table, very evenly. # act: table-knock # music: table-keys
+In the kitchen Ruth starts to knock on something, very evenly. # act: table-knock # music: table-keys
 
 // NEW: the feet alone. Space up is a foot in the air, space down is a foot on the floor
-Berit: Foot up, and over, and down. # learn: reeds-tape kind=phrase with=hedda at=hall-tape # aim: Step over the tape next to Hedda. Let go of space, and a foot comes up. Hold it, and the foot goes down.
+Berit: Me first, then. On Ruth's beat. # learn: reeds-tape kind=phrase with=hedda at=hall-tape # aim: Step over the tape next to Hedda. Let go of space, and a foot comes up. Hold it, and the foot goes down.
 
 + [Go on. # learned]
 
-- Hedda: There. You needn't look as if you'd cured me. # music: off
+- Hedda: There. You needn't look so pleased with yourself. # music: off
 
 Berit: I was looking at your foot. # aim: Go in to the kitchen.
 
@@ -143,12 +143,12 @@ Berit: I heard you, just now.
 
 Ruth: That was a table.
 
-She has drawn a keyboard on the kitchen table, in pencil. The real piano has been turned round to face the wall.
+She has drawn a keyboard on the kitchen table, in pencil. The real piano has been turned to face the wall.
 
 // NEW: act pill-alarm. A telephone in the pocket of the velvet jacket. Ruth holds out a tablet and a glass
 Hedda's jacket starts to ring. # act: pill-alarm
 
-Hedda: Nine o'clock. That's my tablet, and I'm no use to anybody till it works. Give it half an hour. Look at what you like, and don't admire anything. # aim: Look at two things while Hedda's tablet starts to work.
+Hedda: Nine o'clock. That's my tablet. Give it half an hour. Look at what you like, and don't admire anything. # aim: Look at two things while Hedda's tablet starts to work.
 ~ c06_stage = "things"
 
 -> things
@@ -196,12 +196,14 @@ SPINE: One was told that there was only one. # aim: Look at one more thing.
 ~ c06_stage = "learn"
 
 // NEW: act hedda-middle
-Hedda: That's better. It's working. You want Reeds, so stand over there and watch. # act: hedda-middle # aim: Watch Hedda do Reeds.
+Ruth makes the tea, and that takes the half hour.
+
+Hedda: That's better. You want Reeds, so stand over there and watch. # act: hedda-middle # aim: Watch Hedda do Reeds.
 
 * [Watch Reeds. # at: kitchen-watch]
 
 // NEW: dance reeds-warped. She stands as she stood on the box, and that is all
-- She stands in the middle of the kitchen with her hands under her arms. She doesn't move at all. # dance: reeds-warped memory=0.1 at=kitchen-floor
+- She stands in the middle of the kitchen with her hands under her arms, and she doesn't move. # dance: reeds-warped memory=0.1 at=kitchen-floor
 
 Berit: That's what you do on the box.
 
@@ -215,11 +217,11 @@ Ruth: It wasn't wind. It was water.
 
 Hedda: It was wind.
 
-Ruth: I wrote it, Hedda. I wrote the tide coming in.
+Ruth: I wrote the tide coming in, Hedda. How else do you get to the Flood, at the end?
 
 Hedda: You wrote it, and I stood in it. It was wind.
 
-Berit: How long have you two been arguing about this?
+Berit: How long has this been going on?
 
 Ruth: Since the first rehearsal. # beat
 
@@ -257,7 +259,7 @@ Hedda: This time it's both hands, and it throws you out long, and you hang there
 - EAR: Four.
 
 // NEW: act right-hand. The right hand has come out by itself, and beats time on the edge of the table
-Hedda's right hand has come out from under her arm, and it's beating time on the edge of the table. Nobody mentions it. # act: right-hand # beat
+Hedda has gone to lean on the table. Her right hand's come out from under her arm, and it's beating time on the edge. Nobody mentions it. # act: right-hand # beat
 
 Berit: And then there's one more. # aim: Find out how Reeds ends.
 
@@ -273,15 +275,15 @@ Hedda: That's from the physiotherapist.
 
 Ruth: That's from me. That's the tide. It comes in under you, and it lifts your feet. # beat
 
-Berit: So four times it's your head that goes, and a foot stays put. That's wind. And then it's nothing but feet. That's water.
+Berit: So you're both right. Four times it's the head that goes, and that's wind. Then it's only feet, and that's water.
 
 Ruth: Thank you.
 
 Hedda: Four to one.
 
-Berit: And in the last one you get both of them at once.
+Berit: And the last one's both at once, isn't it?
 
-They look at each other. They've agreed about something, and neither of them likes it. # beat
+They both nod, and then they both look sorry that they did. # beat
 
 Berit: What comes after the last one?
 
@@ -292,7 +294,7 @@ Berit: Show me.
 Hedda: No.
 
 * [I won't be kind about it. # say]
-    Hedda: No. You drew me without any hands. All right.
+    Hedda: No. I've seen your drawing. All right.
 * [Then how do I teach it to anybody? # say]
     Hedda: That's blackmail.
     Berit: It's a question.
@@ -317,7 +319,7 @@ Hedda: Now you. The feet, and the last one, and then you put your hand up and ke
 
 + [Go on. # learned]
 
-- Hedda: You could have stopped a while ago. I was looking.
+- Hedda: Put it down now. You could have stopped a while ago. I was looking.
 
 Berit: My arm's shaking.
 
@@ -358,7 +360,7 @@ Hedda: And then you didn't. I've wished for a great many things, and that's the 
 
 Ruth: She's rather proud of it. # aim: Ask them how long they waited for you.
 
-* [How long did you wait for me? # say]
+* [How long did you all wait for me, that night? # say]
 
 - Hedda: As long as a cigarette.
 
@@ -366,24 +368,24 @@ Ruth: A hundred and twenty-five times.
 
 Berit: A hundred and twenty-five what?
 
-Ruth: I had five notes, and the band went round and round them till you came on. A hundred and twenty-five times. Then I took my hands off. One too soon, I've always thought.
+Ruth: Rounds. I had five notes, and the band went round and round them, waiting for you. Then I took my hands off. One too soon, I've always thought.
 
 Berit: It wouldn't have helped. I'd lost the count.
 
 Ruth: No, you hadn't. Who told you that?
 
-Berit: I lost it again the other week, in front of the porters. My feet went everywhere.
+Berit: I lost it again the other week, in front of the porters. I stopped dead.
 
-Ruth: Yes. When a dancer's lost, her feet go and look for it. I was watching your curtain for a foot, that night, because a foot was my cue. Nothing was looking for anything. # beat
+Ruth: You did. I'll bet your feet didn't. When a dancer's lost, her feet go and look for the count. I was watching your curtain for a foot, that night, because a foot was my cue. There wasn't one. # beat
 
 BREATH: and the panting, that was afterwards, that was outside, in the rain
 
-* [What was I meant to be counting? # say]
+* [Piet saw my lips moving. One, and then one, two. How far does my solo go? # say]
 
 // NEW: act bill. Ruth turns over a gas bill and writes on it, slowly, with her good fingers
-- Ruth: In your solo? One. Then one, two. Then one, two, three. # act: bill
+- Ruth: Up, and up. One. Then one, two. Then one, two, three. # act: bill
 
-She writes it all out on the back of the gas bill. It goes up to twenty-five, and then it comes down again to one. # object: gas-bill
+She writes the numbers on the back of the gas bill, up to twenty-five, and down again to one. # object: gas-bill
 
 * [Add it all up. # voice: EAR # at: gas-bill # do: hold]
     ~ heed_ear++
@@ -401,6 +403,8 @@ Hedda: Then you didn't want to go on. People don't, you know. It's allowed.
 
 SPINE: One would rather have had the knee. # beat
 
+Berit: I've got to teach Reeds to six porters on Sunday.
+
 Hedda: I'll come on Sunday. I'll want a chair, and nobody's to be polite. # aim: Go home, and get the porters for Sunday.
 
 * [Say goodnight, and mind the tape. # at: kitchen-out]
@@ -412,7 +416,7 @@ Hedda: I'll come on Sunday. I'll want a chair, and nobody's to be polite. # aim:
 ~ c06_stage = "stage"
 
 // NEW: Hedda and Ruth on two chairs at the front corner of the stage. Casimir against the wall with his coat on, Ambrose with his pairs, Pell at the desk: all there from the first frame
-The porters are on the stage in their socks. Hedda has the only good chair, and she's having a look at them. # scene: weighhouse-stage # way: Sunday afternoon, at the Weighhouse. # music: off # aim: Get the porters ready for Reeds.
+The porters are on the stage in their socks. Ambrose, Casimir and Ruth have come to look. Hedda has the only good chair, and she's having a look at them. # scene: weighhouse-stage # way: Sunday afternoon, at the Weighhouse. # music: off # aim: Get the porters ready for Reeds.
 
 Mags: You never told us that you were a dancer.
 
@@ -428,7 +432,7 @@ Oskar: You, mostly.
 
 Hedda: Good. Stand where I can see you. # beat
 
-Berit: This one's called Reeds. A wind comes, five times. Your head goes with it, and one of your feet stays where it is.
+Berit: This one's called Reeds. A wind comes, five times. Your head goes with it, and one foot stays where it is. At the end a hand goes up, and stays up till Hedda says.
 
 Wen: What do we count?
 
@@ -449,7 +453,7 @@ Berit: Five, six, seven, eight. # learn: reeds-six kind=phrase writes=sure_reeds
 
 + [Go on. # learned]
 
-- Hedda: You can all put them down. It's been over for some time.
+- Hedda: You can all put your hands down. It's been over for some time.
 
 Oskar: My hand was shaking.
 
@@ -472,13 +476,13 @@ Pell: {From the top, Lome? Or Reeds once more?|Again? From the top, or Reeds?|I'
     - 1: Hedda: I didn't know that there was so much of it before me.
         Berit: You were in it. You were next to Ambrose.
         Hedda: I had my eyes shut. He breathes through his mouth.
-    - 2: Ruth: You're not as heavy as you were. On the left.
+    - 2: Ruth: You're lighter than the last time. I can hear it from here.
     }
 + [Reeds once more. # say]
     Hedda: {Big one, bend your knees.|Better. I nearly looked at somebody else.} # learn: reeds-again kind=phrase writes=sure_reeds most=0.9 with=wen at=bare-stage # aim: Dance Reeds once more, with the porters round you.
     ++ [Go on. # learned]
 + [{Reeds, by heart.|Reeds once more, by heart.} # say]
-    Ruth: {Good. Don't listen to me. Just go.|Just go.} # learn: reeds-heart kind=heart with=wen at=bare-stage # aim: Dance Reeds by heart. Hold space, and watch.
+    Ruth: {Good. Don't think about it. Just go.|Just go.} # learn: reeds-heart kind=heart with=wen at=bare-stage # aim: Dance Reeds by heart. Hold space, and watch.
     ++ [Go on. # learned]
 + {c06_tops > 0} [All of it, by heart. # say]
     Pell: {I'll put the book down, then.|The book's down.} # learn: reeds-top-heart kind=heart with=wen at=bare-stage # aim: Dance all of it by heart. Hold space, and watch.
@@ -509,7 +513,7 @@ Pell pours. Casimir and Ambrose have come over for theirs, and this is as many p
     Casimir: What about her knee?
     Berit: There's nothing wrong with it. There never was. Not that night, either.
 
-- Berit: And Odile never cancelled Inward. She told us ten o'clock the next morning, and she stood here till noon, and nobody came.
+- Berit: And that's not all. Odile never cancelled Inward. She told us ten o'clock the next morning, and she stood here till noon, and nobody came.
 
 Ambrose: I was up at six that day. I sat beside the telephone with my shoes on. # beat
 
@@ -529,7 +533,7 @@ Casimir: For twenty years I've been the man who frightened Berit Lome. What am I
 
 Hedda: An acquaintance. # beat
 
-Casimir: And who says so? Who says what's right in here? You?
+Casimir: I was asking Berit. Who says that it wasn't me, Berit? Who says what's right in here? You?
 
 You open your mouth to tell him, and there's nothing in it. # beat
 
@@ -561,7 +565,7 @@ Hedda: Of course it is. You needn't take it. Nobody ever does. # try: reeds
     Hedda: I told you to leave it out.
     Berit: I heard you.
     Hedda: It'll shake, and they'll think that it's part of the dance.
-    Berit: They won't know. You needn't tell them.
+    Berit: They won't know which is which. You needn't tell them.
     Hedda: And who says when it's over?
     Berit: You do.
 * [Leave it still. The wind comes five times, and Hedda stands there with her hands put away. # decision # voice: BREATH # at: work-light # do: stand]
@@ -589,14 +593,14 @@ Hedda: Of course it is. You needn't take it. Nobody ever does. # try: reeds
 {
 - reeds == "restore":
     // NEW: dance reeds-restored
-    She goes as far down as her knees will let her, five times, with her right hand on the back of the chair. Then she puts the left one up. # act: places-reeds # dance: reeds-restored memory=0.1 at=bare-stage # music: reeds-certain # aim: Watch Hedda dance Reeds.
+    She goes only as far down as she can come up from, five times, with her right hand on the back of the chair. Then she puts the left one up. # act: places-reeds # dance: reeds-restored memory=0.1 at=bare-stage # music: reeds-certain # aim: Watch Hedda dance Reeds.
     It's still, and then it isn't. Nobody coughs. # beat
     Hedda: That's enough. # music: off
-    Ruth: I finished a long time ago.
+    Ruth: My music finished a long time ago.
     Hedda: You always did.
 - reeds == "leave":
     // NEW: dance reeds-left. The one left form that has somebody in it
-    There's no music. Five times you can see it get to her, and five times she doesn't go. # act: places-reeds # dance: reeds-left memory=1 at=bare-stage # music: off # aim: Watch Hedda keep still.
+    There's no music. Five times you can see the wind get to her, and five times she doesn't go. # act: places-reeds # dance: reeds-left memory=1 at=bare-stage # music: off # aim: Watch Hedda keep still.
     By the end both of her sleeves are moving. You only see it because you've tried to draw it. # beat
     Oskar: Is she all right?
     Berit: She's working.
@@ -622,13 +626,15 @@ Berit: Who are you ringing?
 
 Hedda: The acquaintance. # beat
 
+He picks up at once.
+
 Hedda: You weren't that important.
 
 She nods, and Ruth puts the telephone back in the velvet pocket.
 
 Berit: What did he say?
 
-Hedda: Nothing at all. He'll be here next Sunday. It's the kindest thing that anybody's told him for twenty years.
+Hedda: Nothing. He'll be here next Sunday. It's the kindest thing anybody's told him for twenty years.
 
 // NEW: act drawing-given
 Mags: I brought you your sleeve. # act: drawing-given
@@ -649,7 +655,7 @@ Pell: There's something I've wondered about, Lome. You left your bag in the dres
 
 Berit: Yes. It's in the hall cupboard.
 
-Pell: What was in it?
+Pell: I never looked. What was in it?
 
 * [I don't know. I've never opened it. # say]
 
@@ -667,7 +673,7 @@ SPINE: One has been meaning to.
 - what == "plaster-foot" && how == "name":
     Look at the plaster foot.
 - what == "plaster-foot" && how == "look":
-    It's a foot as long as your arm, in white plaster. It has had all its toes drawn by somebody who hates toes.
+    It's a foot as long as your arm, in white plaster. The toes were made by somebody who hates toes.
 - what == "school-board" && how == "name":
     Look at the notices.
 - what == "school-board" && how == "look":
@@ -705,19 +711,19 @@ SPINE: One has been meaning to.
 - what == "hall-tape" && how == "near":
     HANDS: Cloth tape. The stage kind.
 - what == "street-door" && how == "early":
-    Hedda: You can't get out that way. I'm in it.
+    Hedda: That's the way out. I asked you in.
 - what == "kitchen-door" && how == "early":
     Hedda: Don't you dare go round me.
 - what == "thing" && how == "early":
     Hedda: Admire the hall later. I'm stuck in it.
 - what == "reeds-tape" && how == "off1":
-    Hedda: Put it down. I'm waiting on the other side of it.
+    Hedda: Don't stop half way over. I go when you go.
 - what == "reeds-tape" && how == "off2":
-    HANDS: Up when we let go. Down when we hold.
+    HANDS: Not us. Feet. One at a time.
 - what == "reeds-tape" && how == "off3":
     In the kitchen the knocking goes on. It isn't in any hurry.
 - what == "reeds-tape" && how == "help":
-    Hedda: Let go, and it comes up. Hold, and you're standing on it.
+    Hedda: Pick it up, put it over the tape, and stand on it.
 }
 
 === function bark_brill_kitchen(what, how) ===
@@ -743,7 +749,7 @@ SPINE: One has been meaning to.
     { c06_stage:
     - "things": Ruth: Stay. She's worse if there's nobody to be rude to.
     - "talk": Ruth: Sit down. I haven't told you mine.
-    - else: Hedda: Out already? You've only had the easy ones.
+    - else: Hedda: Out already? I haven't said that it's over.
     }
 - what == "thing" && how == "early":
     Hedda: I said don't admire it.
@@ -774,11 +780,11 @@ SPINE: One has been meaning to.
 - what == "reeds" && how == "off1":
     Hedda: Not yet. Let it come to you.
 - what == "reeds" && how == "off2":
-    EAR: Five. That was three.
+    EAR: Five in all. Not five yet.
 - what == "reeds" && how == "off3":
-    Ruth goes round the same two notes until you're ready.
+    Ruth goes round the same two keys until you're ready.
 - what == "reeds" && how == "help":
-    Hedda: Four for the head, one for the feet, and one for luck.
+    Hedda: Four for the head, two for the feet, and then everything at once.
 }
 
 // Chapters one and two have a bark_ function for the stage already. The world should ask for c06_ and the name first
@@ -791,22 +797,22 @@ SPINE: One has been meaning to.
     BREATH: she'd hold it, all the way, and nobody would know
     SPINE: One does admire it. One mustn't say so.
 - what == "remake" && how == "try":
-    HANDS: She'd have to take it out in front of people.
+    HANDS: She'd have to take that hand out in front of people.
     BREATH: and everybody goes when it goes, and
 - what == "hedda" && how == "near":
     Hedda: You're in my light.
 - what == "ruth" && how == "near":
-    Ruth: I gave them my band. They gave me a cushion.
+    Ruth: I wrote them an hour of music. They gave me a cushion.
 - what == "casimir" && how == "near" && c06_stage == "stage":
     Casimir: Don't mind me. I'm only holding up the wall.
 - what == "oskar" && how == "near":
     Oskar: She hasn't blinked. I've been watching.
 - what == "ambrose-pairs" && how == "near":
-    HANDS: Hers is next to his. It always was.
+    HANDS: Hedda's is next to Ambrose's. It always was.
 - what == "tape-cross" && how == "near":
     HANDS: The same tape. It's the same tape.
 - what == "thing" && how == "early":
-    Pell: Porters first, Lome.
+    Pell: Not now, Lome.
 - what == "reeds-six" && how == "off1":
     Mags: Was that wind, or was that you?
 - what == "reeds-six" && how == "off2":

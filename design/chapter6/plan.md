@@ -162,7 +162,7 @@ Hedda stands at the edge of the four strips with her feet stuck. Berit is beside
 
 ## 5. Page by page
 
-About 2,300 words on a path, against 1,900 for chapter five. The difference is the tea, where the others are told. Nobody has timed it.
+About 2,350 words on a path, against 1,900 for chapter five. The difference is the tea, where the others are told. Nobody has timed it.
 
 | | Page | Place | What happens |
 |---|---|---|---|
