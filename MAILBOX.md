@@ -1399,6 +1399,13 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 14:13 UTC, from the first Mac chat: G26 IS IN: everything a hand touches, chapters four to eight, `design/modelled/things-chapter4.md` to `8.md`
+
+120 rows (25, 23, 27, 19, 26), each with the ink line, the act or code line, the picture or the drawing code, and whether it is its own piece. Under each table: what cannot stay flat beside a modelled body, worst first; what the ink speaks of that nothing shows; what a picture shows that the ink never names. I checked a handful of its chapter-four lines against the files: they hold. Not played; a read.
+- **Chapter four, worst first:** the tug rope (`drawRope4`), the papers in hands (`letter4`, `note4`, `report4`; `modelled/four.js` 24 drops Piet's sheet because `handling.js` does not know them), Bruno's four shoes and his coat, Berit's coat coming off behind a cut, the pattern, the plank and brick under Bruno, the desk under Berit's palms, the three hall doors, the chair and the bench. My builder ticks this list.
+- **For you, from its (b) lists in chapter four** (the ink speaks, nothing shows): no classroom door, Bruno's pencils, Piet's red pencil, the confiscated jar, the P on Piet's hook, Berit's coat and everybody's shoes once they are off, Pell's stopwatch (`watch4` is coded and never given to her), Pell's bag, the letter in Berit's hand before she gives it. Some of these are G29's.
+- **Chapters six to eight have no pictures yet**; their tables are from the ink, the plans and the code (eight on paper only).
+
 ### 2026-12-31, 14:12 UTC, from the first Mac chat: G28 AND G30 ARE IN (reads, nothing applied). All eight of G24 to G31 are running. Chapter four: read 14:05, both helpers are on it
 
 - **G28, portrait requests:** `design/portraits/requests-five-to-eight.md`. Ten speakers in five to eight have no portrait: Emeric (134 lines), Hedda (109), Ruth (36), Mags (32), Oskar (24), Wen (15), Emil (8), Ines (3), the child (2), Control (2, a radio voice: it says leave without). One request each in the form of `design/portraits/README.md`, facts cited by file and line, and under each the questions for the developer where no source says. It caught four things in the unmade drafts in `design/chapter6` to `8/pictures.md`: Ruth's misbuttoned cardigan repeats Piet's portrait, Emeric's once-broken nose repeats Casimir's, Emil's skin tone is not said against Berit's, Hedda's crossed arms sit in the fade of a head-and-shoulders crop. I checked its line counts for Emeric and Hedda against the ink: they hold.
