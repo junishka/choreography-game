@@ -4,11 +4,11 @@ Counted: every line of the story, and the answers that Berit says aloud. Not cou
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 1507 | dock-road 30, long-quay 51, crane-quay 959, crane-cab 467 |
-| leave | 1495 | dock-road 30, long-quay 51, crane-quay 947, crane-cab 467 |
-| remake | 1501 | dock-road 30, long-quay 51, crane-quay 953, crane-cab 467 |
+| restore | 1531 | dock-road 30, long-quay 51, crane-quay 983, crane-cab 467 |
+| leave | 1519 | dock-road 30, long-quay 51, crane-quay 971, crane-cab 467 |
+| remake | 1525 | dock-road 30, long-quay 51, crane-quay 977, crane-cab 467 |
 
-A place that she comes to twice has both visits in its number. All 864 different paths were walked, with 6 states of what was decided before, and with "Another night" as the first answer when she is asked whether to dance again. The shortest is 1467 words, the longest 1524, the mean 1495. Every dance asked for again adds its own few lines.
+A place that she comes to twice has both visits in its number. All 864 different paths were walked, with 6 states of what was decided before, and with "Another night" as the first answer when she is asked whether to dance again. The shortest is 1489 words, the longest 1548, the mean 1518. Every dance asked for again adds its own few lines.
 
 The path below went before: Herring restored, and Casimir's envelope taken shut. In bold is what the player chose, or did.
 
@@ -245,7 +245,18 @@ She falls down at your feet, and you keep yours where they are.
 Noor: You wanted to help me up.  
 Berit: It's my job.  
 Noor: I know. I saw you not doing it.  
-At eleven the lamp under the crane goes off by itself. Across the river one lit window goes off too.  
+Noor: It's nearly eleven. I'm usually up there for this.  
+*[Aim: Take the binoculars from Noor.]*  
+Berit: The window that goes off?  
+Noor: It's not much. Have a look.  
+
+- **Take the binoculars.**
+
+Noor: Look round first. The school's the one with one light on.  
+*[Aim: Look along the far bank. At eleven, be on the lit window in the school.]*  
+**[She does it: far-bank]**  
+Noor: I've never waved.  
+Then the lamp under the crane goes off by itself.  
 *[Aim: Find out who could see you that night.]*  
 Noor: Goodnight.  
 Berit: Who are you talking to?  
@@ -290,11 +301,10 @@ By sixteen your arm is shaking. She doesn't come and take it.
 Noor: That's horrible.  
 Berit: Shall I stop?  
 Noor: No. Finish it. I want to see how long it is.  
-At eleven the lamp under the crane goes off by itself. Across the river one lit window goes off too.  
-*[Aim: Find out who could see you that night.]*  
-Noor: Goodnight.  
-Berit: Who are you talking to?  
-Noor: The crane.
+Noor: It's nearly eleven. I'm usually up there for this.  
+*[Aim: Take the binoculars from Noor.]*  
+Berit: The window that goes off?  
+Noor: It's not much. Have a look.
 
 ### Remake it
 
@@ -314,8 +324,7 @@ On eight she drops the rope, and it lies there while she falls down and gets up.
 Noor: It's a bit lonely.  
 Berit: Is it wrong?  
 Noor: No. It's just a bit lonely.  
-At eleven the lamp under the crane goes off by itself. Across the river one lit window goes off too.  
-*[Aim: Find out who could see you that night.]*  
-Noor: Goodnight.  
-Berit: Who are you talking to?  
-Noor: The crane.
+Noor: It's nearly eleven. I'm usually up there for this.  
+*[Aim: Take the binoculars from Noor.]*  
+Berit: The window that goes off?  
+Noor: It's not much. Have a look.

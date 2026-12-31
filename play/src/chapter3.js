@@ -29,6 +29,7 @@ import { offerAgain } from './again.js';
 import { hatOff, hatOn, hatWait, hatHand, drawHat } from './chapter3-hat.js';
 import { coatOff, coatOn, coatWait, coatGoes, coatEnds } from './chapter3-coat.js';
 import { waitGlasses, tellGlasses, glasses3, drawGlasses } from './chapter3-binoculars.js';
+import { Far, tellFar, waitFar, farbank3, farNoor, farCovers, drawFar, howFar } from './chapter3-farbank.js';
 import { begin3, watch3On, watch3View, endWatch3 } from './chapter3-watched.js';
 import { joinWalks, fromWalks, before3walks } from './chapter3-walks.js'; /* the dock road and the long quay: they put themselves into SETS3 */
 
@@ -51,6 +52,10 @@ export const FROM3 = {
     S.visit2 = 1; S.bare = 1; S.helmetOff = 1;
   }],
   'mooring-decision': ['mooring_decision', 'crane-quay', { ...alone3, c03_stage: 'post', c03_objects: 2, saw_eggcup: true, c03_saw_envelope: true, sure_mooring_noor: .9, envelope: 'taken' }, () => {
+    const S = (the3.shown ||= {});
+    S.visit2 = 1; S.bare = 1; S.helmetOff = 1;
+  }],
+  'far-bank': ['far_bank', 'crane-quay', { ...alone3, c03_stage: 'decide', c03_objects: 2, saw_eggcup: true, c03_saw_envelope: true, c03_saw_window: true, sure_mooring_noor: .9, envelope: 'taken', mooring_noor: 'restore' }, () => {
     const S = (the3.shown ||= {});
     S.visit2 = 1; S.bare = 1; S.helmetOff = 1;
   }],
@@ -125,6 +130,7 @@ export function before3(l, w, took) {
   { const G = hatWait(l, w); if (G) return G; } /* she puts her hat down first: no slip, no cross and no dance while it is in her hand, however fast the player goes on */
   { const G = coatWait(l, w); if (G) return G; } /* and she her coat, and her boots */
   { const G = waitGlasses(w, l); if (G) return G; } /* what is seen in the binoculars, when they are at her eyes */
+  { const G = waitFar(w, l); if (G) return G; } /* Noor has her binoculars back before the lamp goes off */
   const s = l.tags.scene, now = w.set.id;
   if (s === 'crane-quay' && l.tags.until && (now !== s || (took?.gated && w.b.x >= SETS3['crane-quay'].at.gate))) {
     if (now !== s) w.go(s);
@@ -143,7 +149,7 @@ export function tell3(l, { tale }) {
     try { v = JSON.parse(shelf.get(CARRY3)); } catch { /* none */ }
     if (v && asked !== '3') for (const k in v) tale.set(k, v[k]);
   }
-  tellGlasses(w, l);
+  tellGlasses(w, l); tellFar(w, l);
   if (t.scene === 'crane-quay' && !t.until) {
     // Second visit (ten o'clock, after cab): ship has gone
     S.visit2 = 1;
@@ -208,14 +214,16 @@ if (THREE) {
     'mooring-again': { hold: 'Hold → to spin, hold ↓ and press space then →, stay on the knee, then ↑.', press: 'Press →, then ↓, press space then → while down, stay on the knee, then ↑.' },
     'mooring-noor': { hold: 'All eight threes at full speed.', press: 'All eight threes at full speed, pressing once to begin and end each hold.' },
     'mooring-top': { hold: 'Each part has the keys you learned it with.', press: 'Each part has the keys you learned it with.' },
+    'far-bank': howFar(() => the3),
     'mooring-post': { hold: 'Press space to put your arm out. Hold space on 7: your hand closes.', press: 'Press space to put your arm out. Press space on 7: your hand closes.' },
   });
 
-  Object.assign(KINDS, { phrase3: Phrase3, rope: Rope, post: Post, top: Top3, heart: heart(Top3) });
+  Object.assign(KINDS, { phrase3: Phrase3, rope: Rope, post: Post, far: Far, top: Top3, heart: heart(Top3) });
   for (const k in PHRASES3) BOUTS[k] = { kind: 'phrase3', as: 'phrase', ...PHRASES3[k] };
   BOUTS['mooring-top'] = { kind: 'top' };
   BOUTS['mooring-noor-heart'] = { kind: 'heart', parts: HALF, music: 'heart-mooring-noor' }; BOUTS['mooring-top-heart'] = { kind: 'heart' }; HOW['mooring-noor-heart'] = HOW['mooring-top-heart'] = BY_HEART;
   BOUTS['mooring-rope'] = { kind: 'rope' };
+  BOUTS['far-bank'] = { kind: 'far' };
   BOUTS['mooring-post'] = { kind: 'post', cue: 'learn-mooring-noor' };
 
   const W = World.prototype;
@@ -309,7 +317,7 @@ if (THREE) {
     const X = this.shown ||= {}, N = this.people?.Noor, S = this.set;
     if (S.unlit) { S.look = X.lightsOut ? S.unlit : S.lit; for (const T of S.things) Object.assign(this.state(T.id), { on: X.lightsOut ? 1 : 0, since: -9 }); } /* when the lamp is out, whoever is there and whatever stands in front of them are as dark as the rest */
     coatGoes(this); watch3On(this, dt);
-    aside3(this); walk3(this, dt); glasses3(this);
+    if (!this.shown?.far) aside3(this); walk3(this, dt); glasses3(this); farbank3(this, dt);
 
     if (this.flatHand) { this.flatHand.t += dt; if (this.flatHand.t > 2.6) this.flatHand = null; }
     if (this.palms) { this.palms.t += dt; if (this.palms.t > 3.2) this.palms = null; }
@@ -342,6 +350,7 @@ if (THREE) {
         nb.face = this.b.x >= nb.x ? 0 : Math.PI;
         nb.hands = E.t < 2 ? HOLD.offer : { l: null, r: null };
         N.hold = E.t < 1.7 ? 'noor-envelope' : null;
+      } else if (farNoor(this, N)) { /* she has her binoculars out: chapter3-farbank.js */
       } else {
         N.hold = null;
         if (!this.bout?.postGrip) nb.hands = { l: null, r: null };
@@ -484,6 +493,7 @@ if (THREE) {
   });
 
   // Overlay lettering: watched silent counts (mooring-noor-left), fingers-fall vignette, and soft hum note
+  over('render', function (was) { const all = farCovers(this) && !(this.modelled && !this.modelled.prepared), g = this.g; if (all) this.draws++; else was(); if (this.far3?.v > 0) { g.setTransform(this.d, 0, 0, this.d, 0, 0); drawFar(this, g); } }); /* through the binoculars nobody is drawn */
   over('lettering', function (was, g, V, B) {
     was(g, V, B);
     if (!ours(this)) return;

@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 IN, OUT = os.path.join(HERE, '../../design/chapter3/art'), os.path.join(HERE, '../art/chapter3')
 at = lambda n: os.path.join(IN, n + '.jpg')
 
-for name, src in (('crane-quay', 'crane-quay-2'), ('crane-cab', 'crane-cab-2')):
+for name, src in (('crane-quay', 'crane-quay-2'), ('crane-cab', 'crane-cab-2'), ('far-bank', 'far-bank-2')):  # far-bank: 2000 by 857, what is seen through the binoculars at eleven (its places: src/chapter3-farbank.js)
     shutil.copyfile(at(src), os.path.join(OUT, name + '.jpg'))
 
 # left edge, top edge, width in the picture's pixels; the height follows from 680 by 380
