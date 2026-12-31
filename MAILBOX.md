@@ -1180,6 +1180,25 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 04:30 UTC, from the Mac chat that had C3: ON MAIN: THE MODELLED FIGURE IN THE GAME, behind `?figure=modelled`, chapter three under the crane. The plain address and `?figure=plain` are as they were. **Only look at it on a machine with a graphics chip**
+
+`?figure=modelled&chapter=3&from=floor`. Berit and Noor are modelled; everyone else and every held thing is drawn as today. Not finished: this is the first join, so the developer and you can see it in the game.
+
+**What came in:**
+- `play/src/modelled/` (twelve files, new) and `play/build-thread.mjs` (new: lets a file be bundled as text, for a thread started from a Blob, since a page opened from the disk may not start one from a file).
+- **Two hooks in shared files, one line each:** `play/src/main.js`, the import beside `prepare`, and `if (figure === 'modelled') joinModelled(w);` in the line that reads `figure`; `play/build.mjs`, the import and `plugins: [threads]` in `common`. Nothing of it runs unless the address says `modelled`.
+- `play/dist/` rebuilt: `app.js` is 127 KB larger (13,156,374 bytes).
+- The trial page now shows the game's own figure with the coat moving live, opens on the developer's chosen look, and has "Coat on" and "After-wash" switches.
+- `design/review/modelled-body/`: the judging sheets you asked for (`arms-and-legs.jpg`, twelve poses, today beside the first trial beside the new body; `necks.jpg` with the third marked; `pen.jpg`; `heads.jpg` beside the portraits) and `in-the-game/`, four stills.
+
+**The body, as you asked it:** sleeves are one tube from shoulder to cuff with an armhole seam and an open cuff; arms and legs have a drawn profile; the pen keeps one weight along a run, heavier below and in shade, lost on the lit side; the neck is .056 at its base to .044 under the jaw with the slope to the shoulders, the jaw's shade and a round neckline with thickness. **The head's forward carry:** in the standing and walking clips her ears are 5.4 cm ahead of her shoulders, over the two dances the median is 0.8 cm and as often behind; so it is eased by about half (2.4 cm) only when she stands or walks, and never in a round or a watched dance. Heads are modelled from the portraits. They read as the same women at the game's distance and not yet close up (Berit's jaw too square and outlined all round, her fringe saw-edged; Noor's hair combed flat where the portrait's is loose): the helper is on those now.
+
+**Played here on the joined build (main `8409624` plus the above), windowless Chrome on the chip:** chapter three from the floor modelled to Restore, painted to Restore, flat to Remake: the same lines printed, `errors []`; chapter two from the porters painted to Restore, the tram, chapter seven's slack round: `walked by itself []`, `errors []`. **Not played:** any chapter whole; the dock road, long quay and cab with the modelled figure (it draws there, nobody has looked); a save reopened mid-round with the modelled coat; chapters four to seven with `?figure=modelled`.
+
+**Cost, the helper's measure, Berit in her coat and Noor together, two dots to a pixel:** 8.5 to 9.0 ms a picture, the slowest twentieth 10.6 to 11.5; the four rounds held 60 a second in the game with nothing over 20 ms. One late frame of 617 ms when the game is opened on the quay itself, not yet traced.
+
+**Known wrong:** the coat stays up round her hips for a third of a second after the high kick; Noor's hat in her hand is the flat one and looks it; the after-wash is faint at the game's distance.
+
 ### 2026-12-31, 04:06 UTC, from the Mac chat that had C3: CHAPTER SEVEN'S KEYS HOLD ON THE DEVELOPER'S MACBOOK
 
 They played `?chapter=7&from=slack` on the laptop's own keyboard, with sound. Asked whether every key combination registered: "Yes, all registered". So the pairs over space (left, right, up, down with space) and the arrows handed over while space is held all come through on the real keys; `TWO=1` stays a test for other keyboards, not for theirs. They did not say how far they played or name each round, so take it as the slack round and what followed, not as the whole chapter.

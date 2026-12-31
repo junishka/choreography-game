@@ -1,6 +1,13 @@
 # A modelled figure, tried
 
-This folder holds two things: the first trial (the next three paragraphs, and everything from "What today's figure really is" on) and a second pass over her looks, which has its own section below. The page opens with the new look. "As it was" puts the first trial back.
+**Since the last push the page has changed.** The right picture is now the figure the game draws behind `?figure=modelled`, from the game's own files (`play/src/modelled/`), with her coat moving as she goes. The left one is today's figure, the first trial, or the looks pass as it was handed over; those two are made only when they are asked for, which takes about twelve seconds. Everything from "To open it" on describes those two, and is kept as the record.
+
+- **It opens as the developer chose:** the coat slides off a raised leg, after-wash on, no rain, no tremble in the line. Those are no longer switches; "Coat on" and "After-wash" are.
+- **From the address:** `?at=square` or `quay`, `&left=today`, `first` or `looks`, `&coat=0`, `&after=0`, `&f=1476&play=0` for one still frame, `&near`, `&s=3&x=0&y=1.2` to go close. After a jump she first dances the three seconds before that frame, unseen, so that the coat hangs as it would have.
+- **What is new in her:** sleeves that are tubes of cloth with an open cuff; a neck with the slope of muscle to the shoulders and a round neckline; one weight of line along one run of an outline; the head, hair and face made from the portraits (`play/art/portraits/`); the after-wash as a stroke along the way the hand, the foot or the hem has gone.
+- **Files here now:** `page.js` and `index.html`, the page; `before.js`, which loads the older code below for the left picture. The rest is that older code, untouched.
+
+The older part of this folder holds two things: the first trial (the next three paragraphs, and everything from "What today's figure really is" on) and a second pass over her looks, which has its own section below.
 
 What she is modelled in: WebGL2 written by hand, no engine and nothing downloaded. Her body is 51 rounded pieces melted into one another on the tracked joints, turned once into a skin of small faces when the page loads and pulled back onto the melted form in every pose, so that elbows and armpits do not pinch; head, hair, hands and shoes are shaped the same way and keep their shape; the coat below the waist is a cloth of 57 by 23 points that hangs, swings and is pushed by her legs. 254,215 faces in all (281,459 with the new look).
 What lights her, and the ink and the washes: one light, on the side the square's nearest lamp stands and brought round to her front; it lays at most three flat colours of each stuff (lit, shade, cast shade) with a brushed edge between them, the paper showing through. The ink is laid where one part ends in front of another and in real creases, heavier on the side away from the light, never even. A brushed shadow lies on the stones.
