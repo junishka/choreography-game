@@ -14,6 +14,7 @@ No server is needed, and nothing is fetched at run time.
 | `?test=count` | one key, one cue, one figure. No story, no set (risk test 1) |
 | `?test=shop` | from the street on, always from there, never saved. Esc shows what the player did unasked |
 | `?from=name` | starts at one place, with what the player would have by then, and saves from there on, over any save that was there (the reload tests in `check/walk-test.mjs` rely on it): `training`, `tram`, `street`, `patten`, `shop`, `steps`, `decision`, `weighhouse`, `stage`. For the last two add `&as=restore`, `leave` or `remake` |
+| `?chapter=4` | chapter four by itself, from the street outside the school. Its `&from=` names are: `school-street`, `classroom`, `wait`, `things`, `school-hall`, `leap`, `back`, `all`, `piet-asks`, `piet-decision`, `report` |
 | `?chapter=2`, `?chapter=3` | that chapter by itself. Its `&from=` names are: two: `vold-street`, `studio`, `store`, `square`, `bench`, `lobby`, `porters`, `pell-asks`, `herring-decision`; three: `dock-road`, `long-quay`, `quay`, `cab`, `floor`, `noor-asks`, `mooring-decision`, `quay-home` |
 | `?test=list` | the same text as a list of choices, nothing to walk (risk test 2) |
 | `&figure=plain` | the flat stand-in figure, for quick tests. A machine that cannot draw the figure (no WebGL2, or the renderer fails) gets it too. The game does not watch its own speed: slow frames never make the drawn figure coarser or flat |
@@ -162,8 +163,9 @@ A wrong cross lets her halfway down and no further. Whoever it is shows faintly 
 | `dock-road` | chapter three's first: past the gate hut and along the stacks | to the right | `chapter3-walks.js` |
 | `long-quay` | chapter three: past the ship at the next berth to the red crane | to the right | `chapter3-walks.js` |
 | `long-quay` again | chapter three's last, at eleven, with the crane's lamp out: the way home | to the left | `chapter3-walks.js` |
+| `school-street` | chapter four's first: past the school's railings to the open gate, and in at it while ↑ is held | to the right | `chapter4-walk.js` |
 
-A line with `# by: <spot>` waits until she has walked as far as that and then says itself; the humming on the way home is one. Things on the way are looked at with L.
+A line with `# by: <spot>` waits until she has walked as far as that and then says itself; the humming on the way home is one. Things on the way are looked at with L. A spot with `up` is gone in at with ↑ held (space held, or the mouse on its line, does the same), and let go she stops.
 
 **Names on the voices' slips.** A passing remark by one of the five voices, or by Ambrose, has the name as a small label over the words, in the page's typewriter letters, and the words stay in the voice's own hand and ink (`this.said` in `world.js`).
 

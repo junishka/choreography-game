@@ -1,6 +1,6 @@
 # The pictures for chapter four
 
-Two places, one person, and four things looked at closely. In the order they are wanted: **the school hall, Piet, the classroom, the drawing on the blackboard, the report, the egg cup with chalk, the clock.** Everything else is drawn by the game.
+Three places, one person, and four things looked at closely. The third place, the street outside, was made last, by the developer, and is section 8. In the order they are wanted: **the school hall, Piet, the classroom, the drawing on the blackboard, the report, the egg cup with chalk, the clock.** Everything else is drawn by the game.
 
 Each brief can be pasted as it stands. Attach the pictures named with it. Make them in the conversation that made chapter one's pictures if it still exists. Three or four tries each; keep whichever surprises. Once a picture is chosen it is fixed, and the text bends to it.
 
@@ -78,6 +78,18 @@ The back: "The same egg cup by itself, empty, lying on its side, so that we see 
 Wanted only if there is time. A card, one side. 16:9.
 
 > Same hand and paper as the attached pictures. Seen from slightly below and close: a plain round school clock on a painted brick wall, white face, black hands, a thin black stroke for every hour and no figures at all. It says ten past four. The glass is open on its hinge like a small door, and there is a clean fingerprint in the dust on the tip of the long hand. No lettering, no numbers.
+
+---
+
+## 8. The street outside the school (`school-street`)
+
+Made by the developer on 31 December, after they had played the chapter ("there should be at least one entry walk"). There is no brief. `play/art/chapter4/school-street.jpg` is `art/school-street-source.jpg` without its paper and frame, 1868 by 870, cut by `play/tools/pictures4.py`. What the picture fixes:
+
+- A wet winter afternoon, already dark enough for the street lamp and for one window. It rains.
+- One way in: the gate, which stands open. The school's own door is behind the railings and nobody goes to it.
+- She comes from the left. On her way, in this order: the chalk hopscotch, half washed away; the red glove on a spike; two children's bicycles and a scooter in the rack; and one lit window upstairs, near the gate.
+- The pavement is 52 rows deep and she walks along its nearer side, in front of the lamp and the bicycles, over the chalk. A metre is 92 pixels there.
+- `art/school-street-source-2.jpg` is the same picture with the hopscotch whole, numbered and alight. Only that part of it is used (`hopscotch-lit.webp`), faded in while the page offers the chalk to be looked at. The words do not mention the numbers.
 
 ---
 

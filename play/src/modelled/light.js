@@ -9,6 +9,8 @@ const LONG = { lamps: [{ x: 6.7, y: 6.0, z: 3.5, far: 4.4, hue: '#ffe9c0', k: 1.
 export const PLACES = {
   'dock-road': { picture: 'dock-road-ground', lampRow: 130, floorRow: 590, foot: 870, tall: 876, // two street lamps, the first on our side of her, and three small ones behind; and the window of the hut
     air: () => ({ lamps: [{ x: 4.15, y: 5.4, z: 1.70, far: 4.4, hue: '#ffe6b4', k: .95 }, { x: 11.9, y: 5.7, z: -1.0, far: 4.4, hue: '#ffe6b4', k: 1.0 }, { x: 5.6, y: 5.1, z: -2.9, far: 2.6, hue: '#ffe0a8', k: .5 }, { x: 12.8, y: 5.0, z: -3.5, far: 2.6, hue: '#ffe0a8', k: .5 }, { x: 3.9, y: 1.7, z: -.4, far: 1.0, hue: '#ffdf9c', k: .5 }], dim: .52, rest: '#98a0b4', dark: '#0c0f16', wet: () => .85, lift: .38 }) },
+  'school-street': { picture: 'school-street-ground', lampRow: 130, floorRow: 740, foot: 864, tall: 870, /* chapter four's way in (the cloud session, 31 December; the Mac's to tune): a grey wet afternoon, one street lamp a little behind her, the pavement shining */
+    air: () => ({ lamps: [{ x: 6.5, y: 4.2, z: 2.45, far: 3.6, hue: '#f4ead2', k: .7 }], dim: .66, rest: '#a9adb6', dark: '#14161b', wet: () => .8, lift: .44 }) },
   'long-quay': { picture: 'long-quay-ground', lampRow: 130, floorRow: 560, foot: 870, tall: 876, air: () => LONG, out: () => LONG },
   'crane-cab': { picture: 'crane-cab-ground', lampRow: 220, floorRow: 660, foot: 942, // one lamp with a shade, on the wall by the window: low, near and warm; and the pale walls give some of it back
     air: () => ({ lamps: [{ x: 4.42, y: 1.82, z: .35, far: 1.35, hue: '#ffe4b4', k: 1.15 }], dim: .56, rest: '#a7a59c', dark: '#15130f', wet: () => 0, lift: .46, floor: .34 }) },

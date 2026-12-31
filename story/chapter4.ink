@@ -15,18 +15,29 @@
 VAR c04_objects = 0
 // Whether Berit offered Oskar for the tug-of-war. The game copies c03_oskar into it before this chapter starts.
 VAR c04_oskar = false
+// Whether she saw the lit window through Noor's binoculars. The game copies c03_saw_window into it in the same way
+VAR c04_saw_window = false
 // Where the chapter has got to, for the doors: "drawing", "learn", "things", "talk", "meet", "floor", "decide", "end"
 VAR c04_stage = "drawing"
 
--> piet_classroom ->
+-> school_street ->
+
+// ------------------------------------------------------------------
+=== school_street ===
+
+// NEW: scene school-street. What there is to look at on the way is in bark_school_street
+Piet Sorley danced the other half of Mooring, and he was looking straight at you that night. He teaches ten-year-olds now, on the far side of the river. # chapter: Mooring, his half # scene: school-street # way: Wednesday, ten to four. School is over. # music: rain-square # auto # aim: Find the way in to Piet's school.
+
+// NEW: she goes in while the up arrow is held (play/src/chapter4-walk.js)
+* [Go in at the gate. # at: school-gate # do: hold]
+
+- -> piet_classroom
 
 // ------------------------------------------------------------------
 === piet_classroom ===
 
 // NEW: scene piet-classroom
-Piet Sorley danced the other half of Mooring, and he was looking straight at you that night. He teaches ten-year-olds now, on the far side of the river. # chapter: Mooring, his half # scene: piet-classroom # way: Wednesday, ten to four. School is over. # music: off # until: Go in to the classroom. # aim: Find out what Piet saw that night.
-
-Piet: You're late. No, the clock's fast. You're exactly on time, I think.
+Piet: You're late. No, the clock's fast. You're exactly on time, I think. # scene: piet-classroom # way: In at the gate, and up the stairs. # music: off # until: Go in to the classroom. # aim: Find out what Piet saw that night.
 
 Berit: Hello, Piet.
 
@@ -496,6 +507,27 @@ It wasn't the shoes, or the man in row F, or the argument, or Piet. You're runni
 
 // ------------------------------------------------------------------
 // Said in passing. One function for each scene id. how: near, pass, touch, run, back, early, name, look, try, help, off1, off2, off3.
+
+=== function bark_school_street(what, how) ===
+{
+- what == "hopscotch" && how == "name":
+    Look at the chalk.
+- what == "hopscotch" && how == "look":
+    Somebody chalked a hopscotch on the pavement. The rain has taken most of it.
+    KNEE: Don't.
+- what == "glove" && how == "name":
+    Look at the red glove.
+- what == "glove" && how == "look":
+    A red glove on a railing spike. Somebody kind put it there. It looks as if it's waving.
+- what == "bikes" && how == "name":
+    Look at the bicycles.
+- what == "bikes" && how == "look":
+    Two bicycles and a scooter are still in the rack. Somebody is being kept in.
+- what == "lit-window" && how == "name":
+    Look up at the lit window.
+- what == "lit-window" && how == "look":
+    One window is lit, upstairs. {c04_saw_window:From the crane it was the only one.|That will be him.}
+}
 
 === function bark_piet_classroom(what, how) ===
 {
