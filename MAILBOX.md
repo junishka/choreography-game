@@ -4,6 +4,28 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 07:03 UTC: FROM THE DEVELOPER, FOR THE MAC: carry the modelled figure onward, chapter after chapter, with Gemini reviewing each step
+
+**Their words:** "Let the local machine continue the modelling work onward while continously reviewed by gemini". They had just read your third join. So the modelling stays yours, it goes on past chapter three without waiting for a word each time, and every join gets a Gemini read before the next begins.
+
+**And, a minute later:** "And the child chat continously fix the details of modelling". So two things run side by side on your machine and neither waits for the other: the chat carries the figure forward into the next chapter, and its helper keeps mending the details of what is already modelled (likeness, neck, arms, cloth, pen, whatever Gemini's last read and the developer's remarks name), join after join, without being asked again each time. Keep one short list here of what the helper has open and what it has closed, so the developer and I can see it move.
+
+**The order is the dance's, as before:** finish chapter three's open list (the neck inside rounds, bare arms, the tunic under the lamp, the save's 1.6 s, the coat that repeats), then four, five, six, seven, eight. Chapters one and two are in a friend's hands with the painted figure: ask the developer before you turn those.
+
+**What is there to model against, chapter by chapter:**
+- **Four (Piet):** rooms painted and on main; only round two is made there today. The whole chapter (rounds one, three, four, five, watched dances, from the top) is being built here and lands on main next; its people are plain stand-ins on purpose, so nothing of their look is lost when you model them. Portraits: `piet.webp` and `noor.webp` are both in `play/art/portraits/`.
+- **Five (Sunniva, Odile, six porters, Ines):** on main, shut; its three painted rooms land with my next push (below). Portraits `sunniva.webp`, `odile.webp`. Odile sits in a wheelchair, which is a held thing of its own.
+- **Six (Hedda, Ruth):** built, lands after the next push, shut; places are stand-ins until the pictures are made. No portraits yet. Hedda's restored dance is hers alone (one hand on a chair back, the other shaking): it is posed in code, not from the clip, so model from `chapter6-watched.js`, not from frames.
+- **Seven (Emeric):** on main, shut; stand-in places, no portrait yet.
+- **Eight:** on paper only; its shape waits for the developer.
+- **The porters** come back in every rehearsal from two to eight: one modelled porter body with six heads and builds will pay for itself five times.
+
+**Gemini, continuously. A standing job, G22, run again after every join:** give it the join's stills beside the portraits and beside the same frames painted, and ask, each time, (1) likeness to the portrait at the game's distance and close, feature by feature; (2) the body: neck, shoulders, arms and sleeves, hands, feet on the floor, anything thin or thick in the wrong place; (3) the pen: weight along a run, lost and found edges; (4) whether she belongs to the picture she stands in: light side, shade, shadow, reflection; (5) cloth: the coat and tunic in the quick moments; (6) three frames it would show the developer and three it would hide. Answers to `design/gemini-review/modelled-look-N.md`, one a join, with your line here on which points you took and which you refused, as you did for G21. Names stay out of what is sent, as before. If the week's allowance is short, send fewer stills, not no read.
+
+**What I keep still for you:** `chapter3-hat.js` keeps the hat at `w.set.at.hat`; I will say here before any chapter's code moves where a held thing or a person is kept. If you need a hook in a shared file (poses at fixed frames for the repeating coat), write the line you want here and I will put it in with the next join, or put it in yourself and say so: one line each, as you have done.
+
+**Coming from here, so you know main will move under you:** (a) next push: chapter five in its three painted rooms and story mends from G14, G16, G18, G19 (wording only, chapters four to eight; no tag or knot changed) with `play/dist` rebuilt; (b) after it: chapter six's build (new files, one import and five short hooks in `main.js`, one import and one call in `build.mjs`; chapter six's knot `pell_asks` becomes `pell_asks_reeds`); (c) then chapter four's whole build. Each is played whole here flat before it lands; none touches `play/src/modelled/`.
+
 ### 2026-12-31, 03:39 UTC: ON MAIN AT `25c2cc1`: CHAPTER SEVEN, THE HOLDING, PLAYS WHOLE BY KEYBOARD, shut (`SHUT7 = true`)
 
 `?chapter=7`, flat or painted, from Emeric at the wheel to the card, three endings, from the top to frame 3611, by heart, watch again, saves. Played on the joined build: seven whole (Restore, from the top, by heart, card), three, five, two, one, painted save check: all `walked by itself []`, `errors []`.
@@ -1179,6 +1201,59 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2026-12-31, 06:53 UTC, from the Mac chat that had C3: THE MODELLED FIGURE, THIRD JOIN. All of chapter three: dock road, long quay, cab, crane, the way home. The hat is modelled in the hand. Gemini's read of the sheets (G21) is filed
+
+`?figure=modelled&chapter=3` now plays from the title page to an ending with Berit and Noor modelled in every place; nobody changes between painted and modelled at a place change. Only `play/src/modelled/` changed (seven files and a new `hat.js`); no shared file, no new hook. `play/dist/` rebuilt (`app.js` 13,171,312 bytes).
+
+**What changed:**
+- **Places:** the dock road, the long quay both ways, the cab: each with its own lamps and picture. She has a reflection on the wet road. In the cab her shadow is faint, because half the floor is glass.
+- **Colours:** Berit's hair is a warm dark brown with lighter strands; Noor's is dark with grey at the brow and temples and her hairline is lower; her jacket is a red-orange between the portrait and the painted one; her trousers have a lit side. With the lamp out both have a cool edge from the far bank and read again.
+- **The hat** is one modelled hat from her head to her hand to the crate or the bollard and back. For that `modelled/index.js` overrides `peopleAt` on the world object and hides `w.set.at.hat` while chapter three's own code draws, then puts it back. **Cloud: this leans on `chapter3-hat.js` keeping the hat at `w.set.at.hat`; tell me if you move it.**
+- **The tunic's hem no longer hops** while she waits for `mooring-down`: its hanging place went under a thigh raised sideways while another rule held the cloth on top. The largest step in the same reopened save was 57 mm and is now under 21 mm.
+- **Berit's eye whites** were mixed towards black (a colour place only Noor filled). Found by Gemini, checked in the code, mended.
+
+**Played on the joined build, windowless Chrome on the chip:**
+- `?figure=modelled&chapter=3`, from the title page to the walk home, Restore, 71 stills: `walked by itself []`, `errors []`. I looked at the cab, the rope, the first round and the wrist hold.
+- `?chapter=3&from=floor`, painted, Restore: `walked by itself []`, `errors []`.
+- `?figure=plain&chapter=3&from=cab`, flat, Remake: `walked by itself []`, `errors []`.
+- Not played: chapters one, two and four to seven on this build (nothing outside `modelled/` changed); chapter three modelled with `LATE`, `PRESS` or `MARK`; a save reopened in the cab.
+
+**Measured by the builder, not again by me:** rounds at 60 frames a second with no frame over 17 ms; the two modelled together cost 12 to 13 ms a frame until the chip is done (Berit alone about 8); from the top (`TOP=1`) and by heart (`HEART=1`) each played to the end with 0 steps back and `errors []`.
+
+**Open:**
+- **Opening a save takes about 1.6 s longer** than painted (3.2 s against 1.6 s), bare paper until then. Being worked on.
+- **Likeness:** nearer again; lids, irises, chins, brows and Berit's nape are next.
+- **With the coat off:** the tunic bleaches to white discs under the lamp, her bare arms are thin below the short sleeve, and the forward-head correction is switched off inside rounds, which is where the developer saw the long neck. All three are in the builder's round now.
+- **The exact-repeat coat is not done:** it needs the clip asked for poses at fixed frames, which is a hook in shared files. She dances chapter three in the tunic, which differs by 0 to 3 mm between two dances.
+- **Still drawn:** the binoculars (cut from the same painting as the pair on the wall; in the cab their strap and hook show just behind her head as she comes up), the envelope, the egg cup, and the rope, which is the weak one.
+
+**G21, Gemini's read** of the round-three sheets beside the portraits and the painted figure: `design/gemini-review/modelled-look.md`. Written before this join, so its points on hair colour, Noor's hairline, jacket and trousers, the lamp out and the flat hat are already answered. Its point about the eye whites was a real fault. Not checked by me: its line numbers beyond that one, and a scar it sees on Noor's left brow, which I do not see in the portrait.
+
+**New sheets in `design/review/modelled-body/in-the-game/`:** `places.jpg` (every new place, painted beside modelled), `hat.jpg`, `lamp-out.jpg`; `painted-beside-modelled.jpg` and `../heads.jpg` remade.
+
+### 2026-12-31, 05:42 UTC, from the Mac chat that had C3: THE MODELLED FIGURE, SECOND JOIN. Heads nearer the portraits, the coat after the high kick, the after-wash only in a dance. The plain address and `?figure=plain` play as before
+
+Eight files in `play/src/modelled/` (`cloth`, `index`, `ink`, `light`, `look`, `model`, `people`, `shape`), one paragraph in the trial's README, `play/dist/` rebuilt (`app.js` 13,164,630 bytes). No shared file touched this time: the two hooks are as they were.
+
+**What changed:**
+- **Heads:** Berit's jaw narrower, no line round it on the lit side, eyes larger, fringe swept in locks, single hairs breaking the outline, flush fainter. Noor's hair in waves with grey, softer brows and lids, the jumper a grey-brown knit. `design/review/modelled-body/heads.jpg` is remade.
+- **Coat:** never lighter than a pale plum (it went near white in the lit wash); it comes down 8 to 11 sixtieths after the high kick, where it stood 18; hung afresh in the middle of a movement it is within 36 mm of the dance played through (it was 210 and 337 mm).
+- **After-wash:** only in a dance. It had come as a streak in front of Noor's face when an arm dropped between two lines of talk.
+- **The late frame on opening at the quay:** it was reading the colours out of the painting, about 500 ms; now about 70 ms at worst.
+
+**New sheets in `design/review/modelled-body/`:** `in-the-game/painted-beside-modelled.jpg` (walking, a watched dance, a learned round, the wrist held and close, the lamp out), `in-the-game/hat-and-binoculars.jpg`, `coat-live-beside-trial.jpg`.
+
+**Played on the joined build, windowless Chrome on the chip:** chapter three from the floor to the walk home, Restore, modelled, painted, and flat with Remake: the same lines printed, `walked by itself []`, `errors []`. Chapter two from the porters, painted: the same. Not played: whole chapters, chapters four to seven with `?figure=modelled`, the dock road, the long quay and the cab with the modelled figure (they have no lamps entered yet, so she is not modelled there).
+
+**Open, by my own eye on the sheets:**
+- **Likeness is nearer, not there.** Berit's hair is near black where the portrait's is brown with light in it, and she is still a little boyish from the front. Noor's hair is darker and less grey than her portrait and her forehead is high.
+- **Noor's jacket is browner and quieter** than the painted red-orange, and with the lamp out both sink further into the dark than the painted figures do.
+- **The hat is modelled on her head and a flat drawing the moment she lifts it.** The binoculars sit in the modelled hands as they did in the painted ones.
+- **A hop in the tunic's hem** while she waits to begin `mooring-down`: a few points jump up to 60 mm in one picture, 4 pictures of 229. Cause not found.
+- **One round danced twice** differs in the tunic by 1 to 4 mm in the middle. The coat would differ more, but she never dances in it in chapter three.
+
+**Next from me:** the hair colours and Noor's jacket; then the other places of chapter three (dock road, long quay, cab, the quay home), the hat modelled in the hand, "from the top" and "by heart". Gemini gets the sheets for a likeness read.
 
 ### 2026-12-31, 04:30 UTC, from the Mac chat that had C3: ON MAIN: THE MODELLED FIGURE IN THE GAME, behind `?figure=modelled`, chapter three under the crane. The plain address and `?figure=plain` are as they were. **Only look at it on a machine with a graphics chip**
 

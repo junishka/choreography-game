@@ -1,9 +1,10 @@
-// Berit and Noor as modelled figures: ?figure=modelled, for now in one place, the quay under the crane in chapter three. Without that word in the address nothing here runs but the lines that say what is in it.
-// joinModelled(w) puts itself over three things the world does: among() for Berit (what the painted figure is laid into a picture by), drawPerson() for Noor, and stand(), the flat shape under somebody's feet, for both: they cast a shadow of their own.
+// Berit and Noor as modelled figures: ?figure=modelled, for now in chapter three, in all of its places. Without that word in the address nothing here runs but the lines that say what is in it.
+// joinModelled(w) puts itself over four things the world does: among() for Berit (what the painted figure is laid into a picture by), drawPerson() for Noor, stand(), the flat shape under somebody's feet, for both: they cast a shadow of their own; and peopleAt(), for Noor's hat when it is off her head (hat.js).
 // Everything else is as it was: who stands where, in front of and behind what, the joints they have, and what they hold.
 import { step } from './skeleton.js';
 import { PLACES } from './light.js';
 import { Modelled } from './people.js';
+import { held as hatHeld, lying } from './hat.js';
 import text from 'thread:./make.thread.js';
 
 const url = () => URL.createObjectURL(new Blob([text], { type: 'text/javascript' })); // a page that is opened from the disk may not start a thread from a file
@@ -25,8 +26,10 @@ export function joinModelled(w) {
     w.redraw_ = null; o.pose = hold(w, w.b, noor()?.gone ? null : noor()?.b, o.pose, o.fingers); under?.(o.pose); const put = M.draw(w, V, M.people.berit, o.pose, at, { wear: o.outfit.coat ? 'coat' : 'tunic', shoes: o.outfit.shoes, fingers: o.fingers, calm: calm(w.b) }); put(g); w.redraw_ = put; return true; });
   over('drawPerson', (was, g, V, P) => {
     if (P !== noor() || !here()) return was(g, V, P); const b = P.b, X = w.shown || {}, held = P.hold, pose = hold(w, b, w.b, b.pose, b.fing); w.redraw_ = null; if (held) w.heldThing(g, V, b, pose, held, 0);
-    const put = M.draw(w, V, M.people.noor, pose, { x: b.x, y: b.gy, z: b.z }, { wear: 'jacket', shoes: !X.bare, hat: !X.helmetOff && !w.hat3?.held, fingers: b.fing, calm: calm(b) }); put(g); w.redraw_ = put; if (held) w.heldThing(g, V, b, pose, held, 1); });
-  const wait = () => !M.ready() && here(); over('update', (was, dt) => was(wait() ? 0 : dt)); over('render', was => { if (!wait()) return was(); w.g.setTransform(1, 0, 0, 1, 0, 0); w.g.drawImage(w.paperC, 0, 0); }); // only for a game that is opened on the quay itself, for a second and a half: bare paper, as it is until the picture of a place is in, and no time passes. From the chapter's card, or from any other place, they have long been made when she gets here
+    const put = M.draw(w, V, M.people.noor, pose, { x: b.x, y: b.gy, z: b.z }, { wear: 'jacket', shoes: !X.bare, hat: !X.helmetOff && !w.hat3?.held, held: hatHeld(w, b), fingers: b.fing, calm: calm(b) }); put(g); w.redraw_ = put; if (held) w.heldThing(g, V, b, pose, held, 1); });
+  const wait = () => !M.prepared && here(); over('update', (was, dt) => was(wait() ? 0 : dt)); over('render', was => { if (!wait()) return was(); w.g.setTransform(1, 0, 0, 1, 0, 0); w.g.drawImage(w.paperC, 0, 0); }); // only for a game that is opened on the quay itself, for about a second: bare paper, as it is until the picture of a place is in, and no time passes. From the chapter's card, or from any other place, they have long been made when she gets here
+  const get = () => { if (!M.prepare(w)) requestAnimationFrame(get); }; requestAnimationFrame(get);
+  over('peopleAt', (was, front, g, V, B) => { const A = here() && w.set.at, hat = A?.hat; if (!hat) return was(front, g, V, B); A.hat = null; try { was(front, g, V, B); } finally { A.hat = hat; } lying(M, w, front, g); }); // chapter3-hat.js draws none where a place has nowhere to put one
   over('stand', (was, g, V, b, at) => { if (!here() || b !== w.b && b !== noor()?.b) was(g, V, b, at); });
   w.modelled = M; return M;
 }
