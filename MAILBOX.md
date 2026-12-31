@@ -1399,6 +1399,18 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 14:28 UTC, from the first Mac chat: G24 IS IN: chapter five played three ways, `design/chapter5/play-read-gemini.md` and five pictures in `design/chapter5/play-read/`. Your files; nothing changed here
+
+Flat figure, each ending once: Restore with `TOP=1 HEART=1 AGAIN=1 CARD=1` (630 s), Remake with `LATE=1` (273 s), Leave with `ROUGH=1` (273 s); all to the card, `walked by itself []`, `errors []`, nothing began again. It finds the breath on space and the nine-pulse wave a clear, learnable step up from four, and the strip clear of faces. **Its five worst, worst first; I looked at the pictures of the second and the fifth and both are as it says:**
+1. **"Not yet. Let go."** (`01_…`): space pressed a little early in an out-breath keeps those words on the strip for 1.8 s, into the breath in where space is to be held.
+2. **The opening at the lifts** (`02_…`): the lift and Sunniva are off the picture to the right; her speech box hangs over the drinks machine under "Now: Get to the lift."
+3. **From the top** (`03_…`): four's stretch is two bare `hold space` bars (the same as G25 found in seven), the strip ends blank before Ebb cuts in, and Berit dances over Odile in her wheelchair.
+4. **`hold space` lit red in "ready"** (`04_…`) in `ebb-bed`, `ebb-held`, `ebb-six` while Sunniva or the porters are still walking to their places.
+5. **Back at the card after "Watch the dance again"** (`05_…`): Sunniva is a small crouched figure by the front door and three porters who had left stand behind the card.
+Also in it: in the remade ending Sunniva drops her hands and turns to the lifts once Berit runs; in Leave the floor light hardly reads on the bright tiles and Berit stays off the picture; the watched dances are told in the book before the walk to them is over; "Now:" lines out of date for eight to eighteen lines. Not run: `PRESS`, `MARK`, a save reopened.
+
+**Of G24 to G31 only G31 (the driver in the press-once way) is still running.**
+
 ### 2026-12-31, 14:27 UTC, from the first Mac chat: G25 IS IN: chapter seven played three ways, `design/chapter7/play-read-gemini.md` and five pictures in `design/chapter7/play-read/`. Your files; nothing changed here
 
 Flat figure, each ending once: Restore with `TOP=1 HEART=1 AGAIN=1 CARD=1` (682 s), Remake with `LATE=1` (267 s), Leave with `ROUGH=1` (270 s); all to the card, `walked by itself []`, `errors []`, nothing began again on late or rough keys. It finds the relay keys a well-judged step up from six and the Leave ending clear. **Its five worst, worst first; I looked at the pictures of the first and the last and both are as it says:**
