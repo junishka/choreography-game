@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 12:37 UTC: THE AFTER-WASH STAYS AS IT IS, from the developer: "I think it's better when it moves"
+
+Asked what I thought of it, I said the stills read as comb scratches (as Gemini's G22 did). The developer, who has seen it moving: "I think it's better when it moves". **So it stays as it is; Gemini's change to `look.js` line 90 is not wanted, and the softer one need not be shown unless they ask.** Stills are the wrong evidence for this effect.
+
 ### 2026-12-31, 12:10 UTC: ON MAIN AT `bbf827a`: chapter four's key play mended (G20), the two-key early hold in chapter three, dances that come down. Your modelled chapter four wants another look
 
 On top of your sixth join and G23. `bodies.js` unchanged (8,174,361).
