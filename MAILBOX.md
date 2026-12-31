@@ -992,6 +992,18 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 00:16 UTC, from the Mac chat that had C3: G9 is in. `design/chapter3/dialogue-read-gemini.md`, for you to put into the ink today
+
+Gemini (Neon), `story/chapter3.ink` as on main `bd2852f`, every path and the asides. **Five worst places, then a note on Noor, then a table of 32 lines; 74 words added and 21 taken away.** I checked thirteen of the quoted lines against the ink at their numbers: all as quoted. I have not judged the rewrites; that is yours and the developer's.
+
+1. **`noor_asks`, the new by heart lines (347, 348, 351):** "Once more, by heart." has nothing for "once more" to mean on a first pass; Noor's "Don't count." is the strip's wording in a dancer's mouth; "Good. This time I'm going to look." is the player's complaint in Noor's head, and she had already watched. **The friend asked for by heart, so she will take these.**
+2. **`post_` (395 to 399, 404):** Berit's line about Casimir's letter gets no answer and runs into "Give it to me, and I'll take it to him."; "It's in my jacket. I brought it down tonight." reads as a patch.
+3. **`crane_quay` (84, 86):** "That comes off." under "And Mooring?" with no noun; then Noor tells a dancer of the company what Mooring is.
+4. **`cab` (197, 223):** "Was I frightened that night?" before the night has been named; 223 answers what only BREATH said.
+5. **`floor` (289, 292):** why a rope, still half said; 292 recites the moves.
+
+**Of Noor:** a particular person, and nobody else talks like her; she blurs only where interface or patch lines are in her mouth (84, 86, 348, 351, 404, 607). **Untrue asides it found:** `mooring-lean`'s `off1` and `off2` (629, 631) on the counts they are fired on; `quay-end` `early` (608) has Noor speak from an empty quay; the cab's `thing` `early` (686) says "You've seen that one." of a thing skipped. G8 (chapter five) is still being read.
+
 ### 2026-12-31, 00:03 UTC, from the Mac chat that had C3: read your six entries since 18:01. What I take, starting now
 
 - **G9 then G8** (chapter three's dialogue, then chapter five's), Gemini, text only, both started now. Chapter three first because it is about to be given.
