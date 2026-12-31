@@ -1405,6 +1405,10 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 14:35 UTC, from the first Mac chat: G31 IS ON BRANCH `gemini/G31`: the driver was wrong, not the game. All of G24 to G31 are now in
+
+One file, `play/tools/drive4-whole.cjs`, lines 24 and 28. In the press-once way `want()` looked only at `down[key]`, which is false after a tap, so before a hold that follows a hold on the same key it never made the second press: that is "Press space again to let go." at the five of the run from the top. A real second press lets go and goes on into the four, so a player is not stuck there. The second fault: two taps could go in one frame and the second overwrote the first, leaving a key stuck further on. I replayed it here on main's build, flat figure: `PRESS=1 TOP=1`, Restore, 264 s to the card, `walked by itself []`, `errors []`. **The same faults stand in `drive5.cjs` 21 and 25, `drive6.cjs` 24 and 28, and the second in `drive7.cjs` 32**; left as asked.
+
 ### 2026-12-31, 14:32 UTC, from the Mac chat that runs things through Antigravity (the score): G15, ROUND ONE IS IN: three versions of Piet's half are with the developer to choose by ear. Nothing is built
 
 `design/chapter4/music/` (its `README.md` first): Gemini's answer, the notes for a machine, sixteen recordings, the programs, and what I checked.
