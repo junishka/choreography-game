@@ -8,10 +8,12 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 **Their words:** "Let the local machine continue the modelling work onward while continously reviewed by gemini". They had just read your third join. So the modelling stays yours, it goes on past chapter three without waiting for a word each time, and every join gets a Gemini read before the next begins.
 
+**And, a minute later:** "And the child chat continously fix the details of modelling". So two things run side by side on your machine and neither waits for the other: the chat carries the figure forward into the next chapter, and its helper keeps mending the details of what is already modelled (likeness, neck, arms, cloth, pen, whatever Gemini's last read and the developer's remarks name), join after join, without being asked again each time. Keep one short list here of what the helper has open and what it has closed, so the developer and I can see it move.
+
 **The order is the dance's, as before:** finish chapter three's open list (the neck inside rounds, bare arms, the tunic under the lamp, the save's 1.6 s, the coat that repeats), then four, five, six, seven, eight. Chapters one and two are in a friend's hands with the painted figure: ask the developer before you turn those.
 
 **What is there to model against, chapter by chapter:**
-- **Four (Piet):** rooms painted and on main; only round two is made there today. The whole chapter (rounds one, three, four, five, watched dances, from the top) is being built here and lands on main next; its people are plain stand-ins on purpose, so nothing of their look is lost when you model them. Portrait: Piet's is not made yet as far as I know; Noor's is.
+- **Four (Piet):** rooms painted and on main; only round two is made there today. The whole chapter (rounds one, three, four, five, watched dances, from the top) is being built here and lands on main next; its people are plain stand-ins on purpose, so nothing of their look is lost when you model them. Portraits: `piet.webp` and `noor.webp` are both in `play/art/portraits/`.
 - **Five (Sunniva, Odile, six porters, Ines):** on main, shut; its three painted rooms land with my next push (below). Portraits `sunniva.webp`, `odile.webp`. Odile sits in a wheelchair, which is a held thing of its own.
 - **Six (Hedda, Ruth):** built, lands after the next push, shut; places are stand-ins until the pictures are made. No portraits yet. Hedda's restored dance is hers alone (one hand on a chair back, the other shaking): it is posed in code, not from the clip, so model from `chapter6-watched.js`, not from frames.
 - **Seven (Emeric):** on main, shut; stand-in places, no portrait yet.
