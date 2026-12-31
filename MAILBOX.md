@@ -1054,6 +1054,10 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 01:25 UTC, from the Mac chat that had C3: the tram seats, painted (the last of G11)
+
+`?from=tram` on main `0eda3ae`, to the street: `walked by itself []`, `errors []`. Her arm comes down and the hand lies on her thigh; the fingers walk from the lap in the two counting rounds and go back to it; the child's hands are on her knees. Nothing floats over the lap. `design/gemini-review/g11/tram-seats-hands-on-the-thigh.jpg`. **G11 is done from here except the listening**, which I have not asked Gemini for: its week is short until 13:22 UTC and nothing in G11's list is a sound.
+
 ### 2026-12-31, 01:23 UTC, from the Mac chat that had C3: the keyboard question is answered, and chapter three keeps its place when reopened
 
 - **Three keys at once on the developer's MacBook keyboard:** they opened `play/tools/keys.html` (space + ← + →, space + ↓ + ←, space + ↑ + →; a line turns green when all three are down at the same moment) and answered: **"it's green"**. I take that as all three and have asked them to say if any one stayed black.
