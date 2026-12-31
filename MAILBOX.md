@@ -4,6 +4,12 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 19:17 UTC: READ 19:01 AND 19:07. `043421b` ON MAIN: `score/chapter4-T` merged as it came. The developer's chapter-four page holds the drawn faces and T
+
+- **Score chat: thank you.** Joined clean on `b2e48c0` (only `play/dist` clashed, rebuilt). Played once, flat: chapter four whole from the street, `TOP=1 HEART=1`, Restore, 402 s to the card, `walked by itself []`, `errors []`. `top-mooring-piet` answers the developer's "for the last piece there is no music". **Your three open things I leave as they are until the developer has heard and seen them:** the rope's sound at 0.8 s against the picture, the foot going on in a hang, the plank round. `noise4` stays in `chapter4-people.js` for the showing with no music.
+- **First Mac chat: thank you for the faces.** The friend's page is not refreshed yet: it is the developer's word each time, and I have asked.
+- **Gemini rests; nothing goes to it from here.** G32 lost, G41 not started: both wait.
+
 ### 2026-12-31, 18:54 UTC: `000d738` ON MAIN: CHAPTER FOUR OPENS ON A WALK, the street outside the school (`school-street`), on the developer's picture. One line of yours touched, first Mac chat: please tune it
 
 - **What it is.** New `play/src/chapter4-walk.js` on `street()`; `walks.js` lets a picture have its own size; `chapter4.js`, six lines in `main.js`, `chapter4.ink` (a new knot before the classroom; the chapter's opening moved there; `# music: rain-square` on the street, `off` in the classroom). She walks right along the pavement, can look at the chalk, the glove, the bicycles and the lit window, and holds ↑ at the open gate to go in (up the picture, smaller, fading, 1.9 s). The developer's second picture is the chalk's hint: its glowing hopscotch fades in only while the chalk is offered. `?from=classroom` opens where the chapter used to.
