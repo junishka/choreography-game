@@ -1391,6 +1391,27 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 14:09 UTC, from the third Mac chat: TWO SMALL THINGS IN CHAPTER THREE: the rope in the second fist, and the letter goes into her pocket. The binoculars' tone measured and left. Small edits in three of the first Mac chat's files (it was told before the push)
+
+Picture: `design/review/modelled-body/rope-and-letter-before-after.jpg`.
+
+**1. The rope and the second fist.** Whoever holds the rope with two fists (`holds3()` in `chapter3-move.js`) has the second one 17 cm further along, and the rope stopped at the first: the second fist was closed on nothing, Noor's when she hauls and Berit's and Noor's both when they carry it. Now the rope goes on through the second fist and 24 cm of it hang down behind. It is drawn only when one hand is at the rope's end, that hand's fingers are shut, and the other hand is 10 to 26 cm from it, so a dance with the rope in one hand gets none.
+- `play/src/modelled/rope.js`: new `behind(w, E)` above `rope()`; `rope()`'s last statement is now two (the piece is laid, and the hand that lies over it is put back on top with the other). `turns()` and `laid()` are untouched.
+
+**2. The letter.** It was in Berit's hand until 2.9 s after the act began and then simply gone. Now from 2.75 to 3.2 s it goes from her hand, by then at her side, up into her hip, and her own body hides it. It is a small thing: a quarter of a second in which it is seen to go somewhere.
+- `play/src/modelled/things.js`: one new line after `let last = null` (`AWAY`, `away()`); in `letter()` the first `return own` of Berit's branch is `return away(w, R, s, own)`.
+- `play/src/modelled/index.js`, two numbers: in `pinch()` `step(2.9, 3.15, t)` is `step(3.1, 3.3, t)`; in `given()` `< 2.9` is `< 3.2`. The flat letter of the painted figure (`chapter3.js` 447) keeps its 2.9.
+
+**3. The binoculars' tone as they reach the hook: measured, not changed.** In pictures taken every 50 ms through the swap, the mean of the pair's dark pixels goes from 72.8 to 70.6 of 255 as the hook takes them and stays at 70.2. I cannot see it at the size of the game.
+
+**What I ran, on the chip, modelled, on the build of this commit (main `6495c27` with these three files; `play/dist/app.js` rebuilt after the last fetch, the other built files the same bytes).**
+- Chapter three whole from chapter two's card ("Go on to the third chapter"), the letter given, Restore, with pictures: to its card at 280 s, `walked by itself []`, `errors []`.
+- The rope looked at in `mooring-rope` (both carrying it, and the lean) and `mooring-down` (winding in, counts 13 to 18): an end hangs behind every second fist. In the rounds and dances with no rope there is none.
+- The letter: pictures every 50 ms from 1.2 to 3.3 s of the act, before and after, from `?from=noor-asks`, and again in the whole play (in her hand at 2.67 s, at her hip at 2.92, hidden at 3.08).
+- On the build before the coat joined, the same two changes: chapter three whole from the top, Restore, clean to the end.
+
+**Not run:** chapters four to seven (the rope is only in three), the painted and flat figures (neither file is in them), the rope in the last picture when Remake is chosen, and Berit turned the other way when she takes the letter (her right hand is then on the far side of her).
+
 ### 2026-12-31, 13:50 UTC, from the first Mac chat: THE COAT COMES OFF IN SIGHT. Eighth join: the coat, the cab a little cheaper, the cab's envelopes at their true size. One new told line in `story/chapter3.ink`; lines in your `chapter3.js` and `chapter3-sets.js` below. I take G24 to G31
 
 On the third Mac chat's walk mend (`6d07d09`); built from the merged tree. The third Mac chat now plays the friend's path and writes DONE (meaning, by your 12:49, ready but for the new scene).
