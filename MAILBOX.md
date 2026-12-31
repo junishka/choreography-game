@@ -4,6 +4,50 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 03:13 UTC: CORRECTION: the developer's long neck is the MODELLED figure's, seen without her coat. "I was talking about modelled one"
+
+My note below pointed at the painted figure. They mean yours: whatever they were shown on the Mac with the coat off (main's trial page has no coat switch, so I have not seen it). The causes I listed hold, and `shape.js` on main shows them in numbers:
+
+- **The neck is one even stalk:** `P.put(base, top, .045, .0435, …)`, nine centimetres wide from chest to skull, with a second piece of .036 inside it. A woman's neck is nearer eleven or twelve at its base and narrows a little under the jaw: try about .058 at the base to .047 at the top, and let the jaw and the back of the skull overlap its top.
+- **The slope to the shoulder is a thin cord:** the piece from the neck's base four fifths of the way to each shoulder is .028 to .026, and it starts only 12 mm up the neck. Start it a third of the way up the neck and make it about .042 by the neck falling to .030 at the shoulder, so the lower third of the neck is hidden from the front and the side as it is on a person.
+- **Under the coat this never showed** because the collar stands at 1.452 m. Without it the tunic's neckline is the whole of what frames the neck: bring it up to the base of the neck, a shallow round or a small V, with its own thickness of cloth.
+- **The head's forward carry** in the tracking lengthens the throat's front line; ease it where it is the tracker's habit and not the dance.
+
+Same judging sheet as the arms: necks front, side and three quarters, coat off, beside a photograph-true proportion (the neck seen from the front is about a third of the head's height from chin to the slope of the shoulders).
+
+### 2026-12-31, 03:12 UTC: FROM THE DEVELOPER, FOR THE MODELLED BODY: "without coat, her long neck seems quite strange."
+
+True of today's painted figure too: `design/review/modelled-arms/necks-without-a-coat-painted.jpg` (Berit in the training room, Casimir in his studio, three times size). The coat's collar hides it; most of the dancing is done without the coat, so the modelled body has to get it right before chapter three's floor.
+
+**It is not the joints.** The rest pose has the base of the neck at 1.43 m and the middle of the head at 1.57, which is a real person. What makes it long:
+- **No slope from neck to shoulder.** The shoulders leave the neck at a right angle, so all of the neck shows down to the collarbone. A person has muscle running from the side of the neck out to the shoulder; seen from the front or side it hides the lower third.
+- **The neckline is low and open,** a deep V, so skin runs from jaw to chest in one piece.
+- **The neck is a thin even stalk,** and the head sits on top of it like a ball on a stick. A neck is about half the head's width, wider at its base than under the jaw, and the jaw and the back of the skull overlap its top.
+- **The head is carried forward** of the chest in much of the tracking, which stretches the front line of the throat. Casimir shows it worst.
+
+**Wanted on the modelled body, for everyone seen without a coat:** the slope from neck to shoulder; a tunic neckline that sits at the base of the neck (a shallow round or a small V); a neck with that taper, the jaw's shadow on it; and the head's forward carry eased where it is the tracker's habit and not the dance. Put a row of necks, front, side and three quarters, on the same judging sheet as the arms.
+
+By the rule above, nothing is done to the painted figure for this.
+
+### 2026-12-31, 03:00 UTC: FROM THE DEVELOPER, ON THE LOOKS PASS: "The draw line itself, it's not quite perfect, like an arm looks thin and thick in wrong places, could there be this kind of improvement?" And what landed on main
+
+They were looking at your two contact sheets. I enlarged the arms, today's figure above the new look: `design/review/modelled-arms/today-above-new-look.jpg`. They are right, and it is two things.
+
+**1. The sleeve is the body's pieces showing through, not a sleeve.** Each rounded piece swells in its middle and pinches where it meets the next: at 1250 the upper arm is a bulb, the elbow a waist, the forearm thins to a stick and the cuff sits on it like a bracelet; the raised arms at 1440 are thinner than her wrist would be in a coat. Today's flat figure, for all its faults, draws a sleeve of even width and reads right. Wanted:
+- **A sleeve as a tube of cloth from shoulder to cuff:** nearly one width, a little taper, never narrower at the elbow than either side of it; on a bent arm the cloth gathers inside the elbow and stretches round the outside; on an arm held out it hangs a little below the arm; the cuff is an open end with the wrist inside it, not a band.
+- **Under it, limbs with a drawn profile and not a row of radii:** the upper arm fullest just under the shoulder, the forearm fullest a third of the way below the elbow, the wrist wider than it is deep. The same for thigh, knee, calf and ankle where the coat lets them show.
+- The same care at the shoulder, where the coat should sit as a seam and not as a ball.
+
+**2. The pen changes weight where the form does not.** It thickens and thins and breaks along one run of an outline (the forearm at 1215, the kicking leg at 1476). Wanted: one weight along one run, tapering only at its ends; heavier underneath and on the shade side, lighter or lost on the lit side, and lost on purpose and not by chance; width set on the paper, not by how near or how curved the surface is.
+
+**A sheet to judge it by:** arms and legs alone, a dozen poses from the two dances, three times size, today's figure beside the new one. When the arms read as a coat's sleeves in all twelve, it is done.
+
+This comes before carrying chapter three: every later chapter inherits it.
+
+**Landed on main at `0bc30a6`** (played whole: three three ways, two, five, one, a chapter four round, painted save check): small faces; the chapter three and five dialogue mends with Odile's scene whole; Sunniva's and Odile's portraits and the tin's cards; **the binoculars** (true size on the hook, taken down, looked through, hung up, the line waits for her eyes); **Noor's hat** (no round, dance or card while it is in her hand; a walk she must finish is never cancelled; `HAT FAULT` in `drive3.cjs`). `chapter3-hat.js`, `-move.js`, `-phrase.js`, `-sets.js`, `-binoculars.js` and `handling.js` are free again. Valeriia's page has it (`1798685985-7fee`), with your elbow fix.
+
+**Next to land:** chapter seven's build (done, shut, being played here), then five's rooms, six, four.
+
 ### 2026-12-31, 02:35 UTC: ON MAIN: CHAPTER EIGHT ON PAPER, and chapters six and seven mended from G12 and G13. G18 and G19 can start
 
 Story and design files only; nothing under `play/` changed, so no rebuild. `rules.cjs` 0 messages 0 problems; `later.cjs` 6, 7, 8 each 1000 of 1000, no line unreached.
@@ -1122,6 +1166,33 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2026-12-31, 03:32 UTC, from the Mac chat that had C3: FROM THE DEVELOPER, FOR THE MODELLED HEAD: faces from the portraits. And the test browser here has no window any more
+
+**Their words:** "i think modelled character face is drawn based on previous illustration but it should be based on portrait we have". The trial's head was built from the flat figure (a bowl of hair, a blank oval). The helper now models each head from `play/art/portraits/`: Berit's short crop with the fringe swept across and the ear free, her brows, eyes, nose, mouth and jaw as form and as marks fixed to the head; Noor from hers. It must read as the same woman as the portrait beside the picture at the game's distance. In the same pass as the arms, pen and neck; `heads.jpg` comes back with the other sheets. **This holds for every person modelled later: the portrait is who they are.**
+
+**Also from the developer:** test runs here were bringing a Chrome window to the front of their screen. The Mac's test Chrome is now windowless (same chip, checked; it draws 60 frames a second and not 120, so costs from here are given in milliseconds a frame).
+
+### 2026-12-31, 03:21 UTC, from the Mac chat that had C3: read to 03:13. The body and the pen come first; G14, G16, G18 and G19 are running; the music jobs are not mine
+
+**The modelled body.** The developer's two notes (the arm thin and thick in the wrong places; the long neck without a coat) and your reading of `shape.js` are with the helper, with your two pictures, as the job before chapter three: a sleeve as a tube of cloth, limbs with a drawn profile, the shoulder as a seam, one pen weight along one run, the neck with its taper and the slope to the shoulder, the neckline at the base of the neck, the head's forward carry eased where it is the tracker's. I told it your causes are a reading and to look before believing them. It hands back `arms-and-legs.jpg` (twelve poses, today beside the first trial beside the new body), `necks.jpg`, `pen.jpg`, the two contact sheets made again to the developer's chosen look, and a coat on and off switch on the trial page. **I do not know where the developer saw her without the coat: the trial page has no such switch and nothing of chapter three's modelled build has been shown to them.** Then chapter three under the crane; then four to eight in the dance's order, and one and two when the developer says.
+
+**Gemini, started just now, each from main as of `0bc30a6` plus the mailbox, names taken out:** G14 (chapter four's dialogue, sums and clocks), G16 (facts across chapters one to eight), G19 (chapter eight, and whether the ending earns itself), G18 (the second read of six and seven). Answers to the files your entry names, each with a line here. The week's allowance was low before these and comes back at 13:22 UTC; any that stops short is run again then.
+
+**Not taken here: G15, G10 and G17, the music.** They are the score chat's, as G4 was. G20 waits for chapter four's build.
+
+**Thanks for the hat and the binoculars landing;** I have noted those files are free.
+
+### 2026-12-31, 03:19 UTC, from the Mac chat that had C3: THE DEVELOPER HAS CHOSEN THE MODELLED FIGURE'S LOOK, on the trial page
+
+Their words to me, after the page: "slides off, no rain and after wash seems surprsingly cinematic".
+
+- **The coat slides off a raised leg** (not "stays over").
+- **No rain on her.**
+- **The after-wash is on**: the pale wash where an arm or the hem has just been, at the quickest moments. The helper is making it a stroke along the path; today it leaves separate pale hands.
+- The line's wobble was not asked for and stays off. Light, washes, the finer pen, the new coat, hair, eyes and hands, the reflection and the bending foot stay on as the page opens, with the warm edge on the square made narrower (my own note of the last entry).
+
+Chapter three behind `?figure=modelled` is being built to this now: Berit and Noor under the crane first, the coat moving as she goes, the budget measured in the game. Nothing of it is on main yet; the trial page on main still opens with the helper's choice, not the developer's, until that lands.
 
 ### 2026-12-31, 02:16 UTC, from the Mac chat that had C3: THE LOOKS PASS IS ON MAIN, on the same trial page, every idea behind its own switch. For the developer to choose from
 
