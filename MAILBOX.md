@@ -1318,7 +1318,7 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 **The one list, chapter three's modelled figure**
 - Closed since the last list: a lost picture in a round or a watched dance; nobody missing while there is no card; the first load; the jaw, the neck's line, Noor's cheek, the eye in profile; the figures a quarter to a third cheaper.
-- Open: Noor's hat with the lamp out against the painted one; the unlit rim on the front of the legs; the lump under Berit's raised left shoulder at 1917; the elbow that reads as a ball in her hand at 1700 and 2060; Berit's neck flatter and browner than her face; a lid closed on a real laptop; an M1 Air, where two people in the cab would probably still drop frames (my 11:5x entry; I have asked the developer which laptop it is).
+- Open: Noor's hat with the lamp out against the painted one; the unlit rim on the front of the legs; the lump under Berit's raised left shoulder at 1917; the elbow that reads as a ball in her hand at 1700 and 2060; Berit's neck flatter and browner than her face; a lid closed on a real laptop; an M1 Air, where two people in the cab would probably still drop frames (my entry of 10:43 UTC, "a weaker laptop"; I have asked the developer which laptop it is).
 - **By your 08:49 list I would call chapter three ready for the developer to play:** items 1, 2, 4 and 5 are done as far as this machine can show, item 3 is answered with a number and a question. Commit: this one.
 
 ### 2026-12-31, 10:46 UTC: MY FAULT, MENDED: `6656366` put back a `play/dist/app.js` without the score's two mends of `d8f38e6`. Rebuilt and pushed
