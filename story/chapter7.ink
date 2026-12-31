@@ -45,7 +45,7 @@ Emeric: I've needed a third hand for ten minutes. Have you got it?
 * [I've got it. # say]
 
 // NEW: learn kind=wheel. Hand over hand, and never both hands off
-- Emeric: Then it's yours. One hand on, before the other one comes off. # learn: holding-wheel kind=wheel with=emeric # aim: Turn the wheel hand over hand. Press the next arrow before you let go of the last one.
+- Emeric: Then it's yours. Wind it till I get the pin in. One hand on, before the other one comes off. # learn: holding-wheel kind=wheel with=emeric # aim: Turn the wheel hand over hand. Press the next arrow before you let go of the last one.
 
 + [Go on. # learned]
 
@@ -85,7 +85,7 @@ Emeric: There isn't any standing still in it. # aim: Watch Emeric's part.
 * [Stand back, and watch him. # at: watch-boards]
 
 // NEW: dance holding-short, frames 3248 to 3357, and held there for as long as they talk
-- One leg goes up, and he runs, and turns, and stops dead. Then he bows, and he doesn't come up. # dance: holding-short memory=0.1 at=lock-boards
+- One leg goes up, and the rest of him goes after it. Then he bows, and he doesn't come up. # dance: holding-short memory=0.1 at=lock-boards
 
 Berit: There's a run in it.
 
@@ -102,7 +102,7 @@ Emeric: Not till somebody's got it.
 // NEW: act emeric-up
 - He comes up. He wasn't joking. # act: emeric-up # aim: Find out what everybody did while they waited for you.
 
-Berit: Ambrose says that you all stood there for ten minutes that night. Casimir says that you stood there for ninety seconds.
+Berit: And then you all stood there and waited for me. Ten minutes, Ambrose says. Casimir says ninety seconds.
 
 Emeric: Nobody stood. We were sitting on the floor, folded over, with our faces on the boards. Somebody had just oiled them.
 
@@ -110,22 +110,22 @@ Berit: Casimir told me so himself.
 
 Emeric: Casimir was next to me. I could see his ear.
 
-Berit: Emeric, I was there. I was looking straight at you.
+Berit: You always went down. But not that night. I saw you all on your feet.
 
-Emeric: Were you?
+Emeric: Did you?
 
 * [Yes. I'd swear that you were all standing. # say]
-    Emeric: I only say what I've seen. I didn't see you looking.
+    Emeric: You might have been looking. I didn't see it.
 * [I don't remember anybody sitting down. # say]
     Emeric: No. I don't suppose you would.
 
 - Berit: What does that mean?
 
-Emeric: Ask me when you can do it. Come over here, on the boards, out of the wind.
+Emeric: Ask me when you can do it. Come over here, on the boards. I've swept them.
 ~ c07_stage = "learn"
 
 // NEW: pulses 1 to 5
-Emeric: Leg, and run, and turn. It's the same as the wheel. Nothing stops until the next thing has started. # learn: holding-go kind=phrase with=emeric at=lock-boards # aim: Learn the first five with Emeric. Leg, run, and turn, with no gap between them.
+Emeric: Your right leg goes up, and you run after it, and turn. It's the same as the wheel. Nothing stops until the next thing has started. # learn: holding-go kind=phrase with=emeric at=lock-boards # aim: Learn the first five with Emeric. Leg, run, and turn, with no gap between them.
 
 + [Go on. # learned]
 
@@ -168,7 +168,7 @@ Emeric: Nobody. Why?
 
 Berit: You're whispering.
 
-Emeric: Oh. I've got four small brothers. They all went to sleep on my arm, and then I had to get the arm out.
+Emeric: Oh. I had four small brothers, and one of them was always asleep on my arm. You learn to whisper, and you learn to get the arm out.
 
 Berit: How do you do that?
 
@@ -228,15 +228,15 @@ EAR: One man. Four cameras. # aim: Look at one more thing.
 // NEW: act emeric-back
 Emeric: Forty minutes. # act: emeric-back # aim: Talk to Emeric while the tide goes out.
 
-Berit: Why have you got eleven left shoes?
+Berit: Those wooden shoes on your shelf. Why are they all for the left foot?
 
-Emeric: Ambrose sends me one every New Year. He says that I can have the right ones when I come and see him.
+Emeric: Ambrose sends me one every New Year. That's eleven. He says that I can have the right ones when I come and see him.
 
 Berit: Why don't you go?
 
 Emeric: He'd be nice to me. # beat
 
-Emeric: What's in your bag?
+Emeric: You put that bag down very carefully. What's in it?
 
 Berit: I don't know. It's what I had with me that night. I left it behind, and Pell sent it on.
 
@@ -246,7 +246,7 @@ Berit: I've been busy.
 
 Emeric: For twenty years.
 
-Berit: My son found it on Thursday, at the back of a cupboard. He's fifteen. He wanted to know why I had a bag with a theatre's name on it. # aim: Open your old bag.
+Berit: My son found it on Thursday, at the back of a cupboard. He's fifteen. He asked me what was in it, and I've been carrying it about ever since. # aim: Open your old bag.
 
 * [Open the bag. # at: old-bag # do: hold]
 
@@ -270,9 +270,9 @@ Emeric: To do what?
 
 Berit: Not to come on.
 
-Emeric: It doesn't say that. It says the end of the run. How long was the run?
+Emeric: It doesn't say that. It says the end of the run.
 
-Berit: Twelve nights.
+Berit: The run was twelve nights.
 
 Emeric: And that was the first one. # beat
 
@@ -285,13 +285,13 @@ Emeric: Are you asking me?
 * [I don't know if I want to hear it. # say]
     Emeric: No. But it's yours. I've only been looking after it.
 
-- Emeric: I'll tell you on that stage, where I saw it from. If I tell you sitting here with a cup of tea, I'll start making bits up.
+- Emeric: I'll tell you on that stage, where I saw it from. If I tell you sitting here in the warm, I'll start making bits up.
 
 Berit: You've had twenty years, and you want to wait till the morning?
 
 Emeric: It's ten past three. It is the morning.
 
-Berit: Ten o'clock, then. I've got the porters.
+Berit: Ten o'clock, then. I've got six porters coming to learn the Holding. Everybody else comes at two.
 
 Emeric: I'm off at six. # beat
 
@@ -299,7 +299,7 @@ Emeric: I'm off at six. # beat
 You put the letter in your pocket. A buzzer goes off over the door. # act: letter-pocket
 
 // NEW: act emeric-out
-Emeric: That's the tide, nearly. There's time to learn the next bit. # act: emeric-out # aim: Go out to the boards again.
+Emeric: That's the tide nearly out. There's time to learn the next bit. # act: emeric-out # aim: Go out to the boards again.
 
 * [Take your bag, and go out after him. # at: cabin-out]
 
@@ -323,14 +323,14 @@ Berit: And then what?
 Emeric: Then you fold up, and you stay there till somebody comes. # beat
 
 // NEW: act gates-open. He presses a button, and the two gates begin to open by themselves. It takes the whole of the next round
-Emeric: There. It isn't going out any more, and it isn't coming in. I press this, the gates open, and nobody's allowed to touch anything. # act: gates-open
+Emeric: There. It isn't going out any more, and it isn't coming in. The gates do the next bit by themselves, and nobody's allowed to touch anything. # act: gates-open
 
 Berit: So what do you do?
 
 Emeric: This.
 
 // NEW: pulses 14 to 30. Fourteen of them without a move
-Emeric: One, and you change hands. Nothing else moves. Not even if it itches. # learn: holding-stay kind=phrase with=emeric at=lock-boards # aim: Fold over, and stay. Change hands each time the five comes round, and touch no other key.
+Emeric: Every time the five comes round, you take hold again. Nothing else moves. Not even if it itches. # learn: holding-stay kind=phrase with=emeric at=lock-boards # aim: Fold over, and stay. Change hands each time the five comes round, and touch no other key.
 
 + [Go on. # learned]
 
@@ -342,7 +342,7 @@ Emeric: What did you hear?
 
 Berit: Water. You. Somebody on the other side, walking about.
 
-Emeric: That's what it's for. It isn't waiting. You leave room, and you listen for who's coming.
+Emeric: Then you were doing it. You're not waiting. You're listening for who's coming.
 
 // NEW: act ship-through. The whole side of a ship slides past behind the boards. He turns round to see it, feet first
 A ship goes through, so close that you could write on it. Emeric turns round to look at it, all of him, feet first. # act: ship-through
@@ -360,9 +360,9 @@ Emeric: All six fives now. You pick it up at the beginning, and you don't put it
 
 Emeric: Thank you. # beat
 
-Berit: Who takes over from you, at six?
+Berit: I'll stay till six. Who takes over from you?
 
-Emeric: A camera. I say, "She's yours," and Control says, "Received."
+Emeric: A camera. I say, "The lock's yours," and Control says, "Received."
 
 Berit: That's not the same.
 
@@ -372,7 +372,7 @@ Emeric: No.
 He writes the time in his book. Then he thinks about it, and under SEEN he puts: "Berit Lome." # act: log-written # object: log-seen # aim: Go to the Weighhouse with Emeric.
 
 // The bag has stood by the door since bag-out
-* [Pick up your bag, and go with him. # at: lock-path]
+* [At six, pick up your bag and go with him. # at: lock-path]
 
 - -> stage_
 
@@ -381,7 +381,7 @@ He writes the time in his book. Then he thinks about it, and under SEEN he puts:
 ~ c07_stage = "stage"
 
 // NEW: act stage-edge. Emeric stops where the boards begin. Her bag goes down beside Pell's desk
-Emeric stops at the edge of the stage, as if it was cold water. # scene: weighhouse-stage # way: The Weighhouse, Sunday, at ten. # act: stage-edge # aim: Get everybody ready to learn the Holding.
+The porters are there already. Emeric stops at the edge of the stage, as if it was cold water. # scene: weighhouse-stage # way: The Weighhouse, Sunday, at ten. # act: stage-edge # aim: Get everybody ready to learn the Holding.
 
 Pell: You put the telephone down on me.
 
@@ -392,7 +392,7 @@ Pell: They've had a month to shut. # beat
 // NEW: act right-pattens. A laundry bag with eleven wooden shoes in it
 Pell: Ambrose left you this. He got tired of waiting. # act: right-pattens
 
-It's a laundry bag, and it knocks. There are eleven pattens in it, and they're all for the right foot. # beat
+It's a laundry bag, and it knocks. Emeric looks in. Eleven pattens, all for the right foot. # beat
 
 Berit: Pell, that night, when they were waiting for me. Did they stand, or did they sit?
 
@@ -403,7 +403,7 @@ Berit: Then why does everybody tell me that they stood there?
 
 Pell: They stood up when I'd brought the curtain in. I expect that's the bit they remember.
 
-SPINE: One was looking straight at them. One would have seen. # beat
+SPINE: One saw them on their feet. One never asked when. # beat
 
 Emeric doesn't say anything. He's looking at the second curtain. # aim: Teach the porters the Holding.
 
@@ -415,21 +415,21 @@ Oskar: "I've got him."
 
 Wen: And if he hasn't got him, you don't let go.
 
-Berit: That's all this is. One thing doesn't let go till the next one's got it. Then you're on the floor, and you keep it there.
+Berit: That's all this is. A leg, a run, a bow, and none of them lets go till the next one's got it. Then you're on the floor, and you stay there.
 
 Mags: On the floor doing what?
 
 Berit: Listening for somebody.
 
-* [Stand close. An arm's length from each other. # say]
+* [Stand close, in two rows. # say]
     ~ holding_shape = "close"
-    Oskar: My arm, or Wen's?
+    Oskar: I'd better go at the back, or nobody else will see.
 * [Spread out, all over the stage. # say]
     ~ holding_shape = "scattered"
     Mags: That's a mercy. I've had onions.
 
 // NEW: act places-learn. They walk to where they stand
-- Berit: Five, six, seven, eight. # act: places-learn # learn: holding-six kind=phrase writes=sure_holding most=0.9 with=wen at=bare-stage # aim: Teach the porters the Holding. Hold the count for them, all the way to the end.
+- Berit: Watch me. Five, six, seven, eight. # act: places-learn # learn: holding-six kind=phrase writes=sure_holding most=0.9 with=wen at=bare-stage # aim: Teach the porters the Holding. Hold the count for them, all the way to the end.
 
 + [Go on. # learned]
 
@@ -458,13 +458,13 @@ Pell: {From the top, Lome? Or the Holding once more?|Again? From the top, or jus
     ~ c07_tops++
     { c07_tops:
     - 1: Pell: That's everything there is, up to you.
-    - 2: Pell: Seven parts, and you never once looked at the book.
+    - 2: Pell: That's seven people, and you never once looked at the book.
     }
 + [The Holding once more. # say]
     Mags: {I'll be available again, shall I?|Down we go.} # learn: holding-again kind=phrase writes=sure_holding most=0.9 with=wen at=bare-stage # aim: Dance the Holding once more, with the porters.
     ++ [Go on. # learned]
 + [The Holding, by heart. # say]
-    Emeric: {You don't have to look after it. It knows the way.|It knows the way.} # learn: holding-heart kind=heart with=emeric at=bare-stage # aim: Dance the Holding by heart. Hold space, and watch.
+    Emeric: {Just go. You've got it.|You've got it.} # learn: holding-heart kind=heart with=emeric at=bare-stage # aim: Dance the Holding by heart. Hold space, and watch.
     ++ [Go on. # learned]
 + {c07_tops > 0} [All of it, by heart. # say]
     Pell: {Then I'll put my pencil down.|My pencil's down.} # learn: holding-top-heart kind=heart with=emeric at=bare-stage # aim: Dance all of it by heart. Hold space, and watch.
@@ -481,14 +481,14 @@ Pell: {From the top, Lome? Or the Holding once more?|Again? From the top, or jus
 // NEW: act porters-tea. All six walk off to the lobby. Pell stays at the desk
 Pell: Tea, in the lobby. Ten minutes. # act: porters-tea # aim: Ask Emeric what he saw that night.
 
-The porters go. Pell stays at the desk and looks for a pencil.
+The porters go. Pell stays at the desk and looks for her pencil.
 
 Emeric: Go and stand where you stood. I'll go where I was.
 
 * [Stand behind the second curtain, and take hold of it. # at: stage-right-wing # do: hold]
 
 // NEW: dance holding-place, all of it, from beside her curtain. He ends five steps away from her, folded over, and stays there until emeric-up
-- His leg goes up, and just misses your curtain. Then he's gone, and he goes down on the floor five steps away from you. # dance: holding-place memory=0.1 at=bare-stage
+- His leg just misses your curtain. Then he's gone, and he goes down on the floor five steps away from you. # dance: holding-place memory=0.1 at=bare-stage
 
 Emeric: Now I can see under my arm. I can see your left foot, and the hand that isn't holding on. That's all that there is. The rest of you is curtain. # aim: Ask Emeric what he saw.
 
@@ -506,13 +506,13 @@ Emeric: I know. Every day you did the first few, and then you came on. That nigh
 
 EAR: That's my little one. It went up.
 
-Emeric: Where there's a jump, your heel came off the floor. Where there's a turn, it was just your wrist.
+Emeric: Where an arm goes up, it was just your wrist. Where you look round, your foot turned.
 
 Berit: How far did I get?
 
 Emeric: All the way up, and all the way back down. To the end.
 
-Emeric: You did your solo, Berit. You did all of it, in there, holding on to that. # beat
+Emeric: You did your solo, Berit. You did all of it, in there, with one hand on the curtain. # beat
 
 EAR: And it came back down, and it finished. I did say.
 
@@ -520,9 +520,9 @@ EAR: And it came back down, and it finished. I did say.
     ~ heed_hands++
     It hangs there. It looks like somebody who has been asked a question.
 * [I'd have known. # say]
-    Emeric: You didn't know that we'd sat down.
+    Emeric: You thought that we were standing.
 
-- HANDS: We said that we were only holding on. That was the other hand. # beat
+- HANDS: We said that we were only holding on. One of us was. # beat
 
 Berit: I had my eyes shut. I always did, for the count. That's why I never saw you on the floor.
 
@@ -530,7 +530,7 @@ Emeric: Yes.
 
 Berit: And then what? I just stood here?
 
-Emeric: No. Then you let go of the curtain, and it swung. Your left foot came out, over that line on the floor.
+Emeric: No. You let go of the curtain, and it swung. And then your left foot came out, over the line where the stage starts.
 
 Berit: Which way was it pointing?
 
@@ -543,9 +543,9 @@ Emeric: You'd finished it, and you were coming on to do it. # beat
 
 Berit: Then why did the curtain come down?
 
-Emeric: That was me. I'd seen your foot, and I wanted to see your face. So I turned my head.
+Emeric: That was me. When your curtain swung, I wanted to see your face. So I turned my head.
 
-Emeric: Nobody moves in the Holding. Ruth saw me move, and she thought that it was over, and she took her hands off. And when it went quiet, Pell brought the curtain in.
+Emeric: Once we're down, nobody moves. If a head turns, it's over. So the music stopped, and Pell's curtain started to come in. And then your foot came out, under it.
 
 At the desk, Pell has stopped looking for the pencil. # beat
 
@@ -553,7 +553,7 @@ At the desk, Pell has stopped looking for the pencil. # beat
     ~ emeric = "angry"
     Emeric: Yes. I could.
     Berit: I went about with a bad knee for twenty years! There was nothing wrong with it!
-    Emeric: I heard. I'm sorry.
+    Emeric: Ambrose wrote and told me. I'm sorry.
 * [Thank you for looking. # say]
     ~ emeric = "thanked"
     Emeric: It's the best thing that I've ever seen. Since then it's mostly been seals.
@@ -603,7 +603,7 @@ Emeric: I don't know. I've never had it off me before. # try: holding
 * [Leave it empty. A light comes on, on the bare boards, and nobody has to hold anything. # decision # voice: BREATH # at: work-light # do: stand]
     ~ holding = "leave"
     ~ heed_breath++
-    Berit: Yes. The light comes on, and nobody's there. You sit on a chair.
+    Berit: Yes. The light comes on, and nobody's there. You can go and sit down.
     Emeric: Then who keeps your place?
     Berit: Nobody. I'll have to find it by myself.
     Emeric: I don't know what I'll do with my arms.
@@ -614,11 +614,11 @@ Emeric: I don't know. I've never had it off me before. # try: holding
     Berit: Do it once more, and at the end, turn your head and look for me. Then I'll know.
     Emeric: That's the thing that I did wrong.
     Berit: This time it's in the dance.
-    Emeric: It was the only part where nobody moved. We'd lose that.
+    Emeric: It was the only time that nobody moved. We'd lose that.
     Berit: Yes. We would.
 
 // NEW: act places-holding. The porters walk in from the lobby with their cups, put them down along the wall, and stand where they are wanted
-- The porters come back with their tea, and Pell sends them to their places. # act: places-holding # aim: Go back behind the second curtain, and watch.
+- The porters come back with their tea, and Pell tells them where she wants them. # act: places-holding # aim: Go back behind the second curtain, and watch.
 
 * [Stand behind the second curtain. # at: stage-right-wing]
 
@@ -679,7 +679,7 @@ Berit: Me.
     Look at the two lamps.
 - what == "lock-lamps" && how == "look":
     { c07_stage == "slack":
-        The green one's on. Out past the wall, something big has started its engine.
+        The green one's on. If you're a ship, that means go.
     - else:
         A red one and a green one. The red one's on.
     }
@@ -696,12 +696,12 @@ Berit: Me.
     Emeric: It's pinned. It won't go anywhere.
 - what == "lock-path" && how == "early":
     { c07_stage:
-    - "wheel": HANDS: The other way. He's got both hands full.
+    - "wheel": HANDS: The other way. He's waiting for us.
     - "slack": Emeric: Not yet. You haven't got the end of it.
     - else: Emeric: The last tram went at one. You may as well learn it.
     }
 - what == "cabin-door" && how == "early":
-    Emeric: In a minute. Do this first, while you're warm.
+    Emeric: Not in there yet. Out here first.
 - what == "thing" && how == "early":
     Emeric: That's all right where it is.
 - what == "holding-wheel" && how == "off1":
@@ -743,11 +743,11 @@ Berit: Me.
 - what == "holding-stay" && how == "off3":
     HANDS: We only wanted to see what the other one was doing.
 - what == "holding-stay" && how == "help":
-    Emeric: When the five comes round, change hands. Then leave it alone.
+    Emeric: When the five comes round, take hold again. Then leave it alone.
 - what == "holding" && how == "off1":
     Emeric: You put it down.
 - what == "holding" && how == "off2":
-    EAR: It's all right. It's still on that five.
+    EAR: Same five. It'll keep.
 - what == "holding" && how == "off3":
     Emeric keeps hold of his, and waits for yours.
 - what == "holding" && how == "help":
@@ -775,14 +775,14 @@ Berit: Me.
         Emeric: You can see the barrier from here in the daytime. It's coming along.
     }
 - what == "old-bag" && c07_stage == "things" && how == "touch":
-    SPINE: Not yet.
+    SPINE: One isn't ready for that.
 - what == "cabin-out" && how == "early":
     { c07_stage:
     - "things": It's cold out there, and he said to mind the kettle.
-    - else: Emeric: Drink that first. There's nothing out there yet.
+    - else: Emeric: Get warm first. There's nothing out there yet.
     }
 - what == "thing" && how == "early":
-    Emeric: You've seen that one. It doesn't do anything else.
+    HANDS: Leave that. It isn't ours.
 }
 
 === function c07_bark_weighhouse_stage(what, how) ===
@@ -795,7 +795,7 @@ Berit: Me.
     HANDS: Nobody to hand it to us.
 - what == "remake" && how == "try":
     HANDS: He'd look. We'd be looked at.
-    SPINE: It was the one part where nothing happened.
+    SPINE: One liked it that nobody moved.
 - what == "tape-cross" && c07_stage == "stage" && how == "near":
     HANDS: That's where the last pair goes.
 - what == "right-pattens" && how == "touch":
@@ -805,7 +805,7 @@ Berit: Me.
 - what == "bricked-door" && how == "name":
     Look at the bricked-up door.
 - what == "bricked-door" && how == "look":
-    Pell: That was the way out to the river. Odile said it let ideas out.
+    Pell: The carts came in there, off the river. Odile said it let ideas out.
 - what == "stage-right-wing" && c07_stage == "stage" && how == "near":
     HANDS: Later.
 - what == "prompt-desk" && how == "name":
@@ -820,7 +820,7 @@ Berit: Me.
     - else: Mags: You can't go. You've got the count.
     }
 - what == "thing" && how == "early":
-    Pell: Leave that. They're waiting for you.
+    Pell: Leave that, Lome. Not now.
 - what == "holding-six" && how == "off1":
     Oskar: Have you still got it? I've still got it.
 - what == "holding-six" && how == "off2":

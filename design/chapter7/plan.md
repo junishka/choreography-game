@@ -179,7 +179,7 @@ Then **Pell asks**: "From the top, Lome? Or the Holding once more?" Again after 
 
 ## 4. Page by page
 
-About 2,230 words on a path, against 1,820 for chapter five. The outline gives this chapter 21 minutes and that one 18, and it is the chapter in which it all comes out. Nobody has timed it.
+About 2,290 words on a path, against 1,850 for chapter five. The outline gives this chapter 21 minutes and that one 18, and it is the chapter in which it all comes out. Nobody has timed it.
 
 | | Page | Place | What happens |
 |---|---|---|---|
@@ -202,6 +202,7 @@ About 2,230 words on a path, against 1,820 for chapter five. The outline gives t
 | page 3 | Emeric | out to read the water, and back. He can be seen on the screen and past the window meanwhile |
 | end of page 4 | Emeric | out to the boards. Berit after him |
 | page 5 | a ship | slides through behind them |
+| end of page 5 | Berit | stays with him till he is off at six. They go to the Weighhouse together |
 | page 6 | Pell, six porters | there from the first frame. Emeric comes on with Berit and stops at the edge |
 | page 7 | the porters | walk off to the lobby. Pell stays at the desk, and hears it all |
 | page 8 | the porters | walk back in with cups, put them along the wall, and go to their places. In the empty form they stay by the wall with their cups |
@@ -213,7 +214,7 @@ She has a bag on her shoulder from the first frame. `bag-down`: against the cabi
 ## 5. Emeric
 
 - **Who he is now.** Thirty-nine, tall and broad, fair beard. Keeper of the sea lock at night, by himself, for eleven years. Next month it will be done by somebody at a desk in town.
-- **How he talks.** Very quietly, in short plain sentences. **He says what he has seen and never what he supposes.** "I saw his ear." "At me." If he is asked something he hasn't seen, he says so, and he won't tell the most important thing in a chair with a cup of tea because he would start making bits up. It is comic in the first half, and in the second it is why she can believe him.
+- **How he talks.** Very quietly, in short plain sentences. **He says what he has seen and never what he supposes.** "I saw his ear." "At me." If he is asked something he hasn't seen, he says so, and he won't tell the most important thing sitting in the warm because he would start making bits up. It is comic in the first half, and in the second it is why she can believe him.
 - **What he does with his body.** He never lets go until somebody else has it. And he never turns only his head: he turns all of himself, feet first. Berit asks if he has hurt his neck. When she has taken it from him, he turns only his head.
 - **Why the Holding was his.** Four small brothers went to sleep on his arm, and he learned to get the arm out: put something else in first. On the tour bus he did it with Hedda and Casimir's coat, and Odile saw. She gave it to the boy who knew how to let go of somebody without waking them.
 - **What he wants from Berit.** To be relieved. He doesn't say so, but he says it with every "Have you got it?"
@@ -227,16 +228,16 @@ She has a bag on her shoulder from the first frame. `bag-down`: against the cabi
 
 ## 6. What comes out, and in what order
 
-1. They weren't standing. They were on the floor, and she didn't know. (page 2; proved on page 6)
+1. They weren't standing. They were on the floor, as at every rehearsal. She has a true memory of them on their feet, but it is from after the curtain was in: until then her eyes were shut. (page 2; proved on page 6)
 2. She had written to Odile that afternoon that she wanted to stop. (page 4)
 3. But at the end of the run, and that was the first night of twelve. (page 4)
 4. From down there he could see one foot, one hand, and curtain. (page 7)
-5. The hand did the solo, small, and the foot with it, all the way up and all the way down.
-6. Then she let go, and her foot came out over the line, pointing at him. She was coming on.
-7. He turned his head.
+5. The hand did the solo, small, and the foot with it (the solo is an arm, a look round, and no step, turn or jump: frames 3612 to 3904), all the way up and all the way down.
+6. Then she let go of her curtain, and it swung, and her foot came out over the line, pointing at him. She was coming on.
+7. Between the two he turned his head. The order is the bible's: her curtain swings, he turns, the music stops, Pell's curtain starts to come in, and only then the foot. So Ruth, in chapter six, watched for a foot and saw none.
 
 - `theory` becomes `"danced"`.
-- **The voices.** SPINE says "I" for the first time, about the letter, and is "one" again on the stage. HANDS own up: "We said that we were only holding on. That was the other hand", which answers chapter one's "We're all right. We're only holding this." EAR has said it all along. KNEE says nothing in the whole chapter (`later.cjs` fails if it does).
+- **The voices.** SPINE says "I" for the first time, about the letter, and is "one" again on the stage. HANDS own up: "We said that we were only holding on. One of us was", which answers chapter one's "We're all right. We're only holding this." EAR has said it all along. KNEE says nothing in the whole chapter (`later.cjs` fails if it does).
 - **The solo is told and not shown.** No frame after 3611 is seen, danced or described. The outline had Berit at twenty-four dance it in the wing for 4:10 with the player holding the cloth. That is the last chapter's to use or not.
 - **Left alone:** the sum (that the wait and the solo are the same length by number); that Odile made the solo from watching her on the stairs; that Pell saw the foot too, and rubbed it out.
 - **Piet** says in chapter four that he saw her lips move. That holds: he was looking from another side. Emeric couldn't see higher than her hip.
