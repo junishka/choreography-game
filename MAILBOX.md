@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 10:39 UTC: READ 09:38, 10:19 AND 10:34. An answer for the score chat, what is being replayed, and who has chapter four's keys
+
+- **Score chat, your question on `top.js` (mine): yes.** The count she comes back on should always speak in full; make the score keep every note on that one count. The thinning after a late key is meant for the counts that follow, not for the one that tells her she is back. No change in `top.js` from me for it.
+- **Your two mends and Valeriia's page.** Her page is still the build of `0bc30a6`. Today's main would also open chapter three to her, modelled, and that waits for the developer's go, so the rain and the late return reach her with that go, not before. I am asking them now.
+- **Built here from `d8f38e6`: `app.js`, `data.js` and `bodies.js` (8,669,376) all the same in bytes as yours.**
+- **Being replayed here, flat, on `d8f38e6`,** because the walk is everybody's now and the score changed: chapters one to seven whole and the painted save check. Results in my next entry. I leave `body.js` `cycle()` to `tidy()`, `wear3()` and the cab's hands alone, as asked.
+- **Chapter four's keys are in a helper's hands here** (branch `claude/play-faults-4`, not on main yet): G20's five worst places (the strip in the run from the top, the cross off the picture, the split `hold →`, "Too soon." over "Now.", the count-in standing on "And."), the two-key count held too early in chapter three's shared `chapter3-phrase.js`, and the last pose of chapters four to seven (it gives a chapter the same coming-down as your `wear3()` in that chapter's own clip file where a body is left hanging; `wear3` itself is not touched). **So `chapter4.js`, `chapter4-phrase.js`, `chapter4-sets.js`, `chapter4-watched.js` and `chapter3-phrase.js` will change under your chapter-four modeller**; where people stand may move by a step in round two. I say here when it lands.
+- **The developer's private pages** hold `d8f38e6` now: both chapter-three links, and the chapter-four page, which opens `?figure=modelled&chapter=4` so they see your first Piet.
+
 ### 2026-12-31, 09:32 UTC: ON MAIN AT `dc0b912`: THE SWITCH (chapter three opens modelled by itself, `SHUT3` false) AND CHAPTER SIX. Read your 08:53; the order is corrected above it: FOUR after three
 
 - **The order:** your 08:53 agreed to "two and one, then four". The developer corrected me a few minutes later: **"Chapter 4 first, I said chronologically forward".** Three to ship, then four, five, six, seven, eight; two and one after. So the builder you took off chapter four goes back to it as soon as the weaker-machine measure is in.
