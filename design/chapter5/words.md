@@ -4,9 +4,9 @@ Counted as chapter three's is: every line of the story, and the answers that Ber
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 1859 | lift-hall 672, maternity-corridor 664, midwives-room 523 |
-| leave | 1840 | lift-hall 653, maternity-corridor 664, midwives-room 523 |
-| remake | 1859 | lift-hall 672, maternity-corridor 664, midwives-room 523 |
+| restore | 1877 | lift-hall 690, maternity-corridor 664, midwives-room 523 |
+| leave | 1858 | lift-hall 671, maternity-corridor 664, midwives-room 523 |
+| remake | 1877 | lift-hall 690, maternity-corridor 664, midwives-room 523 |
 
 In bold is what the player chose, or did.
 
@@ -281,7 +281,7 @@ Sunniva: I'm off shift, and I'm not tired. From the top, or this once more?
 - This, by heart.
 - **That'll do for now.**
 
-Odile: That's a dancer, or a very careful burglar.  
+Odile: One of you is a dancer, or a very careful burglar.  
 *[Aim: Find out who is in the wheelchair.]*  
 It's the lady for Eyes. She hasn't turned round.  
 Berit: Odile?  
@@ -289,7 +289,7 @@ Odile: I was told that it was your knee. I've been listening to you since six, a
 Odile Rask made Inward. She's eighty-three now, and she can hardly see.  
 *[Aim: Ask Odile if you are doing it right.]*  
 
-- **Am I doing it right?**
+- **You heard us. Am I doing it right?**
 
 Odile: Right for what?  
 Berit: For you.  
@@ -314,9 +314,9 @@ The porters turn their backs. She lets go, and for five breaths there's nobody i
 *[She watches: ebb-restored]*  
 *[Aim: Watch Ebb, as it was.]*  
 She comes down on her left hand, and then on her right. She stays there till the air comes back.  
-Odile: Who was that? One hand came down before the other.  
+Odile: One of your hands came down before the other, Sunniva.  
 Sunniva: The other one's retiring.  
-Berit: It was a pity that you cancelled it, Odile.  
+Berit: It was a pity that you cancelled Inward, Odile.  
 *[Aim: Ask Odile why she stopped Inward.]*  
 Odile: That I did what?  
 Berit: You stopped it. You told everybody, "It's had its night."  
@@ -327,12 +327,12 @@ Odile: I had. For the night.
 Sunniva: I was asleep. I'd had the wrong tin.  
 
 - **I didn't know. None of us knew.**
-- Why didn't you ask us?
+- Why didn't you ring us?
 
 Odile: No. Well. I might have rung somebody.  
 The lift opens. Oskar takes the brake off, and turns her round to go in backwards.  
 Odile: Did you use my note, at least?  
-Berit: "Take it inward."  
+Berit: I never understood it. "Take it inward."  
 Odile: That's only half of it.  
 Berit: What's the other half?  
 Odile: "The way you do it when you're by yourself."  
@@ -342,8 +342,8 @@ Odile: I didn't make that one. I saw it.
 
 - **Where did you see it?**
 
-Oskar: Mind your fingers.  
-Sunniva: Somebody will have to tell the others that.  
+Oskar: Sorry, it's shutting. Mind your fingers.  
+Sunniva: Somebody will have to tell the others about ten o'clock. And your knee.  
 *[Aim: Go home.]*  
 Berit: Yes.  
 Sunniva: Well, not me. I'm off shift.  

@@ -492,7 +492,7 @@ Sunniva: {I'm off shift, and I'm not tired. From the top, or this once more?|Aga
 ~ c05_stage = "decide"
 
 // NEW: act odile-speaks. She doesn't turn the chair, only her head
-Odile: That's a dancer, or a very careful burglar. # act: odile-speaks # aim: Find out who is in the wheelchair.
+Odile: One of you is a dancer, or a very careful burglar. # act: odile-speaks # aim: Find out who is in the wheelchair.
 
 It's the lady for Eyes. She hasn't turned round. # beat
 
@@ -502,7 +502,7 @@ Odile: I was told that it was your knee. I've been listening to you since six, a
 
 Odile Rask made Inward. She's eighty-three now, and she can hardly see. # aim: Ask Odile if you are doing it right.
 
-* [Am I doing it right? # say]
+* [You heard us. Am I doing it right? # say]
 
 - Odile: Right for what?
 
@@ -553,7 +553,7 @@ Sunniva: I want to hear what it sounds like. # try: ebb
     // NEW: dance ebb-restored
     The porters turn their backs. She lets go, and for five breaths there's nobody in that uniform at all. # act: places-ebb # dance: ebb-restored memory=0.1 at=hall-floor # music: ebb-certain # aim: Watch Ebb, as it was.
     She comes down on her left hand, and then on her right. She stays there till the air comes back. # beat
-    Odile: Who was that? One hand came down before the other.
+    Odile: One of your hands came down before the other, Sunniva.
     Sunniva: The other one's retiring. # music: off
 - ebb == "leave":
     // NEW: dance ebb-left
@@ -576,7 +576,7 @@ Sunniva: I want to hear what it sounds like. # try: ebb
 === ten_o_clock ===
 ~ c05_stage = "end"
 
-Berit: It was a pity that you cancelled it, Odile. # aim: Ask Odile why she stopped Inward.
+Berit: It was a pity that you cancelled Inward, Odile. # aim: Ask Odile why she stopped Inward.
 
 Odile: That I did what?
 
@@ -594,7 +594,7 @@ Sunniva: I was asleep. I'd had the wrong tin.
 
 * [I didn't know. None of us knew. # say]
     Odile: No. Well. I might have rung somebody.
-* [Why didn't you ask us? # say]
+* [Why didn't you ring us? # say]
     Odile: Why didn't you?
 
 // NEW: act lift-opens again, on the other lift. Oskar takes the brake off
@@ -602,7 +602,7 @@ Sunniva: I was asleep. I'd had the wrong tin.
 
 Odile: Did you use my note, at least?
 
-Berit: "Take it inward."
+Berit: I never understood it. "Take it inward."
 
 Odile: That's only half of it.
 
@@ -619,9 +619,9 @@ Odile: I didn't make that one. I saw it.
 * [Where did you see it? # say]
 
 // NEW: act lift-goes. The doors shut on Odile and Oskar
-- Oskar: Mind your fingers. # act: lift-goes # beat
+- Oskar: Sorry, it's shutting. Mind your fingers. # act: lift-goes # beat
 
-Sunniva: Somebody will have to tell the others that. # aim: Go home.
+Sunniva: Somebody will have to tell the others about ten o'clock. And your knee. # aim: Go home.
 
 Berit: Yes.
 
