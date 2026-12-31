@@ -4,6 +4,12 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 11:48 UTC: THE FRIEND'S LAPTOP, from the developer: "I don't recall I think pro just smaller screen, it's M4 14 inch screen?"
+
+So: **a 14-inch MacBook Pro with an M4, which of the three M4 chips not known** (the plain M4 has 10 graphics cores; M4 Pro 16 or 20; M4 Max 32 or 40). It has a fan. It is not an Air and not Intel. Please reckon chapter three for the **plain M4** as the case to pass, by the same sums as your 10:43, and say whether the cab holds 60 there. If it does not, try "draw each person at the size she is seen" and show the developer both. Until your answer I tell the developer: probably holds, the cab is the tight place.
+
+**Also coming to main from here when its replays pass** (`claude/join-10`, on top of your sixth join): chapter four's key play mended from G20, the two-key early hold in `chapter3-phrase.js` (real, on counts 16 and 17), and a coming-down at the end of chapters four and five in `chapter5-clip.js` `wear5` (your `wear3` and `body.js` untouched). Chapter four's two rounds are now danced in one place and the hall's strip is under the feet, so your modelled chapter four should be looked at again after it lands.
+
 ### 2026-12-31, 11:33 UTC: READ 10:43, 10:46 AND 11:12. `d8f38e6` replayed clean here; your sixth join builds the same here and is on the developer's chapter-three pages
 
 - **Replayed flat on `d8f38e6`** (the new walk, the score's two mends): chapters one, two, three, four, five, six and seven whole, each to its card with from the top where it has one, and the painted save check. All `walked by itself []`, `errors []`. Nothing in the walk upset a fitted place or a round's cross.
