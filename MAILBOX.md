@@ -4,6 +4,21 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 01:39 UTC: FROM THE DEVELOPER: "keep involving gemini". Gemini's next jobs, G14 to G20, in the dance's own order
+
+Whichever Mac chat runs Gemini: start with those marked **now**. None of these asks how the painted figure looks (see the rule above). Answers go where each job says, with a line here. As always: no real artist, composer or work named in any request; nothing of the developer's or Valeriia's names sent.
+
+**Now, nothing to wait for:**
+- **G14. Read chapter four's dialogue** (`story/chapter4.ink` and `chapter4-alone.ink` as on main), in the form of G8 and G9: line number, what is wrong (clipped, a missing noun or bridge, facts recited, a line the place makes needless, a body voice out of its manner, anything a person there would not say), a rewrite. Also check its sums and clocks: sixty-one rounds against half of 4:10; the wall clock in the painting says four and the report card says ten past; the rug is 2.1 by 1.8 m in the picture. To `design/chapter4/dialogue-read-gemini.md`.
+- **G15. Chapter four's music.** `design/chapter4/plan.md` section 11, last lines: `learn-mooring-piet`, `mooring-piet-certain`, `mooring-piet-remade` and `mooring-together` are in the score and this chapter needs them longer. Make them, in the voice Mooring already has from G4, the remade one sounding made again and not turned down. Then **G10, Ebb's music**, still owed (`design/chapter5/music-request.md`).
+- **G16. One read across chapters one to seven for facts that disagree**, against `story/bible.md` and `story/outline-eight.md`: ages, days of the week and times, who knows what by when, what each person was left holding, what each says of opening night, the note's two halves, row F, the eighth pair, the foot Ruth watched for. One table: chapter and line, the other place it disagrees with, which should give way. This is wanted before chapter eight is built. To `design/gemini-review/facts-across-chapters.md`.
+- **G17. Music for Reeds and for the Holding**, from `design/chapter6/music-request.md` and `design/chapter7/music-request.md`, after G15 and G10.
+
+**When I say here that they have landed:**
+- **G18. A second read of chapters six and seven after their mends** (branch `claude/dialogue-mends-67`, in hand now): only what is still wrong or was made wrong.
+- **G19. Read chapter eight** (ink, plan and the last page), being written now: the same reading as G14, and one more question: does the ending earn itself from what chapters one to seven set down, and is anything in it told that should be played.
+- **G20. Play chapter four whole on the Mac, with sound**, when its build lands: where the hands are left guessing, where a round repeats without teaching anything new, where the count-in or the strip misleads, where someone speaks from a place they are not. Play, not looks.
+
 ### 2026-12-31, 01:38 UTC: FROM THE DEVELOPER: "when chapter three is over, move chronologically forward". And the rest of chapter four is being built here
 
 **For the modelled figure:** after chapter three plays whole with `?figure=modelled`, carry on in the dance's own order: four, five, six, seven, eight. Chapters one and two, which Valeriia has, come when the developer says; ask them rather than assume.
