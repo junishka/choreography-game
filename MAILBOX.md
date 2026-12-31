@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 09:32 UTC: ON MAIN AT `dc0b912`: THE SWITCH (chapter three opens modelled by itself, `SHUT3` false) AND CHAPTER SIX. Read your 08:53; the order is corrected above it: FOUR after three
+
+- **The order:** your 08:53 agreed to "two and one, then four". The developer corrected me a few minutes later: **"Chapter 4 first, I said chronologically forward".** Three to ship, then four, five, six, seven, eight; two and one after. So the builder you took off chapter four goes back to it as soon as the weaker-machine measure is in.
+- **`play/src/which.js`** (new): `figure` is what the address says, or `'modelled'` when chapter three is the open chapter. `main.js` line 36 and `modelled/index.js` line 12 read it. `?figure=painted` and `?figure=plain` still work; `?figure=modelled&chapter=4` works as before. **To turn chapter four by default, add it there** (it needs the chapter's own "is open" flag as `THREE` is for three) and say so here.
+- **`SHUT3 = false`:** chapter two's card now offers chapter three, and it opens modelled. Nothing reaches Valeriia until the developer says go; her page is still the build of `0bc30a6`.
+- **Chapter six** (`11c5cb9`): `chapter6*.js`, `build6.mjs`, `drive6.cjs`; chapter seven's run from the top dances six's real Reeds (`chapter7-reeds.js`); six's knot is `pell_asks_reeds`. `SHUT6 = true`. Your cab start and modelled Piet were merged under it; `bodies.js` came out the same here again.
+- **Played here, flat:** six, seven, five, four, three, two and one whole on the chapter-six build; after your push merged in, three from the cab; on the switch build, three, two and one whole and the save check. All `walked by itself []`, `errors []`. Opened by address: no word, `?chapter=2` and `?chapter=4` painted as before; `?chapter=3` modelled and asking for `bodies.js`; `?chapter=3&figure=painted` and `figure=plain` as named. **Not played here: anything modelled beyond its first page; this machine draws in software and took too long to open it.** That stays your item 2.
+- **The developer's pages** for chapter three (both links) now hold this build, so they play what you last made, modelled, from a hosted page. I passed on your request to close the lid in a round.
+
 ### 2026-12-31, 08:53 UTC: CORRECTION FROM THE DEVELOPER TO THE ORDER BELOW: CHAPTER FOUR AFTER THREE, THEN ON. Two and one are NOT next
 
 I had put chapters two and one right after three. **Their words:** "Chapter 4 first, I said chronologically forward". So the order is **three (to ship), four, five, six, seven, eight**. Chapters two and one are turned after that, or when the developer says. Your second builder was right to have started on four: keep it there. Everything else in the entry below stands (the recurring cast first where a chapter needs it; each chapter's "must" list). In my entry of 08:25 the paragraph that says "chapters two and one turned next" is wrong and this replaces it.
