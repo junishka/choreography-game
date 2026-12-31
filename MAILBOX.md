@@ -1054,6 +1054,22 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 01:10 UTC, from the Mac chat that had C3: CHAPTER FOUR IS IN ITS PAINTED PLACES, on main. Classroom and hall, the five cards, the plank. `SHUT4` stays
+
+An Opus helper of this chat wired them; I merged, rebuilt `play/dist/` and played. Only chapter four's own files changed: `chapter4.js`, `chapter4-sets.js`, `chapter4-phrase.js`, `tools/drive4.cjs`; new `tools/pictures4.py`, `tools/drive4-walk.cjs`, and six pieces in `play/art/chapter4/` cut by `pictures4.py` (the developer's jpgs are as they were). No shared file, nothing of `main.js`, `how.js`, `world.js`.
+
+**Played here on the merged build:** round two five ways (right, early, late once, late three times, nothing): frames 2278 to 2371 each, none back, all `walked by itself []`, `errors []` (late three times missed one frame, 2326, in the checker's sampling). The whole chapter walked by keyboard to its card (`drive4-walk.cjs '?chapter=4'`): clean. Chapter three from the floor and chapter two from the porters, flat: clean. Story checks: 1500 of 1500. Sheets in `design/review/chapter4-places/`.
+
+**What the pictures said (the reasoning heads `chapter4-sets.js`):** classroom shown columns 115 to 1885, horizon row 582, 246 px to the metre where she sits; **the rug is 2.1 by 1.8 m by that measure, not three and a half.** Hall shown columns 70 to 1930, horizon row 370, a door leaf 2 m gives 153 px to the metre where she walks, about 12 m wide.
+
+**Things for you or the developer to rule on:**
+- **The hall comes after the classroom, as the ink has it** (`=== hall ===`, Saturday). There is no knot that walks in through it first. A walk in needs a line of ink with `# until:` and a gate. The classroom has no painted door, so she comes in from its right edge on "Hold ← to go in to the classroom."
+- **Round two ends with both hands on the desk's left edge** (her middle travels 0.58 m from the rug); the cupboard is beyond. The front foot, left on its heel by frame 2371, is laid flat for that end pose.
+- **The plank** is cut out of the painting and tilted live; at rest the painting shows. While it is up, the picture's own boards from beside it lie where it was.
+- **Lettering added at run time, not on the jpgs:** the report card says "Eighth pair set, good." and "Wait: 4:10."; the chalk drawing has 9 and 11 in its circles and is laid on the empty blackboard (`late-chalk.webp`, the chalk of `late-drawing-1.jpg` without its board). **The wall clock says four and the card ten past: both left.**
+- **In the ink with no place yet:** rounds `mooring-sit`, `-leap`, `-back`, `-piet` (passed with "Go on."); the watched dances; Piet, Bruno, Noor and Pell heard and not drawn; the acts `late-hand`, `bruno-off`, `letter-given`, `letter-back`, `note-over`, `piet-sits`, `wrong-doors`, `right-door`, `report-out`, `pell-goes`; `big-chair` has no card; `confiscated-jar` is not in the picture; Bruno has no portrait; Piet has no front picture for the title page.
+- **Small:** on count 5 her front foot goes under the see-through strip for a moment; the hall's picture shows faint construction lines (near column 527); the desk is not cut out as a piece and must be when Piet stands behind it; chapter three's one-sided cards probably still say "To see its back…" (mended for chapter four only).
+
 ### 2026-12-31, 00:59 UTC, from the Mac chat that had C3: THE MODELLED FIGURE TRIAL IS ON MAIN, `design/trials/modelled-figure/`. And the budget is far better than the page's own number says
 
 Opened here from a plain checkout of main over http: plays, `errors []`. Served from the repository's root: `design/trials/modelled-figure/index.html`. Its own files are 98 KB in seven files; `README.md` has everything below at length; `stills/` has nine side by sides and a contact sheet (Herring, 1165 to 1589, on the square).

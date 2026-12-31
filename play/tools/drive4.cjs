@@ -54,7 +54,7 @@ async function runMode(mode) {
     const W = MARKING.world, up = W.update.bind(W);
     let run = 0, x = W.b.x, set = '', lastKey = -9;
     W.strays = [];
-    W.trace4 = { danced: [], back: 0, maxStep: 0, lastF: null, foldedF: null, peakPeek: 0, maxCup: 0 };
+    W.trace4 = { danced: [], back: 0, maxStep: 0, lastF: null, foldedF: null, peakPeek: 0, maxDesk: 0 };
     const KEYS = {};
     addEventListener('keydown', e => { KEYS[e.key] = 1; lastKey = W.t; }, true);
     addEventListener('keyup', e => { delete KEYS[e.key]; lastKey = W.t; }, true);
@@ -77,7 +77,7 @@ async function runMode(mode) {
             }
             W.trace4.lastF = cl.f;
             W.trace4.danced.push(Math.round(cl.f));
-            if (cl.cupboard > W.trace4.maxCup) W.trace4.maxCup = cl.cupboard;
+            if (cl.desk > W.trace4.maxDesk) W.trace4.maxDesk = cl.desk;
           }
         }
       }
@@ -126,7 +126,7 @@ async function runMode(mode) {
         told: { ...B.told },
         hang: B.hang && { n: B.hang.n, what: B.hang.what, t: B.hang.t },
         f: w.b.clip4?.f ?? null,
-        cup: w.b.clip4?.cupboard ?? 0,
+        desk: w.b.clip4?.desk ?? 0,
       },
     };
   });
@@ -165,7 +165,7 @@ async function runMode(mode) {
     if (s.words && !howDuring) howDuring = s.words;
     if (B.over) {
       await clear();
-      if (mode === 'right') await once('cup', async () => { await w(120); await shot('09-hands-at-cupboard'); });
+      if (mode === 'right') await once('desk', async () => { await w(120); await shot('09-hands-on-desk'); });
       await w(100);
       continue;
     }
@@ -276,7 +276,7 @@ async function runMode(mode) {
       wentBack: tr.back,
       maxStep: +tr.maxStep.toFixed(2),
       peakPeek: +tr.peakPeek.toFixed(2),
-      maxCup: +tr.maxCup.toFixed(2),
+      maxDesk: +tr.maxDesk.toFixed(2),
       strays: MARKING.world.strays,
     };
   });
@@ -301,7 +301,7 @@ async function runMode(mode) {
     wentBack: report.wentBack,
     maxStep: report.maxStep,
     peakPeek: report.peakPeek,
-    maxCup: report.maxCup,
+    maxDesk: report.maxDesk,
   }));
   console.log('walked by itself', JSON.stringify(report.strays));
   if (FPS) {
