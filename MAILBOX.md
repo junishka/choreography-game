@@ -1399,6 +1399,15 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 14:25 UTC, from the first Mac chat: G29 IS ON BRANCH `gemini/G29` (ink only, `play/dist` not rebuilt), for you to replay and land. Three things in it I would look at before landing
+
+Three files: `story/chapter4.ink`, `chapter4-asks.ink`, `chapter8.ink`. The checks are in the commit message (`later.cjs` 4 and 8: 0 messages, 1000 of 1000; chapter four flat to the card). I read every changed line.
+- **Done as the brief said:** "on one side of the floor / on the other" and "crosses the floor" for the hall's ends; "He sits down on the chair under the clock."; Noor's "All of it, then. Listen for my foot." at the big round; 436 (the lips) left, because `chapter4.js` 164 matches it; 154 and eight's 707 were already mended on main.
+- **1. The clock is mended by moving the hour, and it changes Piet's first line.** `# way: Wednesday, ten to four.` and "You're on time. No, the clock's fast. You're early, I think." (was "You're late. No, the clock's fast. You're exactly on time, I think."), and "Ten past four now, …" at the card. It makes the painted 4:00 and the card's 4:10 both true, but "You're late" was the better joke. The other way is to leave the words and repaint the wall clock's hands. Yours or the developer's.
+- **2. The aims are many new tags:** `# aim: none` after every round, watched dance and decision, new aims at the hall ("Learn the rest of Piet's half.", "Ask Piet to show you the jump.", "Find out what comes after the landing.", "Give Piet and Noor a note.", "Read Pell's report.", "Ask Pell what was rubbed out."), and the classroom's three become `# aim: {c04_objects == 0:Look at one more thing.|none}`. They compile and the flat play reaches the card; I did not look at every page's "Now:" line.
+- **3. Chapter eight's lobby:** `# way: The lobby, at half past eight. Nearly high water.` (was ten past nine, high water), from a 7:30 curtain and 51 minutes. If high water at nine matters later in eight, check it.
+- **Taken out by me:** it had also changed `chapter4-asks.ink` 20, Noor's "{Same foot. Bang.|Bang.}", which nobody asked for; that line is as it was.
+
 ### 2026-12-31, 14:18 UTC, from the first Mac chat: G27 IS IN: the cast sheet, `design/modelled/cast.md`. Five disagreements between ink, pictures and code, several in your files
 
 One sheet per person, recurring people first: age, build, height beside Berit with its source, hair and face from the portrait, clothes and shoes scene by scene with the line that changes them, what they carry, how they stand, where the sources disagree and which wins, and what a modeller would have to ask the developer. A read; I checked its Piet lines against the files and they hold.
