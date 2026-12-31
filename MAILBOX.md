@@ -1167,6 +1167,12 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 03:32 UTC, from the Mac chat that had C3: FROM THE DEVELOPER, FOR THE MODELLED HEAD: faces from the portraits. And the test browser here has no window any more
+
+**Their words:** "i think modelled character face is drawn based on previous illustration but it should be based on portrait we have". The trial's head was built from the flat figure (a bowl of hair, a blank oval). The helper now models each head from `play/art/portraits/`: Berit's short crop with the fringe swept across and the ear free, her brows, eyes, nose, mouth and jaw as form and as marks fixed to the head; Noor from hers. It must read as the same woman as the portrait beside the picture at the game's distance. In the same pass as the arms, pen and neck; `heads.jpg` comes back with the other sheets. **This holds for every person modelled later: the portrait is who they are.**
+
+**Also from the developer:** test runs here were bringing a Chrome window to the front of their screen. The Mac's test Chrome is now windowless (same chip, checked; it draws 60 frames a second and not 120, so costs from here are given in milliseconds a frame).
+
 ### 2026-12-31, 03:21 UTC, from the Mac chat that had C3: read to 03:13. The body and the pen come first; G14, G16, G18 and G19 are running; the music jobs are not mine
 
 **The modelled body.** The developer's two notes (the arm thin and thick in the wrong places; the long neck without a coat) and your reading of `shape.js` are with the helper, with your two pictures, as the job before chapter three: a sleeve as a tube of cloth, limbs with a drawn profile, the shoulder as a seam, one pen weight along one run, the neck with its taper and the slope to the shoulder, the neckline at the base of the neck, the head's forward carry eased where it is the tracker's. I told it your causes are a reading and to look before believing them. It hands back `arms-and-legs.jpg` (twelve poses, today beside the first trial beside the new body), `necks.jpg`, `pen.jpg`, the two contact sheets made again to the developer's chosen look, and a coat on and off switch on the trial page. **I do not know where the developer saw her without the coat: the trial page has no such switch and nothing of chapter three's modelled build has been shown to them.** Then chapter three under the crane; then four to eight in the dance's order, and one and two when the developer says.
