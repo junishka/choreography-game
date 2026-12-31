@@ -1,10 +1,11 @@
-# Chapter four's music: Gemini's first round
+# Chapter four's music: Gemini's two rounds
 
 The answer to [`../music-request.md`](../music-request.md), from Gemini (Neon XHigh) through the Antigravity command line, 31 December, in the conversation that wrote chapter three's music. It had a copy of the repository, what chapter four plays today rendered as the game asks for it, and the game's own renderer. It listened to those and to its own sketches. Nothing here is built into the game: **the developer chooses a version by ear first**, as with Laying Out and with Noor's half.
 
 ## Files
 
-- `gemini-answer.md`: the answer as it came. Every table, what each version asks of `score/score.js` and of the game's files, its own checks, what it listened to and what it did not do. Paths in it beginning `out4/`, `now4/` and `repo/` point into a scratch folder: `out4/` is this folder, `repo/` the repository.
+- `gemini-answer-2.md` and the files ending `-S` and `-T`: the second round, below ("Round two").
+- `gemini-answer.md`: the first round's answer as it came. Every table, what each version asks of `score/score.js` and of the game's files, its own checks, what it listened to and what it did not do. Paths in it beginning `out4/`, `now4/` and `repo/` point into a scratch folder: `out4/` is this folder, `repo/` the repository.
 - `versions.json`: the exact notes of the three versions in five forms each (`alone`, `loop`, `together_wrist`, `together_empty`, `remade`). The sketches are rendered from this file.
 - `sketch/mooring-piet-P.mp3`, `-Q`, `-R`: each version, 81.5 s, all laid out alike (below).
 - `sketch/mooring-piet-remade-P.mp3`, `-Q`, `-R`: the remade form as on the stage, 19.5 s.
@@ -76,9 +77,30 @@ All three are 36 pulses from Noor's foot, with no introduction, and his line com
 - **In R the foot does not stand out by measure.** Between 2.5 and 7 kHz the guitar's own plucks are as strong as the foot (within 3 dB), where in Q the foot is 6 to 13 dB over everything else at its five places. The request asks for a foot that is told from everything else.
 - In R the guitar's low A has a fifth partial (a C sharp) as strong as its fundamental at the learning speed, under music in A minor. Worth an ear at 1:12.
 
+## Round two: S and T, the pulse and the figure
+
+The developer heard P, Q and R and said that P and Q sound good, but more like music for a film than like this piece. Counted in the notes they were right, and the first request had asked for it (`../music-request.md`, "Round two"): P and Q have a new note on 22 of 36 pulses where Laying Out has one on 62 of 68, no figure comes back, and the music acts the dance out. So the same conversation was asked for the same two colours written as the piece is written. The answer is `gemini-answer-2.md`. P, Q and R are unchanged beside them (the notes, and all sixteen recordings byte for byte).
+
+- **S, "Additive Cell: Three Against Four".** P's colour. The chime bars tick a figure of three pulses without stopping (high, low, middle), and one note of it moves at each change of chord. The viola has a cell of four pulses that grows by adding on: one held note, then two, then three with a long middle note, then all four from the leap on, and one short again at the end. Three chords. Three, four, her foot's eight and the twelve all begin together on pulse 25 and nowhere else after the start.
+- **T, "Phased Cycles: Six Against Eight".** Q's colour. The plucked cello walks a figure of six pulses on every pulse (root, third, fifth, third, root, fifth) through all four chords. The viola has one whole figure of eight pulses, long short short, long short and a rest, four times over, with one or two notes moved each time; its top note climbs E, F, A, B. The horn, with Noor there, has two notes across every sixth pulse. On pulse 25 the cello's six, her foot and the chord begin together while the viola is at the half of its own figure. **Gemini would put this one in the game.**
+- **The end without a hand is one note short** in both: the figure stops on pulse 35. With her hand on his wrist the horn (and the cello or the chime) plays the note that was missing, on 36.
+- **The fold and the listening** are where the figure has a rest or has not yet grown; nothing stops for them.
+- **Gemini's own word on what is lost:** in Q the floor going and coming back is felt in the stomach; in S and T the landing is "a lock clicking into place rather than a floor hitting your feet". It hears S and T as belonging to chapters one and two and P and Q as another kind of score arriving halfway. If one of the first round is kept beside them, it would keep Q.
+- **After Noor's half in the run from the top** (which has a new note on 24 of 47 pulses): the pulse comes back quietly and in one instrument for the four pulses of listening, on her last pitch. In T the horn touches her E4 again and the cello starts under it; in S the chime takes the E an octave up, which Gemini hears as brighter and more abrupt.
+- **Its first S was thrown away:** four equal notes in the viola sounded "square and mechanical" by the third bar against the chimes.
+
+**Checked from here,** with the same two programs:
+
+- **The notes:** in S and T every note is in its chord and no two parts make a second, seventh or tritone. A new note on 35 of 36 pulses alone and remade, 36 of 36 going round and with Noor. The viola's rhythm in T is the same in each of its four eights; in S each four is the one before with a note added or moved.
+- **The recordings:** 81.5, 19.5 and 85.9 s; -20.8 to -21.1 LUFS; no sample over 0.52. The pitches at the landing and on the last pulse are the tables'; the piece-so-far files are the reference for their first 66.8 s and his half comes in at the level of hers. The programs give all twenty-two recordings again from where they are filed, byte for byte.
+- **T is even, pulse by pulse:** every pulse of the half is between -20 and -27 dB, the leap and the landing no different from the rest (-23.4 and -23.2 dB alone).
+- **In S the pulse is written but faint.** The chime bars are 8 to 13 dB under the viola, so wherever the viola rests the level falls: -34 to -37 dB for the four pulses of listening and on pulses 8, 12, 16 and 20, against about -23 with the viola. By ear that may still be a gap.
+- **The foot:** in T it stands out as in Q (the foot's five pulses are 7 to 11 dB over the middle of the others between 2.5 and 7 kHz). In S, as in P, single chime strikes reach the foot's level in that band.
+- **T's remade form shares more with the plain one than the others do:** the viola has the same pitch on 12 of 28 sounding pulses (S: 5 of 25), with the rhythm turned round. Whether that is a tune of its own is for the ear.
+
 ## Not checked
 
-- **Nobody but Gemini has listened.** Which version is right is the developer's ear.
+- **Nobody but Gemini has listened.** Which version is right is the developer's ear: P, Q, S and T are the candidates.
 - **Whether it is original** rests on what Gemini knows. The chosen version gets a search like `design/chapter3/music/tune-check/` before it is built.
 - The forgetting order is written out, not rendered. The form for "her rope falls, and she still takes his wrist" is not rendered apart. Nothing was heard against the picture.
 

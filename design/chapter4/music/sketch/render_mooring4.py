@@ -87,7 +87,7 @@ def pulse_to_sec(p, base_pulse_sec=0.4, slow_from=None, slow_rate=1.0):
 
 
 def render_form_events(place, form_data, start_offset_sec, base_pulse_sec=0.4,
-                       max_pulse=36, is_lead_viola=True, rng_seed=4200):
+                       max_pulse=36, is_lead_viola=True, rng_seed=4200, pattern_mode=False):
     """Places all notes, bare feet, and falling ropes from a form dict in versions.json."""
     rng = np.random.default_rng(rng_seed)
     slow_from = form_data.get("slow_from_pulse")
@@ -145,11 +145,19 @@ def render_form_events(place, form_data, start_offset_sec, base_pulse_sec=0.4,
                     # Hushed companion viola in Version R
                     place(sig, t0, gain=0.82, pan=+0.24, ws=0.44)
             elif inst == "chime_bars":
-                sig = I.synth_chime_bar_note(freq, dur, vel=vel, damped=False, rng=rng)
-                place(sig, t0, gain=0.78, pan=+0.26, ws=0.36)
+                if pattern_mode:
+                    sig = I.synth_chime_bar_note(freq, dur, vel=vel, damped=True, rng=rng)
+                    place(sig, t0, gain=0.74, pan=+0.26, ws=0.38)
+                else:
+                    sig = I.synth_chime_bar_note(freq, dur, vel=vel, damped=False, rng=rng)
+                    place(sig, t0, gain=0.78, pan=+0.26, ws=0.36)
             elif inst == "pizz_cello":
-                sig = I.synth_pizz_cello_note(freq, dur, vel=vel, damped=False, rng=rng)
-                place(sig, t0, gain=1.18, pan=+0.18, ws=0.28)
+                if pattern_mode:
+                    sig = I.synth_pizz_cello_note(freq, dur, vel=vel, damped=True, rng=rng)
+                    place(sig, t0, gain=1.14, pan=+0.18, ws=0.28)
+                else:
+                    sig = I.synth_pizz_cello_note(freq, dur, vel=vel, damped=False, rng=rng)
+                    place(sig, t0, gain=1.18, pan=+0.18, ws=0.28)
             elif inst == "guitar":
                 # Treble fingerpicked melody damps cleanly between fretted notes (except stage ending ring!)
                 sig = I.synth_guitar_note(freq, dur, vel=vel, damped=(not fade_out), pluck_pos=0.22, rng=rng)
@@ -226,9 +234,10 @@ def render_version(vkey, data, ir_l, ir_r, ref_top, parts=("main", "remade", "pi
     pulse_sec = float(data["pulse_sec"])
     learn_rate = float(data["learn_rate"])
     is_lead_viola = (v["lead_instrument"] == "viola")
-    seed_base = {"P": 4300, "Q": 4400, "R": 4500}[vkey]
+    seed_base = {"P": 4300, "Q": 4400, "R": 4500, "S": 4600, "T": 4700}[vkey]
+    pattern_mode = (vkey in ("S", "T"))
 
-    # 1. Main comparison sketch: mooring-piet-{P,Q,R}.mp3
+    # 1. Main comparison sketch: mooring-piet-{P,Q,R,S,T}.mp3
     if "main" in parts:
         total_main = 81.5
         n_main = int(np.ceil(total_main * SR))
@@ -239,16 +248,16 @@ def render_version(vkey, data, ir_l, ir_r, ref_top, parts=("main", "remade", "pi
             K.add_mono_to_stereo(dry, x, start_sec, pan=pan, gain=gain)
             K.add_mono_to_stereo(wet, x, start_sec, pan=pan, gain=gain * ws)
 
-        render_form_events(place_main, forms["alone"], 0.0, pulse_sec, 36, is_lead_viola, seed_base + 1)
-        render_form_events(place_main, forms["together_wrist"], 20.0, pulse_sec, 36, is_lead_viola, seed_base + 2)
-        render_form_events(place_main, forms["loop"], 40.0, pulse_sec, 36, is_lead_viola, seed_base + 3)
-        render_form_events(place_main, forms["loop"], 40.0 + 36 * pulse_sec, pulse_sec, 36, is_lead_viola, seed_base + 4)
-        render_form_events(place_main, forms["loop"], 72.0, pulse_sec / learn_rate, 12, is_lead_viola, seed_base + 5)
+        render_form_events(place_main, forms["alone"], 0.0, pulse_sec, 36, is_lead_viola, seed_base + 1, pattern_mode)
+        render_form_events(place_main, forms["together_wrist"], 20.0, pulse_sec, 36, is_lead_viola, seed_base + 2, pattern_mode)
+        render_form_events(place_main, forms["loop"], 40.0, pulse_sec, 36, is_lead_viola, seed_base + 3, pattern_mode)
+        render_form_events(place_main, forms["loop"], 40.0 + 36 * pulse_sec, pulse_sec, 36, is_lead_viola, seed_base + 4, pattern_mode)
+        render_form_events(place_main, forms["loop"], 72.0, pulse_sec / learn_rate, 12, is_lead_viola, seed_base + 5, pattern_mode)
 
         mix_main = apply_room_and_eq(dry, wet, ir_l, ir_r)
         export_mp3(mix_main, f"mooring-piet-{vkey}.mp3", target_lufs=TARGET_LUFS, normalize=True)
 
-    # 2. Remade sketch: mooring-piet-remade-{P,Q,R}.mp3
+    # 2. Remade sketch: mooring-piet-remade-{P,Q,R,S,T}.mp3
     if "remade" in parts:
         total_rem = 19.5
         n_rem = int(np.ceil(total_rem * SR))
@@ -259,11 +268,11 @@ def render_version(vkey, data, ir_l, ir_r, ref_top, parts=("main", "remade", "pi
             K.add_mono_to_stereo(dry_r, x, start_sec, pan=pan, gain=gain)
             K.add_mono_to_stereo(wet_r, x, start_sec, pan=pan, gain=gain * ws)
 
-        render_form_events(place_rem, forms["remade"], 0.0, pulse_sec, 36, is_lead_viola, seed_base + 6)
+        render_form_events(place_rem, forms["remade"], 0.0, pulse_sec, 36, is_lead_viola, seed_base + 6, pattern_mode)
         mix_rem = apply_room_and_eq(dry_r, wet_r, ir_l, ir_r)
         export_mp3(mix_rem, f"mooring-piet-remade-{vkey}.mp3", target_lufs=TARGET_LUFS, normalize=True)
 
-    # 3. Piece so far: piece-so-far-4-{P,Q,R}.mp3
+    # 3. Piece so far: piece-so-far-4-{P,Q,R,S,T}.mp3
     if "piece" in parts:
         piet_dur = 19.0
         n_piet = int(np.ceil(piet_dur * SR))
@@ -274,7 +283,7 @@ def render_version(vkey, data, ir_l, ir_r, ref_top, parts=("main", "remade", "pi
             K.add_mono_to_stereo(dry_p, x, start_sec, pan=pan, gain=gain)
             K.add_mono_to_stereo(wet_p, x, start_sec, pan=pan, gain=gain * ws)
 
-        render_form_events(place_p, forms["together_wrist"], 0.0, pulse_sec, 36, is_lead_viola, seed_base + 7)
+        render_form_events(place_p, forms["together_wrist"], 0.0, pulse_sec, 36, is_lead_viola, seed_base + 7, pattern_mode)
         mix_piet = apply_room_and_eq(dry_p, wet_p, ir_l, ir_r)
         cur_rms = rms_db(mix_piet[:int(14.4 * SR)])
         mix_piet *= 10.0 ** ((TARGET_SECTION_RMS_DB - cur_rms) / 20.0)
@@ -302,7 +311,7 @@ def main():
     ir_l, ir_r = K.build_room_ir(rt60=1.85)
 
     args = sys.argv[1:]
-    wanted = [a for a in args if a in ("P", "Q", "R")] or ["P", "Q", "R"]
+    wanted = [a for a in args if a in ("P", "Q", "R", "S", "T")] or ["P", "Q", "R", "S", "T"]
     parts = tuple(a for a in args if a in ("main", "remade", "piece")) or ("main", "remade", "piece")
     for vkey in wanted:
         print(f"=== Rendering Version {vkey}: {data['versions'][vkey]['name']} ({','.join(parts)}) ===")

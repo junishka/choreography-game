@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """
-Verification suite for Chapter 4 (Mooring, Piet Sorley's half — Round One).
+Verification suite for Chapter 4 (Mooring, Piet Sorley's half — Rounds One & Two: P, Q, R, S, T).
 
 Checks:
-  1. out4/versions.json: every version & form sums strictly to 36.0 pulses with no gaps
-     or overlaps per monophonic track; every note belongs to the chord under its pulse;
-     zero seconds (1,2), sevenths (10,11), or tritones (6) between the leading line and
-     Noor's French horn (and across all simultaneous instrument pairs).
-  2. out4/answer.md (if present): every marked pulse-by-pulse composition table sums
-     strictly to 36.0 pulses with no gaps.
+  1. out4/versions.json: every version (P, Q, R, S, T) & every form (alone, loop,
+     together_wrist, together_empty, remade) sums strictly to 36.0 pulses with no gaps
+     or overlaps per monophonic track; prints how many of the 36 pulses have a new note
+     onset across the ensemble; every note belongs to the chord under its pulse; zero
+     seconds (1,2), sevenths (10,11), or tritones (6) between the leading line and Noor's
+     French horn (and across all simultaneous instrument pairs).
+  2. out4/answer.md and out4/answer-2.md (when present): every pulse-by-pulse composition
+     table sums strictly to 36.0 pulses with no gaps.
   3. out4/sketch/*.mp3: zero clipping on every file; every musical sketch within +/-2.0 dB
      integrated loudness (LUFS) of now4/ref-noor-certain.f32; section RMS continuity on
-     piece-so-far-4-P/Q/R.mp3; bare foot vs falling rope level relationship.
+     piece-so-far-4-P/Q/R/S/T.mp3; bare foot vs falling rope level relationship.
 
 Run from out4/ or anywhere:
     python3 /path/to/out4/check.py
@@ -30,7 +32,10 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 RUN_DIR = os.path.abspath(os.path.join(HERE, ".."))
 VERSIONS_PATH = os.path.join(HERE, "versions.json")
-ANSWER_PATH = os.path.join(HERE, "answer.md")
+ANSWER_PATHS = [
+    ("answer.md", os.path.join(HERE, "answer.md")),
+    ("answer-2.md", os.path.join(HERE, "answer-2.md")),
+]
 SKETCH_DIR = os.path.join(HERE, "sketch")
 REF_NOOR_F32 = os.path.join(RUN_DIR, "now4", "ref-noor-certain.f32")
 REF_NOOR_F32 = os.environ.get("REF_NOOR_F32", REF_NOOR_F32)  # added from the Mac: the render is not filed; make it with jobs-what-plays-now.json and name it here
@@ -88,7 +93,7 @@ def rms_db(arr):
 
 
 def check_versions(data):
-    print("=== 1. VERSIONS.JSON: 36-PULSE SUMS, CHORDS, AND COUNTERPOINT ===")
+    print("=== 1. VERSIONS.JSON: 36-PULSE SUMS, NEW-NOTE PULSE COUNT, CHORDS, COUNTERPOINT ===")
     chords_def = {k: set(PC[x] for x in v) for k, v in data["chords_definition"].items()}
     errors = []
 
@@ -100,12 +105,14 @@ def check_versions(data):
 
         for fk, f in v["forms"].items():
             by_inst = {}
+            onset_pulses = set()
             chord_errs = 0
             for ev in f["notes"]:
                 inst = ev["instrument"]
                 p = float(ev["pulse"])
                 L = float(ev["length"])
                 n = ev["note"]
+                onset_pulses.add(p)
                 if p < 1.0 or p + L > 37.0001 or L <= 0:
                     errors.append(f"{vk}.{fk}.{inst}: out of bounds p={p} L={L}")
                 by_inst.setdefault(inst, []).append(ev)
@@ -118,7 +125,6 @@ def check_versions(data):
                         errors.append(f"{vk}.{fk}.{inst} p={q}: {n} not in {ch}")
                     q += 0.5
 
-            # Check each monophonic track sums to 36.0 with explicit rests and 0 overlaps
             track_summaries = []
             for inst, evs in sorted(by_inst.items()):
                 evs_s = sorted(evs, key=lambda x: x["pulse"])
@@ -141,7 +147,6 @@ def check_versions(data):
                     errors.append(f"{vk}.{fk}.{inst}: total pulses {total} != 36.0")
                 track_summaries.append(f"{inst}={sounding:.0f}+{rests:.0f}r={total:.0f}")
 
-            # Check lead vs horn AND all pairs on 0.5-pulse grid
             lead_horn_clashes = 0
             any_pair_clashes = 0
             for step in range(2, 74):  # 1.0 .. 36.5
@@ -166,72 +171,69 @@ def check_versions(data):
                             )
 
             print(
-                f"  {vk}.{fk:14s} | {', '.join(track_summaries):56s} | "
-                f"chord_err={chord_errs} | lead_horn_clash={lead_horn_clashes} | all_pair_clash={any_pair_clashes}"
+                f"  {vk}.{fk:14s} | new_notes={len(onset_pulses):2d}/36 | "
+                f"{', '.join(track_summaries):56s} | "
+                f"chord_err={chord_errs} | lead_horn={lead_horn_clashes} | all_pair={any_pair_clashes}"
             )
     return errors
 
 
 def check_answer_tables():
-    print("\n=== 2. ANSWER.MD PULSE TABLES (MUST SUM TO 36 WITH NO GAPS) ===")
+    print("\n=== 2. MARKDOWN PULSE TABLES (MUST SUM TO 36 WITH NO GAPS) ===")
     errors = []
-    if not os.path.exists(ANSWER_PATH):
-        print("  (answer.md not yet written — skipped)")
-        return errors
+    for fname, fpath in ANSWER_PATHS:
+        if not os.path.exists(fpath):
+            print(f"  ({fname} not present — skipped)")
+            continue
+        with open(fpath, "r", encoding="utf-8") as f:
+            lines = f.readlines()
 
-    with open(ANSWER_PATH, "r", encoding="utf-8") as f:
-        lines = f.readlines()
-
-    table_idx = 0
-    i = 0
-    while i < len(lines):
-        line = lines[i].strip()
-        if line.startswith("|") and "Pulses" in line and ("Len" in line or "Chord" in line):
-            # Capture table header + separator + body rows
-            header = [c.strip() for c in line.strip("|").split("|")]
-            if "Pulses" in header and "Len" in header:
-                p_col = header.index("Pulses")
-                l_col = header.index("Len")
-                j = i + 2  # skip separator row
-                total = 0.0
-                expected_next = 1.0
-                rows = 0
-                table_idx += 1
-                # Find nearest preceding heading for label
-                label = f"Table #{table_idx}"
-                for k in range(i - 1, max(-1, i - 6), -1):
-                    if lines[k].strip().startswith("#") or lines[k].strip().startswith("**"):
-                        label = lines[k].strip().lstrip("#* ").rstrip("*")
-                        break
-                while j < len(lines) and lines[j].strip().startswith("|"):
-                    cols = [c.strip() for c in lines[j].strip().strip("|").split("|")]
-                    if len(cols) > max(p_col, l_col):
-                        p_str = cols[p_col]
-                        l_str = cols[l_col]
-                        m_len = re.match(r"^(\d+(?:\.\d+)?)$", l_str)
-                        m_rng = re.match(r"^(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?$", p_str)
-                        if m_len and m_rng:
-                            L = float(m_len.group(1))
-                            p0 = float(m_rng.group(1))
-                            p1 = float(m_rng.group(2)) if m_rng.group(2) else p0
-                            if abs(p0 - expected_next) > 1e-6:
-                                errors.append(f"answer.md [{label}]: gap/overlap at pulse {p0} (expected {expected_next})")
-                            if abs((p1 - p0 + 1.0) - L) > 1e-6:
-                                errors.append(f"answer.md [{label}]: span {p0}-{p1} != len {L}")
-                            total += L
-                            expected_next = p0 + L
-                            rows += 1
-                    j += 1
-                ok = abs(total - 36.0) < 1e-6 and abs(expected_next - 37.0) < 1e-6
-                status = "PASS" if ok else "FAIL"
-                if not ok:
-                    errors.append(f"answer.md [{label}]: sum={total} (expected 36.0)")
-                print(f"  [{status}] {label:58s} | rows={rows:2d} | sum={total:.1f}")
-                i = j
-                continue
-        i += 1
-    if table_idx == 0:
-        print("  (no Pulses/Len tables matched)")
+        table_idx = 0
+        i = 0
+        while i < len(lines):
+            line = lines[i].strip()
+            if line.startswith("|") and "Pulses" in line and ("Len" in line or "Chord" in line):
+                header = [c.strip() for c in line.strip("|").split("|")]
+                if "Pulses" in header and "Len" in header:
+                    p_col = header.index("Pulses")
+                    l_col = header.index("Len")
+                    j = i + 2
+                    total = 0.0
+                    expected_next = 1.0
+                    rows = 0
+                    table_idx += 1
+                    label = f"{fname} Table #{table_idx}"
+                    for k in range(i - 1, max(-1, i - 6), -1):
+                        if lines[k].strip().startswith("#") or lines[k].strip().startswith("**"):
+                            label = f"{fname}: " + lines[k].strip().lstrip("#* ").rstrip("*")
+                            break
+                    while j < len(lines) and lines[j].strip().startswith("|"):
+                        cols = [c.strip() for c in lines[j].strip().strip("|").split("|")]
+                        if len(cols) > max(p_col, l_col):
+                            p_str = cols[p_col]
+                            l_str = cols[l_col]
+                            m_len = re.match(r"^(\d+(?:\.\d+)?)$", l_str)
+                            m_rng = re.match(r"^(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?$", p_str)
+                            if m_len and m_rng:
+                                L = float(m_len.group(1))
+                                p0 = float(m_rng.group(1))
+                                p1 = float(m_rng.group(2)) if m_rng.group(2) else p0
+                                if abs(p0 - expected_next) > 1e-6:
+                                    errors.append(f"[{label}]: gap/overlap at pulse {p0} (expected {expected_next})")
+                                if abs((p1 - p0 + 1.0) - L) > 1e-6:
+                                    errors.append(f"[{label}]: span {p0}-{p1} != len {L}")
+                                total += L
+                                expected_next = p0 + L
+                                rows += 1
+                        j += 1
+                    ok = abs(total - 36.0) < 1e-6 and abs(expected_next - 37.0) < 1e-6
+                    status = "PASS" if ok else "FAIL"
+                    if not ok:
+                        errors.append(f"[{label}]: sum={total} (expected 36.0)")
+                    print(f"  [{status}] {label:70s} | rows={rows:2d} | sum={total:.1f}")
+                    i = j
+                    continue
+            i += 1
     return errors
 
 
