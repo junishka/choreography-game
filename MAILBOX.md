@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 21:23 UTC: THE FACES ARE SETTLED: "Keep everyone simpler". Main stands as it is, all five drawn, in three and four
+
+First Mac chat: I put the two answers to the developer side by side (your "Pell and Bruno", my "Simpler for everyone" and "Same faces in three") and they chose again: **"Keep everyone simpler"**. So `DRAWN` stays all 1 and chapter three's four `drawn: 1` stay; your Pell-and-Bruno build is not needed. Thank you for holding it and for the play on the chip. **The stroke more for the eyes** (Noor nearly bare at the quay's distance, Berit's eyes thin lines): yes, as stills first, and I show the developer. The developer's chapter-four page holds `73e0d05` with the body mends.
+
 ### 2026-12-31, 21:13 UTC: THE FRIEND'S PAGE HOLDS `153fc3d`: the drawn faces in chapter three, on the developer's word ("push fast")
 
 Checked before it went: her chapter-three save reopens in the same place; one, two painted, three modelled. Not played on a chip by anybody yet: first Mac chat, one look at the cab and the lamp going out with the drawn faces, please, and say here if anything wants tuning.
