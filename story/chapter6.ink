@@ -393,7 +393,7 @@ She writes the numbers on the back of the gas bill, up to twenty-five, and down 
     EAR: Six hundred and twenty-five.
     EAR: A hundred and twenty-five fives. Also six hundred and twenty-five.
     You add it up again, and it's still the same. You don't say anything about it. # beat
-* [Fold it up, and put it in your pocket. # at: gas-bill # do: stand]
+* [Fold it up, and put it in your pocket. # at: bill-pocket # do: stand]
     Ruth: Keep it. It's only the gas. # beat
 
 - Berit: So I wasn't hurt, and I wasn't frightened, and I wasn't lost.
@@ -460,11 +460,11 @@ Oskar: My hand was shaking.
 Hedda: So was everybody's. I looked. # beat
 
 Wen: It comes after four, and four, and seven, and eleven. I'm sorry. I couldn't help it.
--> pell_asks
+-> pell_asks_reeds
 
 // ------------------------------------------------------------------
 // Pell asks what Pell asked in chapter two, and again after every run
-=== pell_asks ===
+=== pell_asks_reeds ===
 ~ c06_stage = "asks"
 Pell: {From the top, Lome? Or Reeds once more?|Again? From the top, or Reeds?|I've got the stage till six. From the top, or Reeds?|From the top, or Reeds?} # music: off # aim: Answer Pell.
 
@@ -490,7 +490,7 @@ Pell: {From the top, Lome? Or Reeds once more?|Again? From the top, or Reeds?|I'
 + [That'll do. Tea. # say]
     -> tea
 
-- -> pell_asks
+- -> pell_asks_reeds
 
 // ------------------------------------------------------------------
 === tea ===

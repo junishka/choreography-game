@@ -27,6 +27,9 @@ import { waits } from './walks.js';
 import { Phrase7, PHRASES7, strip7 as slip7 } from './chapter7-phrase.js';
 import { Wheel7, WHEELS7, wheelTurns, grip } from './chapter7-wheel.js';
 import { Top7, TopHeart7 } from './chapter7-top.js';
+import { strip6 as slip6 } from './chapter6-phrase.js';
+import { windOver, hairs } from './chapter6-sets.js';
+import { stale6 } from './chapter6-air.js';
 import { wear7, sink7 } from './chapter7-clip.js';
 import { sound7, flows, still7 } from './chapter7-air.js';
 import { begin7, resume7, watch7On, watch7View, endWatch7 } from './chapter7-watched.js';
@@ -118,7 +121,7 @@ function sits(w, n, s) { const P = w.people[n]; P.on7 = 0; w.goes5(n, { ...s, v:
 function rises(w) { const X = w.shown; X.held7 = X.downs = X.last7 = null; w.down7 = null; endWatch7(w); for (const P of Object.values(w.people || {})) if (P.b.clip5?.own === 'held') P.b.clip5 = null; } /* whoever was left on the floor gets up */
 function bares(w) { const X = w.shown, E = w.people.Emeric; if (X.bare || !E) return; X.em = 'side'; w.goes5('Emeric', { x: 9.35, z: 1.2, face: 0, v: 1.35, then: () => { X.bare = 1; sound7(w, 'cloth'); w.goes5('Emeric', { ...w.set.at.side, v: 1.2 }); } }); } /* his coat, his hat and his boots stay on Pell's desk */
 
-export const strip7 = (B, counting) => { if (!SEVEN) return; const I = B && !B.over && B.inner5 ? B.inner5 : B; slip5(I instanceof Phrase5 ? I : null, counting); slip7(I instanceof Phrase7 ? I : null, counting); };
+export const strip7 = (B, counting) => { if (!SEVEN) return; const I = B && !B.over && B.inner5 ? B.inner5 : B; slip5(I instanceof Phrase5 ? I : null, counting); slip6(I?.asks6 ? I : null, counting); slip7(I instanceof Phrase7 ? I : null, counting); };
 
 if (SEVEN) {
   let again = false; try { again = performance.getEntriesByType('navigation')[0]?.type === 'reload'; } catch { /* then it begins */ }
@@ -174,10 +177,10 @@ if (SEVEN) {
     was(dt); if (!ours(this)) return; if (this.shownWas !== this.shown) { const at = [this.b.x, this.b.z, this.b.heading]; if (!this.bout) { arrive(this); this.b.place(...at); } this.shownWas = this.shown; } const X = this.shown, b = this.b, P = this.people || {}, E = P.Emeric, all = everybody(this);
     { const D = this.door7; D.open += clamp(D.want - D.open, -dt / .5, dt / .5); } this.radio7 = Math.max(0, this.radio7 - dt); this.buzz7 = Math.max(0, this.buzz7 - dt); if (this.away7) this.away7.t += dt; if (this.curtain) this.curtain.t += dt; if (this.press7) this.press7.t += dt; if (this.book7) this.book7.t += dt; if (this.ship7 && (this.ship7.t += dt) > SHIP) this.ship7 = null;
     if (this.pin7 != null) { this.pin7 += dt; if (this.pin7 > .7 && !this.wheel7.pin) { this.wheel7.pin = 1; sound7(this, 'pin'); } if (this.pin7 > 1.5) this.pin7 = null; }
-    watch7On(this, dt); wheelTurns(this, dt); gates(this, dt); aside(this); walk5(this, dt); seats(this, dt); carries(this); stale(this); heardHere(this); still7(this);
+    watch7On(this, dt); wheelTurns(this, dt); gates(this, dt); aside(this); walk5(this, dt); seats(this, dt); carries(this); stale(this); heardHere(this); still7(this); { const R = this.bout?.inner5; if (this.wind6 && !(R?.asks6 && !R.over)) this.wind6 = null; } stale6(this); /* chapter six's wind, in its stretch of the run from the top */
     if (E && !E.gone) { gestures(this, E, E.b, dt); turns(this, E); }
     if (this.down7 && !X.downs) { X.downs = {}; for (const n of this.down7.who === 'six' ? PORTERS7 : ['Emeric']) { const c = P[n]?.b.clip5; if (c) X.downs[n] = { f: 3611, x: c.place.x, z: c.place.z, scale: c.place.scale }; } }
-    for (const q of all) { const own = q.clip5?.own, round = own instanceof Phrase7 || own instanceof Phrase5 || own instanceof Top7; if (round && this.bout !== own && this.bout?.inner5 !== own && !KEPT(this, q, own)) q.clip5 = null; wear7(this, q, dt); if (q.clip5) { if (q.sunk7 > .01) sink7(this, q, q.sunk7); if (q.twitch7) twitches(this, q); } else q.sunk7 = 0; }
+    for (const q of all) { const own = q.clip5?.own, round = own instanceof Phrase7 || own instanceof Phrase5 || own instanceof Top7; if (round && this.bout !== own && this.bout?.inner5 !== own && !KEPT(this, q, own) || own?.asks6 && this.bout !== own.outer) q.clip5 = null; wear7(this, q, dt); if (q.clip5) { if (q.sunk7 > .01) sink7(this, q, q.sunk7); if (q.twitch7) twitches(this, q); } else q.sunk7 = 0; }
     for (const q of all) { const A = q.air5; if (A) { const c = q.airNow ||= { k: 0, shrug: 0 }; for (const k of ['k', 'shrug']) c[k] += (A[k] - c[k]) * (1 - Math.exp(-14 * dt)); breathe5(this, q, c.k, c.shrug, A.big || 1); } else q.airNow = null; if (q.head7?.k > .001) headTo(this, q); }
     if (this.bout === null && b.air5 && !this.watch7) { b.air5.k *= Math.exp(-dt); b.air5.shrug *= Math.exp(-4 * dt); if (b.air5.k < .02) b.air5 = null; }
     soft5(this, b, dt); if (E && !E.gone) soft5(this, E.b, dt);
@@ -249,7 +252,7 @@ if (SEVEN) {
       if (X.stool) front.push([A.stool.z - .05, () => { const Z = this.at(A.stool.z), p = (a, b) => [Z.x(A.stool.x + a), Z.y(b, A.stool.z)], y = .45; for (const s of [-1, 1]) line(g, [p(s * .12, y), p(s * .19, 0)], { w: 4, color: '#3e2816', seed: 5 + s }); line(g, [p(-.16, .17), p(.16, .17)], { w: 2.4, color: '#3e2816', seed: 9 }); const T = Array.from({ length: 19 }, (_, i) => p(Math.cos(i / 9 * Math.PI) * .19, y + Math.sin(i / 9 * Math.PI) * .045)); shape(g, T, '#7a5434'); line(g, T, { w: 1.6, seed: 12 }); }]);
       for (const [x, z] of X.cupsAt || []) front.push([z, () => { const Z = this.at(z); cup(g, Z.x(x), Z.y(0, z), Z.S); }]);
     }
-    was(front, g, V, B);
+    was(front, g, V, B); const G = this.wind6; if (G) front.push([90, () => { windOver(this, g, V, G, this.b); hairs(this, g, this.at(this.b.z), this.b, smooth(-.7, .1, G.t) * (1 - smooth(.7, 1.5, G.t)) * (G.missed ? 1.3 : 1), '#6b5a48'); }]);
   });
   const cup = (g, x, y, u) => { const q = [[x - .042 * u, y - .1 * u], [x + .042 * u, y - .1 * u], [x + .034 * u, y], [x - .034 * u, y]]; shape(g, q, '#ece5d0', { straight: true }); line(g, [...q, q[0]], { w: 1.3, seed: 8, straight: true }); };
   over('drawBerit', function (was, g, V, B, D, pt) { // the bag hangs on the side that is towards us

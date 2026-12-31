@@ -254,7 +254,7 @@ The branches are within thirteen words of each other. None is said to be right. 
 
 - Spots, class: `empty-easel`, `class-door`; to look at or pass: `plaster-foot`, `school-board`, `heater`, `easels`, `class-window`.
 - Spots, hall: `tape-gap`, `hall-tape`, `kitchen-door`, `street-door`; to look at: `coat-pegs`, `hall-mirror`, `mop`.
-- Spots, kitchen: `two-handled-cup`, `cigarette-case`, `solo-costume`, `kitchen-watch`, `kitchen-floor`, `kitchen-chair`, `gas-bill`, `kitchen-out`; to look at or pass: `turned-piano`, `drawn-keyboard`, `kitchen-radio`, `kitchen-clock`, `kitchen-window`.
+- Spots, kitchen: `two-handled-cup`, `cigarette-case`, `solo-costume`, `kitchen-watch`, `kitchen-floor`, `kitchen-chair`, `gas-bill`, `bill-pocket` (half a metre along the table: two things to choose can't be at one place, or only the last of them can be chosen), `kitchen-out`; to look at or pass: `turned-piano`, `drawn-keyboard`, `kitchen-radio`, `kitchen-clock`, `kitchen-window`.
 - Spots, stage: `bare-stage`, `work-light`, `hedda`, `tea-cup`; to pass: `ruth`, `casimir`, `oskar`, `ambrose-pairs`, `tape-cross`.
 
 **Said in passing on the stage.** Chapters one and two have a function for the stage already. This chapter's is `c06_bark_weighhouse_stage`: ask for the chapter's own first.
