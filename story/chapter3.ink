@@ -645,8 +645,8 @@ EAR: You do that when you're about to go on.
 - what == "far-tram" && how == "look":
     The tram has stopped on the bridge. Everybody in it is looking at a telephone.
 - what == "far-ferry" && how == "look":
-    That's the last ferry, with its lights on a string. You used to tie it up.
-    HANDS: We still could.
+    That's the last ferry, with its lights on a string. Somebody will tie it up on the other side.
+    HANDS: We know how, now.
 - what == "far-fox" && how == "look":
     A fox is standing under the street lamp. It looks as if it's about to begin.
 - what == "far-hospital" && how == "look":

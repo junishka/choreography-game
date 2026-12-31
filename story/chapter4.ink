@@ -26,7 +26,7 @@ VAR c04_stage = "drawing"
 // NEW: scene piet-classroom
 Piet Sorley danced the other half of Mooring, and he was looking straight at you that night. He teaches ten-year-olds now, on the far side of the river. # chapter: Mooring, his half # scene: piet-classroom # way: Wednesday, ten to four. School is over. # music: off # until: Go in to the classroom. # aim: Find out what Piet saw that night.
 
-Piet: You're on time. No, the clock's fast. You're early, I think.
+Piet: You're late. No, the clock's fast. You're exactly on time, I think.
 
 Berit: Hello, Piet.
 

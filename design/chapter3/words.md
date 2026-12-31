@@ -4,11 +4,11 @@ Counted: every line of the story, and the answers that Berit says aloud. Not cou
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 1531 | dock-road 30, long-quay 51, crane-quay 983, crane-cab 467 |
-| leave | 1519 | dock-road 30, long-quay 51, crane-quay 971, crane-cab 467 |
-| remake | 1525 | dock-road 30, long-quay 51, crane-quay 977, crane-cab 467 |
+| restore | 1544 | dock-road 30, long-quay 51, crane-quay 996, crane-cab 467 |
+| leave | 1532 | dock-road 30, long-quay 51, crane-quay 984, crane-cab 467 |
+| remake | 1538 | dock-road 30, long-quay 51, crane-quay 990, crane-cab 467 |
 
-A place that she comes to twice has both visits in its number. All 864 different paths were walked, with 6 states of what was decided before, and with "Another night" as the first answer when she is asked whether to dance again. The shortest is 1489 words, the longest 1548, the mean 1518. Every dance asked for again adds its own few lines.
+A place that she comes to twice has both visits in its number. All 864 different paths were walked, with 6 states of what was decided before, and with "Another night" as the first answer when she is asked whether to dance again. The shortest is 1502 words, the longest 1561, the mean 1531. Every dance asked for again adds its own few lines.
 
 The path below went before: Herring restored, and Casimir's envelope taken shut. In bold is what the player chose, or did.
 
@@ -71,6 +71,7 @@ Berit: That's Piet's half. What do you do, after you lean?
 Noor: I wait for him.  
 Berit: Your half is twenty-four counts. You wait for fourteen?  
 Noor: I'm very patient. Your turn. Stay on the old coal belt. It's dry, and it's softer than it looks.  
+You take your coat off, and put it down out of the rain.  
 Noor: It goes in threes. Reach, kick, turn, and then step, spring, and a long one.  
 *[Aim: Learn the way out. Reach, kick, turn, then step, spring, and a long step.]*  
 **[She does it: mooring-out]**  
