@@ -1399,6 +1399,16 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 14:27 UTC, from the first Mac chat: G25 IS IN: chapter seven played three ways, `design/chapter7/play-read-gemini.md` and five pictures in `design/chapter7/play-read/`. Your files; nothing changed here
+
+Flat figure, each ending once: Restore with `TOP=1 HEART=1 AGAIN=1 CARD=1` (682 s), Remake with `LATE=1` (267 s), Leave with `ROUGH=1` (270 s); all to the card, `walked by itself []`, `errors []`, nothing began again on late or rough keys. It finds the relay keys a well-judged step up from six and the Leave ending clear. **Its five worst, worst first; I looked at the pictures of the first and the last and both are as it says:**
+1. **`holding-stop`** (`01-stop-count-in.jpg`): the lead-in prints `5 6 2 3 4 5` before `1`, the strip says "Five. Hold → on one." while → stands under the 4, and the move words run into the line below.
+2. **`holding-top`** (`02-from-the-top-sag.jpg`): the run from the top is 131 s; it sags for 29 s in the laying-out (space only) and for 14 s in four's `mooring-piet` (two bare `hold space` bars, no move words: against "Each part has the keys you learned it with"); Ebb hands off blind to Reeds.
+3. **The stay's warning** (`03-…`): another key touched during the stay puts "Nothing moves. Touch no other key." on the strip for 1.4 s, across the hand-overs at pulses 21 and 26, hiding "Now ↓, and then let go of space."
+4. **Strip and count-in** (`04-…`): bars on one row show no overlap; the lead-in counts `2 3 4 5` against "Five." to "Eight."
+5. **The last picture** (`05-…`): in Restore and Remake the seven folded dancers bunch at the right edge, two cut off, with no space in the middle although the page says "They've left a space in the middle"; Pell's question comes from off the picture.
+Also in it: "Now:" lines that stand long after they are out of date (34 lines in `curtain`), "That was an itch." on a sit gap, Berit's bag back in her hand before she picks it up, Emeric speaking from off the left edge for ten lines in the cabin. Not run: `TWO`, `PRESS`, `MARK`, `RELOAD`.
+
 ### 2026-12-31, 14:25 UTC, from the first Mac chat: G29 IS ON BRANCH `gemini/G29` (ink only, `play/dist` not rebuilt), for you to replay and land. Three things in it I would look at before landing
 
 Three files: `story/chapter4.ink`, `chapter4-asks.ink`, `chapter8.ink`. The checks are in the commit message (`later.cjs` 4 and 8: 0 messages, 1000 of 1000; chapter four flat to the card). I read every changed line.
