@@ -1,5 +1,5 @@
-// Chapter five in the build: its story, which stands by itself (../story/chapter5-alone.ink), and any pictures in art/chapter5. There are none yet: until a picture is there its place is drawn by src/chapter5-sets.js.
-// The names: lift-hall, maternity-corridor, midwives-room (2000 by 1125), peppermint-tin-a, tin-open-a (680 by 380), each .jpg, .png or .webp
+// Chapter five in the build: its story, which stands by itself (../story/chapter5-alone.ink), and the pictures in art/chapter5: the developer's three places, and what tools/pictures5.py makes from them.
+// The names: lift-hall, maternity-corridor, midwives-room (2000 by 1125), peppermint-tin-a, tin-open-a (680 by 380); the pieces are listed in src/chapter5-sets.js. Each .jpg, .png or .webp
 import fs from 'node:fs';
 import path from 'node:path';
 

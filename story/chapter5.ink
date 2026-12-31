@@ -653,12 +653,12 @@ HANDS: We forgot.
 - what == "floor-board" && how == "name":
     Look at the board by the lifts.
 - what == "floor-board" && how == "look":
-    Eyes, Hearts, Bones, Maternity. The training room is down at the bottom, under Laundry.
+    It's been wiped clean. You know the way without it. The training room is at the bottom, under Laundry.
 - what == "drinks-machine" && how == "name":
     Look at the drinks machine.
 - what == "drinks-machine" && how == "look":
-    There's tea with milk, tea without milk, and soup. They all come out of one pipe.
-    HANDS: One button's worn. It isn't the soup.
+    Water, juice, and something orange in a can. Nothing in it is hot.
+    HANDS: One button's worn. It isn't the water.
 - what == "night-desk" && how == "name":
     Look at the desk.
 - what == "night-desk" && how == "look":
@@ -666,7 +666,7 @@ HANDS: We forgot.
 - what == "wheelchairs" && how == "name":
     Look at the wheelchairs.
 - what == "wheelchairs" && how == "look":
-    {c05_stage == "night":Five of them, folded, and one that somebody has parked very badly.|There are five of them. {c05_stage == "decide" || c05_stage == "end":Odile has the sixth.|The sixth is by the lifts, with a coat in it.}}
+    {c05_stage == "night":Five of them in a row, all facing the same way. There's room at the end for a sixth.|There are five of them. {c05_stage == "decide" || c05_stage == "end":Odile has the sixth.|The sixth is by the lifts, with a coat in it.}}
 - what == "lift-one" && how == "near" && c05_stage == "night":
     KNEE: Not the stairs.
 - what == "restore" && how == "try":
@@ -723,11 +723,11 @@ HANDS: We forgot.
 - what == "harbour-window" && how == "name":
     Look out of the window.
 - what == "harbour-window" && how == "look":
-    You can see the harbour from here. One red crane has its light off.
+    You can see the harbour from here. The cranes are dark. The water has all the lights.
 - what == "slippers" && how == "name":
     Look at the slippers.
 - what == "slippers" && how == "look":
-    Nineteen pairs, outside nineteen doors. They all point home.
+    Two pairs, outside two doors. They both point home.
 - what == "corridor-end" && how == "early":
     { c05_stage:
     - "bed": HANDS: Too far. Back a bit.
@@ -779,7 +779,7 @@ HANDS: We forgot.
 - what == "sideways-chair" && how == "name":
     Look at Sunniva's chair.
 - what == "sideways-chair" && how == "look":
-    One of the arms is worn right down, where her knees go. The seat looks new.
+    One of the arms is worn right down, where her knees go. The rest isn't far behind.
 - what == "knitted-uterus" && how == "name":
     Look at the pink knitted thing.
 - what == "knitted-uterus" && how == "look":

@@ -20,14 +20,14 @@ const PARTS = [
   { ...HIS, frames: [2183, 2279], per: 97 / 4, counts: 4, keys: hold(4) }, /* HIS HALF */
   { ...HIS, frames: [2280, FIRST5 - 1], per: 282 / 12, counts: 12, keys: hold(12) }, /* HIS HALF */
 ];
-const HALL = { left: -1.55, right: 6.15 }; /* how far the middle of her goes to each side of where she begins, over the whole of it */
+const HALL = { left: -2.16, right: 5.15 }; /* how far her feet go to each side of where she begins, over the whole of it, in metres */
 
 export class Top5 extends Top {
   constructor(w, id, data, o) {
     w.goes ||= () => {}; const D = w.set.dance; w.set.marks = { mooring: { x: D.x, z: D.z } }; super(w, id, { parts: PARTS, ...data }, o); delete w.set.marks; w.topped = null;
     const full = fits5(w, 'top-ebb') || !!w.sound.score?.listCues?.()['top-ebb']; this.cue5 = full ? 'top-ebb' : 'top-mooring-noor'; this.full5 = full;
     for (const P of new Set(this.parts.map(p => p.place))) { const own = P.own; P.own = (w, q, f) => { if (f < FROM3) own(w, q); }; }
-    { const s = begins5(w, this.parts[0].frames[0], this.parts[0].place), dx = (w.set.width + (w.set.from || 0)) / 2 - (s.x + (HALL.left + HALL.right) / 2), dz = 2.75 - s.z; for (const P of new Set(this.parts.map(p => p.place))) { P.x += dx; P.z += dz; } } /* all of it in the middle of the hall */
+    { const s = begins5(w, this.parts[0].frames[0], this.parts[0].place), dx = (w.set.width + (w.set.from || 0)) / 2 - (s.x + (HALL.left + HALL.right) / 2), dz = w.set.top5 - s.z; for (const P of new Set(this.parts.map(p => p.place))) { P.x += dx; P.z += dz; } } /* all of it in the middle of the hall */
     this.last = this.parts.at(-1); this.moor = this.parts.find(p => p.stretch === 'mooring-noor'); this.stand = this.startAt = begins5(w, this.parts[0].frames[0], this.parts[0].place); this.z5 = this.stand.z; w.line5?.(); /* the six go and stand along the lifts */
   }
   key(k, on) { if (this.inner5) return this.inner5.key(k, on); super.key(k, on); if (this.state === 'place') { this.w.b.clip5 = null; this.walkIn = null; } }

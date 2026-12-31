@@ -17,7 +17,7 @@ export const WATCHED5 = {
     init(w, S) { const P = w.people.Sunniva, D = w.set.dance; S.place = { x: D.x, z: D.z, ref: 2562, turn: 0, scale: P.b.scale, own: lowArm }; S.on = { Sunniva: begins5(w, 2562, S.place) }; },
     frame(w, S) { const b = w.people.Sunniva.b, u = clamp(S.t / 2.2), p = 1 + 4.9 * u, stuck = smooth(2.1, 2.6, S.t), f = Math.min(2611, frame5(p)) + stuck * Math.sin(S.t * 31) * .22; b.clip5 = { f, place: S.place, own: S, loud: u < 1 ? .3 : 0 }; b.air5 = { k: smooth(0, 2, S.t), shrug: .35 * u + .5 * stuck + Math.sin(S.t * 24) * .03 * stuck }; breathOf(w, 'sunniva').at('in', u, u < 1 ? 1 : 0, 1.2); w.b.look = { x: b.x, y: 1, z: b.z }; } },
   'ebb-restored': { len: PULSES5 * SUNG5 + 1.6, cue: 'ebb-certain',
-    init(w, S) { const P = w.people.Sunniva; S.place = { ...spot(w), scale: P.b.scale }; S.on = { Sunniva: begins5(w, 2562, S.place), Berit: { x: w.set.pixel[0](470), z: w.set.z[1] - .1, face: .2 } }; S.p = 1; },
+    init(w, S) { const P = w.people.Sunniva; S.place = { ...spot(w), scale: P.b.scale }; S.on = { Sunniva: begins5(w, 2562, S.place), Berit: w.set.at.watch }; S.p = 1; },
     frame(w, S, dt) { const b = w.people.Sunniva.b, q = 1 + S.t / SUNG5, p = S.p = q < 42 ? q : Math.max(42, q - 3); b.clip5 = { f: frame5(p), place: S.place, own: S, loud: p < 45.9 ? .45 : 0 }; const B = breathAt(clamp(p, 1, 45.99)); b.air5 = { k: B.full, shrug: 0 }; breathOf(w, 'sunniva').at(B.way, B.u, q < 42 || q > 45 ? 1 : 0, 1.3); sixth(w, S, p, dt, .7); w.b.look = { x: b.x, y: 1, z: b.z }; } },
   'ebb-left': { len: PULSES5 * SUNG5,
     init(w, S) { S.on = { Sunniva: w.set.at.rail }; S.light = 0; },
@@ -52,5 +52,5 @@ export function watch5On(w, dt) {
 export function endWatch5(w) { const S = w.watch5; if (!S) return; w.watch5 = w.watch3 = null; for (const b of [w.b, ...Object.values(w.people || {}).map(P => P.b)]) { if (b.clip5?.own === S) b.clip5 = null; b.air5 = null; } const a = w.people?.Sunniva?.b; if (a && S.id === 'ebb-remade') { a.hands = { l: null, r: null }; a.want.fold = 0; } if (w.finale?.kind === 'watched5') w.finale = null; }
 export function watch5View(w) {
   const S = w.watch5; if (!S) return null; const D = w.set.dance, z = w.set.z[1]; if (S.id === 'ebb-warped') return w.hold_([[w.people.Sunniva.b, 1, 1], [w.b, .5, .5]], .5);
-  return w.hold_([[{ x: D.x - 3.7, z }, .2, 0], [{ x: D.x + 2.1, z }, 0, .4]], .46); /* all of it, and the picture stays where it is */
+  return w.hold_([[{ x: D.x - 3.35, z }, .2, 0], [{ x: D.x + 1.9, z }, 0, .3]], .46); /* all of it, and the picture stays where it is */
 }
