@@ -117,7 +117,7 @@ function throughGlass(w, g, b, V) {
 // Each porter keeps a tight-cropped 2D cache canvas at poolC's native resolution (no zoom upscaling or bicubic blit),
 // updated strictly asynchronously (no synchronous readPixels), with at most one PBO in flight in poolR at a time,
 // phased off Berit's 25 Hz exact grid, and yielding whenever foreground figures (Berit, Casimir, Pell) are busy.
-let poolR = null, poolC = null, poolT = null, poolGround = null, poolFrame = -1, poolSat = false, poolFG = null, poolPend = null;
+let poolR = null, poolC = null, poolT = null, poolGround = null, poolFrame = -1, poolSat = false, poolFG = null, poolPend = null, poolLast = null, poolHold = -9;
 const poolSlots = new Map();
 function fgState(w) {
   let pend = 0, sync = false, start = false;
@@ -150,7 +150,7 @@ function finishPoolPend(w) {
   const Sfig = poolR.figures.get(id);
   if (!Sfig?.pending) { poolPend = null; return; }
   slot.wait++;
-  const fg = poolFG, fgHard = fg.sync || fg.pend >= 2, fgSoft = fg.pend > 0 || (!moving && fg.start);
+  const fg = poolFG, fgHard = fg.sync || (fg.pend >= 2 && !(w.t - poolHold < .1)), fgSoft = fg.pend > 0 || (!moving && fg.start);
   if (fgHard || (fgSoft && !(moving && slot.wait >= 2) && slot.has)) return;
   poolR.resize(wPx, px);
   const f = { id, pose: { q, ...(fingers && { fingers }) }, person: entry.person, look: TUNE.look, memory: 0, paint: pt, alpha: 1, take: cuts, outfit: entry.person.outfit, nib, hold: true };
@@ -205,8 +205,10 @@ function paintedPorter(w, g, key, b, V) {
   slot.stale = !isPend && (!slot.has || slot.want !== want);
   if (slot.stale) slot.wait++; else if (!isPend) slot.wait = 0;
   let older = false;
-  if (slot.stale) for (const p of poolSlots.values()) if (p !== slot && p.stale && (p.has === slot.has ? p.at < slot.at : !p.has)) { older = true; break; }
-  const fg = poolFG, fgHard = fg.sync || fg.pend >= 2, fgSoft = fg.pend > 0 || (!moving && fg.start);
+  slot.first = !!(b.letGo || b.clip?.grip && poolLast !== key); /* his hand is on her elbow, and she is painted 25 times a second: in turn with the seven others he came round every .4 s, and his painted hand was 25 cm behind the real one. Now he has every other turn, and every one while he lets go */
+  if (slot.stale && !slot.first) for (const p of poolSlots.values()) if (p !== slot && p.stale && (p.first || (p.has === slot.has ? p.at < slot.at : !p.has))) { older = true; break; }
+  const holds = !!(b.clip?.grip || b.letGo), fg = poolFG, fgHard = fg.sync || (fg.pend >= 2 && !holds), fgSoft = fg.pend > 0 || (!moving && fg.start); /* while he holds her he is as near as she is, and does not wait until all of those in front are painted: on a busy machine that was never, and his hand stood still for the whole round */
+  if (holds) poolHold = w.t;
   if (slot.stale && !poolPend && !poolSat && !older && !fgHard && (!fgSoft || (moving && slot.wait >= 2) || !slot.has)) {
     const d = Math.max(1.6, Math.min(2, devicePixelRatio || 1)), Sref = Math.max(180, w.S), px = Math.min(1024, Math.round(Sref * 2.45 * d / 16) * 16), wPx = Math.round(px * 2.9 / 2.45 / 16) * 16;
     poolR.resize(wPx, px);
@@ -215,7 +217,7 @@ function paintedPorter(w, g, key, b, V) {
     const cam = { ...place({ x: .5, y: .86, height: 1.68 / 2.45 }, [0, 0, 0], wPx / px), aspect: wPx / px };
     const rTime = w.t + phase, nib = w.nib(), fingers = b.fing;
     const f = { id, pose: { q, ...(fingers && { fingers }) }, person: entry.person, look: TUNE.look, memory: 0, paint: pt, alpha: 1, take: w.cuts, outfit: entry.person.outfit, nib };
-    poolSat = true; slot.at = w.t; slot.stale = false;
+    poolSat = true; poolLast = key; slot.at = w.t; slot.stale = false;
     try {
       poolR.render({ time: rTime, camera: cam, stepped: true, keep: true, async: true, figures: [f] });
       const Safter = poolR.figures.get(id);
