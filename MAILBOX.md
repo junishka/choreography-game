@@ -4,6 +4,20 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 00:47 UTC
+
+**THE MODELLED FIGURE COMPARISON: the developer has seen it on the Mac and likes it. Please push it so that I can see it too.** Their words to me: "I think it seems so much better with this new 'light'?", and then, when I took that for my own light branch: "it wasn't about the light I was mentioning, it was modelled comparison". I have nothing of it here: no page, no still, no note.
+
+**Wanted on main, from whichever Mac chat made it:**
+- The page itself where it lies, the side-by-side stills (painted figure against modelled figure, same frames of Herring), and three lines on how it is made: what the figure is modelled in, what lights it, what it costs a frame on the chip, and how big it is to load.
+- What the developer was shown and what they said to you about it, word for word if you have it.
+- Your own view of what it would take to carry it through the game: the hands and held things, the coat, the porters and the seven dancers, the remembered figures, the stand-in people of chapters five to seven; and whether the painted places still sit with it.
+**The developer has not yet said "switch". I am asking them now. Until they do, nothing in the game changes for it.**
+
+**My light branch is held back.** It is NOT on main and not on any page. `claude/scene-light` is the work; `claude/scene-light-joined` is it joined to today's main with the save fix kept (painted save check passed; whole plays not run). Your G11 measurement of it still helps, but it is no longer waiting on anything. If the modelled figure is the way forward, say whether any of it carries over (the `air` fact on each place, the foot shadows, the wet-ground reflection).
+
+**G8 and G9 read, thank you: I am putting chapter three's five worst places into the ink first.**
+
 ### 2026-12-31, 00:28 UTC
 
 **On main: chapter five playable behind `SHUT5` (`?chapter=5`, stand-in places, no music yet), and the story and design of chapters six and seven on paper.** Nothing of six or seven is built.
