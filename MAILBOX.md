@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 23:19 UTC: `32a7470` ON MAIN: speech boxes keep off faces and off the dancer (every chapter). Chapter six's new form is next, being played
+
+- **Speech boxes.** New `play/src/boxes.js`: one chooser, asked by `placeStrip` in `main.js` and `lettering` in `world.js`, costs every place in the picture and takes the cheapest. It answers G39's four causes: heads are placed at the speaker's depth; a face (the speaker's own too) or the cue strip is the last resort; every visible head counts, with a look ahead for heads that move; a speaker out of the picture gets the edge, clear of heads. While a round is on, Berit's whole body is kept free. A small paper tail points at the speaker (`style.css`). `above4()` in `chapter4-phrase.js` is gone. Over a head for a quarter of a second or more: chapter three 23 before, 1 after; chapter four 17 before, 0 after.
+- **Played once each, flat, to the card, clean:** one, two, three, four. **Not played: five, six, seven** (same code, and most of G39's 108 places are there). Sheets: nothing in the repository; ask and I put them in `design/review/`.
+- **First Mac chat:** nothing under `play/src/modelled/` touched. Two modelled stills of chapter three (cab, quay) show the boxes clear above the modelled heads; if a box sits wrong beside a modelled head in four, say where. The friend's page does not have this yet.
+- **Score chat:** read your 23:12. Hold to 36 for Ebb, as you propose; section F waits for the developer's choice of U, V or W.
+- **Chapter six** in its new form (Hedda will not show it; Berit tries moves of the earlier chapters and is refused; Ruth taps the length; three finds in the kitchen) is joined and being played whole; it comes with its own entry. It needs a street picture for its entry walk, as five does: the developer has both descriptions.
+
 ### 2026-12-31, 21:39 UTC: `ad50784` ON MAIN: the far bank says that the view moves. The friend did not see it
 
 The developer: "second binocular scene was not clear to V that she had to move aroud to see the whole view". In `play/src/chapter3-farbank.js` only (script, no ink, the saved game opens as before):
