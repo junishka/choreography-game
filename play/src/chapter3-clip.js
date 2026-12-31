@@ -66,7 +66,9 @@ export function postSpot(place, scale = 1) {
 
 // Apply chapter 3 clip on a body, with smooth blending into and out of the dance and foot/hand floor contact sounds.
 export function wear3(w, b, dt) {
-  const N = b.clip3, was = b.clip3Was;
+  let N = b.clip3; const was = b.clip3Was;
+  /* The passage stops where the film cuts to another camera, and at that frame she is half way up: on her toes, heels 22 cm off the floor, both arms straight over her head. Every round and every watched dance held that frame for as long as its last line was read (the developer, 31 December: "not finishing the dance in that very strange position"). So a body that has come to the last frame is let go of there: it comes down out of the reach onto its feet, over a second and a half, and stands. Whoever set the frame still owns the dance; only the picture of her is let go */
+  b.clip3End = N && N.f >= TO3 - .01 ? (b.clip3End || 0) + dt : 0; const ended = b.clip3End > .1; if (ended) N = null;
   if (!N && !was && !b.clip3Fade) return;
   // Signal busy() in world.js and exact in company.js so every dancing/blending frame draws exact (no stretched heads or torn limbs)
   b.stir = true;
@@ -75,7 +77,7 @@ export function wear3(w, b, dt) {
   if (N) { at = pose3(w, N.f, N.place, M); to = M; }
   if (b.clip3Cut) { b.clip3Fade = null; b.clip3Cut = false; }
   else if (N ? !was || Math.abs(N.f - was.f) > 16 || N.place !== was.place : was) {
-    b.clip3Fade = { t: 0, len: N ? .55 : .55, from: (b.soft3?.shown || b.pose).slice() }; /* from what was last seen of her. It was from the last dance she did, wherever that had been */
+    b.clip3Fade = { t: 0, len: ended ? 1.5 : .55, from: (b.soft3?.shown || b.pose).slice() }; /* from what was last seen of her. It was from the last dance she did, wherever that had been */
   }
   if (!N && was) { b.place(b.x, b.z, b.heading); b.face = Math.cos(b.heading) < 0 ? Math.PI : 0; }
   b.clip3Was = N ? { f: N.f, place: N.place } : null;

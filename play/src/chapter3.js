@@ -324,8 +324,8 @@ if (THREE) {
         if (X.knocking) {
           const k = (this.t * 2.5) % 3, tap = Math.max(0, Math.sin((k % 1) * Math.PI)) * .03;
           nb.hands = { r: { p: [.37, .77 + tap, .24], dir: [.9, .1, 0], palm: [0, -1, 0], curl: .8 }, l: null };
-        } else if (X.handsOff) {
-          nb.hands = { r: { p: [.26, 1.20, .26], dir: [.3, 1, .2], palm: [1, .1, 0], curl: .08 }, l: { p: [.26, 1.20, -.26], dir: [.3, 1, -.2], palm: [1, .1, 0], curl: .08 } }; /* both up, open, clear of the levers */
+        } else if (X.handsOff && this.cabSwing?.t < 12) {
+          nb.hands = { r: { p: [.36, .87, .24], dir: [.9, .05, 0], palm: [0, -1, 0], curl: .25 }, l: { p: [.17, .67, -.30], dir: [.75, -.45, 0], palm: [0, -1, 0], curl: .25 } }; /* off the levers and held a hand's breadth over them, open, while the box swings; when it has stopped she takes them again. They were up beside her head, palms out, and stayed there for the whole talk (the developer, 31 December: "I don't know why her hand is just up in the air like that") */
         } else {
           // Holding the two crane levers: the far one in front of her, the near one beside her knee
           nb.hands = { r: { p: [.37, .74, .24], dir: [.9, -.1, 0], palm: [0, -1, 0], curl: .9 }, l: { p: [.15, .53, -.30], dir: [.7, -.6, 0], palm: [0, -1, 0], curl: .9 } };
