@@ -54,7 +54,7 @@ export function joinModelled(w) {
   const later = () => { if (!none && !(M.back() && M.later(w, here()))) requestAnimationFrame(later); }; requestAnimationFrame(later);
   over('peopleAt', (was, front, g, V, B) => { const H = here(), A = H && w.set.at, hat = A?.hat, n = front.length; if (hat) A.hat = null; try { was(front, g, V, B); } finally { if (hat) A.hat = hat; } if (!H) return; if (given(w)) { const i = front.findIndex((q, i) => i >= n && q[0] === w.b.z + .1); if (i >= 0) front.splice(i, 1); } /* the flat letter: she has the modelled one in her hand */ if (hat) lying(M, w, front, g); onHook(M, w, front, g); });
   over('blitThing', (was, g, T, V) => { if (T.id === 'binoculars' && !T.bare) { const art = T.art; T.bare = 1; T.art = function (g, p, s) { return art.call(this, g, p, here() ? { ...s, gone: 1 } : s); }; } was(g, T, V); }); // chapter3-hat.js draws none where a place has nowhere to put one
-  over('heldThing', (was, g, V, b, pose, what, stage) => { if (what !== 'binoculars' || !here()) was(g, V, b, pose, what, stage); }); // they are in the picture of her
+  over('heldThing', (was, g, V, b, pose, what, stage) => { if (what !== 'binoculars' || !here() || w.far3 && b !== w.b /* in Noor's hands under the crane they are the painted pair still */) was(g, V, b, pose, what, stage); }); // they are in the picture of her
   over('stand', (was, g, V, b, at) => { if (!here() || b !== w.b && b !== noor()?.b) was(g, V, b, at); });
   Object.defineProperty(w, 'laid', { configurable: true, get: () => here() ? { rope: (w, g, A, B, len) => rope(w, g, A, B, len, [...HANDS.values()].flat()), turns } : null }); // asked for in chapter3.js, where the rope is drawn
   joinFour(w, M, here, calm); // Piet, and chapter four's two places

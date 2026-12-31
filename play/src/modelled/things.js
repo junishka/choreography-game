@@ -11,7 +11,7 @@ const wrap = (up, front) => { const U = unit(up), F = unit(add(front, U, -dot(fr
 const wall = (w, q) => { const W = w.view(), [PX, PY] = w.set.pixel; return [W.x(PX(q[0])), W.y(PY(q[1]), 0)]; }, HANG = wrap([0, 1, 0], [0, 0, 1]);
 
 export function glasses(w, M) {
-  if (w.carry !== ID || w.set.id !== 'crane-cab') return null; const b = w.b, away = !!w.hooking && Math.sin(b.heading) < -.15, K = away && onWall(M, w); let hang = 0, hooked = null; // away: she is between us and them
+  if (w.carry !== ID || w.set.id !== 'crane-cab' && !w.far3 /* under the crane, late: chapter3-farbank.js */) return null; const b = w.b, away = !!w.hooking && Math.sin(b.heading) < -.15, K = away && onWall(M, w); let hang = 0, hooked = null; // away: she is between us and them
   // put: what M.draw gives: put.see(X, Y, Z) is where a point is in the scene, and put.find([x, y], S) the point that is seen at x, y and as far off as things are S dots to a metre
   const frame = (R, k, put) => {
     const palm = s => { const h = R[s + 'Hand']; return add(add(h.o, h.U, -.088), h.F, .022); }, r = palm('r'), l = palm('l'), H = R.head, fwd = [Math.cos(b.heading), 0, Math.sin(b.heading)]; let m = mixv(r, l, .5), c = null; hang = 0;

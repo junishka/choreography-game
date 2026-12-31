@@ -60,6 +60,8 @@ Seconds of `motion.json`. `grip` is when the hand closes or lets go, `turn` the 
 
 In chapter three the binoculars in the crane cab are taken off their hook, raised, lowered and hung up again with the same `lift`, `drop` and `Body.do()` (`src/chapter3-binoculars.js`). They are `carry` while she has them. In the developer's picture they are twice too large, so that place is always covered, by the same pair at its true size or, while she has it, by the bare wall (`cab-binoculars-hung`, `cab-binoculars-wall`, made by `tools/pictures3.py`). The line with `# object: binoculars`, and its card, wait until they are at her eyes, whatever is pressed; what is said after it, she says with them lowered; then she hangs them up. An arrow held while she has them makes her hang them up first, and then she goes.
 
+They come back late in the chapter, under the crane (`src/chapter3-farbank.js`): Noor hands them over (`# act: glasses-out`, `glasses-take`), the round `far-bank` (`kind=far`) is the look, and `glasses-back` gives them back. Where each thing is in the picture is the table `THINGS` at the top of that file, and its line is `bark_crane_quay("far-...", "look")` in the ink. `w.shown.far` says who has them, `w.far3` is what is not saved. `?chapter=3&from=far-bank` opens there.
+
 | Name | Replaces |
 |---|---|
 | `berit-take-waist`, `berit-take-high`, `berit-take-floor` | `lift()`, by how high the thing is |

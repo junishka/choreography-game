@@ -13,6 +13,7 @@
 
 VAR c03_objects = 0
 VAR c03_saw_envelope = false
+VAR c03_saw_window = false
 VAR c03_oskar = false
 VAR c03_tops = 0
 // Where the chapter has got to, for the doors: "rope", "learn", "ship", "cab", "talk", "floor", "asks", "post", "decide", "end"
@@ -181,6 +182,7 @@ Across the river there's one lit window. There are very small chairs in it, upsi
 Berit: Whose window is that?
 
 Noor: It goes off at eleven. # aim: Look at one more thing.
+~ c03_saw_window = true
 ~ c03_objects++
 -> things
 
@@ -482,14 +484,39 @@ Noor: I want to win on Saturday. # try: mooring
     Noor: No. It's just a bit lonely. # music: off
 }
 
+-> far_bank
+
+// ------------------------------------------------------------------
+=== far_bank ===
+~ c03_stage = "end"
+
+// NEW: the second look through Noor's binoculars (play/src/chapter3-farbank.js). What she sees there is in bark_crane_quay, under far-
+Noor: It's nearly eleven. I'm usually up there for this. # act: glasses-out # aim: Take the binoculars from Noor.
+
+{ c03_saw_window:
+    Berit: The window that goes off?
+- else:
+    Berit: For what?
+}
+
+Noor: It's not much. Have a look.
+
+* [Take the binoculars. # at: noor]
+
+- Noor: Look round first. The school's the one with one light on. # act: glasses-take # learn: far-bank kind=far with=noor # aim: Look along the far bank. At eleven, be on the lit window in the school.
+
++ [Go on. # learned]
+
+- Noor: I've never waved. # act: glasses-back
+
 -> lights_out
 
 // ------------------------------------------------------------------
 === lights_out ===
 ~ c03_stage = "end"
 
-// NEW: act lights-out. The lamp under the crane, and the window across the river
-At eleven the lamp under the crane goes off by itself. Across the river one lit window goes off too. # act: lights-out # aim: Find out who could see you that night.
+// NEW: act lights-out. The lamp under the crane. The window across the river has just gone off
+Then the lamp under the crane goes off by itself. # act: lights-out # aim: Find out who could see you that night.
 
 Noor: Goodnight.
 
@@ -610,6 +637,23 @@ EAR: You do that when you're about to go on.
     - "ship": SPINE: One has been invited up.
     - else: Noor: Stay where I can see you. We haven't finished.
     }
+- what == "far-bridge" && how == "look":
+    There's another bridge, a long way off. It's up for the night.
+- what == "far-tram" && how == "look":
+    The tram has stopped on the bridge. Everybody in it is looking at a telephone.
+- what == "far-ferry" && how == "look":
+    That's the last ferry, with its lights on a string. You used to tie it up.
+    HANDS: We still could.
+- what == "far-fox" && how == "look":
+    A fox is standing under the street lamp. It looks as if it's about to begin.
+- what == "far-hospital" && how == "look":
+    An ambulance has come in at the hospital. You'll probably meet whoever it is next week.
+- what == "far-window" && how == "look":
+    There's a man at the lit window. He's looking up at the crane.
+- what == "far-window" && how == "eleven":
+    It's eleven. The window goes dark, and you can't tell if he's still there.
+- what == "far-bank" && how == "early":
+    Noor: It isn't eleven yet.
 - what == "thing" && how == "early":
     { c03_stage == "ship":
         HANDS: Not that. The ladder.
