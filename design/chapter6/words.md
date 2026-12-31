@@ -4,9 +4,9 @@ Counted as chapter three's is: every line of the story, and the answers that Ber
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 2353 | life-class 259, brill-hall 169, brill-kitchen 1163, weighhouse-stage 762 |
-| leave | 2328 | life-class 259, brill-hall 169, brill-kitchen 1163, weighhouse-stage 737 |
-| remake | 2347 | life-class 259, brill-hall 169, brill-kitchen 1163, weighhouse-stage 756 |
+| restore | 2447 | life-class 259, brill-hall 169, brill-kitchen 1257, weighhouse-stage 762 |
+| leave | 2422 | life-class 259, brill-hall 169, brill-kitchen 1257, weighhouse-stage 737 |
+| remake | 2441 | life-class 259, brill-hall 169, brill-kitchen 1257, weighhouse-stage 756 |
 
 In bold is what the player chose, or did.
 
@@ -141,17 +141,36 @@ Ruth: Since the first rehearsal.
 Hedda opens her mouth, and shuts it again.  
 Hedda: My head. My head goes, and there's always one foot that stays exactly where it is.  
 Berit: Show me that. Never mind about the end.  
-Hedda: Then stand next to me. How did Sunniva leave you?  
+Hedda: No. I can't start it, and if I did, I couldn't stop it.  
+*[Aim: Find out how Reeds begins.]*  
+Ruth: I can tell you how long it is. What it is, you'd have to ask her.  
+Hedda: Don't.  
+
+- **Then I'll try things, Hedda, and you tell me when I'm wrong.**
+
+Hedda: Oh, I can do that. How did Sunniva leave you?  
 Berit: On my feet, with my arms open.  
-Hedda: Stay like that, and wait for it. Don't go to meet it.  
-Hedda: One hand goes down, and it turns you round. Then the other hand goes down, and you're up again.  
+Ruth: Start from there, then. It's four. Listen.  
+*[Aim: Find out what comes next. Ruth is tapping how long it is.]*  
+**[She does it: find-one]**  
+
+Berit: One hand goes down, and it turns me round. So then it must be the other hand, and up.  
+Ruth: That's another four.  
+Hedda: Now do it properly. Wait till the wind gets to you. Don't go to meet it.  
 *[Aim: Keep a foot on the floor with space. When the wind gets to you, go down with it, and then come up.]*  
 **[She does it: reeds-one]**  
 
 Berit: How do I know when the next one's coming?  
 Ruth: You don't. I saw to that. There's a beat in it, but there isn't a count. The man on the marimba used to cry.  
 She plays the table with two fingers. In all the cups, the tea starts to shiver.  
-Hedda: This time it's both hands, and it throws you out long, and you hang there. Then there's a slow one. I never liked the slow one.  
+Ruth: The next one's longer. It's seven.  
+*[Aim: Find the third wind. Ruth is tapping seven.]*  
+**[She does it: find-two]**  
+
+Berit: Both hands, and it throws me out long, and I hang there.  
+Ruth: And after that there's a slow one. She never liked the slow one.  
+Berit: It must go over my front leg. There's nowhere else to go from here.  
+Hedda: Nobody likes the slow one. It gives people time to look at you.  
 *[Aim: Learn the next two. Both hands down, and out long. Wait for it. Then the slow one, and up tall.]*  
 **[She does it: reeds-two]**  
 
@@ -159,8 +178,12 @@ EAR: That's four.
 Hedda has gone to lean on the table. Her right hand's out, and it's beating time on the edge.  
 Berit: And then there's one more.  
 *[Aim: Find out how Reeds ends.]*  
-Hedda: There's a silly bit with the feet first. I've forgotten how it goes.  
-Berit: You showed it to me in the hall.  
+Ruth: There's a bit before it. It's only four.  
+Hedda: It's a silly bit. You won't get it.  
+*[Aim: Find the silly bit. Ruth is tapping four.]*  
+**[She does it: find-three]**  
+
+Berit: But that's the tape! You showed me that in the hall.  
 Hedda: I did not.  
 Berit: A foot comes up, and over, and down, and then the other one. You do it all the way in from the street.  
 Hedda: That's from the physiotherapist.  
@@ -193,7 +216,7 @@ Hedda: Put it down now. You could have stopped a while ago. I was looking.
 Berit: My arm's shaking.  
 Hedda: Yes. They do that.  
 Ruth: All of it, then. I've got two fingers that still do as they're told.  
-*[Aim: Dance all of Reeds with Hedda, at its own speed. Five winds, and then your hand.]*  
+*[Aim: Dance all of Reeds for Hedda, at its own speed. Five winds, and then your hand.]*  
 **[She does it: reeds]**  
 
 Hedda: You've gone red. Sit down, before you fall on the piano.  

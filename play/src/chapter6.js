@@ -1,5 +1,5 @@
 // Chapter six, Reeds, on the same engine and in the manner of chapter5.js: its own save, ?chapter=6, and ?from= class | brill-hall | kitchen | reeds-learn | reeds-talk | reeds-stage | reeds-asks | reeds-tell | reeds-decision | reeds-end.
-// The story is story/chapter6.ink. What is danced and how is in design/chapter6/plan.md. The files: chapter6-clip (the tracked passage), -air (the wind and the other sounds), -phrase (the rounds, the tape and their slip), -top (from the top), -watched (what Hedda does), -people, -sets.
+// The story is story/chapter6.ink. What is danced and how is in design/chapter6/plan.md. The files: chapter6-clip (the tracked passage), -air (the wind and the other sounds), -phrase (the rounds, the tape and their slip), -find (looking for what comes next, before each of the three kitchen rounds), -top (from the top), -watched (what Hedda does), -people, -sets.
 // It touches nothing while another chapter is open. TO LET PLAYERS IN set SHUT6 to false: there is then a button for it on chapter five's closing card
 import { World } from './world.js';
 import { TUNE } from './tuning.js';
@@ -21,6 +21,7 @@ import { flat } from './chapter2-people.js';
 import { wear5, begins5 } from './chapter5-clip.js';
 import { strip5 as slip5 } from './chapter5-phrase.js';
 import { Phrase6, PHRASES6, Tape6, TAPE6, fits6, strip6 as slip6 } from './chapter6-phrase.js';
+import { Find6, FINDS } from './chapter6-find.js';
 import { frame6, bend6, FIRST6 } from './chapter6-clip.js';
 import { Top6, TopHeart6 } from './chapter6-top.js';
 import { listen3 } from './chapter3-phrase.js';
@@ -108,10 +109,10 @@ export function tell6(l, { tale }) {
   if (/^I was looking at your foot/.test(text)) go('Hedda', A.door, { then: () => go('Hedda', A.in, { through: 1, then: () => { H.gone = 1; } }) });
   // the kitchen
   if (act === 'pill-alarm') { sound6(w, 'alarm'); w.pill6 = { t: 0 }; sits('Hedda', A.hedda); }
-  if (act === 'hedda-middle' || t.dance === 'reeds-warped' || S === kitchen && t.learn) { X.middle = 1; if (H?.sits || !w.bout && t.dance !== 'reeds-warped' && Math.hypot((H?.b.x ?? 0) - A.middle.x, (H?.b.z ?? 0) - A.middle.z) > .15) go('Hedda', A.middle); }
-  if (act === 'table-play') { w.play6 = 1; sound6(w, 'cups'); } if (S === kitchen && t.learn && t.learn !== 'reeds-one') w.play6 = 1;
+  if (act === 'hedda-middle' || t.dance === 'reeds-warped' || S === kitchen && t.learn && t.learn !== 'find-three') { X.middle = 1; if (H?.sits || !w.bout && t.dance !== 'reeds-warped' && Math.hypot((H?.b.x ?? 0) - A.middle.x, (H?.b.z ?? 0) - A.middle.z) > .15) go('Hedda', A.middle); }
+  if (act === 'table-play') { w.play6 = 1; sound6(w, 'cups'); } if (S === kitchen && t.learn) w.play6 = 1;
   if (S === kitchen && /^That's four\.$/.test(text)) go('Hedda', A.lean); if (act === 'right-hand') { if (!w.walks5.Hedda && H && Math.abs(H.b.x - A.lean.x) > .15) go('Hedda', A.lean); hd.want.r = 1; w.play6 = 1; }
-  if (act === 'left-hand') { hd.want.r = 0; hd.want.l = 1; hd.wantShake = 0; w.play6 = 0; if (H) H.b.look = null; } if (act === 'left-hand-shakes') { hd.want.l = 1; hd.wantShake = 1; } if (act === 'hand-away' || t.learn) { hd.want.l = hd.want.r = 0; hd.wantShake = 0; }
+  if (act === 'left-hand') { hd.want.r = 0; hd.want.l = 1; hd.wantShake = 0; w.play6 = 0; if (H) H.b.look = null; } if (act === 'left-hand-shakes') { hd.want.l = 1; hd.wantShake = 1; } if (act === 'hand-away' || t.learn) { hd.want.l = 0; hd.want.r = t.learn === 'find-three' ? 1 : 0; /* she is at the table, and it goes on beating time there while Berit looks for the feet */ hd.wantShake = 0; }
   if (/^You've gone red/.test(text)) { w.play6 = 0; sits('Hedda', A.hedda); } if (/grey dress behind the door\. I had|dress for my solo behind/.test(text)) { X.talk = 1; if (!w.sit6) w.sit6 = { ...A.sit, id: 'kitchen-chair' }; if (H && !H.sits && !w.walks5.Hedda) sits('Hedda', A.hedda); }
   if (act === 'bill') w.bill6 = { t: 0 }; if (t.object === 'gas-bill') w.bill6 = null;
   if (S === kitchen && /^I'll come\. I'll want a chair/.test(text)) { w.sit6 = null; X.talk = 0; }
@@ -141,7 +142,7 @@ if (SIX) {
     'reeds-two': same('Wait for each wind, with a foot on the floor. The one that you know is →. Then ↓, and then the slow →.'), 'reeds-three': { hold: 'First ↑. Then let go of space for each foot. Then the last wind, ↓, and then ↑ until Hedda says.', press: 'First ↑. Then press space for each foot, up and down. Then the last wind, ↓, and then ↑ until Hedda says.' },
     reeds: same(all), 'reeds-six': same(six6), 'reeds-again': same(six6), 'reeds-top': same('Each part has the keys you learned it with.'), 'reeds-heart': BY_HEART, 'reeds-top-heart': BY_HEART,
   });
-  Object.assign(KINDS, { phrase6: Phrase6, tape6: Tape6, top: Top6, heart: function (w, id, data, o) { return id === 'reeds-heart' ? new Phrase6(w, id, data, o) : new TopHeart6(w, id, data, o); } }); for (const k in PHRASES6) BOUTS[k] = { kind: 'phrase6', as: 'phrase', ...PHRASES6[k] }; Object.assign(BOUTS, TAPE6);
+  Object.assign(KINDS, { find6: Find6, phrase6: Phrase6, tape6: Tape6, top: Top6, heart: function (w, id, data, o) { return id === 'reeds-heart' ? new Phrase6(w, id, data, o) : new TopHeart6(w, id, data, o); } }); for (const k in PHRASES6) BOUTS[k] = { kind: 'phrase6', as: 'phrase', ...PHRASES6[k] }; Object.assign(BOUTS, TAPE6, FINDS);
   BOUTS['reeds-top'] = { kind: 'top' }; BOUTS['reeds-heart'] = { ...PHRASES6['reeds-six'], more: 0, kind: 'heart', heart: 1, off: {} }; BOUTS['reeds-top-heart'] = { kind: 'heart' };
   // the stage, as it is this Sunday
   const stage = rooms['weighhouse-stage'], back = stage.z[0] + .12, box = stage.box[3], sp = (x, z, face, look, o = {}) => ({ x, z, face, look, ...o });

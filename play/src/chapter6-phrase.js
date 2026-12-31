@@ -28,10 +28,10 @@ export const MOVES = [
 ];
 const cue = 'learn-reeds';
 export const PHRASES6 = {
-  'reeds-one': { pulses: [1, 8], pace: LEARN6, by: 1, marks: 1, cue, off: { early: 'off1', missed: 'off2', again: 'off3' } },
-  'reeds-two': { pulses: [5, 22], pace: LEARN6, by: 1, marks: 1, cue, off: { early: 'off1', foot: 'off2', missed: 'off3', arrow: 'off3', lift: 'off3' } },
-  'reeds-three': { pulses: [19, 35], more: 4, pace: LEARN6, by: 1, marks: 1, cue, off: { lift: 'off1', set: 'off1', foot: 'off1', hand: 'off2', again: 'off3', missed: 'help', early: 'help' } },
-  reeds: { pulses: [1, 35], pace: SUNG6, by: 1, cue, off: { early: 'off1', foot: 'off2', arrow: 'off2', missed: 'off3' } },
+  'reeds-one': { pulses: [1, 8], pace: LEARN6, by: 1, still: 1, marks: 1, cue, off: { early: 'off1', missed: 'off2', again: 'off3' } },
+  'reeds-two': { pulses: [5, 22], pace: LEARN6, by: 1, still: 1, marks: 1, cue, off: { early: 'off1', foot: 'off2', missed: 'off3', arrow: 'off3', lift: 'off3' } },
+  'reeds-three': { pulses: [19, 35], more: 4, pace: LEARN6, by: 1, still: 1, marks: 1, cue, off: { lift: 'off1', set: 'off1', foot: 'off1', hand: 'off2', again: 'off3', missed: 'help', early: 'help' } },
+  reeds: { pulses: [1, 35], pace: SUNG6, by: 1, still: 1, cue, off: { early: 'off1', foot: 'off2', arrow: 'off2', missed: 'off3' } },
   'reeds-six': { pulses: [1, 35], more: 4, pace: SUNG6, six: 1, cue: 'reeds-certain', off: { early: 'off1', missed: 'off2', foot: 'off3', arrow: 'off3', lift: 'off3' } },
   'reeds-again': { pulses: [1, 35], pace: SUNG6, six: 1, cue: 'reeds-certain', off: { early: 'off1', again: 'off2', missed: 'off3', foot: 'off3', arrow: 'off3' } },
 };
@@ -146,9 +146,9 @@ export class Phrase6 {
   show(dt) {
     const w = this.w, b = w.b, on = this.running && !this.over; this.q += (this.p - this.q) * (1 - Math.exp(-15 * dt)); if (this.q < this.p0) this.q = this.p0; const G = this.gust, live = (on || this.state === 'lead') && G && G.t > -2.1 && G.t < 1.6; this.sink += ((this.hang?.what === 'hand' && this.hang.t > .12 ? 1 : 0) - this.sink) * (1 - Math.exp(-4 * dt));
     w.wind6 = live ? { t: G.t, n: G.n, missed: !G.done && G.t > .2 } : null; if (live) windOf(w).at(G.t, this.data.six ? .8 : .9, G.n + (G.missed || 0)); if (this.state !== 'place') { b.clip5 = { f: frame6(this.q, this.more), place: this.place, own: this, loud: 0, join: this.data.from && this.joined }; this.joined = 1; if (on) lands6(w, b, .4); }
-    if (this.hedda && this.came && !this.over) this.teach(dt, on); this.six?.dance(this, on, dt);
+    if (this.hedda && this.came && !this.over && !this.data.still) this.teach(dt, on); this.six?.dance(this, on, dt);
   }
-  // Hedda beside her: her head goes, and her feet don't. Her hands stay where they are. It gets to her first
+  // Hedda beside her. still: she stands there with her hands put away and shows none of it, as in the three rounds that are found and the whole one after them (chapter6-find.js). Without it her head goes, and her feet don't
   teach(dt, on) {
     const P = this.hedda, H = P.reed6 ||= { x: 0, z: 0, d: 0 }, G = this.gust, q = this.p + (this.hang ? 0 : .3), m = this.moves.find(m => q >= m.a && q < m.b); let to = [0, 0, 0]; const at = m?.wind && (on || this.state === 'lead') && !(this.hang?.what === 'wind' && this.hang.n === m.a && G.t > 1) ? m : null;
     if (at) { const k = this.hang?.what === 'wind' ? smooth(-.35, .3, G.t) * (1 - smooth(.5, 1, G.t)) : smooth(0, .8, q - m.a); to = { left: [-.42, .05, .05], right: [.42, .05, .05], down: [0, .34, .2], up: [0, 0, 0] }[m.key].map(v => v * k); }
@@ -185,14 +185,14 @@ export function strip6(B, counting) {
   const V = document.getElementById('verdict'), S = B?.strip6 && !B.over ? B.strip6() : null; if (B?.strip6 && B.over) document.getElementById('how').hidden = true;
   if (!S) { if (mine) { box.hidden = true; unbeside(); V.textContent = ''; mine = false; } return; } mine = true;
   if (!box) { box = document.createElement('div'); box.id = 'line6'; box.setAttribute('aria-hidden', 'true'); box.style.cssText = 'margin:2px auto 0;line-height:0;'; cv = document.createElement('canvas'); box.append(cv); document.getElementById('counts').after(box); }
-  box.hidden = !counting || B.heart || !(S.on || B.state === 'ready'); if (!box.hidden) (B.tape ? drawTape : draw)(B); if (V.textContent !== S.say) V.textContent = S.say; document.getElementById('how').hidden = box.hidden && !S.say && !document.getElementById('words').textContent; beside(B.outer || B);
+  box.hidden = !counting || B.heart || !(S.on || B.state === 'ready'); if (!box.hidden) B.paint6 ? B.paint6() : (B.tape ? drawTape : draw)(B); if (V.textContent !== S.say) V.textContent = S.say; document.getElementById('how').hidden = box.hidden && !S.say && !document.getElementById('words').textContent; beside(B.outer || B);
 }
-const sheet = want => { const W = Math.min(want, document.getElementById('stage').clientWidth - 60), d = Math.min(2, devicePixelRatio || 1), k = W + '/' + d; if (wide !== k) { wide = k; cv.width = W * d; cv.height = HIGH * d; cv.style.width = W + 'px'; cv.style.height = HIGH + 'px'; } const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, HIGH); g.lineCap = g.lineJoin = 'round'; return [g, W]; };
-const rows = "'Special Elite', monospace", hand = "'Covered By Your Grace', cursive", fell = "'IM Fell DW Pica', serif", text = (g, s, x, y, font, c, align = 'center') => { g.font = font; g.fillStyle = c; g.textAlign = align; g.fillText(s, x, y); };
+export const sheet = (want, HIGH = 100) => { const W = Math.min(want, document.getElementById('stage').clientWidth - 60), d = Math.min(2, devicePixelRatio || 1), k = W + '/' + HIGH + '/' + d; if (wide !== k) { wide = k; cv.width = W * d; cv.height = HIGH * d; cv.style.width = W + 'px'; cv.style.height = HIGH + 'px'; } const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, HIGH); g.lineCap = g.lineJoin = 'round'; return [g, W]; };
+export const rows = "'Special Elite', monospace", hand = "'Covered By Your Grace', cursive", fell = "'IM Fell DW Pica', serif", INK6 = ink, RED6 = red, PALE6 = pale, SLIP6 = slip, text = (g, s, x, y, font, c, align = 'center') => { g.font = font; g.fillStyle = c; g.textAlign = align; g.fillText(s, x, y); };
 function sole(g, x, y, s, down, c = ink) { // the print of a foot. Black: it is on the floor. Only its outline, and higher: it is in the air
   g.save(); g.translate(x, y - (down ? 0 : 7 * s)); g.scale(s, s); g.beginPath(); g.ellipse(-4, 0, 7.5, 4.6, 0, 0, 7); g.moveTo(18, 0); g.ellipse(9, -.4, 9.5, 5.6, -.08, 0, 7); if (down) { g.fillStyle = c; g.fill(); } else { g.strokeStyle = c; g.lineWidth = 1.5 / Math.sqrt(s); g.setLineDash([3, 2.4]); g.stroke(); } g.restore();
 }
-function arrow(g, k, x, y, s, c) { const a = { left: Math.PI, right: 0, up: -Math.PI / 2, down: Math.PI / 2 }[k]; g.save(); g.translate(x, y); g.rotate(a); g.strokeStyle = c; g.lineWidth = Math.max(2, s * .13); g.beginPath(); g.moveTo(-s * .5, 0); g.lineTo(s * .46, 0); g.moveTo(s * .1, -s * .34); g.lineTo(s * .5, 0); g.lineTo(s * .1, s * .34); g.stroke(); g.restore(); }
+export function arrow(g, k, x, y, s, c) { const a = { left: Math.PI, right: 0, up: -Math.PI / 2, down: Math.PI / 2 }[k]; g.save(); g.translate(x, y); g.rotate(a); g.strokeStyle = c; g.lineWidth = Math.max(2, s * .13); g.beginPath(); g.moveTo(-s * .5, 0); g.lineTo(s * .46, 0); g.moveTo(s * .1, -s * .34); g.lineTo(s * .5, 0); g.lineTo(s * .1, s * .34); g.stroke(); g.restore(); }
 function big(g, B) { // the one thing to know: what is asked now if it hasn't been done, and otherwise what is next. Beside the arrow is the foot that goes with it, as it is asked for and never as it is: black, and space is held; an outline, and space is let go of
   const p = B.p, H = B.hang, run = B.running, M = B.shown; let m = B.now_, i = m ? M.indexOf(m) : 0; if (!run) { m = M[0]; i = 0; } const done = q => q.key ? (!q.wind || p > q.a + .02) && B.held(q.key) || p > q.b - .5 : q.up ? B.lifted[q.a] && B.held('space') : true, urgent = run && (H && H.what !== 'wind' || H?.what === 'wind' && B.gust.t > (B.marks ? -.1 : .25)); if (run && m && !m.last && !/wind|foot|set|lift/.test(H?.what) && done(m)) { m = M[i + 1] || m; if (m.word === 'wait' && M[i + 2]) m = M[i + 2]; }
   g.fillStyle = slip; g.strokeStyle = urgent ? red : '#8d7a5c'; g.lineWidth = 1.6; g.beginPath(); g.roundRect(3, 3, LEFT - 16, HIGH - 8, 7); g.fill(); g.stroke(); const c = urgent ? red : ink, now = m === B.now_ && run, up = H?.what === 'lift' || !!m?.up && H?.what !== 'set' && !(now && p >= m.a + m.up - .3); if (B.said6) { text(g, 'done', LEFT / 2 - 5, 54, `17px ${rows}`, ink); return; } text(g, now ? 'now' : 'next', 12, 18, `italic 14px ${fell}`, pale, 'left');
