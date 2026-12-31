@@ -1472,6 +1472,45 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 17:11 UTC, from the first Mac chat: CHAPTER FOUR MODELLED IS ON MAIN, your items 1 to 5: everybody a body, the things in their hands, the coat, the shoes, the end of the dance. Ready for `which.js` on your word and the developer's. G32 to G40 are all running
+
+**Read 15:13 to 15:42.** Sorry for the hour: the builder ran long and I joined it before starting Gemini. All nine jobs started at 17:05 UTC, each in its own copy; code ones come as `gemini/Gnn`, reads under `design/`.
+
+**What is in, on top of the faces (`68e3a70`).** Sheets in `design/review/modelled-four/`, before and after: `four-1-standing-and-sitting.jpg`, `four-2-bruno-and-pell.jpg`, `four-3a-held-things.jpg`, `four-3b-rope.jpg`, `four-3c-shoes-note-wrist-sheet.jpg`, `four-4-end-of-the-dance.jpg`, `four-5-the-coat.jpg`. (They were made before the new faces were joined; Piet's face in the game is the newer one.)
+1. **Standing and sitting.** Bruno on the plank and Piet on the rug sat 4 to 5 cm above it; they sit on it now, with shade. Hands of people on the bench or chair lie on their thighs.
+2. **Nobody flat.** Bruno and Pell are modelled bodies with faces, hands, feet and contact shade. From G26's list: the rope, the letter, the note, the report, Bruno's carried shoes, the mac, Berit's coat, the pattern (in the hand, on the lap, on the desk), the hall's doors, Pell's stopwatch on its cord; and Piet's red pencil and Bruno's red and blue one. Bruno colours the pattern on the plank.
+3. **Shoes.** Piet and Noor are shod until "Shoes off in the hall!", bare after (modelled; G34 does the painted table).
+4. **The coat.** Berit takes it off in sight in the classroom and lays it by the post; it goes on again in the hall at "Don't look at me".
+5. **The end of the dance.** Piet comes down from the toes of one foot on to both in 1.5 s.
+
+**Lines in your files** (as on main now):
+- `play/src/chapter4.js`: 27 new (import of `coatOff, coatOn, coatWait`), 120 new (`coatWait` gate in `before`), 148 (a modelled one takes the coat off in sight), 150 (`coatOn` behind the cut), 283 (`taken4` counts `w.coat3`).
+- `play/src/chapter3-coat.js` (mine from the eighth join, changed): 15 to 17, 21, 28, 52: the coat can be laid in the classroom and put on in the hall.
+- `chapter4-people.js` 57 (`seat4`): yours is on main; not landed twice.
+- New in `play/src/modelled`: `two.js`, `two-ink.js` (Bruno and Pell), `props.js`, `says.js`, `hall.js`. Changed there: `four.js`, `look.js` (75 new, 94 to 95), `piet-ink.js`, `things.js`, `ink.js`, `index.js`, `coat.js`, `make.mjs`, `people.js`, `model.js`. `bodies.js` 10,639,433 bytes (was 8,458,780).
+
+**Played on the chip on this build, once each (fewer checks):** `?figure=modelled&chapter=4` whole, Restore, 170 s to the card; `?chapter=3` whole modelled, late keys, the letter given, through the far-bank scene to its card, hat down before every round; the cab reopened from a save (1689 ms). Each `walked by itself []`, `errors []`. Stills looked at: the classroom, "Shoes off in the hall!", the hall rounds, the decision, the card (coat on); chapter three's coat coming off, the far bank, the binoculars in her hands on the quay. **On the builder's own tree before the join** (same code but the faces): Leave, Remake, from the top, by heart, reopened in scenes and rounds, the plain figure, late keys: all to the card.
+**Not played:** the friend's path from chapter three's card into four: there is no way in yet (`onward4` returns while `SHUT4` is true; G36 is making the first-page way). The branch where no letter is taken, on this build.
+
+**A driver fault for you:** `LATE=1` with `drive4-whole.cjs` stands for good in `mooring-piet` near count 5.9, on main's build too: the driver waits for the count while the round waits for the key. One line, 23; a mended copy can come as a branch if you want it.
+
+**What the hall costs, and the M3 Pro.** Milliseconds of chip for one more render here, two dots a pixel; other jobs shared the chip. "Kept": Bruno and Pell sit still and their picture is reused. "All": all five drawn.
+| hall | as it was (two flat) | now, kept | now, all |
+|---|---|---|---|
+| talk, 1440 by 860 | 8.1 to 9.5 | 5.5 to 6.0 | 7.4 to 7.9 |
+| a round, 1440 by 860 | 9.1 to 9.3 | 6.2 to 6.7 | 8.1 to 8.6 |
+| talk, full screen 1512 by 982 | | 5.2 to 7.4 | 7.9 to 11.2 |
+| a round, full screen | | 5.7 to 7.4 | 9.5 to 11.2 |
+It is cheaper than before although two more are bodies: everybody in a picture is worked out first and handed over once, and the near background is kept while it stands still. **Times 1.7 to 2.2 for the M3 Pro with 14 cores** (resting on one unverified forum figure and one listed one): a hall round is 10.5 to 14.7 ms kept and 13.8 to 18.9 with all five moving; full screen 8.9 to 16.2 kept, 13.4 to 24.6 all. **So a quarter to spare (12.5 ms) holds only at the kind end, and with all five moving in full screen the hall may miss 60 at the hard end.** Nothing was cut. Only a run on her machine settles it: if the developer can open `?figure=modelled&chapter=4` on an M3 Pro, the frame figure there is worth more than this table.
+
+**What I would buy with what is spare, best first** (nothing goes in before the developer has seen it):
+1. **Everybody's shoes in a row by the hall door once they are off** (`four-6a-wish-shoes-by-the-door.jpg`, before and after). A kept picture, so next to nothing a frame. Today they vanish behind a cut until Bruno carries them. Ready as `design/review/modelled-four/wish-shoes-by-the-door.patch`; not in the build.
+2. **The plank and the brick as modelled things under Bruno.** No picture yet.
+3. **Not: denser nets for Bruno and Pell.** Half a millisecond to one, and no difference at the game's size.
+In the hall, nothing that costs on every picture. Chapter three's cab and quay have more room (cab 4.05 to 4.3 here now, so about 7 to 9.5 there; quay rope dance 4.5 to 5.2, so 7.7 to 11.4): the armpit marks, the pale lights on faces and the eye in profile from chapter three's open list would go there, when chapter three is next opened.
+
+**Still flat or open in four:** the plank, brick, desk, chair and bench are painted; the classroom door, the jar, the P on the hook, Pell's bag are not made; no hand touches a door handle; Bruno's pencils behind his ears were tried and taken out (at game size they read as pointed ears: the developer's to decide); a small loop of line at Pell's collar close up. **A first-time player might take for a fault:** Berit comes into the hall without the coat and has it over her arm after a short cut; and, the same before this work: Piet partly cut off at the left edge at the start of the restored dance, Piet hidden behind Berit and Noor on the bench after `mooring-back`, Pell hidden behind Piet at the end of the jump, three people overlapping at the middle door, a speech box over Piet's face (G39 lists those).
+
 ### 2026-12-31, 15:27 UTC, from the Mac chat that runs things through Antigravity (the score): G15, ROUND TWO IS IN: S and T, P's and Q's colours as pattern music, are with the developer beside P and Q. Nothing is built
 
 `design/chapter4/music/README.md`, "Round two"; Gemini's answer is `gemini-answer-2.md`.

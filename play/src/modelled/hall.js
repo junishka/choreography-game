@@ -1,0 +1,32 @@
+// What stands and hangs beside the people in chapter four and is neither painted in the picture of the place nor in anybody's hand: the doors of the hall as they open, the long rope, and Bruno's pattern where he has left it on the desk. The chapter draws all three flat (chapter4-sets.js, chapter4-people.js); beside a body that has a light and a dark side they are drawn here, where the chapter has them and when.
+//   door(w, g, V, i, o, inner)      one of the three doors, o of the way open: what is behind it, whoever is going through (inner), and the leaf, which turns on its hinges
+//   strung(w, g, S)                 the rope of a watched dance (S: w.watch4), from hand to hand, and as it falls
+//   onDesk(w, M, g)                 the pattern on the desk: the sheet that he had in his hand
+import { ART } from '../art.js';
+import { farEnd } from '../chapter4-watched.js';
+import { clamp, lerp, restJoints } from './skeleton.js';
+import { rope } from './rope.js';
+
+// ---------- the doors ----------
+const BEHIND = [['#1c1612', '#2c231b'], ['#43443e', '#6d6658'], ['#7d6846', '#8c7450']]; // a cupboard, the way out and the kitchen: the wall that is seen there, and the floor
+export function door(w, g, V, i, o, inner) {
+  if (o < .01) return; const S = w.set, D = S.doors[i], u = V.S / S.k, [PX, PY] = S.pixel, [a, b] = D.px, [r0, r1] = D.rows, x = V.x(PX(a)), y = V.y(PY(r0), 0), W = (b - a) * u, H = (r1 - r0) * u, A = ART[S.id + '-ground'], near = w.at(0), far = w.at(-1.5), left = i === 0, foot = y + H;
+  g.save(); g.beginPath(); g.rect(x, y, W, H); g.clip(); const [wall, floor] = BEHIND[i]; let c = g.createLinearGradient(0, y, 0, foot); c.addColorStop(0, 'rgba(0,0,0,.42)'); c.addColorStop(.75, 'rgba(0,0,0,.10)'); g.fillStyle = wall; g.fillRect(x, y, W, H); g.fillStyle = c; g.fillRect(x, y, W, H); const back = far.y(0, -1.5); c = g.createLinearGradient(0, back, 0, foot); c.addColorStop(0, 'rgba(0,0,0,.45)'); c.addColorStop(1, 'rgba(0,0,0,.04)'); g.fillStyle = floor; g.fillRect(x, back, W, foot - back); g.fillStyle = c; g.fillRect(x, back, W, foot - back); g.strokeStyle = 'rgba(20,14,10,.55)'; g.lineWidth = 1.2 * u * 1.4; g.beginPath(); g.moveTo(x, back); g.lineTo(x + W, back); g.stroke();
+  g.lineWidth = .8 * u * 1.4; g.strokeStyle = 'rgba(20,14,10,.38)'; for (let k = -6; k < 12; k++) { const m = S.middle + k * .16 + PX(a) - S.middle; g.beginPath(); g.moveTo(near.x(m), foot); g.lineTo(far.x(m), back); g.stroke(); } inner?.(); // the boards go on through the door
+  if (A?.ready) { const k = A.img.width / S.wide, turn = o * 1.36, wide = W / near.S, hinge = S.middle + ((left ? x : x + W) - near.x(S.middle)) / near.S, tall = H / near.S, N = 14, at = t => { const z = -Math.sin(turn) * wide * t, Q = w.at(z), m = hinge + (left ? 1 : -1) * Math.cos(turn) * wide * t; return [Q.x(m), Q.y(tall, z), Q.y(0, z)]; }; g.imageSmoothingQuality = 'high'; // the painted leaf, in upright strips, each as far off as that part of the door is
+    for (let j = 0; j < N; j++) { const p = at(j / N), q = at((j + 1) / N), sx = left ? j / N : 1 - (j + 1) / N, X = Math.min(p[0], q[0]), top = (p[1] + q[1]) / 2, low = (p[2] + q[2]) / 2; g.drawImage(A.img, (a + (b - a) * sx) * k, r0 * k, (b - a) / N * k, (r1 - r0) * k, X - .3, top, Math.abs(q[0] - p[0]) + .6, low - top); }
+    const p = at(0), q = at(1), leaf = () => { g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.lineTo(q[0], q[2]); g.lineTo(p[0], p[2]); g.closePath(); }; leaf(); g.fillStyle = `rgba(20,14,10,${(.40 * Math.sin(turn)).toFixed(3)})`; g.fill(); g.lineWidth = 1.6 * u; g.strokeStyle = '#2a211b'; g.lineJoin = 'round'; leaf(); g.stroke(); const e = (left ? 1 : -1) * 3.2 * u * Math.sin(turn); g.fillStyle = '#5d5641'; g.beginPath(); g.moveTo(q[0], q[1]); g.lineTo(q[0] + e, q[1]); g.lineTo(q[0] + e, q[2]); g.lineTo(q[0], q[2]); g.closePath(); g.fill(); g.stroke(); } // and it is as thick as a door
+  g.restore(); }
+
+// ---------- the rope ----------
+// Taut from the one hand to the other, a little slack in it. The far end is let go of, and falls; the slack runs along the floor to him; and when he goes he lets go of his. The chapter says who has it and when (chapter4-watched.js): S.rope.drop, how far it has fallen at her end, and mine, whether he still has his
+export function strung(w, g, S) {
+  const r = S.rope, his = r.his && w.people.Piet.b.joint('rHand'), a = r.held = r.hold || !r.held ? farEnd(w, S) : r.held, has = r.his && r.mine !== false, z = r.his ? has ? r.near = [...his] : r.near : r.end || (S.id === 'mooring-piet-restored' ? [9.5, .03, .55] : null); if (!z) return; if (has) r.gone = 0; else if (r.his) r.gone ||= w.t; const f = r.drop * r.drop, h = r.gone ? clamp((w.t - r.gone) / .5) ** 2 : 0, A = [a[0] + (S.tied ? 0 : .06 * Math.sign(a[0] - z[0])) /* at both ends it goes on through the hand */, lerp(a[1], .025, f), a[2]], B = [z[0] + (has ? .06 * Math.sign(z[0] - a[0]) : 0), lerp(z[1], .025, h), z[2]], d = Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]), sag = Math.max(r.his ? .30 : .25, lerp(0, 1.5, f), 1.5 * h);
+  rope(w, g, A, B, Math.hypot(d, sag / .4), []); } // the hands that have it are drawn after it, and close over its ends
+
+// ---------- the pattern ----------
+let kept = null;
+export function onDesk(w, M, g) {
+  const S = w.set, V = w.view(), [PX, PY] = S.pixel, p = M.people.bruno, key = [V.S.toFixed(2), w.d, S.id].join(), x = V.x(PX(S.paperAt[0])), y = V.y(PY(S.paperAt[1]), 0), r = .17 * V.S; if (kept?.key !== key || kept.of !== M.ink) { if (!p.R) p.move(restJoints(M.names).map(v => v * 1000), { x: 0, y: 0, z: 0 }, 'jacket', { t: w.t, cut: 'made' }, 1); const e = Math.min(3, w.d * 1.6), c = document.createElement('canvas'), q = c.getContext('2d'), spot = { x: PX(S.paperAt[0]), y: 0, z: S.cut.z }, t = .22, U = [Math.sin(t), .42, -Math.cos(t)], n = Math.hypot(...U), up = U.map(v => v / n), L = [Math.cos(t), 0, Math.sin(t)], F = [L[1] * up[2] - L[2] * up[1], L[2] * up[0] - L[0] * up[2], L[0] * up[1] - L[1] * up[0]];
+    const lay = M.alone(w, V, p, 'pattern', put => ({ o: put.find([x, y], w.at(S.cut.z).S), L: L.map(v => v * 1.05), U: up, F }), spot); c.width = c.height = Math.ceil(2 * r * e); q.setTransform(e, 0, 0, e, (r - x) * e, (r - y) * e); q.fillStyle = 'rgba(38,24,14,.34)'; q.filter = `blur(${(1.6 * e).toFixed(1)}px)`; q.beginPath(); q.ellipse(x + .010 * V.S, y + .012 * V.S, .080 * V.S, .026 * V.S, -.05, 0, 7); q.fill(); q.filter = 'none'; lay(q); kept = { key, of: M.ink, c, r }; }
+  g.drawImage(kept.c, x - kept.r, y - kept.r, 2 * kept.r, 2 * kept.r); }

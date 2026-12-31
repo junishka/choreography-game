@@ -12,20 +12,20 @@ import { clamp } from './draw.js';
 const both = (p, dir, palm, curl, pole) => ({ r: { p, dir, palm, curl, pole }, l: { p: [p[0], p[1], -p[2]], dir: [dir[0], dir[1], -dir[2]], palm: [palm[0], palm[1], -palm[2]], curl, pole } }); // [forward, up, to her right]
 const LAPELS = both([.175, 1.245, .060], [.10, .75, -.65], [-1, 0, -.15], .75, [-.35, -1, .9]), WIDE = both([.085, 1.300, .205], [-.20, .75, -.30], [-.85, 0, -.6], .9, [-.9, -.35, 1.2]); // hold of it in front; and drawing it back off her shoulders
 const OVER = c => { const s = c === 'r' ? 1 : -1; return { [c]: { p: [.295, 1.115, .120 * s], dir: [1, .06, -.20 * s], palm: [-.1, .45, -.9 * s], curl: .45, pole: [-.5, -1, .25] }, [c === 'r' ? 'l' : 'r']: { p: [.235, 1.185, .045 * s], dir: [.70, -.30, .70 * s], palm: [-.1, -1, 0], curl: .35, pole: [-.3, -1, .5] } }; }; // it hangs over the arm that is nearer to us, and the other hand lies on it
-const ROW = 773, USUAL = [622, 1287], ARM = [.36, .56], REACH = .75, SLOW = .30; // in pixels of the picture: the row of the stones behind the belt that it lies on, and where on it, on the second visit and on the first: dry, in the picture, and out of the way of what is danced. She puts it as near to there as she can from where she stands. Then how near to her and how far from her she can put it, how far she reaches to take it up, and how long the picture holds
-const here = w => w.set.id === 'crane-quay', deep = w => (ROW - w.set.f) / (w.set.k * .28), side = w => Math.cos(w.b.heading) >= 0 ? 1 : -1, nearer = D => D > 0 ? 'r' : 'l';
-const where = w => { const X = w.shown, [PX] = w.set.pixel; return X.coatAt ?? PX(USUAL[X.visit2 ? 0 : 1]); };
+const PLACE = { 'crane-quay': { row: 773, usual: [622, 1287] }, 'piet-classroom': { row: 798, usual: [1085, 1085] } } /* the second (chapter four): on the boards between the rug and the wall, by the post, out of everybody's way. In the hall she has come without it, and only puts it on */, ARM = [.36, .56], REACH = .75, SLOW = .30; // in pixels of the picture: the row of the stones behind the belt that it lies on, and where on it, on the second visit and on the first: dry, in the picture, and out of the way of what is danced. She puts it as near to there as she can from where she stands. Then how near to her and how far from her she can put it, how far she reaches to take it up, and how long the picture holds
+const here = w => !!PLACE[w.set.id], usual = w => PLACE[w.set.id].usual[w.shown.visit2 ? 0 : 1], deep = w => here(w) ? (PLACE[w.set.id].row - w.set.f) / (w.set.k * .28) : w.b.z, side = w => Math.cos(w.b.heading) >= 0 ? 1 : -1, nearer = D => D > 0 ? 'r' : 'l';
+const where = w => { const X = w.shown, [PX] = w.set.pixel; return X.coatAt ?? (here(w) ? PX(usual(w)) : w.b.x); };
 const stones = (w, x) => w.set.middle + (x - w.set.middle) * w.at(w.set.box[3]).S / w.at(deep(w)).S; // the place on those stones that is seen where x is on the belt: they lie further back, and nearer to the middle of the picture
 export const seenAt = (w, x, y = 0) => { const b = w.b, z = deep(w), A = w.at(b.z), R = w.at(z), gy = b.gy || 0; return [b.x + (R.x(stones(w, x)) - A.x(b.x)) / A.S, gy + (A.y(gy, b.z) - R.y(y, z)) / A.S]; }; // that place as her own body is drawn: a hand put there is seen on it
 
-export const coatLies = w => { const X = w.shown; if (!w.modelled || !here(w) || !X || !(X.coatOff || X.bare)) return null; const x = stones(w, where(w)), D = x < w.set.middle ? 1 : -1; return { x, z: deep(w), turn: D, coat: !w.coat3?.held, boots: X.bare ? { berit: x + .31 * D, noor: x - .33 * D } : null }; };
+export const coatLies = w => { const X = w.shown; if (!w.modelled || !here(w) || !X || !(X.coatOff || X.bare)) return null; const x = stones(w, where(w)), D = x < w.set.middle ? 1 : -1; return { x, z: deep(w), turn: D, coat: !w.coat3?.held, boots: X.bare && w.set.id === 'crane-quay' ? { berit: x + .31 * D, noor: x - .33 * D } : null }; };
 
 const stay = (w, H, face, f = 0) => { const b = w.b; b.want.fold = b.fold = f; b.face = face; b.do({ len: 60, fold: [[.01, f], [60, f]], l: [[.01, H?.l || null], [60, H?.l || null]], r: [[.01, H?.r || null], [60, H?.r || null]] }); }; // so she stands until the next thing she does: a task, for without one the world sees to her hands and turns her
 const turned = D => D > 0 ? .22 : Math.PI - .22, away = D => D > 0 ? -.12 : Math.PI + .12, open = D => D > 0 ? .55 : Math.PI - .55; // a little to us; a little from us, bent over what lies behind the belt; and with the front of her coat to us
 
 export function coatOff(w, boots = 0) {
   const X = w.shown, b = w.b; if (!here(w) || w.coat3 || X.bare || X.coatOff && !boots) return;
-  const [PX] = w.set.pixel, to = PX(USUAL[X.visit2 ? 0 : 1]) - b.x, D = to > 0 ? 1 : -1, x = b.x + D * clamp(Math.abs(to), ARM[0], ARM[1]);
+  const [PX] = w.set.pixel, to = PX(usual(w)) - b.x, D = to > 0 ? 1 : -1, x = b.x + D * clamp(Math.abs(to), ARM[0], ARM[1]);
   if (!w.modelled || X.coatOff) return w.cut(() => { X.coatOff = 1; X.coatAt = x; if (boots) X.bare = 1; }, boots ? .45 : .35);
   const C = w.coat3 = { do: 'off', x, D, boots, held: 0, back: b.face ?? b.heading };
   w.path = null; b.look = null; b.face = open(side(w));
@@ -49,7 +49,7 @@ function ends(w, C) { const b = w.b; if (w.coat3 !== C) return; w.coat3 = null; 
 
 export function coatOn(w) { // inside a held picture: that of the lights going out
   const X = w.shown, b = w.b, was = X.bare || X.coatOff; X.bare = 0; w.coat3 = null; if (!w.modelled || !was) { X.coatOff = 0; return; }
-  const x = where(w), near = Math.abs(x - b.x) < REACH && Math.abs(x - b.x) > .15, D = near ? Math.sign(x - b.x) : side(w), C = w.coat3 = { do: 'on', x, D, held: 0, back: b.face ?? b.heading }; X.coatOff = 1; X.coatAt = x; w.path = null;
+  const x = where(w), near = here(w) && Math.abs(x - b.x) < REACH && Math.abs(x - b.x) > .15, D = near ? Math.sign(x - b.x) : side(w), C = w.coat3 = { do: 'on', x, D, held: 0, back: b.face ?? b.heading }; X.coatOff = 1; X.coatAt = x; w.path = null;
   if (near) { stay(w, null, away(D)); w.after_(.35, () => w.coat3 === C && pick(w, C)); return; }
   C.held = 1; stay(w, OVER(nearer(D)), turned(D)); w.after_(.55, () => w.coat3 === C && puts(w, C)); // it lies further off than she can reach: she has been for it, and for her boots, while the picture held
 }

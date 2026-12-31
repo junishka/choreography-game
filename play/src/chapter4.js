@@ -24,6 +24,7 @@ import { pool } from './chapter5-sets.js';
 import { soft3 } from './chapter3-move.js';
 import { ENDINGS4, CLOSE4 } from './chapter4-words.js';
 import { PEOPLE4, place4, go4, walk4, seat4, aside4, stay4, walking4, lift4, wrist4, drawPerson4, drawRope4, noise4 } from './chapter4-people.js';
+import { coatOff, coatOn, coatWait } from './chapter3-coat.js';
 import { begin4, watch4On, endWatch4, watch4View, farEnd } from './chapter4-watched.js';
 import { OTHERS } from './company.js';
 import PIET from '../art/front/piet.webp';
@@ -116,6 +117,7 @@ export function onward4() {
 // ---- the way in: the first line waits until she has walked in past the desk ----
 export function before4(l, w, took) {
   if (!FOUR) return null;
+  const busy = coatWait(l, w); if (busy) return busy; /* she is still at her coat */
   const s = l.tags.scene, now = w.set.id, gate = SETS4[s]?.gate;
   if (gate == null || !l.tags.until || (now === s && !(took?.gated && w.b.x >= gate))) return null;
   if (now !== s) w.go(s);
@@ -143,9 +145,9 @@ export function tell4(l, { tale } = {}) {
   if (w.watch4?.done && (act || t.learn || t.dance || t.scene || /didn.t say sorry|could have reached|having an evening off/.test(said) && w.watch4.id !== 'mooring-piet-left')) endWatch4(w);
   if (w.keep4 && !/^She has you by the wrist|^This is how we.d do it/.test(said)) w.keep4 = null;
   // What she takes off, and puts on again to go. Each behind a held picture, and everybody is where they were
-  if (/^Of course\. That's Bruno/.test(said) && !X.coatOff) w.cut(() => { X.coatOff = 1; }, .45);
+  if (/^Of course\. That's Bruno/.test(said) && !X.coatOff) w.modelled ? coatOff(w) : w.cut(() => { X.coatOff = 1; }, .45); /* a modelled one takes it off in sight, and lays it down: chapter3-coat.js */
   if (/^Shoes off in the hall/.test(said) && !X.bare) w.cut(() => { X.bare = 1; }, .45);
-  if (/^Don't look at me/.test(said) && w.set.id === 'school-hall') w.cut(() => { X.coatOff = X.bare = 0; }, .45);
+  if (/^Don't look at me/.test(said) && w.set.id === 'school-hall') w.cut(() => { if (w.modelled) coatOn(w); else X.coatOff = X.bare = 0; }, .45);
   // ---- the classroom ----
   if (act === 'late-hand') { does(w, 'Berit', .9, b => { b.hands = { l: null, r: out([.4, 1.05, .14]) }; }); does(w, 'Piet', 2.4, b => { b.look = { x: w.b.x, y: 1.4, z: w.b.z }; b.hands = { l: null, r: out([.46, 1.1, .12]) }; }, 1); }
   if (/^It's two pairs of feet and an arrow/.test(said)) go4(w, 'Piet', 'board');
@@ -278,7 +280,7 @@ if (FOUR) {
     return was(id, args, fn);
   });
 
-  const taken4 = w => w.bout?.owns?.() || !!w.shown?.folded || !!w.watch4 && !w.watch4.done;
+  const taken4 = w => w.bout?.owns?.() || !!w.shown?.folded || !!w.watch4 && !w.watch4.done || !!w.coat3;
   over('update', function (was, dt) {
     const K = this.keys;
     if (ours(this) && this.shown?.atDesk && !this.bout && (K.left || K.right)) {

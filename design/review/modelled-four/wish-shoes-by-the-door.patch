@@ -1,0 +1,33 @@
+--- tree/play/src/modelled/hall.js	2026-12-31 15:39:40
++++ wish/play/src/modelled/hall.js	2026-12-31 17:00:38
+@@ -30,3 +30,11 @@
+   const S = w.set, V = w.view(), [PX, PY] = S.pixel, p = M.people.bruno, key = [V.S.toFixed(2), w.d, S.id].join(), x = V.x(PX(S.paperAt[0])), y = V.y(PY(S.paperAt[1]), 0), r = .17 * V.S; if (kept?.key !== key || kept.of !== M.ink) { if (!p.R) p.move(restJoints(M.names).map(v => v * 1000), { x: 0, y: 0, z: 0 }, 'jacket', { t: w.t, cut: 'made' }, 1); const e = Math.min(3, w.d * 1.6), c = document.createElement('canvas'), q = c.getContext('2d'), spot = { x: PX(S.paperAt[0]), y: 0, z: S.cut.z }, t = .22, U = [Math.sin(t), .42, -Math.cos(t)], n = Math.hypot(...U), up = U.map(v => v / n), L = [Math.cos(t), 0, Math.sin(t)], F = [L[1] * up[2] - L[2] * up[1], L[2] * up[0] - L[0] * up[2], L[0] * up[1] - L[1] * up[0]];
+     const lay = M.alone(w, V, p, 'pattern', put => ({ o: put.find([x, y], w.at(S.cut.z).S), L: L.map(v => v * 1.05), U: up, F }), spot); c.width = c.height = Math.ceil(2 * r * e); q.setTransform(e, 0, 0, e, (r - x) * e, (r - y) * e); q.fillStyle = 'rgba(38,24,14,.34)'; q.filter = `blur(${(1.6 * e).toFixed(1)}px)`; q.beginPath(); q.ellipse(x + .010 * V.S, y + .012 * V.S, .080 * V.S, .026 * V.S, -.05, 0, 7); q.fill(); q.filter = 'none'; lay(q); kept = { key, of: M.ink, c, r }; }
+   g.drawImage(kept.c, x - kept.r, y - kept.r, 2 * kept.r, 2 * kept.r); }
++
++// ---------- the shoes ----------
++// Where they stand once they are off: in a row by the door that they came in by, until Bruno has picked up two pairs of them
++const pairs = {}, Y = [0, 1, 0];
++export function stood(w, M, g, V) {
++  const S = w.set, z = .16, W = w.at(z), k0 = S.pixel[0], taken = w.people?.Bruno?.hold === 'shoes4' || w.people?.Bruno?.gone; [['berit', 1254, .12], ['bruno', 1281, -.10], ['noor', 1306, .06], ['piet', 1334, -.05]].forEach(([n, px, a], i) => { const p = M.people[n]; if (!p?.R || taken && i > 1) return; const x = (V.x(k0(px)) - W.x(0)) / (W.x(1) - W.x(0)), X = W.x(x), y = W.y(0, z), r = .34 * W.S, e = Math.min(3, w.d * 1.6), key = [x.toFixed(3), W.S.toFixed(2), w.d].join(), K = pairs[n] ||= { c: document.createElement('canvas') };
++    if (K.key !== key || K.of !== M.ink) { const q = K.c.getContext('2d'); K.c.width = K.c.height = Math.ceil(2 * r * e); q.setTransform(e, 0, 0, e, (r - X) * e, (r - y) * e); q.save(); q.fillStyle = '#1a0f08'; for (const [b, h, o] of [[.12, .030, .16], [.105, .022, .20]]) { q.globalAlpha = o; q.beginPath(); q.ellipse(X + .02 * W.S, y + .006 * W.S, b * W.S, h * W.S, 0, 0, 7); q.fill(); } q.restore(); for (const [part, dx, t] of [['lShoe', .050, a + .06], ['rShoe', -.050, a - .05]]) { const c = Math.cos(Math.PI + t), s = Math.sin(Math.PI + t), at = { x: x + dx, y: 0, z }; M.alone(w, W, p, part, { L: [c, 0, s], U: Y, F: [-s, 0, c], o: [0, .016, 0] }, at)(q); } K.key = key; K.of = M.ink; }
++    g.drawImage(K.c, X - r, y - r, 2 * r, 2 * r); }); }
+--- tree/play/src/modelled/four.js
++++ wish/play/src/modelled/four.js
+@@ -1,6 +1,6 @@
+ // Chapter four with modelled figures: the classroom and the school hall. Berit and Noor are drawn as in every other place (index.js), and the light of the two places is in light.js. Here are the others, Piet (piet.js), and Bruno and Pell (two.js), whatever the chapter has them do; what everybody has in their hands (props.js, things.js); whose lips move (says.js); and what else would be flat beside them (hall.js).
+ // The chapter says who is where, who holds what and when (chapter4.js, chapter4-people.js, chapter4-watched.js). Nothing of that is decided here but how a thing lies in a hand, and that a thing that is held is held by a hand that is up.
+-import { door, onDesk, strung } from './hall.js';
++import { door, onDesk, strung, stood } from './hall.js';
+ import { says, counts } from './says.js';
+ import { edge, pen, heels, over, lifted, GRASP, WRITE, PINCH } from './things.js';
+ import { SHUT } from '../body.js';
+@@ -87,7 +87,7 @@
+   // Doors, rope and paper in the places of the flat ones: the same depth, and the same moment
+   put('peopleAt', (was, front, g, V, B) => { const n = front.length; was(front, g, V, B); if (!mine()) return; const S = w.set, W4 = w.watch4, Q = Object.values(w.people || {}), swap = (z, fn) => { const i = front.findIndex((q, i) => i >= n && Math.abs(q[0] - z) < 1e-6); if (i >= 0) front[i] = [front[i][0], fn]; };
+     S.doors?.forEach((d, i) => { if (w.doorO4[i] >= .01) swap(-8 + i * .1, () => door(w, g, V, i, w.doorO4[i], () => { for (const q of Q) if (!q.gone && q.b.z < 0 && Math.abs(q.b.x - S.at['door' + i].x) < .8) { w.inside4 = q.inside = 1; try { w.drawPerson(g, w.at(q.b.z), q); } finally { w.inside4 = q.inside = 0; } } })); });
+-    if (S.cut && w.shown?.paper) swap(S.cut.z + .001, () => onDesk(w, M, g)); if (W4?.rope && W4.ready) swap(1.05, () => strung(w, g, W4)); });
++    if (S.id === 'school-hall' && w.shown?.bare) front.push([.16, () => stood(w, M, g, V)]); if (S.cut && w.shown?.paper) swap(S.cut.z + .001, () => onDesk(w, M, g)); if (W4?.rope && W4.ready) swap(1.05, () => strung(w, g, W4)); });
+ }
+ // a place on somebody else, said for the one who reaches for it: everybody is drawn in the size of the depth that they stand at, so it is where that place is seen, at the depth his own hand gets to
+ function before(w, b, of, p) { const A = w.at(of.z), z = b.z + .30, B = w.at(b.z); return { x: w.set.middle + (A.x(p[0]) - B.x(w.set.middle)) / B.S, y: (B.y(0, z) - A.y(p[1], p[2])) / B.S, z }; }

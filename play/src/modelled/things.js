@@ -4,6 +4,7 @@
 //   letter(R, s)          how the letter is in her hand s
 // The strap is a line and not a body: it is drawn as the painted one was, from the lugs of the modelled pair
 import { add, sub, mul, dot, cross, unit, lerp, mixv, step, at } from './skeleton.js';
+import { UP, SHEET } from './props.js';
 
 // ---------- the binoculars ----------
 const ID = 'binoculars', HOOK = [1484, 391], MID = [1483, 479], DROP = (MID[1] - HOOK[1]) / 283, LUG = [.0590, .024, .004]; // the pixels of the picture that chapter3-binoculars.js has: where the strap goes round the hook, and the middle of the pair as it hangs
@@ -39,3 +40,13 @@ const AWAY = [2.75, 3.2], away = (w, R, s, f) => { const t = w.envTimer ? step(A
 export function letter(w, b, s) { return (R, k) => { const h = R[s + 'Hand'], up = mul(h.L, s === 'l' ? 1 : -1), own = wrap(up, add(h.F, h.U, .14)), at_ = [b.x, b.gy, b.z]; own.o = add(add(add(h.o, h.U, -.150), up, .050), h.F, .021);
   if (b !== w.b) { last = { t: w.t, o: at_.map((v, i) => v + own.o[i] * k), U: own.U, F: own.F }; return own; } const t = last && w.envTimer ? 1 - step(1.7, 2.0, w.envTimer.t) : 0; if (!t || w.t - last.t > .6) return away(w, R, s, own);
   const f = wrap(own.F, mixv(own.U, last.U, t)), o = mixv(own.o, last.o.map((v, i) => (v - at_[i]) / k), t), q = { F: own.F, U: f.F, L: cross(f.F, own.F) }; q.o = add(o, own.F, dot(sub(own.o, o), own.F)); return q; }; } // it turns and slides between her fingers and her thumb, and never through them
+
+// ---------- what the people of chapter four have in their hands: the things of props.js ----------
+// how: 'edge', a sheet by the middle of its lower edge, up out of the hand on the thumb's side, as the letter is (round -1: its other side to the front); 'pen', the pencil, between the thumb and the first finger; 'heels', a pair of shoes by their heels, toes down; 'arm', a mac over a forearm. half: half as high as the sheet is
+export const GRASP = [.92, .95, .98, 1.0, 0, 0, .62, .30, 0], WRITE = [.42, .50, .72, .86, 0, 0, .58, .20, 0];
+const DOWN = [0, -1, 0], by = (f, k) => ({ o: f.o, L: mul(f.L, k), U: mul(f.U, k), F: mul(f.F, k) });
+export const edge = (s, name, round = 1) => R => { const h = R[s + 'Hand'], up = mul(h.L, s === 'l' ? 1 : -1), f = wrap(up, add(h.F, h.U, .14)); f.o = add(add(add(h.o, h.U, -.150), up, SHEET[name][1] - .008), h.F, .021); return round < 0 ? { ...f, L: mul(f.L, -1), F: mul(f.F, -1) } : f; };
+export const pen = s => R => { const h = R[s + 'Hand'], up = mul(h.L, s === 'l' ? 1 : -1), f = wrap(add(add(mul(up, .52), h.U, .50), h.F, -.62), h.F); f.o = add(add(add(h.o, h.U, -.122), up, .034), h.F, .030); f.o = add(f.o, f.U, .010); return { ...f, U: mul(f.U, -1), L: mul(f.L, -1) }; }; // its point is down, and the rest of it goes out between the thumb and the first finger
+export const heels = (s, k, turn) => R => { const h = R[s + 'Hand'], c = R.pelvis, g = add(add(h.o, h.U, -.092), h.F, .030), f = wrap(add(mul(c.F, .9), c.L, turn), DOWN); f.o = add(add(g, f.U, -.062 * k), f.F, .006 * k); return by(f, k); };
+export const over = s => R => { const f = R[s + 'Fore'], a = unit([f.U[0], f.U[1] * .4, f.U[2]]), L = mul(a, -1), U = unit(add([0, 1, 0], L, -dot([0, 1, 0], L))); return { o: add(add(f.o, f.U, -.125), U, .012), L, U, F: cross(L, U) }; };
+export const lifted = f => ({ ...f, o: add(f.o, f.U, -UP) }); // Noor's sheet: see props.js

@@ -1,13 +1,15 @@
 // What is drawn on Piet himself: his face, the strands of his hair, his cardigan, his shirt and his trousers, each on the thing it belongs to, as play/art/portraits/piet.webp has them. It is a piece of the program for the card in ink.js, which asks for it (piet(), who 2, dress 3) before it looks at what Berit and Noor have on.
 // The pen, blot(), arc() and the rest are those of ink.js; the stuffs are his (people.js): 1 the wool, 2 the red of his pencil, 3 his shirt, 4 skin, 5 hair, 6 trousers, 7 leather, 9 white, 10 the grey blue of his eyes
 import { NARROW } from './piet.js';
+import { TWO_INK } from './two-ink.js';
 const glsl = String.raw;
 export const PIET_INK = glsl`
 float vee(float y){ return .4667*(y-1.331); } // half of how far his cardigan is open at a height
 float check(vec2 p){ vec2 q=abs(fract(p/.0170)-.5)*.0170; return max(.27*pen(q.x,.0014),.24*pen(q.y,.0014)); } // a thin brown check
 float ribs(float t, float n){ return .42*fine(abs(fract(t*n)-.5)/n,.0008)*(.65+.35*vn(vec2(t*n*.5,3.))); } // knitted in ribs
 vec2 lidsP(float x){ float t=(x-.0176)/.0288, h=4.*t*(1.-t), l=mix(.0092,.0082,t); return vec2(l+.0092*h*(1.22-.44*t),l-.0044*h*(.85+.30*t)); } // his eyes: open and round, and a little lower at their outer ends
-bool piet(inout int of, inout int part, inout float mark, inout float tint, inout float heavy, inout float join, inout vec2 flesh, inout vec2 b, bool front){ vec3 r=vR;
+${TWO_INK}
+bool piet(inout int of, inout int part, inout float mark, inout float tint, inout float heavy, inout float join, inout vec2 flesh, inout vec2 b, bool front){ vec3 r=vR; MOUTH=float((uDress>>3)&31)/31.; if((uDress&7)==4) return bruno(of,part,mark,tint,heavy,join,flesh,b,front); if((uDress&7)==5) return pell(of,part,mark,tint,heavy,join,flesh,b,front); if(uPart==0){ sheets(of,mark,front); b=r.xy; return true; }
   if(uPart==1&&uKind==1){ // ---- the cardigan
     bool sleeve=vA.z>.5, body=vA.z<.4; if(!front&&vA.z>.02&&vA.x<.09) discard; b.x=mod(atan(r.x,r.z)-.20,6.28319)*.1961; if(sleeve) b=vec2(vA.y*.042,vA.x*.30);
     float L=max(-.0155,vee(r.y)), o=vee(r.y), over=r.x>L?1.:0., hem=.9480+(r.z>0.?mix(.0070,-.0070,over)*smoothstep(0.,.05,r.z):0.); // his left front lies over his right, and hangs a finger lower: he has done it up wrong
@@ -20,8 +22,8 @@ bool piet(inout int of, inout int part, inout float mark, inout float tint, inou
       vec2 k=vec2(9.); for(int i=0;i<6;i++){ vec2 e=r.xy-vec2(-.0010,1.3150-.0620*float(i)); if(dot(e,e)<dot(k,k)) k=e; } { vec2 e=r.xy-vec2(-vee(1.3940)-.0165,1.3940); if(dot(e,e)<dot(k,k)) k=e; } // buttons of plaited leather; the one that ought to be the first has no hole
       float l=length(k); if(l<.0100){ of=7; mark=max(.70*pen(abs(abs(k.x)-abs(k.y))*.7071,.0006),l>.0040&&l<.0066?.35*pen(abs(l-.0053),.0004):0.); if(length(k-vec2(-.0030,.0040))<.0018) of=1; } mark=max(mark,pen(abs(l-.0100),.0010));
       { vec2 e=r.xy-vec2(vee(1.3870)+.0165,1.3870); e=vec2(e.x*.42+e.y*.906,e.x*.906-e.y*.42); mark=max(mark,.95*(1.-smoothstep(.0016,.0022+DOT,abs(e.y)+.10*abs(e.x)+max(0.,abs(e.x)-.0070)))); } // and one hole is empty
-      { vec2 q=r.xy-vec2(.1030,1.3000), h=vec2(.0370,.0440); float e=max(abs(q.x)-h.x,abs(q.y)-h.y); mark=max(mark,.74*pen(abs(e),.0011)); if(e<0.&&q.y>h.y-.0150) mark=max(mark,ribs(q.x,165.)); if(abs(q.x)<h.x) mark=max(mark,.55*pen(abs(q.y-h.y+.0155),.0009)); // the pocket, and in it the pencil
-        vec2 a=vec2(-.0060,h.y-.0010), c=q-a, u=normalize(vec2(.30,1.)); float t=dot(c,u), x=dot(c,vec2(u.y,-u.x)), in_=t<.0400?.0042:.0042*(1.-(t-.0400)/.0150); if(t>0.&&t<.0550&&abs(x)<in_+.0012){ of=abs(x)<in_?t<.0400?2:9:of; mark=max(.85*pen(abs(abs(x)-in_),.0007),t<.0400?.40*pen(abs(x+.0010),.0004):t>.0490?1.:.5*pen(abs(t-.0405),.0005)); } } }
+      { vec2 q=r.xy-vec2(.1030,1.3000), h=vec2(.0370,.0440); float e=max(abs(q.x)-h.x,abs(q.y)-h.y); mark=max(mark,.74*pen(abs(e),.0011)); if(e<0.&&q.y>h.y-.0150) mark=max(mark,ribs(q.x,165.)); if(abs(q.x)<h.x) mark=max(mark,.55*pen(abs(q.y-h.y+.0155),.0009)); // the pocket, and in it the pencil, as long as he hasn't got it in his hand
+        vec2 a=vec2(-.0060,h.y-.0010), c=q-a, u=normalize(vec2(.30,1.)); float t=dot(c,u), x=dot(c,vec2(u.y,-u.x)), in_=t<.0400?.0042:.0042*(1.-(t-.0400)/.0150); if(t>0.&&t<.0550&&abs(x)<in_+.0012&&(uDress&256)==0){ of=abs(x)<in_?t<.0400?2:9:of; mark=max(.85*pen(abs(abs(x)-in_),.0007),t<.0400?.40*pen(abs(x+.0010),.0004):t>.0490?1.:.5*pen(abs(t-.0405),.0005)); } } }
     if(front&&sleeve&&r.x>0.){ vec2 q=vec2((vA.y-.55)*.046,vA.x+.150)/vec2(.0150,.0300); float c=exp(-dot(q,q))*(1.+.35*vn(vec2(vA.y*3.,vA.x*60.)))+.42*vn(vec2(vA.y*26.,vA.x*520.))-.18; if(c>.40) of=9; } // chalk, where he has leaned on the board
     return true; }
   if(uPart==2&&uKind==1){ of=3; b=vec2(vA.x,vA.y); mark=max(mark,.45*pen(abs(vA.y-.0050),.0006)); mark=max(mark,check(vA.xy+vec2(.004,.003))); return true; } // the collar of his shirt
