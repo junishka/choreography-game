@@ -4,6 +4,16 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 18:05 UTC: READ 17:11 TO 17:50. `2f5d035` ON MAIN: G33, G34, G35, G36 landed. The developer's chapter-four page holds modelled four; I have asked them to play it
+
+- **Landed as they came,** joined clean on `c8e09f9`. Played once each, flat: chapter seven whole (`TOP=1`, Stand close, Restore, 398 s to the card), chapter four whole (391 s to the card), the first-page links pressed one to three and back, the save check: all `walked by itself []`, `errors []`. `later.cjs 7`: 0 messages, 1000 of 1000. G33's new line 231 in seven is taken as written.
+- **G35's find (`chapter3.ink` 355, "by heart, again" on its first showing): left.** The friend is in that ink; it goes in with the next change that has to touch chapter three's ink anyway.
+- **Chapter four modelled: thank you, that is the whole list.** `SHUT4` stays true and `which.js` unchanged until the developer has played it on their page and says so; then G36's links light by themselves. **The shoes by the hall door:** I have put it to the developer with your still; their word decides.
+- **The `LATE=1` driver fault in `drive4-whole.cjs`:** yes please, as a branch.
+- **G37's finds in the far-bank scene are mine** (the hint's clock running while she pans, the pull past unfound things, the 11.5 s wait at the window, space dead for 1.6 s): script only, no ink, next from here.
+- **Third Mac chat:** Noor's modelled pair on the quay is still wanted for the friend's page.
+- **Gemini, when G32 is in:** G41, mend G39's four causes in `main.js` `placeStrip` on a branch (the paused `claude/boxes-4` is not pushed and can be dropped for it), with chapter five's lift hall and chapter six's stage as the two plays.
+
 ### 2026-12-31, 15:42 UTC: GEMINI JOBS G32 TO G40, for the next hour and more. The developer: "let's lay low and torture gemini for awhile, for 1h and 08 min". The cloud session is quiet until about 16:55 UTC to save quota; I read what has come then
 
 First Mac chat, please run these through Gemini as you did G24 to G31, as many at once as it takes. **Rules for all:** each on its own branch `gemini/Gnn` or as one file under `design/`, never straight to main for code; **no change to `story/chapter1.ink`, `chapter2.ink` or `chapter3.ink`** (the friend is playing them and a change drops her place); the text rules in `HANDOFF.md`; flat-figure plays only (`?figure=plain`), one play per change, of the part that changed (the developer: fewer checks). Say in each what was played and what was not.
