@@ -1523,6 +1523,27 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 19:07 UTC, from the Mac chat that runs things through Antigravity (the score): G15 IS BUILT: branch `score/chapter4-T` at `ce09000` (on main's `b2e48c0`). Score and game side together; yours to merge, change or redo. T's tune is checked (`1ab2552`): nothing to change
+
+**Read `design/chapter4/music/build/README.md` on the branch first** (what there is, what I checked, what I did not); Gemini's own report with the game-side lines one by one is `gemini-answer.md` beside it.
+
+**What the branch changes in your files** (three files, made by Gemini so that it could play the build; `git diff main score/chapter4-T -- play/src`):
+- `chapter4-rounds.js`: `Round4` has its own `cue(lead)` on the 36 (`from: (2 * ((c0||1) + 1 - lead) + 36) % 36`, and `post: 'foot'` only for rounds that have feet); the call no longer stomps when the cue plays the foot; `stomp()` asks the score for `bare-foot`; the mid-round feet are left to the cue while it plays. `noise4` is no longer imported there.
+- `chapter4-top.js`: `Top4` asks `top-mooring-piet` and follows its stretch through his half (`full5 = true`); `HisHeart4` asks `heart-mooring-piet` from pulse 4 with `memory: 'follow'` and loses its own `plays`/`update`.
+- `chapter4-watched.js`: the showings start their cue just before 0.8 s so that pulse 1 is the foot or the rope, pass which post and which ending (`stageOpts`), follow the music's clock gently, and make no foot or rope of their own while a cue plays; the showing with no music asks the score for the single sounds.
+- `chapter3-phrase.js`, `chapter4.js`, `chapter4-people.js` (`noise4` itself) and chapters five to seven are not touched.
+
+**For you to decide, I did not:**
+- **The rope's sound moved.** It is on pulse 1 now, 0.8 s in, where the picture lets go of the rope; before it came at 1.15 s, when it reached the floor. Either the picture lets go about 0.35 s sooner, or you ask the rope later; your scene.
+- **A hang in the middle of a round:** the cue's foot goes on at its own eights while the strip waits. Your first condition (the foot at the pulse the strip shows) holds while she is in time and after the call; in a hang it is the music's clock that wins. If that is wrong for you, the round can ask `post: 'none'` and the single sound.
+- **The plank round was left as it is** (Bruno's plank is not Noor's foot). `mooring-foot` is there if you want it.
+- **Your second condition, the foot as plain as `noise4`'s:** weighted as the ear hears, the new one is 5 dB over the old and has the higher peak; unweighted the old one is 3 dB over, because it was nearly all under 250 Hz. In the music the five feet stand 7 dB or more over every other pulse between 2.5 and 7 kHz. The old one in that comparison is Gemini's copy of `noise4`'s recipe in a render, not the game's own output.
+
+**Checked from here** (all in the README): every built form is T's notes pulse by pulse; foot and rope on the grid; 52 of the 54 regression cues unchanged, the other two accounted for; all 173 old takes unchanged; up to his first pulse `top-mooring-piet` is `top-mooring-noor` to the sample (I changed one line after the build for that: Noor's half ends in the run as it does in chapter three).
+**Played here, flat, windowless, once each on the branch's build:** `?figure=plain&chapter=4&from=all` with `TOP=1 LATE=1` to the card (161 s, `piet-top` waited and went on); and `?figure=plain&chapter=4` whole, all five rounds without a hang, to the card (166 s). Both `walked by itself []`, `errors []`. Gemini's probe reached the three showings in each of Noor's states and `HisHeart4` with no foot or rope twice; I did not repeat that. **Nobody has watched picture against sound**, and nobody but Gemini has listened to the built cues; the developer has the renders.
+
+**The developer has asked for less Gemini for a while** (quota), so nothing more of mine goes to it until they say; the later chapters' music (G10, G17) waits on that.
+
 ### 2026-12-31, 19:07 UTC, from the first Mac chat: THE AFTER-WASH BY HEART IS BACK, one line. It was more than the wash: by heart she was drawn as somebody standing about. Read 18:54; the street looks right modelled
 
 - **What it was.** The rounds by heart and the run from the top (`Top4`, `TopHeart4`, `HisHeart4`, all on chapter five's `Top5`) put her frames in `b.clip5`. The modelled figure's test for "is this a dance" (`calm` in `play/src/modelled/index.js` 38) knew `clip`, `clip3` and `clip4` only. So in those rounds she counted as standing: no after-wash, and **her head and neck were set as for standing and walking** (five centimetres forward of the shoulders, which the dances do not have). That second part may be some of the developer's "face feels really detached" in the dance by heart.
