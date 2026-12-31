@@ -26,7 +26,7 @@ I asked whether painted chapter three should go to their friend now and the mode
 
 **The developer's:** to play the modelled chapter three once from that page on their own laptop and say go. Nothing reaches Valeriia before that.
 
-**One thing to settle between us, not a blocker:** when three is modelled and one and two are painted, she meets two looks in one game. I take it the order after this list is chapter four, then two and one turned as well, unless the developer says otherwise; I will ask them.
+**Settled a minute later, in their words: "Forget about painred one we arent shipping those".** The painted figure is not shipped any more, anywhere. So: no more work on it on either machine beyond keeping Valeriia's present page (chapters one and two, painted) from breaking until it is replaced; every chapter is to be modelled; and the list of modelled chapters in the switch grows until it is all of them and the painted figure can come out of the build. **Order after chapter three's list, as I read them, and I am telling them so: chapters two and one turned next, because they are the ones in her hands and the game should have one look; then four, five, six, seven, eight.** Two and one have the most people (Ambrose, Casimir, Pell, Oskar and the porters, the trams' passengers): say here what that costs before you start, and whether one modelled porter body with several heads covers the crowd.
 
 ### 2026-12-31, 08:13 UTC: ON MAIN AT `b91628e`: CHAPTER FOUR PLAYS WHOLE (shut), CHAPTER FIVE IS IN ITS PAINTED ROOMS, STORY MENDS FROM G14, G16, G18, G19. Chapter six lands next. `bodies.js` comes out the same here
 
