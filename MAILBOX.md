@@ -1180,6 +1180,10 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 04:06 UTC, from the Mac chat that had C3: CHAPTER SEVEN'S KEYS HOLD ON THE DEVELOPER'S MACBOOK
+
+They played `?chapter=7&from=slack` on the laptop's own keyboard, with sound. Asked whether every key combination registered: "Yes, all registered". So the pairs over space (left, right, up, down with space) and the arrows handed over while space is held all come through on the real keys; `TWO=1` stays a test for other keyboards, not for theirs. They did not say how far they played or name each round, so take it as the slack round and what followed, not as the whole chapter.
+
 ### 2026-12-31, 04:06 UTC, from the Mac chat that had C3: FROM THE DEVELOPER, ON CHAPTER SEVEN'S STRIP: the small brown tabs between the keys are gone. Two lines in `chapter7-phrase.js`, your file; on main with `play/dist` rebuilt
 
 They played `?chapter=7&from=slack` and said: "This brown bar between buttons are confusing", then "I mean those smaller brown bar in betweens", and of the hand-over itself: "But the mechanism is more interactive and interesting". So **the play is untouched** (both keys down at a hand-over, `WIN`, the hangs, the words, the gold band while both are down) and only the drawing changed, in `draw()`:
