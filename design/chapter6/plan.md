@@ -61,6 +61,26 @@ Pulses 13 to 15 and 30 to 34 are slowed to half or less. The body is nearly stil
 
 **The hand can be made longer.** Between 3222 and 3237 she can be kept waiting, for as many pulses as Hedda likes, without a visible join. In `reeds-three` and `reeds-six` Hedda takes four pulses more. Everywhere else it is 35.
 
+## 1b. The special chapter: she doesn't show it, and Berit finds it (31 December)
+
+The developer: "chapter 5 or 6 maybe should be a special chapter, where you cannot find dancer or dancer doesn't remember anything. Either it's journey to pure reconstruction, or helping the person remember the moves". And of what was proposed for it: "yes they can say something like I would never move like that, sounds good. let's do it".
+
+**What changed.** In five chapters somebody shows the move and Berit learns it. Here nobody does. Hedda stands with her hands under her arms: she can't start it, and if she did she couldn't stop it. She remembers all of it, and so does Ruth, who can say how long a thing is and not what it is. So before each of the three kitchen rounds Berit looks for what comes next, in front of the one person who knows. Then the round is danced with its keys, as before. In those rounds and in `reeds` Hedda now only stands there (`still` in `PHRASES6`): her head used to go ahead of Berit's, and that was showing it.
+
+**The play** (`kind=find`, `play/src/chapter6-find.js`). Ruth taps the length on the table, and the slip shows it as so many dots over an empty box. Berit stands as the last move left her. Beside the box are the things that could go in it, each a small drawing under its arrow. While an arrow is held she marks that one, half size; let go of, she comes back. Hedda kills a wrong one with a line that says whose it is or why it can't follow. Of the right one she says as little as she can, and it goes into the box: the first time she only points with her chin, and then "I suppose you can keep that" and "Yes, all right. Anybody would have got it."
+
+| Find | She stands in | Ruth taps | The right one | The wrong ones |
+|---|---|---|---|---|
+| `find-one` | 2933, wide open | 4 | ←, 2933 to 2972: wind 1 | →, Ambrose's one leg, 613 to 668 |
+| `find-two` | 3009, both hands high | 7, the last three very soft | ↓, 3009 to 3067: wind 3, and the hanging | ←, Piet's jump, 2396 to 2426, three long; →, Noor's long lean, 1720 to 1780 |
+| `find-three` | 3137, feet together | 4 | ↑, 3137 to 3176: the feet | ←, Casimir's walk, 1230 to 1286, **which begins right and is six long**; →, Sunniva shutting, 2664 to 2696 |
+
+- The game doesn't say that the wrong ones are out of the earlier chapters. Hedda does, by naming whose they are.
+- One new thing each time: two to choose from; then three; then one that only the count can rule out.
+- A wrong one costs its line and nothing else. Lost for about ten seconds, she is helped by something Ruth or Hedda does, and later by something plainer, and then the right card has a red edge.
+- What follows inside each round is worked out aloud: the other hand after the first, the slow one over the front leg.
+- What is said in a find is in `bark_brill_kitchen`, under its id.
+
 ## 2. Why it is harder, and not a wall
 
 Rung six of the ladder: part of the strip isn't shown, and is done by ear and by memory.
@@ -169,7 +189,7 @@ About 2,350 words on a path, against 1,900 for chapter five. The difference is t
 | 1 | The model | `life-class`, Friday evening | Hedda on a box, still. Mags is there. Berit draws a face or hands, and there aren't any hands. The left sleeve. Hedda says what it is |
 | 2 | The tape | `brill-hall` | Her feet stop where Ruth washed the tape away. Berit puts four strips down. **Round 1** |
 | 3 | Half an hour | `brill-kitchen` | The tablet. Two of three things: the cup, the case, the dress |
-| 4 | Wind or water | the same | Hedda shows Reeds: nothing. The argument. **Rounds 2 and 3.** Four to one. The hand, eleven seconds. **Rounds 4 and 5** |
+| 4 | Wind or water | the same | Hedda shows Reeds: nothing. The argument. **First find, round 2. Second find, round 3. Third find.** Four to one. The hand, eleven seconds. **Rounds 4 and 5** |
 | 5 | A hundred and twenty-five | the same, at the table | The dress. The wish. The cigarette. Ruth's count, and why it wasn't the count. The gas bill |
 | 6 | Seven hands | `weighhouse-stage`, Sunday | Hedda looks at the porters. **Round 6.** Pell asks |
 | 7 | Tea | the same | The knee and ten o'clock. Ambrose is happy for four seconds. Casimir: "Who says what's right in here? You?" |
@@ -200,7 +220,7 @@ About 2,350 words on a path, against 1,900 for chapter five. The difference is t
 - **What she refuses.** To show how Reeds ends. She doesn't say that she can't until she is asked a question about the dance and not about herself.
 - **Why Reeds was hers.** "The young ones could all be blown about. I was the only one who could stop."
 - **What she hides,** and rather enjoys telling: she wished aloud that Berit wouldn't go on, with the dress for the solo on underneath. It is the only wish she ever got.
-- **What she is wrong about.** She says that she has forgotten the bit with the feet. She does it every day, all the way in from the street.
+- **What she is wrong about.** She says that she never showed anybody the silly bit with the feet. She does it every day, all the way in from the street. She has forgotten nothing, here or anywhere, and nobody may write it so.
 
 **Ruth Ebeling, 77,** wrote the music and lives with her. Two fingers that work. The piano has its face to the wall, so she plays the kitchen table, where the keys are drawn in pencil. She is mild, exact, and never gives way. She thinks that she stopped one round too soon.
 
@@ -259,7 +279,7 @@ The branches are within thirteen words of each other. None is said to be right. 
 
 **Said in passing on the stage.** Chapters one and two have a function for the stage already. This chapter's is `c06_bark_weighhouse_stage`: ask for the chapter's own first.
 
-**Learning.** No new kinds: all are `phrase`, `top` and `heart`. New inside `phrase`: single pulses with frames of unequal length (chapter five has that); space as a foot; **a wind that arrives, is answered, and comes again if it isn't**; a mark on the strip that can be left out, with words in its place; an end that waits for somebody's word. **The wind is the piece that has to feel right.** Try it with `reeds-one` alone, before any picture exists.
+**Learning.** One new kind, `find` (section 1b). The rest are `phrase`, `top` and `heart`. New inside `phrase`: single pulses with frames of unequal length (chapter five has that); space as a foot; **a wind that arrives, is answered, and comes again if it isn't**; a mark on the strip that can be left out, with words in its place; an end that waits for somebody's word. **The wind is the piece that has to feel right.** Try it with `reeds-one` alone, before any picture exists.
 
 **Dances.** The four of section 7, and `try: reeds`.
 

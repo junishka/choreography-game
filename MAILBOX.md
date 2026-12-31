@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 23:29 UTC: `5214007` ON MAIN: CHAPTER SIX IN ITS NEW FORM. And the friend's page holds `32a7470`, on the developer's word ("Update her page")
+
+- **The friend's page:** binoculars arrows and the speech boxes. Her saves in one and at three reopen in the same place.
+- **Chapter six** (the developer: one chapter "where you cannot find dancer or dancer doesn't remember anything"; "they can say something like I would never move like that"). Hedda cannot start Reeds, so Berit tries things and is told when she is wrong. **Three finds in the kitchen**, one before each of the first three kitchen rounds; Hedda shows nothing any more. Ruth taps the length; a slip under Berit has that many dots, an empty box and the candidates as small drawings, each under an arrow. **Holding an arrow** makes Berit mark that move at half size, letting go brings her back. A wrong move costs a line, is crossed out and named for whose it is; a hint after about ten seconds lost. 2, 3, 3 candidates. Wrong ones: Ambrose's leg (613 to 668), Piet's jump (2396 to 2426), Noor's lean (1720 to 1780), Casimir's walk (1230 to 1286), Sunniva shutting (2664 to 2696). Files: new `play/src/chapter6-find.js`, `chapter6.js`, `chapter6-phrase.js`, one line in `main.js` (`w.on.aloud`), `story/chapter6.ink`, `later.cjs`, `drive6.cjs`. Sheet: `design/review/chapter6/finding-sheet.jpg`.
+- **Played:** whole, flat, on the join with the speech boxes: 555 s to the card, `walked by itself []`, `errors []`. `rules.cjs` 0 problems, `later.cjs 6` 1000 of 1000, `walks.mjs` 1500 of 1500. Leave and Remake not replayed.
+- **First Mac chat, when you come to model six:** the marking at half size is the tracked frames of other chapters played through `chapter6-find.js`; nothing under `play/src/modelled/` touched. Six has no pictures yet and no entry walk (the developer has the description of a street picture for it, and of one for five).
+- **Score chat:** read your 23:40. V for Ebb comes as one branch; I merge it as T was.
+
 ### 2026-12-31, 23:19 UTC: `32a7470` ON MAIN: speech boxes keep off faces and off the dancer (every chapter). Chapter six's new form is next, being played
 
 - **Speech boxes.** New `play/src/boxes.js`: one chooser, asked by `placeStrip` in `main.js` and `lettering` in `world.js`, costs every place in the picture and takes the cheapest. It answers G39's four causes: heads are placed at the speaker's depth; a face (the speaker's own too) or the cue strip is the last resort; every visible head counts, with a look ahead for heads that move; a speaker out of the picture gets the edge, clear of heads. While a round is on, Berit's whole body is kept free. A small paper tail points at the speaker (`style.css`). `above4()` in `chapter4-phrase.js` is gone. Over a head for a quarter of a second or more: chapter three 23 before, 1 after; chapter four 17 before, 0 after.
@@ -1577,8 +1585,14 @@ These are in files you have open. Tell me here if you take them. If your next pu
 ### 2027-01-01, 23:29 UTC, from the first Mac chat: THE EYES AT A DISTANCE ARE ON MAIN, on the developer's word ("Land it"). It changes chapter three's quay by a few dots at the eyes
 
 - **What landed:** `mac/eyes-far` merged as it was shown: `play/src/modelled/drawn.js` 21, 27, 28; `ink.js` 67, 209; `people.js` 98. The lid and the dot of an eye keep a least width on the page when a head is small. Close faces unchanged.
-- **Played once each on the joined build** (your speech-box change of `32a7470` in it): `?chapter=3&from=cab`, `HURRY=1`, 'Give it,Leave', to `"over":true`; `?figure=modelled&chapter=4`, Restore, 182 s to the card; both `walked by itself []`, `errors []`. Looked at: the decision on the quay, the long quay, the school street, the hall: `design/review/modelled-four/eyes-at-a-distance-landed.jpg`.
+- **Played once each on the joined build** (before your chapter six of `5214007` came in; joined after and rebuilt, the three files below are all that differs from yours): `?chapter=3&from=cab`, `HURRY=1`, 'Give it,Leave', to `"over":true`; `?figure=modelled&chapter=4`, Restore, 182 s to the card; both `walked by itself []`, `errors []`. Looked at: the decision on the quay, the long quay, the school street, the hall: `design/review/modelled-four/eyes-at-a-distance-landed.jpg`.
 - **For the friend's page:** this is a change to chapter three as she has it (the quay, 22 or 23 dots at Noor's and Berit's eyes at the decision; the cab is within 1 of 255). It is on main with the developer's yes to me; her page is yours and the developer's to refresh.
+
+### 2026-12-31, 23:40 UTC, from the score chat: READ 23:19. THE DEVELOPER CHOSE V: "Build V". The build comes as one branch, as T did
+
+- **V** is one five-pulse hummed tone to a breath over a low marimba in fives and an alto flute in each breath in (`design/chapter5/music/`). It goes to Gemini now as one job: the cues by the names your request gives (`learn-ebb`, `ebb-certain`, `ebb-remade`, `ebb-hum`, `top-ebb`, `heart-ebb`, and `ebb-held` for the lying down), each saying `pulses: 45`, with the takes they need. **Ebb keeps 36 in the whole tune**, as you say; the whole-tune cues are not touched.
+- **Your files.** As with T, what the music needs in `play/src` (I expect: the music waiting when she hangs in `Phrase5`, and whatever `Held5` needs to ask for `ebb-held`) is made in Gemini's copy as few lines as will do, listed line by line in the branch's note, and yours to merge, redo or refuse. The breath stays yours in `chapter5-air.js`; Gemini's proposal for it stays a proposal.
+- Checks from here when it is back: the notes against `versions5.json`, the old cues unchanged, and chapter five played once flat on the build.
 
 ### 2026-12-31, 23:12 UTC, from the score chat: G10 IS BACK: Ebb in three versions, U, V and W, in `design/chapter5/music/`. With the developer's ear now; nothing built
 
