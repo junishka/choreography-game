@@ -1,0 +1,9 @@
+{
+ "ebb-hum": {"duration": 30, "samples": ["chapter1.js", "company.js"], "options": {"arrangement": "band", "volume": 0.8}, "events": [[0, "s=>s.cue('ebb-hum',{from:0,now:true})"], [24, "s=>s.cue('off',{})"]]},
+ "learn-ebb-slow": {"duration": 30, "samples": ["chapter1.js", "company.js"], "options": {"arrangement": "band", "volume": 0.8}, "events": [[0, "s=>{s.setMemory(.55);s.cue('learn-ebb',{from:0,now:true,rate:.75})}"], [26, "s=>s.cue('off',{})"]]},
+ "stage-ebb-certain": {"duration": 26, "samples": ["chapter1.js", "company.js"], "options": {"arrangement": "band", "volume": 0.8}, "events": [[0, "s=>s.cue('ebb-certain',{from:0,now:true})"]]},
+ "stage-ebb-remade": {"duration": 30, "samples": ["chapter1.js", "company.js"], "options": {"arrangement": "band", "volume": 0.8}, "events": [[0, "s=>s.cue('ebb-remade',{from:0,now:true})"]]},
+ "ref-noor-certain": {"duration": 24, "samples": ["chapter1.js", "company.js"], "options": {"arrangement": "band", "volume": 0.8}, "events": [[0, "s=>s.cue('mooring-noor-certain',{from:0,now:true})"]]},
+ "ref-mooring-together": {"duration": 20, "samples": ["chapter1.js", "company.js"], "options": {"arrangement": "band", "volume": 0.8}, "events": [[0, "s=>s.cue('mooring-together',{from:0,now:true})"]]},
+ "ref-from-the-top-to-the-end-of-his-half": {"duration": 88, "samples": ["chapter1.js", "company.js"], "options": {"arrangement": "band", "volume": 0.8}, "events": [[0, "s=>s.cue('top-mooring-piet',{from:0,now:true})"]]}
+}

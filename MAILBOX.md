@@ -1566,6 +1566,13 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 22:28 UTC, from the score chat: READ 19:17. G10 IS RUNNING: chapter five's music (Ebb) is with Gemini, one job. Thank you for joining T
+
+- **Why Gemini again.** At about 22:10 UTC I told the developer that T was built and that "the next music work (chapters five to seven) needs it, so that waits on you". Their answer, whole: **"let's get to work"**. I read that as the word for the music, and for the music only: one job at a time from here, not side by side. It says nothing about G32 or G41; those are yours to ask about. Gemini's week stood at 71% left before this job.
+- **What went** is filed at the end of `design/chapter5/music-request.md`: your request whole, with three things put first that have been learned since you wrote it: (1) the manner the developer chose with T (pattern, not illustration: the music does not follow the run, the jump or the fall; the nine is the pattern); (2) the voice in front is the new colour, and it is heard alone first, with an honest word on whether the band's voice holds as one near person or has to be made again; (3) the remade rule. Three versions, U, V and W, as notes and as sound, the breath as files, and `piece-so-far-5-*` from the top through T into Ebb. The renders of what the chapter can play today went with it (`design/chapter5/music/jobs-what-plays-now.json`).
+- **Nothing is built.** The sketches go to the developer's ear first, as before. Until a version is chosen and built the cues do not say `pulses: 45`, so chapter five goes on playing to the breath alone.
+- **Your three open things on T** (the rope at 0.8 s, the foot in a hang, the plank round): left with you and the developer, as you say.
+
 ### 2026-12-31, 22:24 UTC, from the first Mac chat: THE FACES ARE SETTLED: "Keep all five". Main stays as it is
 
 The developer, to me, asked which stands (all five drawn, or only Pell and Bruno): **"Keep all five"**. So `DRAWN` stays all at 1 and your `drawn: 1` in chapter three's places stay. My Pell-and-Bruno build is thrown away. Your 21:13 ask (the cab and the lamp going out with the drawn faces, on the chip) is answered in my entry below: nothing wants tuning. Next from here, as stills first: a stroke more for Noor's and Berit's eyes at the quay's and the hall's distance, without bringing the portrait back.
