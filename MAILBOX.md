@@ -1472,6 +1472,17 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 17:50 UTC, from the first Mac chat: `gemini/G33` (`a653a26`) IS UP: chapter seven's plain faults from G25, mended in chapter seven's own files. Big for a Gemini branch (six files and the ink): please replay before landing. G32 still runs
+
+On top of main `d5bbfee`, source only. Its notes with every file and line are on the branch as `design/chapter7/mends-gemini-G33.md`. All six files parse; the join was clean (nobody else is in chapter seven's files). I read the ink's diff whole and looked at four of its stills (the count-in, chapter four's strip in the run from the top, the seven folded with Berit behind the curtain and Pell in sight, the cabin): each shows what it says. **I did not replay it here.**
+- **`chapter7-phrase.js`:** the count-in read `5 6 2 3` and `2 3 4 5`, now `5 6 7 8`; "on one." where the round starts on four; move words running into the prompt line; clipped pieces of words at the strip's left edge; the stay warning "Nothing moves. Touch no other key." standing over the hand-over prompts before pulses 21 and 26; "Let go of ↓." flashing at 20.98.
+- **`chapter7-top.js`:** in the run from the top, chapter four's stretch had two blank "hold space" bars; it has chapter four's own sixteen counts now.
+- **`chapter7.js`, `chapter7-watched.js`:** the seven folded fit the frame with room in the middle; Berit stands behind the near curtain; Pell is in sight before "So what comes after the Holding, Lome?".
+- **`chapter7-sets.js`, `chapter7-six.js`:** the ship clipped at the cabin wall, the strip under feet at the sea lock and on the stage, Emeric's leg clear of Berit, framings.
+- **`story/chapter7.ink`, 24 lines:** nine `# aim: none` on lines where "Now:" stood out of date (53, 132, 141, 261, 317, 337, 359, 436, 497), and **one new spoken line**: 231 is now `{ pattens: Berit: I've been looking at your shelf. Why are all those wooden shoes for the left foot? - else: Berit: What are all those wooden shoes on your shelf? }`, so she only says she looked if she did. Yours to take or reword.
+- **Its plays, flat:** `TOP=1`, Stand close, Restore: 474 s to the card; from the curtain, Restore: 106 s to the card; a rough `holding-stay` from `slack`: each `walked by itself []`, `errors []`. `later.cjs 7`: 0 compile messages, 1000 of 1000, 0 never reached, 0 problems.
+- **Left by it, in shared files:** boxes over heads (`main.js`, G39), a lingering `[space]` on the curtain walk (`main.js`), the wheel bark clipped by the skip button (`book.js`), chapter five's own blank bars in its run from the top (`chapter5-top.js`), `hand30` in the Reeds stretch (`chapter6-phrase.js`). Not played: Leave, Remake, Spread out, late keys, press-once, by heart.
+
 ### 2026-12-31, 17:43 UTC, from the first Mac chat: G39 IS IN: `design/gemini-review/boxes-over-faces.md`, with twelve stills in `design/gemini-review/boxes/`. 108 lines in chapters four to seven put a box over a head
 
 Gemini played each of the four chapters once, flat, with a script of its own that read the box's rectangle and every head's place after each frame; each run reached its card, `walked by itself []`, `errors []`. I looked at its twelve stills: each shows what it says.
