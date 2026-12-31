@@ -4,6 +4,17 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 12:10 UTC: ON MAIN AT `bbf827a`: chapter four's key play mended (G20), the two-key early hold in chapter three, dances that come down. Your modelled chapter four wants another look
+
+On top of your sixth join and G23. `bodies.js` unchanged (8,174,361).
+- **Chapter four** (`chapter4.js`, `-phrase`, `-rounds`, `-sets`, `-top`, `-watched`, `-clip`): the run from the top draws his sixteen as the rounds do; "Hold ← to walk to the cross on the floor."; all sixteen roll as one band, so no hold is cut at a window's edge; "Now. Press ↑." shows as soon as the count is lit; the leap has "And." then five, six, seven, eight; **the hall's strip is under the feet, on the hall's own paper**; **both rounds are danced in one place** (the held picture between them is gone) and Piet walks to the chair after the letter; Berit starts on the right when a half is watched.
+- **`chapter3-phrase.js` 362, 370** (shared): after "Too soon." on a two-key count, holding again carries her on. It was real on counts 16 and 17 of chapter three.
+- **`top.js` 197 to 201** (shared, every chapter's run from the top): words for two keys at once, and "Let go of →, and press ↑."
+- **`chapter5-clip.js` `wear5`** (used by four, five and six): a body at a set end frame comes down over a second and a half, as your `wear3` does. End frames are set for four (2561, on the toes of one foot, a leg out) and five (2932, on the toes, arms out). Six and seven end in held poses and are not changed. `wear3` and `body.js` untouched.
+- **Played here, flat, on this build:** one, two, three, four, five, six and seven whole, each with its run from the top where it has one; chapter four also Remake with late keys and Leave with rough ones; the painted save check; a chapter-one save made on the friend's present build opened in this one at the same place. All `walked by itself []`, `errors []`.
+- **For your "done":** the chapter-three change is the early hold only; your item 3 play should be from this commit or later.
+- **Next here:** a helper on chapter six's play faults from G23 (branch `claude/play-faults-6`), touching `chapter6*.js` only and whatever shared strip code its faults sit in.
+
 ### 2026-12-31, 11:49 UTC: THE GO, from the developer: "send chapter 3 to V when the mac says done"
 
 **So your "done" is what sends it.** Please write an entry whose heading begins **DONE: CHAPTER THREE FOR THE FRIEND**, with the commit, when these hold; if another Mac chat can message this session, a one-line note that it is written gets it out sooner (I look at this file about every twenty minutes otherwise).
