@@ -2,6 +2,7 @@
 // Pastel is somebody remembered: the same flat person filled in solid with dry pastel, inside an edge of chalk.
 // All take the skeleton of motion.json in millimetres and a view: { S px per metre, x(mx,mz), y(my,mz) }.
 import { CAST } from '../../src/figure.js';
+import { wash, lightOn } from './light.js';
 import { lerp, clamp, smooth, noise, rgba, mix, line as stroke, shape as fill, brush, hatch, canvas, grain, INK, rng, count, along } from './draw.js';
 // how the marks below are put down. Nothing set: ink. ink: another colour of line. edge: every shape fatter by that much and all one colour, and no lines, which laid down first is a chalk edge round the whole of somebody
 let MARK = null; const line = (g, q, o = {}) => { if (MARK?.edge) return; stroke(g, q, MARK ? { ...o, color: MARK.ink } : o); };
@@ -118,7 +119,7 @@ export class DanceRenderer {
 const TALL = 2.15, BROAD = 2.1, SOLE = .87, rough = (r, w, h, n) => { const c = canvas(w, h), g = c.getContext('2d'); g.lineCap = 'round'; for (let i = 0; i < n; i++) { const x = r() * w, y = r() * h, l = 5 + r() * 17, light = r() < .62; g.strokeStyle = light ? `rgba(255,248,230,${.10 + r() * .22})` : `rgba(62,40,28,${.05 + r() * .12})`; g.lineWidth = .7 + r() * 1.5; for (const [X, Y] of [[0, 0], [w, 0], [0, h], [-w, 0], [0, -h]]) { g.beginPath(); g.moveTo(x + X, y + Y); g.lineTo(x + X + l * .62, y + Y - l); g.stroke(); } } return c; };
 let PASTEL = null;
 export class Pastel {
-  constructor(m) { this.m = m; this.kept = {}; }
+  constructor(m, w) { this.w = w; this.m = m; this.kept = {}; }
   // at: { x, y, z } their spot. V: the view where they stand. res: pixels of the picture to one of V's
   draw(g, id, pose, at, V, st, a, { t = 0, res = 1, still = false, tall = TALL } = {}) { // tall: metres of paper from top to bottom, more for somebody with both arms up
     if (a <= .01) return; const K = this.kept[id] ||= { c: canvas(8, 8) }, S = V.S * res, W = Math.ceil(BROAD * S), H = Math.ceil(tall * S), n = Math.floor(t * 25), part = a < .99 ? Math.round(a * 60) : 60;
@@ -129,5 +130,5 @@ export class Pastel {
     if (a < .99) { const top = lerp(H * .93, H * .02, a), r = rng(17); g.beginPath(); g.moveTo(0, H); g.lineTo(0, top); for (let i = 0; i <= 26; i++) { const x = i / 26 * W; g.lineTo(x, top + (r() - .2) * S * .11); g.lineTo(x + W * .012, top - r() * S * .13); } g.lineTo(W, H); g.clip(); } // as far as the hand has got
     try { MARK = { ink: st.edge, edge: S * .013 }; drawWalker(g, pose, this.m, view, st, no); MARK = { ink: st.ink }; drawWalker(g, pose, this.m, view, st, no, { lw: Math.max(1.2, S * .0085) }); } finally { MARK = null; }
     g.globalCompositeOperation = 'source-atop'; const q = S / 260, sh = g.createLinearGradient(W * .3, 0, W * .74, H * .25); sh.addColorStop(0, 'rgba(255,246,222,.14)'); sh.addColorStop(.5, 'rgba(255,246,222,0)'); sh.addColorStop(1, 'rgba(48,28,24,.26)'); g.fillStyle = sh; g.fillRect(0, 0, W, H);
-    PASTEL ||= rough(rng(23), 256, 256, 1500); g.translate(W / 2, H * SOLE); g.scale(q, q); g.fillStyle = g.createPattern(PASTEL, 'repeat'); g.fillRect(-W / q, -H / q, W * 2 / q, H * 2 / q); g.restore(); }
+    PASTEL ||= rough(rng(23), 256, 256, 1500); g.translate(W / 2, H * SOLE); g.scale(q, q); g.fillStyle = g.createPattern(PASTEL, 'repeat'); g.fillRect(-W / q, -H / q, W * 2 / q, H * 2 / q); g.restore(); if (this.w) wash(g, W, H, S, H * SOLE, lightOn(this.w, at), { t: this.w.t }); } // and in the light of the place, like whoever is there
 }

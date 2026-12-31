@@ -53,7 +53,7 @@ const under = (m, q) => { let s = 0, x = 0, z = 0; for (const n of TOUCH) { cons
 export function rememberedAt(w, front, g) {
   const D = w.recall; if (!D || D.done || !(D.a > .01)) return; const res = w.d * rememberedView(w).z; /* as fine as the view they are seen in, and the same all through */
   WHO.forEach((n, i) => { const o = D.them[n], at = o.at; if (!at) return; front.push([at.z - .01, () => {
-    const V = w.at(at.z), S = V.S * res, W = Math.ceil(WIDE * S), H = Math.ceil(HIGH * S), t = w.t + i * .0067, k = Math.floor(t * 25) + '.' + D.a.toFixed(2); if (D.a > .5) { const f = under(w.m, o.pose); w.stand(g, w.at(f.z), NOBODY, f); }
+    const V = w.at(at.z), S = V.S * res, W = Math.ceil(WIDE * S), H = Math.ceil(HIGH * S), t = w.t + i * .0067, k = Math.floor(t * 25) + '.' + D.a.toFixed(2); if (D.a > .5) { const f = under(w.m, o.pose); w.stand(g, w.at(f.z), NOBODY, f, o.pose); }
     if (o.k !== k || o.c.width !== W || o.c.height !== H) { o.k = k; if (o.c.width !== W || o.c.height !== H) { o.c.width = W; o.c.height = H; } o.was = at; w.pastel.make(o.c, o.pose, at, V, S, REMEMBERED[n], D.a, Math.floor(t * 6) % 3); } // drawn 25 times a second, not all six in the same frame
     g.drawImage(o.c, V.x(o.was.x) - WIDE * V.S / 2, V.y(0, o.was.z) - HIGH * V.S * SOLE, WIDE * V.S, HIGH * V.S); }]); });
 }

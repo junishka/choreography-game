@@ -46,6 +46,18 @@ A set with a `look` draws her with a line a third thinner; `look: { nib: 1 }` gi
 
 `main.js` no longer matches any story line by its text. A gesture that belongs to a line is an `# act:` tag on it: `pole-out`, `pole-down`, `coat-down`, `kneeler-down`, `joris-set`, `sit`, `stand`. Rewrite the words as you like and keep the tag.
 
+## The light of a place, and what is under somebody's feet
+
+`src/light.js`, for everybody in every chapter. A place says where its light comes from with one fact in its set, `air`, and whoever stands in it takes that light: as bright as it is where they stand, a second wash on the side away from the nearest lamps, a lighter edge on the near side, a shadow that lies away from them. A new place needs this and nothing else:
+
+    air: { lamps: [{ x: X(1346), y: 3.4, z: Z(745), far: 2.6, hue: '#ffebc6' }],   metres; far: how far off it is half as strong; hue: a white shirt under it; k: how strong beside the others (1)
+           dim: .54, rest: '#a4adc4',      how much light is left where no lamp reaches (0 to 1), and its colour
+           dark: '#14131a',                the picture's own dark, for shadows and the shade side
+           side: .42,                      how strong the shade side is: one bare lamp .42, a room full of tubes .24
+           wet: .6, lift: .2 }             how much the ground gives back, a number or a function of x; how much brighter Berit is than her place, so that she is found (.2)
+
+A lamp that comes and goes is a function of the world: `w => w.lamp ? {...} : null`. `airOut` is the same when `shown.lightsOut` is on. A place without `air` keeps the light of its `look` and has the shadows all the same; `shade` in the set is how strong they are, and none means none. Whoever draws a person calls `stand(g, V, b, at, q)` first, with their joints as they are in the picture (`drawnAt()`), and lays them in with `among()`, `flat()`, `pastel` or `lit()`: all four put the light on. The painted ones get it on the graphics card, in the pass that was there already (`tint.js`); the rest when their small canvas is drawn again.
+
 ## Handling things, and putting a filmed take in
 
 `src/handling.js` is everything she does with her hands: where she stands for a thing (`STAND`), where it is gripped in the picture (`GRIP`), how it is carried (`HOLD`), and `lift`, `drop`, `turnOver`. A thing changes place at one moment only, when the hand closes or opens. What couldn't be made convincing is not shown: `cut()` holds the picture for a moment, and then it has been done (the coat, the pad, sitting down, the pole leaned away).

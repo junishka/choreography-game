@@ -74,7 +74,7 @@ export const watchView = w => { const S = w.watch; if (S?.D.follow && !S.gone &&
 export const DARK = 50; /* the dark of herring-left is drawn over everybody who watches, and the lamps after it: the crowd is unlit, and what is lit is empty */
 export function watchAt(w, front, g) {
   const S = w.watch; if (!S?.cast) return; S.cast.forEach((o, i) => { if (!o.at || !(o.a > .01)) return; const V = w.at(o.at.z);
-    if (o.ghost) front.push([o.at.z, () => { const who = { chair: 0, lie: 0 }; if (o.a > .5) w.stand(g, V, who, o.at); w.pastel.draw(g, 'seven-' + o.ghost, o.pose, o.at, V, REMEMBERED[o.ghost] || YOUNG_AMBROSE, o.a, { t: w.t + i * .0067, res: w.res(), tall: 2.62 }); }]);
+    if (o.ghost) front.push([o.at.z, () => { const who = { chair: 0, lie: 0 }; if (o.a > .5) w.stand(g, V, who, o.at, o.pose); w.pastel.draw(g, 'seven-' + o.ghost, o.pose, o.at, V, REMEMBERED[o.ghost] || YOUNG_AMBROSE, o.a, { t: w.t + i * .0067, res: w.res(), tall: 2.62 }); }]);
     else if (o.lamp != null) front.push([DARK + 1 + o.at.z, () => lampAt(w, g, V, o)]); });
 }
 function lampAt(w, g, V, o) { // a lamp hung over nobody, its light on the boards, going where a dancer would

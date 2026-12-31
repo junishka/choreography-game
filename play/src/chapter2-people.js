@@ -8,6 +8,7 @@ import { drawWalker } from './figure.js';
 import { canvas, shape, line, mix, clamp, smooth, rng, INK } from './draw.js';
 import { ART, ok } from './art.js';
 import { TUNE } from './tuning.js';
+import { lightOn, cast, wash as dim, dyed, dye, boxOf } from './light.js';
 
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), pal = (...a) => a.map(hex);
 export const PAINTED = ['Casimir', 'Pell'];
@@ -100,7 +101,7 @@ function throughGlass(w, g, b, V) {
   if (!D.R) return false;
   D.person = PEOPLE2.Casimir.person; D.id = 'Casimir'; D.ground('#e4decb');
   const at = { x: b.pose[0] / 1000, y: b.gy, z: b.pose[2] / 1000 }, S = V.S;
-  g.save(); g.globalAlpha *= .45; w.stand(g, V, { chair: 0, lie: 0 }, at); g.restore();
+  g.save(); g.globalAlpha *= .45; w.stand(g, V, {}, at, b.pose); g.restore();
   const T = w.lightFor(D), opts = { time: w.t, paint: b.clip ? 1 : 0, take: (w.cuts || 0) + 100, memory: 0, outfit: PEOPLE2.Casimir.person.outfit, nib: w.nib(), quick: !!b.clip };
   if (T) {
     if (!D.draw(null, V, b.pose, at, opts)) return false;
@@ -146,7 +147,7 @@ function fgState(w) {
 }
 function finishPoolPend(w) {
   if (!poolPend || !poolR) return;
-  const { key, id, slot, entry, q, fingers, cam, rTime, pt, want, cuts, nib, wPx, px, moving } = poolPend;
+  const { key, id, slot, entry, q, fingers, cam, rTime, pt, want, cuts, nib, wPx, px, moving, at } = poolPend;
   const Sfig = poolR.figures.get(id);
   if (!Sfig?.pending) { poolPend = null; return; }
   slot.wait++;
@@ -169,7 +170,7 @@ function finishPoolPend(w) {
     const L = w.set.look;
     if (L && poolT && poolT.ok()) {
       const pale = w.set.dress, wash = ok('wash') ? ART.wash.img : null, washA = pale ? .4 : 1, much = L.much * (pale ? .5 : 1);
-      const c = poolT.draw(poolC, cw, ch, [-cx, -cy, wPx, px], { ink: L.ink, light: L.light, much, wash, washA, washAt: [wPx / 2 - cx, px * .86 - cy, px / 2.45 / 260] });
+      const c = poolT.draw(poolC, cw, ch, [-cx, -cy, wPx, px], { ink: L.ink, light: L.light, much, wash, washA, washAt: [wPx / 2 - cx, px * .86 - cy, px / 2.45 / 260], cast: cast(w, at, px / 2.45, px * .86 - cy) });
       o.drawImage(c, 0, 0, cw, ch, 0, 0, cw, ch);
     } else {
       o.drawImage(poolC, cx, cy, cw, ch, 0, 0, cw, ch);
@@ -219,7 +220,7 @@ function paintedPorter(w, g, key, b, V) {
     try {
       poolR.render({ time: rTime, camera: cam, stepped: true, keep: true, async: true, figures: [f] });
       const Safter = poolR.figures.get(id);
-      if (Safter?.pending) poolPend = { key, id, slot, entry, q: q.slice(), fingers, cam, rTime, pt, want, cuts: w.cuts, nib, wPx, px, moving };
+      if (Safter?.pending) poolPend = { key, id, slot, entry, q: q.slice(), fingers, cam, rTime, pt, want, cuts: w.cuts, nib, wPx, px, moving, at };
       else slot.want = want;
     } catch (e) { console.warn('porter:', e.message); poolR = null; return false; }
   }
@@ -244,7 +245,8 @@ export function flat(w, g, key, b, look, V, o = {}) { // V: the view where they 
     if (k.c.width !== W || k.c.height !== H) { k.c.width = W; k.c.height = H; k.pat = null; } Object.assign(k, { now, look }); const q = k.c.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1; q.clearRect(0, 0, W, H); q.lineJoin = 'round';
     const hand = !w.plainFigure, crowd = key.startsWith('crowd'), L = w.set.look, ink = hand && L ? L.ink : INK, nib = hand ? w.nib() : 1;
     const inkA = hand ? (crowd ? .62 : .84) : .9, lw = Math.max(1.0, (hand ? 6.2 * nib : 6.5) * S / 1000);
-    const drawnLook = hand ? litLook(look, L, crowd) : look;
+    const L2 = /^(glass|through)/.test(key) ? null : lightOn(w, at); /* the light where they stand; behind a pane it is the other room's */
+    const drawnLook = dyed(L2, hand ? litLook(look, L, crowd) : look);
     const v = { S, x: (x, z) => W / 2 + (V.x(x) - V.x(at.x)) * res, y: (y, z) => H * SOLE + (V.y(y, z) - V.y(at.y, at.z)) * res };
     const R = drawWalker(q, b.pose, w.m, v, drawnLook, Math.floor(w.t * 3) % 3, { lw, hand, ink, a: inkA }), P = R.P, mm = S / 1000;
     if (drawnLook.hat) {
@@ -274,14 +276,14 @@ export function flat(w, g, key, b, look, V, o = {}) { // V: the view where they 
     }
     if (look.cake) {
       const h = P.rHand, u = 170 * mm, q4 = [[h[0] - u, h[1] - u * .9], [h[0] + u, h[1] - u * .9], [h[0] + u, h[1] + 10 * mm], [h[0] - u, h[1] + 10 * mm]];
-      shape(q, q4, hand ? multHex('#ebe1cc', L?.light, (L?.much || 0) * .7) : '#ebe1cc', { straight: true }); line(q, [...q4, q4[0]], { w: hand ? lw * .85 : 1.4, color: ink, a: inkA, seed: 8, straight: true }); line(q, [[h[0], h[1] - u * .9], [h[0], h[1]]], { w: hand ? lw * 1.15 : 2, color: '#9c4a30', a: .9, seed: 9 });
+      shape(q, q4, dye(L2, hand ? multHex('#ebe1cc', L?.light, (L?.much || 0) * .7) : '#ebe1cc'), { straight: true }); line(q, [...q4, q4[0]], { w: hand ? lw * .85 : 1.4, color: ink, a: inkA, seed: 8, straight: true }); line(q, [[h[0], h[1] - u * .9], [h[0], h[1]]], { w: hand ? lw * 1.15 : 2, color: '#9c4a30', a: .9, seed: 9 });
     }
     if (hand) {
       // single-pass source-atop: directional watercolour light/shade, cached wash+tooth tile, evening crowd veil (zero canvas copies)
       q.save(); q.globalCompositeOperation = 'source-atop';
-      const sh = q.createLinearGradient(W * .24, H * .14, W * .78, H * .88);
+      if (!L2) { const sh = q.createLinearGradient(W * .24, H * .14, W * .78, H * .88);
       sh.addColorStop(0, 'rgba(255,248,232,.11)'); sh.addColorStop(.46, 'rgba(0,0,0,0)'); sh.addColorStop(1, crowd ? 'rgba(26,28,36,.24)' : 'rgba(42,28,20,.22)');
-      q.fillStyle = sh; q.fillRect(0, 0, W, H);
+      q.fillStyle = sh; q.fillRect(0, 0, W, H); }
       const sc = S / 260; k.pat ||= q.createPattern(washOverlay(), 'repeat');
       q.save(); q.setTransform(sc, 0, 0, sc, W / 2, H * SOLE); q.fillStyle = k.pat; q.fillRect(-W / sc, -H / sc, W * 2 / sc, H * 2 / sc); q.restore();
       if (crowd) {
@@ -290,6 +292,7 @@ export function flat(w, g, key, b, look, V, o = {}) { // V: the view where they 
       }
       q.restore();
     }
+    dim(q, W, H, S, H * SOLE, L2, { small: crowd, t: w.t, dyed: true, box: boxOf(b.pose, v, W, H) });
   }
   g.save(); if (o.a != null) g.globalAlpha *= o.a; g.drawImage(k.c, V.x(at.x) - W / res / 2, V.y(at.y, at.z) - H / res * SOLE, W / res, H / res); g.restore();
 }

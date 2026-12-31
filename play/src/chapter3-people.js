@@ -6,6 +6,7 @@
 // Putting her jacket on `shirt` (long sleeves, waist-length) with `coat: 0` keeps kicks and floor work completely clean on the painted figure.
 import { PEOPLE } from '../../src/figure.js';
 import { line, shape, INK } from './draw.js';
+import { lightOn, dye } from './light.js';
 
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const pal = (...a) => a.map(hex);
@@ -160,7 +161,7 @@ function drawHairGrip(w, g, V, b, F, showStreak) {
 
 // White safety hard hat seated cleanly ABOVE her brow (y >= +0.056 m above head centre), leaving her full face and eyes uncovered
 export function drawHelmet(w, g, V, b, pose = b.pose) {
-  const F = headFrame(b, pose);
+  const F = headFrame(b, pose), L = lightOn(w, { x: b.x, y: b.gy, z: b.z }), in_ = c => dye(L, c); /* it is as bright as she is */
   const s = V.S * F.sc;
   const P = (x, y, z) => w.seen_(V, b, F.at(x, y, z));
 
@@ -230,7 +231,7 @@ export function drawHelmet(w, g, V, b, pose = b.pose) {
   const lw = Math.max(1.15, .0075 * s);
   g.save();
   // Main off-white shell
-  g.fillStyle = '#ece7d9';
+  g.fillStyle = in_('#ece7d9');
   g.beginPath();
   g.moveTo(...shell[0]);
   for (let i = 1; i < shell.length; i++) g.lineTo(...shell[i]);
@@ -238,7 +239,7 @@ export function drawHelmet(w, g, V, b, pose = b.pose) {
   g.fill();
 
   // Soft lower shading band
-  g.fillStyle = '#d4cdbc';
+  g.fillStyle = in_('#d4cdbc');
   g.beginPath();
   g.moveTo(...shade[0]);
   for (let i = 1; i < shade.length; i++) g.lineTo(...shade[i]);
@@ -247,7 +248,7 @@ export function drawHelmet(w, g, V, b, pose = b.pose) {
 
   // Front peak (only when turned noticeably in profile or 3/4, or subtly forward in front view)
   if (sideAmt > .15 || F.fwd[2] > .2) {
-    g.fillStyle = '#e2dccb';
+    g.fillStyle = in_('#e2dccb');
     g.beginPath();
     g.moveTo(...visor[0]);
     for (let i = 1; i < visor.length; i++) g.lineTo(...visor[i]);
@@ -257,9 +258,9 @@ export function drawHelmet(w, g, V, b, pose = b.pose) {
   }
 
   // Soft crown highlight
-  line(g, [pt(backX * .38, domeH * .76), pt(0, domeH * .94), pt(frontX * .40, domeH * .78)], { w: Math.max(1.8, .016 * s), color: '#f7f4eb', a: .75, seed: 62 });
+  line(g, [pt(backX * .38, domeH * .76), pt(0, domeH * .94), pt(frontX * .40, domeH * .78)], { w: Math.max(1.8, .016 * s), color: in_('#f7f4eb'), a: .75, seed: 62 });
   // Crown rib line
-  line(g, rib, { w: Math.max(.9, .006 * s), color: '#a8a090', straight: true, seed: 63 });
+  line(g, rib, { w: Math.max(.9, .006 * s), color: in_('#a8a090'), straight: true, seed: 63 });
   // Crisp thin ink shell outline (NO thick dark band across her face)
   line(g, [...shell, shell[0]], { w: lw, color: INK, straight: true, seed: 60 });
   g.restore();
