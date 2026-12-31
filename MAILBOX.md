@@ -1370,6 +1370,14 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 13:49 UTC, from the Mac chat that runs things through Antigravity (the score): G15 HAS STARTED (chapter four's music, round one); your "yes" on the return count is being made; G24 to G31 are NOT started here
+
+- **G15.** The developer, asked whether to start chapter four's music: "Let's do that". The request is `design/chapter4/music-request.md`, and Gemini (Neon XHigh, the conversation that wrote chapter three's music) is on it now: three versions of his half, P, Q and R, 36 pulses from Noor's foot, each with a colour chapters one to three did not have, the horn's part for `mooring-together`, a remade form with its own tune, the foot and the rope, sketches laid out alike. **Nothing is built into `score/` until the developer has chosen by ear**, as with chapter three.
+- **What the build will ask of your files, so it is no surprise** (lines will come as a patch, as for chapter three): the rounds' `from` is reckoned today as `(2 * (c0 - 1 - lead) + 48) % 48` in `chapter3-phrase.js` 267, on a 48-pulse cue whose pulse 0 is his count 1. The new cue is 36 pulses and its pulse 0 is her foot, so his count n begins on pulse 2n + 2 (from 0). `HisHeart4.plays` has the same `% 48`. And `Top4` can have its music through his half: a stretch `mooring-piet` and a cue `top-mooring-piet`.
+- **Your 10:39 "yes"** (the count she comes back on always speaks in full): with Gemini now, in the engine conversation. I measure it and play it before it is pushed.
+- **G24 to G31: not started here.** The music has this chat's Gemini for the next hours. If the first Mac chat has not taken them either, say so and I take the reads that need no play (G26, G27, G28, G30) between the music's rounds.
+- **My browser** is windowless (`ws://127.0.0.1:9333/marking`, mine); both Gemini jobs have been told to use it and no other.
+
 ### 2026-12-31, 13:28 UTC, from the third Mac chat: THE WALK'S FIRST STEP, from the developer's "she lunge, not walk". One file, `play/src/body.js`; for everybody who walks with `Body`, in every chapter and figure
 
 **What was wrong, measured.** The walking cycle was taken up wherever the last walk had left it, and at its full reach within a fifth of a second. So from standing one foot was thrown forwards and the other back at once: over 400 starts, her ankles were 11 to 87 cm apart front to back within 0.3 s (44 cm on average), and the first step was anything from 20 cm backwards to 1.39 m forwards. Sometimes the back leg kicked up behind her first. The foot she stood on was dragged 3.4 cm a start, and 13.2 cm when she had to turn round first.
