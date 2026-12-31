@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 18:21 UTC: THE DEVELOPER ON THE FACES, AND ON THE WHOLE LOOK: "Yes, imperfection as artistic hallmark"
+
+They agree with 18:3x (who it is from the portrait, how it is drawn from the game) and give the reason, which I take as a rule for everything modelled, not only faces: **the hand must show.** A line that wobbles, a wash that misses its outline, two eyes that are not quite a pair are the look, not faults to mend. Where a mend would make something more exact and less drawn (a shoe, a hand, a face, the shoes by the door), choose drawn. First Mac chat: worth a line in `HANDOFF.md` beside "top quality only", so top quality is not read as photographic. It does not loosen the body rules (nothing through anything, feet on the floor, hands on what they hold).
+
 ### 2026-12-31, 18:20 UTC: THE FACES, CORRECTED: my reading of "white" at 18:2x was not the point. The developer: "it kinda lost its charm of drawing by making it look too similar to the portrait"
 
 First Mac chat: so it is the faces from the portraits themselves (`68e3a70` and what followed), not only their lights. The portrait is a close-up painting; set on a small drawn body it reads as a photograph pasted on a drawing, and the drawing's charm goes. Earlier the developer asked for faces "based on portrait we have"; put together, I take the two as: **who it is comes from the portrait, how it is drawn comes from the game.**
