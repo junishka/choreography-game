@@ -51,7 +51,7 @@ export function pieces(R, P = new Pieces(G.count), wear = WEAR.coat) {
   { const r = W.under; P.put(at(p, 0, .080, 0), at(m, 0, -.020, 0), r[0], r[1], m.F, .76); P.put(at(m, 0, .020, 0), at(c, 0, -.110, -.006), r[1], r[2], c.F, .78); P.put(at(c, .070, -.062, -.012), at(c, -.070, -.062, -.012), r[3], r[3], c.F, .98);
     for (const s of [1, -1]) P.put(at(c, s * .058, -.112, .038), at(c, s * .064, -.122, .040), r[4], r[4], c.F, 1);
     for (const s of [1, -1]) P.limb(slope_(s, r[5], .86), c.F); }
-  { const h = R.head, n = W === WEAR.jacket ? .003 : 0, top = at(h, 0, -.022, -.018), base = at(c, 0, .016, -.018); P.limb([[base, .0562 + n], [mixv(base, top, .45), .0452 + n], [top, .0410 + n]], R.neck.F); // wide where it stands on her, narrow under the jaw
+  { const h = R.head, n = W.nape ?? (W === WEAR.jacket ? .003 : 0), top = at(h, 0, -.022, -.018), base = at(c, 0, .016, -.018); P.limb([[base, .0562 + n], [mixv(base, top, .45), .0452 + n], [top, .0410 + n]], R.neck.F); // wide where it stands on her, narrow under the jaw
     for (const s of [1, -1]) P.put(at(h, s * .0345, -.034, -.010), at(c, s * .014, .006, .034), .0120, .0085, c.F, 1); // the two cords of the neck
     for (const s of [1, -1]) P.put(at(c, s * .018, .002, .032), at(c, s * .105, .014, .010), .0085, .0085, c.F, 1); // collarbones
     P.put(at(c, 0, -.034, .024), at(c, 0, .010, .006), .042, .034, c.F, .8); }
@@ -186,3 +186,4 @@ export function footShape(s) {
   const L = [[[0, .0140, -.0140], [0, .0170, .0080], .0285, .0280], [[0, .0480, .0060], [0, .0400, .0360], .0260, .0245], [[-s * .002, .0380, .0360], [-s * .006, .0110, .1180], .0250, .0165, Y, 1], [[s * .010, .0100, .0300], [s * .016, .0020, .1150], .0215, .0165, Y, .9], [[-s * .020, .0050, .1300], [s * .024, .0000, .1180], .0180, .0145, Y, .95]], T = [[-.0225, -.0015, .142, -.0185, -.0040, .188, .0118, .0112], [-.0040, -.0010, .142, -.0025, -.0058, .186, .0088, .0080], [.0085, -.0015, .138, .0095, -.0062, .178, .0082, .0074], [.0200, -.0025, .130, .0205, -.0066, .166, .0078, .0070], [.0300, -.0035, .120, .0300, -.0066, .150, .0076, .0068]];
   const foot = solid(L, .012), toes = solid(T.flatMap(([x, y, z, a, b, c, r, q]) => { const m = [s * lerp(x, a, .55), lerp(y, b, .55) + .0042, lerp(z, c, .55)]; return [[[s * x, y, z], m, r, r * .92], [m, [s * a, b, c], r * .92, q]]; }), .0016), arch = (x, y, z) => .024 - Math.hypot((x + s * .034) / 1.0, (y + .022) / 1.0, (z - .066) / 1.9);
   return (x, y, z) => { const d = Math.max(melt(foot(x, y, z), toes(x, y, z), .0045), arch(x, y, z) * .6); return Math.max(d, SOLE - .0028 - y); }; }
+export { solid, pair }; // for piet.js, which shapes his head and his hair out of the same rounded pieces
