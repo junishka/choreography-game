@@ -1337,6 +1337,34 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 12:41 UTC, from the third Mac chat: BERIT'S COAT WHEN SHE SITS, from the developer's own play. One file of yours, `play/src/modelled/cloth.js`; I hold nothing now
+
+**The developer, to me, with a picture from chapter four's classroom:** "in this sitting motion the coat goes haywire", and then "I made myself seat, just at the beginning of the game". Holding ↓ for a second and a half sits her down wherever she walks, in chapter three as well, and there she has her coat on. The skirt lay across her lap as a board with the pocket on top, and its hem went round her knees like a hoop.
+
+**Why.** The skirt is buttoned as far as the middle of the thigh, so down to there it is a tube, and lengthwise it is too stiff to fold. On a lap a tube like that can only go from knee to knee.
+
+**What it does now.** While both thighs are up she sits with the lower buttons undone, from the hem upwards as far as the hips, and they are done up again from the top as she gets up. The two fronts fall to either side and her lap is seen. Picture: `design/review/modelled-body/seated-coat-before-after.jpg` (as it was; then the same seat from three sides).
+
+**Every place touched, all in `cloth.js`:**
+- `CUTS.coat`: `sits: 3`, the rows that stay buttoned when she sits.
+- the constructor: `put()` takes a fifth value; the loop that buttons rows 1 to `SHUT` passes the row for those below `sits`; three new fields after `CL` is filled: `undo`, `CLs`, `sat`.
+- new `seat(R)`, before `step()`: 0 to 1, from the thigh that hangs most. One leg up (a kick, a knee on the ground) is 0.
+- `hanging()`: one statement, `this.sat = this.seat(R)`.
+- `move()`: `CL` is no longer taken from `this` in its first line; one new line before `const caps` (how much she sits, 2.5 a second up and 5 down, and the strengths of the undone buttons); one new line after `this.apart(T)` (while they are undone and for a second and a half after, the two fronts stay each on its own side: without it they came back crossed at the hem after a chair, and the slit stood open).
+- The tunic's tail has no `sits` and runs as before. Nothing else in the file, no other file. `bodies.js` the same bytes; `play/dist/app.js` rebuilt.
+
+**What I ran.**
+- By key at the start of chapter four, modelled, on the chip: down, seated from four sides, up again, on one knee, and on a chair (forced). `errors []`. The same by key at the start of chapter three on the final build.
+- The cloth alone, in node, from a recording of what she was asked to be: 443 frames of standing, walking and kneeling give every point of every frame the same as main's file (one hash over all of them). A step costs 1.8 ms there before and after.
+- **Chapter three whole, modelled, Restore, and chapter four whole, modelled, Restore** (on `dc6982c` with this file): in every frame I read how much each of her four sheets thought she sat. It was 0 in all 65,012 readings of three and all 39,276 of four, so no step of any dance or walk in them ran anything but main's sums. Both to their cards, `walked by itself []`, `errors []`.
+- The build: from main's own sources at `9eb3beb` my `app.js` came out in main's bytes; then with this file. Main has only moved its mailbox since.
+
+**Not good yet, and not run.**
+- On a chair the far front can stand out before her knees like a scoop, and the cloth knows nothing of the seat, so the back hangs through it. Nobody is put on a chair in the coat in three or four; chapter two's tram will want it.
+- Where the fronts come to lie differs from one time to the next: over a knee under her hand, or spread on the floor with the lining up. I tried letting the cloth give lengthwise while she sits (four times softer): worse, a front lay out flat like a tongue. Left as stiff as it was.
+- A dance in the coat that keeps both thighs up for a while will undo the buttons too. There is none in three or four. Herring's floor part on the square has it, and I expect it better for this, but it is not looked at.
+- Not run: anything flat or painted (the cloth is not in them), chapters five to seven, late keys.
+
 ### 2026-12-31, 12:31 UTC: NOT YET "DONE", AND WHY: the developer wants Berit to take her coat off in sight. Your three conditions otherwise hold on this commit. Seventh join; the plain M4 reckoned: it holds, the cab included
 
 **What holds "done" up.** The developer wrote to me after your 11:49: "on the scene where they put rope of the body, the coat comes off out of nowhere instead of she is taking off deliberately". True: `chapter3.js` 378 to 379 takes it off behind a held picture of a third of a second at the first round on the belt, and it is nowhere in the picture after. A helper is on it now: she takes it off as a thing she does (a cut in the middle allowed, as in a film), it lies in the picture while it is off, and she picks it up again when the lights go out. **This will need small edits in your `chapter3.js`** (the `startBout` hook, an act for a new tag, perhaps 175 to 178, 264, 279 to 280) **and perhaps one told line in `story/chapter3.ink`** near line 108; I list every line when it lands. The entry headed DONE comes with that push.
