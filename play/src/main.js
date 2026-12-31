@@ -18,7 +18,7 @@ import { beside as stripBeside, unbeside, joinBeside } from './beside.js'; impor
 import { loadArt, which } from './art.js';
 import { genShop, boxShop, quay, pattenRow } from './shop-gen.js'; import { rooms } from './rooms.js';
 const sets = which.split(/[+ ]/); if (sets.includes('gen')) SETS['tull-shop'] = genShop; if (sets.includes('box')) { SETS['tull-shop'] = boxShop; SETS['tide-steps'] = quay; SETS['patten-row'] = pattenRow; } Object.assign(SETS, rooms);
-import { prepare } from './drawn.js'; import { joinModelled } from './modelled/index.js';
+import { prepare } from './drawn.js'; import { joinModelled } from './modelled/index.js'; import { figure } from './which.js';
 const $ = id => document.getElementById(id), test = new URLSearchParams(location.search).get('test'), params = new URLSearchParams(location.search), from = params.get('from'), cv = $('stage');
 const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }, set(text) { try { localStorage.setItem(KEY, text); } catch { /* private window */ } }, clear() { try { localStorage.removeItem(KEY); } catch { /* same */ } } }; for (const k of OLD) try { localStorage.removeItem(k); } catch { /* same */ }
 const art = loadArt(window.MARKING_ART, () => { w.layers = {}; w.sized = null; w.size(); book.redraw(); drawClose?.(); });
@@ -33,7 +33,7 @@ const listMode = test === 'list', knows = {}, bookOn = test !== 'count', book = 
 $('desk').classList.toggle('alone', !bookOn); new ResizeObserver(() => w.size()).observe(cv); w.size();
 
 // ---- story ----
-const figure = new URLSearchParams(location.search).get('figure'); if (figure === 'modelled') joinModelled(w); w.plainFigure = figure === 'plain'; if (figure === 'plain') for (const f of [w.figA, w.figB]) f.R = null; // the flat stand-in, for machines without WebGL2 and for quick tests
+if (figure === 'modelled') joinModelled(w); w.plainFigure = figure === 'plain'; if (figure === 'plain') for (const f of [w.figA, w.figB]) f.R = null; // the flat stand-in, for machines without WebGL2 and for quick tests
 const near = id => { const s = w.spot(id); return !!s && Math.abs(s.x - w.b.x) < TUNE.near + .15; }, waiting = () => line && !line.held, spotOf = c => !listMode && c.at && w.spot(c.at) && !c.away;
 function pull() { if (over) return; mark(); line = tale.next(); if (!line) return offer(); const s = line.tags.scene; if (!listMode && before(line)) { w.busy = false; line.held = true; if (line.tags.until) aimAt(line.tags.until); feet(); return; } show(line); }
 const travel = (l, to, fn) => { w.busy = false; l.held = true; gate = { pass: 1 }; const text = l.tags.way || WAYS[w.set.id + '>' + to]; if (!text) { gate = null; fn(); return; } w.pass(text, () => { gate = null; fn(); }); feet(); }; // the picture holds, with one clause of travel, and then she is there

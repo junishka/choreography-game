@@ -6,10 +6,11 @@ import { PLACES } from './light.js';
 import { Modelled } from './people.js';
 import { held as hatHeld, lying } from './hat.js';
 import { rope, turns } from './rope.js';
+import { figure } from '../which.js';
 import file from 'bodies:'; // their bodies, made and packed when the game was built (make.mjs): a file beside this one
 
 // It is asked for at once, and only when the address says so: it is there before the world is
-let bodies = null; if (new URLSearchParams(location.search).get('figure') === 'modelled') { const s = document.createElement('script'); s.src = file; bodies = new Promise((ok, no) => { s.onload = () => ok(window.MARKING_BODIES); s.onerror = () => no(new Error(file + ' did not arrive')); }); document.head.append(s); }
+let bodies = null; if (figure === 'modelled') { const s = document.createElement('script'); s.src = file; bodies = new Promise((ok, no) => { s.onload = () => ok(window.MARKING_BODIES); s.onerror = () => no(new Error(file + ' did not arrive')); }); document.head.append(s); }
 
 // Somebody has hold of somebody's wrist. The joints bring the hand to it within a hand's breadth, and the painted hands are big enough to make up for that; these are not. So the hand that is closed goes the rest of the way, until the wrist lies in the crook of its fingers in the picture; the elbow goes half as far, and the shoulder a little. pose: as it is to be drawn
 const TAKE = [['Wrist', 1], ['Hand', 1], ['Index', 1], ['Pinky', 1], ['Elbow', .55], ['Shoulder', .2]], WAY = new Map(); // WAY: how far each hand has gone, in metres of picture

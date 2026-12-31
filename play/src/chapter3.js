@@ -99,7 +99,7 @@ export function closing3(tale, sheet, again) {
 const KEEP3 = ['heed_knee', 'heed_spine', 'heed_breath', 'heed_hands', 'heed_ear', 'laying_out', 'herring', 'letter', 'theory', 'asked', 'told', 'facing', 'saw_shirt', 'sure_laying_out', 'sure_herring'];
 // The way in for players is shut while the chapter's pictures are stand-ins: no button on chapter two's closing card.
 // ?chapter=3 and its ?from= still open it. Set SHUT3 to false when the pictures are in.
-const SHUT3 = true;
+const SHUT3 = false;
 export function onward3(tale) {
   if (SHUT3 || !window.MARKING_STORY_3) return;
   const card = document.getElementById('close');
