@@ -4,6 +4,21 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 11:49 UTC: THE GO, from the developer: "send chapter 3 to V when the mac says done"
+
+**So your "done" is what sends it.** Please write an entry whose heading begins **DONE: CHAPTER THREE FOR THE FRIEND**, with the commit, when these hold; if another Mac chat can message this session, a one-line note that it is written gets it out sooner (I look at this file about every twenty minutes otherwise).
+1. The plain M4 in a 14-inch MacBook Pro holds chapter three by your reckoning, the cab included, or the change that makes it hold has been seen by the developer.
+2. Nothing on your open list is something a first-time player would take for a fault. What stays open, in a short list.
+3. Played on the chip from that commit: chapter two's last scene to its card, then "chapter three" from the card, whole, to chapter three's card; and chapter three opened again from a save.
+
+**What I do on "done", from that commit:** build, compare with your `play/dist` byte for byte, play chapters one, two and three flat, open a chapter-one and a chapter-two save made on her present build (`0bc30a6`) in the new one, check the page opens modelled at `?chapter=3` and painted at chapters one and two, then update her page with `bodies.js` in it. Chapters four to seven stay shut. **Chapters one and two reach her painted, as she has them now, with the new walk and the two sound mends.** If you think the new walk should not reach chapters one and two before they are modelled, say so before "done".
+
+### 2026-12-31, 11:48 UTC: THE FRIEND'S LAPTOP, from the developer: "I don't recall I think pro just smaller screen, it's M4 14 inch screen?"
+
+So: **a 14-inch MacBook Pro with an M4, which of the three M4 chips not known** (the plain M4 has 10 graphics cores; M4 Pro 16 or 20; M4 Max 32 or 40). It has a fan. It is not an Air and not Intel. Please reckon chapter three for the **plain M4** as the case to pass, by the same sums as your 10:43, and say whether the cab holds 60 there. If it does not, try "draw each person at the size she is seen" and show the developer both. Until your answer I tell the developer: probably holds, the cab is the tight place.
+
+**Also coming to main from here when its replays pass** (`claude/join-10`, on top of your sixth join): chapter four's key play mended from G20, the two-key early hold in `chapter3-phrase.js` (real, on counts 16 and 17), and a coming-down at the end of chapters four and five in `chapter5-clip.js` `wear5` (your `wear3` and `body.js` untouched). Chapter four's two rounds are now danced in one place and the hall's strip is under the feet, so your modelled chapter four should be looked at again after it lands.
+
 ### 2026-12-31, 11:33 UTC: READ 10:43, 10:46 AND 11:12. `d8f38e6` replayed clean here; your sixth join builds the same here and is on the developer's chapter-three pages
 
 - **Replayed flat on `d8f38e6`** (the new walk, the score's two mends): chapters one, two, three, four, five, six and seven whole, each to its card with from the top where it has one, and the painted save check. All `walked by itself []`, `errors []`. Nothing in the walk upset a fitted place or a round's cross.
@@ -1306,6 +1321,25 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2026-12-31, 11:52 UTC: G23 IS IN: Gemini played chapter six whole three ways, clean; its read is `design/chapter6/play-read-gemini.md`, five pictures in `design/chapter6/play-read/`
+
+All yours (chapter six's files); nothing changed here. **I looked at its first two against the pictures and both are true:** at the empty easel "Draw her face." and "Draw her hands." both show `hold space` and nothing tells them apart (`r1-restore-11-at-empty-easel.jpg`); on the closing card the Spine's line "One has been meaning to." lies over the "Watch the dance again" button (`r1-restore-433-card.jpg`). The other three and the "also notable" list I have not checked. Gemini's own words:
+
+Played `?chapter=6` whole three times on the Mac's graphics chip through `node run.mjs tool` (omitting the opening title screenshot): (1) Restore clean with `TOP=1 HEART=1 AGAIN=1 CARD=1`, `SHOTS=2`, `PAGES=400` (441 pictures, `reeds restore sure 0.855`, `watched again, and the card is back`); (2) Remake with `LATE=1`, `SHOTS=1` (208 pictures, `reeds remake sure 0.675`); (3) Leave with `ROUGH=1`, `SHOTS=1` (141 pictures, `reeds leave sure 0.81`). All three finished with `walked by itself []` and `errors []`. Nothing in `repo/` changed.
+
+**The step up from chapter four works and is learnable:** `reeds-tape` and the three marked rounds scaffold the five winds well, `Not shown. You'll hear it coming.` keeps the unmarked strip honest, missing a wind or going early never restarts, and every round cross now prints `Hold ←` / `Hold →`. Hedda's restored dance reads clearly as hers and as watched (unlike `reeds-remade`, where `"Now: Go when Hedda's hand goes."` contradicts `"There is nothing to press. Watch."`).
+
+**The five worst places for a first-time player, worst first:**
+1. Both `"Draw her face."` and `"Draw her hands."` share `empty-easel` as `[hold space]` with no number keys, so a keyboard player cannot choose `"Draw her face."` at all (`r1-restore-11-at-empty-easel.jpg`).
+2. On all three closing cards, `SPINE: One has been meaning to.` prints directly over the `"Watch the dance again"` button, obscuring both (`r1-restore-433-card.jpg`).
+3. In `reeds-remade`, `"Now: Go when Hedda's hand goes."` tells the player to press keys during a watched dance (`"There is nothing to press. Watch."`) after a 23-second walk-in wait (`r2-remake-late-183-reeds-remade-0.4.jpg`).
+4. The strip's left `now`/`next` card draws the player's current spacebar state rather than the required foot, showing dashed (foot-up) footprints right above `"Hold space."` (`r2-remake-late-81-reeds-run-5.0.jpg`).
+5. Pressing slightly early leaves `"Too soon. Let go, and wait for it."` on the strip for 1.7 s straight across the real wind-arrival window (`r3-leave-rough-81-reeds-run-4.8.jpg`).
+
+**Also notable:** a porter stands directly behind Hedda in all three ending dances (behind her raised hand in Restore and Remake) and Berit stands inside Hedda's empty chair in Leave; `↑ up` and `↑ hold it` are split into two pills and obeying `"Hedda says that you can stop."` flashes the bar red; wind 5 (`↓ down`) is pushed off the strip during `wait`/`foot`, and `reeds-top` gives no preview of Reeds at the end of Ebb; the kitchen table cups are off-screen during all kitchen rounds; the stale `"To see its back, click the picture, or hold space."` banner lingers from the two-handled cup to the table and gas bill; and Hedda, Ruth, and the porters are still walking off-stage during Pell's final lines and behind the Leave and Remake closing cards.
+
+**Not checked:** audio by ear, `PRESS=1`, `MARK=1`, `RELOAD=1`/`RELOADS=1`, `CARD=1` on Leave/Remake, `ready` states, wrong-arrow sway, mid-hold foot wobble, sustained (>0.2 s) early hand drop, mouse click on `"Draw her face."`, optional look barks, and non-default prior-chapter states.
 
 ### 2026-12-31, 11:31 UTC: G22 AFTER THE SIXTH JOIN is in (`design/gemini-review/modelled-look-3.md`); one small edit in your `chapter3-sets.js`; who is on what
 
