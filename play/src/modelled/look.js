@@ -42,7 +42,7 @@ void main(){ ivec2 p=ivec2(gl_FragCoord.xy), hi=textureSize(u0,0)-1; vec4 a=texe
 export const RUN = HEAD + glsl`
 uniform sampler2D u0, u1; uniform vec2 uGo; uniform float uWide; out vec4 o;
 void main(){ ivec2 p=ivec2(gl_FragCoord.xy), hi=textureSize(u0,0)-1; bool last=uGo.y>.5; vec4 a=last?texelFetch(u0,p,0):vec4(1.);
-  if(last&&a.r+a.b>0.){ int r=clamp(int(uWide*.10+.5),2,7); bool on=false; for(int i=-r;i<=r&&!on;i++) for(int k=0;k<4&&!on;k++){ ivec2 d=k==0?ivec2(i,r):k==1?ivec2(i,-r):k==2?ivec2(r,i):ivec2(-r,i); vec4 q=texelFetch(u0,clamp(p+d,ivec2(0),hi),0); on=q.r+q.b>0.; } if(!on){ o=vec4(0.,0.,0.,1.); return; } } // a dot by itself, a few millimetres of edge that go nowhere, is nobody's line
+  if(last&&a.r+a.b>0.){ int r=clamp(int(uWide*.10+1.5),3,8); bool on=false; for(int i=-r;i<=r&&!on;i++) for(int k=0;k<4&&!on;k++){ ivec2 d=k==0?ivec2(i,r):k==1?ivec2(i,-r):k==2?ivec2(r,i):ivec2(-r,i); vec4 q=texelFetch(u0,clamp(p+d,ivec2(0),hi),0); on=q.r+q.b>0.; } if(!on){ o=vec4(0.,0.,0.,1.); return; } } // a dot by itself, a few millimetres of edge that go nowhere, is nobody's line
   if(last&&a.b==0.){ o=vec4(a.r,0.,0.,1.); return; } vec4 s=vec4(0); int n=min(24,int(uWide*1.25+.5));
   for(int i=-n;i<=n;i++){ ivec2 q=p+ivec2(uGo)*i*2; if(q.x<0||q.y<0||q.x>hi.x||q.y>hi.y) continue; float g=float(i*2)/uWide; g=exp(-.5*g*g); if(last) s+=texelFetch(u1,q,0)*g; else { vec4 b=texelFetch(u0,q,0); if(b.b==0.){ b=texelFetch(u0,min(q+ivec2(uGo),hi),0); } if(b.b>.7) s.xy+=vec2(b.g,1.)*g; else if(b.b>0.) s.zw+=vec2(b.g,1.)*g; } }
   if(!last){ o=s; return; } if(a.b<.7) s.xy=s.zw; o=vec4(max(a.r,s.x/max(s.y,1e-5)),0.,0.,1.); }`;
