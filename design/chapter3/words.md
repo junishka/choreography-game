@@ -4,11 +4,11 @@ Counted: every line of the story, and the answers that Berit says aloud. Not cou
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 1468 | dock-road 30, long-quay 51, crane-quay 930, crane-cab 457 |
-| leave | 1456 | dock-road 30, long-quay 51, crane-quay 918, crane-cab 457 |
-| remake | 1467 | dock-road 30, long-quay 51, crane-quay 929, crane-cab 457 |
+| restore | 1507 | dock-road 30, long-quay 51, crane-quay 959, crane-cab 467 |
+| leave | 1495 | dock-road 30, long-quay 51, crane-quay 947, crane-cab 467 |
+| remake | 1501 | dock-road 30, long-quay 51, crane-quay 953, crane-cab 467 |
 
-A place that she comes to twice has both visits in its number. All 864 different paths were walked, with 6 states of what was decided before, and with "Another night" as the first answer when she is asked whether to dance again. The shortest is 1430 words, the longest 1482, the mean 1457. Every dance asked for again adds its own few lines.
+A place that she comes to twice has both visits in its number. All 864 different paths were walked, with 6 states of what was decided before, and with "Another night" as the first answer when she is asked whether to dance again. The shortest is 1467 words, the longest 1524, the mean 1495. Every dance asked for again adds its own few lines.
 
 The path below went before: Herring restored, and Casimir's envelope taken shut. In bold is what the player chose, or did.
 
@@ -47,7 +47,7 @@ Berit: I came about the dance.
 Noor: This is about the dance. I move, you move, and the rope stays off the ground.  
 *[Aim: Keep the rope straight between you and Noor. When she stops, lean back on it.]*  
 **[She does it: mooring-rope]**  
-Noor: You didn't pull. Everybody pulls. Are you free on Saturday?  
+Noor: You leaned. You didn't pull. Everybody pulls. Are you free on Saturday?  
 
 - I'll think about it.
 - **I know a man the size of a door.**
@@ -56,8 +56,8 @@ Noor: Does he fall over?
 Berit: He's a hospital porter. He's very careful.  
 Noor: Bring him.  
 Berit: And Mooring?  
-Noor: That comes off.  
-Noor: Mooring's a boat and a post. One of us stands still with an arm out, and the other one goes out on the end of it. I'm the boat first, and then Piet is.  
+Noor: Let me get the hat off first.  
+Noor: Same as the rope. One of us is the post, and stands still with an arm out. The other one's the boat, and goes out on the end of it. I'm the boat first, and then Piet is.  
 Piet Sorley danced the other half. He and Noor lived together then, and they don't now.  
 
 - **Watch Noor's half.**
@@ -70,8 +70,8 @@ Noor: And then Piet sits down with his arms round his head. He gets up, he runs,
 Berit: That's Piet's half. What do you do, after you lean?  
 Noor: I wait for him.  
 Berit: Your half is twenty-four counts. You wait for fourteen?  
-Noor: I'm very patient. Stay on the old coal belt. It's dry, and it's softer than it looks.  
-Noor: It goes in threes. Reach, kick, turn, and then step, spring, and long.  
+Noor: I'm very patient. Your turn. Stay on the old coal belt. It's dry, and it's softer than it looks.  
+Noor: It goes in threes. Reach, kick, turn, and then step, spring, and a long one.  
 *[Aim: Learn the way out. Reach, kick, turn, then step, spring, and a long step.]*  
 **[She does it: mooring-out]**  
 Noor: You kicked my crane.  
@@ -116,7 +116,7 @@ The box begins to swing, and Noor takes both her hands off the levers.
 Berit: Shouldn't you stop it?  
 Noor: If I chase it, it swings more. I leave it alone, and it stops.  
 
-- **Was I frightened that night?**
+- **Pell says you were next to me on opening night. Was I frightened?**
 
 Noor: You? You were holding our coats. Piet and I were having an argument, in whispers, and you were in the middle of it.  
 Berit: What was it about?  
@@ -130,7 +130,7 @@ Noor: It wasn't a tune. It was a little bit, and then the same bit and a bit mor
 Berit: That was the solo. I'd have been going over it.  
 Noor: You sounded like somebody checking that they'd packed.  
 BREATH: but you can't hum if you're frightened, there isn't the air for it  
-Berit: On Sunday I lost the count in the middle of Herring. I thought that was what happened, that night.  
+Berit: So I wasn't frightened. On Sunday I lost the count in Herring, and I thought that was what happened, that night.  
 Noor: I couldn't tell you. When it was time for you to come on, I had my back to you.  
 Berit: How long did you all wait?  
 Noor: As long as it takes to read a letter twice.  
@@ -165,8 +165,8 @@ Berit: You had splinters. Somebody had to take them out of your hands with a nee
 Noor: That was Piet.  
 Berit: It was you.  
 She takes her gloves off, and has a look at her hands.  
-Noor: Boots off, then. If it's a spin, wind yourself up in the rope, and I'll pull.  
-Berit: I spin out, I go down on my hands, a leg goes up, and I go over.  
+Noor: Boots off, then. You can't spin like that from standing still. Wind yourself up in the rope, and I'll pull.  
+Berit: Not too hard. It's the spin, then hands down, a leg up, and over.  
 *[Aim: Wind yourself in. Then spin, down, leg, over your arm, and up.]*  
 **[She does it: mooring-down]**  
 KNEE: We've met the floor now. It's rubber.  
@@ -190,10 +190,10 @@ Noor: That's all of mine. What comes before it? I only ever saw it from the wing
 
 - I'll show you. From the top.
 - Let me do yours again first.
-- Once more, by heart.
+- Once more, by heart. Just your half.
 - **Another night.**
 
-Noor: Now let me lean. Stand here, put your arm out, and be Piet. You let go on eight.  
+Noor: Not yet. Let me lean, once. Stand here, put your arm out, and be Piet. You let go on eight.  
 Berit: I'm not very good at letting go.  
 *[Aim: Hold Noor's wrist when she gives it to you. Let go on eight.]*  
 **[She does it: mooring-post]**  
@@ -211,12 +211,13 @@ Berit: Who's everybody?
 Noor: Frank. He drives the other crane.  
 Noor: And it's what the letter's about. It's four pages long, and it's wrong.  
 *[Aim: Decide what to do about Noor's letter.]*  
-Berit: I was given a letter last week. It was twenty years late.  
+Berit: I got a letter last week, twenty years late. Don't wait that long.  
+Noor: What do I do with mine, then?  
 
 - **Give it to me, and I'll take it to him.**
 - Write him a shorter one.
 
-Noor: It's in my jacket. I brought it down tonight. But it's wrong.  
+Noor: I brought it down in my jacket. I thought you'd be seeing him. But it's wrong.  
 Berit: Then he can correct it.  
 Noor: He'd like that. He's a teacher.  
 Berit: So how do we do your half, on the stage?  
@@ -301,8 +302,8 @@ Noor: The crane.
 - Leave it empty. Somebody stands with an arm out for twenty-four counts, and nobody takes it.
 - **Remake it. Noor dances it on a rope, with the other end tied to an iron post.**
 
-Berit: You do it on this rope, tied to one of those iron things.  
-Noor: A bollard. You can hang a ship on a bollard.  
+Berit: You do it on this rope, tied to that bollard.  
+Noor: You can hang a ship on a bollard.  
 Berit: So it'll hold you.  
 Noor: It won't let go, though. I'd have to do that myself.  
 Berit: You always did.  

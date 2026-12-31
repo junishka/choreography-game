@@ -68,7 +68,7 @@ Noor: This is about the dance. I move, you move, and the rope stays off the grou
 + [Go on. # learned]
 ~ c03_stage = "learn"
 
-- Noor: You didn't pull. Everybody pulls. Are you free on Saturday?
+- Noor: You leaned. You didn't pull. Everybody pulls. Are you free on Saturday?
 
 * [I'll think about it. # say]
     Noor: People who think about it are always at a wedding.
@@ -81,9 +81,9 @@ Noor: This is about the dance. I move, you move, and the rope stays off the grou
 - Berit: And Mooring?
 
 // NEW: act helmet-off, the first time: nobody dances in a hard hat. It goes on again at ship-horn
-Noor: That comes off. # act: helmet-off
+Noor: Let me get the hat off first. # act: helmet-off
 
-Noor: Mooring's a boat and a post. One of us stands still with an arm out, and the other one goes out on the end of it. I'm the boat first, and then Piet is.
+Noor: Same as the rope. One of us is the post, and stands still with an arm out. The other one's the boat, and goes out on the end of it. I'm the boat first, and then Piet is.
 
 Piet Sorley danced the other half. He and Noor lived together then, and they don't now.
 
@@ -102,10 +102,10 @@ Noor: I wait for him.
 
 Berit: Your half is twenty-four counts. You wait for fourteen?
 
-Noor: I'm very patient. Stay on the old coal belt. It's dry, and it's softer than it looks.
+Noor: I'm very patient. Your turn. Stay on the old coal belt. It's dry, and it's softer than it looks.
 
 // NEW: counts 1 to 6, with this chapter's own keys
-Noor: It goes in threes. Reach, kick, turn, and then step, spring, and long. # learn: mooring-out kind=phrase with=noor at=belt # aim: Learn the way out. Reach, kick, turn, then step, spring, and a long step.
+Noor: It goes in threes. Reach, kick, turn, and then step, spring, and a long one. # learn: mooring-out kind=phrase with=noor at=belt # aim: Learn the way out. Reach, kick, turn, then step, spring, and a long step.
 
 + [Go on. # learned]
 
@@ -160,7 +160,7 @@ One good china egg cup, with three pencils standing in it. # object: egg-cup
 
 HANDS: They sell those in twos.
 
-Noor: Piet's got the other one. We divided everything very fairly. # aim: Look at one more thing.
+Noor: There were two. Piet's got the other one. We divided everything very fairly. # aim: Look at one more thing.
 ~ saw_eggcup = true
 ~ c03_objects++
 -> things
@@ -194,7 +194,7 @@ Berit: Shouldn't you stop it?
 
 Noor: If I chase it, it swings more. I leave it alone, and it stops.
 
-* [Was I frightened that night? # say]
+* [Pell says you were next to me on opening night. Was I frightened? # say]
 
 - Noor: You? You were holding our coats. Piet and I were having an argument, in whispers, and you were in the middle of it.
 
@@ -220,7 +220,7 @@ Noor: You sounded like somebody checking that they'd packed. # beat
 
 BREATH: but you can't hum if you're frightened, there isn't the air for it
 
-Berit: On Sunday I lost the count in the middle of Herring. I thought that was what happened, that night.
+Berit: So I wasn't frightened. On Sunday I lost the count in Herring, and I thought that was what happened, that night.
 
 Noor: I couldn't tell you. When it was time for you to come on, I had my back to you.
 
@@ -286,10 +286,10 @@ Berit: It was you.
 // NEW: act palms
 She takes her gloves off, and has a look at her hands. # act: palms # beat
 
-Noor: Boots off, then. If it's a spin, wind yourself up in the rope, and I'll pull.
+Noor: Boots off, then. You can't spin like that from standing still. Wind yourself up in the rope, and I'll pull.
 
 // NEW: counts 13 to 18. She winds in first: hold left, and the spin runs backwards
-Berit: I spin out, I go down on my hands, a leg goes up, and I go over. # learn: mooring-down kind=phrase with=noor at=belt # aim: Wind yourself in. Then spin, down, leg, over your arm, and up.
+Berit: Not too hard. It's the spin, then hands down, a leg up, and over. # learn: mooring-down kind=phrase with=noor at=belt # aim: Wind yourself in. Then spin, down, leg, over your arm, and up.
 
 + [Go on. # learned]
 
@@ -344,11 +344,11 @@ Noor: {That's all of mine. What comes before it? I only ever saw it from the win
     Noor: {Go on, then. I'll be Piet.|Same post. Off you go.} # learn: mooring-noor kind=phrase writes=sure_mooring_noor most=0.7 with=noor at=belt # aim: Dance Noor's half once more, eight threes.
     ++ [Go on. # learned]
 // By heart (play/src/heart.js): one key held and nothing to read, so that the dance is seen. All of it only once it has been danced with its keys
-+ [{Once more, by heart.|Your half, by heart.} # say]
-    Noor: {Go on, then. Don't count.|Don't count.} # learn: mooring-noor-heart kind=heart with=noor at=belt # aim: Dance Noor's half by heart. Hold space, and watch.
++ [{Once more, by heart. Just your half.|Your half, by heart.} # say]
+    Noor: {Go on, then. I'll keep quiet.|I'll keep quiet.} # learn: mooring-noor-heart kind=heart with=noor at=belt # aim: Dance Noor's half by heart. Hold space, and watch.
     ++ [Go on. # learned]
 + {c03_tops > 0} [{All of it, by heart.|All of it, by heart, again.} # say]
-    Noor: {Good. This time I'm going to look.|I'm looking.} # learn: mooring-top-heart kind=heart with=noor at=belt # aim: Dance all of it by heart. Hold space, and watch.
+    Noor: {Good. I'll be here when you get to Mooring.|I'll be here.} # learn: mooring-top-heart kind=heart with=noor at=belt # aim: Dance all of it by heart. Hold space, and watch.
     ++ [Go on. # learned]
 + [{Another night.|That'll do.} # say]
     -> post_
@@ -359,7 +359,7 @@ Noor: {That's all of mine. What comes before it? I only ever saw it from the win
 === post_ ===
 ~ c03_stage = "post"
 
-Noor: Now let me lean. Stand here, put your arm out, and be Piet. You let go on eight.
+Noor: Not yet. Let me lean, once. Stand here, put your arm out, and be Piet. You let go on eight.
 
 // NEW: learn kind=post. Noor dances counts 1 to 12. The player holds her wrist, and it goes before the player can let go
 Berit: I'm not very good at letting go. # learn: mooring-post kind=post writes=sure_mooring_noor most=0.9 with=noor at=belt # aim: Hold Noor's wrist when she gives it to you. Let go on eight.
@@ -393,15 +393,17 @@ Noor: Frank. He drives the other crane.
 }
 
 { letter == "left":
-    Berit: Casimir has a letter he never passed on. It's to me.
+    Berit: Casimir sat on a letter to me for twenty years. Don't wait that long.
 - else:
-    Berit: I was given a letter last week. It was twenty years late.
+    Berit: I got a letter last week, twenty years late. Don't wait that long.
 }
+
+Noor: What do I do with mine, then?
 
 // NEW: act letter-over
 * [Give it to me, and I'll take it to him. # say]
     ~ envelope = "taken"
-    Noor: It's in my jacket. I brought it down tonight. But it's wrong.
+    Noor: I brought it down in my jacket. I thought you'd be seeing him. But it's wrong.
     Berit: Then he can correct it.
     Noor: He'd like that. He's a teacher. # act: letter-over
 * [Write him a shorter one. # say]
@@ -449,8 +451,8 @@ Noor: I want to win on Saturday. # try: mooring
 * [Remake it. Noor dances it on a rope, with the other end tied to an iron post. # decision # voice: HANDS # at: long-rope # do: hold]
     ~ mooring_noor = "remake"
     ~ heed_hands++
-    Berit: You do it on this rope, tied to one of those iron things.
-    Noor: A bollard. You can hang a ship on a bollard.
+    Berit: You do it on this rope, tied to that bollard.
+    Noor: You can hang a ship on a bollard.
     Berit: So it'll hold you.
     Noor: It won't let go, though. I'd have to do that myself.
     Berit: You always did.
@@ -532,7 +534,7 @@ EAR: You do that when you're about to go on.
 === function bark_dock_road(what, how) ===
 {
 - what == "road" && (how == "near" || how == "pass"):
-    SPINE: You're walking as if you'd been sent for.
+    SPINE: One walks as though sent for.
 - what == "gate-hut" && how == "name":
     Look in at the gate hut.
 - what == "gate-hut" && how == "look":
@@ -558,7 +560,7 @@ EAR: You do that when you're about to go on.
 - what == "far-bank" && how == "name":
     Look across the river.
 - what == "far-bank" && how == "look":
-    That's the west bank. The offices have gone home, and there's one window still lit in the school.
+    That's the west bank. The offices have gone home, and there's one window still lit.
 - what == "red-ladder" && how == "name":
     Look up the ladder.
 - what == "red-ladder" && how == "look":
@@ -599,16 +601,21 @@ EAR: You do that when you're about to go on.
 - what == "flask" && how == "look":
     Noor: Soup. Have the lid. I had the lid last time.
 - what == "crane-ladder" && how == "early":
-    Noor: Not yet. It's cold up there, and there's no room to kick.
+    Noor: Not up there. It's cold, and there's no room to kick.
 - what == "quay-end" && how == "early":
     { c03_stage:
     - "rope": Noor: Wrong way. The rope's over here.
     - "decide": Noor: You can't leave that with me. What do we do with my half?
-    - "end": Noor: One minute. You've got something else to ask me.
+    - "end": Noor: Hold on. What else did you want to ask me?
+    - "ship": SPINE: One has been invited up.
     - else: Noor: Stay where I can see you. We haven't finished.
     }
 - what == "thing" && how == "early":
-    Noor: Leave that. Look at me.
+    { c03_stage == "ship":
+        HANDS: Not that. The ladder.
+    - else:
+        Noor: Leave that. Look at me.
+    }
 - what == "mooring-rope" && how == "off1":
     Noor: It's on the ground. Go away from me.
 - what == "mooring-rope" && how == "off2":
@@ -622,13 +629,13 @@ EAR: You do that when you're about to go on.
 - what == "mooring-out" && how == "off2":
     EAR: Three, and then three.
 - what == "mooring-out" && how == "off3":
-    Noor turns one finger in the air, and it means turn.
+    Noor: Reach, kick, turn. Keep with me.
 - what == "mooring-out" && how == "help":
     Noor: Go when my hand goes.
 - what == "mooring-lean" && how == "off1":
-    Noor: You're standing up. I can feel it.
+    Noor: Don't put that foot down yet. Stay up.
 - what == "mooring-lean" && how == "off2":
-    KNEE: One leg. This one. I'm doing it.
+    EAR: That's eight. Let go.
 - what == "mooring-lean" && how == "off3":
     Noor waits, with her arm out, till you lean on it.
 - what == "mooring-lean" && how == "help":
@@ -650,7 +657,7 @@ EAR: You do that when you're about to go on.
 - what == "mooring-again" && how == "help":
     Noor: Go on. I'm right behind you.
 - what == "mooring-noor" && how == "off1":
-    Noor: Don't stop. The next one's leg.
+    Noor: Don't stop there. The leg goes up.
 - what == "mooring-noor" && how == "off2":
     EAR: Eight threes. Keep going.
 - what == "mooring-noor" && how == "off3":
@@ -683,5 +690,5 @@ EAR: You do that when you're about to go on.
 - what == "cab-hatch" && how == "early":
     Noor: Don't open that while I've got a box up.
 - what == "thing" && how == "early":
-    Noor: You've seen that one. It hasn't changed.
+    Noor: Leave that. And mind your elbows.
 }

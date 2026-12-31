@@ -68,7 +68,7 @@ Berit: How long have you been hiding from me?
 Sunniva: Eleven years. There are two lifts. It's not hard. # beat
 
 // NEW: learn kind=bed. The bed rolls only on the breath out
-Berit: Out when you push, Sunniva. In when it's rolling. # learn: ebb-bed kind=bed with=sunniva # aim: Push the bed with Sunniva. It only moves when you breathe out.
+Berit: Shoulders down, Sunniva, and breathe out when we go. # learn: ebb-bed kind=bed with=sunniva # aim: Push the bed with Sunniva. It only moves when you breathe out.
 
 + [Go on. # learned]
 
@@ -90,7 +90,7 @@ Sunniva: Marit's got you now, Ines. Ring if you want me, and ring if you don't. 
 ~ c05_stage = "room"
 
 // NEW: scene midwives-room, and act sideways. She sits with both legs over one arm of the chair
-Sunniva: Not that chair. That one's mine. # scene: midwives-room # way: In at the lit door. # aim: Get Sunniva to show you Ebb. # act: sideways
+Sunniva: Not the armchair. That's mine. # scene: midwives-room # way: In at the lit door. # aim: Get Sunniva to show you Ebb. # act: sideways
 
 Berit: I've come about Ebb.
 
@@ -105,11 +105,11 @@ KNEE: No.
 * [You gave me something for it, that night. # say]
     Sunniva: Did I?
     She puts her hand flat on the wall, and it's a moment before she speaks.
-    Sunniva: Ebb first.
+    Sunniva: Ebb first. Then the knee.
 
 - Berit: All right, a swap. And if it was the knee that stopped me that night, I want you to say so.
 
-Sunniva: It's one woman, breathing. There are six people round her, and none of them looks. Mind the lamp. # act: sunniva-up
+Sunniva: If it was, I'll say so. And don't stare. It's only me breathing, with six people round me who don't look. Mind the lamp. # act: sunniva-up
 
 * [Watch Ebb. # at: watch-ebb]
 
@@ -193,7 +193,7 @@ Sunniva: And did you?
     Sunniva: Good. # beat
 }
 
-Sunniva: I can't explain Ebb standing up. Lie on the bed, on your side. I'll have your back.
+Sunniva: My turn. Lie on the bed, on your side, and I'll have a look at that knee.
 
 KNEE: She's got cold hands.
 
@@ -206,7 +206,7 @@ Berit: I'm lying down.
 Sunniva: You're lying down and holding yourself up. There's a bed under you. It's paid for.
 
 // NEW: learn kind=breathe. Nothing moves but her back, and each long breath out lets her further down into Sunniva's hands
-Sunniva: In for four. And out for five, and let me have you. # learn: ebb-held kind=breathe with=sunniva # aim: Lie still and breathe with Sunniva. Let go for longer than you hold.
+Sunniva: Breathe in. And out, for longer, and let me have you. # learn: ebb-held kind=breathe with=sunniva # aim: Lie still and breathe with Sunniva. Let go for longer than you hold.
 
 + [Go on. # learned]
 
@@ -222,13 +222,13 @@ Berit: Then say the other thing again. What you said when I got heavy.
 
 Sunniva: "And out." I say it forty times a night.
 
-Berit: In Ebb, when you go down, you breathe in.
+Berit: When you showed me Ebb, you breathed in to go down.
 
 * [Show her. Go down on one breath in. # voice: BREATH # at: exam-bed # do: hold]
     ~ heed_breath++
     You sit up, take a big breath in, and try to curl over it. You can't. There's somebody in there already.
     BREATH: and there's no room, is there, you have to let it out first
-* [Which way round do you teach it? # say]
+* [Which way round do you teach breathing? # say]
     Sunniva: Out when it hurts. In when it lets go of you. Everybody gets it the wrong way round. They're frightened.
 
 // NEW: act palm-wall
@@ -240,7 +240,7 @@ Sunniva: Get up. Get up, quick, before that bell goes.
 ~ c05_stage = "learn"
 
 // NEW: pulses 1 to 9
-Sunniva: Out, and you go over low, and back. In, and it turns you round. # learn: ebb-one kind=phrase with=sunniva at=lino # aim: Learn the first breath with Sunniva. Out for five, and in for four.
+Sunniva: Out for five, and you go over low, and back. In for four, and it turns you round. # learn: ebb-one kind=phrase with=sunniva at=lino # aim: Learn the first breath with Sunniva. Out for five, and in for four.
 
 + [Go on. # learned]
 
@@ -253,11 +253,11 @@ Sunniva: Next one. You fold up, one arm gets away from you, and you fold again. 
 
 - Berit: It nearly stops.
 
-Sunniva: Everybody rushes that one. They think that if it's stopped, it's over. # beat
+Sunniva: I always rushed that one. I thought that if it had stopped, it was over. # beat
 
 The bell rings. # act: call-bell
 
-Sunniva: Four again. The next bit runs, and there's no room for it in here. I'll see you in the corridor. # act: sunniva-out # aim: Go out to the corridor.
+Sunniva: Four again. The next bit runs, and there's no room for it in here. I'll see you in the corridor, once she's settled. # act: sunniva-out # aim: Go out to the corridor.
 
 * [Take your shoes off, and go out. # at: midwives-out]
 
@@ -274,7 +274,7 @@ Berit: There's a jump in it.
 Sunniva: Then jump quietly.
 
 // NEW: pulses 15 to 27. It starts from the breath in that she knows
-Sunniva: This time you sit back, right down, till there's nothing left. And the in walks you out of it. # learn: ebb-three kind=phrase with=sunniva at=corridor-floor # aim: Learn the third breath. Sit back on the out, and let the in carry you up.
+Sunniva: This time you sit back, right down, till there's nothing left. And the breath in walks you out of it. # learn: ebb-three kind=phrase with=sunniva at=corridor-floor # aim: Learn the third breath. Sit back on the out, and let the in carry you up.
 
 + [Go on. # learned]
 
@@ -286,20 +286,20 @@ She lifts her right arm to show you. It goes as high as her ear, and it stops. #
 
 Sunniva: Two thousand babies. They all come out on the same side.
 
-Berit: You run on the breath in?
+Berit: Wait. If it's out to go down, do you run on the breath in?
 
 Sunniva: Do I? # beat
 
 Sunniva: I do. It's as if somebody had opened a window.
 
 // NEW: pulses 24 to 45. Everything is let go of at the top of the jump
-Berit: And at the top I let go of all of it. # learn: ebb-four kind=phrase with=sunniva at=corridor-floor # aim: Run and jump on the breath in. At the top of the jump, let go of everything.
+Berit: Then at the top of the jump I breathe out, and drop. # learn: ebb-four kind=phrase with=sunniva at=corridor-floor # aim: Run and jump on the breath in. At the top of the jump, let go of everything.
 
 + [Go on. # learned]
 
 - Sunniva: You see? You're on your hands with nothing in you, and it still isn't over.
 
-Berit: What does it look like from there?
+Berit: What could you see of the others, from down there?
 
 Sunniva: Lino. # beat
 
@@ -336,7 +336,7 @@ Sunniva: You hold it stiff. There's nothing wrong with it, and there never was. 
     You listen for your knee. It has nothing to add. # beat
 
 // NEW: act tin-out. Out of her uniform pocket
-- She takes a peppermint tin out of her pocket. It has tape round it, and on the tape it says NO. # act: tin-out # aim: Find out what is in Sunniva's tin.
+- She takes {c05_tin == true:that|a} peppermint tin out of her pocket. It has tape round it, and on the tape it says NO. # act: tin-out # aim: Find out what is in Sunniva's tin.
 
 Sunniva: You asked me for something for it, that night, before we went on. I gave you two tablets out of here.
 
@@ -387,12 +387,12 @@ Sunniva: Nobody has a contraction for four minutes and ten seconds. What were yo
 * [I must have lost the count. # say]
 * [I don't know. I haven't got anything left to blame. # say]
 
-- Sunniva: You say that as if it was worse.
+- Sunniva: You say that as if it was worse than the knee.
 ~ theory = "count"
 
 { not saw_wall: -> need_six }
 
-* [Ask her about the gap in the photographs. # say]
+* [Is there one missing from the photographs? # say]
     Sunniva: Yes. # beat
     She doesn't say anything else, and you don't ask her twice.
 * [Leave the gap in the photographs alone. # at: corridor-wall # do: sit]
@@ -403,7 +403,7 @@ Sunniva: Nobody has a contraction for four minutes and ten seconds. What were yo
 = need_six
 Berit: I need to try Ebb with six people who won't look at me.
 
-Sunniva: In this place? Go and stand by the lifts. # aim: Go down to the lifts.
+Sunniva: In this place? Go and stand by the lifts at six o'clock. # aim: Go down to the lifts.
 
 * [Go down to the hall. # at: corridor-end]
 
@@ -414,7 +414,7 @@ Sunniva: In this place? Go and stand by the lifts. # aim: Go down to the lifts.
 ~ c05_stage = "six"
 
 // NEW: scene lift-hall in the morning, with six porters in front of the lifts and Odile in a wheelchair, all of them with their backs to us
-Six people are waiting for the lifts, and they've all got their backs to you. # scene: lift-hall # way: Down in the hall, at six in the morning. # music: off # aim: Get the porters to help you with Ebb.
+Six porters are waiting for the lifts, and they've all got their backs to you. # scene: lift-hall # way: Down in the hall, at six in the morning. # music: off # aim: Get the porters to help you with Ebb.
 
 Mags: If that's Berit, we're on the clock.
 
@@ -432,7 +432,7 @@ Berit: Then you've got time. Don't turn round. All you have to do is breathe.
 
 Wen: How many?
 
-Berit: Out for five, and in for four. I'll do it behind you, and you'll hear me. When I go low, you go low.
+Berit: Out for five, and in for four. I'll do it behind you, and you'll hear me. When I breathe out, you go low.
 
 Oskar: And what if I want to look?
 
@@ -454,7 +454,7 @@ Berit: Everybody wants to look. # beat
 
 Wen: It's forty-five. Five nines. I didn't look.
 
-The lift has come, and gone, and nobody got into it. # beat
+The lift has come, and gone again. Sunniva got out of it, and nobody got in. # beat
 -> sunniva_asks
 
 // ------------------------------------------------------------------
@@ -464,7 +464,7 @@ The lift has come, and gone, and nobody got into it. # beat
 Sunniva: {I'm off shift, and I'm not tired. From the top, or this once more?|Again? From the top, or just mine?|You've gone a good colour. Again?|Again?} # music: off # aim: Answer Sunniva.
 
 + [From the top. # say]
-    Sunniva: {All of it, from Ambrose on? Go on. I'll mind the coats.|Out before you start.} # learn: ebb-top kind=top with=sunniva at=hall-floor # aim: Dance all of it, from the beginning to the end of Ebb.
+    Sunniva: {From Ambrose on, then. I'll mind the coats.|Out before you start.} # learn: ebb-top kind=top with=sunniva at=hall-floor # aim: Dance all of it, from the beginning to the end of Ebb.
     ++ [Go on. # learned]
     ~ c05_tops++
     { c05_tops:
@@ -533,7 +533,7 @@ Sunniva: I want to hear what it sounds like. # try: ebb
     Berit: You needn't.
     Sunniva: Say it again.
     Berit: You needn't. The light comes on, and six people don't look at it. That's all.
-    Sunniva: And if somebody asks who it was for?
+    Sunniva: And if somebody asks who the light was for?
     Berit: I don't think that they will.
     Sunniva: No. They don't, as a rule.
 * [Remake it. Sunniva stands behind Berit with her hands on her back, and breathes first. # decision # voice: HANDS # at: sunniva # do: hold]
@@ -551,7 +551,7 @@ Sunniva: I want to hear what it sounds like. # try: ebb
 {
 - ebb == "restore":
     // NEW: dance ebb-restored
-    The porters turn their backs. She lets go, and for five there's nobody in that uniform at all. # act: places-ebb # dance: ebb-restored memory=0.1 at=hall-floor # music: ebb-certain # aim: Watch Ebb, as it was.
+    The porters turn their backs. She lets go, and for five breaths there's nobody in that uniform at all. # act: places-ebb # dance: ebb-restored memory=0.1 at=hall-floor # music: ebb-certain # aim: Watch Ebb, as it was.
     She comes down on her left hand, and then on her right. She stays there till the air comes back. # beat
     Odile: Who was that? One hand came down before the other.
     Sunniva: The other one's retiring. # music: off
@@ -658,7 +658,7 @@ HANDS: We forgot.
     Look at the drinks machine.
 - what == "drinks-machine" && how == "look":
     There's tea with milk, tea without milk, and soup. They all come out of one pipe.
-    HANDS: Two teas. The cups are still warm in the rack.
+    HANDS: One button's worn. It isn't the soup.
 - what == "night-desk" && how == "name":
     Look at the desk.
 - what == "night-desk" && how == "look":
@@ -666,7 +666,7 @@ HANDS: We forgot.
 - what == "wheelchairs" && how == "name":
     Look at the wheelchairs.
 - what == "wheelchairs" && how == "look":
-    {c05_stage == "night":Five of them, folded, and one that somebody has parked very badly.|There are five of them. The sixth is by the lifts, with a coat in it.}
+    {c05_stage == "night":Five of them, folded, and one that somebody has parked very badly.|There are five of them. {c05_stage == "decide" || c05_stage == "end":Odile has the sixth.|The sixth is by the lifts, with a coat in it.}}
 - what == "lift-one" && how == "near" && c05_stage == "night":
     KNEE: Not the stairs.
 - what == "restore" && how == "try":
@@ -682,15 +682,20 @@ HANDS: We forgot.
     { c05_stage:
     - "night": HANDS: Wrong way. The lifts are over there.
     - "decide": Sunniva: You can't go now. You haven't told me what I'm doing.
-    - "end": Sunniva: Ask her. She won't bite. She hasn't had breakfast.
+    - "end": Sunniva: Ask her. She might bite. She hasn't had breakfast.
+    - "asks": Sunniva: Wait. Again, or not?
     - else: Mags: Oi. You've left us standing here backwards.
     }
 - what == "thing" && how == "early":
-    Mags: Leave that. We're concentrating.
+    { c05_stage:
+    - "night": HANDS: Not that. The other lift.
+    - "end": Sunniva: Leave that. I'm holding the door.
+    - else: Mags: Leave that. We're concentrating.
+    }
 - what == "ebb-six" && how == "off1":
     Mags: Are we in or out?
 - what == "ebb-six" && how == "off2":
-    EAR: Five out. That was four.
+    EAR: Five out, four in. Nine.
 - what == "ebb-six" && how == "off3":
     Six backs have stopped, and they're waiting for yours.
 - what == "ebb-six" && how == "help":
@@ -725,36 +730,40 @@ HANDS: We forgot.
     Nineteen pairs, outside nineteen doors. They all point home.
 - what == "corridor-end" && how == "early":
     { c05_stage:
-    - "bed": Sunniva: Not that way. That's the lift, and I'm not in it.
+    - "bed": HANDS: Too far. Back a bit.
     - "talk": Sunniva: Sit down. I haven't told you yet.
     - else: Sunniva: Come back. We've only got till the next bell.
     }
 - what == "thing" && how == "early":
-    Sunniva: Leave that. Look at me.
+    { c05_stage == "bed":
+        HANDS: Not now.
+    - else:
+        Sunniva: Leave that. Look at me.
+    }
 - what == "ebb-bed" && how == "off1":
-    Berit: Don't hold it. It stops when you hold it.
+    Berit: Don't hold your breath. It stops when you do.
 - what == "ebb-bed" && how == "off2":
     KNEE: It's the brakes. It's not me.
 - what == "ebb-bed" && how == "off3":
     Ines: Are we there?
 - what == "ebb-bed" && how == "help":
-    Berit: Let go, and lean. It wants to roll.
+    Berit: Breathe out, and lean. It wants to roll.
 - what == "ebb-three" && how == "off1":
     Sunniva: Not yet. You've still got some left.
 - what == "ebb-three" && how == "off2":
     HANDS: Something's holding on. It might be us.
 - what == "ebb-three" && how == "off3":
-    Sunniva waits, right down there, with her hand flat on the floor.
+    Sunniva waits, right down there, as if she had all night.
 - what == "ebb-three" && how == "help":
-    Sunniva: Sit on it, as if there was a chair. There isn't one.
+    Sunniva: Sit back, as if there was a chair. There isn't one.
 - what == "ebb-four" && how == "off1":
-    Sunniva: Let go. All of it. That's right.
+    Sunniva: And out. All of it.
 - what == "ebb-four" && how == "off2":
     BREATH: up, and up, and now you have to give it back
 - what == "ebb-four" && how == "off3":
     Sunniva looks along the doors. Nobody has woken up.
 - what == "ebb-four" && how == "help":
-    Sunniva: Run while it's coming in. Let go when it's full.
+    Sunniva: Run on the breath in. When you're full, let it go.
 - what == "ebb" && how == "off1":
     Sunniva: Not yet. Let go.
 - what == "ebb" && how == "off2":
@@ -794,7 +803,11 @@ HANDS: We forgot.
     - else: Sunniva: You're not going out there with half of it.
     }
 - what == "thing" && how == "early":
-    Sunniva: You've seen that one.
+    { c05_stage == "things" || c05_stage == "learn":
+        HANDS: Not that one.
+    - else:
+        Sunniva: Leave that.
+    }
 - what == "ebb-held" && how == "off1":
     Sunniva: Not yet. Let go.
 - what == "ebb-held" && how == "off2":
@@ -810,7 +823,7 @@ HANDS: We forgot.
 - what == "ebb-one" && how == "off3":
     Sunniva stays down there, breathing out, till you come.
 - what == "ebb-one" && how == "help":
-    Sunniva: Let go first. Then see where you land.
+    Sunniva: Breathe out first. Then go low with it.
 - what == "ebb-two" && how == "off1":
     Sunniva: Wait for it. It's coming.
 - what == "ebb-two" && how == "off2":

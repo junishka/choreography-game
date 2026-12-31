@@ -152,7 +152,7 @@ Then **Sunniva asks**: "From the top, or this once more?" Again after every run,
 
 ## 5. Page by page
 
-About 1,800 words on a path, against 1,460 for chapter three. The difference is Odile, who is in the flesh here for the first time. Nobody has timed it.
+About 1,850 words on a path, against 1,460 for chapter three. The difference is Odile, who is in the flesh here for the first time. Nobody has timed it.
 
 | | Page | Place | What happens |
 |---|---|---|---|

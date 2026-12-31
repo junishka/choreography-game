@@ -18,7 +18,7 @@ The script and `words.md` are right where this file differs.
 - **In Remake Noor's steps follow the music**, as in the restored form, and the rope is in her hand from the start.
 - **The way to go is marked** in every place: named on the slip, a ring on the floor, a paper arrow at the edge when the place is out of the picture.
 
-The words of a path are now about 1,430 to 1,480, not 1,380.
+The words of a path are now about 1,470 to 1,520, not 1,380.
 
 ## 1. What the real frames say
 
@@ -178,7 +178,7 @@ No round is asked twice by the lesson. After `mooring-noor` the player may ask f
 
 - The grid is two pulses and not three.
 - The strip is set out **in threes**, with a gap between them. It rolls: in `mooring-noor` twelve counts are in sight, and the one she is on is about a third of the way along.
-- `mooring-lean`: space may be held as long as the player likes on 7. The frames are almost still there, so she just goes on leaning, and Noor leans too. Noor opens her hand on the first count of the music after 8 is lit. From 9 to 12 any key puts her foot down early: "You're standing up. I can feel it."
+- `mooring-lean`: space may be held as long as the player likes on 7. The frames are almost still there, so she just goes on leaning, and Noor leans too. Noor opens her hand on the first count of the music after 8 is lit. From 9 to 12 any key puts her foot down early: "Don't put that foot down yet. Stay up."
 - `mooring-down`: first hold **left**. She turns towards Noor and the rope goes round her waist, three times in about 2.5 s (the spin's own frames played backwards). Let go, and she stands wound up; the first **right** is count 13. The rope is off her by 14, and Noor draws it away.
 - `mooring-again`: Noor dances the same frames 0.8 of a count behind her, 1.6 m to the right and further back. She is late on purpose: this is the one round where Berit is the one to copy.
 - `mooring-noor` writes up to 0.7, `mooring-post` up to 0.9.
@@ -267,7 +267,7 @@ All three fit the nine forms in `story/outline-eight.md`. One thing to settle in
 - The rope as a drawn curve between two points, also in the remade form.
 
 **Figures**
-- Noor now: small and square, orange work jacket, helmet, heavy boots. Barefoot from the second visit on (Berit too). The helmet comes off whenever she dances: she takes it off before `mooring-short` ("That comes off."), puts it on again at the ship's horn, wears it in the cab and when she comes down, and takes it off for good before `mooring-again`. It lies on the crate or on the bollard, whichever is nearer to her.
+- Noor now: small and square, orange work jacket, helmet, heavy boots. Barefoot from the second visit on (Berit too). The helmet comes off whenever she dances: she takes it off before `mooring-short` ("Let me get the hat off first."), puts it on again at the ship's horn, wears it in the cab and when she comes down, and takes it off for good before `mooring-again`. It lies on the crate or on the bollard, whichever is nearer to her.
 - No other people. A voice on the radio, in passing.
 
 **Gestures** (`# act:`)
