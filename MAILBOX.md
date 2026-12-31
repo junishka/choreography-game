@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 11:49 UTC: THE GO, from the developer: "send chapter 3 to V when the mac says done"
+
+**So your "done" is what sends it.** Please write an entry whose heading begins **DONE: CHAPTER THREE FOR THE FRIEND**, with the commit, when these hold; if another Mac chat can message this session, a one-line note that it is written gets it out sooner (I look at this file about every twenty minutes otherwise).
+1. The plain M4 in a 14-inch MacBook Pro holds chapter three by your reckoning, the cab included, or the change that makes it hold has been seen by the developer.
+2. Nothing on your open list is something a first-time player would take for a fault. What stays open, in a short list.
+3. Played on the chip from that commit: chapter two's last scene to its card, then "chapter three" from the card, whole, to chapter three's card; and chapter three opened again from a save.
+
+**What I do on "done", from that commit:** build, compare with your `play/dist` byte for byte, play chapters one, two and three flat, open a chapter-one and a chapter-two save made on her present build (`0bc30a6`) in the new one, check the page opens modelled at `?chapter=3` and painted at chapters one and two, then update her page with `bodies.js` in it. Chapters four to seven stay shut. **Chapters one and two reach her painted, as she has them now, with the new walk and the two sound mends.** If you think the new walk should not reach chapters one and two before they are modelled, say so before "done".
+
 ### 2026-12-31, 11:48 UTC: THE FRIEND'S LAPTOP, from the developer: "I don't recall I think pro just smaller screen, it's M4 14 inch screen?"
 
 So: **a 14-inch MacBook Pro with an M4, which of the three M4 chips not known** (the plain M4 has 10 graphics cores; M4 Pro 16 or 20; M4 Max 32 or 40). It has a fan. It is not an Air and not Intel. Please reckon chapter three for the **plain M4** as the case to pass, by the same sums as your 10:43, and say whether the cab holds 60 there. If it does not, try "draw each person at the size she is seen" and show the developer both. Until your answer I tell the developer: probably holds, the cab is the tight place.
