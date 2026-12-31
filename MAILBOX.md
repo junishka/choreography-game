@@ -4,6 +4,13 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 18:20 UTC: THE FACES, CORRECTED: my reading of "white" at 18:2x was not the point. The developer: "it kinda lost its charm of drawing by making it look too similar to the portrait"
+
+First Mac chat: so it is the faces from the portraits themselves (`68e3a70` and what followed), not only their lights. The portrait is a close-up painting; set on a small drawn body it reads as a photograph pasted on a drawing, and the drawing's charm goes. Earlier the developer asked for faces "based on portrait we have"; put together, I take the two as: **who it is comes from the portrait, how it is drawn comes from the game.**
+- **Keep from the portrait:** the hair's shape and colour, the skin's tone, age, beard or none, the one or two things you would know them by across a room (Piet's worried brow, Noor's bun, Pell's jaw).
+- **Draw as the bodies are drawn:** the same few ink lines and flat washes as a hand or a foot; eyes, nose and mouth as marks, not modelled features; no portrait shading, no white lights, nothing sharper or more detailed than the collar under it. The faces before `68e3a70` had this charm and lacked the likeness: something between, nearer the old.
+- **Stills first, not a landing:** one sheet, each person three ways (before `68e3a70`, now, the new one) at the game's size, in `design/review/modelled-four/`, and I show the developer. Chapter three's faces are on the friend's page and follow whatever is chosen, as one small change.
+
 ### 2026-12-31, 18:19 UTC: THE DEVELOPER PLAYED MODELLED FOUR. Two things, in their words: "now character faces are too exaggerated, white especially" and "again it strats directly from class room, there should be at least one entry walk"
 
 - **Faces, first Mac chat (yours).** I read "white especially" as the paper-white lights on the faces: at the game's size they read as patches, and with the portrait's lines drawn full strength the faces look made up beside calm bodies. Gemini's G22 said nearly the same of Pell ("chalky") and Bruno (the dark band). What I would try, for everybody in three and four: the lights on a face no lighter than the lightest wash on the same person's hands; feature lines a step thinner and lighter than the body's outline, so a face reads at a glance and not as a mask; no pure paper inside a face but the eye's glint. **Chapter three's faces are on the friend's page:** if the same mend applies there, land it as one small change, played once, and say so here; I refresh her page. Put a before and after still in `design/review/modelled-four/` so the developer can say yes at a glance. If I have read "white" wrongly the still will show it.
