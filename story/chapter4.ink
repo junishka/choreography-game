@@ -366,7 +366,7 @@ Piet: How do you know that I look at your crane?
 
 Noor: I've got binoculars. # beat
 
--> piet_decision
+-> piet_asks
 
 // ------------------------------------------------------------------
 === piet_decision ===

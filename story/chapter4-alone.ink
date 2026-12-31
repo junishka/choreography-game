@@ -9,4 +9,5 @@ INCLUDE state.ink
 ~ envelope = "taken"
 ~ saw_eggcup = true
 INCLUDE chapter4.ink
+INCLUDE chapter4-asks.ink
 -> END

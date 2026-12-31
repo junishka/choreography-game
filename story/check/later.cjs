@@ -4,7 +4,9 @@ const path = require('path'), fs = require('fs'), { Compiler, CompilerOptions, S
 const at = f => path.join(__dirname, '..', f), read = f => fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '');
 const NAMES = 'Berit KNEE SPINE BREATH HANDS EAR'.split(' ');
 // who speaks, and the last line that is said, or the last words a player chooses
+// also: a second file of the chapter. set: other things decided before it, each with what it may be. join: a line that the game answers by going to another knot, once, until a variable is true (play/src/chapter4.js, tell4)
 const CHAPTERS = {
+  4: { who: 'Piet Bruno Noor Pell', last: 'KNEE: Don\'t look at me.', decision: 'mooring_piet', also: 'chapter4-asks.ink', join: { line: 'Berit: So how do we do your half, on the stage?', to: 'piet_asks', until: 'c04_asked' }, before: { laying_out: 3, herring: 3, mooring_noor: 3 }, set: { envelope: ['taken', 'left'], saw_eggcup: [true, false], c04_oskar: [true, false] }, least: 600 },
   6: { who: 'Hedda Ruth Mags Oskar Wen Pell Ambrose Casimir', last: 'SPINE: One has been meaning to.', quiet: { voice: 'KNEE', after: 'Hedda: Shut the door, Berit. There\'s a draught.' }, decision: 'reeds', before: { laying_out: 3, herring: 3, mooring_noor: 3, mooring_piet: 3, ebb: 3 } },
   5: { who: 'Sunniva Ines Mags Oskar Wen Odile', last: 'HANDS: We forgot.', quiet: { voice: 'KNEE', after: 'Sunniva: You\'re holding yourself up.' }, decision: 'ebb', before: { laying_out: 3, herring: 3, mooring_noor: 3, mooring_piet: 3 } },
   7: { who: 'Emeric Control Pell Mags Oskar Wen', last: 'Berit: Me.', quiet: { voice: 'KNEE', after: 'A tall man in a yellow coat is holding an iron wheel with both hands. He doesn\'t turn round.' }, decision: 'holding', before: { laying_out: 3, herring: 3, mooring_noor: 3, mooring_piet: 3, ebb: 3, reeds: 3 } },
@@ -15,7 +17,8 @@ const CHAPTERS = {
 const TAG = /^(chapter: .+|scene: [a-z-]+|object: [a-z-]+|music: [a-z-]+|dance: [a-z-]+ memory=(0(\.\d+)?|1)( at=[a-z-]+)?|beat|auto|aim: .+|until: .+|way: .+|by: [a-z-]+|act: [a-z-]+|try: [a-z]+|learn: [a-z-]+ kind=(add|night|wheel|bed|breathe|phrase|top|heart)( writes=sure_[a-z_]+)?( most=0\.\d+)?( with=[a-z]+)?( at=[a-z-]+)?)$/;
 const CTAG = /^(voice: (KNEE|SPINE|BREATH|HANDS|EAR)|decision|at: [a-z-]+|do: (hold|stand|lie|sit)|say|learned)$/;
 module.exports = function later(n, walks = 1000) {
-  const C = CHAPTERS[n], file = at(`chapter${n}-alone.ink`), src = read(at(`chapter${n}.ink`)), errs = [], problems = new Map(), prob = (k, p = '') => { if (!problems.has(k)) problems.set(k, p); };
+  walks = Math.max(walks, CHAPTERS[n]?.least || 0); /* fewer walks than that and some line of it is missed by chance */
+  const C = CHAPTERS[n], file = at(`chapter${n}-alone.ink`), src = read(at(`chapter${n}.ink`)) + (C.also ? read(at(C.also)) : ''), errs = [], problems = new Map(), prob = (k, p = '') => { if (!problems.has(k)) problems.set(k, p); };
   const files = { ResolveInkFilename: f => path.resolve(path.dirname(file), f), LoadInkFileContents: f => fs.readFileSync(f, 'utf8') };
   let json; try { json = new Compiler(read(file), new CompilerOptions(file, [], false, (m, t) => errs.push(t + ': ' + m), files)).Compile().ToJson(); } catch (e) { console.log(`chapter ${n}: COMPILE FAIL`, e.message, errs); process.exitCode = 1; return; }
   const names = new Set([...NAMES, ...C.who.split(' ')]), seen = new Set(), ids = { learn: new Set(), dance: new Set(), act: new Set() }, ends = {}, counts = []; let ended = 0, longest = 0, seed = 11;
@@ -23,9 +26,10 @@ module.exports = function later(n, walks = 1000) {
   for (let w = 0; w < walks; w++) {
     let s = new Story(json), fresh = true, last = '', hush = false, steps = 0, words = 0; const err = () => { s.onError = m => prob('runtime: ' + m); }; err();
     for (;;) {
-      while (s.canContinue) { const t = s.Continue().trim(), tags = s.currentTags;
+      while (s.canContinue) { let t = s.Continue().trim(), tags = s.currentTags;
         // what was decided before is set once the first line has been read: the stand-ins at the top of the -alone file run with that line, and would write over it
-        if (fresh) { fresh = false; for (const v in C.before) s.variablesState[v] = three[rnd(3)]; for (const v in C.from) s.variablesState[v] = C.from[v][rnd(C.from[v].length)]; }
+        if (fresh) { fresh = false; for (const v in C.before) s.variablesState[v] = three[rnd(3)]; for (const v in C.from) s.variablesState[v] = C.from[v][rnd(C.from[v].length)]; for (const v in C.set) s.variablesState[v] = C.set[v][rnd(C.set[v].length)]; }
+        if (C.join && t === C.join.line && !s.variablesState[C.join.until]) { s.ChoosePathString(C.join.to, false); continue; } /* chapter four: Piet's question lies in a file of its own */
         if (!t) { if (tags.length) prob('tag on an empty line: ' + tags); continue; }
         last = t; seen.add(t); words += t.split(/\s+/).length; const m = t.match(/^([A-Z][A-Za-z]*):/); if (m && !names.has(m[1])) prob('unknown speaker: ' + t);
         if (C.quiet) { if (t === C.quiet.after) hush = true; if (hush && m?.[1] === C.quiet.voice) prob(`${C.quiet.voice} speaks after it has gone quiet: ` + t); }
@@ -40,7 +44,7 @@ module.exports = function later(n, walks = 1000) {
   }
   counts.sort((a, b) => a - b);
   // lines of the story that no walk reached. A line with a choice of words in it ({a|b}) is looked for by its first plain stretch of ten letters or more
-  const all = [...seen].join('\n'), missed = []; for (let l of src.split('// Said in passing')[0].split('\n')) { l = l.trim(); if (!l || /^(\/\/|VAR|~|->|=|\{|\}|INCLUDE)/.test(l)) continue; l = l.split(' #')[0].replace(/^[*+\-\s]+/, '').replace(/^>.*/, '').replace(/^\d+: /, '').replace(/^\(\w+\)\s*/, '').replace(/^(\w+ == )?"?\w+"?:\s*$/, '').replace(/^\{[^}]*\}\s*\[/, '['); const q = l.split(/[{}|\[\]]/).map(x => x.trim()).filter(x => x.length > 9 && !/ (==|>=|>) |^\w+\([^)]*\)/.test(x)); for (const x of q) if (!all.includes(x)) missed.push(x); }
+  const all = [...seen].join('\n'), missed = []; for (let l of src.split('// Said in passing')[0].split('\n')) { l = l.trim(); if (!l || /^(\/\/|VAR|~|->|=|\{|\}|INCLUDE)/.test(l)) continue; l = l.replace(/^- ("\w+"|else): (?=\S)/, '').split(' #')[0].replace(/^[*+\-\s]+/, '').replace(/^>.*/, '').replace(/^\d+: /, '').replace(/^\(\w+\)\s*/, '').replace(/^(\w+ == )?"?\w+"?:\s*$/, '').replace(/^\{[^}]*\}\s*\[/, '['); const q = l.split(/[{}|\[\]]/).map(x => x.trim()).filter(x => x.length > 9 && !/ (==|>=|>) |^\w+\([^)]*\)/.test(x)); for (const x of q) if (!all.includes(x)) missed.push(x); }
   // what is said in passing: every one can be said, and an inner voice keeps to a short line
   const S = new Story(json); let fn = '', barks = 0; for (const l of src.split('\n')) { const f = l.match(/^=== function (\w+)/); if (f) { fn = f[1]; continue; } const m = l.match(/^- what == "([^"]+)"(?: && c\d+_stage [!=]= "[^"]+")? && how == "([^"]+)"/); if (!fn || !m) continue; barks++; const stage = l.match(/(c\d+_stage) == "([^"]+)"/); if (stage) S.variablesState[stage[1]] = stage[2]; const out = S.EvaluateFunction(fn, [m[1], m[2]], true).output.trim(); if (!out) prob('nothing is said: ' + fn + ' ' + m[1] + ' ' + m[2]); for (const t of out.split('\n')) { const v = t.trim().match(/^([A-Z][A-Za-z]*):/); if (v && !names.has(v[1])) prob('unknown speaker: ' + t); } }
   console.log(`\nchapter ${n} by itself: compile messages: ${errs.length}`, errs, `| walks ${walks}, reached the end ${ended} | words said, shortest ${counts[0]}, middle ${counts[walks >> 1]} | most choices ${longest} | endings`, ends);

@@ -3,7 +3,9 @@
 //   piet-plank, piet-plank-floor, piet-brick    the plank on its brick, which tips: cut out of the classroom by tools/pictures4.py
 //   late-chalk                                  Piet's two pairs of feet, small, on the blackboard of the classroom: the chalk of the close picture without its board
 //   late-drawing-a, chalk-egg-cup-a, -b, fast-clock-a, show-report-a     the things looked at closely, 680 by 380
-// Nobody walks behind anything in either place, so nothing else is cut out of them. When Piet is drawn behind his desk, the desk and its chair will have to be.
+//   piet-desk                                   the desk with its books and its egg cup, without the chair, for Piet to stand behind: cut out by tools/pictures4.py. Drawn over him only (DESK_AT)
+// People walk behind nothing else in either place. The three doors of the hall are painted shut: drawDoor4 opens one, with the picture's own door for the leaf.
+// WHERE PEOPLE STAND is `at` in each place, in the same pixels: the name is what the acts of the story and a saved game use (chapter4-people.js).
 //
 // WHERE THE NUMBERS CAME FROM: read off the pictures.
 // THE CLASSROOM. The horizon: the rug's two side edges, from 625, 825 to 415, 967 and from 1083, 825 to 1140, 967, meet at 985, 581. The metre: a brick course is 13 pixels at the foot of the back wall (row 780), and a course is
@@ -22,7 +24,7 @@
 //   She walks along row 648: in front of the stage (its foot is on row 573), the bench (559), and the rope and its water (620).
 //   Three like doors. By the brief the left one is a cupboard and the right one the kitchen, so the middle one is the way in and out, and hall-door is there.
 import { ART, ok, sheet, piece } from './art.js';
-import { letter, clamp } from './draw.js';
+import { letter, clamp, shape, line } from './draw.js';
 
 // horizon: the row where somebody would be no size at all. ref: the row people walk along, where k pixels are a metre. see, cols: the rows and columns of the picture that are shown. at, spot: as in chapter3-sets.js
 const make = (id, { k, f, horizon, see, cols, rows, ends, ref, middle, ...o }, more) => {
@@ -49,6 +51,7 @@ export const fit4 = S => {
   if (A?.ready && A.x0 == null) Object.assign(A, { px: A.img.width / S.wide * S.k, x0: -79 / S.k, top: S.f / S.k });
 };
 
+const DESK_AT = 846; /* the row that the desk is drawn at: behind it somebody is behind the desk. Its feet are on 884, but Berit leans on its side from row 862 and has to be in front of it */
 export const pietClassroom = make('piet-classroom', { k: 284, f: 780, horizon: 582, see: [122, 1006], cols: [115, 1885], rows: [850, 912], ends: [492, 1822], ref: 905, middle: 985 }, ({ X, Y, Z, at, spot, walk }) => ({
   start: { x: X(1822), z: walk, heading: Math.PI },
   way: [X(1180), 1.2, walk],
@@ -61,6 +64,18 @@ export const pietClassroom = make('piet-classroom', { k: 284, f: 780, horizon: 5
   plank: { ends: [287, 500], up: 89, down: 37, z: Z(866), near: [286, 941], left: at(262, 938), leftZ: Z(938) },
   // what Piet has drawn on the board: from 578, 443, and 300 wide, so that it is over the chair, which stands in front of the lower edge
   things: [{ id: 'chalk', box: [X(570), Y(436), X(886), Y(604)], art(g, p) { chalkOn(g, ...p(X(578), Y(443), 0), (p(1, 0, 0)[0] - p(0, 0, 0)[0]) * 300 / 284); return true; }, draw() {} }],
+  cut: { id: 'piet-desk', box: [1180, 620, 1600, 900], z: Z(DESK_AT) },
+  at: {
+    desk: { x: at(1292, 826), z: Z(826), face: 2.1 },
+    board: { x: at(1112, 838), z: Z(838), face: Math.PI - .5 },
+    middle: { x: at(845, 840), z: Z(840), face: .4, sit: 1 }, beside: { x: at(1108, 862), z: Z(862) }, /* the first four: the teacher in the middle of the rug, and she is half off its right side */
+    rug: { x: at(622, 840), z: Z(840), face: .4, sit: 1 }, /* where he sits for the second four, which she does from the middle. At a metre and a half straight to her left he would be on the plank */
+    chair: { x: at(729, 822), z: Z(822), face: 1.25, chair: .45 }, /* the only chair on the floor that isn't behind the desk */
+    pattern: { x: at(392, 874), z: Z(874), face: .7, sit: 1, up: .13 }, /* on the plank, over its brick: the tables have their chairs on them */
+    marked: { x: at(1420, 900), z: Z(900), face: -1.35 }, /* in front of the desk, to put his pattern on it */
+    out: { x: at(1980, 900), z: Z(900), face: 0 }, /* past the right edge of the picture, where she came in */
+  },
+  paperAt: [1432, 694],
   zones: [
     ['see-saw', X(560), .3],
     ['small-chairs', X(492), .2],
@@ -78,12 +93,25 @@ export const pietClassroom = make('piet-classroom', { k: 284, f: 780, horizon: 5
   },
 }));
 
-export const schoolHall = make('school-hall', { k: 153, f: 549, horizon: 370, see: [70, 681], cols: [70, 1930], rows: [640, 656], ends: [150, 1862], ref: 648, middle: 1000 }, ({ X, spot, walk }) => ({
+export const schoolHall = make('school-hall', { k: 153, f: 549, horizon: 370, see: [70, 681], cols: [70, 1930], rows: [630, 668] /* the last four of his half begin on 637, and all of it on 656 */, ends: [150, 1862], ref: 648, middle: 1000 }, ({ X, Z, at, spot, walk }) => ({
   start: { x: X(1182), z: walk, heading: Math.PI }, /* in front of the door that she has just come in by */
   way: [X(1000), 1.2, walk],
   look: { ink: '#251f1c', light: '#ead9c0', much: .52 },
   shade: .36,
-  doors: [X(450), X(1182), X(1552)], /* a cupboard, the way out, the kitchen: for the act wrong-doors, which is not made yet */
+  doors: [[405, 491], [1139, 1225], [1509, 1595]].map(q => ({ px: q, rows: [350, 549] })), /* a cupboard, the way out, the kitchen: the leaf of each */
+  dance: { x: 2.7, z: Z(650) }, /* where she sits down in his half. From side to side it takes 5.4 m, and with him beside her 6.7 of the hall's 12 */
+  at: {
+    west: { x: 4.1, z: 1.35, face: .25 }, east: { x: 8.6, z: 1.35, face: Math.PI - .25 }, /* as far apart as the picture holds: it shows about five of the hall's twelve metres at that depth */
+    byNoor: { x: 7.7, z: 1.3, face: .2 }, byPiet: { x: 5.05, z: 1.3, face: Math.PI - .2 },
+    bench1: { x: 4.75, z: .3, face: 1.35, chair: .43 }, bench2: { x: 5.7, z: .3, face: 1.45, chair: .43 }, bench3: { x: 6.55, z: .3, face: 1.7, chair: .43 },
+    leap: { x: 8.2, z: 1.25, face: Math.PI - .2 },
+    foot: { x: 6.95, z: 1.25, face: Math.PI - .2 }, /* Noor, for the leap: past where it ends, so that her foot is seen all the time */
+    first: { x: 5.55, z: .85, face: 1.9 }, /* for all of it she begins here, in sight of where he sits, and goes on to post2 before he runs */
+    post: { x: 5.4, z: .75, face: 1.5 }, /* and for the way back: behind where Berit stops */
+    post2: { x: 7.35, z: .4, face: 1.4 }, /* for all of it: past the end of the bench, and clear of his leg when he turns */
+    far: { x: 9.9, z: 1.5, face: Math.PI - .3 }, bars: { x: 10.9, z: 1.7, face: Math.PI - .3 },
+    ...Object.fromEntries([450, 1182, 1552].flatMap((q, i) => [['door' + i, { x: at(q, 573), z: Z(573), face: -1.5 }], ['in' + i, { x: at(q, 549) , z: -.55, face: -1.5 }]])),
+  },
   zones: [
     ['tug-rope', X(270), .8],
     ['bench', X(960), .5],
@@ -185,4 +213,22 @@ export function drawFoldShade(w, g, V, amount) {
   g.fillStyle = grad;
   g.fillRect(0, 0, W0, H0);
   g.restore();
+}
+
+// ---- the desk, over whoever stands behind it, and Bruno's pattern once he has put it there ----
+export function drawDesk(w, g, V) {
+  const S = w.set, C = S.cut; if (!C || !ok(C.id)) return;
+  const u = V.S / S.k, [PX, PY] = S.pixel, [x0, y0, x1, y1] = C.box;
+  g.save(); g.imageSmoothingQuality = 'high'; g.drawImage(ART[C.id].img, V.x(PX(x0)), V.y(PY(y0), 0), (x1 - x0) * u, (y1 - y0) * u); g.restore();
+}
+export function drawPaperOnDesk(w, g, V) {
+  const S = w.set, u = V.S / S.k, [PX, PY] = S.pixel, [q, r] = S.paperAt, p = (a, b) => [V.x(PX(q + a)), V.y(PY(r + b), 0)], c = [p(-34, -9), p(22, -9), p(34, 6), p(-26, 6)];
+  shape(g, c, '#efe6cf', { straight: true }); for (let i = 0; i < 6; i++) { const a = -26 + i * 9.5; shape(g, [p(a, -6), p(a + 6, -6), p(a + 8, 2), p(a + 2, 2)], i % 3 === 2 ? '#a83a2c' : i % 4 === 3 ? '#3e5f92' : '#d9cfb4', { straight: true }); }
+  line(g, [...c, c[0]], { w: Math.max(1, 1.4 * u), seed: 4, straight: true });
+}
+// One of the hall's doors, o of the way open (0 to 1): the dark behind it, whoever is going through, and the painted door for its leaf, swung to the side of its hinges
+export function drawDoor4(w, g, V, i, o, inner) {
+  if (o < .01) return; const S = w.set, D = S.doors[i], u = V.S / S.k, [PX, PY] = S.pixel, [a, b] = D.px, [r0, r1] = D.rows, x = V.x(PX(a)), y = V.y(PY(r0), 0), W = (b - a) * u, H = (r1 - r0) * u, A = ART[S.id + '-ground'];
+  g.save(); g.beginPath(); g.rect(x, y, W, H); g.clip(); g.fillStyle = ['#1d1713', '#54544c', '#8a7350'][i]; g.fillRect(x, y, W, H); g.fillStyle = 'rgba(20,14,10,.35)'; g.fillRect(x, y + H * .93, W, H * .07); inner?.(); g.restore();
+  if (!A?.ready) return; const k = A.img.width / S.wide, leaf = W * (1 - .8 * o); g.save(); g.drawImage(A.img, a * k, r0 * k, (b - a) * k, (r1 - r0) * k, i === 0 ? x : x + W - leaf, y, leaf, H); g.fillStyle = `rgba(20,14,10,${.3 * o})`; g.fillRect(i === 0 ? x : x + W - leaf, y, leaf, H); g.restore();
 }

@@ -4,6 +4,7 @@
 #   piet-plank         the plank, cut out along its own ink line. The game tips it over its brick (chapter4-sets.js, drawPlank)
 #   piet-plank-floor   what is seen where the plank lay, once it is tipped: the same picture's floorboards from just beside it, two boards to the left
 #   piet-brick         the brick. Its left end was under the plank and is not in the picture: it is the same dark face carried on for 14 pixels, turned round, and closed with a line of the picture's own ink
+#   piet-desk          the desk with the books and the egg cup on it, along its own ink line, without the chair and with nothing between its legs, so that somebody can stand behind it (chapter4-sets.js, drawDesk)
 #   late-chalk         the chalk lines of the close picture of the blackboard, without the board. The blackboard on the wall is empty on purpose, and the game lays them on it, small
 #   *-line             nothing, 4 by 4: it tells the game that a place is a finished picture (the same as in pictures3.py)
 # All places are in pixels of the pictures, 2000 by 1125.
@@ -87,6 +88,13 @@ d.line([q(408, 888), q(391.6, 886.2), q(391.6, 861.6), q(449, 868)], fill=ink, w
 im = big.resize(im.size, Image.LANCZOS)
 WHOLE = [(390.6, 860.6), (416, 847), (473, 854.4), (476, 858), (476.6, 877), (474.6, 879), (451, 893.4), (448.4, 893.4), (390.6, 887.2)]
 put(im, mask(BRICK, [WHOLE]), 'piet-brick')
+
+# ---- the desk ----
+# read off the picture: the outer line of it all, the books, the cup, and then what is open under it
+DESK = (1180, 620, 1600, 900)
+D = lambda *p: [(1100 + x / 2.5, 600 + y / 2.5) for x, y in p] # read from an enlargement of 1100, 600, two and a half times
+TOP = D((225, 191), (300, 187), (299, 164), (305, 139), (417, 137), (495, 164), (496, 189), (524, 188), (520, 186), (517, 157), (550, 149), (583, 156), (581, 186), (568, 188), (990, 187), (1192, 246), (1190, 274), (1167, 277), (1167, 702), (1117, 702), (1112, 350), (1003, 349), (1001, 600), (960, 600), (959, 350), (595, 350), (597, 708), (556, 711), (554, 655), (358, 655), (358, 710), (314, 711), (311, 668), (280, 607), (246, 610), (239, 239), (226, 216))
+put(room.crop(DESK), mask(DESK, [TOP]), 'piet-desk')
 
 # ---- the chalk ----
 CHALK = (290, 205, 1712, 930) # both pairs, the arrow and the two circles, whose middles are at 538, 873 and 1463, 873
