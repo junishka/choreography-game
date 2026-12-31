@@ -1,6 +1,6 @@
 // Chapter four with modelled figures: the classroom and the school hall. Berit and Noor are drawn as in every other place (index.js), and the light of the two places is in light.js. Here are the others, Piet (piet.js), and Bruno and Pell (two.js), whatever the chapter has them do; what everybody has in their hands (props.js, things.js); whose lips move (says.js); and what else would be flat beside them (hall.js).
 // The chapter says who is where, who holds what and when (chapter4.js, chapter4-people.js, chapter4-watched.js). Nothing of that is decided here but how a thing lies in a hand, and that a thing that is held is held by a hand that is up.
-import { door, onDesk, strung } from './hall.js';
+import { door, onDesk, stood, strung } from './hall.js';
 import { says, counts } from './says.js';
 import { edge, pen, heels, over, lifted, GRASP, WRITE, PINCH } from './things.js';
 import { SHUT } from '../body.js';
@@ -87,7 +87,7 @@ export function joinFour(w, M, here, calm) {
   // Doors, rope and paper in the places of the flat ones: the same depth, and the same moment
   put('peopleAt', (was, front, g, V, B) => { const n = front.length; was(front, g, V, B); if (!mine()) return; const S = w.set, W4 = w.watch4, Q = Object.values(w.people || {}), swap = (z, fn) => { const i = front.findIndex((q, i) => i >= n && Math.abs(q[0] - z) < 1e-6); if (i >= 0) front[i] = [front[i][0], fn]; };
     S.doors?.forEach((d, i) => { if (w.doorO4[i] >= .01) swap(-8 + i * .1, () => door(w, g, V, i, w.doorO4[i], () => { for (const q of Q) if (!q.gone && q.b.z < 0 && Math.abs(q.b.x - S.at['door' + i].x) < .8) { w.inside4 = q.inside = 1; try { w.drawPerson(g, w.at(q.b.z), q); } finally { w.inside4 = q.inside = 0; } } })); });
-    if (S.cut && w.shown?.paper) swap(S.cut.z + .001, () => onDesk(w, M, g)); if (W4?.rope && W4.ready) swap(1.05, () => strung(w, g, W4)); });
+    if (S.cut && w.shown?.paper) swap(S.cut.z + .001, () => onDesk(w, M, g)); if (W4?.rope && W4.ready) swap(1.05, () => strung(w, g, W4)); if (S.id === 'school-hall' && w.shown?.bare) front.push([S.at.door1.z - .01, () => stood(w, g)]); });
 }
 // a place on somebody else, said for the one who reaches for it: everybody is drawn in the size of the depth that they stand at, so it is where that place is seen, at the depth his own hand gets to
 function before(w, b, of, p) { const A = w.at(of.z), z = b.z + .30, B = w.at(b.z); return { x: w.set.middle + (A.x(p[0]) - B.x(w.set.middle)) / B.S, y: (B.y(0, z) - A.y(p[1], p[2])) / B.S, z }; }
