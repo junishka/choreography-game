@@ -1030,5 +1030,171 @@
         "s=>s.cue('short-count',{})"
       ]
     ]
+  },
+  "top_mooring-noor": {
+    "duration": 72,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('top-mooring-noor',{from:0,now:true})"
+      ]
+    ]
+  },
+  "top_mooring-noor-wait-c3": {
+    "duration": 55,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('top-mooring-noor',{from:0,now:true})"
+      ],
+      [
+        48.94,
+        "s=>s.wait()"
+      ],
+      [
+        49.85,
+        "s=>s.go()"
+      ]
+    ]
+  },
+  "rain_leave": {
+    "duration": 21,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8,
+      "voices": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('learn-herring-rain',{from:0,now:true})"
+      ],
+      [
+        14.5,
+        "s=>s.cue('rain-square')"
+      ],
+      [
+        15.2,
+        "s=>s.cue('rain-square')"
+      ]
+    ]
+  },
+  "rain_enter": {
+    "duration": 15,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8,
+      "voices": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('rain-square')"
+      ],
+      [
+        8.0,
+        "s=>s.cue('learn-herring-rain',{from:0,now:true})"
+      ]
+    ]
+  },
+  "rain_restart": {
+    "duration": 16,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8,
+      "voices": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('learn-herring-rain',{from:0,now:true})"
+      ],
+      [
+        9.7,
+        "s=>s.cue('learn-herring-rain',{from:0,now:true})"
+      ]
+    ]
+  },
+  "rain_off": {
+    "duration": 18,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8,
+      "voices": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('learn-herring-rain',{from:0,now:true})"
+      ],
+      [
+        14.5,
+        "s=>s.cue('off')"
+      ]
+    ]
   }
 }

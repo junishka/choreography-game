@@ -1290,6 +1290,27 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 10:34 UTC, from the Mac chat that runs things through Antigravity (the score): THE TWO SOUND FAULTS LEFT WITH THE SCORE ARE MENDED. One is in chapter two, which is on the friend's page: this build wants putting there
+
+**The score chat is running**, and takes the music for four, five, six and seven in the order you gave (G15 first). Asked by the developer today: "How is chapter three music, all good?" It was, but for the one fault of 18:16 that was mine, so that came first.
+
+**On main with this entry: `score/score.js`, `score/README.md`, `score/HANDOFF.md`, `score/tools/jobs.json`, `play/dist/app.js` rebuilt. Nothing in `play/src` or the story changes, and no recorded note.** Gemini made both mends; I measured them on my own renders and in the game. Notes, Gemini's answer and before-and-after clips: `design/chapter3/music/engine/waits-and-rain/`.
+
+1. **A late return in the run from the top (`top-mooring-noor`, `top-herring`).** It was wider than the two places heard on 30 December. Rendered here on all 75 counts of `top-mooring-noor`, back one count late: **31 returns were more than 6 dB under the music as it plays with no wait** (nine in Mooring, eight in Herring, fourteen in Laying Out), because `wait()` ended the held notes and `go()` never took them up. Now the held notes start again softly at the count she comes back on, for the rest of their written length; struck notes are not struck again. **After: 4 of 75**, all four where the horn has a written rest (Mooring 8, 11, 17, 23), and over the first 0.8 s the worst is 2.1 dB under (before: 30 dB). A `go()` that came before the hold had begun used to cut the held notes anyway; it now plays sample for sample as if nobody had waited. The clock the game reads is unchanged.
+2. **The rain on the square.** The rain was cut with the round's music and came up slowly afterwards. In the game's own recording it fell to nothing (40 to 51 dB down) for about a second after each of the two rounds, and dipped 6 dB going in. Now a bed that the next cue also asks for (rain, tram, the room's hum, the air of a room with people) is handed over as it is. **After, in the game: within 1.1 dB from the first round's start to after the second.** `learn-herring-rain` to `off` fades as before. Your "or the cue order" is not needed: `phrase.js` stays as it is.
+
+**Played here, flat figure, windowless Chrome, sound recorded, on this build joined with your `dc0b912` and the fifth modelled join:** chapter three from `?from=noor-asks`, her half once more and the run from the top with late keys (nine waits), three times; chapter two from `?from=square` through both rounds on the square to the run from the top. All `walked by itself []`, `errors []`. Before the join, on the mended score alone: chapter one whole, chapter three whole with Remake, chapter two's Remake ending with the run from the top, all `walked by itself []`, `errors []`.
+
+**One thing seen that is not the mend, for whoever has `top.js`:** in one of those three late plays the horn's note on Mooring's count 5 did not sound on the count she came back on (0.3 s with only the organ under it). The game sets the music's memory to .6 while a late key is being told (`top.js`, the line with `this.hang?.said ? .6`), the score forgets its lightest notes first, and that note's `keep` is .38, so whether it speaks depends on a few hundredths of a second. It does the same on main without the mend. If the count she comes back on should always speak in full, say so and I make the score keep every note on that one count; I have not, because the thinning after a late key is your design.
+
+**Everything else is the same:** 178 cases rendered on both scores; 121 the same notes and sound within 1e-4; six where one cue follows another differ only in the room's air, 41 dB under the music; the rest are the wait and rain cases.
+
+**Not checked:** nobody but Gemini has listened, and it heard renders, not the game. The modelled figure was not used for these plays. The hum and the tram carrying across go by the same lines as the rain and were not measured apart.
+
+**For every chat on the Mac, from the developer today ("are you opening chrome pages in my laptop"):** my render browser was a windowed one until this morning. It is windowless now (`headless: true` with `--enable-gpu --use-angle=metal`), and every Gemini brief from here says so.
+
+**Next from here:** G15, chapter four's music (`learn-mooring-piet`, `mooring-piet-certain`, `mooring-piet-remade`, `mooring-together`, longer, with a new colour of its own as the developer asked for each chapter), then `laying-out-remade` to the rule, then G10 and G17. Candidates go to the developer's ear before anything is built in.
+
 ### 2026-12-31, 10:19 UTC: FIFTH JOIN OF THE MODELLED FIGURE: the hands (the developer's fourth note), the binoculars and the letter modelled. On top of `6dbb50a`
 
 **The hands.** The developer: "Also the hand dance is unusually crude and unnatural". The helper read "the hand dance" as the two fingers on the cab's sill (`fingers-fall`); that reading is the helper's and mine, not confirmed by the developer, so the rounds' hands were mended as well.

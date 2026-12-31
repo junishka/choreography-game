@@ -1107,11 +1107,14 @@ class Rig {
   playBand(inst, dest, n) {
     const all = this.takes[inst]; if (!all?.length) return null; this.bandRoom();
     const w = n.take || {}, off = (x) => Math.abs(x.midi - n.midi) * 100 + (x.chord !== w.chord ? 1e4 : 0) + (!!x.fade !== !!w.fade ? 20 : 0) + Math.abs(x.dur - n.full) * (x.dur < n.full ? 12 : 8) + (x.prev !== undefined && w.prev !== undefined && x.prev !== w.prev ? 2 : 0) + (x.br && w.br ? Math.abs(x.br - w.br) : 0);
-    const take = all.reduce((a, b) => (off(b) < off(a) ? b : a)), { ctx } = this, s = ctx.createBufferSource(), out = ctx.createGain(), rate = 2 ** ((n.midi - take.midi) / 12), length = (take.buffer.duration - take.from) / rate, ring = inst === 'band-marimba' && n.dur > .3, whole = ring || !!w.fade || n.dur >= take.dur - .03, peak = n.vel * n.gain * take.gain;
+    const take = all.reduce((a, b) => (off(b) < off(a) ? b : a)), { ctx } = this, s = ctx.createBufferSource(), out = ctx.createGain(), rate = 2 ** ((n.midi - take.midi) / 12);
+    const offSec = n.tie && n.offset > 0 ? clamp(n.offset, 0, Math.max(0, take.dur - Math.min(n.dur, .35) - .05)) : 0;
+    const remTake = take.dur - offSec, length = Math.max(.05, (take.buffer.duration - take.from) / rate - offSec), ring = inst === 'band-marimba' && n.dur > .3, whole = ring || !!w.fade || n.dur >= remTake - .03, peak = n.vel * n.gain * take.gain;
     s.buffer = take.buffer; s.playbackRate.value = rate; if (s.detune) { s.detune.setValueAtTime(n.det, n.t); s.detune.linearRampToValueAtTime(n.detEnd, n.t + n.dur); }
-    out.gain.value = 0; out.gain.setValueAtTime(n.m > .02 ? 0 : peak, n.t); if (n.m > .02) out.gain.setTargetAtTime(peak, n.t, .03 * n.m); if (!whole) out.gain.setTargetAtTime(0, Math.max(n.t + .02, n.t + n.dur - .035), .045);
-    s.connect(out).connect(dest); const end = n.t + (whole ? length : Math.min(length, n.dur + .36)); s.start(n.t, take.from); s.stop(end);
-    const note = { start: n.t, end, done: false, fadeAt: (at, tau = .03) => { if (note.done) return; glide(out.gain, 0, Math.max(ctx.currentTime, at || 0), tau); }, stop: (at) => { if (note.done) return; const k = Math.max(ctx.currentTime, at || 0); if (k < n.t) { out.gain.cancelScheduledValues(0); out.gain.setValueAtTime(0, k); try { s.stop(k); } catch {} note.done = true; } else { glide(out.gain, 0, k, .006); try { s.stop(k + .045); } catch {} } } }; s.onended = () => { out.disconnect(); note.done = true; }; return note;
+    const openTau = n.tie ? .04 : n.m > .02 ? .03 * n.m : 0, relAt = Math.max(n.t + .02, n.t + n.dur - .035);
+    out.gain.value = 0; out.gain.setValueAtTime(openTau ? 0 : peak, n.t); if (openTau) out.gain.setTargetAtTime(peak, n.t, openTau); if (!whole) out.gain.setTargetAtTime(0, relAt, .045);
+    s.connect(out).connect(dest); const end = n.t + (whole ? length : Math.min(length, n.dur + .36)); s.start(n.t, take.from + offSec * rate); s.stop(end);
+    const note = { start: n.t, end, done: false, fadeAt: (at, tau = .03) => { if (note.done) return; glide(out.gain, 0, Math.max(ctx.currentTime, at || 0), tau); }, unfade: (at) => { if (note.done || ctx.currentTime >= at) return; out.gain.cancelScheduledValues(at); if (!whole) out.gain.setTargetAtTime(0, relAt, .045); }, stop: (at) => { if (note.done) return; const k = Math.max(ctx.currentTime, at || 0); if (k < n.t) { out.gain.cancelScheduledValues(0); out.gain.setValueAtTime(0, k); try { s.stop(k); } catch {} note.done = true; } else { glide(out.gain, 0, k, .006); try { s.stop(k + .045); } catch {} } } }; s.onended = () => { out.disconnect(); note.done = true; }; return note;
   }
 
   /** The chairs of the arrangement 'piano', put out only when it plays. */
@@ -1133,10 +1136,10 @@ class Rig {
   playRecording(take, inst, dest, n) {
     const { ctx } = this, s = ctx.createBufferSource(), out = ctx.createGain(), pitched = take.midi != null, rate = pitched ? 2 ** ((n.midi - take.midi) / 12) : .98 + .04 * n.seed;
     s.buffer = take.buffer; s.playbackRate.value = rate; if (pitched && s.detune) { const own = -(take.cents || 0); s.detune.setValueAtTime(n.det + own, n.t); s.detune.linearRampToValueAtTime(n.detEnd + own, n.t + n.dur); }
-    const peak = TRIM[inst] * 1.6 * n.vel * n.gain / (n.level ? take.level : take.peak), whole = (take.buffer.duration - take.from) / rate, struck = STRUCK.includes(inst), open = !pitched ? .001 : struck ? .0015 + .02 * n.m : .025 + .08 * n.m, shut = !pitched ? .008 : struck ? .11 : inst === 'pedal' ? .16 : .1, dur = pitched ? Math.min(n.dur, whole - .3) : whole;
-    out.gain.value = 0; out.gain.setValueAtTime(0, n.t); out.gain.setTargetAtTime(peak, n.t, open); out.gain.setTargetAtTime(0, n.t + dur - (pitched ? 0 : .03), shut);
-    s.connect(out).connect(dest); const end = n.t + dur + (pitched ? Math.min(.3 + shut * 5, .8) : .05); s.start(n.t, take.from); s.stop(end);
-    const note = { start: n.t, end, done: false, fadeAt: (at, tau = .03) => { if (note.done) return; glide(out.gain, 0, Math.max(ctx.currentTime, at || 0), tau); }, stop: (at) => { if (note.done) return; const k = Math.max(ctx.currentTime, at || 0); if (k < n.t) { out.gain.cancelScheduledValues(0); out.gain.setValueAtTime(0, k); try { s.stop(k); } catch {} note.done = true; } else { glide(out.gain, 0, k, .006); try { s.stop(k + .045); } catch {} } } }; s.onended = () => { out.disconnect(); note.done = true; }; return note;
+    const peak = TRIM[inst] * 1.6 * n.vel * n.gain / (n.level ? take.level : take.peak), whole = (take.buffer.duration - take.from) / rate, offSec = n.tie && n.offset > 0 && pitched ? clamp(n.offset, 0, Math.max(0, whole - .5)) : 0, struck = STRUCK.includes(inst), open = !pitched ? .001 : n.tie ? .04 : struck ? .0015 + .02 * n.m : .025 + .08 * n.m, shut = !pitched ? .008 : struck ? .11 : inst === 'pedal' ? .16 : .1, dur = pitched ? Math.min(n.dur, Math.max(.05, whole - offSec - .3)) : whole, relAt = n.t + dur - (pitched ? 0 : .03);
+    out.gain.value = 0; out.gain.setValueAtTime(0, n.t); out.gain.setTargetAtTime(peak, n.t, open); out.gain.setTargetAtTime(0, relAt, shut);
+    s.connect(out).connect(dest); const end = n.t + dur + (pitched ? Math.min(.3 + shut * 5, .8) : .05); s.start(n.t, take.from + offSec * rate); s.stop(end);
+    const note = { start: n.t, end, done: false, fadeAt: (at, tau = .03) => { if (note.done) return; glide(out.gain, 0, Math.max(ctx.currentTime, at || 0), tau); }, unfade: (at) => { if (note.done || ctx.currentTime >= at) return; out.gain.cancelScheduledValues(at); out.gain.setTargetAtTime(0, relAt, shut); }, stop: (at) => { if (note.done) return; const k = Math.max(ctx.currentTime, at || 0); if (k < n.t) { out.gain.cancelScheduledValues(0); out.gain.setValueAtTime(0, k); try { s.stop(k); } catch {} note.done = true; } else { glide(out.gain, 0, k, .006); try { s.stop(k + .045); } catch {} } } }; s.onended = () => { out.disconnect(); note.done = true; }; return note;
   }
 
   /** Synthesised twin-gong studio telephone: two strokes close together and a natural metallic tail, heard across a room. */
@@ -1438,13 +1441,14 @@ class Rig {
     const out = ctx.createGain(); out.gain.value = 0; out.connect(dest);
     const src = [], nodes = [out];
     const off = t + dur;
+    let relAt = null, relTau = 0;
     const env = (a, decay, sus, rel) => {
-      const A = a * (1 + 5 * soft) + .05 * m, R = rel * (1 + 3.2 * m);
+      const A = n.tie ? .12 : a * (1 + 5 * soft) + .05 * m, R = rel * (1 + 3.2 * m);
       const hold = Math.min(A, dur * .8);
       out.gain.setValueAtTime(0, t);
       out.gain.setTargetAtTime(peak, t, A / 3);
       if (sus < 1) out.gain.setTargetAtTime(peak * sus, t + hold * 1.4 < off ? t + hold * 1.4 : off - .001, decay);
-      out.gain.setTargetAtTime(0, off, R / 3);
+      relAt = off; relTau = R / 3; out.gain.setTargetAtTime(0, off, relTau);
       return off + R * 3.4;
     };
     const osc = (w, freq, cents, a, vib, scoop = 0) => {
@@ -1586,7 +1590,7 @@ class Rig {
     for (const s of src) { s.offs !== undefined ? s.start(t, s.offs) : s.start(t); s.stop(end); }
     let live = src.length, ended = false;
     const clean = () => { if (--live <= 0 && !ended) { ended = true; nodes.forEach((x) => x.disconnect()); vibs?.forEach(([l, x]) => { try { l.disconnect(x); } catch {} }); note.done = true; } };
-    const note = { start: t, end, done: false, fadeAt: (at, tau = .03) => { if (note.done) return; glide(out.gain, 0, Math.max(ctx.currentTime, at || 0), tau); }, stop: (at) => { if (note.done) return; const k = Math.max(ctx.currentTime, at || 0); if (k < t) { out.gain.cancelScheduledValues(0); out.gain.setValueAtTime(0, k); for (const s of src) try { s.stop(k); } catch {} note.done = true; } else { glide(out.gain, 0, k, .006); for (const s of src) try { s.stop(k + .045); } catch {} } } };
+    const note = { start: t, end, done: false, fadeAt: (at, tau = .03) => { if (note.done) return; glide(out.gain, 0, Math.max(ctx.currentTime, at || 0), tau); }, unfade: (at) => { if (note.done || ctx.currentTime >= at) return; out.gain.cancelScheduledValues(at); if (relAt != null && relAt >= at) out.gain.setTargetAtTime(0, relAt, relTau); }, stop: (at) => { if (note.done) return; const k = Math.max(ctx.currentTime, at || 0); if (k < t) { out.gain.cancelScheduledValues(0); out.gain.setValueAtTime(0, k); for (const s of src) try { s.stop(k); } catch {} note.done = true; } else { glide(out.gain, 0, k, .006); for (const s of src) try { s.stop(k + .045); } catch {} } } };
     for (const s of src) s.onended = clean;
     return note;
   }
@@ -1709,7 +1713,7 @@ class Engine {
     });
     layer.seats = {}; if (this.s.g) for (const v of [0, TAPE]) if (cue.only ? layer.on[v] : v === 0) layer.seats[v] = Object.fromEntries((this.s.band && v === 0 ? ['organ', 'pedal', ...['marimba', 'organ', 'bassclar', 'clarinet', 'viola', 'voice', ...(cue.stretches ? ['horn'] : [])].map((x) => `band-${x}`)] : ['lead', 'hand', 'low', 'organ', 'pedal', 'bassclar', 'viola', 'marimba']).map((k) => {
       const gate = g(0), fade = g(0); gate.connect(fade).connect(this.rig.seat(k).input); glide(fade.gain, 1, at - .05, old && !bar && !cutOld ? cue.fade / 4 : .02); return [k, { gate, fade }]; }));
-    if (cue.bed || cue.tram || cue.people || cue.rain) this.startBed(layer);
+    if (cue.bed || cue.tram || cue.people || cue.rain) this.startBed(layer, old);
     if (old) {
       if (cutOld) this.endLayer(old, this.ctx.currentTime + .01, old.cue.cut, true);
       else if (old.t0 > t) this.endLayer(old, Math.max(t, at - .06), .1); /* it had not begun: withdraw it */
@@ -1735,34 +1739,48 @@ class Engine {
     const l = this.current; if (!l) return;
     l.eleven = mode || l.cue.eleven; this.compose(l); this.voicesChanged();
   }
-  startBed(layer) {
-    const { ctx, rig } = this, bus = rig.g(0), lp = rig.bq('lowpass', 520, .5);
-    const oscs = [[45, -3], [45, 4], [50, 2], [57, -2]].map(([mm, c], i) => {
-      const o = ctx.createOscillator(); o.setPeriodicWave(rig.waves.organB); o.frequency.value = mtof(mm); o.detune.value = c;
-      const a = rig.g([.35, .35, .3, .12][i]), p = ctx.createStereoPanner(); p.pan.value = [-.5, .5, 0, .2][i];
-      o.connect(a).connect(p).connect(lp); o.start(layer.t0); return o;
-    });
-    lp.connect(bus); bus.connect(rig.dry); bus.connect(rig.wetIn);
-    const cue = layer.cue; oscs.length && glide(lp.frequency, cue.bed ? 520 : 20, layer.t0, .01);
-    glide(bus.gain, 1, layer.t0, 1.8);
-    const held = rig.g(.026 * cue.bed); lp.disconnect(); lp.connect(held).connect(bus);
+  makeBedPart(kind, val, t0) {
+    const { ctx, rig } = this, bus = rig.g(0), oscs = [];
+    bus.connect(rig.dry); bus.connect(rig.wetIn); glide(bus.gain, 1, t0, 1.8);
     const hum = (type, f, q, a, wobble) => { // noise floors: a tram's motion, a cassette's hiss
       const n = ctx.createBufferSource(), b = rig.bq(type, f, q), ga = rig.g(a), o = ctx.createOscillator(), d = rig.g(a * wobble);
-      n.buffer = rig.noise; n.loop = true; o.frequency.value = .23; o.connect(d).connect(ga.gain); n.connect(b).connect(ga).connect(bus); n.start(layer.t0); o.start(layer.t0); oscs.push(n, o);
+      n.buffer = rig.noise; n.loop = true; o.frequency.value = .23; o.connect(d).connect(ga.gain); n.connect(b).connect(ga).connect(bus); n.start(t0); o.start(t0); oscs.push(n, o);
     };
-    if (cue.tram) { hum('lowpass', 130, .8, .2 * cue.tram, .35); hum('bandpass', 420, .7, .022 * cue.tram, .5); }
-    if (cue.rain) {
+    if (kind === 'bed') {
+      const lp = rig.bq('lowpass', 520, .5), held = rig.g(.026 * val);
+      [[45, -3], [45, 4], [50, 2], [57, -2]].forEach(([mm, c], i) => {
+        const o = ctx.createOscillator(); o.setPeriodicWave(rig.waves.organB); o.frequency.value = mtof(mm); o.detune.value = c;
+        const a = rig.g([.35, .35, .3, .12][i]), p = ctx.createStereoPanner(); p.pan.value = [-.5, .5, 0, .2][i];
+        o.connect(a).connect(p).connect(lp); o.start(t0); oscs.push(o);
+      });
+      lp.connect(held).connect(bus);
+    } else if (kind === 'tram') {
+      hum('lowpass', 130, .8, .2 * val, .35); hum('bandpass', 420, .7, .022 * val, .5);
+    } else if (kind === 'rain') {
       /* Cold outdoor rain on cobbles and soft distant harbour air, decorrelated stereo. */
       for (const [pan, off, f1, f2] of [[-.55, .1, 1450, 3900], [.55, .9, 1720, 4400]]) {
-        const n = ctx.createBufferSource(), b1 = rig.bq('bandpass', f1, .45), b2 = rig.bq('bandpass', f2, .8), g1 = rig.g(.013 * cue.rain), g2 = rig.g(.0045 * cue.rain), p = ctx.createStereoPanner();
+        const n = ctx.createBufferSource(), b1 = rig.bq('bandpass', f1, .45), b2 = rig.bq('bandpass', f2, .8), g1 = rig.g(.013 * val), g2 = rig.g(.0045 * val), p = ctx.createStereoPanner();
         n.buffer = rig.noise; n.loop = true; p.pan.value = pan;
         n.connect(b1).connect(g1).connect(p); n.connect(b2).connect(g2).connect(p); p.connect(bus);
-        n.start(layer.t0, off); oscs.push(n);
+        n.start(t0, off); oscs.push(n);
       }
-      hum('lowpass', 150, .7, .018 * cue.rain, .25);
+      hum('lowpass', 150, .7, .018 * val, .25);
+    } else if (kind === 'people') {
+      hum('lowpass', 900, .5, .0022 * val, .2); /* the air of a room with people in it */
     }
-    if (cue.people) hum('lowpass', 900, .5, .0022 * cue.people, .2); /* the air of a room with people in it */
-    layer.bed = { bus, oscs };
+    return { bus, oscs, base: val, cur: val, t0 };
+  }
+  startBed(layer, old = null) {
+    const parts = {}, now = this.ctx.currentTime, keepOld = old?.bed?.parts && old.end === Infinity && old.endSilenceAt == null;
+    for (const k of ['bed', 'tram', 'rain', 'people']) {
+      const want = layer.cue[k]; if (!want) continue;
+      const prev = keepOld ? old.bed.parts[k] : null;
+      if (prev && prev.t0 <= now + .02) {
+        delete old.bed.parts[k]; parts[k] = prev;
+        if (Math.abs(want - prev.cur) > 1e-4) { glide(prev.bus.gain, want / prev.base, Math.max(now + .01, prev.t0 + .01), .25); prev.cur = want; }
+      } else parts[k] = this.makeBedPart(k, want, layer.t0);
+    }
+    layer.bed = { parts };
   }
   endLayer(layer, at, fade, cut = false) {
     const tau = Math.max(.02, fade / 6), now = this.ctx.currentTime;
@@ -1778,7 +1796,7 @@ class Engine {
       }
     }
     [...layer.gains, ...Object.values(layer.seats).flatMap(Object.values)].forEach(({ fade: f }) => glide(f.gain, 0, at, tau));
-    if (layer.bed) glide(layer.bed.bus.gain, 0, at, tau);
+    if (layer.bed) for (const p of Object.values(layer.bed.parts)) glide(p.bus.gain, 0, at, tau);
     layer.reap = at + tau * 13; layer.fadeUntil = cut ? at : at + tau * 6;
   }
   silence(fade, useCut = false) {
@@ -1890,6 +1908,7 @@ class Engine {
     const prevStep = Math.max(0, holdStep - STEPS), s = stretchForStep(l.stretches, prevStep);
     const chord = chordAtStretchStep(l.stretches, prevStep);
     // Cancel any already-scheduled future piece notes >= holdStep, and cleanly release any crossing note at holdTime
+    const faded = [];
     for (const n of l.notes) {
       if (n.done || n.vamp || n.pieceStep == null) continue;
       if (n.pieceStep >= holdStep) {
@@ -1897,11 +1916,12 @@ class Engine {
         n.stop(now);
       } else if (n.end > holdTime + .05) {
         n.fadeAt?.(holdTime, .03);
+        faded.push(n);
       }
     }
     if (l.next > holdStep) l.next = holdStep;
     for (const sub of this.subs) { const at = sub.at.get(l); if (at != null && at > holdStep) sub.at.set(l, holdStep); }
-    l.activeWait = { step: holdStep, start: holdTime, end: Infinity, stretchIdx: s.idx, stretchId: s.id, chord, unit: s.unit, pd: s.pd, vampNext: 0 };
+    l.activeWait = { step: holdStep, start: holdTime, end: Infinity, stretchIdx: s.idx, stretchId: s.id, chord, unit: s.unit, pd: s.pd, vampNext: 0, faded };
     this.tick();
     return this.heardTime(holdTime);
   }
@@ -1911,6 +1931,7 @@ class Engine {
     const w = l.activeWait, now = this.ctx.currentTime;
     if (now < w.start - WAIT_MARGIN) {
       for (const n of l.notes) if (!n.done && n.vamp) { if (n.rec) n.rec.cancelled = true; n.stop(now); }
+      if (w.faded) for (const n of w.faded) n.unfade?.(w.start);
       l.activeWait = null;
       this.tick();
       return this.heardTime(w.start);
@@ -1923,10 +1944,29 @@ class Engine {
       if (n.start >= resumeTime - .005) { if (n.rec) n.rec.cancelled = true; n.stop(now); }
       else if (n.end > resumeTime + .04) n.fadeAt?.(resumeTime, .025);
     }
-    w.end = resumeTime; w.dur = resumeTime - w.start;
+    w.end = resumeTime; w.dur = resumeTime - w.start; w.resumed = false; w.faded = null;
     l.waits.push(w); l.activeWait = null;
     this.tick();
     return this.heardTime(resumeTime);
+  }
+  /** Take up again, softly, any sustained notes that would still be sounding at step after a wait ends. */
+  resumeTies(l, step, resumeTime, now) {
+    if (!l.stretches || step <= l.p0 || step >= l.stretchEnd) return;
+    const tH = pieceSecAt(l.stretches, step), sH = stretchForStep(l.stretches, step);
+    const startQ = Math.max(Math.ceil(l.p0 / STEPS) * STEPS, Math.floor((step - 64) / STEPS) * STEPS);
+    for (let Q = startQ; Q < step; Q += STEPS) {
+      const sQ = stretchForStep(l.stretches, Q), tQ = pieceSecAt(l.stretches, Q);
+      const list = writtenStretch(l, 0, Q);
+      list.forEach((e, k) => {
+        const inst = l.cue.play[0] || e.inst || INST[0];
+        if (e.ring || inst === 'band-marimba' || inst === 'marimba' || inst === 'piano') return;
+        const startSec = tQ + ((e.late || 0) + (e.after || 0)) * sQ.pd;
+        const origDur = e.sec ?? e.d * sQ.pd, rem = startSec + origDur - tH;
+        if (rem <= .08) return;
+        this.note(l, 0, { ...e, late: 0, after: 0, start: false, free: true, sec: rem, full: origDur, offset: Math.max(0, tH - startSec), tie: true, pd: sQ.pd },
+          step, k + 100 + (step - Q), resumeTime, now, { pieceStep: step, stretch: sH.id, tie: true, origStep: Q, origK: k });
+      });
+    }
   }
   tickVamp(l, now, until) {
     const list = l.activeWait ? [...l.waits, l.activeWait] : l.waits;
@@ -2074,20 +2114,21 @@ class Engine {
             if (this.current === l) this.onEnd?.(l.id, endAt);
             if (l.cue.ending) {
               l.endSilenceAt = endAt + (l.cue.ending === 'mooring-noor' ? 2.6 : 3.8);
-              if (l.bed) glide(l.bed.bus.gain, 0, l.endSilenceAt, l.cue.ending === 'mooring-noor' ? .35 : .55);
+              if (l.bed) for (const p of Object.values(l.bed.parts)) glide(p.bus.gain, 0, l.endSilenceAt, l.cue.ending === 'mooring-noor' ? .35 : .55);
             }
           }
           if (!l.cue.ending) this.people(l, l.next, this.timeAt(l, l.next), now);
           l.next++; continue; // the players have stopped; the room stays on unless the cue ends in silence
         }
+        if (l.stretches) for (const w of l.waits) if (!w.resumed && w.step === l.next) { w.resumed = true; this.resumeTies(l, w.step, this.timeAt(l, w.step), now); }
         this.pulse(l, l.next++, now);
       }
       for (const n of l.notes) if (n.done) l.notes.delete(n);
       if (now > (l.reap ?? Infinity)) {
-        l.notes.forEach((n) => n.stop(now + .02)); l.bed?.oscs.forEach((o) => o.stop(now + .02));
+        l.notes.forEach((n) => n.stop(now + .02));
+        if (l.bed) for (const p of Object.values(l.bed.parts)) { p.oscs.forEach((o) => o.stop(now + .02)); p.bus.disconnect(); }
         l.dead = true; const old = l;
         [...old.gains, ...Object.values(old.seats).flatMap(Object.values)].forEach(({ gate, fade }) => { gate.gain.cancelScheduledValues(now); fade.disconnect(); });
-        old.bed?.bus.disconnect();
       }
     }
     if (this.layers.some((l) => l.dead)) this.layers = this.layers.filter((l) => !l.dead);
@@ -2136,19 +2177,20 @@ class Engine {
     if (e.optional && !this.rig.takes[inst]?.length) return;
     if (handed && (e.inst === 'inbreath' || (e.inst === 'pedal' && handed !== 'fingertip'))) return;
     if (e.late || e.after) t += ((e.late || 0) + (e.after || 0)) * pd;
-    const r1 = this.h(P, v, 1 + k * 16), r2 = this.h(P, v, 2), r3 = this.h(P, v, 3);
+    const hP = meta?.origStep ?? P, hK = meta?.origK ?? k;
+    const r1 = this.h(hP, v, 1 + hK * 16), r2 = this.h(hP, v, 2), r3 = this.h(hP, v, 3);
     // thinning for quiet cues: structural notes stay; which others speak changes each round
     if (!long && e.w < 1 && e.w * .75 + r3 * .25 < (1 - cue.density) * .95) return;
     // forgetting wears the piece down to its ground: first the notes between, then the figure, then the tune's
     // passing notes. The low notes and the first and last note of each phrase stay, so that the count can always be found
     if (m > 0 && m + (r1 - .5) * .16 > (e.keep ?? .3 + .5 * e.w)) return;
-    const c = P / 2, wander = Math.sin(c * (.071 + v * .0113) + v * 2.1) * .65 + Math.sin(c * (.173 + v * .017) + v * 4.4) * .35;
-    const shift = m ** 1.5 * pd * (e.start || e.keep > 1 ? .12 : .4) * (wander + (r2 - .5) * .7); // unsure hands hesitate; they do not lose the pulse
+    const c = hP / 2, wander = Math.sin(c * (.071 + v * .0113) + v * 2.1) * .65 + Math.sin(c * (.173 + v * .017) + v * 4.4) * .35;
+    const shift = e.tie ? 0 : m ** 1.5 * pd * (e.start || e.keep > 1 ? .12 : .4) * (wander + (r2 - .5) * .7); // unsure hands hesitate; they do not lose the pulse
     // and before any of that, people (see PLAYERS)
-    const who = PLAYERS[v], H = cue.human * 1.6, F = l.score.F, own = !e.inst || v === 0, leap = own && this.lastMidi[v] ? e.midi - this.lastMidi[v] : 0;
-    const [ms, bent] = habit(v, P, F, e.midi, leap, this.ruth, e.inst); if (own && e.inst !== 'pedal') this.lastMidi[v] = e.midi;
-    const late = ms + together(P, F) + who.hand * (1 + .8 * (P % F) / F) * this.bell(P, v, 20 + k); if (v === 0 && !e.inst) this.ruth = late;
-    const body = (H * late + this.leanFor(l)) / 1000;
+    const who = PLAYERS[v], H = cue.human * 1.6, F = l.score.F, own = !e.inst || v === 0, leap = !e.tie && own && this.lastMidi[v] ? e.midi - this.lastMidi[v] : 0;
+    const [ms, bent] = e.tie ? [0, 0] : habit(v, P, F, e.midi, leap, this.ruth, e.inst); if (!e.tie && own && e.inst !== 'pedal') this.lastMidi[v] = e.midi;
+    const late = e.tie ? 0 : ms + together(P, F) + who.hand * (1 + .8 * (P % F) / F) * this.bell(P, v, 20 + k); if (!e.tie && v === 0 && !e.inst) this.ruth = late;
+    const body = e.tie ? 0 : (H * late + this.leanFor(l)) / 1000;
     const baseDur = l.tempoMap ? Math.max(pd * .5, this.timeAt(l, P + e.d) - t) : e.d * pd;
     let at = t + shift + body, dur = e.sec ?? baseDur * (long ? 1 : cue.sustain * (e.d === 1 ? .94 : .97)) * (1 + .05 * H * this.bell(P, v, 30));
     if (e.ring && inst === 'marimba') dur = .45; else if (inst.startsWith('band-') && e.sec == null) dur = baseDur; else if (['marimba', 'foot', 'knuckle', 'fingertip', 'kick', 'rail'].includes(inst)) dur = .2;
@@ -2163,13 +2205,13 @@ class Engine {
       dur -= Math.max(0, now + .004 - at); at = now + .004;
     }
     // drifting out of tune
-    const pitch = Math.sin(c * (.047 + v * .009) + v * 1.3) * 9 + (this.h(P, v, 4) - .5) * 8;
-    const det = pitch * m ** 1.5 + H * (who.tune + bent), detEnd = det + (this.h(P, v, 5) - .62) * 8 * m ** 1.7;
+    const pitch = Math.sin(c * (.047 + v * .009) + v * 1.3) * 9 + (this.h(hP, v, 4) - .5) * 8;
+    const det = pitch * m ** 1.5 + H * (who.tune + bent), detEnd = det + (this.h(hP, v, 5) - .62) * 8 * m ** 1.7;
     const midi = e.midi + 12 * (cue.octave[v] || 0);
     // weight: a figure fades a little as it turns to wallpaper and is played afresh when something changes; arms tire
-    const half = (P % (F / 2)) / (F / 2), arms = v === 5 ? 1 - .14 * (P % 80) / 80 : 1;
-    const vel = (cue.flat ? .72 : e.vel) * arms * Math.max(.35, 1 + H * (.05 - .1 * half + who.touch * .6 * this.bell(P, v, 32 + k))) * (1 - .3 * m * this.h(P, v, 7));
-    const note = this.rig.play(inst, (!handed && l.seats[v]?.[e.seat] || l.gains[v]).gate, { take: e.take, full: e.sec ?? baseDur, t: at, dur, midi, vel, gain: e.gain ?? 1, level: e.level, m, bright: cue.bright, det, detEnd, seed: this.h(P, v, 8) });
+    const half = (hP % (F / 2)) / (F / 2), arms = v === 5 ? 1 - .14 * (hP % 80) / 80 : 1;
+    const vel = (cue.flat ? .72 : e.vel) * arms * Math.max(.35, 1 + H * (.05 - .1 * half + who.touch * .6 * this.bell(hP, v, 32 + hK))) * (1 - .3 * m * this.h(hP, v, 7));
+    const note = this.rig.play(inst, (!handed && l.seats[v]?.[e.seat] || l.gains[v]).gate, { take: e.take, full: e.full ?? e.sec ?? baseDur, offset: e.offset || 0, tie: !!e.tie, t: at, dur, midi, vel, gain: e.gain ?? 1, level: e.level, m, bright: cue.bright, det, detEnd, seed: this.h(hP, v, 8) });
     if (meta) { if (meta.pieceStep != null) note.pieceStep = meta.pieceStep; if (meta.vamp) note.vamp = true; }
     l.notes.add(note);
     if (e.start && !handed && cue.people && P !== l.p0 && (v === 1 || v === 2 || v === 3)) { // the breath, or the bow, before the note
@@ -2177,7 +2219,7 @@ class Engine {
       if (from > now + .01 && this.h(P, v, 41) < .75) l.notes.add(this.rig.play(v === 3 ? 'bow' : 'gasp', l.gains[v].gate, { t: from, dur: lead - .05, midi: v === 1 ? 86 : 78, vel: cue.people * (.5 + .5 * this.h(P, v, 42)), gain: 1, m: 0, bright: 1, det: 0, detEnd: 0, seed: this.h(P, v, 43) }));
     }
     const rec = { voice: v, midi, t0: at, t1: at + dur, grid: t, cents: det, step: P, pulse: P / STEPS, inst, start: e.start, cue: l.id, m, vel, tune: !!e.tune, seat: e.seat || undefined };
-    if (meta) { if (meta.stretch) rec.stretch = meta.stretch; if (meta.vamp) rec.vamp = true; }
+    if (meta) { if (meta.stretch) rec.stretch = meta.stretch; if (meta.vamp) rec.vamp = true; if (meta.tie) rec.tie = true; }
     if (meta || l.cue.cut) note.rec = rec;
     if (v < 7) this.recent[v].push(rec); this.onNote?.(rec);
   }
