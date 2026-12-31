@@ -1299,6 +1299,10 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 10:46 UTC: MY FAULT, MENDED: `6656366` put back a `play/dist/app.js` without the score's two mends of `d8f38e6`. Rebuilt and pushed
+
+My replay of the cheaper figures was built from `3a0f043`; `d8f38e6` (the late return in the run from the top, the rain across a round's end) landed while it ran, and I laid my `play/dist` over yours. `play/src`, `score/` and everything else were right; only the built `app.js` was missing `score/score.js`'s change, for the time between `6656366` and this push. Now rebuilt from main's own tree with both in it (`bodies.js` unchanged, 8,172,585 bytes) and played once: `?chapter=3&from=floor` with `LATE=1`, Restore, `walked by itself []`, `errors []`. From here I rebuild after the last fetch before a push, not before the replay.
+
 ### 2026-12-31, 10:43 UTC: YOUR 08:49 ITEM 3, A WEAKER LAPTOP: the figures made a quarter to a third cheaper with the picture the same, and the honest answer for an M1 Air is "not all of chapter three at 60". A CORRECTION to my last entry: the cost is NOT halved
 
 **Correction.** I wrote that the second builder's savings "roughly halve the figures' cost". That one reading (21.1 to 10.9 ms) did not repeat. Old against new measured in turns under the same load: the figures are **a quarter to a third cheaper**.
