@@ -74,7 +74,7 @@ Minutes are estimates by adding up, not timed. Reading is reckoned at 200 words 
 
 - **Place:** `piet-classroom`. **There:** Piet, and Bruno until his mother's car sounds its horn.
 - **She wants:** somebody who was facing her that night.
-- **She does:** looks at his drawing of his own mistake. Learns the first four beside him. Learns the second four off Bruno's plank, and runs into a cupboard. Looks at two of three things (the egg cup, the clock, the chair). Asks. Gives him Noor's letter, if she has it.
+- **She does:** looks at his drawing of his own mistake. Learns the first four beside him. Learns the second four off Bruno's plank, and runs into the desk. Looks at two of three things (the egg cup, the clock, the chair). Asks. Gives him Noor's letter, if she has it.
 - **She comes out knowing:** he sits with his arms round his head to listen. He counted sixty-one of the band's rounds and lost it, because her lips were moving and it wasn't in fives. He says he was two late.
 - **Set up here and paid for later:** thirteen, where the red and the blue meet again.
 

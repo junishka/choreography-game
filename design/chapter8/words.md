@@ -4,9 +4,9 @@ Counted as chapter three's is: every line of the story, and the answers that Ber
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 2300 | weighhouse-stage 890, back-stairs 487, dressing-rooms 170, weighhouse-wings 593, weighhouse-lobby 103, own-street 57 |
-| leave | 2293 | weighhouse-stage 929, back-stairs 487, dressing-rooms 170, weighhouse-wings 547, weighhouse-lobby 103, own-street 57 |
-| remake | 2283 | weighhouse-stage 897, back-stairs 487, dressing-rooms 170, weighhouse-wings 569, weighhouse-lobby 103, own-street 57 |
+| restore | 2343 | weighhouse-stage 929, back-stairs 498, dressing-rooms 170, weighhouse-wings 586, weighhouse-lobby 103, own-street 57 |
+| leave | 2339 | weighhouse-stage 971, back-stairs 498, dressing-rooms 170, weighhouse-wings 540, weighhouse-lobby 103, own-street 57 |
+| remake | 2326 | weighhouse-stage 936, back-stairs 498, dressing-rooms 170, weighhouse-wings 562, weighhouse-lobby 103, own-street 57 |
 
 In bold is what the player chose, or did.
 
@@ -25,12 +25,12 @@ Casimir: Hedda says that I wasn't important. I've come to hear who was.
 - Show them. Stand behind the second curtain, and put one hand out.
 
 Ambrose: When?  
-Berit: While you were waiting for it. Behind that curtain, very small, with my eyes shut.  
+Berit: While you were waiting for it. Behind that curtain, very small, with my eyes shut. Emeric saw me, from the floor.  
 Casimir: To the end?  
 Berit: To the end. Then I came out to do it, and there was a curtain in the way.  
 Piet starts to laugh, and he has to sit down on the floor.  
 Piet: I drew diagrams!  
-Noor: He did. In three colours.  
+Noor: He did. In red and blue.  
 Sunniva: You saw that, Emeric, and you never told us? I've delivered two thousand babies because of that night!  
 Emeric: I'm sorry.  
 Sunniva: Don't be sorry. I liked it.  
@@ -69,8 +69,8 @@ You know how all seven of them begin. You stand there, and nothing comes.
 Berit: I haven't got it.  
 Sunniva: You had it for four minutes!  
 Berit: I had my eyes shut.  
-Noor: I know what it sounds like.  
-Piet: I know what it looks like on your mouth.  
+Noor: I know what you hum.  
+Piet: I know what it looks like on your mouth. I wasn't meant to be looking.  
 Emeric: I've got one hand and one foot.  
 Casimir: So that's a hum, a mouth, a hand and a foot. Has nobody seen the whole thing?  
 Berit: Odile has. She told me so, by the lifts. I asked her where, and the doors shut.  
@@ -85,7 +85,7 @@ Pell: She wouldn't say. She wanted the third landing.
 ### back-stairs
 
 *[Over the picture: The back stairs, behind the stage.]*  
-Odile: That's you. You still miss out the fourth step.  
+Odile: That's you. Don't come up yet. You'll only miss out the fourth step.  
 *[Aim: Find out where Odile saw your solo.]*  
 Berit: It squeaks.  
 Odile: I know it squeaks. I paid for it.  
@@ -126,12 +126,12 @@ BREATH: and nobody's counting, it doesn't start till we start
 *[Aim: Begin when you like. Hold space, and then do it again with one more. Nobody will count for you.]*  
 **[She does it: inward-stairs]**  
 
-Odile: There. That was a sleeve. That was the other one.  
+Odile: There. I heard a sleeve. And that was the other one.  
 Berit: And then it stops.  
 Odile: That's about when he used to come out.  
 Berit: So where do I get the rest of it?  
 Odile: Where did you get that?  
-Berit: I've got a letter for you. It's twenty years late.  
+Berit: I've got a letter for you, in my coat. It's twenty years late.  
 *[Aim: Give Odile your letter.]*  
 Odile: Read it to me. I can't see it.  
 
@@ -152,8 +152,8 @@ Odile: Don't look at me. I can hear you looking at me.
 
 Odile: Seven eighths of it.  
 Berit: You saw the other eighth. I didn't.  
-Odile: Where did you stand, that night?  
-Berit: On the right, behind the second curtain.  
+Odile: Were you where you always stood, that night?  
+Berit: Yes. On the right, behind the second curtain.  
 Odile: Put a chair there for me on Friday. I'd like to hear it from where you were.  
 *[Aim: Help Odile down the stairs.]*  
 
@@ -164,7 +164,7 @@ She treads on the fourth step on purpose.
 ### weighhouse-stage
 
 *[Over the picture: Wednesday night, at half past eleven. Pell has lent you the key.]*  
-There's nobody in the building. You've checked twice.  
+There's nobody in the building. You've checked twice. The Holding stops on the floor, so that's where you start.  
 *[Aim: Find the rest of your solo.]*  
 SPINE: One is alone. One has been looking forward to it.  
 
@@ -175,14 +175,14 @@ The boards smell of oil. Nobody says five, six, seven, eight.
 **[She does it: inward-floor]**  
 
 SPINE: That was me, coming up. I thought that you'd like to know.  
-Your left knee is folded under you. It hasn't said a word for weeks.  
+Your left knee is folded under you. It hasn't said a word for two weeks.  
 *[Aim: Talk to your knee.]*  
 Berit: Are you still there?  
 KNEE: Yes.  
 Berit: Sunniva says that there was never anything wrong with you.  
 KNEE: I know. I was there.  
 Berit: Then why did you hurt?  
-KNEE: You said I did. To Pell, at the tram stop.  
+KNEE: You said I did. That night, to Pell, at the tram stop.  
 Berit: I had to say something.  
 KNEE: I was nearest.  
 KNEE: So I kept it up. Somebody had to.  
@@ -206,7 +206,7 @@ Then your head comes round to the front. Six hundred seats.
 Berit: I look at where I was. And then I look at them.  
 SPINE: Is that all?  
 Berit: That's all.  
-Berit: Ear? What was that little count, the one that finished?  
+Berit: Ear? That little count, the one that finished. Who were you counting?  
 EAR: You.  
 EAR: I thought you knew.  
 EAR: One more each time. Then one less each time. I won't say it out loud.  
@@ -241,7 +241,7 @@ EAR: Fourteen.
 There are fourteen of you on the stage, and one of you is going to be sick.  
 *[Aim: Teach everybody your solo.]*  
 Oskar: It's me. I'm only mentioning it.  
-Berit: Sit down, everybody, and fold up. You've got as far as the Holding. I'd like you to have the next bit.  
+Berit: Sit down, everybody, on the floor or on a chair, and fold up. You've got as far as the Holding. I'd like you to have the next bit.  
 Casimir: You're teaching us your solo? Today?  
 Berit: I was the only one who had it. If I'd gone under a tram, that would have been that.  
 Hedda: So are we all doing it tonight?  
@@ -250,7 +250,7 @@ Mags: What if we do it wrong?
 Berit: Do it the way you do it when you're by yourself.  
 Casimir: Is that a note?  
 Berit: It's half of one.  
-Berit: Five, six, seven, eight.  
+Berit: One more each time. Five, six, seven, eight.  
 *[Aim: Teach everybody your solo. They start when you start. One more each time.]*  
 **[She does it: inward-all]**  
 
@@ -350,8 +350,8 @@ Pell: I've called four thousand shows. That's the only cue that I'd like back.
 
 Pell: You've said that to seven people.  
 Berit: Eight, now. I'm getting better at it.  
-Pell: Tonight it stays up till you tell me.  
-Pell goes round to the desk, on the far side. Then the lamp over your head comes on, red.  
+Pell: Tonight the curtain stays up till you tell me.  
+Pell goes round to the desk, on the far side. You keep an eye on the lamp.  
 Pell: Standing by?  
 *[Aim: Answer Pell.]*  
 
@@ -373,7 +373,7 @@ Casimir runs in the middle, with porters all round him.
 
 On twelve somebody claps, all alone. On thirteen Casimir looks back, and waits for Mags.  
 Odile: He's put it back.  
-Noor leans out on Piet, and lets go, and falls down twice. She gets up twice.  
+Noor takes Piet by the wrist, and leans out.  
 *[She watches: mooring-noor-restored]*  
 *[Aim: Mooring, her half.]*  
 **[She does it: night-mooring-noor]**  
@@ -391,12 +391,12 @@ Six people turn their backs, and Sunniva lets go of everything.
 **[She does it: night-ebb]**  
 
 One hand comes down, and then the other. You can hear three hundred people breathe out.  
-The wind comes for Hedda, five times. Then she puts up her left hand.  
+Hedda stands beside her chair, and waits for the wind.  
 *[She watches: reeds-restored]*  
 *[Aim: Reeds, with Hedda. Wait for the wind.]*  
 **[She does it: night-reeds]**  
 
-It's still, and then it isn't, and nobody makes a sound until she says so.  
+Her left hand goes up. It's still, and then it isn't, and nobody makes a sound until she says so.  
 Odile: She always did finish after everybody else.  
 Seven people run, and stop, and go down. There's a space in the middle, and the five goes round.  
 *[She watches: holding-restored]*  
@@ -447,21 +447,21 @@ BREATH: and it's raining, no, it isn't, that's them
 ### weighhouse-lobby
 
 *[Over the picture: The lobby, at ten past nine. High water.]*  
-Three hundred people in socks are looking for their own shoes on the big scale. The needle says nought.  
+Three hundred people in socks are still looking for their own shoes on the big scale. The needle says nought.  
 *[Aim: Find the others.]*  
-Child: You're the lady from the tram. The shoes were for somebody who was late. Did she come?  
+Child: You're the lady from the tram. You did the shoes on your knee. Did the last one ever come?  
 
 - **Yes.**
 - She's just come.
 
 Child: Why was she so late?  
 Berit: She wasn't. She'd started without us.  
-Hedda's on the steps outside, with a cigarette that's twenty years old. Ruth's holding the match.  
+Hedda's on the steps outside, with a very old cigarette. Ruth's holding the match.  
 Odile: Well. It's had its night.  
 Nobody goes. They all stand there in their socks, and wait for the other half.  
 Odile: What? Ten o'clock tomorrow.  
 Sunniva: I'll set two alarms.  
-Emil: The water's coming up. I'm going on ahead.  
+Emil: The water's up. I'm going on ahead.  
 *[Aim: Go home.]*  
 Berit: What for?  
 Emil: Nothing.  
@@ -478,7 +478,7 @@ There's a pair on the dry step. Size thirty-eight. Somebody has put them out for
 
 - **Put them on.**
 
-You leave the other pair on the step, in case there's somebody still out.  
+You leave the eighth pair on the step, in case there's somebody still out.  
 *[Aim: Walk home.]*  
 EAR: That's the big one closed.  
 

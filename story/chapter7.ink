@@ -115,7 +115,7 @@ Berit: You always went down. But not that night. I saw you all on your feet.
 Emeric: Did you?
 
 * [Yes. I'd swear that you were all standing. # say]
-    Emeric: You might have been looking. I didn't see it.
+    Emeric: You might have been looking. I didn't see you.
 * [I don't remember anybody sitting down. # say]
     Emeric: No. I don't suppose you would.
 
@@ -228,7 +228,7 @@ EAR: One man. Four cameras. # aim: Look at one more thing.
 // NEW: act emeric-back
 Emeric: Forty minutes. # act: emeric-back # aim: Talk to Emeric while the tide goes out.
 
-Berit: Those wooden shoes on your shelf. Why are they all for the left foot?
+Berit: I've been looking at your shelf. Why are all those wooden shoes for the left foot?
 
 Emeric: Ambrose sends me one every New Year. That's eleven. He says that I can have the right ones when I come and see him.
 
@@ -246,7 +246,7 @@ Berit: I've been busy.
 
 Emeric: For twenty years.
 
-Berit: My son found it on Thursday, at the back of a cupboard. He's fifteen. He asked me what was in it, and I've been carrying it about ever since. # aim: Open your old bag.
+Berit: My son found it on Thursday, at the back of a cupboard. Emil's fifteen, and nobody had ever told him that I was a dancer. I've been carrying it about ever since. # aim: Open your old bag.
 
 * [Open the bag. # at: old-bag # do: hold]
 
@@ -443,7 +443,7 @@ Emeric: Yes. That's right.
 
 Wen: Mags was asleep.
 
-Mags: I was not. I was available. # beat
+Mags: I was not. I was listening. # beat
 -> pell_asks_again
 
 // ------------------------------------------------------------------
@@ -461,13 +461,13 @@ Pell: {From the top, Lome? Or the Holding once more?|Again? From the top, or jus
     - 2: Pell: That's seven people, and you never once looked at the book.
     }
 + [The Holding once more. # say]
-    Mags: {I'll be available again, shall I?|Down we go.} # learn: holding-again kind=phrase writes=sure_holding most=0.9 with=wen at=bare-stage # aim: Dance the Holding once more, with the porters.
+    Mags: {I'll go and listen again, shall I?|Down we go.} # learn: holding-again kind=phrase writes=sure_holding most=0.9 with=wen at=bare-stage # aim: Dance the Holding once more, with the porters.
     ++ [Go on. # learned]
 + [The Holding, by heart. # say]
     Emeric: {Just go. You've got it.|You've got it.} # learn: holding-heart kind=heart with=emeric at=bare-stage # aim: Dance the Holding by heart. Hold space, and watch.
     ++ [Go on. # learned]
 + {c07_tops > 0} [All of it, by heart. # say]
-    Pell: {Then I'll put my pencil down.|My pencil's down.} # learn: holding-top-heart kind=heart with=emeric at=bare-stage # aim: Dance all of it by heart. Hold space, and watch.
+    Pell: {Then I'll put the stopwatch down.|The stopwatch is down.} # learn: holding-top-heart kind=heart with=emeric at=bare-stage # aim: Dance all of it by heart. Hold space, and watch.
     ++ [Go on. # learned]
 + [That'll do. # say]
     -> curtain
@@ -530,7 +530,7 @@ Emeric: Yes.
 
 Berit: And then what? I just stood here?
 
-Emeric: No. You let go of the curtain, and it swung. And then your left foot came out, over the line where the stage starts.
+Emeric: No. You let go of the curtain, and it swung. After a moment your left foot came out, over the line where the stage starts.
 
 Berit: Which way was it pointing?
 
@@ -733,7 +733,7 @@ Berit: Me.
 - what == "holding-round" && how == "off2":
     EAR: Up on four. Down on five.
 - what == "holding-round" && how == "off3":
-    Emeric waits half way round, with his back flat.
+    Emeric waits halfway round, with his back flat.
 - what == "holding-round" && how == "help":
     Emeric: The hand on your back does the holding. The rest can go where it likes.
 - what == "holding-stay" && how == "off1":
@@ -779,10 +779,10 @@ Berit: Me.
 - what == "cabin-out" && how == "early":
     { c07_stage:
     - "things": It's cold out there, and he said to mind the kettle.
-    - else: Emeric: Get warm first. There's nothing out there yet.
+    - else: Emeric: Stay in the warm. The tide isn't ready yet.
     }
 - what == "thing" && how == "early":
-    HANDS: Leave that. It isn't ours.
+    HANDS: Leave that for now.
 }
 
 === function c07_bark_weighhouse_stage(what, how) ===
@@ -814,7 +814,7 @@ Berit: Me.
     A lamp, a stopwatch, one page in pencil, and a rubber that has hardly been used.
 - what == "pass-door" && how == "early":
     { c07_stage:
-    - "curtain": Pell: He's come a long way to say something, Lome.
+    - "curtain": Pell: Not yet, Lome. He wants you behind the curtain.
     - "decide": Emeric: You haven't told me if I can stop.
     - "end": Pell: I asked you a question.
     - else: Mags: You can't go. You've got the count.

@@ -4,9 +4,9 @@ Counted as chapter three's is: every line of the story, and the answers that Ber
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 2359 | life-class 270, brill-hall 169, brill-kitchen 1158, weighhouse-stage 762 |
-| leave | 2342 | life-class 270, brill-hall 169, brill-kitchen 1158, weighhouse-stage 745 |
-| remake | 2353 | life-class 270, brill-hall 169, brill-kitchen 1158, weighhouse-stage 756 |
+| restore | 2353 | life-class 259, brill-hall 169, brill-kitchen 1163, weighhouse-stage 762 |
+| leave | 2328 | life-class 259, brill-hall 169, brill-kitchen 1163, weighhouse-stage 737 |
+| remake | 2347 | life-class 259, brill-hall 169, brill-kitchen 1163, weighhouse-stage 756 |
 
 In bold is what the player chose, or did.
 
@@ -20,7 +20,7 @@ An old woman in a velvet jacket is standing on a wooden box, with her hands unde
 Hedda: Shut the door, Berit. There's a draught.  
 Berit: Hello, Hedda. Pell told me that you were here on Fridays. I thought you taught.  
 Hedda: I'm the model. They pay me to keep still. Take a board and sit down, or you'll put them off.  
-Hedda Brill danced Reeds, the fifth part of Inward. She was fifty-nine that night, and the oldest dancer in the country who was still paid for it.  
+Hedda Brill danced Reeds, the fifth part of Inward. She was fifty-nine that night, and still being paid for it.  
 *[Aim: Sit down, and draw Hedda.]*  
 Mags: Is that you, Berit? Sit by me, love.  
 Berit: Mags! What are you doing here?  
@@ -36,14 +36,14 @@ Mags: Start anywhere. She'll tell you it's wrong.
 You draw a nose. It's a very good nose, and it isn't hers.  
 Hedda: I can hear that it's wrong.  
 HANDS: Her left sleeve's moving. Only the sleeve.  
-Hedda: You've stopped drawing, Berit. Yes, it's Parkinson's. Eight years. You can draw it, or you can stop looking at it.  
+Hedda: You've stopped drawing, Berit. It's Parkinson's. You can draw it, or you can stop looking at it.  
 
 - **I'm drawing it.**
 - How do you keep so still?
 
 Hedda: Good. Kind people always leave it out.  
 Mags: That's half past eight, everybody.  
-Hedda: Berit's done a very nice jacket. I don't seem to be in it.  
+Hedda: Berit's is all wrong, and it isn't kind. It's quite like me.  
 Mags has drawn the left sleeve four times, one on top of the other.  
 Mags: I couldn't get it to stay put.  
 Hedda looks at that one for longer than she looked at yours.  
@@ -93,7 +93,7 @@ Berit: I was looking at your foot.
 Ruth: She'll have told you that I don't play any more. I don't.  
 *[Aim: Get Hedda to show you Reeds.]*  
 Berit: I heard you, just now.  
-Ruth: That was a table.  
+Ruth: That was a table. And there's no tune in it, if you've come for a tune.  
 She has drawn a keyboard on the kitchen table, in pencil. The real piano has been turned to face the wall.  
 Hedda's jacket starts to ring.  
 Hedda: Nine o'clock. That's my tablet. Give it half an hour. Look at what you like, and don't admire anything.  
@@ -131,14 +131,14 @@ Berit: You were all blown about in it. The wind came five times. I used to stand
 Hedda: Oh, I can still be blown about. Anybody can do that. It's the end that I can't do, so I don't do any of it.  
 Ruth: It wasn't wind. It was water.  
 Hedda: It was wind.  
-Ruth: I wrote the tide coming in, Hedda. How else do you get to the Flood, at the end?  
+Ruth: I wrote the tide coming in, Hedda. How else do you get to the Flood, at the end, when it all goes backwards?  
 Hedda: You wrote it, and I stood in it. It was wind.  
 Berit: How long has this been going on?  
 Ruth: Since the first rehearsal.  
 
 - **When it gets to you, Hedda, what moves first?**
 
-Hedda opens her mouth, and shuts it again. Nobody has ever asked her that.  
+Hedda opens her mouth, and shuts it again.  
 Hedda: My head. My head goes, and there's always one foot that stays exactly where it is.  
 Berit: Show me that. Never mind about the end.  
 Hedda: Then stand next to me. How did Sunniva leave you?  
@@ -155,8 +155,8 @@ Hedda: This time it's both hands, and it throws you out long, and you hang there
 *[Aim: Learn the next two. Both hands down, and out long. Wait for it. Then the slow one, and up tall.]*  
 **[She does it: reeds-two]**  
 
-EAR: Four.  
-Hedda has gone to lean on the table. Her right hand's come out from under her arm, and it's beating time on the edge. Nobody mentions it.  
+EAR: That's four.  
+Hedda has gone to lean on the table. Her right hand's out, and it's beating time on the edge.  
 Berit: And then there's one more.  
 *[Aim: Find out how Reeds ends.]*  
 Hedda: There's a silly bit with the feet first. I've forgotten how it goes.  
@@ -238,8 +238,8 @@ You add it up again, and it's still the same. You don't say anything about it.
 Berit: So I wasn't hurt, and I wasn't frightened, and I wasn't lost.  
 Hedda: Then you didn't want to go on. People don't, you know. It's allowed.  
 SPINE: One would rather have had the knee.  
-Berit: I've got to teach Reeds to six porters on Sunday.  
-Hedda: I'll come on Sunday. I'll want a chair, and nobody's to be polite.  
+Berit: I've got to teach Reeds to six porters on Sunday, at the Weighhouse.  
+Hedda: I'll come. I'll want a chair, and nobody's to be polite.  
 *[Aim: Go home, and get the porters for Sunday.]*  
 
 - **Say goodnight, and mind the tape.**
@@ -248,7 +248,7 @@ Hedda: I'll come on Sunday. I'll want a chair, and nobody's to be polite.
 ### weighhouse-stage
 
 *[Over the picture: Sunday afternoon, at the Weighhouse.]*  
-The porters are on the stage in their socks. Ambrose, Casimir and Ruth have come to look. Hedda has the only good chair, and she's having a look at them.  
+The porters are on the stage in their socks. Ambrose, Casimir and Ruth have come to watch. Hedda has the only good chair, and she's having a look at them.  
 *[Aim: Get the porters ready for Reeds.]*  
 Mags: You never told us that you were a dancer.  
 Hedda: You never asked. You asked me if I was warm enough.  

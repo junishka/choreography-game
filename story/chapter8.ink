@@ -36,17 +36,17 @@ Casimir: Hedda says that I wasn't important. I've come to hear who was.
 * [I did my solo that night. All of it. # say]
     ~ who_told = "berit"
     Ambrose: When?
-    Berit: While you were waiting for it. Behind that curtain, very small, with my eyes shut.
+    Berit: While you were waiting for it. Behind that curtain, very small, with my eyes shut. Emeric saw me, from the floor.
 * [You tell them, Emeric. # say]
     ~ who_told = "emeric"
-    Emeric: She did her solo that night. In there, with one hand. I saw the hand.
+    Emeric: She did her solo that night. Behind that curtain, with her eyes shut. I saw one hand.
     Ambrose: When?
     Emeric: While we were waiting for it.
 * [Show them. Stand behind the second curtain, and put one hand out. # at: stage-right-wing # do: hold]
     ~ who_told = "shown"
-    Your hand turns over. Then it does that again, and one thing more.
-    Noor: That's what you were humming!
-    Emeric: That's what she did, that night. All of it. We were waiting for it, and she was in there doing it.
+    You turn your wrist, the way Emeric said. One small thing, and then the same thing and one more.
+    Noor: The same bit, and a bit more. That's what you were humming!
+    Emeric: That's what she did, that night, with her eyes shut. All of it. We were waiting for it, and she was in there doing it.
 
 - Casimir: To the end?
 
@@ -57,7 +57,7 @@ Piet starts to laugh, and he has to sit down on the floor. # act: piet-laughs
 
 Piet: I drew diagrams!
 
-Noor: He did. In three colours.
+Noor: He did. In red and blue.
 
 Sunniva: You saw that, Emeric, and you never told us? I've delivered two thousand babies because of that night!
 
@@ -79,7 +79,7 @@ Wen does it on the back of a hand, twice. # act: wen-sum
 Wen: It's the same number. Six hundred and twenty-five. Did nobody check?
 
 { sum_done:
-    EAR: We did. We were being tactful.
+    EAR: I did. I was being tactful.
 - else:
     EAR: Thank you, Wen.
 }
@@ -129,9 +129,9 @@ Sunniva: You had it for four minutes!
 
 Berit: I had my eyes shut.
 
-Noor: I know what it sounds like.
+Noor: I know what you hum.
 
-Piet: I know what it looks like on your mouth.
+Piet: I know what it looks like on your mouth. I wasn't meant to be looking.
 
 Emeric: I've got one hand and one foot.
 
@@ -154,7 +154,7 @@ Pell: She wouldn't say. She wanted the third landing. # aim: Find Odile, on the 
 ~ c08_stage = "stairs"
 
 // NEW: scene back-stairs. Odile is on the third landing from the first frame, with one hand on the rail. Berit comes in at the bottom, by the bathroom door
-Odile: That's you. You still miss out the fourth step. # scene: back-stairs # way: The back stairs, behind the stage. # aim: Find out where Odile saw your solo.
+Odile: That's you. Don't come up yet. You'll only miss out the fourth step. # scene: back-stairs # way: The back stairs, behind the stage. # aim: Find out where Odile saw your solo.
 
 Berit: It squeaks.
 
@@ -216,7 +216,7 @@ Odile: How did you learn it last time? Wait for the bathroom.
 
 + [Go on. # learned]
 
-- Odile: There. That was a sleeve. That was the other one.
+- Odile: There. I heard a sleeve. And that was the other one.
 
 Berit: And then it stops.
 
@@ -226,7 +226,7 @@ Berit: So where do I get the rest of it?
 
 Odile: Where did you get that? # beat
 
-Berit: I've got a letter for you. It's twenty years late. # aim: Give Odile your letter.
+Berit: I've got a letter for you, in my coat. It's twenty years late. # aim: Give Odile your letter.
 
 Odile: Read it to me. I can't see it.
 
@@ -260,9 +260,9 @@ Odile: Don't look at me. I can hear you looking at me.
     Pell: That puts Hedda at the top.
     Odile: Oh, she'll be unbearable.
 
-- Odile: Where did you stand, that night?
+- Odile: Were you where you always stood, that night?
 
-Berit: On the right, behind the second curtain.
+Berit: Yes. On the right, behind the second curtain.
 
 Odile: Put a chair there for me on Friday. I'd like to hear it from where you were. # aim: Help Odile down the stairs.
 
@@ -278,7 +278,7 @@ Odile: Put a chair there for me on Friday. I'd like to hear it from where you we
 ~ c08_stage = "alone"
 
 // NEW: act lamp-lit. One work lamp, on the floor. The curtains and the seats are dark
-There's nobody in the building. You've checked twice. # scene: weighhouse-stage # way: Wednesday night, at half past eleven. Pell has lent you the key. # music: off # act: lamp-lit # aim: Find the rest of your solo.
+There's nobody in the building. You've checked twice. The Holding stops on the floor, so that's where you start. # scene: weighhouse-stage # way: Wednesday night, at half past eleven. Pell has lent you the key. # music: off # act: lamp-lit # aim: Find the rest of your solo.
 
 SPINE: One is alone. One has been looking forward to it.
 
@@ -291,7 +291,7 @@ SPINE: One is alone. One has been looking forward to it.
 
 - SPINE: That was me, coming up. I thought that you'd like to know.
 
-Your left knee is folded under you. It hasn't said a word for weeks. # aim: Talk to your knee.
+Your left knee is folded under you. It hasn't said a word for two weeks. # aim: Talk to your knee.
 
 Berit: Are you still there?
 
@@ -303,7 +303,7 @@ KNEE: I know. I was there.
 
 Berit: Then why did you hurt?
 
-KNEE: You said I did. To Pell, at the tram stop.
+KNEE: You said I did. That night, to Pell, at the tram stop.
 
 Berit: I had to say something.
 
@@ -347,7 +347,7 @@ SPINE: Is that all?
 
 Berit: That's all. # beat
 
-Berit: Ear? What was that little count, the one that finished?
+Berit: Ear? That little count, the one that finished. Who were you counting?
 
 EAR: You. # beat
 
@@ -374,12 +374,12 @@ BREATH: and nobody saw, and it's all right, it's still done
 }
 
 + [From the top. # say]
-    {c08_stage == "alone":You walk to where Ambrose begins.|The porters go to their places. They don't have to look for them.} # learn: inward-top kind=top at=bare-stage # aim: Dance all of it, from the first step to the last.
+    {c08_stage == "alone":You walk to where Ambrose begins.|Everybody steps back to the wall. Nobody has to be told.} # learn: inward-top kind=top at=bare-stage # aim: Dance all of it, from the first step to the last.
     ++ [Go on. # learned]
     ~ c08_tops++
     { c08_tops:
     - 1:
-        That's all eight parts, and they were all in one person. # beat
+        That's all eight of them, and they were all in one person. # beat
     - 2:
         EAR: Nothing left over.
     }
@@ -390,7 +390,7 @@ BREATH: and nobody saw, and it's all right, it's still done
     {c08_stage == "alone":BREATH: and we only have to watch|Pell: No counting.} # learn: inward-heart kind=heart at=bare-stage # aim: Dance your solo by heart. Hold space, and watch.
     ++ [Go on. # learned]
 + {c08_tops > 0} [All of it, by heart. # say]
-    {c08_stage == "alone":SPINE: I shall enjoy this.|Pell: Then I'm not doing anything. I'm only standing here.} # learn: inward-top-heart kind=heart at=bare-stage # aim: Dance all of it by heart. Hold space, and watch.
+    {c08_stage == "alone":SPINE: I shall enjoy this.|Pell: Then I'll shut the book.} # learn: inward-top-heart kind=heart at=bare-stage # aim: Dance all of it by heart. Hold space, and watch.
     ++ [Go on. # learned]
 + [That'll do. # say]
     { c08_stage == "alone":
@@ -421,7 +421,7 @@ Nobody answers. There's only you. # beat # try: inward
     ~ heed_breath++
     Berit: I've done it. They can have the light.
     SPINE: Then nobody will ever have seen it.
-    Berit: No. But this time they'll all know what it is.
+    Berit: No. But this time the seven of them will know what's in it.
     BREATH: and we can sit down
 * [Remake it. The black curtains go up, and you do it small, where you stood, with your eyes open. # decision # voice: HANDS # at: stage-right-wing # do: stand]
     ~ inward = "remake"
@@ -447,7 +447,7 @@ There are fourteen of you on the stage, and one of you is going to be sick. # sc
 
 Oskar: It's me. I'm only mentioning it.
 
-Berit: Sit down, everybody, and fold up. You've got as far as the Holding. I'd like you to have the next bit.
+Berit: Sit down, everybody, on the floor or on a chair, and fold up. You've got as far as the Holding. I'd like you to have the next bit.
 
 Casimir: You're teaching us your solo? Today?
 
@@ -470,7 +470,7 @@ Casimir: Is that a note?
 Berit: It's half of one.
 
 // NEW: act all-fold. They all sit and fold, with her in the middle. Then pulses 1 to 25: they take it from her, smaller and a shade late
-Berit: Five, six, seven, eight. # act: all-fold # learn: inward-all kind=add writes=sure_inward most=0.9 with=wen at=bare-stage # aim: Teach everybody your solo. They start when you start. One more each time.
+Berit: One more each time. Five, six, seven, eight. # act: all-fold # learn: inward-all kind=add writes=sure_inward most=0.9 with=wen at=bare-stage # aim: Teach everybody your solo. They start when you start. One more each time.
 
 + [Go on. # learned]
 
@@ -600,7 +600,7 @@ They've got one kettle and two egg cups, and they're being very polite. # beat
 - "leave":
     Noor: Oskar's standing there with his arm out for me. He's been practising on the coat stand.
 - else:
-    Noor: I've tied my rope to that radiator. I've had a word with the radiator.
+    Noor: I've tied my rope to the radiator on the stage. I've had a word with it.
 }
 { mooring_piet:
 - "restore":
@@ -654,7 +654,7 @@ Oskar's putting on Hedda's lipstick for her. He's holding his breath. # beat
     Berit: And after that?
     Emeric: I've left it blank.
 - "leave":
-    Emeric: I'm holding the door for people. It's something to do with my arms.
+    Emeric: I've been holding the front door for people. It's something to do with my arms.
     Berit: Hold it till the last one's in.
 - else:
     Emeric: What if I turn my head, and you're not there?
@@ -701,10 +701,10 @@ Pell: I've called four thousand shows. That's the only cue that I'd like back.
     You both look at the lamp. There's nothing the matter with it. # beat
     Pell: Thank you.
 
-- Pell: Tonight it stays up till you tell me.
+- Pell: Tonight the curtain stays up till you tell me.
 
 // NEW: act pell-crosses. She walks across behind the back cloth to her desk on the far side, in sight between the curtains. Then act cue-red: the lamp comes on
-Pell goes round to the desk, on the far side. Then the lamp over your head comes on, red. # act: pell-crosses # beat
+Pell goes round to the desk, on the far side. You keep an eye on the lamp. # act: pell-crosses # beat
 
 // NEW: act cue-red
 Pell: Standing by? # act: cue-red # aim: Answer Pell.
@@ -742,7 +742,7 @@ HANDS: We'll do it too. At the back, small. We always did.
     Berit: Nobody. It's been done already.
     Odile: It generally has.
 - else:
-    Odile: They're not putting them down.
+    Odile: Nobody's going down to the floor.
     Berit: They're passing them along.
     Odile: It sounds like a kitchen. I like it.
 }
@@ -772,7 +772,7 @@ HANDS: We'll do it too. At the back, small. We always did.
     On twelve somebody claps, all alone. On thirteen Casimir looks back, and waits for Mags.
     Odile: He's put it back.
 - "leave":
-    Casimir's next to you with his arms folded. He gets to thirteen. # beat
+    Casimir's next to you with his arms folded, counting under his breath. He gets to thirteen. # beat
     Casimir: Nobody noticed.
     Odile: I did.
 - else:
@@ -784,7 +784,7 @@ HANDS: We'll do it too. At the back, small. We always did.
 
 { mooring_noor:
 - "restore":
-    Noor leans out on {mooring_piet == "leave":Oskar|Piet}, and lets go, and falls down twice. She gets up twice. # dance: mooring-noor-restored memory=0.1 at=bare-stage # learn: night-mooring-noor kind=night with=noor at=stage-right-wing # aim: Mooring, her half.
+    Noor takes {mooring_piet == "leave":Oskar|Piet} by the wrist, and leans out. # dance: mooring-noor-restored memory=0.1 at=bare-stage # learn: night-mooring-noor kind=night with=noor at=stage-right-wing # aim: Mooring, her half.
 - "leave":
     Oskar stands there with his arm out, for twenty-four counts. Somebody in the front row nearly goes up and takes it. # dance: mooring-noor-left memory=1 at=bare-stage # learn: night-mooring-noor kind=night with=oskar at=stage-right-wing # aim: Mooring, her half, for Oskar's arm.
 - else:
@@ -800,7 +800,7 @@ HANDS: We'll do it too. At the back, small. We always did.
 - "leave":
     Then there's a lit floor, for sixteen counts. # dance: mooring-piet-left memory=1 at=bare-stage # learn: night-mooring-piet kind=night at=stage-right-wing # aim: Mooring, his half, in an empty light.
 - else:
-    Then a rope goes slack, and Piet counts two, and goes. # dance: mooring-piet-remade memory=0.1 at=bare-stage # learn: night-mooring-piet kind=night with=piet at=stage-right-wing # aim: Mooring, his half, on a rope.
+    {mooring_noor == "leave":Then Piet lets his rope fall, and counts two, and goes.|Then a rope goes slack, and Piet counts two, and goes.} # dance: mooring-piet-remade memory=0.1 at=bare-stage # learn: night-mooring-piet kind=night with=piet at=stage-right-wing # aim: Mooring, his half, on a rope.
 }
 
 + [Go on. # learned]
@@ -847,9 +847,9 @@ HANDS: We'll do it too. At the back, small. We always did.
 
 { reeds:
 - "restore":
-    The wind comes for Hedda, five times. Then she puts up her left hand. # dance: reeds-restored memory=0.1 at=bare-stage # learn: night-reeds kind=night with=hedda at=stage-right-wing # aim: Reeds, with Hedda. Wait for the wind.
+    Hedda stands beside her chair, and waits for the wind. # dance: reeds-restored memory=0.1 at=bare-stage # learn: night-reeds kind=night with=hedda at=stage-right-wing # aim: Reeds, with Hedda. Wait for the wind.
 - "leave":
-    The band stops for as long as five winds. Hedda stands there, and only her sleeves move. # dance: reeds-left memory=1 at=bare-stage # learn: night-reeds kind=night with=hedda at=stage-right-wing # aim: Reeds. Go, where Hedda doesn't.
+    The band stops. Hedda stands there with her hands put away. # dance: reeds-left memory=1 at=bare-stage # learn: night-reeds kind=night with=hedda at=stage-right-wing # aim: Reeds. Go, where Hedda doesn't.
 - else:
     Hedda sits in the middle, and puts her hand up in front of everybody. # dance: reeds-remade memory=0.1 at=bare-stage # learn: night-reeds kind=night with=hedda at=stage-right-wing # aim: Reeds. Go when Hedda's hand goes.
 }
@@ -859,7 +859,7 @@ HANDS: We'll do it too. At the back, small. We always did.
 -
 { reeds:
 - "restore":
-    It's still, and then it isn't, and nobody makes a sound until she says so.
+    Her left hand goes up. It's still, and then it isn't, and nobody makes a sound until she says so.
     Odile: She always did finish after everybody else.
 - "leave":
     Odile: She's standing still. I can hear her doing it.
@@ -873,9 +873,9 @@ HANDS: We'll do it too. At the back, small. We always did.
 - "restore":
     Seven people run, and stop, and go down. There's a space in the middle, and the five goes round. # dance: holding-restored memory=0.1 at=bare-stage # learn: night-holding kind=night with=emeric at=stage-right-wing # aim: The Holding. Don't let go of anything until the next thing's got it.
 - "leave":
-    The music stops dead, and a light comes on over the bare boards. The seven stand along the wall. # dance: holding-left memory=1 at=bare-stage # learn: night-holding kind=night with=emeric at=stage-right-wing # aim: The Holding, by yourself. Don't let go of anything until the next thing's got it.
+    The music stops dead, and a light comes on over the bare boards. Emeric stands by the wall, and looks at it. # dance: holding-left memory=1 at=bare-stage # learn: night-holding kind=night with=emeric at=stage-right-wing # aim: The Holding, by yourself. Don't let go of anything until the next thing's got it.
 - else:
-    Seven people run, and stop, and go down. The five goes round, and Emeric turns his head. # dance: holding-remade memory=0.1 at=bare-stage # learn: night-holding kind=night with=emeric at=stage-right-wing # aim: The Holding. Don't let go of anything until the next thing's got it.
+    Seven people run, and stop, and go down, and the five goes round. # dance: holding-remade memory=0.1 at=bare-stage # learn: night-holding kind=night with=emeric at=stage-right-wing # aim: The Holding. Don't let go of anything until the next thing's got it.
 }
 
 + [Go on. # learned]
@@ -891,7 +891,7 @@ HANDS: We'll do it too. At the back, small. We always did.
 - "leave":
     Nobody's keeping your place. You can see it quite well from here. # beat
 - else:
-    He looks straight at you. # beat
+    Emeric turns his head, and looks straight at you. # beat
 }
 
 // NEW: act cue-green. The lamp over her head changes
@@ -907,7 +907,7 @@ The lamp over your head goes green. # act: cue-green # aim: {inward == "restore"
 }
 
 = go_on
-// The player walks her on, with the arrow. It is the first time in the game that she crosses that line with somebody watching
+// The player walks her on, with the arrow. Unless Ebb was remade, it is the first time in the game that she crosses that line with somebody watching
 * [Go on. # at: solo-place]
 
 // NEW: act left-foot. Near, on the seam: her left foot goes over the line and into the light, and then the rest of her
@@ -996,14 +996,14 @@ Odile says who's landing, under her breath. She gets one of them wrong. It's Osk
     Oskar: That's a tune!
     Ruth: I'd hoped that nobody would notice.
 - else:
-    Oskar: That's nearly a tune.
+    Oskar: Was there a tune in that?
     Ruth: It's got some holes in it. You'll have to hum those.
 }
 
 ~ c08_stage = "shoes"
 { mooring_piet == "leave":
     // NEW: act piet-climbs. He comes out of row D, up the steps at the front of the stage, with a sandwich in his pocket
-    Piet climbs up out of row D, to get his. # act: piet-climbs
+    Piet climbs up out of row D, to get his shoes. # act: piet-climbs
 }
 // NEW: act pairs-up. One after another, all seven pick up a pair and stand with it. Emeric waits by the last one
 The seven pick up their shoes, one pair after another. Then there's only one pair left, and Emeric's standing next to it. # act: pairs-up # aim: Go and get your shoes.
@@ -1033,10 +1033,10 @@ BREATH: and it's raining, no, it isn't, that's them # beat
 ~ c08_stage = "lobby"
 
 // NEW: act shoe-hunt. The big scale is covered with wooden shoes, and the lobby is full of people in socks
-Three hundred people in socks are looking for their own shoes on the big scale. The needle says nought. # scene: weighhouse-lobby # way: The lobby, at ten past nine. High water. # music: off # act: shoe-hunt # aim: Find the others.
+Three hundred people in socks are still looking for their own shoes on the big scale. The needle says nought. # scene: weighhouse-lobby # way: The lobby, at ten past nine. High water. # music: off # act: shoe-hunt # aim: Find the others.
 
 // The child from the tram in chapter one
-Child: You're the lady from the tram. The shoes were for somebody who was late. Did she come?
+Child: You're the lady from the tram. You did the shoes on your knee. Did the last one ever come?
 
 * [Yes. # say]
     Child: Why was she so late?
@@ -1044,8 +1044,8 @@ Child: You're the lady from the tram. The shoes were for somebody who was late. 
 * [She's just come. # say]
     The child has a good look at you, and at the shoes in your hand, and pats them.
 
-// NEW: act seven-in-socks. The seven, Ruth and Pell by the foot of the scale, with Odile in the middle of them
-- Hedda's on the steps outside, with a cigarette that's twenty years old. Ruth's holding the match. # act: seven-in-socks
+// NEW: act seven-in-socks. Pell and six of the seven by the foot of the scale, with Odile in the middle of them. Hedda and Ruth are on the steps, seen through the open street door
+- Hedda's on the steps outside, with a very old cigarette. Ruth's holding the match. # act: seven-in-socks
 
 Odile: Well. It's had its night. # beat
 
@@ -1056,7 +1056,7 @@ Odile: What? Ten o'clock tomorrow.
 Sunniva: I'll set two alarms. # beat
 
 // NEW: act emil-ahead
-Emil: The water's coming up. I'm going on ahead. # act: emil-ahead # aim: Go home.
+Emil: The water's up. I'm going on ahead. # act: emil-ahead # aim: Go home.
 
 Berit: What for?
 
@@ -1079,7 +1079,7 @@ There's a pair on the dry step. Size thirty-eight. Somebody has put them out for
 * [Put them on. # at: dry-step # do: sit]
 
 // NEW: act old-pair-down. She leaves the eighth pair where hers were
-- You leave the other pair on the step, in case there's somebody still out. # act: old-pair-down # until: Walk home. # aim: Walk home.
+- You leave the eighth pair on the step, in case there's somebody still out. # act: old-pair-down # until: Walk home. # aim: Walk home.
 
 // NEW: by, a line that waits until she has got that far. The voice that was followed most says it, or EAR if it is close
 { c08_loudest():
@@ -1135,11 +1135,11 @@ There's a pair on the dry step. Size thirty-eight. Somebody has put them out for
 === function bark_back_stairs(what, how) ===
 {
 - what == "fourth-step" && how == "near":
-    HANDS: That one squeaks.
+    EAR: Fourth. It squeaks.
 - what == "bathroom-door" && how == "name":
     Look at the bathroom door.
 - what == "bathroom-door" && how == "look":
-    There's a comb on the shelf inside. It's been there for twenty years, and it's a good one.
+    There's a comb on the shelf beside it. It's been there for twenty years, and it's a good one.
 - what == "stair-window" && how == "name":
     Look out of the window.
 - what == "stair-window" && how == "look":
@@ -1157,7 +1157,7 @@ There's a pair on the dry step. Size thirty-eight. Somebody has put them out for
 - what == "inward-stairs" && how == "off3":
     Odile doesn't say anything. She used to stand here for half an hour.
 - what == "inward-stairs" && how == "help":
-    HANDS: Stay folded. Then the back. Then us.
+    HANDS: Head first. Then the back. Then us.
 }
 
 === function bark_dressing_rooms(what, how) ===
@@ -1180,7 +1180,7 @@ There's a pair on the dry step. Size thirty-eight. Somebody has put them out for
 - what == "notice-board" && how == "look":
     THE HALF IS AT FIVE TO SEVEN. Somebody has written under it: AND THE OTHER HALF?
 - what == "door-ambrose" && how == "near":
-    HANDS: Wood on wood. He's lining them up.
+    HANDS: {laying_out == "leave":Quiet in there. They're all out already.|Wood on wood. He's lining them up.}
 - what == "door-casimir" && how == "near":
     Somebody on the telephone says: Yes, Mama. Row F.
 - what == "door-emeric" && how == "near":
@@ -1188,13 +1188,13 @@ There's a pair on the dry step. Size thirty-eight. Somebody has put them out for
 - what == "wing-stairs" && how == "early":
     HANDS: They're waiting for their notes.
 - what == "thing" && how == "early":
-    Emil: Mum. You've got about half an hour.
+    HANDS: Later. We've got notes to give.
 }
 
 === function bark_weighhouse_wings(what, how) ===
 {
 - what == "floor-seam" && how == "near":
-    HANDS: Our foot knows this bit.
+    KNEE: Left foot knows this one.
 - what == "drape-edge" && how == "name":
     Look at the edge of the curtain.
 - what == "drape-edge" && how == "look":
@@ -1202,13 +1202,13 @@ There's a pair on the dry step. Size thirty-eight. Somebody has put them out for
 - what == "shirt-hook" && how == "name":
     Look at the hook on the wall.
 - what == "shirt-hook" && how == "look":
-    A grey shirt with the pins still in it. Casimir's brought the thirteenth one.
+    A grey shirt with the pins still in it. Casimir's brought {saw_shirt:the thirteenth one|one too many}.
 - what == "odile-chair" && how == "near":
     Odile: You're standing on both feet. I noticed.
 - what == "wing-stairs" && how == "early":
     Odile: Not that way. You did that last time.
 - what == "thing" && how == "early":
-    Pell: Leave that, Lome. It's working.
+    Odile: Leave it, whatever it is.
 - what == "night" && how == "off1":
     HANDS: They've got it. Come in when you like.
 - what == "night" && how == "off2":
@@ -1220,7 +1220,7 @@ There's a pair on the dry step. Size thirty-eight. Somebody has put them out for
 - what == "inward-night" && how == "off1":
     HANDS: Not that one yet.
 - what == "inward-night" && how == "off2":
-    EAR: It's still yours. There's no hurry.
+    EAR: Still yours.
 - what == "inward-night" && how == "off3":
     BREATH: and we'll go on, shall we, and you come when you can
 - what == "inward-night" && how == "help":
@@ -1276,7 +1276,7 @@ There's a pair on the dry step. Size thirty-eight. Somebody has put them out for
     HANDS: It's warm. It's nearly company.
 - what == "tape-cross" && how == "near":
     { facing == "his":
-        You still haven't looked which way he put them.
+        You know which way he put them. You still haven't said.
     - else:
         HANDS: They're where we put them.
     }
@@ -1289,7 +1289,7 @@ There's a pair on the dry step. Size thirty-eight. Somebody has put them out for
 - what == "bricked-door" && how == "name":
     Look at the bricked-up door.
 - what == "bricked-door" && how == "look":
-    They'll knock it through on Monday. Then they'll knock down the wall that it's in.
+    They'll knock it through next week. Then they'll knock down the wall that it's in.
 - what == "pass-door" && how == "early":
     { c08_stage:
     - "tell":
@@ -1297,7 +1297,7 @@ There's a pair on the dry step. Size thirty-eight. Somebody has put them out for
     - "friday":
         Oskar: If I'm not allowed to go, you're not.
     - else:
-        SPINE: Not yet. We've only just begun.
+        SPINE: Not yet. I've only just begun.
     }
 - what == "thing" && how == "early":
     { c08_stage == "alone" || c08_stage == "decide":
@@ -1322,13 +1322,13 @@ There's a pair on the dry step. Size thirty-eight. Somebody has put them out for
 - what == "inward-open" && how == "help":
     HANDS: At the end, let go of everything.
 - what == "inward" && how == "off1":
-    EAR: One less, this time.
+    EAR: Not that one.
 - what == "inward" && how == "off2":
     HANDS: From the fold. We'll remember when we get there.
 - what == "inward" && how == "off3":
     EAR: I'm still on that one. So are you.
 - what == "inward" && how == "help":
-    EAR: Up to five of them. Then down.
+    EAR: Up to five moves. Then down.
 - what == "inward-all" && how == "off1":
     Oskar: Was that in it? I did it too.
 - what == "inward-all" && how == "off2":
@@ -1336,7 +1336,7 @@ There's a pair on the dry step. Size thirty-eight. Somebody has put them out for
 - what == "inward-all" && how == "off3":
     Thirteen people stay folded up. They don't start till you do.
 - what == "inward-all" && how == "help":
-    Emeric: Head. Then hand. I know that far.
+    Emeric: Fold, up, then the hand. I know the hand.
 - what == "inward-again" && how == "off1":
     HANDS: Something else first.
 - what == "inward-again" && how == "off2":

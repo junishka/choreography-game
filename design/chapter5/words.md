@@ -4,9 +4,9 @@ Counted as chapter three's is: every line of the story, and the answers that Ber
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 1877 | lift-hall 690, maternity-corridor 664, midwives-room 523 |
-| leave | 1858 | lift-hall 671, maternity-corridor 664, midwives-room 523 |
-| remake | 1877 | lift-hall 690, maternity-corridor 664, midwives-room 523 |
+| restore | 1888 | lift-hall 699, maternity-corridor 666, midwives-room 523 |
+| leave | 1869 | lift-hall 680, maternity-corridor 666, midwives-room 523 |
+| remake | 1888 | lift-hall 699, maternity-corridor 666, midwives-room 523 |
 
 In bold is what the player chose, or did.
 
@@ -200,7 +200,7 @@ Sunniva: You hold it stiff. There's nothing wrong with it, and there never was. 
 - It hurt that night.
 
 You wait. It has always had something to say.  
-She takes that peppermint tin out of her pocket. It has tape round it, and on the tape it says NO.  
+She's brought that peppermint tin out with her, in her pocket. It has tape round it, and on the tape it says NO.  
 *[Aim: Find out what is in Sunniva's tin.]*  
 Sunniva: You asked me for something for it, that night, before we went on. I gave you two tablets out of here.  
 Berit: I remember. They were very nice.  
@@ -248,7 +248,7 @@ Sunniva: In this place? Go and stand by the lifts at six o'clock.
 ### lift-hall
 
 *[Over the picture: Down in the hall, at six in the morning.]*  
-Six porters are waiting for the lifts, and they've all got their backs to you.  
+Six of your porters are waiting for the lifts, with their backs to you. The other two have found a course with a certificate.  
 *[Aim: Get the porters to help you with Ebb.]*  
 Mags: If that's Berit, we're on the clock.  
 Berit: How did you know that it was me?  

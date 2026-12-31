@@ -4,9 +4,9 @@ Counted as chapter three's is: every line of the story, and the answers that Ber
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 2290 | sea-lock 789, lock-cabin 555, weighhouse-stage 946 |
-| leave | 2289 | sea-lock 789, lock-cabin 555, weighhouse-stage 945 |
-| remake | 2292 | sea-lock 789, lock-cabin 555, weighhouse-stage 948 |
+| restore | 2296 | sea-lock 789, lock-cabin 560, weighhouse-stage 947 |
+| leave | 2295 | sea-lock 789, lock-cabin 560, weighhouse-stage 946 |
+| remake | 2298 | sea-lock 789, lock-cabin 560, weighhouse-stage 949 |
 
 In bold is what the player chose, or did.
 
@@ -75,7 +75,7 @@ Emeric: Did you?
 - **Yes. I'd swear that you were all standing.**
 - I don't remember anybody sitting down.
 
-Emeric: You might have been looking. I didn't see it.  
+Emeric: You might have been looking. I didn't see you.  
 Berit: What does that mean?  
 Emeric: Ask me when you can do it. Come over here, on the boards. I've swept them.  
 Emeric: Your right leg goes up, and you run after it, and turn. It's the same as the wheel. Nothing stops until the next thing has started.  
@@ -132,7 +132,7 @@ HANDS: We know that stitching. That's Ambrose.
 *[Aim: Look at one more thing.]*  
 Emeric: Forty minutes.  
 *[Aim: Talk to Emeric while the tide goes out.]*  
-Berit: Those wooden shoes on your shelf. Why are they all for the left foot?  
+Berit: I've been looking at your shelf. Why are all those wooden shoes for the left foot?  
 Emeric: Ambrose sends me one every New Year. That's eleven. He says that I can have the right ones when I come and see him.  
 Berit: Why don't you go?  
 Emeric: He'd be nice to me.  
@@ -141,7 +141,7 @@ Berit: I don't know. It's what I had with me that night. I left it behind, and P
 Emeric: And you've never looked?  
 Berit: I've been busy.  
 Emeric: For twenty years.  
-Berit: My son found it on Thursday, at the back of a cupboard. He's fifteen. He asked me what was in it, and I've been carrying it about ever since.  
+Berit: My son found it on Thursday, at the back of a cupboard. Emil's fifteen, and nobody had ever told him that I was a dancer. I've been carrying it about ever since.  
 *[Aim: Open your old bag.]*  
 
 - **Open the bag.**
@@ -260,7 +260,7 @@ Berit: I've got it. Up you get.
 Oskar: I kept thinking that somebody was going to come in.  
 Emeric: Yes. That's right.  
 Wen: Mags was asleep.  
-Mags: I was not. I was available.  
+Mags: I was not. I was listening.  
 Pell: From the top, Lome? Or the Holding once more?  
 *[Aim: Answer Pell.]*  
 
@@ -303,7 +303,7 @@ HANDS: We said that we were only holding on. One of us was.
 Berit: I had my eyes shut. I always did, for the count. That's why I never saw you on the floor.  
 Emeric: Yes.  
 Berit: And then what? I just stood here?  
-Emeric: No. You let go of the curtain, and it swung. And then your left foot came out, over the line where the stage starts.  
+Emeric: No. You let go of the curtain, and it swung. After a moment your left foot came out, over the line where the stage starts.  
 Berit: Which way was it pointing?  
 Emeric: At me.  
 Berit: So I was coming on.  

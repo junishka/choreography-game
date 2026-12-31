@@ -518,9 +518,9 @@ She wants it not to have been a choice. At the end she knows what happened: she 
 3. A knock. A boy from the port has a parcel with one patten in it, size forty-three, and no note. It is Emeric's. Ambrose sends him one patten and never the pair, as a joke that neither has explained. Emil: "Is that an invitation?"
 4. Wednesday night, the sea lock. A long walk out along the wall in the wind. Emeric is at the gate wheel, and she takes the other side of it.
 5. The cabin. He shows her the Holding while the water boils. It is perfect, the only section that has come through undamaged, and he apologises. She learns to do it beside him. Three things to look at: the logbook, a square of black cloth, and a second stool.
-6. The lamp. She asks how long the wait was. He says that it wasn't a wait. He was standing an arm's length from her. He shows her with his hands what she was doing: small movements, one more each time.
+6. The lamp. She asks how long the wait was. He says that it wasn't a wait. He was down on the floor, five steps from her. He shows her with his hands what she was doing: small movements, one more each time.
 7. The gap between the sheds. He asks her to stand where she stood, and gives her the black cloth to hold. She sees herself at twenty-four in the wing with her eyes shut, dancing the whole solo at half size, up to twenty-five and back to one. She lets go of the curtain. She puts her left foot out. Emeric: "You were coming. You'd just finished, that's all." The hands that she thought had done nothing had done all of it, and HANDS say so.
-8. What he has carried: he could have touched her sleeve, and he didn't want it to stop. And when she let go he turned his head, and Ruth took that for the end and stopped the band. She thanks him, or is angry, or says nothing. Then he asks if he may stop now, and that is the decision. The water stands level, and they open the gates.
+8. What he has carried: he could have said her name, and he didn't want it to stop. And when she let go he turned his head, and Ruth took that for the end and stopped the band. She thanks him, or is angry, or says nothing. Then he asks if he may stop now, and that is the decision. The water stands level, and they open the gates.
 
 **What the player does with their hands that is new: nothing, and then holding on**
 

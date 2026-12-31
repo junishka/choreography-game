@@ -336,7 +336,7 @@ Sunniva: You hold it stiff. There's nothing wrong with it, and there never was. 
     You listen for your knee. It has nothing to add. # beat
 
 // NEW: act tin-out. Out of her uniform pocket
-- She takes {c05_tin == true:that|a} peppermint tin out of her pocket. It has tape round it, and on the tape it says NO. # act: tin-out # aim: Find out what is in Sunniva's tin.
+- She's brought {c05_tin == true:that|a} peppermint tin out with her, in her pocket. It has tape round it, and on the tape it says NO. # act: tin-out # aim: Find out what is in Sunniva's tin.
 
 Sunniva: You asked me for something for it, that night, before we went on. I gave you two tablets out of here.
 
@@ -414,7 +414,7 @@ Sunniva: In this place? Go and stand by the lifts at six o'clock. # aim: Go down
 ~ c05_stage = "six"
 
 // NEW: scene lift-hall in the morning, with six porters in front of the lifts and Odile in a wheelchair, all of them with their backs to us
-Six porters are waiting for the lifts, and they've all got their backs to you. # scene: lift-hall # way: Down in the hall, at six in the morning. # music: off # aim: Get the porters to help you with Ebb.
+Six of your porters are waiting for the lifts, with their backs to you. The other two have found a course with a certificate. # scene: lift-hall # way: Down in the hall, at six in the morning. # music: off # aim: Get the porters to help you with Ebb.
 
 Mags: If that's Berit, we're on the clock.
 

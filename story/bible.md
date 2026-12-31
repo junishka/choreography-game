@@ -70,7 +70,7 @@ The counts, for anyone writing later chapters:
 - Laying Out is in elevens, at a slow walking pulse of 75. The organ plays five and six. The dancers stand for two, then go five and four. In the first round the four is a stillness, in the next the hands come down in it, and in the last it goes down to the floor. All of them arrive on the eleven.
 - From Herring on, the pulse is 150 to the minute and a dancer's count is two pulses, so counts still go by at 75.
 - Herring is in thirteens, a six and a seven, all of them together, like the fish. Casimir remembers twelve.
-- Mooring is threes against fours. Noor counted threes, Piet counted fours, and they met every twelve, for a moment, with their full weight on each other. The French horn has the threes, long on one, over a few notes of the first organ. The viola has the fours. They land together on the twelfth.
+- Mooring is threes against fours. Noor counted threes, Piet counted fours, and they met every twelve, for a moment, with their full weight on each other. Counted from one, as Bruno does it, that's on thirteen. The French horn has the threes, long on one, over a few notes of the first organ. The viola has the fours. They land together on the twelfth.
 - Ebb is in nines. The breath goes out over five and comes back over four. Sunniva remembers it the other way round.
 - Reeds has a pulse and no counts. It ends when Hedda says so, which the marimba player hated.
 - The Holding is one figure of five pulses that turns in place and never grows, on the second organ. The players repeat it forty times as written, and then go on repeating it until the soloist steps on.
@@ -95,7 +95,7 @@ In play: each recovered section adds its voice to the ensemble. When memory is u
 
 Curtain time was 19:30. All times come from Pell's show report except those marked B, which nobody but Berit could supply.
 
-- Eleven weeks earlier. Odile, stuck on the middle, sees Berit alone in the stairwell, marking something of her own with her eyes shut. She watches for four landings. The solo is made out of what she saw. She does not tell Berit.
+- Eleven weeks earlier. Odile, stuck on the middle, sees Berit alone in the stairwell, marking something of her own with her eyes shut. She was by the bathroom at the bottom of the back stairs, and Odile watched from the third landing, day after day, for weeks. The solo is made out of what she saw. She does not tell Berit.
 - 16:00. Dress run of the solo. Berit dances it full out and it is good and it is wrong.
 - 17:00. Berit writes Odile a letter saying that she would like to stop at the end of the run, and packs it in her bag. She is not unhappy. She is relieved, and forgets about it.
 - 18:55, the half. Odile puts her head into the dressing room and gives one note: take it inward tonight, the way you do it when you're by yourself.
@@ -107,8 +107,8 @@ Curtain time was 19:30. All times come from Pell's show report except those mark
 - 19:36. Ambrose sets the eighth pair. The report says: 8th pr. set, good.
 - 19:54:30. The Holding begins. The seven go still.
 - 19:55:50. The fortieth five. The way is open for the solo. Berit is in the second wing, stage right.
-- 19:55:50 (B). The solo begins on a single count with no accent, so you can't jump on to it from outside. You have to be already inside it. She shuts her eyes, takes hold of the edge of the drape and marks the first phrase to catch the pulse, as she has at every rehearsal. She catches it. She doesn't stop. One, one two, one two three. It is small, a tilt of the wrist for a turn, a lifted heel for a jump. She is not afraid. It has never been so easy.
-- 19:55:50 to 20:00:00. The players go round 125 times. The seven hold. Emeric, nineteen, is nearest to the wing, an arm's length from her, and he can see her. He understands what he is looking at in about a minute.
+- 19:55:50 (B). The solo begins on a single count with no accent, so you can't jump on to it from outside. You have to be already inside it. She shuts her eyes, takes hold of the edge of the drape and marks the first phrase to catch the pulse, as she has at every rehearsal. She catches it. She doesn't stop. One, one two, one two three. It is small, a tilt of the wrist where an arm goes up, a turned foot where she looks round. She is not afraid. It has never been so easy.
+- 19:55:50 to 20:00:00. The players go round 125 times. The seven hold. Emeric, nineteen, is nearest to the wing, down on the floor, five steps from her, and he can see her. He understands what he is looking at in about a minute.
 - 20:00:00. She comes back down to one. She lets go of the drape and it swings. Emeric sees it move and turns his head. Ruth, at the first organ, sees a head turn and takes it for the end, and lifts her hands. The band stops. Pell hears silence where there should be none and brings the curtain in. The harbour clock strikes eight.
 - 20:00:06. Berit opens her eyes and steps out to go on. The curtain is a metre from the floor and falling. Pell, from the other side, sees a bare left foot land in the light under it. She could stop the curtain. It takes her a breath to understand what the foot is, and then it is down.
 - 20:00:10 (B). There is no stage.
@@ -133,7 +133,7 @@ Two things are true of Berit at once, and the game needs both. She had meant to 
 | Sunniva | one contraction, about a minute | The tablets. She gave a dancer something for pain without asking what else she had taken. | She became a midwife. She checks everything twice, and this is why. They were peppermints. |
 | Hedda | the length of a cigarette | "I wished it, you see." | She was fifty-nine and had been told that the solo would be hers. She has had to live with getting what she asked for. |
 | Ruth | 125 rounds | She stopped the band too early. One more round and the girl would have walked on. | She is the only one who has the number right, and she draws the wrong conclusion from it. |
-| Emeric | four minutes and ten seconds | It wasn't a wait. | He saw. His guilt is that he could have touched her sleeve at any point and did not want it to stop. |
+| Emeric | four minutes and ten seconds | It wasn't a wait. | He saw. His guilt is that he could have said her name at any point and did not want it to stop. |
 | Pell | 4:10, in pencil | She says what is in the report. If asked what isn't in it, she changes the subject to fuses. | She saw the foot. Six more seconds of open curtain and there would have been a piece. She is the eighth guilty person, and she is the last to say so. |
 | Odile | she could not say; she had her eyes shut | She took something private from a girl on a staircase and sold tickets for it, and when the time came the girl declined. | She is the most nearly right of all of them, and has the wrong verb. It was the note, and the note was good, and Berit took it. |
 
@@ -203,7 +203,7 @@ Choices:
 
 - Restore: he goes to the floor twice a run on a new hip. He is proud and it hurts. The section keeps its meaning.
 - Leave: the pairs are already set when the lights come up, and there are six minutes of nobody. He carries them on before the house opens. He is relieved, and a little retired.
-- Remake: a hand-to-hand line at waist height, with the hook for the last pair. It is his, and true to him. The floor has gone, and he had just found it again.
+- Remake: a hand-to-hand line at the height of the bench. It is his, and true to him. The floor has gone, and he had just found it again.
 
 ### 2. Casimir Vold, forty-six: Herring
 
@@ -228,7 +228,7 @@ Choices:
 
 - Restore: he has to dance in the middle of a group, and say in public where Shoal came from.
 - Leave: three and a half minutes with each dancer's way over and back marked by light only. Shoal goes on being the only Herring there is. He gets away with it, and knows that he has.
-- Remake: he makes it again, honestly, for older bodies, slower, with the thirteenth count as a stop. It is the best thing he has done for years, and it has his name on it again.
+- Remake: he makes it again, honestly, for older bodies, slower. On the thirteenth count they all look back, in silence, and they don't stop. It is the best thing he has done for years, and it has his name on it again.
 
 ### 3. Noor Haddix, forty-eight: Mooring, the first half
 
@@ -238,7 +238,7 @@ Room, a high flat on the east bank:
 
 - A pair of binoculars pointing at the west bank, for ships.
 - A rope with an eye splice, begun and not finished.
-- Two egg cups.
+- One egg cup, with pencils in it. The other one of the pair is Piet's.
 - A crane operator's seat cushion, worn on one side. It holds a lean with nobody on the other end of it.
 - A table that she taps on. It holds the French horn.
 - An envelope addressed to Piet, stamped, with the postage twelve years out of date.
@@ -262,7 +262,7 @@ Room, his classroom after hours:
 - A coat hook with his name on it, at child height, a present from a class.
 - A jar of confiscated things.
 - One egg cup, with chalk in it.
-- A wall clock that he keeps two counts fast.
+- A wall clock that he keeps ten minutes fast.
 
 Section: the other half of the above.
 
@@ -310,7 +310,7 @@ Room, a ground-floor flat with a piano that has been turned to the wall:
 - A costume for the solo, in Hedda's size.
 - A kitchen table with a keyboard drawn on it in pencil.
 
-Section: shaking. A fine, fast vibration that starts at the fingertips and is allowed into the arms, the ribs and the jaw, and then is held so small that you can't be sure you see it. The dancers stand in water to the knee, as it were, and the wind gets into them. Three and a half minutes. It meant everybody being moved by the same thing and pretending not to be.
+Section: five winds. Each one takes the head, and one foot stays where it is. Before the last one comes there are only feet, up and over and down, as if water lifted them. At the end one hand goes up beside the head, and stays there, and nothing moves. Three and a half minutes. It meant everybody being moved by the same thing and pretending not to be.
 
 Distortion: she says that she can't do it any more, because now she can't stop. She does it very still, with her hands under her arms. What was technique is now a symptom, and she won't have anyone see one and applaud the other.
 
@@ -331,8 +331,8 @@ Room, the lock cabin:
 - A logbook. Every slack water for eleven years, with its length.
 - A square of black cloth, cut from the edge of a drape.
 - A kettle that he watches.
-- Pattens in his size, one of a pair. Ambrose sends the other each year at new year, as a joke that neither of them has explained.
-- A window with an arm's length of dark behind it.
+- Eleven pattens in his size, all for the left foot. Ambrose sends one each year at new year, and is keeping the right ones till Emeric comes to see him.
+- A window with the dark behind it.
 - A second stool.
 
 Section: seven people stop. It looks like nothing, and it is the hardest section. The weight stays available. The knees are not locked, the breath goes on, the attention is outward and to the right, toward where someone will come from. Holding is an action and has to be renewed each time the five comes round. Written for eighty seconds.
@@ -370,7 +370,7 @@ The voices are parts of one woman. None is wise and none is the enemy. They lie 
 - Diction: starts in the middle, usually with "and", and runs on commas. No capital, no final full stop. Present tense whatever the date.
 - Agenda: to let go of things. It wants out.
 - Blind spot: it has no sense of when. It hands you the street when you ask for the wings.
-- Lies about: panic, and losing count. It was panting in the rain afterwards, and it reports that as the cause. BREATH counts by exhales, and is right about how a phrase feels and unreliable about its number. In chapter 10 it learns the past tense.
+- Lies about: panic, and losing count. It was panting in the rain afterwards, and it reports that as the cause. BREATH counts by exhales, and is right about how a phrase feels and unreliable about its number. In the game as built it learns the past tense in chapter six (Reeds).
 
 ### HANDS
 
@@ -398,7 +398,7 @@ There are two strands. Rooms are solitary, with objects, one body and one memory
 
 The alternation is not strict, because a strict one would be a treadmill. The two halves of Mooring are back to back, so that the player meets both of them before they meet each other. Chapter 12 is a visit to Berit's own flat. Odile's chapters stand outside both strands. No two rehearsals have the same shape: a squabble, a duet, a walkout, a flood, a vote, a run.
 
-Bodies are needed to fill a canon, so Berit brings her eight new porters. They can't dance, they are very good at weight, and by the end they are the shoal in Herring. Three have names: Wen, who underlined the word table; Oskar, who is enormous and frightened of Hedda; and Mags, who is fifty-six and on her fourth career.
+Bodies are needed to fill a canon, so Berit brings her eight new porters. From chapter five on there are six: the other two have found a course with a certificate. They can't dance, they are very good at weight, and by the end they are the shoal in Herring. Three have names: Wen, who underlined the word table; Oskar, who is enormous and frightened of Hedda; and Mags, who is fifty-six and on her fourth career.
 
 Emeric does not answer. Pell's call to him in chapter 1 ended in the sound of water. Through five rehearsals the company keeps his place, first as a joke and then not, and at some point somebody notices that they are doing the piece.
 

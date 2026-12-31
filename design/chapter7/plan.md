@@ -30,7 +30,7 @@ Things in the frames that the chapter stands on:
 - **The bow never arrives.** It sinks 16 cm in the 24 frames that look still. "It's only so slow that nobody says anything."
 - **The round is all at one height**, within 5 cm. "As if there was a full glass on it."
 - **The stay has small stirrings in it** (up to about 3475, and again from about 3567 to 3585) and no move. The head begins to come up at about 3590, very slowly. That is the beginning of the last chapter's piece: play the last fourteen frames as they are and say nothing of it.
-- **It goes away from where it began.** He ends 3.4 m to the right of where he started. So on the stage he sets off from beside Berit's curtain, at the left, and ends five steps from her in the middle. `story/bible.md` has him an arm's length from her, and could have touched her sleeve. The frames win: he could have said her name.
+- **It goes away from where it began.** He ends 3.4 m to the right of where he started. So on the stage he sets off from beside Berit's curtain, at the left, and ends five steps from her in the middle. `story/bible.md` had him an arm's length from her, where he could have touched her sleeve. The frames win, and the bible now says five steps: he could have said her name.
 
 **The tracking** is good: above 0.7 everywhere but 3349 to 3365 (lowest 0.61), in the bow. In the stay it is 0.7 to 0.85. There is no cut inside the stretch, and none at either end of it.
 

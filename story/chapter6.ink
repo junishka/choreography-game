@@ -33,7 +33,7 @@ Berit: Hello, Hedda. Pell told me that you were here on Fridays. I thought you t
 
 Hedda: I'm the model. They pay me to keep still. Take a board and sit down, or you'll put them off.
 
-Hedda Brill danced Reeds, the fifth part of Inward. She was fifty-nine that night, and the oldest dancer in the country who was still paid for it. # aim: Sit down, and draw Hedda.
+Hedda Brill danced Reeds, the fifth part of Inward. She was fifty-nine that night, and still being paid for it. # aim: Sit down, and draw Hedda.
 
 Mags: Is that you, Berit? Sit by me, love.
 
@@ -54,7 +54,7 @@ Mags: Fridays. It was this or Italian.
 
 - HANDS: Her left sleeve's moving. Only the sleeve.
 
-Hedda: You've stopped drawing, Berit. Yes, it's Parkinson's. Eight years. You can draw it, or you can stop looking at it.
+Hedda: You've stopped drawing, Berit. It's Parkinson's. You can draw it, or you can stop looking at it.
 
 * [I'm drawing it. # say]
     Hedda: Good. Kind people always leave it out.
@@ -64,7 +64,7 @@ Hedda: You've stopped drawing, Berit. Yes, it's Parkinson's. Eight years. You ca
 // NEW: act off-box. She gets down by herself, and goes along the easels, pointing at each drawing with her chin
 - Mags: That's half past eight, everybody. # act: off-box # beat
 
-Hedda: Berit's done a very nice jacket. I don't seem to be in it.
+Hedda: Berit's is all wrong, and it isn't kind. It's quite like me.
 
 Mags has drawn the left sleeve four times, one on top of the other. # object: mags-drawing
 
@@ -141,7 +141,7 @@ Ruth: She'll have told you that I don't play any more. I don't. # scene: brill-k
 
 Berit: I heard you, just now.
 
-Ruth: That was a table.
+Ruth: That was a table. And there's no tune in it, if you've come for a tune.
 
 She has drawn a keyboard on the kitchen table, in pencil. The real piano has been turned to face the wall.
 
@@ -217,7 +217,7 @@ Ruth: It wasn't wind. It was water.
 
 Hedda: It was wind.
 
-Ruth: I wrote the tide coming in, Hedda. How else do you get to the Flood, at the end?
+Ruth: I wrote the tide coming in, Hedda. How else do you get to the Flood, at the end, when it all goes backwards?
 
 Hedda: You wrote it, and I stood in it. It was wind.
 
@@ -227,7 +227,7 @@ Ruth: Since the first rehearsal. # beat
 
 * [When it gets to you, Hedda, what moves first? # say]
 
-- Hedda opens her mouth, and shuts it again. Nobody has ever asked her that. # beat
+- Hedda opens her mouth, and shuts it again. # beat
 
 Hedda: My head. My head goes, and there's always one foot that stays exactly where it is.
 
@@ -256,10 +256,10 @@ Hedda: This time it's both hands, and it throws you out long, and you hang there
 
 + [Go on. # learned]
 
-- EAR: Four.
+- EAR: That's four.
 
 // NEW: act right-hand. The right hand has come out by itself, and beats time on the edge of the table
-Hedda has gone to lean on the table. Her right hand's come out from under her arm, and it's beating time on the edge. Nobody mentions it. # act: right-hand # beat
+Hedda has gone to lean on the table. Her right hand's out, and it's beating time on the edge. # act: right-hand # beat
 
 Berit: And then there's one more. # aim: Find out how Reeds ends.
 
@@ -403,9 +403,9 @@ Hedda: Then you didn't want to go on. People don't, you know. It's allowed.
 
 SPINE: One would rather have had the knee. # beat
 
-Berit: I've got to teach Reeds to six porters on Sunday.
+Berit: I've got to teach Reeds to six porters on Sunday, at the Weighhouse.
 
-Hedda: I'll come on Sunday. I'll want a chair, and nobody's to be polite. # aim: Go home, and get the porters for Sunday.
+Hedda: I'll come. I'll want a chair, and nobody's to be polite. # aim: Go home, and get the porters for Sunday.
 
 * [Say goodnight, and mind the tape. # at: kitchen-out]
 
@@ -416,7 +416,7 @@ Hedda: I'll come on Sunday. I'll want a chair, and nobody's to be polite. # aim:
 ~ c06_stage = "stage"
 
 // NEW: Hedda and Ruth on two chairs at the front corner of the stage. Casimir against the wall with his coat on, Ambrose with his pairs, Pell at the desk: all there from the first frame
-The porters are on the stage in their socks. Ambrose, Casimir and Ruth have come to look. Hedda has the only good chair, and she's having a look at them. # scene: weighhouse-stage # way: Sunday afternoon, at the Weighhouse. # music: off # aim: Get the porters ready for Reeds.
+The porters are on the stage in their socks. Ambrose, Casimir and Ruth have come to watch. Hedda has the only good chair, and she's having a look at them. # scene: weighhouse-stage # way: Sunday afternoon, at the Weighhouse. # music: off # aim: Get the porters ready for Reeds.
 
 Mags: You never told us that you were a dancer.
 
@@ -601,7 +601,7 @@ Hedda: Of course it is. You needn't take it. Nobody ever does. # try: reeds
 - reeds == "leave":
     // NEW: dance reeds-left. The one left form that has somebody in it
     There's no music. Five times you can see the wind get to her, and five times she doesn't go. # act: places-reeds # dance: reeds-left memory=1 at=bare-stage # music: off # aim: Watch Hedda keep still.
-    By the end both of her sleeves are moving. You only see it because you've tried to draw it. # beat
+    By the end both of her sleeves are moving, very small. # beat
     Oskar: Is she all right?
     Berit: She's working.
     Hedda: She can hear you, too.
@@ -717,13 +717,13 @@ SPINE: One has been meaning to.
 - what == "thing" && how == "early":
     Hedda: Admire the hall later. I'm stuck in it.
 - what == "reeds-tape" && how == "off1":
-    Hedda: Don't stop half way over. I go when you go.
+    Hedda: Don't stop halfway over. I go when you go.
 - what == "reeds-tape" && how == "off2":
     HANDS: Not us. Feet. One at a time.
 - what == "reeds-tape" && how == "off3":
     In the kitchen the knocking goes on. It isn't in any hurry.
 - what == "reeds-tape" && how == "help":
-    Hedda: Pick it up, put it over the tape, and stand on it.
+    Hedda: Pick your foot up, put it over the tape, and stand on it.
 }
 
 === function bark_brill_kitchen(what, how) ===
@@ -808,7 +808,7 @@ SPINE: One has been meaning to.
 - what == "oskar" && how == "near":
     Oskar: She hasn't blinked. I've been watching.
 - what == "ambrose-pairs" && how == "near":
-    HANDS: Hedda's is next to Ambrose's. It always was.
+    HANDS: Hedda's pair is next to Ambrose's. It always was.
 - what == "tape-cross" && how == "near":
     HANDS: The same tape. It's the same tape.
 - what == "thing" && how == "early":
@@ -818,7 +818,7 @@ SPINE: One has been meaning to.
 - what == "reeds-six" && how == "off2":
     Hedda: They can't go till you go. Look at them.
 - what == "reeds-six" && how == "off3":
-    Six people are holding on to the floor with one foot, and looking at yours.
+    Six people have one foot on the floor, and they're looking at yours.
 - what == "reeds-six" && how == "help":
     Ruth: It gets to you, and then it gets to them.
 - what == "reeds-again" && how == "off1":
