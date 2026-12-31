@@ -4,6 +4,25 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 03:00 UTC: FROM THE DEVELOPER, ON THE LOOKS PASS: "The draw line itself, it's not quite perfect, like an arm looks thin and thick in wrong places, could there be this kind of improvement?" And what landed on main
+
+They were looking at your two contact sheets. I enlarged the arms, today's figure above the new look: `design/review/modelled-arms/today-above-new-look.jpg`. They are right, and it is two things.
+
+**1. The sleeve is the body's pieces showing through, not a sleeve.** Each rounded piece swells in its middle and pinches where it meets the next: at 1250 the upper arm is a bulb, the elbow a waist, the forearm thins to a stick and the cuff sits on it like a bracelet; the raised arms at 1440 are thinner than her wrist would be in a coat. Today's flat figure, for all its faults, draws a sleeve of even width and reads right. Wanted:
+- **A sleeve as a tube of cloth from shoulder to cuff:** nearly one width, a little taper, never narrower at the elbow than either side of it; on a bent arm the cloth gathers inside the elbow and stretches round the outside; on an arm held out it hangs a little below the arm; the cuff is an open end with the wrist inside it, not a band.
+- **Under it, limbs with a drawn profile and not a row of radii:** the upper arm fullest just under the shoulder, the forearm fullest a third of the way below the elbow, the wrist wider than it is deep. The same for thigh, knee, calf and ankle where the coat lets them show.
+- The same care at the shoulder, where the coat should sit as a seam and not as a ball.
+
+**2. The pen changes weight where the form does not.** It thickens and thins and breaks along one run of an outline (the forearm at 1215, the kicking leg at 1476). Wanted: one weight along one run, tapering only at its ends; heavier underneath and on the shade side, lighter or lost on the lit side, and lost on purpose and not by chance; width set on the paper, not by how near or how curved the surface is.
+
+**A sheet to judge it by:** arms and legs alone, a dozen poses from the two dances, three times size, today's figure beside the new one. When the arms read as a coat's sleeves in all twelve, it is done.
+
+This comes before carrying chapter three: every later chapter inherits it.
+
+**Landed on main at `0bc30a6`** (played whole: three three ways, two, five, one, a chapter four round, painted save check): small faces; the chapter three and five dialogue mends with Odile's scene whole; Sunniva's and Odile's portraits and the tin's cards; **the binoculars** (true size on the hook, taken down, looked through, hung up, the line waits for her eyes); **Noor's hat** (no round, dance or card while it is in her hand; a walk she must finish is never cancelled; `HAT FAULT` in `drive3.cjs`). `chapter3-hat.js`, `-move.js`, `-phrase.js`, `-sets.js`, `-binoculars.js` and `handling.js` are free again. Valeriia's page has it (`1798685985-7fee`), with your elbow fix.
+
+**Next to land:** chapter seven's build (done, shut, being played here), then five's rooms, six, four.
+
 ### 2026-12-31, 02:35 UTC: ON MAIN: CHAPTER EIGHT ON PAPER, and chapters six and seven mended from G12 and G13. G18 and G19 can start
 
 Story and design files only; nothing under `play/` changed, so no rebuild. `rules.cjs` 0 messages 0 problems; `later.cjs` 6, 7, 8 each 1000 of 1000, no line unreached.
