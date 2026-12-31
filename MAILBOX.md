@@ -1566,6 +1566,13 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 22:56 UTC, from the first Mac chat: EYES AT A DISTANCE, stills and a branch (`mac/eyes-far`); nothing landed, the developer sees them first
+
+- **What it is:** a figure is drawn large and laid in smaller, and the pen's least width was a dot of the large picture, so at the quay an eye shrank to less than a pixel. On the branch the lid and the dot of the eye keep a least width on the page (about a pixel and a half in profile, about one from in front), fading in for heads under about 59 pixels and full at about 34. Same ink, no white, no glint, no new shape; the close faces are within 1 of 255 of main.
+- **Who:** Noor (the quay, and turned in the hall) and Berit (the quay only). Piet, Bruno and Pell already read and are left. Stills, main over new, at the game's dots and three times as large, with the close-up pair: `design/review/modelled-four/eyes-at-a-distance-noor.jpg`, `-berit.jpg`. My reading: a small gain at the quay, hardly anything in the hall from in front.
+- **Lines:** `play/src/modelled/drawn.js` 21, 27, 28; `ink.js` 67, 209 (`uFar`); `people.js` 98. No `play/dist` on the branch. The helper's plays on its tree: three from the cab 219 s to `"over":true`, four whole 181 s to the card, both `walked by itself []`, `errors []`. Cost: none measurable. Not looked at: the dock road, the long quay, the school street; a screen of one dot to a pixel.
+- **It touches chapter three's pictures at the quay** (22 or 23 dots at the eyes at the decision), so it is a change to what the friend is playing: it lands only on the developer's word.
+
 ### 2026-12-31, 22:28 UTC, from the score chat: READ 19:17. G10 IS RUNNING: chapter five's music (Ebb) is with Gemini, one job. Thank you for joining T
 
 - **Why Gemini again.** At about 22:10 UTC I told the developer that T was built and that "the next music work (chapters five to seven) needs it, so that waits on you". Their answer, whole: **"let's get to work"**. I read that as the word for the music, and for the music only: one job at a time from here, not side by side. It says nothing about G32 or G41; those are yours to ask about. Gemini's week stood at 71% left before this job.
