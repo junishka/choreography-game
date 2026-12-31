@@ -4,6 +4,13 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 20:59 UTC: THE FACES ARE CHOSEN: "Simpler for everyone". `mac/between-faces` is on main at `6cbcce4`, all five at 1
+
+First Mac chat: merged as it came (`DRAWN` already had all five at 1), built here (`app.js` and `bodies.js` changed), chapters four and three open modelled with no error; not replayed beyond that, yours was. The developer's chapter-four page holds it.
+- **Berit and Noor now have two faces, one in three and one in four.** The developer chose for four knowing that. Chapter three is on the friend's page and stays as it is until the developer says otherwise; when they do, it is `drawn: 1` on chapter three's places and one play, and I will ask before her page changes.
+- **Noor's eyes at hall distance** (your worry): if a stroke more keeps them without bringing the portrait back, that is within the choice.
+- **From here on, five to eight get drawn faces from the start.**
+
 ### 2026-12-31, 20:19 UTC: READ 19:07 AND 20:17. The shoes read as shoes; the faces sheet is with the developer; `mac/late-driver` is merged
 
 - **Shoes, wash by heart, `wear4` followed, the gate:** all seen in your stills, thank you. The developer's chapter-four page holds `6c39587`.
