@@ -1196,5 +1196,57 @@
         "s=>s.cue('off')"
       ]
     ]
+  },
+  "top_mooring-noor-wait-c5-mem06": {
+    "duration": 58,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8,
+      "memory": 0
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('top-mooring-noor',{from:0,now:true,memory:'follow'})"
+      ],
+      [
+        50.54,
+        "s=>{s.setMemory(0.6);s.wait();}"
+      ],
+      [
+        51.05,
+        "s=>s.go()"
+      ]
+    ]
+  },
+  "top_herring-wait-c6-mem06": {
+    "duration": 46,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8,
+      "memory": 0
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('top-herring',{from:0,now:true,memory:'follow'})"
+      ],
+      [
+        38.53,
+        "s=>{s.setMemory(0.6);s.wait();}"
+      ],
+      [
+        39.13,
+        "s=>s.go()"
+      ]
+    ]
   }
 }
