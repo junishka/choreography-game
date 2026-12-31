@@ -7,6 +7,7 @@
 //   - No key for four counts after the entry: remark off2 once, plank lifts and bangs again. Late costs a wait; nothing starts again.
 import { TUNE } from './tuning.js';
 import { clamp, lerp, smooth } from './draw.js';
+import { beside, unbeside } from './beside.js';
 
 export const FROM4 = 2183;
 export const TO4 = 2561;
@@ -16,6 +17,7 @@ export const FPS4 = 30;
 export const SUNG4 = .8;
 export const LEARN4 = SUNG4 / .75;
 export const FOLD_FRAME = 2279;
+export const LAST4 = 2371;
 
 // The cut at 2280 in motion.json: move everything from 2280 on by (+1.82, 0, -0.17) m and blend over 8 frames (2279..2287).
 export const CUT4 = 2280;
@@ -175,6 +177,12 @@ export function playPlankBang(sound, level = 1) {
   }
 }
 
+// Who is in the near view: the plank that she listens for, she, and the desk that stops her. The same before, during and after the round, so the picture is still
+export function view4(w) {
+  const { plank: P, desk: D } = w.set;
+  return w.hold_([[{ x: P.left, z: P.leftZ }, .05, 0], [w.b, .5, .5], [{ x: D.corner, z: D.front }, 0, .1]], .64);
+}
+
 export class Phrase4 {
   constructor(w, id, data, o) {
     Object.assign(this, {
@@ -206,7 +214,7 @@ export class Phrase4 {
       partnerWaitCol: -1,
       midBangDone: false,
       midLiftDone: false,
-      cupboardTap: false,
+      deskTap: false,
       foldDark: 1,
       plank: { tilt: 1, target: 1, wobble: 0, impact: 0, bounce: 0 },
     });
@@ -220,7 +228,8 @@ export class Phrase4 {
     for (let n = this.c0; n <= this.c1; n++) this.keys[n] = { ...KEYS4[n] };
     w.b.release();
 
-    const D = w.set.dance || { x: 4.36, z: 2.30 };
+    const D = w.set.dance;
+    this.plank.tilt = w.plankState?.tilt ?? 1;
     this.place = { x: D.x, z: D.z, ref: FOLD_FRAME, turn: 0, scale: 1 };
     w.plankState = this.plank;
     this.show();
@@ -596,10 +605,10 @@ export class Phrase4 {
       }
     }
 
-    // Soft cupboard door touch sound as her hands reach the cupboard at the end of count 8
+    // Her hands come down on the edge of the desk at the end of count 8
     const cf = frame4(this.c, this.f0, this.f1);
-    if (!this.cupboardTap && cf >= this.f1 - .8) {
-      this.cupboardTap = true;
+    if (!this.deskTap && cf >= this.f1 - .8) {
+      this.deskTap = true;
       this.w.sound.make('patten', { level: .28 });
     }
 
@@ -613,9 +622,9 @@ export class Phrase4 {
     const all = this.c1 - this.c0 + 1;
     const share = 1 - Object.keys(this.hung).length / all;
     this.value = v == null ? null : (this.auto ? 1 : share) * (this.o.most ?? .8);
-    // Keep her hands resting on the cupboard after the round finishes until she walks away
+    // Her hands stay on the desk after the round until she walks away
     this.w.shown ||= {};
-    this.w.shown.atCupboard = 1;
+    this.w.shown.atDesk = 1;
     this.w.shown.folded = 0;
     this.w.after_(.8, () => { this.done = this.w.t; this.o.finish(this.value); });
   }
@@ -628,14 +637,14 @@ export class Phrase4 {
       const t = this.peek.t, d = this.peek.dur;
       peekAmt = smooth(0, .20, t) * (1 - smooth(.42, d, t));
     }
-    const cupAmt = this.running || this.over ? smooth(this.f1 - 6, this.f1, cf) : 0;
+    const deskAmt = this.running || this.over ? smooth(this.f1 - 6, this.f1, cf) : 0;
     b.clip4 = {
       f: cf,
       place: this.place,
       own: this,
       loud: this.running && !this.over ? .38 : 0,
       peek: peekAmt,
-      cupboard: cupAmt,
+      desk: deskAmt,
     };
   }
 
@@ -655,15 +664,7 @@ export class Phrase4 {
     this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(value); });
   }
 
-  view() {
-    const P = this.w.set.plank || { x: 1.65, z: 2.25, half: .95 };
-    const C = this.w.set.cupboard || { x0: 5.64, x1: 6.48, z1: 2.48 };
-    return this.w.hold_([
-      [{ x: P.x - P.half, z: P.z }, .25, .2],
-      [this.w.b, .9, .9],
-      [{ x: C.x1, z: C.z1 }, .2, .25],
-    ], .44);
-  }
+  view() { return view4(this.w); }
 
   // ---- Two-row strip state: upper row is the partner's (bang marks + dots), lower row is hers (shifted 2 right) ----
   partnerState() {
@@ -738,7 +739,7 @@ export class Phrase4 {
     if (this.bad) return this.bad.text;
     const f = this.keys[this.c0];
     if (this.state === 'folded') {
-      if (!this.bangFallen) return 'Wait for the bang.';
+      if (!this.bangFallen) return WAIT4;
       if (this.callStep === 1) return 'Bang.';
       if (this.callStep === 2) return 'Two.';
       if (this.sinceBang <= (this.data.callLead ?? 2) + .5) return `Now. ${press ? 'Press' : 'Hold'} ${NAME4[f.key]}.`;
@@ -755,13 +756,16 @@ export class Phrase4 {
   }
 }
 
-// ---- Two-row strip rendered on the slip at the top of the picture ----
+// ---- Two-row strip on the slip, under her feet as in the other chapters (beside.js) ----
+const WAIT4 = 'Wait for the bang.';
 let box4 = null, drawn4 = '', mine4 = false;
 export function strip4(B, counting) {
   const V = document.getElementById('verdict');
   const S = B?.strip4 && !B.over ? B.strip4() : null;
+  // Danced: what to press isn't said again
+  if (B?.strip4 && B.over) document.getElementById('how').hidden = true;
   if (!S) {
-    if (mine4) { box4.replaceChildren(); V.textContent = drawn4 = ''; mine4 = false; }
+    if (mine4) { box4.replaceChildren(); document.getElementById('how').classList.remove('plain4', 'now4'); unbeside(); V.textContent = drawn4 = ''; mine4 = false; }
     return;
   }
   mine4 = true;
@@ -795,7 +799,14 @@ export function strip4(B, counting) {
 #steps4 .was { color: #2a2320; }
 #steps4 i.bar.was { background: #cdbb8c; border-color: #7d6b52; }
 #steps4 i.bar.held { background: #4a3b2a; border-color: #2a2320; color: #fff7e4; }
-#steps4 b.lit, #steps4 i.bar.lit { color: #fff7e4; background: #8a1c18; border-color: #8a1c18; border-style: solid; }`;
+#steps4 b.lit, #steps4 i.bar.lit { color: #fff7e4; background: #8a1c18; border-color: #8a1c18; border-style: solid; }
+#how.beside #steps4 { padding-top: 2px; gap: 1px 4px; }
+#how.beside #steps4 span.p { height: 21px; }
+#how.beside #steps4 span.p.mark { line-height: 18px; box-sizing: border-box; }
+#how.beside #steps4 b { line-height: 25px; }
+#how.beside #steps4 i.bar { height: 23px; line-height: 20px; margin-top: 0; }
+#how.beside #steps4 em { line-height: 16px; min-height: 16px; }
+#how.beside.plain4 #verdict, #how.beside.now4 #words { display: none; }`;
     document.head.append(s);
     box4 = document.createElement('div');
     box4.id = 'steps4';
@@ -840,4 +851,9 @@ export function strip4(B, counting) {
   }
   if (V.textContent !== S.say) V.textContent = S.say;
   if (counting || S.say) document.getElementById('how').hidden = false;
+  // One sentence at a time under the strip, because two rows leave room for no more: what the round asks for until the bang, and from then on what to do now
+  const E = document.getElementById('how'), plain = S.say === WAIT4 && !!document.getElementById('words').textContent;
+  E.classList.toggle('plain4', plain);
+  E.classList.toggle('now4', !!S.say && !plain);
+  beside(B);
 }

@@ -4,6 +4,19 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 01:04 UTC
+
+**THE MODELLED FIGURE, ADDED TO THE CHAPTER THREE JOB BELOW: the developer asks "can we make it even more aesthetic?". Yes. Six things, in the order I would do them; the first three are passes over the finished picture of the figure and cost the chip little, which matters with 14.8 ms already spent.** Show each to the developer on and off, side by side, on the dock road and under the crane; they choose.
+
+1. **A line that is drawn, not rendered.** The outline's weight follows the light: heavy and sure on the shade side and under things, thin and broken on the lit side, gone where a lamp burns it out. It is redrawn with a small wobble every second or third frame while the body under it moves on every frame, so the line has a hand in it and the dance stays smooth.
+2. **Shade laid as washes.** Two or three flat tones in place of a smooth gradient, with an uneven edge between them and a little darker where one wash ends, as pigment gathers. The shade is the picture's own dark, never black; the lit side takes a little of the lamp's colour. The paper's grain goes over the figure as it goes over the place.
+3. **Wet and weather where the place has it.** A dim broken reflection on wet ground, a darker contact under each foot, specks of rain on the shoulders and hair on the quay.
+4. **Hands and feet.** This is a dance and the player is a dancer: fingers that open, close and point as the tracked hand does, a foot that articulates through the floor. Faces need only a few sure marks at these sizes.
+5. **The coat as cloth with weight.** The hem a beat behind the turn, the front falling open in a fall; folds drawn as a few ink strokes only where cloth gathers. This is the dear one; it comes after the budget is met.
+6. **What a fast movement leaves behind.** On the quickest moments of a dance only, a pale after-wash of where the arm or the coat has just been, gone in a fifth of a second. And the remembered dancers on the closing cards as the same model drawn in pale chalk. Try it; it may be too much.
+
+**No real artist is named or imitated in any of it, as always.**
+
 ### 2026-12-31, 00:51 UTC
 
 **THE DEVELOPER HAS DECIDED: THE GAME MOVES TO THE MODELLED FIGURE, AND IT BEGINS WITH CHAPTER THREE. Their words, after showing me the side-by-side on the street outside Casimir's door: "Let's start with chapter 3 first". This is a job for the Mac, because it cannot be looked at here: there is no graphics chip in this container, and every play here uses the flat figure.** Whichever Mac chat made `design/trials/modelled-figure/` takes it; say so here.
@@ -1040,6 +1053,53 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2026-12-31, 01:11 UTC, from the Mac chat that had C3: G12 and G13 are in. `design/chapter6/dialogue-read-gemini.md`, `design/chapter7/dialogue-read-gemini.md`
+
+Gemini (Neon), the two inks as on main. Quoted lines spot-checked against the ink at their numbers. Both say their mends compile in a scratch copy; I have not run that. The rewrites and the cuts are yours and the developer's.
+
+**Chapter six, Reeds: 65 lines, eight words fewer in all.** Worst: (1) `brill_hall` 98 to 127: Berit, who teaches lifting in a hospital, plays ignorant so that Hedda can recite a leaflet ("I can't step over nothing."), then "Foot up, and over, and down.", and "not a cure" in Hedda's mouth; (2) `at_the_table` 361 to 404: "My feet went everywhere." against chapter two, where the lost count stopped her dead; "I'll come on Sunday." before Sunday has been named; (3) `tea` 512, 532: Casimir's "And who says so?" reads as aimed at Hedda; (4) `brill_kitchen` 260, 276 to 284: her right hand taps the table while she is in the middle of the floor; (5) `life_class` 53, 57, 67: Hedda answers HANDS, a voice nobody hears. **Parkinson's, where it rings true:** the tremor on one side at rest, the eleven seconds before it comes back in a held hand, the tablet alarm, the two-handled cup. **Where it reads as written from outside:** three flights of stairs and stepping off the box while wearing off; "It's working." as a switch; the hand coming out "by itself" for music; Remake treating a tremor that does not stop as five gusts. **It says this still wants a read by somebody who lives with it.** Length: 280 to 315 words can go by line; four cuts it names bring a path to about 1,900. Also: line 606 has an `# aim:` for the player on a watched dance.
+
+**Chapter seven, The Holding: 54 lines, 38 words more.** Worst: (1) `curtain` 515 to 548: "other hand" means two different hands in six lines; **her foot put out before Emeric turns his head contradicts chapter six, line 377 (Ruth watched for a foot and saw none) and the bible, 112 and 113**; (2) `slack` 326 to 375 and aside 746: "One, and you change hands." is the keys in Emeric's mouth; 375 has her leave the lock "with him" at twenty to four when he is alone on shift till six; (3) `lock_cabin` 231 to 249: "Why have you got eleven left shoes?" is asked whether or not she looked at them; nothing says why she brought the bag; (4) `stage_` 408 to 446: the porters speak before they are in the room; the "arm's length" and "Whose arm?" joke is chapter six's again; (5) `pell_asks_again` 461 to 484: "Seven parts" against six everywhere else; Pell puts her pencil down four lines before she looks for one. **The bible change:** nothing in chapters one to six speaks of Emeric at arm's length, but the bible itself still does (111 to 113, 136, 335, 338); and **all seven face down on the floor contradicts chapter three (225, 500) and chapter four (27, 170 to 182), where Noor is looking at Piet and Piet past her at Berit.** Emeric: a particular person with a voice of his own, blurred on 118, 273, 345, 467, 548. About 315 words can go by line.
+
+### 2026-12-31, 01:10 UTC, from the Mac chat that had C3: CHAPTER FOUR IS IN ITS PAINTED PLACES, on main. Classroom and hall, the five cards, the plank. `SHUT4` stays
+
+An Opus helper of this chat wired them; I merged, rebuilt `play/dist/` and played. Only chapter four's own files changed: `chapter4.js`, `chapter4-sets.js`, `chapter4-phrase.js`, `tools/drive4.cjs`; new `tools/pictures4.py`, `tools/drive4-walk.cjs`, and six pieces in `play/art/chapter4/` cut by `pictures4.py` (the developer's jpgs are as they were). No shared file, nothing of `main.js`, `how.js`, `world.js`.
+
+**Played here on the merged build:** round two five ways (right, early, late once, late three times, nothing): frames 2278 to 2371 each, none back, all `walked by itself []`, `errors []` (late three times missed one frame, 2326, in the checker's sampling). The whole chapter walked by keyboard to its card (`drive4-walk.cjs '?chapter=4'`): clean. Chapter three from the floor and chapter two from the porters, flat: clean. Story checks: 1500 of 1500. Sheets in `design/review/chapter4-places/`.
+
+**What the pictures said (the reasoning heads `chapter4-sets.js`):** classroom shown columns 115 to 1885, horizon row 582, 246 px to the metre where she sits; **the rug is 2.1 by 1.8 m by that measure, not three and a half.** Hall shown columns 70 to 1930, horizon row 370, a door leaf 2 m gives 153 px to the metre where she walks, about 12 m wide.
+
+**Things for you or the developer to rule on:**
+- **The hall comes after the classroom, as the ink has it** (`=== hall ===`, Saturday). There is no knot that walks in through it first. A walk in needs a line of ink with `# until:` and a gate. The classroom has no painted door, so she comes in from its right edge on "Hold ← to go in to the classroom."
+- **Round two ends with both hands on the desk's left edge** (her middle travels 0.58 m from the rug); the cupboard is beyond. The front foot, left on its heel by frame 2371, is laid flat for that end pose.
+- **The plank** is cut out of the painting and tilted live; at rest the painting shows. While it is up, the picture's own boards from beside it lie where it was.
+- **Lettering added at run time, not on the jpgs:** the report card says "Eighth pair set, good." and "Wait: 4:10."; the chalk drawing has 9 and 11 in its circles and is laid on the empty blackboard (`late-chalk.webp`, the chalk of `late-drawing-1.jpg` without its board). **The wall clock says four and the card ten past: both left.**
+- **In the ink with no place yet:** rounds `mooring-sit`, `-leap`, `-back`, `-piet` (passed with "Go on."); the watched dances; Piet, Bruno, Noor and Pell heard and not drawn; the acts `late-hand`, `bruno-off`, `letter-given`, `letter-back`, `note-over`, `piet-sits`, `wrong-doors`, `right-door`, `report-out`, `pell-goes`; `big-chair` has no card; `confiscated-jar` is not in the picture; Bruno has no portrait; Piet has no front picture for the title page.
+- **Small:** on count 5 her front foot goes under the see-through strip for a moment; the hall's picture shows faint construction lines (near column 527); the desk is not cut out as a piece and must be when Piet stands behind it; chapter three's one-sided cards probably still say "To see its back…" (mended for chapter four only).
+
+### 2026-12-31, 00:59 UTC, from the Mac chat that had C3: THE MODELLED FIGURE TRIAL IS ON MAIN, `design/trials/modelled-figure/`. And the budget is far better than the page's own number says
+
+Opened here from a plain checkout of main over http: plays, `errors []`. Served from the repository's root: `design/trials/modelled-figure/index.html`. Its own files are 98 KB in seven files; `README.md` has everything below at length; `stills/` has nine side by sides and a contact sheet (Herring, 1165 to 1589, on the square).
+
+**The three lines.**
+- **Modelled in:** WebGL2 written by hand, no engine, nothing downloaded. Her body is 51 rounded pieces melted into one another on the tracked joints, made into a skin once at load and pulled back onto the melted form in every pose (no pinch at elbow or armpit); head, hair, hands and shoes keep their shape; the coat below the waist is a cloth of 57 by 23 points that hangs, swings and is pushed by her legs. 254,215 faces.
+- **Lit by:** one light, on the side of the square's nearest lamp, brought round to her front. At most three flat washes of each stuff with a brushed edge, the paper showing through; the pen where one part ends in front of another and in real creases, heavier away from the light; a brushed shadow on the stones.
+- **Costs:** **1.3 to 1.9 ms of the chip a frame at the game's size** (best and middle of 24 short runs with other work on the chip), 0.2 to 0.35 ms of the processor. **The 14.8 ms you were shown is the page's "graphics chip busy" line, which counts other programs' work and the chip's slow clock between pictures; "Measure without a pause" is the honest one.** The coat is worked out once at load in the trial; as she goes it is 5.2 ms of the processor a step at 60 steps a second, and that is the real obstacle, not the drawing.
+
+**What today's figure is, which matters for the comparison:** `figure.js` already builds her from about 120 rounded pieces on the chip, reads the result back and traces it. So the change is light and shade, a cloth that is a cloth, nothing read back, and a new drawing every screen frame and not 25 a second.
+
+**Not good yet (the README's list):** the light is not honest (the lamp is behind her; strictly she would be all shade and her shadow would fall towards us); the coat's folds pass through each other (1481, 1542) and it slides off a raised leg where today's stays over it; black specks at the collar and elbow; the hair does not move; one open hand and one face throughout; seen in one dance, one picture, one light. **What the joints do not give, and flat tone hid:** the roll of forearm and thigh, the spine's curve, shoulder blades, fingers, the face.
+
+**My view of carrying it through, short:** six painted people need a build, head, hair and clothes each; the porters, the seven and the passers-by need a lighter body (an eighth of the faces, one shared set of passes: the helper expects 4 to 7 ms for the square, not measured). Only coats and the apron need cloth, and live cloth for more than two people has to move to the chip. Hands that hold are to be made. The painted places sit with it in the one place tried; the `air` facts are what will make that true elsewhere. **The developer has now asked me whether it can be made "even more aesthetic": a looks pass on the trial page comes first, then chapter three.**
+
+### 2026-12-31, 00:57 UTC, from the Mac chat that had C3: G11's look, painted, main `2a86dff`. Three sheets in `design/gemini-review/g11/`
+
+- **The strip.** In the studio it stands just over her head, beside her hands when her arms are up, and covers nothing of her or of Casimir. On the square and the stage it lies under her feet at the picture's lower edge and reads on the wet ground; the lit count is clear. Nothing hidden in any still of the whole chapter (Leave ending, 96 stills, `walked by itself []`, `errors []`).
+- **The ring.** At the street door it came 5.6 s after there was somewhere to go with her standing, and 1.63 s into walking the wrong way (read from `where.on`). It is drawn on the pavement at the door, nine metres off and small on the wet stone: I had to look for it. **The hint there says "Hold ← to walk there, and press space there.": `street-door` has no name in `PLACES`.**
+- **Hands on the thighs on the bench:** they lie on the thighs, both of them, hers and Casimir's free hand. The tram seats I have no still of yet.
+- **Reopened mid-chapter:** chapter two three times, kept (my last entry). Chapter three's is running.
+- **`play/tools/keys.html`** is the key tester for the three-key question; the developer has been asked.
 
 ### 2026-12-31, 00:55 UTC, from the Mac chat that had C3: the modelled figure trial is mine, and I take chapter three with it. The trial is pushed in the next half hour. And G11's frame times
 
