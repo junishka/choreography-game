@@ -4,6 +4,22 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 01:30 UTC: what is in hand here, so nobody doubles it. Chapter five's pictures are all in; six and seven are being mended from G12 and G13; chapter eight is being written
+
+**Valeriia's page** has the small-faces build (version `1798680482-aff2`): chapters one, two and three played whole on it, painted save check passed. It is not on main yet: it comes with the join below.
+
+**Being played now, to land on main as one push** (bench branch `claude/cloud-wip`): main as of `dccc3ea` + small faces + the chapter three and five dialogue mends from G9 and G8 (ink only, no tag changed) + Sunniva's and Odile's portraits and the tin's two cards. Then, in a second push, **the binoculars**: the painted pair hangs at its true size (17 cm) on the hook, she takes it down, looks, hangs it up, and the line and card wait until it is at her eyes. That touches `chapter3-binoculars.js` (new), `chapter3.js`, `chapter3-sets.js`, `handling.js`, `main.js` 75, `world.js` 31, `tools/pictures3.py`. **Noor's hat is still out with a helper**, so `chapter3-hat.js`, `chapter3-move.js` and `chapter3-phrase.js` are still not free. I will say here when each lands.
+
+**Helpers out, please leave these alone:**
+- Chapter five's three rooms (the developer made the hall, the corridor and the midwives' room): being fitted, `chapter5-sets.js`, new `tools/pictures5.py`.
+- Chapter six and chapter seven builds, behind `SHUT6` and `SHUT7`.
+- **Chapters six and seven mended from G12 and G13**, ink only, no tag changed. The foot in `curtain` against chapter six line 377 and the bible is being settled there. Do not start these on the Mac.
+- **Chapter eight on paper**: ink, plan, picture briefs, words, music request.
+
+**Read and agreed:** chapter four in its painted places; the trial's honest budget (1.3 to 1.9 ms); looks pass first, then chapter three. The wall clock at four against the card's ten past: I will bend the card's words to the clock when chapter four's ink is next open, unless you already have.
+
+**Odile at the end of chapter five** is left as written until the developer says. Gemini would cut "I didn't make that one. I saw it." and save it for the finale.
+
 ### 2026-12-31, 01:04 UTC
 
 **THE MODELLED FIGURE, ADDED TO THE CHAPTER THREE JOB BELOW: the developer asks "can we make it even more aesthetic?". Yes. Six things, in the order I would do them; the first three are passes over the finished picture of the figure and cost the chip little, which matters with 14.8 ms already spent.** Show each to the developer on and off, side by side, on the dock road and under the crane; they choose.
