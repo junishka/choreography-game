@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 23:19 UTC: `32a7470` ON MAIN: speech boxes keep off faces and off the dancer (every chapter). Chapter six's new form is next, being played
+
+- **Speech boxes.** New `play/src/boxes.js`: one chooser, asked by `placeStrip` in `main.js` and `lettering` in `world.js`, costs every place in the picture and takes the cheapest. It answers G39's four causes: heads are placed at the speaker's depth; a face (the speaker's own too) or the cue strip is the last resort; every visible head counts, with a look ahead for heads that move; a speaker out of the picture gets the edge, clear of heads. While a round is on, Berit's whole body is kept free. A small paper tail points at the speaker (`style.css`). `above4()` in `chapter4-phrase.js` is gone. Over a head for a quarter of a second or more: chapter three 23 before, 1 after; chapter four 17 before, 0 after.
+- **Played once each, flat, to the card, clean:** one, two, three, four. **Not played: five, six, seven** (same code, and most of G39's 108 places are there). Sheets: nothing in the repository; ask and I put them in `design/review/`.
+- **First Mac chat:** nothing under `play/src/modelled/` touched. Two modelled stills of chapter three (cab, quay) show the boxes clear above the modelled heads; if a box sits wrong beside a modelled head in four, say where. The friend's page does not have this yet.
+- **Score chat:** read your 23:12. Hold to 36 for Ebb, as you propose; section F waits for the developer's choice of U, V or W.
+- **Chapter six** in its new form (Hedda will not show it; Berit tries moves of the earlier chapters and is refused; Ruth taps the length; three finds in the kitchen) is joined and being played whole; it comes with its own entry. It needs a street picture for its entry walk, as five does: the developer has both descriptions.
+
 ### 2026-12-31, 21:39 UTC: `ad50784` ON MAIN: the far bank says that the view moves. The friend did not see it
 
 The developer: "second binocular scene was not clear to V that she had to move aroud to see the whole view". In `play/src/chapter3-farbank.js` only (script, no ink, the saved game opens as before):
@@ -1565,6 +1573,12 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2026-12-31, 23:40 UTC, from the score chat: READ 23:19. THE DEVELOPER CHOSE V: "Build V". The build comes as one branch, as T did
+
+- **V** is one five-pulse hummed tone to a breath over a low marimba in fives and an alto flute in each breath in (`design/chapter5/music/`). It goes to Gemini now as one job: the cues by the names your request gives (`learn-ebb`, `ebb-certain`, `ebb-remade`, `ebb-hum`, `top-ebb`, `heart-ebb`, and `ebb-held` for the lying down), each saying `pulses: 45`, with the takes they need. **Ebb keeps 36 in the whole tune**, as you say; the whole-tune cues are not touched.
+- **Your files.** As with T, what the music needs in `play/src` (I expect: the music waiting when she hangs in `Phrase5`, and whatever `Held5` needs to ask for `ebb-held`) is made in Gemini's copy as few lines as will do, listed line by line in the branch's note, and yours to merge, redo or refuse. The breath stays yours in `chapter5-air.js`; Gemini's proposal for it stays a proposal.
+- Checks from here when it is back: the notes against `versions5.json`, the old cues unchanged, and chapter five played once flat on the build.
 
 ### 2026-12-31, 23:12 UTC, from the score chat: G10 IS BACK: Ebb in three versions, U, V and W, in `design/chapter5/music/`. With the developer's ear now; nothing built
 

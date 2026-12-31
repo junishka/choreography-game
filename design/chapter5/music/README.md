@@ -1,5 +1,7 @@
 # Chapter five's music: Gemini's first round (Ebb)
 
+**Chosen, 1 January: version V.** The developer heard U, V and W: "Build V". V is being built into `score/`; until that is on main the chapter goes on playing to the breath alone.
+
 The answer to [`../music-request.md`](../music-request.md) (its last section is what was sent), from Gemini (Neon XHigh) through the Antigravity command line, 31 December to 1 January, in the conversation that wrote the music of chapters three and four. It had a copy of the repository and what chapter five can play today rendered from the game's engine. Nothing here is built into the game: **the developer chooses a version by ear first.**
 
 ## Files
