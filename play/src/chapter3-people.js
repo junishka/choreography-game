@@ -56,7 +56,7 @@ const norm = a => {
   return [a[0] / l, a[1] / l, a[2] / l];
 };
 
-function headFrame(b, pose) {
+export function headFrame(b, pose) {
   const hd = b.joint('head', pose);
   const nk = b.joint('neck', pose);
   const ns = b.joint('nose', pose);

@@ -10,6 +10,9 @@
 //   TOP=1     when Noor asks: her half once more, then from the top, then on
 //   HEART=1   when Noor asks: her half once more by heart, then on. HEART=2: that, then from the top, then all of it by heart. With LATE=1 the key is let go of twice on the way, and what she and the music do is printed
 //   SHIP=1    stands still when the ship's horn has gone, and takes three stills of it coming in. SHIP=2: and stops there
+//   HAT=1     prints when Noor's hat comes off and goes on, with pictures of it
+//   HURRY=1   goes on the moment a line is there, as somebody in a hurry does
+//   Always: HAT FAULT, and the program stops there and ends with 1, if a round or a watched dance is on while her hat is in her hand or on its way, or if the chapter comes to its card so
 //   JUMPS=1   measures every frame: how far each person's pelvis, hands and feet go in it, and prints the largest outside cuts, who was put somewhere else behind a cut, who stood in whom, and who slid with still legs
 const L = require('./lib.cjs');
 const [, , q = '?figure=plain&chapter=3', pre = '-', prefs = '', most = '700'] = process.argv;
@@ -45,11 +48,14 @@ const tops = process.env.HEART === '2' ? [/^Once more, by heart/, /^I'll show yo
   await require('./marks.cjs').watch(h);
   if (PRESS) await ev(() => { MARKING.tune.pressMode = true; });
 
+  p.on('console', async m => { if (!/^HAT FAULT/.test(m.text())) return; console.log(m.text()); await shot('hat-fault').catch(() => {}); await h.b.close().catch(() => {}); process.exit(1); }); /* it stops there: with the hat in her hand for good a round waits for her for ever, and nothing would be printed */
+
   // Install stray-walk watch and frame tracker on the page
   await ev(() => {
     const W = MARKING.world, up = W.update.bind(W);
     let run = 0, x = W.b.x, set = '', lastKey = -9;
     W.strays = [];
+    W.hatFaults = [];
     W.rounds3 = [];
     const KEYS = {};
     addEventListener('keydown', e => { KEYS[e.key] = 1; lastKey = W.t; }, true);
@@ -58,6 +64,7 @@ const tops = process.env.HEART === '2' ? [/^Once more, by heart/, /^I'll show yo
       const held = !!W.hold;
       up(dt);
       const d = Math.abs(W.b.x - x), B = W.bout, k = Object.keys(KEYS).length;
+      if (W.hat3 && (B || W.watch3 || MARKING.over)) { const what = B ? `round ${B.id}, ${B.state}, slip ${document.getElementById('how').hidden ? 'not up' : 'up'}` : W.watch3 ? 'dance ' + W.watch3.id : 'the card'; if (!W.hatFaults.length) { W.hatFaults.push(1); console.log('HAT FAULT at ' + W.t.toFixed(1) + ' s: ' + what + ', while her hat is not down (' + W.hat3.do + (W.hat3.held ? ', in her hand)' : ')')); } }
       x = W.b.x;
       if (B) {
         let rec = W.rounds3.find(r => r.B === B);
@@ -503,7 +510,7 @@ const tops = process.env.HEART === '2' ? [/^Once more, by heart/, /^I'll show yo
         if (s.line !== last) {
           last = s.line;
           if (s.tags?.act || s.tags?.scene || s.tags?.object) {
-            await w(700);
+            if (!process.env.HURRY) await w(700);
             await shot(String(s.tags.act || s.tags.object || s.tags.scene));
           }
         }
@@ -568,6 +575,7 @@ const tops = process.env.HEART === '2' ? [/^Once more, by heart/, /^I'll show yo
     saw_eggcup: MARKING.tale.get('saw_eggcup'),
     over: MARKING.over,
   })));
+  console.log('hat down before every round, dance and the card');
   console.log('walked by itself', await ev(() => JSON.stringify(MARKING.world.strays)));
   if (process.env.FPS) console.log('FPS', JSON.stringify(Object.fromEntries(Object.entries(await ev(() => window.__ft)).map(([k, r]) => [k, [Math.round(1000 * r.n / r.ms), r.late, Math.round(r.worst), Math.round(r.ms / 1000)]]))));
   if (process.env.JUMPS) {

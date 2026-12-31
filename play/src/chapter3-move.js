@@ -26,7 +26,7 @@ export function step3(w, b, o, dt) {
   const s = Math.hypot(o.vx, o.vz);
   if (d < .03) { b.going = 0; b.look = null; b.vx = b.vz = 0; b.lock = { l: null, r: null }; b.off = { l: [0, 0], r: [0, 0] }; if (o.face != null) b.face = o.face; return true; }
   stride(w, b, dt, Math.min(s, d / Math.max(dt, 1e-3)), false, s > .05 ? Math.atan2(o.vz, o.vx) : b.heading);
-  const [lo, hi] = w.set.z; b.going = s; b.z = clamp(b.z, Math.min(lo, 1.85, o.z, o.z0 ??= b.z), Math.max(hi + .3, o.z)); /* from behind the belt too, where Noor watches from */ b.lock = { l: null, r: null }; b.off = { l: [0, 0], r: [0, 0] };
+  const [lo, hi] = w.set.z; b.going = s; b.z = clamp(b.z, Math.min(lo, 1.85, o.z, o.z0 ??= b.z), Math.max(hi + .3, o.z, o.z0)); /* from behind the belt too, where Noor watches from; and from in front of it, where she puts her hat down: she was three quarters of a metre further back in one frame as she left the crate */ b.lock = { l: null, r: null }; b.off = { l: [0, 0], r: [0, 0] };
   return false;
 }
 

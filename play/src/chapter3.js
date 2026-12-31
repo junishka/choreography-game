@@ -26,7 +26,7 @@ import { Top3, HALF } from './chapter3-top.js';
 import { heart, BY_HEART } from './heart.js';
 import { joinBeside } from './beside.js';
 import { offerAgain } from './again.js';
-import { hatOff, hatOn, hatHand, drawHat } from './chapter3-hat.js';
+import { hatOff, hatOn, hatWait, hatHand, drawHat } from './chapter3-hat.js';
 import { waitGlasses, tellGlasses, glasses3, drawGlasses } from './chapter3-binoculars.js';
 import { begin3, watch3On, watch3View, endWatch3 } from './chapter3-watched.js';
 import { joinWalks, fromWalks, before3walks } from './chapter3-walks.js'; /* the dock road and the long quay: they put themselves into SETS3 */
@@ -121,6 +121,7 @@ export function onward3(tale) {
 export function before3(l, w, took) {
   if (!THREE) return null;
   { const G = before3walks(l, w); if (G) return G; } /* a line said halfway along a walk */
+  { const G = hatWait(l, w); if (G) return G; } /* she puts her hat down first: no slip, no cross and no dance while it is in her hand, however fast the player goes on */
   { const G = waitGlasses(w, l); if (G) return G; } /* what is seen in the binoculars, when they are at her eyes */
   const s = l.tags.scene, now = w.set.id;
   if (s === 'crane-quay' && l.tags.until && (now !== s || (took?.gated && w.b.x >= SETS3['crane-quay'].at.gate))) {
@@ -166,7 +167,7 @@ export function tell3(l, { tale }) {
   if (t.music === 'off') { S.knocking = 0; w.off3 = w.t; }
   if (act === 'fingers-fall') { w.said = null; w.fingersFall = { t: 0 }; }
   if (act === 'palms') w.palms = { t: 0 };
-  if (act === 'helmet-off') hatOff(w); /* before she first dances, and again before she dances on the second visit. The round or the dance waits until she has put it down */
+  if (act === 'helmet-off') hatOff(w); /* before she first dances, and again before she dances on the second visit. The line that begins the round or the dance waits until she has put it down (hatWait) */
   if (act === 'letter-over') {
     w.envTimer = { t: 0 }; if (N && !N.gone && Math.abs(N.b.x - w.b.x) > 1.12) w.goes3('Noor', { x: w.b.x + Math.sign(N.b.x - w.b.x) * 1, z: w.b.z, v: 1.2 });
   }
@@ -283,6 +284,7 @@ if (THREE) {
   // ---- NPC walking in chapter three ----
   W.goes3 = function (n, to) {
     this.walks3 ||= {};
+    if (this.walks3[n]?.must && !to?.must) return; /* she finishes it, whoever asks: a dance that began while she was carrying her hat stopped her on the way, and she kept it in her hand from then on */
     if (!to) delete this.walks3[n];
     else this.walks3[n] = Object.assign(this.walks3[n] || { s: 0 }, { back: 0, then: null }, to);
   };
@@ -414,7 +416,7 @@ if (THREE) {
     this.figD = F.Noor;
     was(g, V, { ...P, name: key });
     const at = { x: P.b.x, y: P.b.gy, z: P.b.z };
-    const pose = this.figD?.is ? this.figD.inDrawing(at) : P.b.pose;
+    const pose = P.b.drawn3 = this.figD?.is ? this.figD.inDrawing(at) : P.b.pose;
     drawNoorDetails(this, g, V, P.b, pose, !this.shown?.helmetOff && !this.hat3?.held);
   });
 

@@ -96,20 +96,20 @@ export function wear3(w, b, dt) {
 
 // Lead the post's right arm so the center of the post's palm wraps cleanly around the dancer's right wrist
 // (or holds outstretched waiting / recoils empty with closed fist).
-export function reachPost(w, postBody, target, { closed = false, recoil = 0 } = {}) {
+export function reachPost(w, postBody, target, { closed = false, recoil = 0, dir, palm: looks, pole = [-.15, -1, -.25] } = {}) { /* dir, palm, pole: the way the hand points, the way its palm looks and the way the elbow goes, for a hand that is not on a wrist (the hat) */
   const I = w.m.i, q = postBody.pose, sc = postBody.scale || 1;
   postBody.stir = true;
   const sh = [q[I.rShoulder * 3], q[I.rShoulder * 3 + 1], q[I.rShoulder * 3 + 2]];
   const tgt = [target[0] * 1000, (target[1] + recoil) * 1000, target[2] * 1000];
   const dx = tgt[0] - sh[0], dy = tgt[1] - sh[1], dz = tgt[2] - sh[2];
   const dl = Math.hypot(dx, dy, dz) || 1;
-  const ux = dx / dl, uy = dy / dl, uz = dz / dl;
+  const [ux, uy, uz] = dir || [dx / dl, dy / dl, dz / dl];
   // Pull post wrist back by ~66 mm (PALM = 75 mm) so the post's cupped palm and fingers land directly ON the dancer's wrist
   const palmOff = (closed ? 66 : 74) * sc;
   const wPt = [tgt[0] - ux * palmOff, tgt[1] - uy * palmOff, tgt[2] - uz * palmOff];
   // Anatomical right-hand palm normal: facing +z (toward audience, thumb up) so fingers wrap naturally around the wrist
-  const palm = closed ? [0, -.22, .97] : [0, -.35, .94];
-  armTo(q, I, 'r', 1, wPt, [-.15, -1, -.25], [ux, uy, uz], palm, sc);
+  const palm = looks || (closed ? [0, -.22, .97] : [0, -.35, .94]);
+  armTo(q, I, 'r', 1, wPt, pole, [ux, uy, uz], palm, sc);
   postBody.fing = [OPEN.slice(), closed ? SHUT.slice() : OPEN.slice()];
 }
 
