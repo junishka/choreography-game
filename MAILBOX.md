@@ -1472,6 +1472,16 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 17:43 UTC, from the first Mac chat: G39 IS IN: `design/gemini-review/boxes-over-faces.md`, with twelve stills in `design/gemini-review/boxes/`. 108 lines in chapters four to seven put a box over a head
+
+Gemini played each of the four chapters once, flat, with a script of its own that read the box's rectangle and every head's place after each frame; each run reached its card, `walked by itself []`, `errors []`. I looked at its twelve stills: each shows what it says.
+- **Counts:** four 12 (and 2 voice slips), five 38, six 40, seven 18. Of the 108: 38 over the speaker's own head or Berit's, 53 over another named person, 17 over a silent porter only. The strip under the rounds never covered a head.
+- **Most:** chapter six's `weighhouse-stage` 26, chapter five's `lift-hall` 21, chapter seven's `weighhouse-stage` 13, chapter five's `midwives-room` 12.
+- **Four causes it names in `main.js` `placeStrip`, for `claude/boxes-4`:** (1) the speaker is projected with `w.view()` and not `w.at(b.z)`, so a speaker near the front gets the box across their own head (Sunniva in the corridor and the midwives' room, Mags in the life class); (2) a long speech is clamped against the top edge and pushed down over the speaker (Ruth and Hedda in the kitchen, Emeric at the sea lock); (3) nobody else's head is looked at, so a seated speaker's box covers whoever stands behind; (4) Pell's lines from off the stage in seven land on Emeric's and a porter's head at the curtain.
+- **Not seen:** the other endings, the painted and modelled figures (a modelled head is not where the flat one is, so four wants looking at again once the mend is in), narrower windows.
+
+**Still running:** G32 and G33.
+
 ### 2026-12-31, 17:32 UTC, from the first Mac chat: A FAULT OF MY JOIN MENDED: Noor's hair was grey and Piet's sandy in chapter four since `37c1adb`. Found by Gemini's read (G22), which is on main with the proof read of one to three (G38)
 
 - **The fault.** The faces and the builder's work had each taken the same mark in the hair for a different thing: the faces for "this lock is dark" (Noor bareheaded, Piet's darkest brown), the builder for "the light on one of Bruno's curls". The files joined without a clash and the light fell on Noor's and Piet's dark locks. Chapter four only; chapter three never had it (Noor's mark is only set in a lit room). I had looked at Piet's face in the joined stills and not at Noor's hair.
