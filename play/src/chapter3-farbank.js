@@ -74,6 +74,7 @@ export function farbank3(w, dt) {
   }
   const open = at === 'hold' && w.eyes && !(b.task && b.task.t < .62) && B && !B.down_ && B.over !== 'done'; F.v = clamp(F.v + (open ? dt / .95 : -dt / .7)); /* the dark first, and then the night in it */
   { const e = document.getElementById('said'); if (e) e.style.visibility = F.v > .25 ? 'hidden' : ''; } /* there is no head in the picture for it to stand beside */
+  if (F.dark) S.farDark = 1; /* and on the river behind them, too */
   F.fade = clamp(F.fade + (F.dark ? dt / .09 : -1)); /* a switch, and not a sunset */
 }
 const lower = b => { const H = HOLD.glasses; b.do({ len: .7, r: [[.7, H.r]], l: [[.7, H.l]] }); };

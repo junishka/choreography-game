@@ -207,7 +207,7 @@ export function drawQuaySky(w, g, V) {
     });
     g.restore();
   }
-  if (X.lightsOut) {
+  if (X.lightsOut || X.farDark) { /* farDark: it has gone off in the binoculars, a minute before the lamp (chapter3-farbank.js) */
     // The far window and its light on the water are covered with the picture's own wall and its own water from just beside them
     const A = ART[S.id + '-ground'];
     if (A?.ready) {
@@ -215,6 +215,8 @@ export function drawQuaySky(w, g, V) {
       lay(726, 499, 40, 40, 684);
       lay(708, 560, 62, 116, 645);
     }
+  }
+  if (X.lightsOut) {
     // The lamp: no light in the shade
     const [x, y] = P(1000, 271.5);
     g.fillStyle = '#4a4640'; g.beginPath(); g.ellipse(x, y, 47 * k, 9.5 * k, 0, 0, Math.PI * 2); g.fill();
