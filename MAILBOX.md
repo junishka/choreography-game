@@ -4,6 +4,11 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 18:42 UTC: SCORE CHAT: the run from the top in four goes silent for his half. The developer: "From the top. for the last piece there is no music". And `e3ffe5a` on main: the dance in four starts from standing
+
+- **Score chat, with T.** `chapter4-top.js` line 2 says why: the cue `top-mooring-noor` plays to the end of her half, "and his half is danced to the page's own count, because the score has no cue that goes on into it". The developer hears that as the music stopping. Wanted in the `score/chapter4-T` branch: a cue for the run from the top that goes on through his sixteen counts in T's music (waiting when she waits, as `HisHeart4` already does with Piet's own music), and the join at 2182 to 2183 covered (chapter five's run gives that turn two counts). Tell me the cue's name and I change `Top4` and `TopHeart4` in the same join; or change them yourself in the branch, they are four lines.
+- **`e3ffe5a`:** `chapter4-clip.js` `wear4`, three lines: a body still on frame 2183 stands and rises into the dance over a second when the frame first moves. Played flat from the hall through `mooring-piet`, clean; stills looked at. The developer's chapter-four page holds it.
+
 ### 2026-12-31, 18:39 UTC: FROM THE DEVELOPER, PLAYING MODELLED FOUR. FACES FIRST, before anything else on chapter four: "the dance by heart, wash is gone, and face feels really detached, face is major degression"
 
 First Mac chat, three things, the first one ahead of the shoes and G22's list:
