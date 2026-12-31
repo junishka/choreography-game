@@ -61,8 +61,8 @@ export class Coat {
       if (Y < .012) { Y = .012; p[k] += (X - p[k]) * .5; p[k + 2] += (Z - p[k + 2]) * .5; } x[k] = X; x[k + 1] = Y; x[k + 2] = Z; }
   }
   // the whole dance. poses(t): the frames at t, in thirtieths of a second. Gives back 60 a second, each of NP points
-  static async whole(rest, count, poses, told) {
-    const C = new Coat(rest), n = (count - 1) * 2 + 1, A = new Float32Array(n * NP * 3); let spent = 0; const now = () => performance.now(); C.begin(poses(0)); for (let i = 0; i < 90; i++) C.step(poses(0));
+  static async whole(rest, count, poses, told, o) {
+    const C = new this(rest, o), n = (count - 1) * 2 + 1, A = new Float32Array(n * NP * 3); let spent = 0; const now = () => performance.now(); C.begin(poses(0)); for (let i = 0; i < 90; i++) C.step(poses(0));
     for (let i = 0; i < n; i++) { const R = poses(i / 2), t = now(); C.step(R); spent += now() - t; A.set(C.x, i * NP * 3); if (i % 60 === 59) { told?.(i / n); await new Promise(r => setTimeout(r)); } }
     { const L = NP * 3, B = A.slice(), g = [1, 4, 6, 4, 1]; for (let i = 0; i < n; i++) for (let k = 0; k < L; k++) { let v = 0; for (let d = -2; d <= 2; d++) v += g[d + 2] * B[clamp(i + d, 0, n - 1) * L + k]; A[i * L + k] = v / 16; } } // a corner that was caught under a leg comes free in one step: over five it is a flick of the cloth and not a jump. It looks two sixtieths ahead, which only a recording allows
     return { A, n, hz: 60, cost: spent / n, coat: C };

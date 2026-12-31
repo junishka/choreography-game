@@ -94,14 +94,25 @@ export function hairShape() {
     const b = Math.abs(a), s = a * 5.2 - y * 9 + wave(a * 2.6 + 11) * .55, tip = Math.abs((s - Math.floor(s)) * 2 - 1), jag = (b < 1.1 ? .024 : b < 1.9 ? .009 : .017) * (tip - .42) * (1 + .8 * wave(Math.floor(s) * 3.7)), cut = hairline(a) + jag - y; // the ends are in points
     d += .0060 * step(.028, 0, -cut) * (Math.abs(a) < 2.2 ? .5 : 1) * low; const q = (d + cut) * .5, w = Math.max(.0035 - Math.abs(d - cut), 0); void q; return Math.max(d, cut * .82) + w * w * .25 / .0035; };
 }
+// The same crop as a painter would block it in: some twenty locks laid from the whorl to the ends over a smaller cap, five of them the fringe, and each with an end of its own
+export const LOCKS = []; { const put = (a, end, r, sweep, lift) => LOCKS.push({ a, end, r, sweep, lift });
+  for (const [a, e, r, w, l] of [[-.98, .000, .0150, -.30, .004], [-.66, .012, .0165, -.34, .0065], [-.30, .024, .0175, -.36, .008], [.06, .034, .0170, -.34, .0085], [.40, .041, .0160, -.28, .0075], [.74, .030, .0150, -.14, .006], [1.04, .000, .0140, .02, .004]]) put(a, e, r, w, l); // the fringe, pushed over to her right
+  for (const g of [1, -1]) for (const [a, e, r, w, l] of [[1.30, -.016, .0150, .06, .003], [1.58, .000, .0165, .10, .0035], [1.86, -.018, .0170, .10, .003], [2.14, -.042, .0170, .08, .003], [2.44, -.058, .0175, .06, .003], [2.76, -.064, .0175, .03, .0025]]) put(g * (a + (g > 0 ? .05 : -.02)), e + (g > 0 ? .004 : -.003), r, g * w, l); put(3.10, -.068, .0180, 0, .0025); }
+export function hairLocks() {
+  const list = [[[0, .036, -.024], [0, .040, .006], .0850, .0790, X, .915], [[0, .064, -.030], [.004, .066, .006], .057, .052, X, 1.0], [[0, .018, -.060], [0, -.012, -.056], .0560, .0410, X, 1.12], ...pair([.060, .020, .002], [.063, .000, .006], .0150, .0100)], tops = [];
+  const on = (a, y) => { const t = clamp((.128 - y) / .20), up = Math.sqrt(Math.max(0, 1 - Math.max(0, (y - .030) / .102) ** 2)), low = y < .03 ? 1 - .24 * step(.03, -.08, y) * (Math.abs(a) > 1.9 ? 1 : .35) : 1; void t; const front = Math.max(0, Math.cos(a)); return [Math.sin(a) * .0905 * up * low, y, -.014 + Math.cos(a) * (.1000 + .0125 * front) * up * low]; }; // on the outside of her hair, at that angle and height
+  for (const L of LOCKS) { const n = 5, P = []; for (let i = 0; i <= n; i++) { const t = i / n, a = L.a - L.sweep * (1 - t) * (1 - t), y = lerp(.122, L.end, t * t * .45 + t * .55), q = on(a, y), out = unit([Math.sin(a), 0, Math.cos(a)]); P.push([...add(i ? q : mixv(q, WHORL, .65), out, L.lift * step(.25, .85, t) - .006 + .004 * Math.sin(t * Math.PI) - .004 * step(.85, 1, t)), Math.sin(a)]); }
+    const R = [.0090, .0150, .0172, .0165, .0120, .0032].map(r => r * L.r / .0165); for (let i = 0; i < n; i++) { const m = (L.a - L.sweep * (1 - (i + .5) / n) ** 2); tops.push([P[i].slice(0, 3), P[i + 1].slice(0, 3), R[i], R[i + 1], unit([Math.sin(m), .35 * (1 - i / n), Math.cos(m)]), .74]); } }
+  const cap = solid(list, .012), locks = solid(tops, .0017);
+  return (x, y, z) => { const a = Math.atan2(x, z + .010), c = Math.max(cap(x, y, z), (hairline(a) + .006 - y) * .82), l = locks(x, y, z); return melt(c, l, .0020); }; }
 // Her hand, open and not stretched: the fingers fall closed a little more towards the smallest. x along the hand, y to the thumb, z out of the palm
-const CURL = [.16, .24, .30, .36];
+export const CURL = [.16, .24, .30, .36];
 export function handShape(s) { // s: 1 her left, -1 her right. Given in the frame of the wrist: L is towards the thumb on the left hand and away from it on the right, U back up the arm, F out of the palm
-  const p = (x, y, z) => [y * s, -x, z], L = [], F = [[.082, .0262, .115, .041, .026, .022, 1], [.088, .0088, .030, .046, .030, .023, 1.02], [.084, -.0092, -.055, .043, .028, .022, .98], [.075, -.0262, -.150, .033, .021, .019, .86]];
+  const p = (x, y, z) => [y * s, -x, z], L = [], chains = [], F = [[.082, .0262, .115, .041, .026, .022, 1], [.088, .0088, .030, .046, .030, .023, 1.02], [.084, -.0092, -.055, .043, .028, .022, .98], [.075, -.0262, -.150, .033, .021, .019, .86]];
   L.push([p(-.030, 0, 0), p(.012, 0, 0), .0195, .0190, Z, .82], [p(.012, .001, .000), p(.076, .003, .000), .0225, .0340, Z, .40], [p(.018, .014, .007), p(.050, .023, .007), .0140, .0115], [p(.020, -.015, .006), p(.060, -.023, .004), .0125, .0105]);
-  F.forEach(([x, y, sp, a, b, c, q], i) => { let o = p(x, y, -.002), th = CURL[i] * .9 - .05; const dir = t => { const v = p(Math.cos(t), sp, Math.sin(t)); return unit(v); }; for (const [l, r0, r1, bend] of [[a, .0088, .0074, CURL[i] * 1.35 + .05], [b, .0075, .0064, CURL[i] * .8], [c, .0064, .0050, 0]]) { const e = add(o, dir(th), l); L.push([o, e, r0 * q, r1 * q]); o = e; th += bend; } });
-  let o = p(.020, .020, .005); for (const [d, l, r0, r1] of [[[.70, .68, .30], .042, .0120, .0094], [[.86, .44, .22], .031, .0093, .0080], [[.95, .22, .16], .024, .0080, .0056]]) { const e = add(o, unit(p(...d)), l); L.push([o, e, r0, r1]); o = e; }
-  return solid(L, .0024);
+  F.forEach(([x, y, sp, a, b, c, q], i) => { let o = p(x, y, -.002), th = CURL[i] * .9 - .05; const C = [o]; chains.push(C); const dir = t => { const v = p(Math.cos(t), sp, Math.sin(t)); return unit(v); }; for (const [l, r0, r1, bend] of [[a, .0088, .0074, CURL[i] * 1.35 + .05], [b, .0075, .0064, CURL[i] * .8], [c, .0064, .0050, 0]]) { const e = add(o, dir(th), l); L.push([o, e, r0 * q, r1 * q]); C.push(e); o = e; th += bend; } });
+  let o = p(.020, .020, .005); chains.push([o]); for (const [d, l, r0, r1] of [[[.70, .68, .30], .042, .0120, .0094], [[.86, .44, .22], .031, .0093, .0080], [[.95, .22, .16], .024, .0080, .0056]]) { const e = add(o, unit(p(...d)), l); L.push([o, e, r0, r1]); chains[4].push(e); o = e; }
+  return Object.assign(solid(L, .0024), { chains }); // chains: the joints of each finger from the knuckle to the tip, the thumb last
 }
 // A plain dark shoe with a low heel. In the frame of the foot: the origin at the heel joint, x to her left, y up, z towards the toe
 export const SOLE = -.0135;

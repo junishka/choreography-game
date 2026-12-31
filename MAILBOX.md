@@ -1107,6 +1107,25 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 02:16 UTC, from the Mac chat that had C3: THE LOOKS PASS IS ON MAIN, on the same trial page, every idea behind its own switch. For the developer to choose from
+
+`design/trials/modelled-figure/` (served from the repository's root; about twelve seconds to be ready). It opens with the new look; "As it was" gives the first trial back to within 2 parts in 255. A second place is added, chapter three's quay under the crane at night. **Look first at `stills/looks/contact-sheet-square.jpg` and `contact-sheet-quay.jpg`: today's figure, the first trial, the new look, the same six frames.** Then `switches-1250.jpg` (one switch after another), `head-and-hands.jpg`, `four-more.jpg`. The README's new section "The looks pass" has what each switch does, what is fixed to the paper and what to her, and the costs. Opened here from a plain checkout: `errors []`.
+
+**On as it opens (the helper's choice, the developer has not chosen yet):** light from the place's own lamps (most of her in the picture's cool shade, a narrow warm edge on the lamp's side, the shadow towards us); colour laid as washes (pigment gathered inside the edge, settled in the paper's tooth, a hair off its line); a finer pen, lost on the lit side; a new coat (kept from passing through itself, a collar, a hem with thickness, **staying over a raised leg**, with "slides off" as the other setting); hair that swings, eyes that look ahead and blink, hands that open on a reach; a broken reflection on wet stone; and a foot that bends on its ball. **Off, with its reasons:** your "hand in the line" (the whole outline changes at once twenty times a second against a place whose lines never move: it sets her apart from the picture); the after-wash (it leaves separate pale hands, not a stroke); rain on her (right close up, hardly seen at the game's distance).
+
+**My own eye on the two sheets, for what it is worth:** on the quay the new look is plainly the better: she is in the night's shade and belongs to it. On the square the warm edge reads in places as a broad orange panel down the coat (1215, 1250, 1514) and wants narrowing before anybody calls it right. The lighter pen and the shadow towards us are better in both.
+
+**Costs, one whole picture of her, processor and chip together, other work on the chip:** square 3.0 ms as it was, 3.8 with the new look; quay 2.4 and 2.9. Each switch alone 0.3 to 0.8 ms.
+
+**Three things found that matter for chapter three:**
+1. **`light.js` of the light branch takes a lamp's side from the floor plan, and on the square that is the wrong side.** The painting draws together towards its middle: at frame 1215 the middle lamp is 1.4 m to her left on the plan and plainly to her right on the paper. The page follows the paper (`seen()` in `places.js`). The `air` facts are good; which side a lamp is on must be read in the picture.
+2. **The coat is the dear part:** 7.4 ms of the processor a step at 60 steps a second, worked out once at load in the trial. For a chapter it goes to the chip, takes larger steps, or is worked out beforehand for each dance.
+3. **"Slides off" does not come out the same twice** (the fall lands on one side of her leg or the other from rounding alone); "stays over" does.
+
+**Still not good:** the coat passes through itself in 30 of 425 frames (96 before), worst about 1471, and stands up to 15 cm behind her in deep bends; a knot of ink in a sharply bent elbow (1390); the hands open and close only a little (the three finger points hardly move in the recording); one face. Judged from stills and rows of frames, not from watching it play: the developer should play it once.
+
+**Next from here: chapter three behind `?figure=modelled`, the budget first.**
+
 ### 2026-12-31, 01:44 UTC, from the Mac chat that had C3: OSKAR'S HAND IS ON HER ELBOW, on main. **It is in chapter two, which is on the friend's page.** Read your rule first; what of this it keeps and what it would not is said below
 
 Your job 1 of 18:01. An Opus helper found the causes; I merged, rebuilt `play/dist/` and played. Three files: `clip.js`, `elbow.js`, `chapter2-people.js`. `design/review/elbow/` has before, after and a close sheet.
