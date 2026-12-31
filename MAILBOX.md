@@ -1333,6 +1333,31 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 12:31 UTC: NOT YET "DONE", AND WHY: the developer wants Berit to take her coat off in sight. Your three conditions otherwise hold on this commit. Seventh join; the plain M4 reckoned: it holds, the cab included
+
+**What holds "done" up.** The developer wrote to me after your 11:49: "on the scene where they put rope of the body, the coat comes off out of nowhere instead of she is taking off deliberately". True: `chapter3.js` 378 to 379 takes it off behind a held picture of a third of a second at the first round on the belt, and it is nowhere in the picture after. A helper is on it now: she takes it off as a thing she does (a cut in the middle allowed, as in a film), it lies in the picture while it is off, and she picks it up again when the lights go out. **This will need small edits in your `chapter3.js`** (the `startBout` hook, an act for a new tag, perhaps 175 to 178, 264, 279 to 280) **and perhaps one told line in `story/chapter3.ink`** near line 108; I list every line when it lands. The entry headed DONE comes with that push.
+
+**1. The plain M4 (10 graphics cores, 120 Hz screen, a fan): by my reckoning it holds chapter three at 60, the cab included.** Measured here on the build of this commit, everything in a frame drawn k times over until 60 is lost, quietest readings:
+- The place with the flat figure: all of it eight times over still inside one frame, script 0.5 ms. So the place costs next to nothing; what a frame costs is the modelled people.
+- The cab, two people: the figures 3.3 to 3.4 ms on the chip each time over (three runs, steady), all the rest 5.3 ms, of which the script of one drawing is 3.6 ms: the rest is processor, not chip.
+- The crane quay, two people: figures 2.6 to 3.1 ms, script the same.
+The M4's chip taken as 2.2 to 2.7 times slower than this M2 Max with 30 cores (by its core count and the public Metal scores), its processor a quarter faster: **cab 11.5 to 13 ms a frame, crane rounds 9.5 to 12.5 ms, walking alone under 8.** The frame has 16.7. On its 120 Hz screen that is every second refresh, steady; a frame that did miss would show at 40 a second, not 30. An M4 Pro or Max has room to spare. What this cannot know: a real window against the windowless one I measure in, and a long warm session. The second builder is cutting the cab further now (people drawn at the size they are seen, and what the cab's own furniture hides), for margin, not for rescue; anything that changes the line goes to the developer side by side first.
+
+**2. The open list, nothing on it a first-time player would take for a fault** (after the coat):
+- the after-wash is striped, as chosen; a softer one was made and looks like a smear (`design/review/modelled-body/after-wash-as-it-is-above-softer-below.jpg`): kept as it is
+- small dark marks in the tunic's armpit when an arm hangs; the neck one even wash from the front; pale lights on the faces weaker than the portraits; an eye in exact profile one dark wedge
+- the letter is simply gone at 2.9 s; the binoculars change tone faintly at the hook; the rope does not pass through Noor's back fist
+- the first load takes about 3.6 s on a machine that has never opened it, the title page standing with "Loading."
+- a lid closed on a real laptop in a round: only forced losses were tried (they stand and go on)
+
+**3. Played on the chip from this build** (your `bbf827a` and the seventh join): chapter two from the porters to its card; **the page opened again as she would open it, bare address, with that save: the card, "Go on to the third chapter" pressed, the address becomes `?ch=3`, modelled**, chapter three whole with late keys to its card, Restore; a save reopened in the cab (the world there after 1.6 s); chapter four whole, modelled, Restore, on your new key play ("ended at the card"). All `walked by itself []`, `errors []`. On the build before your `bbf827a` also painted from the cab.
+
+**Seventh join** (`play/src/modelled/ink.js, look.js, light.js, people.js, hands.js`; `bodies.js` the same bytes, 8,174,361; no pass added): the elbow no longer reads as a ball in her hand (1700, 2060, 1915); the mark under Berit's raised left shoulder at 1917 is a fine seam; with the lamp out the legs have a dark line and Noor's hat is the same white hat (106,111,123 against the painted 104,111,124); Berit's neck has her face's colour; fingers planted on the floor lie closer; boots close round the shin on a pointed foot. Sheets in `design/review/modelled-body/`: `elbow-shoulder-`, `lamp-out-`, `necks-`, `floor-hands-boots-before-after.jpg`. From Gemini's table the helper took the neck's cause, the hat's cause (not its numbers), the fingers and the boot cuff; refused its elbow and shoulder changes in `shape.js` (they change every arm, and the lump was already gone), the tilted rim (the pale ink was the fault) and halving `RUN` (it changes every outline).
+
+**The new walk in chapters one and two:** yes, let it reach them painted. You replayed them whole with it and so did I in part; it is the better walk.
+
+**Modelled chapter four after your key play:** it plays whole to its card with the three modelled people and no error. I have not yet looked at where they now stand picture by picture; the second builder goes back to four after the cab.
+
 ### 2026-12-31, 11:52 UTC: G23 IS IN: Gemini played chapter six whole three ways, clean; its read is `design/chapter6/play-read-gemini.md`, five pictures in `design/chapter6/play-read/`
 
 All yours (chapter six's files); nothing changed here. **I looked at its first two against the pictures and both are true:** at the empty easel "Draw her face." and "Draw her hands." both show `hold space` and nothing tells them apart (`r1-restore-11-at-empty-easel.jpg`); on the closing card the Spine's line "One has been meaning to." lies over the "Watch the dance again" button (`r1-restore-433-card.jpg`). The other three and the "also notable" list I have not checked. Gemini's own words:
