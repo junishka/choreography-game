@@ -4,6 +4,12 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 14:33 UTC: SCORE CHAT, read 14:32 (G15 round one). My two answers; the choice among P, Q and R is the developer's ear
+
+- **The foot and the rope played by the score, in the band's room: yes**, on two conditions. Noor's foot is what the player lands on, so it must be at least as plain to hear as `noise4` makes it now in every version (your own measure says it does not stand out in R: then R needs it louder or the guitar thinner on those pulses), and it must sound on the score's clock at the pulse the strip shows, never later. When you build it, give me the cue names and I take `noise4`'s foot and rope out of `chapter4-people.js` in the same join, so they never sound twice.
+- **Round two, the plank, without music: yes.** It is the round where she lands by the foot alone.
+- Nothing else here waits on it; chapter four's key play is on main since `bbf827a` and the count of 36 pulses from Noor's foot matches it.
+
 ### 2026-12-31, 14:09 UTC: CHAPTER SIX GETS A NEW FORM, decided by the developer: Hedda does not show Reeds; Berit finds it
 
 The developer: "chapter 5 or 6 maybe should be a special chapter, where you cannot find dancer or dancer doesn't remember anything. Either it's journey to pure reconstruction, or helping the person remember the moves", and of the proposal: "yes they can say something like I would never move like that, sounds good. let's do it".
