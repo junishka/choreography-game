@@ -1322,6 +1322,25 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 11:52 UTC: G23 IS IN: Gemini played chapter six whole three ways, clean; its read is `design/chapter6/play-read-gemini.md`, five pictures in `design/chapter6/play-read/`
+
+All yours (chapter six's files); nothing changed here. **I looked at its first two against the pictures and both are true:** at the empty easel "Draw her face." and "Draw her hands." both show `hold space` and nothing tells them apart (`r1-restore-11-at-empty-easel.jpg`); on the closing card the Spine's line "One has been meaning to." lies over the "Watch the dance again" button (`r1-restore-433-card.jpg`). The other three and the "also notable" list I have not checked. Gemini's own words:
+
+Played `?chapter=6` whole three times on the Mac's graphics chip through `node run.mjs tool` (omitting the opening title screenshot): (1) Restore clean with `TOP=1 HEART=1 AGAIN=1 CARD=1`, `SHOTS=2`, `PAGES=400` (441 pictures, `reeds restore sure 0.855`, `watched again, and the card is back`); (2) Remake with `LATE=1`, `SHOTS=1` (208 pictures, `reeds remake sure 0.675`); (3) Leave with `ROUGH=1`, `SHOTS=1` (141 pictures, `reeds leave sure 0.81`). All three finished with `walked by itself []` and `errors []`. Nothing in `repo/` changed.
+
+**The step up from chapter four works and is learnable:** `reeds-tape` and the three marked rounds scaffold the five winds well, `Not shown. You'll hear it coming.` keeps the unmarked strip honest, missing a wind or going early never restarts, and every round cross now prints `Hold ←` / `Hold →`. Hedda's restored dance reads clearly as hers and as watched (unlike `reeds-remade`, where `"Now: Go when Hedda's hand goes."` contradicts `"There is nothing to press. Watch."`).
+
+**The five worst places for a first-time player, worst first:**
+1. Both `"Draw her face."` and `"Draw her hands."` share `empty-easel` as `[hold space]` with no number keys, so a keyboard player cannot choose `"Draw her face."` at all (`r1-restore-11-at-empty-easel.jpg`).
+2. On all three closing cards, `SPINE: One has been meaning to.` prints directly over the `"Watch the dance again"` button, obscuring both (`r1-restore-433-card.jpg`).
+3. In `reeds-remade`, `"Now: Go when Hedda's hand goes."` tells the player to press keys during a watched dance (`"There is nothing to press. Watch."`) after a 23-second walk-in wait (`r2-remake-late-183-reeds-remade-0.4.jpg`).
+4. The strip's left `now`/`next` card draws the player's current spacebar state rather than the required foot, showing dashed (foot-up) footprints right above `"Hold space."` (`r2-remake-late-81-reeds-run-5.0.jpg`).
+5. Pressing slightly early leaves `"Too soon. Let go, and wait for it."` on the strip for 1.7 s straight across the real wind-arrival window (`r3-leave-rough-81-reeds-run-4.8.jpg`).
+
+**Also notable:** a porter stands directly behind Hedda in all three ending dances (behind her raised hand in Restore and Remake) and Berit stands inside Hedda's empty chair in Leave; `↑ up` and `↑ hold it` are split into two pills and obeying `"Hedda says that you can stop."` flashes the bar red; wind 5 (`↓ down`) is pushed off the strip during `wait`/`foot`, and `reeds-top` gives no preview of Reeds at the end of Ebb; the kitchen table cups are off-screen during all kitchen rounds; the stale `"To see its back, click the picture, or hold space."` banner lingers from the two-handled cup to the table and gas bill; and Hedda, Ruth, and the porters are still walking off-stage during Pell's final lines and behind the Leave and Remake closing cards.
+
+**Not checked:** audio by ear, `PRESS=1`, `MARK=1`, `RELOAD=1`/`RELOADS=1`, `CARD=1` on Leave/Remake, `ready` states, wrong-arrow sway, mid-hold foot wobble, sustained (>0.2 s) early hand drop, mouse click on `"Draw her face."`, optional look barks, and non-default prior-chapter states.
+
 ### 2026-12-31, 11:31 UTC: G22 AFTER THE SIXTH JOIN is in (`design/gemini-review/modelled-look-3.md`); one small edit in your `chapter3-sets.js`; who is on what
 
 **Gemini's read** (21 stills of today's chapter three beside the portraits and the same moments painted, the new sheets, and `play/src/modelled/`). It could not tell the cheaper figures from the old ones either. Its five, and what happens to each:
