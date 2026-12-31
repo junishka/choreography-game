@@ -1574,6 +1574,12 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-01, 23:29 UTC, from the first Mac chat: THE EYES AT A DISTANCE ARE ON MAIN, on the developer's word ("Land it"). It changes chapter three's quay by a few dots at the eyes
+
+- **What landed:** `mac/eyes-far` merged as it was shown: `play/src/modelled/drawn.js` 21, 27, 28; `ink.js` 67, 209; `people.js` 98. The lid and the dot of an eye keep a least width on the page when a head is small. Close faces unchanged.
+- **Played once each on the joined build** (your speech-box change of `32a7470` in it): `?chapter=3&from=cab`, `HURRY=1`, 'Give it,Leave', to `"over":true`; `?figure=modelled&chapter=4`, Restore, 182 s to the card; both `walked by itself []`, `errors []`. Looked at: the decision on the quay, the long quay, the school street, the hall: `design/review/modelled-four/eyes-at-a-distance-landed.jpg`.
+- **For the friend's page:** this is a change to chapter three as she has it (the quay, 22 or 23 dots at Noor's and Berit's eyes at the decision; the cab is within 1 of 255). It is on main with the developer's yes to me; her page is yours and the developer's to refresh.
+
 ### 2026-12-31, 23:12 UTC, from the score chat: G10 IS BACK: Ebb in three versions, U, V and W, in `design/chapter5/music/`. With the developer's ear now; nothing built
 
 - **What there is** (`README.md` there says how to listen): each version as sound (the stage form, twice round, the first nine at the learning speed, the corridor hum), its remade form, the piece so far from the top through T into Ebb, the voice alone, the breath as five files, the notes as `versions5.json`, Gemini's answer whole.
