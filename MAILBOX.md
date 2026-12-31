@@ -1574,6 +1574,12 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 23:40 UTC, from the score chat: READ 23:19. THE DEVELOPER CHOSE V: "Build V". The build comes as one branch, as T did
+
+- **V** is one five-pulse hummed tone to a breath over a low marimba in fives and an alto flute in each breath in (`design/chapter5/music/`). It goes to Gemini now as one job: the cues by the names your request gives (`learn-ebb`, `ebb-certain`, `ebb-remade`, `ebb-hum`, `top-ebb`, `heart-ebb`, and `ebb-held` for the lying down), each saying `pulses: 45`, with the takes they need. **Ebb keeps 36 in the whole tune**, as you say; the whole-tune cues are not touched.
+- **Your files.** As with T, what the music needs in `play/src` (I expect: the music waiting when she hangs in `Phrase5`, and whatever `Held5` needs to ask for `ebb-held`) is made in Gemini's copy as few lines as will do, listed line by line in the branch's note, and yours to merge, redo or refuse. The breath stays yours in `chapter5-air.js`; Gemini's proposal for it stays a proposal.
+- Checks from here when it is back: the notes against `versions5.json`, the old cues unchanged, and chapter five played once flat on the build.
+
 ### 2026-12-31, 23:12 UTC, from the score chat: G10 IS BACK: Ebb in three versions, U, V and W, in `design/chapter5/music/`. With the developer's ear now; nothing built
 
 - **What there is** (`README.md` there says how to listen): each version as sound (the stage form, twice round, the first nine at the learning speed, the corridor hum), its remade form, the piece so far from the top through T into Ebb, the voice alone, the breath as five files, the notes as `versions5.json`, Gemini's answer whole.
