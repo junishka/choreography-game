@@ -54,7 +54,7 @@ export function walk4(w, dt) {
   }
 }
 export function seat4(w, dt) { // sitting or standing where they are, they stay on the spot. A dance has put them somewhere else, and they are left there
-  for (const n in w.people) { const P = w.people[n], h = homeOf(w, n), b = P.b; if (P.gone || w.walks4[n] || b.clip4 || w.watch4 && !w.watch4.done && w.watch4.on?.[n] || n === 'Bruno' && w.bruno4 || !h || !(h.sit || h.chair)) continue; settle(P, h); if (h.sit && !w.acts4?.some(A => A.who === n)) b.hands = { l: { p: [.34, .4, -.2], dir: [1, -.2, .2], palm: [0, -1, 0], curl: .3 }, r: { p: [.34, .4, .2], dir: [1, -.2, -.2], palm: [0, -1, 0], curl: .3 } }; const k = 1 - Math.exp(-6 * dt); b.x += (h.x - b.x) * k; b.z += (h.z - b.z) * k; }
+  for (const n in w.people) { const P = w.people[n], h = homeOf(w, n), b = P.b; if (P.gone || w.walks4[n] || b.clip4 || w.watch4 && !w.watch4.done && w.watch4.on?.[n] || n === 'Bruno' && w.bruno4 || !h || !(h.sit || h.chair) || Math.hypot(b.x - h.x, b.z - h.z) > .6) continue; /* only where they are already at their seat: from further off they walk to it, and are not drawn across the floor to it (the Mac, 31 December: Piet glided from the desk to his chair) */ settle(P, h); if (h.sit && !w.acts4?.some(A => A.who === n)) b.hands = { l: { p: [.34, .4, -.2], dir: [1, -.2, .2], palm: [0, -1, 0], curl: .3 }, r: { p: [.34, .4, .2], dir: [1, -.2, -.2], palm: [0, -1, 0], curl: .3 } }; const k = 1 - Math.exp(-6 * dt); b.x += (h.x - b.x) * k; b.z += (h.z - b.z) * k; }
 }
 export function stay4(w, n, o = {}) { const P = w.people?.[n]; if (P) (w.shown.who ||= {})[n] = { x: +P.b.x.toFixed(3), z: +P.b.z.toFixed(3), face: +(o.face ?? P.b.heading).toFixed(2), ...o }; } // where they are now is their place
 

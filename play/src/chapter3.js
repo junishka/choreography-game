@@ -27,6 +27,7 @@ import { heart, BY_HEART } from './heart.js';
 import { joinBeside } from './beside.js';
 import { offerAgain } from './again.js';
 import { hatOff, hatOn, hatWait, hatHand, drawHat } from './chapter3-hat.js';
+import { coatOff, coatOn, coatWait, coatGoes, coatEnds } from './chapter3-coat.js';
 import { waitGlasses, tellGlasses, glasses3, drawGlasses } from './chapter3-binoculars.js';
 import { begin3, watch3On, watch3View, endWatch3 } from './chapter3-watched.js';
 import { joinWalks, fromWalks, before3walks } from './chapter3-walks.js'; /* the dock road and the long quay: they put themselves into SETS3 */
@@ -70,7 +71,7 @@ const openCh = n => {
 
 // ---- closing card for chapter three ----
 const showing3 = (id, memory, music) => ({ id, memory, at: 'crane-quay', /* the card lies on the long quay, on her way home */
-  dress(w) { Object.assign(w.shown ||= {}, { lightsOut: 0, bare: 1, coatOff: 1 }); w.humming = null; w.walks3 = {}; w.people.Noor.gone = 0; w.dance3 = music; },
+  dress(w) { coatEnds(w); Object.assign(w.shown ||= {}, { lightsOut: 0, bare: 1, coatOff: 1 }); w.humming = null; w.walks3 = {}; w.people.Noor.gone = 0; w.dance3 = music; },
   stands(w) { const S = w.watch3; return [[w.people.Noor.b, S.stop || S.noorStand || begins3(w, FIRST3, S.noorPlace)], [w.b, S.berit]]; },
   end(w) { endWatch3(w); w.dance3 = null; w.walks3 = {}; } });
 const SHOWINGS3 = { restore: showing3('mooring-noor-restored', .1, 'mooring-noor-certain'), leave: showing3('mooring-noor-left', 1, null), remake: showing3('mooring-noor-remade', .1, 'mooring-noor-remade') };
@@ -122,6 +123,7 @@ export function before3(l, w, took) {
   if (!THREE) return null;
   { const G = before3walks(l, w); if (G) return G; } /* a line said halfway along a walk */
   { const G = hatWait(l, w); if (G) return G; } /* she puts her hat down first: no slip, no cross and no dance while it is in her hand, however fast the player goes on */
+  { const G = coatWait(l, w); if (G) return G; } /* and she her coat, and her boots */
   { const G = waitGlasses(w, l); if (G) return G; } /* what is seen in the binoculars, when they are at her eyes */
   const s = l.tags.scene, now = w.set.id;
   if (s === 'crane-quay' && l.tags.until && (now !== s || (took?.gated && w.b.x >= SETS3['crane-quay'].at.gate))) {
@@ -147,10 +149,10 @@ export function tell3(l, { tale }) {
     S.visit2 = 1;
     S.shipNear = 0;
   }
-  if (/Boots off, then/.test(l.text || '') && !S.bare) w.cut(() => { S.bare = 1; }, .45); /* that takes a minute. Everybody is where they were */
+  if (/Boots off, then/.test(l.text || '') && !S.bare) coatOff(w, 1); /* her coat, and then the boots of both: chapter3-coat.js */
   if (t.dance && t.music && t.music !== 'off') { w.dance3 = t.music; delete t.music; } else w.dance3 = null; /* its music begins when they are both in their places: gather() in chapter3-watched.js */
   if (/On eight her hand comes out of yours again/.test(l.text || '')) begin3(w, 'mooring-wrist-again', .1);
-  if (w.watch3?.done && (t.learn || t.act || t.scene || t.dance)) endWatch3(w);
+  if (w.watch3?.done && (t.learn || t.act && act !== 'coat-off' /* the picture stays as near as it is */ || t.scene || t.dance)) endWatch3(w);
 
   if (!S.shipNear) w.sound.make('ship-horn', { ready: true }); /* the horn and the hum are built during the first lines of talk, one at a line, and not as the horn begins */
   if (act === 'flat-hand') w.flatHand = { t: 0 };
@@ -168,6 +170,7 @@ export function tell3(l, { tale }) {
   if (act === 'fingers-fall') { w.said = null; w.fingersFall = { t: 0 }; }
   if (act === 'palms') w.palms = { t: 0 };
   if (act === 'helmet-off') hatOff(w); /* before she first dances, and again before she dances on the second visit. The line that begins the round or the dance waits until she has put it down (hatWait) */
+  if (act === 'coat-off') coatOff(w); /* before she first dances. The round waits until she has laid it down (coatWait) */
   if (act === 'letter-over') {
     w.envTimer = { t: 0 }; if (N && !N.gone && Math.abs(N.b.x - w.b.x) > 1.12) w.goes3('Noor', { x: w.b.x + Math.sign(N.b.x - w.b.x) * 1, z: w.b.z, v: 1.2 });
   }
@@ -175,9 +178,9 @@ export function tell3(l, { tale }) {
     // At eleven the lights go off; both pull boots back on and Berit puts her coat on before walking home on the wet quay
     w.cut(() => {
       S.lightsOut = 1;
-      S.bare = 0; S.coatOff = 0;
       endWatch3(w);
       w.b.face = N && N.b.x < w.b.x ? Math.PI : 0; if (N && !N.gone) N.b.face = w.b.x >= N.b.x ? 0 : Math.PI; /* and they are where they were */
+      coatOn(w); /* their boots; and her coat, from where it lies */
     }, .45);
   }
   if (act === 'hum') { w.humming = { t: 0 }; w.sound.make('hum'); }
@@ -243,7 +246,7 @@ if (THREE) {
     const S = this.set, A = S.at;
     this.ambHere = false;
     this.dance3 = this.watch3 = this.flatHand = this.palms = this.cabSwing = this.fingersFall = this.envTimer = this.humming = null;
-    this.walks3 = {}; this.hat3 = null; this.eyes = this.hooking = this.inHand3 = 0;
+    coatEnds(this); this.walks3 = {}; this.hat3 = null; this.eyes = this.hooking = this.inHand3 = 0;
     const X = this.shown ||= {};
     if (id === 'crane-quay') {
       this.person('Noor', A.noor);
@@ -277,7 +280,7 @@ if (THREE) {
     if (!ours(this)) return o;
     const X = this.shown || {};
     if (X.bare) { o.coat = 0; o.shoes = 0; return o; }
-    o.coat = X.coatOff ? 0 : 1; /* off for the first round on the belt, behind a held picture, and on again for the ladder */ o.shoes = 1;
+    o.coat = X.coatOff ? 0 : 1; /* off before the first round on the belt, by her own hand, and on again for the ladder */ o.shoes = 1;
     return o;
   });
 
@@ -292,7 +295,7 @@ if (THREE) {
   if (!W.toward) W.toward = function (kx, v) { const B = this.bout, z = B?.stand?.z ?? this.set.box?.[3]; if (!ours(this) || z == null) return { x: kx * v, z: 0 }; return { x: kx * v, z: clamp((z - this.b.z) * 1.4, -.5, .5) }; };
 
   // ---- every frame ----
-  const taken3 = w => w.bout?.owns?.() || !!w.watch3;
+  const taken3 = w => w.bout?.owns?.() || !!w.watch3 || !!w.coat3; /* and for the two seconds that her coat takes her */
   over('update', function (was, dt) {
     const K = this.keys;
     this.dt3 = dt;
@@ -305,7 +308,7 @@ if (THREE) {
     if (!ours(this)) return;
     const X = this.shown ||= {}, N = this.people?.Noor, S = this.set;
     if (S.unlit) { S.look = X.lightsOut ? S.unlit : S.lit; for (const T of S.things) Object.assign(this.state(T.id), { on: X.lightsOut ? 1 : 0, since: -9 }); } /* when the lamp is out, whoever is there and whatever stands in front of them are as dark as the rest */
-    watch3On(this, dt);
+    coatGoes(this); watch3On(this, dt);
     aside3(this); walk3(this, dt); glasses3(this);
 
     if (this.flatHand) { this.flatHand.t += dt; if (this.flatHand.t > 2.6) this.flatHand = null; }
@@ -376,7 +379,7 @@ if (THREE) {
   over('startBout', function (was, id, args, fn) {
     if (this.watch3) { endWatch3(this); }
     this.touching = null; const X = this.shown ||= {}, coat = ours(this) && BOUTS[id]?.kind === 'phrase3' && !X.bare && !X.coatOff, r = was(id, args, fn);
-    if (coat) this.cut(() => { X.coatOff = 1; }, .35);
+    if (coat) this.cut(() => { X.coatOff = 1; }, .35); /* a round begun without the line before it: coatWait has seen to it otherwise */
     return r;
   });
   over('playDance', function (was, id, memory) {
@@ -388,6 +391,7 @@ if (THREE) {
     const v = this.bout?.view?.() || (this.watch3 && watch3View(this));
     if (v) return v;
     if (this.hat3 && this.hat3.do !== 'go' && !this.shown?.shipNear && this.people?.Noor) return this.hold_([[this.b, .6, .6], [this.people.Noor.b, .9, .9]], .36); /* her hat comes off in the picture, wherever Berit walks meanwhile */
+    if (this.coat3 && this.people?.Noor) return this.hold_([[this.b, .7, .7], [this.people.Noor.b, .5, .5]], .42); /* and her coat */
     if (this.finale?.kind === 'watched3') return null;
     if (this.set.panes) { const [PX] = this.set.pixel, N = this.people?.Noor, z = this.set.box[3]; if (this.fingersFall) return this.hold_([[{ x: SILL.x, z }, .55, .62]], 1.5); if (N && (this.cabSwing?.t < 11 || this.shown?.knocking)) return this.hold_([[{ x: PX(640), z }, .5, 0], [N.b, .5, .45], [this.b, .35, .35]], .95); } /* her fingers on the sill; and Noor with the glass floor in front of her, when it is the box or her knuckles that are spoken of */
     return was();

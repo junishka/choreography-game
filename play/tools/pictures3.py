@@ -159,6 +159,62 @@ def wall():
     res = Image.fromarray(np.clip(hung + .5, 0, 255).astype('uint8')); more = hole | ((np.maximum(np.maximum(full, s1), cast))[..., 0] > .02) | (few[..., 0] > .02); res.putalpha(Image.fromarray((more * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1))); res.crop(b).save(os.path.join(OUT, 'cab-binoculars-hung.webp'), lossless=True, exact=True)
     c, k = pair(2); im = Image.fromarray(np.clip(c + .5, 0, 255).astype('uint8')); im.putalpha(Image.fromarray((k[..., 0] * 255).astype('uint8'))); im.save(os.path.join(OUT, 'cab-binoculars.webp'), quality=95, method=6, exact=True)
 wall()
+# The envelopes in the clip under the lamp, which are painted 30 cm long there (the developer, 31 December: "too big compare to binocular"). The letter Noor hands over is 17.2 cm (LETTER in play/src/modelled/shape.js), and so is the one on top here.
+# cab-envelopes is the same bundle at that size in the same place, always over the painted one: its back sheet meets the pipe where the painted one does, so that the pipe above it is not touched. The clip is three quarters of its painted size.
+# The wall is mended as behind the binoculars. The pipe behind the bundle is the pipe itself, from 76 rows further down, in the light of where it now is. (See envelopes in play/src/chapter3-sets.js.)
+POST = [  # the outside of the bundle, in the picture's pixels
+    (1330.7, 476), (1344, 469.3), (1347, 457), (1351.7, 441.5), (1363, 444.7), (1366.5, 443), (1370, 443.5), (1378, 446.2), (1392, 450.2), (1401, 447.2), (1408.5, 445.5), (1410.3, 447), (1413.5, 455.5), (1417, 457.2), (1420, 456.8), (1422.5, 458.5), (1423.3, 461.5),
+    (1422.3, 468), (1420.5, 476), (1425, 490), (1428, 497.7), (1414, 503.5), (1405, 507), (1403.5, 514), (1402.3, 520.3), (1395, 519.5), (1382, 516), (1374, 518.7), (1360, 523), (1349.7, 527), (1344, 514), (1339, 504.5), (1334.5, 501), (1330.7, 497), (1332, 491.5), (1334, 487), (1331.2, 480)]
+FOLDS = [([(1344, 469.3), (1360, 462.7), (1375, 457.7), (1392, 450.4)], 1.6), ([(1413.5, 455.5), (1420.5, 476)], 1.6), ([(1334, 487), (1339, 504.5)], 1.6), ([(1382, 516), (1405, 507)], 1.75),  # the edges of the one on top, over the others
+         ([(1332.5, 476.5), (1337, 480.3), (1350, 484), (1370, 489), (1380.5, 491.6), (1384, 490.3), (1391, 480.5), (1403, 462.5), (1409, 450)], 1.4), ([(1369.5, 490), (1360, 505.5), (1352.5, 519)], .8), ([(1391.5, 481.6), (1406, 486.8), (1421, 493.2)], .8)]  # its flap, and its two seams
+CLIP = [(1370.7, 453), (1378.3, 449.7), (1380.2, 453), (1382, 462.3), (1383.2, 464.8), (1382, 466), (1376, 467.3), (1374.2, 466.6), (1372.6, 460)]
+POST_HOLE = [(1326.5, 474), (1341, 466), (1348, 438), (1364, 440), (1372, 442), (1373, 446), (1383, 446), (1391, 446), (1397, 439), (1412, 438), (1417, 450), (1424, 451), (1430, 459), (1429, 473), (1437, 499), (1435, 507), (1411, 519), (1406, 526), (1391, 528), (1391, 537), (1354, 538), (1352, 530), (1346, 529), (1336, 507), (1327, 500), (1329, 488)]  # it and its shadow
+def post():
+    x0, y0, x1, y1 = box = (1322, 404, 1440, 660); k = 283 * .172 / 84; AX, AY = 1378, 446; down = 76  # k: of its painted size
+    im = Image.open(at('crane-cab-2')).convert('RGB'); a = np.asarray(im.crop(box)).astype(float); h, w = a.shape[:2]
+    def mask(q, s=1, ax=0, ay=0, bx=0, by=0):  # the inside of a line drawn round something, made s times as large about ax, ay, which comes to lie at bx, by
+        m = Image.new('L', (w * 8, h * 8), 0); ImageDraw.Draw(m).polygon([(((x - ax) * s + bx - x0) * 8, ((y - ay) * s + by - y0) * 8) for x, y in q], fill=255); return np.asarray(m.resize((w, h), Image.LANCZOS))[..., None] / 255.
+    def blur(v, r):
+        q = np.exp(-(np.arange(-int(3 * r + 1), int(3 * r + 1) + 1) / r) ** 2 / 2); q /= q.sum(); n = len(q) // 2; v = np.pad(v, [(n, n)] * 2 + [(0, 0)] * (v.ndim - 2))
+        return np.apply_along_axis(np.convolve, 1, np.apply_along_axis(np.convolve, 0, v, q, 'valid'), q, 'valid')
+    cover = mask(POST_HOLE); hole = cover[..., 0] > .02
+    # what is wall and nothing else: not the hole, the lamp's foot and its shadow, the pipe and its shadow and its clip, the sill, the binoculars, or any line of ink
+    lum = a.mean(2); other = np.zeros((h, w), bool); pipe = slice(1367 - x0, 1393 - x0)
+    other[:, pipe] = 1; other[:420 - y0, 1350 - x0:1408 - x0] = 1; other[545 - y0:562 - y0, 1360 - x0:1396 - x0] = 1; other[572 - y0:, :1362 - x0] = 1; other[515 - y0:, 1427 - x0:] = 1
+    ok = ~hole & ~other; near = blur(np.where(ok, lum, 0), 6) / np.maximum(blur(ok * 1., 6), 1e-3); ink = ok & (lum < near - 17)
+    ok &= ~(np.asarray(Image.fromarray((ink * 255).astype('uint8')).filter(ImageFilter.MaxFilter(3))) > 0)
+    low = blur(a * ok[..., None], 5) / np.maximum(blur(ok * 1., 5)[..., None], 1e-3)
+    v = np.where(ok[..., None], low, a[ok].mean(0)); free = ~ok  # the wash
+    for step in (16, 8, 4, 2, 1):
+        for _ in range(1500):
+            q = np.pad(v, ((step, step), (step, step), (0, 0)), 'edge'); m = (q[2 * step:, step:-step] + q[:-2 * step, step:-step] + q[step:-step, 2 * step:] + q[step:-step, :-2 * step]) / 4; v[free] = m[free]
+    fine = a - low; R = np.random.default_rng(5); n = 22; g = np.zeros_like(a); used = []; tot = np.zeros((h, w, 1)); t = np.sin((np.arange(n) + .5) / n * np.pi); W = (t[:, None] * t[None])[..., None]  # the grain
+    fit = [(y, x) for y in range(0, h - n) for x in range(0, w - n) if ok[y:y + n, x:x + n].all()]
+    for y in range(-n, h, n // 2):
+        for x in range(-n, w, n // 2):
+            Y0, X0, Y1, X1 = max(0, y), max(0, x), min(h, y + n), min(w, x + n)
+            if Y1 <= Y0 or X1 <= X0 or not hole[Y0:Y1, X0:X1].any(): continue
+            best = max((fit[i] for i in R.integers(0, len(fit), 40)), key=lambda c: min([abs(c[0] - u[0]) + abs(c[1] - u[1]) for u in used[-60:]] + [99])); used.append(best)
+            p = fine[best[0]:best[0] + n, best[1]:best[1] + n]; p = np.rot90(p, 2) if R.random() < .5 else p; p = p - p.mean((0, 1)); s = (slice(Y0 - y, Y1 - y), slice(X0 - x, X1 - x))
+            g[Y0:Y1, X0:X1] += (p * W)[s]; tot[Y0:Y1, X0:X1] += (W ** 2)[s]
+    g = g / np.sqrt(np.maximum(tot, 1e-3)); made = v + g
+    # the pipe, with its two lines and its shadow, from further down
+    r = slice(462 - y0, 541 - y0); r2 = slice(r.start + down, r.stop + down); edge = np.clip(np.minimum(np.arange(26) + .5, 25.5 - np.arange(26)) / 4, 0, 1)[None, :, None]
+    made[r, pipe] = made[r, pipe] * (1 - edge) + a[r2, pipe] * v[r, pipe] / v[r2, pipe] * edge
+    cover = np.clip(blur(cover, 1) * 1.6, 0, 1); cover[:446 - y0, 1373 - x0:1390 - x0] = 0; out = a + (made - a) * cover
+    # the bundle at its true size. Its shadow is as dark as the painted one's
+    dark = np.median((a / v)[528 - y0:532 - y0, 1358 - x0:1368 - x0], (0, 1)); body = mask(POST, k, AX, AY, AX, AY)
+    cast = blur(np.roll(body, (5, 4), (0, 1)), .8); cast[:449 - y0] *= 0; out *= 1 - cast * (1 - dark)
+    def small(s, ax, ay, bx, by): return np.asarray(im.resize((w * 4, h * 4), Image.BICUBIC, ((x0 - bx) / s + ax, (y0 - by) / s + ay, (x1 - bx) / s + ax, (y1 - by) / s + ay)).resize((w, h), Image.BOX)).astype(float)
+    def lines(s, ax, ay, bx, by, q): return strokes((w, h), s, ax - (bx - x0) / s, ay - (by - y0) / s, [l for l, _ in q], [z for _, z in q], (36, 26, 13))
+    here = (k, AX, AY, AX, AY); there = (.75, 1377, 458, 1377.4, 454.4); rough = np.clip(g, -25, 25) * .45
+    out = out * (1 - body) + (small(*here) + rough) * body
+    tone, much = lines(*here, [(POST + POST[:2], 1.75)] + FOLDS[:5]); out = out * (1 - much) + tone * much; all_ = np.maximum(body, much)
+    tone, much = lines(*here, FOLDS[5:]); out = out * (1 - much * .7) + tone * much * .7
+    clip = mask(CLIP, *there); out = out * (1 - clip) + small(*there) * clip; tone, much = lines(*there, [(CLIP + CLIP[:2], 1.5), ([(1374, 464.8), (1382, 462.3)], 1.2)]); out = out * (1 - much) + tone * much
+    keep = np.maximum(np.maximum(cover, all_), cast)[..., 0] > .02; res = Image.fromarray(np.clip(out + .5, 0, 255).astype('uint8')); res.putalpha(Image.fromarray((keep * 255).astype('uint8')).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(.7)))
+    res.crop((0, 432 - y0, 1440 - x0, 544 - y0)).save(os.path.join(OUT, 'cab-envelopes.webp'), lossless=True, exact=True)
+post()
 # nothing, so that the game takes each place for a finished picture and puts no paper grain of its own over it: on a night sky that is snow. Chapter one's places have the same
 for name in ('crane-quay-line', 'crane-cab-line'):
     Image.new('RGBA', (4, 4), (0, 0, 0, 0)).save(os.path.join(OUT, name + '.webp'), lossless=True, exact=True)
