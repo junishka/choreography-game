@@ -7,8 +7,9 @@ const NAMES = 'Berit KNEE SPINE BREATH HANDS EAR'.split(' ');
 const CHAPTERS = {
   6: { who: 'Hedda Ruth Mags Oskar Wen Pell Ambrose Casimir', last: 'SPINE: One has been meaning to.', quiet: { voice: 'KNEE', after: 'Hedda: Shut the door, Berit. There\'s a draught.' }, decision: 'reeds', before: { laying_out: 3, herring: 3, mooring_noor: 3, mooring_piet: 3, ebb: 3 } },
   5: { who: 'Sunniva Ines Mags Oskar Wen Odile', last: 'HANDS: We forgot.', quiet: { voice: 'KNEE', after: 'Sunniva: You\'re holding yourself up.' }, decision: 'ebb', before: { laying_out: 3, herring: 3, mooring_noor: 3, mooring_piet: 3 } },
+  7: { who: 'Emeric Control Pell Mags Oskar Wen', last: 'Berit: Me.', quiet: { voice: 'KNEE', after: 'A tall man in a yellow coat is holding an iron wheel with both hands. He doesn\'t turn round.' }, decision: 'holding', before: { laying_out: 3, herring: 3, mooring_noor: 3, mooring_piet: 3, ebb: 3, reeds: 3 } },
 };
-const TAG = /^(chapter: .+|scene: [a-z-]+|object: [a-z-]+|music: [a-z-]+|dance: [a-z-]+ memory=(0(\.\d+)?|1)( at=[a-z-]+)?|beat|auto|aim: .+|until: .+|way: .+|by: [a-z-]+|act: [a-z-]+|try: [a-z]+|learn: [a-z-]+ kind=(bed|breathe|phrase|top|heart)( writes=sure_[a-z_]+)?( most=0\.\d+)?( with=[a-z]+)?( at=[a-z-]+)?)$/;
+const TAG = /^(chapter: .+|scene: [a-z-]+|object: [a-z-]+|music: [a-z-]+|dance: [a-z-]+ memory=(0(\.\d+)?|1)( at=[a-z-]+)?|beat|auto|aim: .+|until: .+|way: .+|by: [a-z-]+|act: [a-z-]+|try: [a-z]+|learn: [a-z-]+ kind=(wheel|bed|breathe|phrase|top|heart)( writes=sure_[a-z_]+)?( most=0\.\d+)?( with=[a-z]+)?( at=[a-z-]+)?)$/;
 const CTAG = /^(voice: (KNEE|SPINE|BREATH|HANDS|EAR)|decision|at: [a-z-]+|do: (hold|stand|lie|sit)|say|learned)$/;
 module.exports = function later(n, walks = 1000) {
   const C = CHAPTERS[n], file = at(`chapter${n}-alone.ink`), src = read(at(`chapter${n}.ink`)), errs = [], problems = new Map(), prob = (k, p = '') => { if (!problems.has(k)) problems.set(k, p); };

@@ -3,7 +3,7 @@
 const path = require('path'), fs = require('fs'), { Compiler, CompilerOptions, Story } = require(path.join(__dirname, '../../play/vendor/inkjs/ink-full.cjs'));
 const n = process.argv[2] || 5, file = path.join(__dirname, `../chapter${n}-alone.ink`), files = { ResolveInkFilename: f => path.resolve(path.dirname(file), f), LoadInkFileContents: f => fs.readFileSync(f, 'utf8') };
 const json = new Compiler(fs.readFileSync(file, 'utf8'), new CompilerOptions(file, [], false, () => {}, files)).Compile().ToJson(), size = t => t.replace(/^[A-Z][A-Za-z]*: /, '').split(/\s+/).filter(Boolean).length;
-const DONE = /^(That'll do|That will do|Another night)/, PICK = [/^Look at the tin/, /^Look at the wall/, /^Ask your knee/, DONE];
+const DONE = /^(That'll do|That will do|Another night)/, PICK = [/^Look at the tin/, /^Look at the wall/, /^Ask your knee/, /^Look at the big book/, /^Look at the wooden shoes/, /^Look at your other hand/, /^Thank you for looking/, DONE];
 const go = ending => { const s = new Story(json), out = [], per = {}; let scene = '', all = 0; const add = (t, k) => { const w = size(t); all += w; per[scene] = (per[scene] || 0) + w; out.push(k); };
   for (let k = 0; k < 300; k++) { while (s.canContinue) { const t = s.Continue().trim(), g = {}; for (const x of s.currentTags) { const q = x.indexOf(': '); g[q < 0 ? x : x.slice(0, q)] = q < 0 ? true : x.slice(q + 2); } if (!t) continue;
       if (g.scene && g.scene !== scene) { scene = g.scene; out.push('', '### ' + scene, ''); } if (g.way) out.push(`*[Over the picture: ${g.way}]*  `); add(t, t + '  '); if (g.dance) out.push(`*[She watches: ${g.dance.split(' ')[0]}]*  `); if (g.aim) out.push(`*[Aim: ${g.aim}]*  `); if (g.learn) out.push(`**[She does it: ${g.learn.split(' ')[0]}]**  `); }
