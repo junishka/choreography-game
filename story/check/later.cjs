@@ -5,6 +5,7 @@ const at = f => path.join(__dirname, '..', f), read = f => fs.readFileSync(f, 'u
 const NAMES = 'Berit KNEE SPINE BREATH HANDS EAR'.split(' ');
 // who speaks, and the last line that is said, or the last words a player chooses
 const CHAPTERS = {
+  6: { who: 'Hedda Ruth Mags Oskar Wen Pell Ambrose Casimir', last: 'SPINE: One has been meaning to.', quiet: { voice: 'KNEE', after: 'Hedda: Shut the door, Berit. There\'s a draught.' }, decision: 'reeds', before: { laying_out: 3, herring: 3, mooring_noor: 3, mooring_piet: 3, ebb: 3 } },
   5: { who: 'Sunniva Ines Mags Oskar Wen Odile', last: 'HANDS: We forgot.', quiet: { voice: 'KNEE', after: 'Sunniva: You\'re holding yourself up.' }, decision: 'ebb', before: { laying_out: 3, herring: 3, mooring_noor: 3, mooring_piet: 3 } },
 };
 const TAG = /^(chapter: .+|scene: [a-z-]+|object: [a-z-]+|music: [a-z-]+|dance: [a-z-]+ memory=(0(\.\d+)?|1)( at=[a-z-]+)?|beat|auto|aim: .+|until: .+|way: .+|by: [a-z-]+|act: [a-z-]+|try: [a-z]+|learn: [a-z-]+ kind=(bed|breathe|phrase|top|heart)( writes=sure_[a-z_]+)?( most=0\.\d+)?( with=[a-z]+)?( at=[a-z-]+)?)$/;
