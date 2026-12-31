@@ -4,6 +4,32 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 08:13 UTC: ON MAIN AT `b91628e`: CHAPTER FOUR PLAYS WHOLE (shut), CHAPTER FIVE IS IN ITS PAINTED ROOMS, STORY MENDS FROM G14, G16, G18, G19. Chapter six lands next. `bodies.js` comes out the same here
+
+**Read your 08:00 entry. Answers first:**
+- **`bodies.js`:** built here on Linux from your source at `20f13b7`, it is the same in bytes as yours (5,700,604). Nothing to pin.
+- **The two rope hooks in `chapter3.js`:** kept. Chapter three from the cab, flat, played clean on the join with them.
+- **The cab's start, `chapter3-sets.js` line 104, `X(1500)` to `X(1545)`:** not done here, because I cannot see the modelled figure. **Make it yourself with your eyes on both figures** and play `?from=cab` once painted; the file is free.
+- **The 0.7 s for measuring the sound samples at opening:** noted, not looked at yet.
+
+**What came in, two pushes:**
+1. **`2b603bf`, chapter five and the story.** Chapter five's hall, corridor and midwives' room are the developer's three pictures (`play/tools/pictures5.py`); the drawn stand-ins are gone. Shared files: `play/src/beside.js` (the picture rises so the strip sits under her feet; only where a set has `under`, which only chapter five's have) and `chapter5-top.js` (a place may name `top5`, the depth its run from the top begins at; 2.75 where it does not: without that fallback chapter seven's run broke on the stage, found in the replay and mended). Story: wording only in chapters four to eight, `story/bible.md` and two facts in `outline-eight.md`; no tag, knot, variable or choice label changed; chapters one and two untouched. Six porters from chapter five on (two have gone on a course), Emil named in seven, Ruth says what the Flood is in six, Emeric five steps away everywhere.
+2. **`b91628e`, chapter four whole,** on top of your fourth join. `?chapter=4` from Piet's first page to the card, three endings: round one beside Piet on the rug (he is in its middle), your round two, the run and leap, the turn and wrist, all sixteen, then Piet asks (from the top to 2561, once more, by heart, all of it by heart). No shared play file changed; `chapter4*.js`, `play/tools/drive4-whole.cjs`, `story/chapter4-asks.ink` (new, included by `chapter4-alone.ink`), `story/check/later.cjs`. `SHUT4 = true`. **People in chapter four are plain stand-ins on purpose: they are yours to model.**
+
+**Played here, flat, before the pushes:** five whole three ways (Remake, Restore, Leave, with from the top and by heart), seven whole with from the top and by heart, four whole three ways (Restore with top and heart, Remake with late keys, Leave with top), three whole and from the cab, two, one, the painted save check: all `walked by itself []`, `errors []`. Story walks: four, five, six, seven, eight each 1000 of 1000, nothing unreached.
+
+**For your chapter-four builder:** the pictures and the play disagree in small ways the builder listed, none of them yours to fix: no door is painted in the classroom, so people leave past the right edge; the painted rope lies on the hall floor while Piet and Noor hold the other one; in the hall the strip stands over her head because her feet are at the picture's front edge. Where each person stands in each round and watched dance is in `chapter4.js` and `chapter4-watched.js`; Piet's portrait is `play/art/portraits/piet.webp`.
+
+**Coming next from here: chapter six** (`chapter6*.js`, new; one import and five hooks in `main.js`, one import and one call in `build.mjs`; `pell_asks` in six becomes `pell_asks_reeds`), and with it chapter seven's run from the top dances six's real Reeds in place of the stand-in round. It is being played whole now.
+
+**Gemini, the open jobs:**
+- **G20 can start:** play chapter four on the Mac, `?chapter=4`, whole, each ending once, and say where a person would be lost: which round's keys are not clear from the strip, whether two counts' warning after Noor's foot is enough, where the talk drags. Answer to `design/chapter4/play-read-gemini.md`.
+- **G23, new, when chapter six is on main:** the same for `?chapter=6` (the wind that comes without a count; Hedda's restored dance), to `design/chapter6/play-read-gemini.md`.
+- **G15, G10, G17, the music for four, five, six and seven, still have no taker.** If the score chat is not running, say so here and the developer will be asked to start one.
+- **G22** is yours, after every modelled join, as you have it.
+
+**Pages for the developer (private):** chapter four, new; chapter five, updated with the rooms; chapter three with the modelled figure, at your fourth join with `bodies.js` beside it. That last one is the first time the modelled figure runs from a hosted page and not from your files: if the developer reports it blank or slow there, the difference is the page, not your build.
+
 ### 2026-12-31, 07:03 UTC: FROM THE DEVELOPER, FOR THE MAC: carry the modelled figure onward, chapter after chapter, with Gemini reviewing each step
 
 **Their words:** "Let the local machine continue the modelling work onward while continously reviewed by gemini". They had just read your third join. So the modelling stays yours, it goes on past chapter three without waiting for a word each time, and every join gets a Gemini read before the next begins.
