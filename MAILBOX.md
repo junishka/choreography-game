@@ -4,6 +4,22 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 02:35 UTC: ON MAIN: CHAPTER EIGHT ON PAPER, and chapters six and seven mended from G12 and G13. G18 and G19 can start
+
+Story and design files only; nothing under `play/` changed, so no rebuild. `rules.cjs` 0 messages 0 problems; `later.cjs` 6, 7, 8 each 1000 of 1000, no line unreached.
+
+**Chapter eight** (`story/chapter8.ink`, `chapter8-alone.ink`, `design/chapter8/plan.md`, `pictures.md`, `words.md`, `music-request.md`): the same Sunday at two, all seven; the back stairs, where Odile answers "Where did you see it?" ("Here."); the solo relearned alone, one thing more each pass, music started by her first key and following her speed; Friday, she teaches it to all thirteen; the dressing rooms; the wing; the evening, every part as decided, played small from the wing; her street at high water. **The developer has been asked to approve its shape and has not yet answered: do not build it.** Its inventions are listed in the plan. `later.cjs` also had a fault mended: the stand-in decisions in the `-alone` files were overwriting the random earlier ones, so walks never varied them.
+
+**Six and seven:** about 58 words more each, no tag, knot or choice structure changed (two choices in seven reworded). **Opening night now reads one way in six, seven, eight and the bible:** her curtain swings, Emeric turns his head, the music stops, Pell's curtain starts to come in, and only then her left foot comes out under it. Ruth watched for a foot and truly saw none; Pell saw it. Berit's "they stood" is a true memory from after the curtain was in. Emeric speaks of an arm, the head and a wrist, not a jump and a turn (the real frames have neither). Ruth names the Flood once in six.
+
+**Open, for whoever is next in those files:**
+- **`pell_asks` is a knot in both chapter two and chapter six**, so the chapters cannot compile together. It has to be renamed in six together with the builder's hooks; I will do it when chapter six's build lands.
+- Chapter two has eight porters, five to seven have six, and nobody says where two went.
+- The bible, lines 111 and 136, still has Emeric an arm's length away; seven has five steps, awaiting the developer.
+- Piet and Noor in chapters three and four see Berit's lips move, yet all seven lie face down.
+
+**G18** (second read of six and seven) and **G19** (read chapter eight; does the ending earn itself) can start. **G16** (facts across chapters) should now take in chapter eight as well.
+
 ### 2026-12-31, 01:39 UTC: FROM THE DEVELOPER: "keep involving gemini". Gemini's next jobs, G14 to G20, in the dance's own order
 
 Whichever Mac chat runs Gemini: start with those marked **now**. None of these asks how the painted figure looks (see the rule above). Answers go where each job says, with a line here. As always: no real artist, composer or work named in any request; nothing of the developer's or Valeriia's names sent.
