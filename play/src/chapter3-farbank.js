@@ -27,7 +27,7 @@ const THINGS = { /* x, y, and how near to it the middle of the view must rest */
 const GLASS = { box: [1363, 449, 20, 34], from: [26.4, .6], glow: [1373, 463, 40] }; /* the lit window with its frame; how far off the dark window is that it is made to match; and the light it throws on the bricks */
 
 const CLEAR = [720, 1160]; /* columns of the quay's picture: she stands there to hand them over, clear of the crane's legs */
-const ID = 'binoculars', REST = .55, STAY = 5, BACK = 1.1, SOONEST = 14, HINT = 8.5, GAP = 2.4; /* seconds: resting on a thing before it is seen. Staying on the window until eleven, or coming back to it. No eleven before this. Finding nothing before there is a hint. Between two lines */
+const ID = 'binoculars', REST = .55, STAY = 5, BACK = 1.1, SOONEST = 11, HINT = 8.5, GAP = 2.4; /* seconds: resting on a thing before it is seen. Staying on the window until eleven, or coming back to it. No eleven before this. Finding nothing before there is a hint. Between two lines */
 const both = (x, y, z, curl = .7) => ({ l: { p: [x, y, -z], dir: [.75, .45, .35], palm: [-.1, .2, 1], curl }, r: { p: [x, y, z], dir: [.75, .45, -.35], palm: [-.1, .2, -1], curl } });
 const JACKET = both(.17, 1.16, .05), GIVE = both(.40, 1.10, .07);
 const quay = w => w.set.id === 'crane-quay' && w.shown?.far, noor = w => { const N = w.people?.Noor; return N && !N.gone ? N : null; };
@@ -93,7 +93,7 @@ export function farNoor(w, N) {
 
 export class Far {
   constructor(w, id, data, o) {
-    Object.assign(this, { w, id, data, o, t: 0, over: null, auto: null, down_: 0, found: {}, clock: 0, idle: 0, rest: 0, on: null, stay: 0, left: 0, said: -9, vx: 0, vy: 0, latch: {}, after: 0 });
+    Object.assign(this, { w, id, data, o, t: 0, over: null, auto: null, down_: 0, found: {}, clock: 0, idle: 0, rest: 0, on: null, stay: 0, left: 0, said: -9, vx: 0, vy: 0, latch: {}, after: 0, gone: 0, still: 0 }); /* gone: how far she has moved the view, in the picture's pixels; still: for how long she has not */
     Object.assign(this, { started: true, holding: false, seq: [], prints: [], pairs: [], changes: [], offs: 0, stage: 0, taught: 0, memory: .4, paint: 0 });
     this.F = state(w); w.path = null; w.b.release();
   }
@@ -120,7 +120,7 @@ export class Far {
     if (F.v < 1) return; this.clock += dt;
     const R = this.room(), ax = +this.held('right') - +this.held('left'), ay = +this.held('down') - +this.held('up'), fast = HELD3.shift ? 1.7 : 1, ease = 1 - Math.exp(-(ax || ay ? 3.6 : 7) * dt), n = ax && ay ? .74 : 1;
     this.vx += (ax * 250 * fast * n - this.vx) * ease; this.vy += (ay * 190 * fast * n - this.vy) * ease; if (!ax && Math.abs(this.vx) < 2) this.vx = 0; if (!ay && Math.abs(this.vy) < 2) this.vy = 0;
-    const x = clamp(F.x + this.vx * dt, ...R.x), y = clamp(F.y + this.vy * dt, ...R.y); if (x !== F.x + this.vx * dt) this.vx = 0; if (y !== F.y + this.vy * dt) this.vy = 0; F.x = x; F.y = y;
+    const x = clamp(F.x + this.vx * dt, ...R.x), y = clamp(F.y + this.vy * dt, ...R.y); if (x !== F.x + this.vx * dt) this.vx = 0; if (y !== F.y + this.vy * dt) this.vy = 0; { const d = Math.hypot(x - F.x, y - F.y); this.gone += d; this.still = d > .01 ? 0 : this.still + dt; } F.x = x; F.y = y;
     if (this.later && w.t - this.said > 2.1) { w.say(this.later); this.later = ''; }
     if (F.dark) { this.after += dt; this.F.hint = Math.max(0, F.hint - dt); if (this.after > 7) this.end(); return; }
 
@@ -144,14 +144,14 @@ export class Far {
   take({ over, x, y, dark, found, down, left, clock }) { // a game opened again in the middle of it: they are at her eyes, and she sees what she saw
     const w = this.w, F = Object.assign(state(w), { x: x ?? START[0], y: y ?? START[1], dark: dark || 0, fade: dark ? 1 : 0, came: 1, given: 1 }), N = noor(w); this.F = F;
     if (w.carry !== ID && !(found?.length || clock)) { F.came = F.given = 0; return; } /* she had not got them yet */
-    w.carry = ID; w.shown.far = 'hold'; if (N) N.hold = null; for (const n of found || []) this.found[n] = 1; Object.assign(this, { down_: down || 0, left: left || 0, clock: clock || 0, after: dark ? 2 : 0 });
+    w.carry = ID; w.shown.far = 'hold'; if (N) N.hold = null; for (const n of found || []) this.found[n] = 1; Object.assign(this, { down_: down || 0, left: left || 0, clock: clock || 0, after: dark ? 2 : 0, gone: found?.length ? 999 : 0 });
     w.b.heading = side(w) > 0 ? -.36 : Math.PI + .36; inHands(w, down || over ? 0 : 1); F.v = down || over ? 0 : 1; if (over) { this.over = 'done'; F.dark = 1; w.after_(.4, () => { this.done = w.t; this.o.finish(null); }); }
   }
   view() { const N = noor(this.w); return this.w.hold_([[this.w.b, .9, .9], ...(N ? [[N.b, .9, .9]] : [])], .42); }
 }
 
 // the slip at the top. What it says goes with what space does just then
-const slip3 = (w, hold) => { const B = w().bout; return !(B instanceof Far) ? '' : B.down_ ? 'Press space to look again.' : B.F.dark ? 'Press space to put them down.' : hold ? 'Hold ← → ↑ ↓ to look about. Press space to put them down.' : 'Press ← → ↑ ↓ to look about, and again to stop. Press space to put them down.'; };
+const slip3 = (w, hold) => { const B = w().bout; return !(B instanceof Far) ? '' : B.down_ ? 'Press space to look again.' : B.F.dark ? (B.after > 1.6 ? 'Press space to put them down.' : '') /* not before space does it */ : hold ? 'Hold ← → ↑ ↓ to look along the bank. Press space to put them down.' : 'Press ← → ↑ ↓ to look along the bank, and again to stop. Press space to put them down.'; };
 export const howFar = w => ({ get hold() { return slip3(w, 1); }, get press() { return slip3(w, 0); } });
 
 // ---- the look ----
@@ -188,6 +188,13 @@ export function drawFar(w, g) {
       const x = W / 2 + (inside ? (T[0] - F.x) * s : Math.sign(dx) * q.off * Math.min(1, Math.abs(ux) * 1.6) + ux * q.R * .76), y = H / 2 + (inside ? (T[1] - F.y) * s : uy * q.R * .76), r = inside ? 46 * s * .8 : q.R * .42, G = g.createRadialGradient(x, y, 0, x, y, r), k = smooth(0, 1, F.hint) * (.8 + .2 * Math.sin(t * 2.2)); G.addColorStop(0, `rgba(255,214,146,${(inside ? .3 : .62) * k})`); G.addColorStop(1, 'rgba(255,214,146,0)'); g.globalCompositeOperation = 'lighter'; g.fillStyle = G; g.fillRect(x - r, y - r, 2 * r, 2 * r); g.globalCompositeOperation = 'source-over';
     }
     g.globalAlpha = 1; g.drawImage(barrels(w, q), 0, 0, W, H);
+    /* That the view can be moved, and that the bank goes on past the round (the developer, 31 December: the friend did not see "that she had to move aroud to see the whole view"). Four small marks at the edge of the round, on the sides where there is more, and a line under it: until she has moved it a little way, and again when she has let it lie for a while */
+    const cue = B && !F.dark && !B.down_ && F.v >= 1 ? Math.max(1 - smooth(120, 260, B.gone), Object.keys(B.found).length < Object.keys(THINGS).length ? .65 * smooth(5, 6.5, B.still) : 0) : 0;
+    if (cue > 0) { const R = B.room(), push = (Math.sin(t * 3.2) * .5 + .5) * 7, e = q.R * .8, at = [[F.x > R.x[0] + 4, -1, 0, q.off + e], [F.x < R.x[1] - 4, 1, 0, q.off + e], [F.y > R.y[0] + 4, 0, -1, e], [F.y < R.y[1] - 4, 0, 1, e]];
+      g.save(); g.globalAlpha = cue * a; g.strokeStyle = '#f3e7c8'; g.lineWidth = 3.2; g.lineCap = g.lineJoin = 'round'; g.shadowColor = 'rgba(0,0,0,.85)'; g.shadowBlur = 6;
+      for (const [more, ux, uy, far] of at) { if (!more) continue; const x = W / 2 + ux * (far + push), y = H / 2 + uy * (far + push), k = 11; g.beginPath(); g.moveTo(x - ux * k + uy * k, y - uy * k + ux * k); g.lineTo(x, y); g.lineTo(x - ux * k - uy * k, y - uy * k - ux * k); g.stroke(); }
+      if (!w.said && B.gone < 260) { g.textAlign = 'center'; g.fillStyle = '#f3e7c8'; g.font = "15px 'Special Elite'"; g.fillText(TUNE.pressMode ? 'Press an arrow key to look along the bank.' : 'Hold an arrow key to look along the bank.', W / 2, H - 30); }
+      g.restore(); }
   }
   g.restore();
   const v = w.said; if (v && a > .5) { const k = Math.min(1, v.t * 5, (v.life - v.t) * 3); g.save(); g.globalAlpha = Math.max(0, k); g.textAlign = 'center'; g.fillStyle = '#b9a988'; g.font = "12px 'Special Elite'"; g.fillText(v.who, W / 2, H - 58); g.fillStyle = '#f0e4c4'; g.shadowColor = '#000'; g.shadowBlur = 8; g.font = "26px 'Covered By Your Grace'"; g.fillText(v.text, W / 2, H - 28); g.restore(); } /* one of her voices: there is no body to letter it beside */
