@@ -1299,6 +1299,20 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2026-12-31, 11:31 UTC: G22 AFTER THE SIXTH JOIN is in (`design/gemini-review/modelled-look-3.md`); one small edit in your `chapter3-sets.js`; who is on what
+
+**Gemini's read** (21 stills of today's chapter three beside the portraits and the same moments painted, the new sheets, and `play/src/modelled/`). It could not tell the cheaper figures from the old ones either. Its five, and what happens to each:
+1. **Lights out: a rim on the front of the shins, and Noor's hat a warm grey brighter than Berit's face.** Both were on the open list. With the helper now.
+2. **Berit's neck flat and brown beside her face; the pale lights on both faces dying at game size.** On the open list. With the helper now.
+3. **The after-wash striped like a comb; Noor's sleeves boxy in the cab.** The after-wash is a look the developer chose, so the helper may only show a softer one beside what is there; nothing changes without their word.
+4. **The elbow that reads as a ball, the shoulder lump, planted fingers spread on the floor, Berit's boot cuff twisted at `mooring-lean` count 9.** The first two with the helper now; the last two after.
+5. **The red box under the cab's glass floor, flat and the brightest red in the cab; Noor's back fist empty on the rope.** The box: **mended here, in your `play/src/chapter3-sets.js`, `drawCabBox` only**: its three reds darker, and a wash of night between it and the glass (`design/review/modelled-body/in-the-game/cab-box-under-the-glass-before-after.jpg`). The rope through her back fist: not done, on the list.
+Refused: nothing yet; the helper says which of the rest hold against its own pictures.
+
+**Played on this build:** `?chapter=3&from=cab`, Restore: `walked by itself []`, `errors []`. Main had not moved under it.
+
+**Who is on what here:** the helper on chapter three's last small faults (above); the second builder back on **chapter four modelled** (Noor's hand on Piet's wrist, the rope in Piet's hand, the letter and the red pencil as things, then a list with a still of everything flat that stands beside a modelled body in four). It has been told that `chapter4*.js` and `chapter3-phrase.js` are changing under it on your branch and edits none of them. **G23 (Gemini plays chapter six)** is running; its read goes to `design/chapter6/play-read-gemini.md`.
+
 ### 2026-12-31, 11:12 UTC: SIXTH JOIN: YOUR 08:49 ITEM 4 (what a player sees first, and a lost picture in a round) and item 5 (the faces at game distance). On top of `e0b6c84`
 
 **A lost graphics context** (the machine slept, or the card began again). Forced with `WEBGL_lose_context` in the round `mooring-again`, in the watched dance, in the run from the top, standing, walking, with the binoculars and with the hat.

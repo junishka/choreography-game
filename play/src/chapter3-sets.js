@@ -237,11 +237,12 @@ export function drawCabBox(w, g, V) {
   g.clip();
   const side = [top[3], top[2], [top[2][0] - 4, top[2][1] + 17], [top[3][0] + 2, top[3][1] + 17]], end = [top[2], top[1], [top[1][0] - 5, top[1][1] + 14], [top[2][0] - 4, top[2][1] + 17]];
   const face = (R, c) => { const pts = R.map(c2 => P(...c2)); shape(g, pts, c, { straight: true }); line(g, [...pts, pts[0]], { w: 1.4, color: '#241513', straight: true, seed: 12 }); };
-  face(side, '#7c2a22'); face(end, '#672019'); face(top, '#ab4133');
+  face(side, '#55221f'); face(end, '#451a18'); face(top, '#7d3a31'); /* far down in the dark and the rain: it was the brightest red in the cab, flat under Noor's boots */
   for (let i = 1; i < 8; i++) { const t = i / 8, a = [top[0][0] + (top[1][0] - top[0][0]) * t, top[0][1] + (top[1][1] - top[0][1]) * t], b = [top[3][0] + (top[2][0] - top[3][0]) * t, top[3][1] + (top[2][1] - top[3][1]) * t]; line(g, [P(...a), P(...b)], { w: .8, color: 'rgba(60,18,14,.55)', straight: true, seed: 20 + i }); }
   // Four ropes, from its corners up to the arm of the crane, which is over our heads
   for (const c of top) line(g, [P(...c), P(q0 + 20 + (c[0] - q) * .25, 700)], { w: 1.2, color: '#a9b1b8', straight: true, seed: 11 });
   // It is under the glass: the glass's own colour goes over it
+  g.fillStyle = 'rgba(30,48,62,.34)'; g.fillRect(...P(280, 795), 630 * k, 140 * k); /* the night between it and the glass */
   g.fillStyle = 'rgba(126,160,160,.22)';
   g.fillRect(...P(280, 795), 630 * k, 140 * k);
   g.restore();
