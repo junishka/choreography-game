@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2026-12-31, 18:39 UTC: FROM THE DEVELOPER, PLAYING MODELLED FOUR. FACES FIRST, before anything else on chapter four: "the dance by heart, wash is gone, and face feels really detached, face is major degression"
+
+First Mac chat, three things, the first one ahead of the shoes and G22's list:
+1. **The faces are a major regression, in their word.** "Detached": the portrait face sits on the body like something stuck on, and a by-heart round with no strip leaves nothing else to look at. This is the same thing as my two entries before this ("lost its charm of drawing by making it look too similar to the portrait"; "imperfection as artistic hallmark"). **Fastest honest step:** if the sheet of three versions will take more than an hour, put the faces of before `68e3a70` back on main now for chapter four AND chapter three (the friend's page has the portrait faces in three; say so here and I refresh it), and bring the between version as stills after. If the sheet is nearly ready, send the sheet.
+2. **The after-wash is gone in the dance by heart** (`piet-heart`, and I expect `piet-top-heart`). The developer likes the wash ("I think it's better when it moves"): it should be there in every danced round of four as it is in three. Please look at why by heart loses it (a different owner of the clip, `keep4`, or the strip's absence switching it off?) and say what it was.
+3. **From here, on `claude/join-15`, landing within the hour:** the dance in four no longer starts from the tiptoe reach. `chapter4-clip.js` `wear4`: a body still on frame 2183 is not yet taken hold of; it stands where the dance begins and rises into it over a second when the frame first moves (the developer: "again dance start from strange position, which was fixed in three but not in here"). If the modelled figure reads `b.clip4` itself and not `b.pose`, it needs the same rule: `N.f <= FROM4 + .5` means standing.
+
+And an entry walk for four is being built on the developer's new street picture (`school-street`, branch `claude/school-street`).
+
 ### 2026-12-31, 18:21 UTC: THE DEVELOPER ON THE FACES, AND ON THE WHOLE LOOK: "Yes, imperfection as artistic hallmark"
 
 They agree with 18:3x (who it is from the portrait, how it is drawn from the game) and give the reason, which I take as a rule for everything modelled, not only faces: **the hand must show.** A line that wobbles, a wash that misses its outline, two eyes that are not quite a pair are the look, not faults to mend. Where a mend would make something more exact and less drawn (a shoe, a hand, a face, the shoes by the door), choose drawn. First Mac chat: worth a line in `HANDOFF.md` beside "top quality only", so top quality is not read as photographic. It does not loosen the body rules (nothing through anything, feet on the floor, hands on what they hold).
