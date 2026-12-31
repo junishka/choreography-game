@@ -41,13 +41,25 @@ const remadeTakes=[
   ['horn','64','4','0','','0',1],
   ['horn','67','2','0','','0',1],
 ];
+// Chapter 4 (Mooring, Piet — Version T): solo viola, damped plucked cello, and 1-pulse horn D3 across rate 1, 0.75, and 2/3
+const piet=new Map();
+const goPiet=(o,fromP,toP,sc)=>{for(let P=fromP;P<toP;P++)for(const e of writtenAt(0,P,o)){if(!e.inst?.startsWith('band-'))continue;const inst=e.inst.slice(5);if(inst==='bare-foot'||inst==='rope')continue;const st=+(e.d*sc).toFixed(2);const k=[inst,e.midi,st,0,'',0].join();piet.set(k,(piet.get(k)||0)+1);}};
+goPiet({...base,piet36:'alone',post:'none',wrist:false},0,72,1);
+goPiet({...base,piet36:'together',post:'foot',wrist:true},0,72,1);
+goPiet({...base,piet36:'loop',post:'foot',wrist:true},0,72,1);
+goPiet({...base,piet36:'loop',post:'foot',wrist:true},0,72,1/.75);
+goPiet({...base,piet36:'remade',post:'rope',wrist:false},0,56,1);
+goPiet({...base,piet36:'remade',post:'rope',wrist:false},56,72,1.5);
 const f=(m)=>[...m].map(([k,n])=>k.split(',').concat(n));
 const baseCo=f(co).filter(x=>!c1.has(x.slice(0,6).join()));
 const maxDur=(map,inst,midi,fade)=>Math.max(0,...[...map.keys()].map(k=>k.split(',')).filter(r=>r[0]===inst&&r[1]===midi&&r[5]===fade).map(r=>+r[2]));
 const remadeSet=new Set(remadeTakes.map(r=>r[0]+','+r[1]));
 const slow=f(extra).filter(([inst,midi,steps,,,fade])=>inst==='clarinet'&&!remadeSet.has(inst+','+midi)&&(fade==='1'?!maxDur(co,inst,midi,fade):+steps>Math.max(maxDur(c1,inst,midi,fade),maxDur(co,inst,midi,fade))+.5)).map(r=>[r[0],r[1],r[5]==='1'?r[2]:String(Math.max(8.4,Math.ceil(+r[2]*5)/5)),r[3],r[4],r[5],r[6]]);
-const coExtra=[...slow,...hornRows,...mooringChords,...remadeTakes];
+const haveHorn=new Set([...hornRows,...remadeTakes].filter(r=>r[0]==='horn'&&r[5]==='0').map(r=>r[1]+','+Math.round(+r[2]*10)));
+const pietTakes=f(piet).filter(r=>r[0]!=='horn'||!haveHorn.has(r[1]+','+Math.round(+r[2]*10))).sort((a,b)=>a[0].localeCompare(b[0])||+a[1]-+b[1]||+a[2]-+b[2]);
+const coExtra=[...slow,...hornRows,...mooringChords,...remadeTakes,...pietTakes];
 fs.writeFileSync(new URL('../samples/band-notes.json',import.meta.url),JSON.stringify({c1:f(c1),co:baseCo,co_extra:coExtra}));
 for(const m of[c1,co]){const c={};for(const k of m.keys()){const i=k.split(',')[0];c[i]=(c[i]||0)+1}console.log(m.size,c)}
-console.log('co_extra',coExtra.length,'(clarinet:',slow.length,'horn:',hornRows.length,'chord:',mooringChords.length,'remade:',remadeTakes.length+')');
+console.log('co_extra',coExtra.length,'(clarinet:',slow.length,'horn:',hornRows.length,'chord:',mooringChords.length,'remade:',remadeTakes.length,'piet:',pietTakes.length+')');
 console.log('horn takes:',hornRows.map(r=>`${r[1]}@${(+r[2]*.2).toFixed(2)}s${r[5]==='1'?'(fade)':''}`).join(' '));
+console.log('piet takes:',pietTakes.map(r=>`${r[0]}:${r[1]}@${(+r[2]*.2).toFixed(2)}s`).join(' '));

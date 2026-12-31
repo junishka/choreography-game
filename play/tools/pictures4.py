@@ -6,6 +6,8 @@
 #   piet-brick         the brick. Its left end was under the plank and is not in the picture: it is the same dark face carried on for 14 pixels, turned round, and closed with a line of the picture's own ink
 #   piet-desk          the desk with the books and the egg cup on it, along its own ink line, without the chair and with nothing between its legs, so that somebody can stand behind it (chapter4-sets.js, drawDesk)
 #   late-chalk         the chalk lines of the close picture of the blackboard, without the board. The blackboard on the wall is empty on purpose, and the game lays them on it, small
+#   school-street      the street outside, as the developer made it, with the paper round it and the ruled frame cut off. 1868 by 870: its pixel 0, 0 is 66, 65 of the picture as it was made
+#   hopscotch-lit      the hopscotch out of the developer's second picture of the street, in which it is alight, with its sparks and what of it is seen in the wet road. The rest of that picture is the first one again. Laid over the first while the thing is offered to be looked at (chapter4-walk.js)
 #   *-line             nothing, 4 by 4: it tells the game that a place is a finished picture (the same as in pictures3.py)
 # All places are in pixels of the pictures, 2000 by 1125.
 import os
@@ -102,6 +104,14 @@ c = Image.open(os.path.join(IN, 'late-drawing-1.jpg')).convert('L')
 a = np.asarray(c).astype(float) - np.asarray(c.filter(ImageFilter.GaussianBlur(34))).astype(float) # how much lighter than the board round it
 im = Image.new('RGB', c.size, (233, 230, 217)).crop(CHALK).resize((948, 483))
 put(im, Image.fromarray(np.uint8(np.clip((a - 26) / 74, 0, 1) * 255)).crop(CHALK).resize(im.size, Image.LANCZOS), 'late-chalk')
+
+# ---- the street ----
+Image.open(os.path.join(IN, 'school-street-source.jpg')).convert('RGB').crop((66, 65, 1934, 935)).save(os.path.join(OUT, 'school-street.jpg'), quality=93)
+LIT = (456, 774, 818, 918) # what is different in the second is from 470, 781 to 800, 906; with soft edges round that
+lit = Image.open(os.path.join(IN, 'school-street-source-2.jpg')).convert('RGB').crop(LIT)
+soft_edge = Image.new('L', lit.size, 0)
+ImageDraw.Draw(soft_edge).rectangle((6, 5, lit.width - 7, lit.height - 6), fill=255)
+put(lit, soft_edge.filter(ImageFilter.GaussianBlur(2)), 'hopscotch-lit')
 
 for name in ('piet-classroom-line', 'school-hall-line'):
     Image.new('RGBA', (4, 4), (0, 0, 0, 0)).save(os.path.join(OUT, name + '.webp'), lossless=True, exact=True)

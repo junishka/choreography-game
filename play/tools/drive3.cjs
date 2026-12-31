@@ -9,6 +9,7 @@
 //   LOOK=1    looks at every thing there is to look at on the way in
 //   TOP=1     when Noor asks: her half once more, then from the top, then on
 //   HEART=1   when Noor asks: her half once more by heart, then on. HEART=2: that, then from the top, then all of it by heart. With LATE=1 the key is let go of twice on the way, and what she and the music do is printed
+//   ENDONLY=1 in the binoculars at eleven: goes straight to the lit window, stays on it, and finds nothing else. Without it: waits for the hint, looks at everything, puts them down once and takes them up again, and leaves the window and comes back
 //   SHIP=1    stands still when the ship's horn has gone, and takes three stills of it coming in. SHIP=2: and stops there
 //   HAT=1     prints when Noor's hat comes off and goes on, with pictures of it
 //   HURRY=1   goes on the moment a line is there, as somebody in a hurry does
@@ -403,6 +404,21 @@ const tops = process.env.HEART === '2' ? [/^Once more, by heart/, /^I'll show yo
     await clear();
   };
 
+  // The far bank through the binoculars: steers with the arrows to each thing, and rests on it until its line has come
+  const playFar = async id => {
+    const at = n => ev(n => { const B = MARKING.world.bout; if (B?.id !== 'far-bank' || B.over) return null; const g = n && B.goal(n), F = B.F; return { d: g && [g[0] - F.x, g[1] - F.y], v: F.v, dark: F.dark, hint: F.hint, down: B.down_, found: Object.keys(B.found), t: B.clock }; }, n);
+    const until = async (f, n, most = 60000) => { const t = Date.now(); for (;;) { const s = await at(n); if (!s || f(s)) return s; if (Date.now() - t > most) throw new Error('far bank: nothing happened for ' + most / 1000 + ' s ' + JSON.stringify(s)); await w(60); } };
+    const on = {}, arrow = async (k, want) => { if (!!on[k] === want) return; on[k] = want; if (PRESS) await key(k, 40); else await press(k, want); };
+    const to = async n => { const t = Date.now(); for (;;) { const s = await at(n); if (!s) break; const [x, y] = s.d; if (Math.hypot(x, y) < 30 || Date.now() - t > 90000) break; for (const [k, v] of [['ArrowRight', x > 16], ['ArrowLeft', x < -16], ['ArrowDown', y > 16], ['ArrowUp', y < -16]].sort((a, b) => a[1] - b[1])) await arrow(k, v); await w(25); } for (const k in on) await arrow(k, false); };
+    if (!await until(s => s.v >= 1)) return; await w(400); await shot(id + '-open');
+    const all = process.env.ENDONLY ? ['window'] : ['fox', 'ferry', 'tram', 'bridge', 'hospital', 'window'];
+    if (!process.env.ENDONLY) { await until(s => s.hint > .9); await shot(id + '-hint'); }
+    for (const n of all) { await to(n); await until(s => s.found.includes(n) || s.dark); console.log(T(), '  seen', n); await w(700); await shot(id + '-' + n); if (n === 'ferry') { await w(1800); await shot(id + '-hands'); }
+      if (n === 'tram') { await key('Space'); await until(s => s.v <= 0); await w(1500); await shot(id + '-down'); await key('Space'); await until(s => s.v >= 1); } }
+    if (!process.env.ENDONLY) { await to('fox'); await w(300); await to('window'); }
+    const s = await until(s => s.dark); console.log(T(), '  eleven, after', s?.t.toFixed(1), 's of looking'); await w(1700); await shot(id + '-dark'); await until(() => true); await key('Space'); await w(500);
+  };
+
   // Play mooring-post by keyboard: hold space on 7 through 8, watch Noor's wrist slip out
   const playPost = async id => {
     let readyShot = false, holdShot = false, slipShot = false, earlyTested = false, stepTested = false;
@@ -502,6 +518,7 @@ const tops = process.env.HEART === '2' ? [/^Once more, by heart/, /^I'll show yo
         else if (B.k === 'heart') await byHeart(B.id);
         else if (B.k === 'rope') await playRope(B.id);
         else if (B.k === 'post') await playPost(B.id);
+        else if (B.k === 'far') await playFar(B.id);
         continue;
       }
 

@@ -1,6 +1,6 @@
 // Chapter four, Mooring, his half, on the same engine and in the manner of chapter5.js.
-//   - ?chapter=4 opens it at the start: she walks in to Piet's classroom. The from= names are in FROM4.
-//   - The files: -clip (the tracked passage), -phrase (round two, and the slip), -rounds (the other four), -top (from the top, by heart), -watched, -people, -sets, -words. The story is story/chapter4.ink, with story/chapter4-asks.ink for what Piet asks when the half is learned.
+//   - ?chapter=4 opens it at the start: she walks along the street to the school's gate, and in to Piet's classroom. The from= names are in FROM4.
+//   - The files: -clip (the tracked passage), -phrase (round two, and the slip), -rounds (the other four), -top (from the top, by heart), -watched, -people, -sets, -words, -walk (the street). The story is story/chapter4.ink, with story/chapter4-asks.ink for what Piet asks when the half is learned.
 //   - The way in for players is shut (SHUT4 = true); only ?chapter=4 and its ?from= open it.
 //   - Touches nothing when chapter one, two or three is open.
 import { World } from './world.js';
@@ -24,7 +24,9 @@ import { pool } from './chapter5-sets.js';
 import { soft3 } from './chapter3-move.js';
 import { ENDINGS4, CLOSE4 } from './chapter4-words.js';
 import { PEOPLE4, place4, go4, walk4, seat4, aside4, stay4, walking4, lift4, wrist4, drawPerson4, drawRope4, noise4 } from './chapter4-people.js';
+import { coatOff, coatOn, coatWait } from './chapter3-coat.js';
 import { begin4, watch4On, endWatch4, watch4View, farEnd } from './chapter4-watched.js';
+import { joinWalk4 } from './chapter4-walk.js'; /* the street outside the school: it puts itself into SETS4 */
 import { OTHERS } from './company.js';
 import PIET from '../art/front/piet.webp';
 
@@ -34,8 +36,10 @@ const shelf = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* private window */ } },
 };
-const KEY4 = 'marking-play-4-1';
-const alone4 = { laying_out: 'restore', herring: 'restore', letter: 'taken', theory: 'count', mooring_noor: 'restore', envelope: 'taken', saw_eggcup: true };
+const OPENED = 'marking-chapter', KEY4 = 'marking-play-4-1', CARRY4 = 'marking-carry-4';
+const alone4 = { laying_out: 'restore', herring: 'restore', letter: 'taken', theory: 'count', mooring_noor: 'restore', envelope: 'taken', saw_eggcup: true, c04_saw_window: false };
+// what goes on from chapter three, and what it is called here. Kept from chapter three's closing card, and read when the chapter is opened from there, and not by ?chapter=4
+const KEEP4 = { ...Object.fromEntries(['heed_knee', 'heed_spine', 'heed_breath', 'heed_hands', 'heed_ear', 'laying_out', 'herring', 'letter', 'theory', 'asked', 'told', 'facing', 'saw_shirt', 'sure_laying_out', 'sure_herring', 'mooring_noor', 'sure_mooring_noor', 'envelope', 'saw_eggcup'].map(k => [k, k])), c03_oskar: 'c04_oskar', c03_saw_window: 'c04_saw_window' };
 
 // The way in is shut to players: no button on chapter three's closing card, and no saved-chapter hijack.
 // Only ?chapter=4 and its ?from= open it.
@@ -63,8 +67,9 @@ function fold4(w) {
 }
 const still4 = (D, f, desk = 0) => ({ f, place: { x: D.x, z: D.z, ref: FOLD_FRAME, turn: 0, scale: 1 }, own: null, loud: 0, peek: 0, desk });
 
-const bare4 = o => { if (the4) Object.assign(the4.shown ||= {}, o); }, inHall = (who = {}) => () => { bare4({ coatOff: 1, bare: 1, who: { Piet: 'byPiet', Noor: 'foot', Pell: 'bench3', Bruno: 'bench1', ...who } }); if (the4) place4(the4); };
+const bare4 = o => { if (the4) Object.assign(the4.shown ||= {}, o); }, inHall = (who = {}) => () => { bare4({ coatOff: 1, bare: 1, pietBare: 1, who: { Piet: 'byPiet', Noor: 'foot', Pell: 'bench3', Bruno: 'bench1', ...who } }); if (the4) place4(the4); };
 export const FROM4 = {
+  'school-street': ['school_street', 'blank', { ...alone4 }],
   classroom: ['piet_classroom', 'blank', { ...alone4 }],
   wait: ['piet_classroom', 'piet-classroom', { ...alone4, c04_stage: 'learn' }, skipTo(/do the bang/, () => { if (the4) { fold4(the4); the4.shown.who = { Piet: 'rug', Bruno: 'pattern' }; place4(the4); } })],
   things: ['piet_classroom.things', 'piet-classroom', { ...alone4, c04_stage: 'things' }, () => bare4({ coatOff: 1, bare: 1, atDesk: 1 })],
@@ -77,20 +82,21 @@ export const FROM4 = {
   report: ['report', 'school-hall', { ...alone4, c04_stage: 'decide', c04_objects: 2, sure_mooring_piet: .9, mooring_piet: 'restore' }, inHall()],
 };
 
-const test = Q.get('test'), asked = Q.get('chapter');
-export const FOUR = !test && !!window.MARKING_STORY_4 && (asked === '4' || Q.get('from') in FROM4);
+const test = Q.get('test'), asked = Q.get('chapter'), ch = Q.get('ch');
+export const FOUR = !test && !!window.MARKING_STORY_4 && (asked === '4' || Q.get('from') in FROM4 || (!SHUT4 && !asked && !Q.get('from') && (ch === '4' || (!ch && shelf.get(OPENED) === '4'))));
 
-const openCh = n => {
+const openCh = (n, keep) => {
   const u = new URL(location.href);
   for (const k of ['from', 'as', 'chapter', 'ch']) u.searchParams.delete(k);
-  if (n === '3') u.searchParams.set('chapter', '3');
-  else if (n === '2') u.searchParams.set('ch', '2');
-  else u.searchParams.set('ch', '1');
+  u.searchParams.set('ch', n);
+  shelf.set(OPENED, n === '1' ? null : n);
+  if (n === '4' && !keep) shelf.set(KEY4, null);
   location.replace(u);
 };
+if (!SHUT4 && !FOUR && window.MARKING_STORY_4 && !test) (OPEN.more ||= []).push({ label: 'or go to 4. Mooring, his half', go: () => openCh('4', true) });
 
 const showing = (id, memory, music) => ({ id, memory,
-  dress(w) { endWatch4(w); w.keep4 = null; w.walks4 = {}; for (const P of [{ b: w.b }, ...Object.values(w.people || {})]) { const b = P.b; P.gone = 0; b.release(); b.clip4 = b.clip4Was = b.clip4Fade = b.clip5 = null; b.clip4Cut = true; if (b.soft3) b.soft3.cut = null; } Object.assign(w.shown ||= {}, { coatOff: 1, bare: 1, who: { Piet: 'bench2', Noor: 'byNoor', Bruno: 'bench1', Pell: 'bench3' } }); place4(w); w.dance4 = music; },
+  dress(w) { endWatch4(w); w.keep4 = null; w.walks4 = {}; for (const P of [{ b: w.b }, ...Object.values(w.people || {})]) { const b = P.b; P.gone = 0; b.release(); b.clip4 = b.clip4Was = b.clip4Fade = b.clip5 = null; b.clip4Cut = true; if (b.soft3) b.soft3.cut = null; } Object.assign(w.shown ||= {}, { coatOff: 1, bare: 1, pietBare: 1, who: { Piet: 'bench2', Noor: 'byNoor', Bruno: 'bench1', Pell: 'bench3' } }); place4(w); w.dance4 = music; },
   stands(w) { const S = w.watch4; for (const n of Object.keys(S.on)) if (w.people[n]) w.people[n].b.release(); return Object.entries(S.on).map(([n, s]) => [n === 'Berit' ? w.b : w.people[n].b, s]); },
   end(w) { endWatch4(w); w.dance4 = null; w.walks4 = {}; for (const P of Object.values(w.people)) { P.b.clip4 = null; P.b.release(); } } });
 const SHOWINGS = { restore: w => showing('mooring-piet-restored', .1, w.noor4 === 'restore' ? 'mooring-together' : 'mooring-piet-certain'), leave: () => showing('mooring-piet-left', 1, null), remake: () => showing('mooring-piet-remade', .1, 'mooring-piet-remade') };
@@ -109,13 +115,15 @@ export function closing4(tale, sheet, again) {
   return true;
 }
 
-export function onward4() {
+export function onward4(tale) {
+  if (tale && window.MARKING_STORY_4) { const v = {}; for (const k in KEEP4) { const x = tale.get(k); if (x !== undefined && x !== null) v[KEEP4[k]] = x; } shelf.set(CARRY4, JSON.stringify(v)); }
   if (SHUT4 || !window.MARKING_STORY_4) return;
 }
 
 // ---- the way in: the first line waits until she has walked in past the desk ----
 export function before4(l, w, took) {
   if (!FOUR) return null;
+  const busy = coatWait(l, w); if (busy) return busy; /* she is still at her coat */
   const s = l.tags.scene, now = w.set.id, gate = SETS4[s]?.gate;
   if (gate == null || !l.tags.until || (now === s && !(took?.gated && w.b.x >= gate))) return null;
   if (now !== s) w.go(s);
@@ -137,15 +145,16 @@ export function tell4(l, { tale } = {}) {
   if (!FOUR || !the4) return;
   // What Piet asks when the half is learned is in a knot of its own, which chapter4.ink does not go to (story/chapter4-asks.ink)
   if (/^So how do we do your half/.test(l.text || '') && tale && tale.get('c04_asked') === false) { tale.ink.ChoosePathString('piet_asks', false); const n = tale.next(); if (n) { for (const k in l) delete l[k]; Object.assign(l, n); } }
+  if (l.tags.chapter && asked !== '4' && !Q.get('from') && tale) { let v = null; try { v = JSON.parse(shelf.get(CARRY4)); } catch { /* none */ } for (const k in v || {}) tale.set(k, v[k]); }
   const t = l.tags, w = the4, X = w.shown ||= {}, said = l.text || '', act = t.act, P = n => w.people?.[n], hold = (n, what) => { if (P(n)) P(n).hold = what; };
   w.noor4 = tale?.get('mooring_noor'); w.meet4 = tale?.get('c04_stage') === 'meet'; w.dance4 = null; if (t.dance && t.music && t.music !== 'off') { w.dance4 = t.music; delete t.music; } /* the music begins when they are all in their places */
   if (t.object) close4 = t.object;
   if (w.watch4?.done && (act || t.learn || t.dance || t.scene || /didn.t say sorry|could have reached|having an evening off/.test(said) && w.watch4.id !== 'mooring-piet-left')) endWatch4(w);
   if (w.keep4 && !/^She has you by the wrist|^This is how we.d do it/.test(said)) w.keep4 = null;
   // What she takes off, and puts on again to go. Each behind a held picture, and everybody is where they were
-  if (/^Of course\. That's Bruno/.test(said) && !X.coatOff) w.cut(() => { X.coatOff = 1; }, .45);
-  if (/^Shoes off in the hall/.test(said) && !X.bare) w.cut(() => { X.bare = 1; }, .45);
-  if (/^Don't look at me/.test(said) && w.set.id === 'school-hall') w.cut(() => { X.coatOff = X.bare = 0; }, .45);
+  if (/^Of course\. That's Bruno/.test(said) && !X.coatOff) w.modelled ? coatOff(w) : w.cut(() => { X.coatOff = 1; }, .45); /* a modelled one takes it off in sight, and lays it down: chapter3-coat.js */
+  if (/^Shoes off in the hall/.test(said) && (!X.bare || !X.pietBare)) w.cut(() => { X.bare = X.pietBare = 1; }, .45);
+  if (/^Don't look at me/.test(said) && w.set.id === 'school-hall') w.cut(() => { if (w.modelled) coatOn(w); else X.coatOff = X.bare = 0; }, .45);
   // ---- the classroom ----
   if (act === 'late-hand') { does(w, 'Berit', .9, b => { b.hands = { l: null, r: out([.4, 1.05, .14]) }; }); does(w, 'Piet', 2.4, b => { b.look = { x: w.b.x, y: 1.4, z: w.b.z }; b.hands = { l: null, r: out([.46, 1.1, .12]) }; }, 1); }
   if (/^It's two pairs of feet and an arrow/.test(said)) go4(w, 'Piet', 'board');
@@ -165,7 +174,7 @@ export function tell4(l, { tale } = {}) {
   // ---- and out ----
   if (/^(You both landed|I could have reached|You didn.t say sorry)/.test(said) || /^When does he come on/.test(said)) w.focus4 = 'both'; if (/^He comes down on one leg/.test(said)) w.focus4 = 'both'; if (act === 'wrong-doors') w.focus4 = 'Piet'; if (/^They get to it together/.test(said)) w.focus4 = 'door'; if (act === 'report-out' || t.scene) w.focus4 = null;
   if (act === 'wrong-doors') { w.lips4 = null; through(w, 'Noor', 0); through(w, 'Piet', 2); }
-  if (act === 'right-door') { const out4 = (n, i) => { const P = w.people?.[n]; if (P && !P.gone && w.walks4[n] && P.door4 === -1 && P.b.z > .5) through(w, n, 1, { gone: 1, v: 1.6 }); /* not at the wrong door yet: turned round where they are. Noor used to go all the way to the cupboard first, and was still on her way out on the closing card */ else backOut(w, n, i, () => through(w, n, 1, { gone: 1, v: 1.75 })); }; out4('Piet', 2); w.after_(.5, () => out4('Noor', 0)); X.who.Piet = X.who.Noor = 'gone'; }
+  if (act === 'right-door') { backOut(w, 'Piet', 2, () => through(w, 'Piet', 1, { gone: 1 })); w.after_(.5, () => backOut(w, 'Noor', 0, () => through(w, 'Noor', 1, { gone: 1 }))); X.who.Piet = X.who.Noor = 'gone'; }
   if (/^They get to it together/.test(said) && P('Bruno')) { hold('Bruno', 'shoes4'); through(w, 'Bruno', 1, { gone: 1, v: 2.5 }); }
   if (act === 'report-out' && P('Pell')) { go4(w, 'Pell', { x: clamp(w.b.x + (w.b.x > 6 ? -1 : 1), .8, 11), z: 1.65, face: w.b.x > 6 ? .3 : Math.PI - .3 }, { then: () => { hold('Pell', 'report4'); does(w, 'Pell', 2, b => { b.hands = { l: out([.42, 1.1, -.12], [0, 0, 1]), r: null }; }); } }); }
   if (/^Good\? Ambrose thinks/.test(said)) hold('Pell', null);
@@ -178,10 +187,12 @@ if (FOUR) {
   window.MARKING_STORY = window.MARKING_STORY_4;
   saveAs(KEY4);
   if (asked === '4') shelf.set(KEY4, null);
+  else if (!SHUT4 && !Q.get('from')) shelf.set(OPENED, '4');
 
   Object.assign(OPEN, {
     chapter: '4. Mooring, his half', face: PIET,
-    other: { label: 'or go back to 1. Laying Out', go: () => openCh('1') },
+    other: SHUT4 ? { label: 'or go back to 1. Laying Out', go: () => openCh('1') } : { label: 'or go back to 3. Mooring, her half', go: () => openCh('3') },
+    more: SHUT4 ? [] : [{ label: 'or go back to 2. Herring', go: () => openCh('2') }, { label: 'or go back to 1. Laying Out', go: () => openCh('1') }],
   });
   Object.assign(CARDS, CARDS4); Object.assign(OTHERS, PEOPLE4);
   Object.assign(rooms, SETS4);
@@ -190,6 +201,7 @@ if (FOUR) {
   const ALL16 = { hold: 'All sixteen. Noor\u2019s foot comes two counts before each four. Keep → down from seven to twelve.', press: 'All sixteen. Noor\u2019s foot comes two counts before each four. → lasts from seven to twelve.' }; /* nine is a four that begins in the middle of a hold */
   // One sentence on the page, said once (section 11 & brief)
   Object.assign(HOW, {
+    up: 'Hold ↑ to go in at the gate.',
     'mooring-wait': {
       hold: 'Wait for the bang. Count two. Then hold ↓.',
       press: 'Wait for the bang. Count two. Then press ↓.',
@@ -208,7 +220,7 @@ if (FOUR) {
   // what the places are called when the page says the way
   Object.assign(PLACES, {
     blackboard: 'the blackboard', 'chalk-egg-cup': 'the egg cup', 'fast-clock': 'the clock', 'big-chair': 'Piet\u2019s chair', 'classroom-door': 'the door',
-    'hall-floor': 'the middle of the floor', 'wall-bars': 'the wall bars', 'tug-rope': 'the rope', 'hall-door': 'the door',
+    'hall-floor': 'the middle of the floor', 'wall-bars': 'the wall bars', 'school-gate': 'the open gate', 'tug-rope': 'the rope', 'hall-door': 'the door',
   });
 
   Object.assign(KINDS, { phrase4: Phrase4 });
@@ -236,7 +248,7 @@ if (FOUR) {
     if (!ours(this)) return;
     this.ambHere = false;
     this.plankState = { tilt: -1, target: -1, wobble: 0, impact: 0, bounce: 0 }; /* as it is painted, until Bruno steps up */
-    Object.assign(this.shown ||= {}, { folded: 0, beside: 0, atDesk: 0, bare: 0, coatOff: id === 'school-hall' ? 1 : 0 }); /* in the hall she has been pulling on a rope, and her coat is off already */
+    Object.assign(this.shown ||= {}, { folded: 0, beside: 0, atDesk: 0, bare: 0, pietBare: 0, coatOff: id === 'school-hall' ? 1 : 0 }); /* in the hall she has been pulling on a rope, and her coat is off already */
     this.b.clip4 = this.b.clip5 = null; this.watch4 = this.watch3 = this.keep4 = this.lips4 = null; this.acts4 = []; this.doorO4 = [0, 0, 0]; this.bruno4 = null; delete this.shown.who; this.shown.plank = 0;
     place4(this); this.shownWas = this.shown;
   });
@@ -278,7 +290,7 @@ if (FOUR) {
     return was(id, args, fn);
   });
 
-  const taken4 = w => w.bout?.owns?.() || !!w.shown?.folded || !!w.watch4 && !w.watch4.done;
+  const taken4 = w => w.bout?.owns?.() || !!w.shown?.folded || !!w.watch4 && !w.watch4.done || !!w.coat3;
   over('update', function (was, dt) {
     const K = this.keys;
     if (ours(this) && this.shown?.atDesk && !this.bout && (K.left || K.right)) {
@@ -365,5 +377,5 @@ if (FOUR) {
     w.early4 = w.t;
     w.remark(door || 'thing', 'early');
   }, true);
-  joinBeside(W); void TO4; void stay4; void smooth;
+  joinWalk4(W); joinBeside(W); void TO4; void stay4; void smooth;
 }

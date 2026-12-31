@@ -2,13 +2,13 @@
 //   heads(w)             the head of everybody who is in the picture, on the screen: { b, x, y, r }
 //   follow(w, s, o, dt)  every frame that a box is up. s: what is said, and s.box is kept on it. o: { b: whose, joint, w, h: how big the box is, side: beside the part and not over it }. It gives back { x, y } of the box's corner, and the two ends of what ties it to them: from (on the box), to (short of them)
 // It is chosen once, when the line appears, and then belongs to the scene: it goes with the picture when that moves or comes nearer, and not with a head that nods or a weight that shifts. It goes along when they walk. It is chosen again only when a head, or the slip, has got under it and stays there (STAY), and then it slides to its new place, and rather to one close by
-// How a place is chosen: every place in the picture is given a cost (cost() below) and the cheapest is taken. A face or the slip under it costs so much that it is only ever taken when there is no place without. Then: how far from them; not over somebody else's body or raised hands; not nearer to somebody else than to whoever says it; nobody's face between the two
+// How a place is chosen: every place in the picture is given a cost (cost() below) and the cheapest is taken. A face or the slip under it costs so much that it is only ever taken when there is no place without; the dancer in a round nearly as much. Then: how far from them; not over somebody else's body or raised hands; not nearer to somebody else than to whoever says it; nobody's face between the two
 import { clamp } from './draw.js';
 
 // ---- to change ----
 const EDGE = 8, GAP = 20, STEP = 14, STAY = .22, REST = .7, WALKS = .32, SITS = .45; /* EDGE: from the edge of the picture. GAP: how far from the head it likes to be. STEP: how finely places are looked at, all of these in pixels. STAY: seconds that a head is under it before it goes. REST: seconds before it may go again. WALKS: metres that they are from where they were before it goes along. SITS: the same up and down, when they sit down or get up */
 const HEAD = .155, UP = .05; /* metres: how big a head is with its hair, and how far its middle is over the joint */
-const NEVER = 5000;
+const NEVER = 5000, DANCER = 1500, REACH = .25; /* what a face under it costs, and what the dancer in a round costs; and metres round her that are kept free for where she moves next */
 
 // the picture as it is now, once for all that is asked of it in a frame
 const eye = w => { const V = w.view(), A = w.aim(V); return { z: A ? A.z : 1, at: (x, y) => A ? [A.x + (x - A.zx) * A.z, A.y + (y - A.zy) * A.z] : [x, y] }; };
@@ -33,23 +33,27 @@ const edgeOf = (x, y, R) => { const m = Math.min(16, (R[2] - R[0]) / 2), n = Mat
 // what else is better not covered: bodies, and hands held up
 function rest(w, E, H, me) { const L = []; for (const h of H) { const p = h.b.joint('pelvis', h.pose), s = h.b.joint('chest', h.pose), [px, py] = spot(w, E, p), [sx] = spot(w, E, s), u = h.u; L.push({ box: [Math.min(px, sx) - .2 * u, Math.min(h.y, py) + h.r, Math.max(px, sx) + .2 * u, Math.max(h.y, py) + .1 * u], cost: h.b === me ? 80 : 140 }); for (const n of ['lHand', 'rHand']) { const q = h.b.joint(n, h.pose); if (q[1] < s[1]) continue; const [x, y] = spot(w, E, q), a = .1 * u; L.push({ box: [x - a, y - a, x + a, y + a], cost: 60 }); } } return L; }
 
+// all of the dancer, hands and feet, while a round is on: she is not to be behind a box either. m: metres kept free round her
+const LIMBS = ['head', 'pelvis', 'lHand', 'rHand', 'lToe', 'rToe'];
+function dancer(w, E, m) { if (!w.bout) return null; const Q = LIMBS.map(n => spot(w, E, w.b.joint(n))), a = (m + .06) * Q[1][2], x = Q.map(q => q[0]), y = Q.map(q => q[1]); return [Math.min(...x) - a, Math.min(...y) - a, Math.max(...x) + a, Math.max(...y) + a]; }
+
 function choose(w, E, o, A, was) {
-  const H = heads_(w, E), others = H.filter(h => h.b !== o.b || h.pose), S = slip(w), B = rest(w, E, H, o.b), x1 = Math.max(EDGE, w.W - o.w - EDGE), y1 = Math.max(EDGE, w.H - o.h - EDGE), ax = clamp(A.x, 0, w.W), ay = clamp(A.y, 0, w.H); let best = null, least = Infinity;
+  const H = heads_(w, E), others = H.filter(h => h.b !== o.b || h.pose), S = slip(w), D = dancer(w, E, 0), D1 = dancer(w, E, REACH), B = rest(w, E, H, o.b), x1 = Math.max(EDGE, w.W - o.w - EDGE), y1 = Math.max(EDGE, w.H - o.h - EDGE), ax = clamp(A.x, 0, w.W), ay = clamp(A.y, 0, w.H); let best = null, least = Infinity;
   const cost = (X, Y) => {
     const R = [X, Y, X + o.w, Y + o.h], cx = X + o.w / 2, cy = Y + o.h / 2, d = away(ax, ay, R) - A.r; let c = d > o.gap ? d - o.gap : (o.gap - d) * 2; if (o.side) c += Math.max(0, Math.min(ax - R[0], R[2] - ax) + 24) * .5 + Math.abs(cy - ay) * .1; else { c += Math.abs(cx - ax) * .14; if (cy > ay - A.r) c += 120 + (cy - ay + A.r) * .4; } if (was) c += Math.hypot(X - was.x, Y - was.y) * .3; if (c >= least) return c;
-    if (S && meets(R, S, 5)) c += NEVER + shared(R, S) / 20; const [ex, ey] = edgeOf(ax, ay, R); for (const h of H) { const e = away(h.x, h.y, R) - h.r; if (e < 6) c += NEVER + (6 - e) * 40; } if (c >= least) return c;
+    if (S && meets(R, S, 5)) c += NEVER + shared(R, S) / 20; if (D && meets(R, D, 0)) c += DANCER; if (D1) c += DANCER * shared(R, D1) / (o.w * o.h); const [ex, ey] = edgeOf(ax, ay, R); for (const h of H) { const e = away(h.x, h.y, R) - h.r; if (e < 6) c += NEVER + (6 - e) * 40; } if (c >= least) return c;
     for (const h of others) { if (away(h.x, h.y, R) - h.r < d) c += 50; if (between(h.x, h.y, ex, ey, ax, ay) < h.r) c += 500; } for (const b of B) c += b.cost * Math.min(1, 1.4 * shared(R, b.box) / ((b.box[2] - b.box[0]) * (b.box[3] - b.box[1]) || 1)); return c;
   };
   const xs = [], ys = [], line = (L, from, to, through) => { for (let v = through - Math.ceil((through - from) / STEP) * STEP; v < to + STEP; v += STEP) { const q = clamp(v, from, to); if (L.at(-1) !== q) L.push(q); } }; line(xs, EDGE, x1, clamp(ax - o.w / 2, EDGE, x1)); line(ys, EDGE, y1, clamp(ay - A.r - o.gap - o.h, EDGE, y1)); if (was) { xs.push(clamp(was.x, EDGE, x1)); ys.push(clamp(was.y, EDGE, y1)); }
   xs.sort((a, b) => Math.abs(a + o.w / 2 - ax) - Math.abs(b + o.w / 2 - ax)); for (const y of ys) for (const x of xs) { const c = cost(x, y); if (c < least) { least = c; best = { x, y }; } } return { ...best, least };
 }
-const bad = (w, E, R) => { const S = slip(w); return S && meets(R, S, 0) || heads_(w, E).some(h => away(h.x, h.y, R) < h.r); };
+const bad = (w, E, R) => { const S = slip(w); const D = dancer(w, E, 0); return S && meets(R, S, 0) || D && meets(R, D, 0) || heads_(w, E).some(h => away(h.x, h.y, R) < h.r); };
 
 export function follow(w, s, o, dt) {
   const E = eye(w), part = o.joint || 'head', J = part !== 'head', head = headOf(w, E, o.b), here = o.b.joint(part), foot = o.b.joint('pelvis'); o.gap ??= GAP; let K = s.box;
   const anchor = at => { const [x, y] = spot(w, E, at); return J ? { x, y, r: 0 } : { x: x + head.x - spot(w, E, here)[0], y: y + head.y - spot(w, E, here)[1], r: head.r }; };
   const tie = (P, A) => { const R = [P.x, P.y, P.x + o.w, P.y + o.h], x = clamp(A.x, R[0], R[2]), y = clamp(A.y, R[1], R[3]), d = Math.hypot(x - A.x, y - A.y) || 1, u = [(x - A.x) / d, (y - A.y) / d]; K.u = u; K.off = [P.x - A.x - u[0] * A.r, P.y - A.y - u[1] * A.r]; }; /* measured from the side of the head that it is on, so that it is no closer when the picture comes nearer and the head is bigger */
-  const take = was => { K.at = [...here]; K.base = foot; K.along = K.up = 0; const A = anchor(K.at), P = choose(w, E, o, A, was); K.full = P.least >= NEVER; tie(P, A); K.rest = K.full ? 2 : REST; K.under = 0; return P; };
+  const take = was => { K.at = [...here]; K.base = foot; K.along = K.up = 0; const A = anchor(K.at), P = choose(w, E, o, A, was); K.full = P.least >= DANCER; tie(P, A); K.rest = K.full ? 2 : REST; K.under = 0; return P; };
   const jumped = K && Math.hypot(foot[0] - K.last[0], foot[2] - K.last[2]) > .6; if (!K || K.set !== w.set || jumped || K.w !== o.w || K.h !== o.h) { K = s.box = { set: w.set, last: foot, slide: [0, 0], w: o.w, h: o.h, age: 0 }; take(); } /* put somewhere else behind a held picture, and not walked */ K.last = foot; K.age += dt; K.rest -= dt;
   { const dx = foot[0] - K.base[0], dz = foot[2] - K.base[2], d = Math.hypot(dx, dz), dy = here[1] - K.at[1], k = 1 - Math.exp(-5 * dt); if (d > WALKS) K.along = 1; if (K.along) { K.at[0] += dx * k; K.at[2] += dz * k; K.base = [K.base[0] + dx * k, 0, K.base[2] + dz * k]; if (d < .06) K.along = 0; } if (Math.abs(dy) > SITS) K.up = 1; if (K.up) { K.at[1] += dy * k; if (Math.abs(dy) < .06) K.up = 0; } } /* it is where they stand that it goes along with: a bow, a nod or an arm moves nothing */
   const where = () => { const A = anchor(K.at); return { x: clamp(A.x + K.u[0] * A.r + K.off[0], EDGE, Math.max(EDGE, w.W - o.w - EDGE)), y: clamp(A.y + K.u[1] * A.r + K.off[1], EDGE, Math.max(EDGE, w.H - o.h - EDGE)) }; }; let P = where();
