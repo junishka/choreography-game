@@ -32,13 +32,13 @@ export const WEAR = {
   jacket: { hips: .1120, low: .146, high: .147, back: .086, bust: .044, yoke: .043, arm: [.0520, .0550, .0520, .0480, .0375], under: [.112, .108, .120, .068, .036, .032], leg: [.079, .072, .0610, .0560], far: .93, wide: 1.05, seat: .094, top: .120, flat: .74, neck: .0670 },
 };
 export function pieces(R, P = new Pieces(G.count), wear = WEAR.coat) {
-  P.n = 0; const p = R.pelvis, m = R.mid, c = R.chest, nb = at(c, 0, .040, -.018), W = wear, w1 = W.wide;
+  P.n = 0; const p = R.pelvis, m = R.mid, c = R.chest, nb = at(c, 0, .040, -.018), W = wear, w1 = W.wide, B = W.belly || 0, A = W.bare || 1; /* B: how far forward somebody's middle is, and A: how thick their bare arms are (five-people.js) */
   const slope_ = (s, r, far) => { const T = S[s > 0 ? 'l' : 'r']; return [[at(R.neck, s * .024, .060, -.014), r - .012], [add(mixv(nb, T, .44), c.U, .029), r - .002], [add(mixv(nb, T, far), c.U, .002), r]]; }; // the muscle from a third of the way up the neck, down and out to the shoulder
   const S = { l: R.lUp.o, r: R.rUp.o };
   // what she has on above the waist, and the hips it hangs from
   P.put(at(p, .056, .012, -.008), at(p, -.056, .012, -.008), W.hips, W.hips, p.F, .96);
-  P.put(at(p, 0, .080, 0), at(m, 0, -.020, .002), W.low, W.low - .009, m.F, W.flat);
-  P.put(at(m, 0, .020, 0), at(c, 0, -.110, -.006), W.low - .009, W.high, c.F, W.flat + .02);
+  P.put(at(p, 0, .080, B), at(m, 0, -.020, .002 + B), W.low, W.low - .009, m.F, W.flat);
+  P.put(at(m, 0, .020, B), at(c, 0, -.110, -.006 + B * .5), W.low - .009, W.high, c.F, W.flat + .02);
   P.put(at(c, .078 * w1, -.062, -.012), at(c, -.078 * w1, -.062, -.012), W.back, W.back, c.F, .98);
   for (const s of [1, -1]) W === WEAR.tunic ? P.put(at(c, s * .066, -.116, .040), at(c, 0, -.114, .048), W.bust, W.bust - .003, c.F, 1) : P.put(at(c, s * .058, -.112, .044), at(c, s * .064, -.122, .046), W.bust, W.bust, c.F, 1); // thin cloth goes straight across from one breast to the other: where it followed them there were two round lights on her chest
   for (const s of [1, -1]) P.limb(slope_(s, W.yoke, .92), c.F);
@@ -48,7 +48,7 @@ export function pieces(R, P = new Pieces(G.count), wear = WEAR.coat) {
   for (const s of ['l', 'r']) { const u = R[s + 'Up'], f = R[s + 'Fore'], a = u.o, e = f.o, w = R.wrist[s], r = W.arm, sag = (p, U, k) => add(p, [-U[0] * U[1], 1 - U[1] * U[1], -U[2] * U[1]], -k), eU = unit(add(u.U, f.U)); // one tube of cloth, a little narrower towards the wrist and nowhere else. On an arm that is held out it hangs
     P.limb([[add(mixv(a, nb, .10), c.U, -.012), r[0]], [sag(add(a, u.U, -.11), u.U, .003), r[1]], [sag(e, eU, .004), r[2]], [sag(add(e, f.U, -.12), f.U, .006), r[3]], [sag(add(w, f.U, .002), f.U, .005), r[4]]], u.F); }
   // what shows where it is open: her tunic or her jumper, her throat and neck
-  { const r = W.under; P.put(at(p, 0, .080, 0), at(m, 0, -.020, 0), r[0], r[1], m.F, .76); P.put(at(m, 0, .020, 0), at(c, 0, -.110, -.006), r[1], r[2], c.F, .78); P.put(at(c, .070, -.062, -.012), at(c, -.070, -.062, -.012), r[3], r[3], c.F, .98);
+  { const r = W.under; P.put(at(p, 0, .080, B), at(m, 0, -.020, B), r[0], r[1], m.F, .76); P.put(at(m, 0, .020, B), at(c, 0, -.110, -.006 + B * .5), r[1], r[2], c.F, .78); P.put(at(c, .070, -.062, -.012), at(c, -.070, -.062, -.012), r[3], r[3], c.F, .98);
     for (const s of [1, -1]) P.put(at(c, s * .058, -.112, .038), at(c, s * .064, -.122, .040), r[4], r[4], c.F, 1);
     for (const s of [1, -1]) P.limb(slope_(s, r[5], .86), c.F); }
   { const h = R.head, n = W.nape ?? (W === WEAR.jacket ? .003 : -.0028), top = at(h, 0, -.022, -.018), base = at(c, 0, .016, -.018); P.limb([[base, .0562 + n], [mixv(base, top, .45), .0452 + n], [top, .0410 + n]], R.neck.F); // wide where it stands on her, narrow under the jaw
@@ -61,7 +61,7 @@ export function pieces(R, P = new Pieces(G.count), wear = WEAR.coat) {
   for (const [s, g] of [['l', 1], ['r', -1]]) { const h = R[s + 'Shin'], k = h.o, n = R.ankle[s], L = len(sub(n, k)), q = (t, x, z) => at(h, x, -L * t, z), f = R[s + 'Foot'];
     P.put(k, n, .036, .0250, h.F, 1); P.put(q(.12, -g * .010, -.018), q(.50, -g * .006, -.012), .034, .021, h.F, 1); P.put(q(.12, g * .012, -.014), q(.42, g * .008, -.010), .030, .020, h.F, 1); P.put(q(.55, 0, -.016), at(f, 0, .040, .002), .0125, .0120, h.F, 1); P.put(q(.985, -g * .021, .002), q(1.0, -g * .021, .002), .0105, .0105, h.F, 1); P.put(q(1, 0, .004), at(f, 0, .034, .055), .026, .020, h.F, 1); }
   // her arms where the sleeve is short: the shoulder's muscle, the upper arm, the thick of the forearm, and the flat of the wrist
-  for (const s of ['l', 'r']) { const u = R[s + 'Up'], f = R[s + 'Fore'], a = u.o, e = f.o, w = R.wrist[s]; const g = s === 'l' ? 1 : -1; P.limb([[a, .0395], [add(add(a, u.U, -.09), u.L, g * .003), .0405], [e, .0345], [add(add(e, f.U, -.068), f.L, g * .003), .0382, .93], [add(e, f.U, -.160), .0300, .88], [w, .0236, .76]], u.F); }
+  for (const s of ['l', 'r']) { const u = R[s + 'Up'], f = R[s + 'Fore'], a = u.o, e = f.o, w = R.wrist[s]; const g = s === 'l' ? 1 : -1; P.limb([[a, .0395 * A], [add(add(a, u.U, -.09), u.L, g * .003), .0405 * A], [e, .0345 * A], [add(add(e, f.U, -.068), f.L, g * .003), .0382 * A, .93], [add(e, f.U, -.160), .0300 * A, .88], [w, .0236 * (A > 1 ? .5 + .5 * A : A), .76]], u.F); }
   return P;
 }
 
