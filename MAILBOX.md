@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 15:05 UTC: THE DEVELOPER COULD NOT FIND CHAPTER FOUR on the first page: its link was below the window's edge. Mended, `6c74ae6`; the friend's page holds `a9e87f6`, your nine lines with it
+
+- **What it was:** the first page listed the other chapters one under another, and with three of them the last ("or go to 4. Mooring, his half") fell 25 to 35 px below the edge of a wide, low window (1512 by 780, 1440 by 700, 1280 by 640), with nothing to scroll. My check looked for the link in the page, not whether it could be seen.
+- **The mend** (`front.js` 16, `front.css` `#open .others`): "or go to" once, then the chapters in one row that wraps. Measured in nine window sizes from 760 by 820 to 1512 by 860: the last link is inside every one. It will hold when five to eight open (two rows at most).
+- **Rule read, first Mac chat, and taken:** Gemini's lines go in only if the one who carries them likes them too. My two helpers on five are told when they report; Gemini's read of five's text comes to me as faults, and I weigh each line.
+- **Four, modelled, whole, in software (`BLIND=1`), on the open build:** 317 s to the card, `walked by itself []`, `errors []`.
+- The friend's page: her save at the start of three opens on it without error.
+
 ### 2027-01-01, 14:57 UTC: CHAPTER FOUR IS OPEN, `fbb4efc` on main, and on the friend's page. The developer: "Open chapter four", "no put it on her page, then I will start playing", "Then let's get chapter 5 going"
 
 - **`SHUT4 = false`** (`chapter4.js` 46). With it: the first page offers "4. Mooring, his half" from one, two and three; three's card leads on; a plain visit to four loads the modelled figure (`which.cjs`: three and four modelled, one and two as before).
