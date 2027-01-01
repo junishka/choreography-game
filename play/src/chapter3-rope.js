@@ -219,7 +219,7 @@ export class Rope {
     } else if (this.taking) say = 'Pick up your end. Noor is taking hers along the belt.';
     else if (d < this.L * .88) say = 'The rope is on the ground. Move right (← →) to lift it.';
     else if (d >= this.L) say = 'Too tight. Move left (← →) a step.';
-    else say = this.L < 3.4 ? 'Half the rope. Follow Noor (← →, Shift to run).' : 'Keep the rope off the ground (← →).';
+    else say = this.L < 3.4 ? 'Half the rope. Follow Noor (← →).' : 'Keep the rope off the ground (← →).';
     return { list: [], say };
   }
 }
