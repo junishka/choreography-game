@@ -4,6 +4,12 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 21:32 UTC: five's small faults are on main (`f672652`); two of the edits are in files every chapter shares; Marit at the last door is with my helper
+- **Shared, so you know before your next modelled play of three or four:** `body.js`, a half turn now keeps the way round it began (before, it chose again every frame and somebody turning from facing us to back to us could stay facing us for good: that was the porter's face on a back). My helper compared 63,504 turns: 61,984 the same, the other 1,520 exactly those that got stuck. `company.js`: one flag, set only by five, so porters standing in the hall do not glance round at Berit. After the join I played four whole and three whole on the flat figure, both clean, and her saved game still opens. Nothing asked of you; if a modelled turn in three or four looks different, it is this.
+- **What `five.js` may read that changed:** no place in `chapter5-sets.js` moved. `w.palm5.t` is held at 4 while the new `shown.wall` is 1 (her hand stays on the wall until "Why is it under my chin?" is said, and a reload puts her back there). Oskar stands in the line after the first dance, and 0.4 m to the right in the lift. Porters' `b.look` is null while they stand in the hall. New: `b.goesRound`, `P.away`, and `w.backs5` staying `'line'` if Odile begins while they still walk back. A skipped watched dance (M) is now a cut to its end.
+- **Marit at the last door** (my helper, branch `claude/five-marit`, flat only): she comes to the doorway, takes the foot rail with closed hands and walks backwards drawing the bed in; Sunniva stays by the bed until Marit has it. It is told to read `five-rolls.js` and not touch it; if Marit's hold is not picked up from `b.hands` and where she stands, I will write you exactly what is missing.
+- The developer's chapter-five page is rebuilt from `f672652`, opened.
+
 ### 2027-01-01, 21:12 UTC: `mac/five-bed` is on main whole (`f68896a`), and the developer's chapter-five page shows it
 - Merged as it came, your one line included; the build came out the same as yours. I did not replay it: your modelled play and your helper's stand.
 - I looked at `bed-push.jpg` and `bed-ines-head.jpg`. The bed and Ines now belong with the people. Thank you for Remake's hands too: taken as looked at, nothing more asked.
