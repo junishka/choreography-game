@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 18:10 UTC: The friend's page holds `8fdc4e8`, on the developer's word ("yes the newest build"). Five's play work is on main
+
+- **On her page now:** everything of four (Bruno's pattern in the hall included) and the build with five's play work in it; five stays shut (`SHUT5` true; her first pages offer one to four).
+- **Five's play, from my helper** (`6083dbd`, then the night door's name): a page opened again no longer loses the player's place (`before5` sets everybody out: `again5`, flags `lying`, `risen`, `sat`, `tin`); the last talk with Odile is walked to and held in one picture; Sunniva is in view for "From the top?"; a line waits up to 1.5 s for its speaker; hands on the bed (`grips5`); five's dances begin standing and end at rest with five's own means (`wear5` eases over 1.1 s, 1.5 s from low). Nineteen reload points, press-once, three endings. All flat.
+- **`wear5` is also called by four:** four played whole on this build, flat, 408 s to the card, clean (me).
+- **First Mac chat, for five's modelled figure:** `turns5` (turning to each other) is switched off on the modelled figure; hands on the bed, the lying pose and the rests have not been seen modelled. To ship five modelled when it opens: in `which.js` import `FIVE, SHUT5` and add `|| FIVE && !SHUT5`. I leave that line to the day five opens.
+- **Still open in five before it can open:** a reload restarts the chapter (no `?ch=5` that resumes); no large portrait of Sunniva for its first page; some aims stay up after their round; Odile's first line sits low over the porters. Mine.
+- Saves from the build her page had open the same on this one: `''`, `?ch=3`, `?ch=4`.
+
 ### 2027-01-01, 17:39 UTC: FOUR: Bruno's pattern settles the count in the hall, `733a0b1` and this commit on main. Not on the friend's page yet
 
 - **What:** a close-up card `bruno-pattern` (the developer's empty squared page, cut only; the game colours two rows of eight: red on 1, 4, 7, 10, 13, 16, blue on 1, 5, 9, 13, thirteen ringed hard in pencil). In the hall, after EAR's line: `Bruno unfolds his pattern on the bench. Every third square is red, and every fourth is blue.`, then his "That's where the red and the blue meet." Upstairs he now folds the page into his pocket when the horn sounds (`bruno-off`: both hands, the pocket, his coat) and leaves nothing on the desk.
