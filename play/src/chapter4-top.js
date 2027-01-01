@@ -25,6 +25,7 @@ export class Top4 extends Top5 {
   down1(k, swap) { return TUNE.pressMode ? !!this.virtual?.[k] : !!HELD4[k] && (!swap || this.order.filter(q => HELD4[q]).at(-1) === k); }
   held(k) { return TUNE.pressMode ? !!this.virtual?.[k] : !!HELD4[k]; }
   any() { return TUNE.pressMode ? Object.values(this.virtual || {}).some(Boolean) : Object.values(HELD4).some(Boolean); }
+  show() { if (this.stands) { this.f = this.frame(); this.w.b.clip5 = null; return; } super.show(); } /* she stands through five, six and seven, and is in the first shape on eight */
   clear() { return !walking4(this.w) || (this.wait || 0) > 14; }
   others() { for (const P of Object.values(this.w.people || {})) if (!P.gone && !this.w.walks4?.[P.name]) P.b.look = { x: this.w.b.x, y: 1.2, z: this.w.b.z }; }
   // Noor's foot is in the music of this run, and it stops with her and comes back with her: so it is seen as well. lift is read by chapter4.js

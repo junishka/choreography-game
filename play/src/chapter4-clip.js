@@ -3,6 +3,7 @@ import { armTo, OPEN as OPEN_HAND } from './body.js';
 import { clamp, lerp, smooth } from './draw.js';
 import { FOLD_FRAME, FROM4, TO4, CUT4, CUT4_OFF, CUT4_END } from './chapter4-phrase.js';
 import { tilt3 } from './chapter3-move.js';
+import { held, settle, rises, ease } from './rest.js';
 
 export function begins4(w, f, place) { const q = w.c4T ||= new Float32Array(w.m.n * 3), s = pose4(w, f, place, q); return { x: s.x, z: s.z, face: w.passage.heading(q) }; }
 
@@ -142,11 +143,11 @@ function contactSounds4(w, b, level) {
 
 // The passage stops where the film cuts, and at that frame (2560) he is on the toes of one foot with the other leg out at the height of the hip. As wear3() has it in chapter three: once the dance is over (N.end), a body that has come to the last frame is let go of there, and comes down on to its feet over a second and a half
 export function wear4(w, b, dt) {
-  let N = b.clip4; const was = b.clip4Was;
-  b.clip4End = N?.end && N.f >= TO4 - 1.01 ? (b.clip4End || 0) + dt : 0; const ended = b.clip4End > .1; if (ended) N = null;
-  /* And the same at its beginning. His half starts on the frame her half stopped at: on the toes, both arms straight over the head. Every round and every watched dance stood in that through its count-in (the developer, 31 December: "again dance start from strange position, which was fixed in three but not in here"). So a body still on the first frame is not yet taken hold of: it stands where the dance begins, and rises into it over a second when the frame first moves. The run from the top comes to this frame out of her half, on chapter five's clip, and is not touched */
+  let N = b.clip4; const N0 = N, was = b.clip4Was;
+  b.clip4End = N?.rest || N?.end && N.f >= TO4 - 1.01 ? (b.clip4End || 0) + dt : 0; const ended = N?.rest ? 1 : b.clip4End > .1; if (ended) N = null;
+  /* And the same at its beginning. His half starts on the frame her half stopped at: on the toes, both arms straight over the head. Every round and every watched dance stood in that through its count-in (the developer, 31 December: "again dance start from strange position, which was fixed in three but not in here"). So a body still on the first frame is not yet taken hold of: it stands where the dance begins, and rises into it over a second when the frame first moves, or on the last count of her count-in if the round says so (stands; held() in rest.js). The run from the top comes to this frame out of her half, on chapter five's clip, and is not touched */
   /* stands: a round that begins in the middle of his half (the run on seven, the arms on thirteen) says so for as long as she is being counted in or is waiting for a foot. She stands easily, and rises into the first shape when it is nearly time */
-  const waits = !!N && (N.f <= FROM4 + .5 || !!N.stands), leans = waits && N.sway; if (waits) N = null; const rises = !!N && b.clip4Waited; b.clip4Waited = waits;
+  const waits = held(b, 'four', N), leans = waits && N.sway; if (waits) N = null; const rising = !!N && b.clip4Waited; b.clip4Waited = waits;
   if (!N && !was && !b.clip4Fade) { if (leans) { tilt3(w, b, leans); b.stir = true; } return; }
   b.stir = true;
   const M = b.clip4Made ||= new Float32Array(w.m.n * 3);
@@ -158,14 +159,16 @@ export function wear4(w, b, dt) {
   }
   if (b.clip4Cut) { b.clip4Fade = null; b.clip4Cut = false; }
   else if (N ? !was || Math.abs(N.f - was.f) > 16 || N.place !== was.place : was) {
-    b.clip4Fade = { t: 0, len: N ? (rises ? 1 : .45) : ended ? 1.5 : .55, from: (rises ? b.pose : b.clip4Shown || b.pose).slice() };
+    const from = (rising && !b.clip4Fade ? b.pose : b.clip4Shown || b.pose).slice(), sits = b.want.sit;
+    if (N) b.clip4Fade = rising ? rises(from) : { t: 0, len: .45, from };
+    else { if (ended || was) b.clip4Fade = settle(w, b, from, { sits, len: N0?.end && !N0.rest ? 1.5 : 0 }); } /* danced down to the floor and staying there (sits): not up on to the feet and down again */
   }
-  if (!N && was) { const sits = b.want.sit; b.place(b.x, b.z, b.heading); if (sits) b.sit = b.want.sit = 1; /* danced down to the floor and staying there: not up on to the feet and down again */ b.face = Math.cos(b.heading) < 0 ? Math.PI : 0; }
+  if (!N && was && !b.clip4Fade) b.place(b.x, b.z, b.heading);
   b.clip4Was = N ? { f: N.f, place: N.place } : null;
   const F = b.clip4Fade;
   if (F) {
-    F.t += dt;
-    if (F.t >= F.len) b.clip4Fade = null;
+    if (F.rest || F.starts) { const q = ease(w, F, b, to, dt); if (q) to = q; else b.clip4Fade = null; }
+    else if ((F.t += dt) >= F.len) b.clip4Fade = null;
     else to = w.passage.mix(F.from, to, smooth(0, F.len, F.t), b.clip4Mix ||= new Float32Array(w.m.n * 3));
   }
   if (to !== b.pose) b.pose.set(to);

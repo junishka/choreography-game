@@ -9,6 +9,7 @@ import { TUNE } from './tuning.js';
 import { clamp, lerp, smooth } from './draw.js';
 import { beside, unbeside } from './beside.js';
 import { roll } from './roll.js';
+import { afterRest } from './rest.js';
 
 export const FROM4 = 2183;
 export const TO4 = 2561;
@@ -646,15 +647,16 @@ export class Phrase4 {
     const all = this.c1 - this.c0 + 1;
     const share = 1 - Object.keys(this.hung).length / all;
     this.value = v == null ? null : (this.auto ? 1 : share) * (this.o.most ?? .8);
-    // Her hands stay on the desk after the round until she walks away
+    // Her hands are on the desk for a moment, and then she stands up from it (show)
+    this.overAt = this.w.t;
     this.w.shown ||= {};
     this.w.shown.atDesk = 1;
     this.w.shown.folded = 0;
-    this.w.after_(.8, () => { this.done = this.w.t; this.o.finish(this.value); });
+    afterRest(this.w, .8, () => { this.done = this.w.t; this.o.finish(this.value); });
   }
 
   show() {
-    const w = this.w, b = w.b;
+    const w = this.w, b = w.b; if (this.taken) return;
     const cf = this.running || this.over ? frame4(this.c, this.f0, this.f1) : FOLD_FRAME;
     let peekAmt = 0;
     if (this.peek) {
@@ -669,6 +671,8 @@ export class Phrase4 {
       loud: this.running && !this.over ? .38 : 0,
       peek: peekAmt,
       desk: deskAmt,
+      stands: 0, /* she is down there already, and begins from that */
+      rest: this.over === 'done' && w.t - this.overAt > .5,
     };
   }
 
@@ -684,7 +688,7 @@ export class Phrase4 {
   kept() { return { over: !!this.over || !!this.auto, value: this.auto ? this.o.most ?? .8 : this.value ?? null }; }
   take({ over, value }) {
     if (!over) return;
-    this.over = 'done';
+    this.over = 'done'; this.taken = 1;
     this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(value); });
   }
 
