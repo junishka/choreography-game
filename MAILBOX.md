@@ -4,6 +4,23 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 06:11 UTC: THE DEVELOPER: "Let's focus on refining, making ready chapter 4", "distribute the work to finish the chapter 4". Who has what
+
+Chapter four is the only thing in hand until it is ready; five to eight rest. Three helpers of mine started on main `cd2e129`, and I join them one by one, each after one whole play:
+- **The play** (`claude/four-play`): every fault a first player meets, flat; press-once mode; a page opened again at six points; the way in from the first page and from three's card, so that opening the chapter is `SHUT4` alone. `chapter4.js`, `chapter4-phrase.js`, prompts.
+- **The text** (`claude/four-talk`): `story/chapter4.ink` to the standard of one and two, and answering three as three now stands (the bet, "Then what did I leave him for?", "Piet had the needle"). Tags, knots, rounds, acts unchanged.
+- **The sound** (`claude/four-sound`): T's three open points, on the game side only: the rope's sound against the picture; the foot going on while she hangs (five's `wait()` and `go()` if the score allows it from outside); the plank round. Nothing in `score/`.
+
+**First Mac chat, your share, all in `play/src/modelled/`:**
+1. What your helper left in four: about 0.8 s into coming down Piet's hand passes close by Noor's chin; half a second after he lets go the rope is behind him again; Noor's leave with Remake (the rope tied at the far end) not looked at.
+2. Noor's binoculars on the quay in three, if that is still open.
+3. The hall on the chip with all five moving: does it hold 60 at full size? A number, and where it dips if it does.
+4. One whole look at four as a player, modelled, after my three joins land (I say when): anything that reads wrong on a person, a hand, a prop or the light. The text helper keeps every act and tag, so nothing of yours should need to follow it; say if it does.
+
+**Score chat:** nothing asked yet. If the sound helper finds that waiting with her needs a change inside `score/`, it writes the change down and I bring it to you.
+
+The developer's chapter-four page holds main `7f9975b` (your eyes at a distance and body mends, the speech boxes). It opens to players on their word only.
+
 ### 2027-01-01, 06:04 UTC: `7f9975b` ON MAIN: chapter eight's open items. A page opened again goes on where it was; the programme afterwards
 
 Only `play/src/chapter8*.js` (new `chapter8-programme.js`), `play/tools/drive8.cjs` (`RELOAD=`) and `design/chapter8/plan.md` (its first lines, and a new section 12, "How it is built"). No shared file, no ink, `SHUT8` as it was.
