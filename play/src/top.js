@@ -22,7 +22,7 @@
 //
 // THE MUSIC is one cue from the first count to the last chord, and begins when she does. She is wherever it is: nothing here counts by itself once it has begun.
 // Late costs a wait and never a restart. Up to half a count, the music goes on and she catches it up. After that she stays in the shape she is in, and the music holds with her at the end of its count (score.wait()). With the right key she goes on, the music is told (score.go()), and the two meet on the count it stopped before.
-import { afterRest } from './rest.js';
+import { afterRest, atRest } from './rest.js';
 import { TUNE } from './tuning.js';
 import { clamp } from './draw.js';
 import { PASSAGE } from './bout.js';
@@ -174,9 +174,10 @@ export class Top extends Phrase {
     if (!this.called && !this.near_ && this.g >= this.parts[this.parts.indexOf(q) - 1].at) { this.called = 1; gather(w); }
     if ((this.called || this.near_) && !this.canon_ && c > -2.4 && (c > .4 || !walking(w))) { this.canon_ = w.canon = { c, whole: 1, numbers: () => [] }; } if (this.canon_ && w.canon === this.canon_) w.canon.c = c;
   }
-  show() { const b = this.w.b; if (this.state === 'place' || this.over === 'done' && !b.clip) return; const p = this.part; this.f = this.frame(); const moving = this.running && !this.over && !this.hang; if (this.running) this.frames.push(this.f); b.clip = { f: this.f, place: p.place, own: this, loud: moving ? .4 : 0 }; }
-  finish(v) { if (this.over) return; const w = this.w; this.g = this.end; this.over = 'done'; w.keys.left = w.keys.right = false; after(w); afterRest(w, 1.6, () => { this.done = w.t; this.o.finish(v); }); } /* the last chord is heard before anybody speaks */
-  mark() { if (this.over) return; const w = this.w, b = w.b; this.over = 'done'; w.sound.cue('off'); b.clip = null; b.release(); if (this.canon_ && w.canon === this.canon_) { for (const n of PORTERS) { const q = w.people[n]?.b; if (q?.clip?.own === w.canon) q.clip = null; } w.canon = null; } after(w); w.after_(1, () => this.o.finish(null)); } /* fifty seconds of it with nothing to press would be watching, so it counts as done: she stands up out of it where she is, and they walk back to the wall */
+  show() { const b = this.w.b; if (this.state === 'place' || this.over || this.stands) { if (b.clip?.own === this) b.clip = null; return; } const p = this.part; this.f = this.frame(); const moving = this.running && !this.over && !this.hang; if (this.running) this.frames.push(this.f); b.clip = { f: this.f, place: p.place, own: this, loud: moving ? .4 : 0 }; }
+  finish(v) { if (this.over) return; const w = this.w; this.g = this.end; this.over = 'done'; w.keys.left = w.keys.right = false; after(w); afterRest(w, 1.6, () => { this.done = w.t; this.o.finish(v); }, () => this.ended()); }
+  ended() { return !(this.canon_ && this.w.canon === this.canon_); } /* the others are done too: follow() */ /* the last chord is heard before anybody speaks */
+  mark() { if (this.over) return; const w = this.w, b = w.b; this.over = 'done'; w.sound.cue('off'); b.clip = null; b.release(); if (this.canon_ && w.canon === this.canon_) { for (const n of PORTERS) { const q = w.people[n]?.b; if (q?.clip?.own === w.canon) q.clip = null; } w.canon = null; } after(w); afterRest(w, 1, () => this.o.finish(null)); } /* fifty seconds of it with nothing to press would be watching, so it counts as done: she stands up out of it where she is, and they walk back to the wall */
   kept() { return { over: !!this.over }; } // for a saved game: a run broken off begins again from the top
   take({ over }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => { after(this.w); this.o.finish(null); }); }
   view() { const w = this.w, z = this.place.z; if (this.part.with || this.state === 'place' && Math.abs(w.b.x - this.place.x) > 1.2) /* or she isn't there yet: the picture goes with her */ return super.view(); return w.hold_([[{ x: this.box[0], z }, 1.05, 0], [{ x: Math.max(this.box[1], this.wall), z }, 0, 1.1]], .52); }
@@ -215,6 +216,7 @@ export class Again extends Phrase {
   update(dt) { const w = this.w, k = this.keys[this.c0].key; this.waited = (this.waited || 0) + dt; if (!this.there && (!walking(w) || this.waited > 7)) { this.there = 1; w.canon = this.canon_; } if (this.there && this.state === 'ready' && !TUNE.pressMode && HELD[k]) super.key(k, true); /* held already while they walked: it begins when they are there */ super.update(dt); }
   mark() { if (!this.there) { this.waited = 99; } super.mark(); }
   finish(v) { if (this.over) return; super.finish(v); this.data = { ...this.data, canon: false }; after(this.w); } /* she is done, and they go on by themselves to the end of theirs: follow() */
+  ended() { return this.w.canon !== this.canon_; }
   saying() { return !this.there && this.state === 'ready' ? 'They are going to their places.' : super.saying(); }
 }
 PHRASES['herring-again'] = { counts: [1, 13], cue: 'learn-herring', canon: true, mark: 'four' };
@@ -233,7 +235,7 @@ function follow(w, dt) { // every frame, before the clips are put on
   const T = w.topped; if (!T) return; for (const P of Object.values(w.people || {})) { const b = P.b; if (!b.clip && !b.clipWas && !b.clipFade) b.clipShown = null; } if (!w.b.clip && !w.b.clipWas && !w.b.clipFade) w.b.clipShown = null; /* into the next dance they go from how they stand now, and not from the last thing they danced */
   if (!T.end || w.bout && !w.bout.over) return; if (w.watch) { w.canon = w.topped = null; return; }
   if (w.canon) { const L = crowd(w, w.canon.c); if (L.some(o => 1 - o.late < 13.95)) { w.canon.c += dt / SUNG; return; } for (const o of L) { const b = w.people[o.who].b; if (b.clip?.own === w.canon) b.clip = null; } w.canon = null; }
-  if ((T.wait += dt) < .7) return; T.end = 0; const S = slots(T.wall); PORTERS.map(n => [n, w.people[n]]).filter(q => q[1] && !q[1].gone).sort((a, b) => a[1].b.x - b[1].b.x).forEach(([n, P], i) => { P.b.look = null; send(w, n, { ...S[i], face: 2.4, v: 1.4 }); });
+  if ((T.wait += dt) < .7 || T.wait < 3 && !atRest(w)) return; T.end = 0; const S = slots(T.wall); PORTERS.map(n => [n, w.people[n]]).filter(q => q[1] && !q[1].gone).sort((a, b) => a[1].b.x - b[1].b.x).forEach(([n, P], i) => { P.b.look = null; send(w, n, { ...S[i], face: 2.4, v: 1.4 }); });
 }
 
 // ---- joined to the chapter: from the end of chapter2.js, and its address ?from=pell-asks ----

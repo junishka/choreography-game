@@ -53,6 +53,6 @@ export function ease(w, F, b, to, dt) {
   const e = smooth(.84, 1, u); if (e > 0) for (let i = 0; i < out.length; i++) out[i] = lerp(out[i], to[i], e); return out;
 }
 
-const all = w => [w.b, w.amb, ...Object.values(w.people || {}).map(P => P.b), ...Object.values(w.company || {}).map(c => c.b)].filter(Boolean);
+const all = w => [w.b, w.amb, w.behind, ...Object.values(w.people || {}).map(P => P.b), ...Object.values(w.company || {}).map(c => c.b)].filter(Boolean);
 export const atRest = w => !all(w).some(b => b.comes && b.comes.t < b.comes.len && w.t - b.comes.at < .3 || b === w.b && !b.going && b.speed < .05 && (b.step.l > 0 || b.step.r > 0) /* and no foot of hers still in the air */);
 export function afterRest(w, sec, fn, till = () => true, most = 4) { w.after_(sec, function wait() { if ((most -= .04) > 0 && !(till() && atRest(w))) w.after_(.04, wait); else fn(); }); }

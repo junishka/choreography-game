@@ -1,5 +1,5 @@
 // kind=phrase: a run of counts out of one tracked clip. The clip is the figure; the player's keys drive it and do not replace it.
-//   Before it starts she stands on the first frame, on the cross. The first right key starts it on the music's next group of three pulses.
+//   Before it starts she stands on the cross, and on the last count before her first she goes into the first frame. When it is over she comes to rest, and then the page goes on (rest.js). The first right key starts it on the music's next group of three pulses.
 //   A key is right within half a count either side of its number, and the number is lit for exactly that long. The clip then runs on without a hitch.
 //   A hold may be let go of while its last count is lit, as in chapter one, or on the number after it. A round that begins inside a hold has it pressed on its first count; one that ends inside a hold is over with it.
 //   Not pressed, or let go too soon, or held too long: the clip slows to a tenth and she hangs in the shape she is in, while the music goes on. When the hands are right she goes on, and is back
@@ -9,6 +9,7 @@ import { roll, unroll, MOST } from './roll.js';
 import { beside, unbeside } from './beside.js';
 import { TUNE } from './tuning.js';
 import { clamp, lerp, smooth } from './draw.js';
+import { afterRest, START } from './rest.js';
 import { frameAt, countAt, reach, stride, SUNG } from './clip.js';
 
 // what each count asks. press: the key goes down and stays down. on: it is still down. free: it comes up. tap: once. nothing: hands off everything
@@ -56,6 +57,8 @@ export class Phrase {
   held(k) { return TUNE.pressMode ? !!this.virtual?.[k] : !!HELD[k]; }
   any() { return TUNE.pressMode ? Object.values(this.virtual || {}).some(Boolean) : ['left', 'right', 'up', 'down', 'space'].some(k => HELD[k]); }
   get running() { return this.state === 'run'; }
+  get stands() { return !this.running && !this.over && (this.state !== 'wait' || this.clock < this.at - START / THREE); } /* she is still standing, and whoever does it with her */
+  ended() { return true; } /* and everybody else who is in it has come to the end of theirs */
   key(k, on) {
     if (this.over || this.auto) return; if (on) this.idle = 0;
     const first = this.keys[this.c0];
@@ -113,12 +116,12 @@ export class Phrase {
   }
   early(n, key) { this.stop(n, 'early'); this.hang.key = key; }
   finish(v) { // done once is done. How sure she is of it: the share of the counts that did not hang
-    if (this.over) return; this.over = 'done'; this.w.keys.left = this.w.keys.right = false; /* an arrow still down belonged to the dance, and does not walk her off when it is over */ if (this.data.then) this.w.sound.cue(this.data.then); const all = this.c1 - this.c0 + 1, share = 1 - Object.keys(this.hung).length / all; this.value = v == null ? null : (this.auto ? 1 : share) * (this.o.most ?? .8); this.w.after_(this.lost ? .1 : .7, () => { this.done = this.w.t; this.o.finish(this.value); });
+    if (this.over) return; this.over = 'done'; this.w.keys.left = this.w.keys.right = false; /* an arrow still down belonged to the dance, and does not walk her off when it is over */ if (this.data.then) this.w.sound.cue(this.data.then); const all = this.c1 - this.c0 + 1, share = 1 - Object.keys(this.hung).length / all; this.value = v == null ? null : (this.auto ? 1 : share) * (this.o.most ?? .8); afterRest(this.w, this.lost ? .1 : .7, () => { this.done = this.w.t; this.o.finish(this.value); }, () => this.ended());
   }
   show() { // the clip on her, and on whoever does it with her
-    const w = this.w, b = w.b; if (this.state !== 'place') { b.clip = { f: frameAt(Math.min(this.c, 14)), place: this.place, own: this, loud: this.running && !this.over ? .5 : 0 }; }
-    const q = this.by; if (q) { const a = q.P.b, there = Math.hypot(a.x - q.place.x, a.z - q.place.z) < .12; if (this.running || there || a.clip?.own === this) { q.P.path = null; const c = this.running ? Math.min(this.c + (this.hang ? 0 : q.ahead * smooth(this.c0, this.c0 + .6, this.c) /* he draws ahead, and does not jump there */), this.c1 + .95) : this.c0; q.c = q.c == null ? c : Math.max(q.c, c); a.clip = { f: frameAt(q.c), place: q.place, own: this, loud: this.running ? .2 : 0, grip: q.grip && b }; } else q.P.path = { x: q.place.x, z: q.place.z, face: 0 }; }
-    if (this.data.canon && w.canon) { w.canon.own = this; w.canon.c = this.running ? this.lost ? w.canon.c + (this.over ? 0 : w.dt2 / THREE * .12) : this.c : this.state === 'wait' ? this.c0 - (this.at - this.clock) : this.c0 - 4; }
+    const w = this.w, b = w.b, off = b => { if (b.clip?.own === this) b.clip = null; }; if (this.over || this.stands) off(b); else b.clip = { f: frameAt(Math.min(this.c, 14)), place: this.place, own: this, loud: this.running ? .5 : 0 };
+    const q = this.by; if (q) { const a = q.P.b, there = Math.hypot(a.x - q.place.x, a.z - q.place.z) < .12; if (this.over) off(a); else if (this.stands && there) { q.P.path = null; off(a); a.face = w.passage.heading(w.m.at(q.place.ref / w.m.fps)); } else if (this.running || there || a.clip?.own === this) { q.P.path = null; const c = this.running ? Math.min(this.c + (this.hang ? 0 : q.ahead * smooth(this.c0, this.c0 + .6, this.c) /* he draws ahead, and does not jump there */), this.c1 + .95) : this.c0; q.c = q.c == null ? c : Math.max(q.c, c); a.clip = { f: frameAt(q.c), place: q.place, own: this, loud: this.running ? .2 : 0, grip: q.grip && b }; } else q.P.path = { x: q.place.x, z: q.place.z, face: 0 }; }
+    if (this.data.canon && w.canon) { w.canon.own = this; w.canon.c = this.running ? this.lost ? w.canon.c + w.dt2 / THREE * .12 * clamp((8.1 - w.canon.c) / .25) /* she has stopped, and they go on without her, slower and slower, until the page does */ : this.c : this.state === 'wait' ? this.c0 - (this.at - this.clock) : this.c0 - 4; }
   }
   mark() { if (this.over || this.auto) return; this.auto = true; this.hang = null; if (this.running) this.resume(); else { this.state = 'wait'; this.at = this.begins(); } }
   leave() { this.over = 'left'; this.done = this.w.t; this.o.finish(null); }
