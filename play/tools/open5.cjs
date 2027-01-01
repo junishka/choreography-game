@@ -10,5 +10,6 @@ module.exports = async (h, shot) => {
   if ((await front()).length) await key('Space'); await w(1800); console.log('carried', await says(), await here());
   for (const c of ['1', '2', '3', '4', '5']) { await p.goto(url('?figure=plain&ch=' + c)); await ready(); const f = await front(); console.log('first page of', c, JSON.stringify(f), await here()); if (f.length) await shot('first-' + c); }
   await p.goto(url('?figure=plain')); await ready(); console.log('the page alone opens', await front(), await here());
-  const P = await p.context().newPage(); await P.goto(url('?ch=5')); await P.waitForFunction(() => window.MARKING?.world, null, { timeout: 60000 }); console.log('a plain visit to five: modelled?', await P.evaluate(() => !!MARKING.world.modelled)); await P.close();
+  await ev(() => localStorage.removeItem('marking-play-5-1')); await p.goto(url('?figure=plain&ch=5')); await ready(); console.log('five begun afresh', await front(), await here()); await shot('five-first');
+  await p.goto(url('?ch=5')); await p.waitForFunction(() => window.MARKING?.world, null, { timeout: 60000 }); console.log('a plain visit to five: modelled?', await ev(() => !!MARKING.world.modelled));
 };
