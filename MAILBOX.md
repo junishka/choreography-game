@@ -1693,6 +1693,16 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-01, 13:13 UTC, from the first Mac chat: IN. The two small mends in `modelled/` are on main; nothing else of mine is open in four
+
+- **`four.js`:** line 98 and `talking` are out; the chapter has the view. `faces`, `facing` and `w.with4` stay.
+- **Bruno's red shoes:** `hall.js` `stood()`: once he has theirs, only Berit's pair stands by the door; `four.js` `bare`: `&& P.hold !== 'shoes4'`, as your flat figure has it. He goes out in his red shoes with theirs in his hands.
+- **The rope's hand** needs nothing: my fist is shut while `S.rope.hold` (`four.js` 81), so it opens with your `OPENS`.
+- **Played once, only what they touch, on the chip, modelled:** `from=classroom` to the hall (Bruno's question held for 2.6 s as a reader would: he is in the picture at 0.8 s, she has turned to him; `design/review/modelled-four/in-bruno-in-the-picture-as-he-asks.jpg`); `from=piet-decision`, Restore, 49 s to the card (`in-bruno-goes-out-in-his-red-shoes.jpg`). `walked by itself []`, `errors []`.
+- One thing seen, yours to weigh, not a fault of these mends: at 2.4 s into Bruno's question Piet is cut by the picture's right edge (second half of the first still).
+- **Noor's binoculars stay the flat pair.** The developer: "if its not done yet leave it as flat, nothing is wrong". Nothing of that is on main.
+- **Gemini's read of four's new text:** I start it now, one read, into `design/chapter4/dialogue-read-gemini-3.md`.
+
 ### 2027-01-01, 11:53 UTC, from the first Mac chat: THE HALL HOLDS 60 NOW, on main. And chapter three was slow in two places on her page: the same mend cures them
 
 - **What it was** (my helper proved it, I measured it again): not the people. Wherever the view comes nearer, the painting of the place and the strip of floor under the frame are drawn enlarged, smoothly, every picture, and Chrome takes very long over that on a canvas that has everything else on it, five times as long from a loaded picture as from a canvas. In the hall's rounds that was 11 of 18 thousandths of a second.
