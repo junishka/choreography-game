@@ -57,7 +57,7 @@ export class Add8 {
     if (this.state === 'ready' && on && (k === 'left' || k === 'right')) { this.state = 'place'; this.w.b.clip5 = null; this.last_ = null; this.w.keys[k] = true; return; } /* walking off is always allowed */
     const V = this.virtual, press = TUNE.pressMode;
     if (this.state === 'ready') { if (on && k === 'space') { if (press) V.space = true; this.fresh = 1; this.state = 'run'; } return; } if (this.state !== 'run' || !on) return;
-    if (k === 'space') this.fresh = 1; if (this.heart) { if (press && k === 'space') V.space = !V.space; return; }
+    if (k === 'space') { this.fresh = 1; this.freshAt = this.p; } if (this.heart) { if (press && k === 'space') V.space = !V.space; return; }
     const { M, N, end } = this.at_(), want = end ? this.more() ? ['space'] : [] : M.keys, next = !end && N?.keys || [];
     if (press) { if (end) this.virtual = k === 'space' ? { space: true } : {}; else if (next.includes(k) && !M.keys.includes(k) && this.p > M.b - EARLY) this.virtual = Object.fromEntries(next.filter(q => q === k || V[q]).map(q => [q, true])); else if (!M.keys.length) this.virtual = {}; else V[k] = !V[k]; }
     if (end && k === 'space') return; const soon = this.p > M.b - 1.6 || this.wait > 0; if (want.includes(k) || next.includes(k) && soon || k === 'space' && this.wait > 4) return; this.wrong(k);
@@ -90,7 +90,7 @@ export class Add8 {
   go(dt) {
     const { M, N, end } = this.at_(); let go = false;
     if (end) { // the pass is over. The next one is begun by the player, from the fold
-      if (!this.more()) { this.finish(1); return; } if (!this.ended) { this.ended = 1; this.fresh = 0; } if (this.auto || this.held('space') && (this.fresh || this.heart)) { if (this.still > .05 || this.auto || this.heart) { this.n++; this.back = { f: this.frame(), len: 1 + .09 * this.passes[this.n - 1] }; this.p = 1; this.ended = 0; this.tempo(this.wait); this.wait = 0; this.lent = 0; this.lastN = null; this.w.pass8?.(this); } this.still = (this.still || 0) + dt; } else { this.still = 0; this.wait += dt; }
+      if (!this.more()) { this.finish(1); return; } if (!this.ended) { this.ended = 1; this.fresh = this.fresh && this.p - (this.freshAt ?? -9) < 1.5 ? 1 : 0; } if (!this.fresh && this.wait > .8 && this.held('space')) this.fresh = 1; /* a press that came a little early counts, and so does a key that is simply kept down: it says hold space, and space is held */ if (this.auto || this.held('space') && (this.fresh || this.heart)) { if (this.still > .05 || this.auto || this.heart) { this.n++; this.back = { f: this.frame(), len: 1 + .09 * this.passes[this.n - 1] }; this.p = 1; this.ended = 0; this.freshAt = -9; this.tempo(this.wait); this.wait = 0; this.lent = 0; this.lastN = null; this.w.pass8?.(this); } this.still = (this.still || 0) + dt; } else { this.still = 0; this.wait += dt; }
     } else {
       const m = this.may(); if (m === 'go') { this.loose = 0; go = true; } else { this.loose += dt; go = m === 'loose' && this.loose < GAP && this.moving; if (!go) this.wait += dt; } this.why = go ? '' : m;
     }
