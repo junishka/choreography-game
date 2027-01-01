@@ -349,10 +349,10 @@ HANDS: This is how we'd do it. Good grip.
 
 Piet: I kept the wrong bit.
 
-Berit: Now you two.
-
 // NEW: dance mooring-help, frames 2373 to 2443, once with everybody being kind
-Piet lands too soon. He's already looking round when Noor's foot comes down. # dance: mooring-help memory=0.1 at=hall-floor # aim: Watch Piet and Noor try it.
+Berit: Now you two. # dance: mooring-help memory=0.1 at=hall-floor # aim: Watch Piet and Noor try it.
+
+Piet lands too soon. He's already looking round when Noor's foot comes down.
 
 Noor: I was waiting for him. # aim: Give Piet and Noor a note.
 
