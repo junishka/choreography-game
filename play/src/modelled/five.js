@@ -6,6 +6,7 @@ import { broad, seat, lap, reach, LAID } from './four.js';
 import { over } from './things.js';
 import { WHO5 } from './five-cast.js';
 import { FOB } from './five-people.js';
+import { joinLies, lies, onBack, onBed } from './five-lies.js';
 import { G, K, distance } from './shape.js';
 import { add, cross, dot, flat, len, mixv, mul, step, sub, unit } from './skeleton.js';
 
@@ -54,6 +55,7 @@ function ines(w, M, g, B, o = {}) {
     g.drawImage(K.c, x - r, y - r, 2 * r, 2 * r); };
   lay('ines', at(-.60, 1.018, .06), unit(add(add(mul(f, .80), UP, .46), [0, 0, 1], .40)), add(UP, f, -.55), [.2, -.1, o.shut ? 1 : .15]); lay('folded', at(-.03, .992, .15), cross(f, UP), add(UP, f, -.38)); /* she lies with her face a little to us, and her hands are on the ridge of the blanket: nearer to us than that, they slid off it as the bed turned */
 }
+let PUSHES = []; const FLAT = [.04, .05, .06, .08, 0, 0, .30, .05, 0];
 export function joinFive(w, M, here, calm) {
   const mine = () => here() && HERE.has(w.set.id), put = (name, fn) => { const was = w[name]; w[name] = function (...a) { return fn((...b) => was.apply(w, b), ...a); }; }, on = (P, id) => id === 'sunniva' ? !w.shown?.bare : true;
   put('drawPerson', (was, g, V, P) => {
@@ -61,11 +63,13 @@ export function joinFive(w, M, here, calm) {
     const C = id === 'odile' && w.chair5, pose = broad(w, b.pose, POSE[id] ||= new Float32Array(b.pose.length), WIDER[id] ?? 6), at = { x: b.x, y: b.gy, z: b.z }, f = b.fing ? b.fing.slice() : null, T = {}, m = says(w, P.name), free = !b.clip5 && f, k1 = 1000 * (b.scale || 1);
     if (id === 'sunniva') { let W = null; const all = watch(p, w), one = n => R => (n === 'pin' ? W = all(R) : W ||= all(R))[n]; T.pin = one('pin'); T.fob = one('fob'); T.hand = one('hand');
       if (P.hold === 'cups5') { T.cupL = cup('l'); T.cupR = cup('r'); if (f) f[0] = f[1] = CUP; } if (P.hold === 'coat5') { { const on = over('l'); T.coat = R => { const f = on(R); return { ...f, o: add(f.o, unit(flat(R.chest.F, UP)), .030) }; }; } if (!b.clip5) carrying(w, pose, k1, 1); } const tin = /^tin5/.test(P.hold || ''), kt = step(0, 1, easing(P, w, 'tinK', !!w.tin5)); if (kt > 0 && free) { tinned(w, pose, k1, kt); if (kt > .5) f[0] = f[1] = RIM; } if (tin) T[P.hold === 'tin5' ? 'tin' : 'tinOpen'] = R => lid(n => R[n[0] + n.slice(1)]?.o || (n.slice(1) === 'Hip' ? R[n[0] + 'Thigh'].o : R.knee[n[0]]), 1);
-      const kp = step(0, 1, easing(P, w, 'palmK', !!w.palm5 && w.palm5.t < 5)); if (kp > 0 && free) { palmed(w, pose, b, k1, kp); if (kp > .5) f[0] = [.04, .05, .06, .08, 0, 0, .30, .05, 0]; }
+      const kp = step(0, 1, easing(P, w, 'palmK', !!w.palm5 && w.palm5.t < 5)); if (kp > 0 && free) { palmed(w, pose, b, k1, kp); if (kp > .5) f[0] = FLAT; }
       if (free && b.sit > .6 && !w.arm5 && !w.tin5) { const k = step(0, 1, easing(P, w, 'kneesK', b.sit > .9)); if (k > 0) { overKnees(w, pose, k); if (k > .5) f[0] = f[1] = LAID; } } }
+    if (id === 'sunniva' && free && w.bed5) onBed(w, b, pose, 1); if (id === 'sunniva' && free) { const on = onBack(w, b, pose); if (on?.l > .5) f[0] = FLAT; if (on?.r > .5) f[1] = FLAT; }
     if (free && b.chair > .5 && !C && !P.hold && !b.hands?.l && !b.hands?.r) { lap(w, pose, step(.5, 1, b.chair)); f[0] = f[1] = LAID; }
     if (C) { onRests(w, pose); onArms(w, pose, C, 1); if (f) f[0] = f[1] = RIM; T.skirt = lapOf; T.felt = hatOn; chair(w, g, C, 'under'); } else seat(w, g, V, b);
     const go = () => M.draw(w, V, p, pose, at, { wear: 'jacket', shoes: on(P, id), fingers: f, things: T, mouth: m, calm: calm(b) }), still = b.chair > .9 && !P.hold && !b.clip5; w.redraw_ = null; const lay = still ? M.kept(w, V, p, pose, at, [on(P, id), Math.round(m * 8), id === 'sunniva' ? Math.floor(w.t) : 0, w.shown?.hall].join(), go) : go(); lay(g); w.redraw_ = lay; if (C) chair(w, g, C, 'over'); });
-  w.ines5 = (w, g, B, o) => ines(w, M, g, B, o); /* asked for in chapter5.js */
+  joinLies(w); w.lower5 = q => { if (!mine()) return q; if (w.set.id === midwives.id) return lies(w, q) || q; if (!w.bed5) return q; const o = PUSHES.length === q.length ? PUSHES : PUSHES = new Float32Array(q.length); o.set(q); return onBed(w, w.b, o, -1) ? o : q; }; /* Berit on the bed there, and at the end of the one on wheels (index.js) */
+  w.drawInes5 = (w, g, B, o) => ines(w, M, g, B, o); /* asked for in chapter5.js, in the two places where it says inesHead. Not w.ines5: that is where the chapter says where her head is, for her lettering */
   put('stand', (was, g, V, b, spot) => { if (!mine() || !Object.entries(w.people || {}).some(([n, P]) => WHO5[n] && P.b === b)) was(g, V, b, spot); }); /* they cast shadows of their own */
 }

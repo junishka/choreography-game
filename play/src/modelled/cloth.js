@@ -15,6 +15,7 @@ export const CUTS = {
   tail: { n: 36, m: 5, drop: .031, slit: Math.PI, shut: 1, ring: [[0, .062, 0], null], round: (s, w) => w * lerp(1, 1.10, s / .155), hang: 1, fit: .30, long: 30, short: 9, wide: 60, thick: .020, again: 2, calm: .018, after: .15 },
 };
 const HZ = 480;
+const upright = R => { const p = R.pelvis, l = Math.hypot(p.L[0], p.L[2]) || 1, L = [p.L[0] / l, 0, p.L[2] / l]; return [p.o, L, [-L[2], 0, L[0]]]; }; /* their hips, as if they stood straight: where, which way across, which way to the front */
 export class Cloth {
   constructor(rest, cut, wear) { // rest: frames of the pose she was modelled in. wear: what she has on above it (WEAR in shape.js)
     const Q = this.cut = CUTS[cut], N = this.N = Q.n, M = this.M = Q.m, COLS = this.COLS = N + 1, ROWS = this.ROWS = M + 1, NP = this.NP = COLS * ROWS, f3 = n => new Float64Array(n), id = (i, j) => i * COLS + j; this.wear = wear; this.kind = cut; const SHUT = this.SHUT = Math.round(Q.shut * M);
@@ -48,8 +49,13 @@ export class Cloth {
   // How much she is sitting, 0 to 1: both thighs up, as on the floor with her legs crossed, on a chair or a bench. One leg up is a kick or a knee on the ground, and is none of it.
   // Buttoned as far as the middle of the thigh the skirt is a tube, and on a lap a tube can only stand: it went from knee to knee like a board, with the pocket on top, and beyond the knees of somebody on a chair it stuck out flat. So she does what anybody in a long coat does and sits with the lower buttons undone, from the hem upwards as far as the hips, and they are done up again from the top as she gets up
   seat(R) { return this.undo.length ? ease(.50, .15, Math.max(...['l', 'r'].map(s => { const h = R[s + 'Thigh'].o, e = R.knee[s]; return (h[1] - e[1]) / Math.hypot(h[0] - e[0], h[1] - e[1], h[2] - e[2]); }))) : 0; }
+  // How it hangs on somebody who stands still, kept as it lies about their hips (people.js, once). In chapter five she is put from one place into the next nine times, and to hang her coat on her afresh in the first picture of each, in twenty-six steps, took up to three times as long as a picture has. Laid on her as it was kept, it has only to be led to where her legs are now, in the more steps the further that is. What came before still does not matter. Only where nobody stands as she did, lying down or sitting, it is hung as ever
+  keep(R) { const [o, L, F] = upright(R), q = (a, i) => { const v = [a[i] - o[0], a[i + 1] - o[1], a[i + 2] - o[2]]; return [dot(v, L), v[1], dot(v, F)]; }, x = this.x.slice(), caps = this.bones(R); for (let k = 0; k < x.length; k += 3) x.set(q(this.x, k), k); for (let k = 0; k < caps.length; k += 9) { caps.set(q(caps, k), k); caps.set(q(caps, k + 4), k + 4); } this.kept = { x, caps }; }
+  laidOn(R) {
+    const K = this.kept; if (!K) return false; const [o, L, F] = upright(R), q = (a, i) => [o[0] + L[0] * a[i] + F[0] * a[i + 2], o[1] + a[i + 1], o[2] + L[2] * a[i] + F[2] * a[i + 2]], to = this.bones(R), from = to.slice(); let far = 0; for (let k = 0; k < to.length; k += 9) for (const e of [k, k + 4]) { const v = q(K.caps, e); from.set(v, e); if (!to[k + 8]) far = Math.max(far, Math.hypot(v[0] - to[e], v[1] - to[e + 1], v[2] - to[e + 2])); } if (!(far <= .40)) return false;
+    this.lay(R); this.sat = this.seat(R); const { x, p } = this; for (let k = this.COLS * 3; k < x.length; k += 3) { const v = q(K.x, k); x.set(v, k); p.set(v, k); } this.caps = from; const n = clamp(Math.ceil(far / .045), 1, 8) + 2; for (let i = 0; i < n; i++) { const t = ease(0, n - 2, i + 1); this.led = to.map((v, k) => from[k] + (v - from[k]) * t); this.move(R, 1 / 60, true); } this.led = null; this.last = R.pelvis; return true; }
   step(R, shift, dt, jump) {
-    if (jump || !this.last) { for (const _ of this.hanging(R)); return; }
+    if (jump || !this.last) { if (!this.laidOn(R)) for (const _ of this.hanging(R)); return; }
     const { x, p, out, top, NP, COLS } = this, N3 = NP * 3; for (let k = 0; k < N3; k += 3) { x[k] -= shift[0]; x[k + 1] -= shift[1]; x[k + 2] -= shift[2]; p[k] -= shift[0]; p[k + 1] -= shift[1]; p[k + 2] -= shift[2]; out[k] -= shift[0]; out[k + 1] -= shift[1]; out[k + 2] -= shift[2]; } for (let k = 0; k < COLS * 3; k += 3) { top[k] -= shift[0]; top[k + 1] -= shift[1]; top[k + 2] -= shift[2]; } if (this.caps) for (let k = 0; k < this.caps.length; k++) { const d = k % 9; if (d !== 3 && d < 7) this.caps[k] -= shift[d > 3 ? d - 4 : d]; }
     if (dt > 0) this.move(R, dt); this.last = R.pelvis; }
   move(R, dt, still) {
