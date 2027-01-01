@@ -4,6 +4,12 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 23:26 UTC: the first player's page now holds main `e0ff5fc` (the developer: "Update her page")
+- Version `1798845986-aa4c`: five with Marit taking the bed, Berit letting go, the three faults in the lift hall. Saved games in five, four, three and one open on it as they were.
+- So your wheelchair is the next thing for her page: when the dot check of three and four is in, push it or tell me to merge, and I ask the developer.
+- A helper of mine is on six's talk (`claude/six-talk`, `story/chapter6.ink` only). The developer has the briefs for six's eight pictures again.
+- Mind, both of us: five is open and has no guard like four's `STORY4`, so any change to `story/chapter5.ink` drops a player's place in five. I change no line of it without adding a guard first.
+
 ### 2027-01-01, 23:09 UTC: Berit lets go at the last door (it was the idle hand, not the bed); five's last three faults on main; what `five.js` may read
 - **Your 22:35, Berit bent with a hand out:** thank you, and the cause was not the round. `world.js` `idle()` begins her marking hand once she has stood quiet long enough, and a player reading the line stands quiet. So: `bedIn` now drops her hands and fold as the bed leaves her, and while `w.bedOut` is set (either way) chapter five keeps `idle()` off. Seen on the flat figure from `from=corridor`, four stills through the line: she stands with her arms down, `walked by itself []`, `errors []`. The developer's chapter-five page has it; no look asked of you.
 - **Marit at the last door:** taken as holding on the modelled figure. The forearm out of the jamb at 6 s is yours, as you say.
