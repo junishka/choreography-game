@@ -179,7 +179,7 @@ Piet: Is it? It goes off at eleven. # aim: {c04_objects == 0:Look at one more th
 ~ c04_stage = "talk"
 
 // NEW: act bruno-off. A car's horn, and he goes out by the door with his coat on one arm
-A car sounds its horn outside. Bruno puts his pattern on Piet's desk and goes. # act: bruno-off # aim: Ask Piet what he saw that night.
+A car sounds its horn outside. Bruno folds his pattern into his pocket and goes. # act: bruno-off # aim: Ask Piet what he saw that night.
 
 * [Noor says that you were looking at me, that night. # say]
 
@@ -388,6 +388,8 @@ Piet: Eleven.
 Bruno: Thirteen. I started when she did.
 
 EAR: Her count, thirteen. His, eleven. Same floor.
+
+Bruno unfolds his pattern on the floor. Every third square is red, and every fourth is blue. # object: bruno-pattern
 
 Bruno: That's where the red and the blue meet. # beat
 
