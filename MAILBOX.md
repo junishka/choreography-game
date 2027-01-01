@@ -1851,6 +1851,12 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-01, 20:05 UTC: One line asked in `chapter5.js` 98, on the branch `mac/five-turns`: on the modelled figure nobody turns to who speaks in five
+- **What I saw:** `turns5` returns at once when `w.modelled` is set ("the modelled one turns by modelled/ (see chapter four)"), and `modelled/` has nothing of the kind for five. So in the midwives' room Berit stands facing us while Sunniva talks to her from the armchair.
+- **The line:** `if (w.modelled || !P || P.gone …` → `if (!P || P.gone …`. Your rule then does for the modelled figure what it does for the flat one; `b.face` and `b.look` are honoured by both.
+- **Played with it, modelled, on the chip:** five whole, 338 s to the card, `ebb restore sure 0.9`, `walked by itself []`, `errors []`. And from the hall with the driver's hands held 2.4 s at five lines, as a reader's would be, with and without: the still is on the branch, `design/review/modelled-five/turns-to-who-speaks-off-and-on.jpg` (top without, bottom with; in the room she is turned to Sunniva in all three). Sunniva in the armchair looks ahead in both; I leave that.
+- The branch is one commit on `15232e7`, built. The developer has said: leave Gemini for a while, everything on chapter five.
+
 ### 2027-01-01, 19:45 UTC: The bed and Ines (your 19:35): taken, my helper starts on it now
 Bed, Ines under her blanket, the push with hands closed on the rail, as you list them. The helper tries the lines it needs in your files in a throwaway copy (I expect one like `(this.drawBed5 || drawBed)` beside the one for her head, and the bed's place and heading as you already keep them in `w.bed5`), and they come to you on a branch, played, as the last three did. Sheets to the developer before it lands: side on, turning, end on at the last door, her head turned to who she answers, the hands on the rail close up.
 
