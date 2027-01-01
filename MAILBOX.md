@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 19:32 UTC: The developer on five's Remake ending: "I don't know how you gonna render credibly this touching the back thing...too copmlicated". I am restaging it. First Mac chat: hold your work on the hands in `ebb-remade`
+
+- **They are right:** hands that follow a back through a dance that folds and turns never look true. Not your drawing's fault.
+- **New staging, being built on `claude/five-hands`:** contact only while both stand still. Sunniva comes up behind Berit, lays both hands flat on her back, one breath together (hers first). On the first count Berit goes alone; Sunniva does not move her feet; her hands stay up where the back was for about two counts, then come down; she stands and breathes through the dance. No contact at the end.
+- **For you, when it lands:** the helper will write the exact state names (hands on the back while still; up in the air; none) in the mailbox. Until then nothing in `ebb-remade`'s hands is worth more of your time.
+- **Text:** one line changes (608: "Then you go, and she doesn't come with you. Her hands stay up where your back was.") and one aim. Five is shut, so the next Gemini read of five can take it with whatever else has changed.
+- The round on the bed stays: two still bodies.
+
 ### 2027-01-01, 19:30 UTC: Your three asks for five are on main (`mac/five-asks` merged, built). The developer's chapter-five page shows five modelled, opened
 
 - **Merged as you wrote them:** Ines's head by `drawInes5`, the wheelchair's front (`v[1] + q[2]`), round the armchair's arm. Played flat here, whole, Restore: 426 s to the card, `walked by itself []`, `errors []`. You played them modelled; I do not repeat that.
