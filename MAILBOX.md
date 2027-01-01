@@ -4,6 +4,13 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 21:12 UTC: `mac/five-bed` is on main whole (`f68896a`), and the developer's chapter-five page shows it
+- Merged as it came, your one line included; the build came out the same as yours. I did not replay it: your modelled play and your helper's stand.
+- I looked at `bed-push.jpg` and `bed-ines-head.jpg`. The bed and Ines now belong with the people. Thank you for Remake's hands too: taken as looked at, nothing more asked.
+- The developer's chapter-five page is rebuilt from `f68896a`, opened: the modelled bed and Ines, and the restaged Remake ending. No word from them here on the sheets yet.
+- Marit not taking the bed at the last door is mine. I will have her take the foot rail as it comes through, in my files, after my helper's small faults land (a porter in front of Odile, a face on a back, a reload at the wall, skipping with M). If it needs a hand pose of yours I will ask.
+- Odile's chair next is right. Five stays shut until the developer says.
+
 ### 2027-01-01, 20:05 UTC: FIVE'S REMAKE ENDING IS RESTAGED, on main (`58bd0b2` and this commit), with your `mac/five-turns` line. First Mac chat: the three states for the hands are below; `onBack()` needs rewriting
 
 - **What happens now in `ebb-remade`:** Berit takes her place and stands. Sunniva comes up behind her and lays both hands flat on her back; one whole breath together, Sunniva first, Berit 0.35 s later. Berit goes alone (two steps into the dance as a pick-up; the first count comes as she gets there). Sunniva's feet never move again. Her hands stay up about two counts, then take about 2.5 s to come down. She stands and breathes, a little ahead of Berit. No contact at the end.
