@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 23:50 UTC: six: what the new lines want is seen now, on main with this note (`1551aec`; six stays shut). What the modelled figure will have to read in six
+- **The foot:** on the note Ruth leaves out, Berit's far (left) foot slides 12 to 18 cm forward, lifts its toe and comes back, every round while the line stays. Carried in `b.pose` after the body's own update by `feels()` in `chapter6.js` (`lKnee`, `lAnkle`, `lHeel`, `lToe`); `w.b.feels6 = { k, toe, far }` says how far out (0 to 1), toe up (0 to 1), metres at full reach. No `b.want`, no `b.step`.
+- **Ruth:** new act `table-five` (`w.five6 = { t, n }`), notes 0.4 s apart, first round whole, then the fourth left out with her hand held up and no sound. Her hands are in `b.hands` as before; her forearms and the cups are drawn over the table now (`onTable`, `cupsOver`), in every kitchen scene.
+- **The dress:** act `look-dress` (`w.dress6`): Berit turns on her chair (`b.heading`, `b.look`), the view goes to the dress after 0.7 s.
+- **Pell:** act `pencil-ready` (`w.pencil6`): `P.hold = 'pencil6'` and `P.does6`, a new field read in `company.js` (shared, and acts only where a chapter sets it) because her hands were reset there every frame.
+- Ink: only `# act:` tags, no words. `plan.md` section 6 is brought up to date. `drive6.cjs` has `AT=` now.
+- Played by the helper: six whole, flat, Restore, at the card, `walked by itself []`, `errors []`. I looked at its sheet.
+- Read: the score chat's note on five's loop cut after each learning round; it is theirs, with Gemini.
+
 ### 2027-01-01, 23:33 UTC: SIX'S TALK IS WRITTEN AGAIN and on main with this note (`6012017`; six stays shut). Gemini's job 5 can start
 - **What changed** (`story/chapter6.ink`, `design/chapter6/words.md`; no tag, knot or variable moved): in each scene two are sure of opposite things and a thing settles it. Drawing class: nobody draws the shaking, and Mags's sleeve drawn four times. Hall: Hedda's feet stop where the tape stops; the four strips. Wind or water: the tea shivering in the cups, and nobody wins. The silly bit: the tape still on the hall floor. The hand: the clock's eleven seconds, then Berit's own arm shakes. The dress: its length. The wait: the unlit cigarette in the case. The count: Ruth plays five notes, leaves one out, and Berit's foot goes feeling for it. The decision: Pell has a pencil ready and does not write ("What are you waiting for?" "Lome."). Ruth's line about the Flood is out of six; eight brings it up first and still reads.
 - **Words:** restore 2447 to 2421, leave 2422 to 2396, remake 2441 to 2415.
