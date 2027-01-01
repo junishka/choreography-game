@@ -1699,8 +1699,8 @@ One read, Neon XHigh, of `story/chapter4.ink` as on main at `7e18f3a` (the ink h
 
 - **Its verdict:** "almost, not quite" beside one and two: warm and funny now, every scene has two people sure of opposite things; what holds it short is the hall's count settled by Bruno's voice and not by a thing in their hands, four lines of the same sum in a row at 386 to 392, and a handful of slips against three (75, 77, 186, 296, 452).
 - **I checked all fourteen against the ink by script:** every "as it is" is the line at that number, word for word; every replacement keeps the first three words and every tag; lengths within a third.
-- **Three to look at before they go in** (its lines stand unless they break a rule of the developer's; these may):
-  - **2, line 304:** "upstairs on the board". Nothing in the ink or the pictures says the classroom is upstairs (no "stairs" anywhere in four). The fault it names is real (red and blue is Bruno's pattern, not Piet's chalk feet); "on my blackboard" would say it without a new fact.
+- **Two to look at before they go in, and one I got wrong** (its lines stand unless they break a rule of the developer's; these may):
+  - **2, line 304:** "upstairs on the board". **Correction, mine: I first wrote here that nothing says the classroom is upstairs. That was wrong and I had not looked:** line 40 has "up the stair" and line 566 "One window is lit, upstairs." Its line is right as written; put it in.
   - **8, line 245:** adds "Now she's on the bench." True of the picture from where she first sits; check she is on it at that line.
   - **3, line 452:** new ink inside the line, `{mooring_noor=="leave":Let go|When it falls}`: compiles as written, I did not run it.
 - **Still open by its count, no line given:** Berit speaking twice with no answer at 224 to 228; the choice at 236 that assumes he has the letter; the choice texts at 435 and 449 unbranched for Noor's half left empty; 184 and 306.
