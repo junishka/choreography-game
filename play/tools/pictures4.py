@@ -8,6 +8,7 @@
 #   late-chalk         the chalk lines of the close picture of the blackboard, without the board. The blackboard on the wall is empty on purpose, and the game lays them on it, small
 #   school-street      the street outside, as the developer made it, with the paper round it and the ruled frame cut off. 1868 by 870: its pixel 0, 0 is 66, 65 of the picture as it was made
 #   hopscotch-lit      the hopscotch out of the developer's second picture of the street, in which it is alight, with its sparks and what of it is seen in the wet road. The rest of that picture is the first one again. Laid over the first while the thing is offered to be looked at (chapter4-walk.js)
+#   window-view        what is seen from the classroom's window, as the developer made it, with the paper round it and the inked frame cut off. 1912 by 770: its pixel 0, 0 is 44, 44 of the picture as it was made (chapter4-window.js)
 #   *-line             nothing, 4 by 4: it tells the game that a place is a finished picture (the same as in pictures3.py)
 # All places are in pixels of the pictures, 2000 by 1125.
 import os
@@ -112,6 +113,9 @@ lit = Image.open(os.path.join(IN, 'school-street-source-2.jpg')).convert('RGB').
 soft_edge = Image.new('L', lit.size, 0)
 ImageDraw.Draw(soft_edge).rectangle((6, 5, lit.width - 7, lit.height - 6), fill=255)
 put(lit, soft_edge.filter(ImageFilter.GaussianBlur(2)), 'hopscotch-lit')
+
+# ---- out of the window ----
+Image.open(os.path.join(IN, 'window-view.jpg')).convert('RGB').crop((44, 44, 1956, 814)).save(os.path.join(OUT, 'window-view.jpg'), quality=95)
 
 for name in ('piet-classroom-line', 'school-hall-line'):
     Image.new('RGBA', (4, 4), (0, 0, 0, 0)).save(os.path.join(OUT, name + '.webp'), lossless=True, exact=True)

@@ -84,7 +84,7 @@ These six are a matter of a name. The other handling takes in `../story/dance-li
 
 - **Speech** is lettered beside whoever says it, and the page keeps the record (`letter()` and `placeStrip()` in `main.js`). Narration stays on the page.
 - **Lines that arrive by themselves**: any line with `# auto`, and the last line before a choice. Space still hurries them.
-- **Optional looks**: a spot with no choice on it is offered with the L key when she is near, if its bark has a `name` (what the page offers) and a `look` (what is said). Once each. Nothing depends on them.
+- **Optional looks**: a spot with no choice on it is offered with the L key when she is near, if its bark has a `name` (what the page offers) and a `look` (what is said). Once each, unless the spot has `again`. Nothing depends on them. One of them opens a picture of its own: out of the window in Piet's classroom (`src/chapter4-window.js`), a view that is moved with the arrows and left with space. Where each thing is in that picture is the table at the top of the file; what is said of it is under `window-` in `bark_piet_classroom`.
 
 The chapter starts where the ink does, at `training_room`. `?test=shop` and `?from=street` start at the knot `slice_opening`, which says in short what the first two scenes play out.
 

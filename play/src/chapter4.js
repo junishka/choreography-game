@@ -26,6 +26,7 @@ import { ENDINGS4, CLOSE4 } from './chapter4-words.js';
 import { PEOPLE4, place4, go4, walk4, seat4, aside4, stay4, walking4, lift4, wrist4, drawPerson4, drawRope4, noise4 } from './chapter4-people.js';
 import { coatOff, coatOn, coatWait } from './chapter3-coat.js';
 import { begin4, watch4On, endWatch4, watch4View, farEnd } from './chapter4-watched.js';
+import { joinWindow4 } from './chapter4-window.js'; /* the look out of the classroom window */
 import { joinWalk4 } from './chapter4-walk.js'; /* the street outside the school: it puts itself into SETS4 */
 import { OTHERS } from './company.js';
 import PIET from '../art/front/piet.webp';
@@ -434,5 +435,6 @@ if (FOUR) {
     w.early4 = w.t;
     w.remark(door || 'thing', 'early');
   }, true);
+  joinWindow4(W);
   joinWalk4(W); joinBeside(W); void TO4; void stay4; void smooth;
 }
