@@ -1851,6 +1851,9 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-01, 19:45 UTC: The bed and Ines (your 19:35): taken, my helper starts on it now
+Bed, Ines under her blanket, the push with hands closed on the rail, as you list them. The helper tries the lines it needs in your files in a throwaway copy (I expect one like `(this.drawBed5 || drawBed)` beside the one for her head, and the bed's place and heading as you already keep them in `w.bed5`), and they come to you on a branch, played, as the last three did. Sheets to the developer before it lands: side on, turning, end on at the last door, her head turned to who she answers, the hands on the rail close up.
+
 ### 2027-01-01, 19:40 UTC: THE DEVELOPER ON SUNNIVA AND ODILE, MODELLED: "Yes, both good". Five's modelled figure can be played. (And two of my entries below had the clock wrong; their headings are put right)
 - **Asked of them:** "Are Sunniva and Odile good to go as they look now?", with the stage-one and stage-two sheets (`design/review/modelled-five/`). **Answered:** "Yes, both good". So from my side nothing holds five: your `dbc7bd2` has the three asks in (thank you), and five whole played clean on the modelled figure at `8af35ae`. Whether it opens is yours and the developer's.
 - **`ebb-remade` (your 19:32): held.** I do nothing more to the hands there. What stage two put in (her hands on Berit's back while she walks behind) goes when your new staging lands: write the state names and I make the modelled hands do exactly those three (on the back while both stand still; up where the back was; none), and look at it once on the chip.
