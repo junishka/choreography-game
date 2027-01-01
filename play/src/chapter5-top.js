@@ -1,31 +1,31 @@
 // "From the top", in the hall: everything Berit has got back so far in one run, frames 161 to 2932. It is chapter two's run (top.js) with three things after it:
 //   Mooring, her half   1590 to 2182, with the keys of chapter three
-//   Mooring, his half   2183 to 2561. Its rounds are not made yet, so it is danced through with one key held, as the first chapter's parts are: a hold of four and a hold of twelve. WHEN CHAPTER FOUR HAS ITS KEYS put them in PARTS instead of the two lines marked HIS HALF
+//   Mooring, his half   2183 to 2561, with the keys of chapter four
 //   Ebb                 2562 to 2932. It isn't counted as the rest is, so it is a round of its own (Phrase5) that takes over in the middle of the movement: this.inner5. To let go of the last hold is the first breath out
-// The music: the cue `top-ebb` when the score has one. Until then `top-mooring-noor` plays to its end and the rest is danced to nothing, by the page's own count
+// The music: the cue `top-ebb` when the score has one. Until then `top-mooring-piet` plays to the end of his half, and Ebb is danced to the breath alone
 import { TUNE } from './tuning.js';
 import { Top, TOP } from './top.js';
 import { heart } from './heart.js';
 import { KEYS3, HELD3, row3 } from './chapter3-phrase.js';
 import { COUNT3, COUNTS3, SUNG3, FROM3, TO3 } from './chapter3-clip.js';
+import { KEYS4, COUNT4, SUNG4 } from './chapter4-phrase.js';
 import { Phrase5, PHRASES5, fits5 } from './chapter5-phrase.js';
 import { pose5, begins5, SUNG5, FIRST5 } from './chapter5-clip.js';
 import { step5, at5 } from './chapter5-move.js';
 
-const hold = n => Object.fromEntries(Array.from({ length: n }, (_, i) => [i + 1, { do: i ? 'on' : 'press', key: 'space' }])), HIS = { stretch: 'mooring-piet', beat: .8, way: 'held' };
+const HIS = { stretch: 'mooring-piet', beat: SUNG4 }, NEXT = { 1: { do: 'press', key: 'left', word: 'over' }, 2: { do: 'on', key: 'left' }, 3: { do: 'on', key: 'left' }, 4: { do: 'press', key: 'right', word: 'back' }, 5: { do: 'on', key: 'right' } }; /* NEXT: the first of Ebb, to be seen coming */
 const PARTS = [
   ...TOP.map(({ mark, with: _, ...p }) => p),
   { frames: [FROM3, TO3], per: COUNT3, counts: COUNTS3, way: 'steps', keys: KEYS3, stretch: 'mooring-noor', beat: SUNG3, mark: 'mooring' },
   { ...HIS, frames: [TO3, TO3 + 1], per: .5, counts: 2, way: 'rest' }, /* the film is cut here, and a piece of the movement with it: she comes round into the next shape in two counts */
-  { ...HIS, frames: [2183, 2279], per: 97 / 4, counts: 4, keys: hold(4) }, /* HIS HALF */
-  { ...HIS, frames: [2280, FIRST5 - 1], per: 282 / 12, counts: 12, keys: hold(12) }, /* HIS HALF */
+  { ...HIS, frames: [2183, FIRST5 - 1], per: COUNT4, counts: 16, way: 'steps', keys: KEYS4 },
 ];
 const HALL = { left: -2.16, right: 5.15 }; /* how far her feet go to each side of where she begins, over the whole of it, in metres */
 
 export class Top5 extends Top {
   constructor(w, id, data, o) {
     w.goes ||= () => {}; const D = w.set.dance; w.set.marks = { mooring: { x: D.x, z: D.z } }; super(w, id, { parts: PARTS, ...data }, o); delete w.set.marks; w.topped = null;
-    const full = fits5(w, 'top-ebb') || !!w.sound.score?.listCues?.()['top-ebb']; this.cue5 = full ? 'top-ebb' : 'top-mooring-noor'; this.full5 = full;
+    const cues = w.sound.score?.listCues?.() || {}; this.cue5 = ['top-ebb', 'top-mooring-piet'].find(c => cues[c]) || 'top-mooring-noor'; this.full5 = this.cue5 !== 'top-mooring-noor'; /* whether it goes on to the end of what is counted */
     for (const P of new Set(this.parts.map(p => p.place))) { const own = P.own; P.own = (w, q, f) => { if (f < FROM3) own(w, q); }; }
     { const s = begins5(w, this.parts[0].frames[0], this.parts[0].place), dx = (w.set.width + (w.set.from || 0)) / 2 - (s.x + (HALL.left + HALL.right) / 2), dz = (w.set.top5 ?? 2.75) - s.z; for (const P of new Set(this.parts.map(p => p.place))) { P.x += dx; P.z += dz; } } /* all of it in the middle of the hall */
     this.last = this.parts.at(-1); this.moor = this.parts.find(p => p.stretch === 'mooring-noor'); this.stand = this.startAt = begins5(w, this.parts[0].frames[0], this.parts[0].place); this.z5 = this.stand.z; w.line5?.(); /* the six go and stand along the lifts */
@@ -53,7 +53,7 @@ export class Top5 extends Top {
   show() { const b = this.w.b; if (this.inner5 || this.state === 'place' || this.over === 'done' && !b.clip5) return; const p = this.part; this.f = this.frame(); const moving = this.running && !this.over && !this.hang; if (this.running) this.frames.push(this.f); b.clip5 = { f: this.f, place: p.place, own: this, loud: moving ? .4 : 0, join: 1, end: this.over ? this.last.frames[1] : 0 }; }
   // the last count of his half is over, and she is in the first shape of Ebb
   finish() {
-    if (this.over || this.inner5) return; const w = this.w, by = this.data.kind === 'heart' || this.data.heart, o = { ...this.o, finish: () => {} }; this.g = this.end; this.frames.push(FIRST5);
+    if (this.over || this.inner5) return; const w = this.w, by = this.data.kind === 'heart' || this.data.heart, o = { ...this.o, finish: () => {} }; this.g = this.end; this.frames.push(FIRST5); if (this.cue5 === 'top-mooring-piet') w.after_(3, () => { if (w.sound.playing(this.cue5)) w.sound.cue('off'); });
     const P = this.last.place, I = this.inner5 = new Phrase5(w, this.id, { ...PHRASES5['ebb-six'], pace: SUNG5, cue: null, off: {}, place: P, from: 1, heart: by ? 1 : 0, kind: this.data.kind }, o); if (TUNE.pressMode) I.virtual = { space: by ? true : false }; I.outer = this;
     const end = I.finish.bind(I); I.finish = v => { if (I.over) return; end(v); this.over = 'done'; w.keys.left = w.keys.right = false; w.after_(1.6, () => { this.done = w.t; this.o.finish(null); }); };
   }
@@ -61,14 +61,14 @@ export class Top5 extends Top {
   leave() { this.over = 'left'; this.o.finish(null); }
   take({ over }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => this.o.finish(null)); }
   view() { const w = this.w, z = this.z5; if (this.data.kind === 'heart') return super.view(); if (this.g < this.parts.find(p => p.stretch === 'herring').at - .5 && !this.inner5) return w.hold_([[{ x: this.stand.x - 1.7, z }, .3, 0], [{ x: this.stand.x + 2.2, z }, 0, .3]], .46); return w.hold_([[w.b, 1.25, 1.25]], .46); }
-  // ---- the slip: chapter two's counts, then chapter three's own, then holds, and then the line of the breath ----
+  // ---- the slip: chapter two's counts, then chapter three's own, then chapter four's, and then the line of the breath ----
   get mooring() { return this.running && this.c > .4 && this.g < this.moor.end + .5; }
   strip() { return null; }
   strip3() {
-    if (this.inner5) return null; const S = super.strip(), [, names] = this.telling(), at = this.moor.at, lit = this.mooring ? Math.max(0, Math.min(25 /* past the last of them none is lit */, (names ?? this.lit()) - at + 1)) : 0, g = this.g - at + 1, to = this.moor.end;
-    return { ...S, list: [...S.list.slice(0, at).map(q => ({ ...q, wide: 41 })), ...row3(KEYS3, 1, 24, lit, n => n < lit || g > 24.5 || lit > 0 && this.asks.some((a, i) => a.at === at + n - 1 && (i < this.k || a.hit)) && g > n - .5, k => this.held(k)), ...S.list.slice(to).map(q => ({ ...q, wide: 41 }))] };
+    if (this.inner5) return null; const S = super.strip(), [, names] = this.telling(), at = this.moor.at, lit = this.mooring ? Math.max(0, Math.min(25 /* past the last of them none is lit */, (names ?? this.lit()) - at + 1)) : 0, g = this.g - at + 1, to = this.moor.end, his = this.last.at, L = S.list.slice(his), lit4 = L.findIndex(q => q.lit) + 1;
+    return { ...S, list: [...S.list.slice(0, at).map(q => ({ ...q, wide: 41 })), ...row3(KEYS3, 1, 24, lit, n => n < lit || g > 24.5 || lit > 0 && this.asks.some((a, i) => a.at === at + n - 1 && (i < this.k || a.hit)) && g > n - .5, k => this.held(k)), ...S.list.slice(to, his).map(q => ({ ...q, wide: 41 })), ...row3(KEYS4, 1, 16, lit4, n => L[n - 1].was, k => this.running && this.held(k)).map((q, i) => ({ ...q, gap: i % 4 === 0 })), ...row3(NEXT, 1, 5, 0, () => false, () => false).map((q, i) => ({ ...q, gap: i === 0 }))] };
   }
-  telling() { const T = super.telling(); if (this.over) return T; if (this.state === 'ready' && !this.clear()) return ['They are going to the lifts.']; if (this.g > this.end - .6) return [TUNE.pressMode ? 'Press space to let go, and press ←.' : 'Let go of space, and hold ←.', T[1]]; const n = Math.floor(this.c + .5); if (!this.hang && this.running && n >= 9 && n <= 12 && !this.any()) return ['Stay up. Press nothing.', T[1]]; return T; }
+  telling() { const T = super.telling(); if (this.over) return T; if (this.state === 'ready' && !this.clear()) return ['They are going to the lifts.']; if (this.g > this.end - .6) return [TUNE.pressMode ? 'Press → to let go, and press ←.' : 'Let go of →, and hold ←.', T[1]]; const n = Math.floor(this.c + .5); if (!this.hang && this.running && n >= 9 && n <= 12 && !this.any()) return ['Stay up. Press nothing.', T[1]]; return T; }
 }
 const Heart = heart(Top5);
 export class TopHeart5 extends Heart { strip() { return this.inner5 ? null : super.strip(); } key(k, on) { if (this.inner5) return this.inner5.key(k, on); super.key(k, on); } }

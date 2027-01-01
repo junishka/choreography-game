@@ -24,7 +24,7 @@ VAR c05_stage = "night"
 === lift_hall ===
 
 // NEW: scene lift-hall, and act lift-opens. Sunniva is in the lift from the first frame that the doors are open
-The lift comes down by itself, and opens. There's a woman in it with a cup of tea in each hand. # chapter: Ebb # scene: lift-hall # way: The hospital, Wednesday night, at ten to one. # music: off # act: lift-opens # aim: Get to the lift.
+The lift comes down by itself, and opens. There's a woman in it with a cup of tea in each hand. # chapter: Ebb # scene: lift-hall # way: The hospital, Wednesday night, at ten to one. # music: off # act: lift-opens # aim: Find Sunniva, who danced Ebb.
 
 Sunniva: Oh, no.
 
@@ -35,7 +35,7 @@ Sunniva: I can't. I've got my hands full. # act: lift-shuts
 
 HANDS: She did that with her elbow.
 
-You work in the basement here, and Sunniva Krall is a midwife, three floors up. She danced Ebb, the fourth part of Inward. # aim: Take the other lift, and find Sunniva.
+You work in the basement here, and Sunniva Krall is a midwife, three floors up. She danced Ebb, the fourth part of Inward. # aim: Take the other lift, and go up to Sunniva.
 
 * [Take the other lift. # at: lift-two]
 
@@ -51,9 +51,9 @@ All the lamps are turned down. Somebody is humming, a long way along. # scene: m
 * [Go along to the humming. # at: ward-door]
 
 // NEW: act bed-out. Sunniva comes out of a door backwards, pulling a bed with Ines in it
-- Sunniva comes out of a door backwards, with a bed. # act: bed-out # music: off
+- Sunniva comes out of a door backwards, with a bed. # act: bed-out # music: off # aim: Help Sunniva with the bed.
 
-Sunniva: Take that end. You're the one who teaches it.
+Sunniva: Take that end. You're the one who teaches people to push beds.
 
 Berit: You shut the lift on me.
 
@@ -114,7 +114,9 @@ Sunniva: If it was, I'll say so. And don't stare. It's only me breathing, with s
 * [Watch Ebb. # at: watch-ebb]
 
 // NEW: dance ebb-warped, frames 2562 to 2611 and held there. She breathes in as she goes down, and stays gripped
-- She goes low to one side, and low to the other, and there she sticks, with her shoulders up. # dance: ebb-warped memory=0.1 at=lino # aim: Watch what Sunniva does with her breath.
+- She stands on the bare lino and takes a big breath in. # dance: ebb-warped memory=0.1 at=lino # aim: Watch what Sunniva does with her breath.
+
+Low to one side, and low to the other, and there she sticks, with her shoulders up.
 
 Sunniva: And then there's more. I can never get out of that bit.
 
@@ -128,7 +130,9 @@ Berit: I saw it every day from the side. It looked like somebody putting down he
 A bell rings, and a red lamp comes on over the door. # act: call-bell
 
 // NEW: act sunniva-out
-Sunniva: That's not Ines, that's number four. Sit anywhere. Don't touch the. # act: sunniva-out # aim: Look at two things in the room until Sunniva comes back.
+Sunniva: That's not Ines, that's number four. Sit anywhere. And don't touch the. # act: sunniva-out # aim: Look at two things in the room until Sunniva comes back.
+
+She's gone before she says what.
 ~ c05_stage = "things"
 
 -> things
@@ -181,7 +185,7 @@ EAR: Still going. # aim: Look at one more thing.
 // NEW: act sunniva-back
 Sunniva: Ice. She wanted ice. Where was I? # act: sunniva-back # aim: Find out what is wrong with Sunniva's Ebb.
 
-Berit: "Don't touch the."
+Berit: You said, "Don't touch the."
 
 Sunniva: And did you?
 
@@ -206,11 +210,11 @@ Berit: I'm lying down.
 Sunniva: You're lying down and holding yourself up. There's a bed under you. It's paid for.
 
 // NEW: learn kind=breathe. Nothing moves but her back, and each long breath out lets her further down into Sunniva's hands
-Sunniva: Breathe in. And out, for longer, and let me have you. # learn: ebb-held kind=breathe with=sunniva # aim: Lie still and breathe with Sunniva. Let go for longer than you hold.
+Sunniva: Breathe in. And out, for longer, and let me take your weight. # learn: ebb-held kind=breathe with=sunniva # aim: Lie still and breathe with Sunniva. Let go for longer than you hold.
 
 + [Go on. # learned]
 
-- One of her hands has gone to your knee. It bends it, and straightens it, and stops.
+- One of her hands has gone to your knee. It bends it, and straightens it, and stops. # aim: Lie still, and let Sunniva look at your knee.
 
 Sunniva: Hm.
 
@@ -218,11 +222,11 @@ Berit: What's "hm"?
 
 Sunniva: Later.
 
-Berit: Then say the other thing again. What you said when I got heavy.
+Berit: Then what was it you kept saying, while I was breathing?
 
 Sunniva: "And out." I say it forty times a night.
 
-Berit: When you showed me Ebb, you breathed in to go down.
+Berit: When you showed me Ebb, you breathed in to go down. # aim: Show Sunniva what is wrong with her Ebb.
 
 * [Show her. Go down on one breath in. # voice: BREATH # at: exam-bed # do: hold]
     ~ heed_breath++
@@ -234,7 +238,7 @@ Berit: When you showed me Ebb, you breathed in to go down.
 // NEW: act palm-wall
 - She puts her hand flat on the wall, and waits. # act: palm-wall # beat
 
-Sunniva: Oh, for heaven's sake.
+Sunniva: Oh, for heaven's sake. I've been breathing it the wrong way round for twenty years.
 
 Sunniva: Get up. Get up, quick, before that bell goes.
 ~ c05_stage = "learn"
@@ -356,7 +360,7 @@ Berit: They tasted of mint.
 
 * [Take the tape off. # at: tin-lid # do: hold]
 
-- They're white and round, and they've gone a little yellow. The whole corridor smells of peppermint. # object: tin-open # beat
+- They're white and round, and they've gone a little yellow. The whole corridor smells of peppermint. # object: tin-open # beat # aim: Find out which tin you were given that night.
 
 Berit: So you gave me two peppermints.
 
@@ -374,9 +378,11 @@ Berit: How did you sleep?
 
 Sunniva: Till four the next afternoon. I thought it was grief. # beat
 
+Berit: So you had the tablets, and I had the mints.
+
 HANDS: Have one. They're still good.
 
-Berit: How long did you all wait for me?
+Berit: Then it wasn't my knee, and it wasn't you. How long did you all wait for me? # aim: Find out what else could have stopped you that night.
 
 Sunniva: As long as a contraction. About a minute.
 
@@ -422,13 +428,13 @@ Berit: How did you know that it was me?
 
 Mags: Nobody else stands behind people and looks at their feet.
 
-Oskar: One lift's stuck, and the other one's thinking about it. I've got a lady here for Eyes, at eight.
+Oskar: One lift's stuck, and the other one's thinking about it. I've got a lady here for the eye clinic, at eight.
 
 Berit: It's six.
 
 Oskar: She doesn't like to be late.
 
-Berit: Then you've got time. Don't turn round. All you have to do is breathe.
+Berit: Then you've all got time to help me with a dance. Don't turn round. All you have to do is breathe.
 
 Wen: How many?
 
@@ -494,7 +500,7 @@ Sunniva: {I'm off shift, and I'm not tired. From the top, or this once more?|Aga
 // NEW: act odile-speaks. She doesn't turn the chair, only her head
 Odile: One of you is a dancer, or a very careful burglar. # act: odile-speaks # aim: Find out who is in the wheelchair.
 
-It's the lady for Eyes. She hasn't turned round. # beat
+It's the lady for the eye clinic. She hasn't turned round. # beat
 
 Berit: Odile?
 
@@ -510,9 +516,9 @@ Berit: For you.
 
 Odile: I'm not in it. I only made it. Ask somebody who has to do it.
 
-Sunniva: Well, don't look at me. I've got two nights left, and a shoulder that won't go into a coat. # aim: Decide how Ebb will be done on the stage.
+Sunniva: Well, don't look at me. I've got two nights left before I retire, and a shoulder that won't go into a coat. # aim: Decide how Ebb will be done on the stage.
 
-Sunniva: Tell me I needn't.
+Sunniva: Tell me I needn't dance it.
 
 Berit: Do you want me to?
 
@@ -551,8 +557,8 @@ Sunniva: I want to hear what it sounds like. # try: ebb
 {
 - ebb == "restore":
     // NEW: dance ebb-restored
-    The porters turn their backs. She lets go, and for five breaths there's nobody in that uniform at all. # act: places-ebb # dance: ebb-restored memory=0.1 at=hall-floor # music: ebb-certain # aim: Watch Ebb, as it was.
-    She comes down on her left hand, and then on her right. She stays there till the air comes back. # beat
+    The porters turn their backs, and Sunniva walks into the middle. # act: places-ebb # dance: ebb-restored memory=0.1 at=hall-floor # music: ebb-certain # aim: Watch Ebb, as it was.
+    She does all five breaths, and comes down on her left hand, and then on her right. She stays there till the air comes back. # beat
     Odile: One of your hands came down before the other, Sunniva.
     Sunniva: The other one's retiring. # music: off
 - ebb == "leave":
@@ -564,8 +570,8 @@ Sunniva: I want to hear what it sounds like. # try: ebb
     Odile: It's very well attended.
 - else:
     // NEW: dance ebb-remade
-    Her hands are flat on your back. She breathes, and a moment later so do you. # act: places-ebb # dance: ebb-remade memory=0.1 at=hall-floor # music: ebb-remade # aim: Watch Ebb, with Sunniva's hands on your back.
-    At the end she doesn't come down with you. Her hands stay where your back was. # beat
+    Sunniva stands behind you, and puts both hands flat on your back. # act: places-ebb # dance: ebb-remade memory=0.1 at=hall-floor # music: ebb-remade # aim: Watch Ebb, with Sunniva's hands on your back.
+    She breathes, and a moment later so do you. When you run she doesn't come with you, and her hands stay up where your back was. # beat
     Odile: There are two of them, and one's late.
     Sunniva: That's her. She's meant to be. # music: off
 }
@@ -598,7 +604,7 @@ Sunniva: I was asleep. I'd had the wrong tin.
     Odile: Why didn't you?
 
 // NEW: act lift-opens again, on the other lift. Oskar takes the brake off
-- The lift opens. Oskar takes the brake off, and turns her round to go in backwards. # act: lift-for-odile
+- The lift opens. Oskar takes the brake off, and turns her round to go in backwards. # act: lift-for-odile # aim: Talk to Odile before the lift goes.
 
 Odile: Did you use my note, at least?
 

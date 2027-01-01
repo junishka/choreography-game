@@ -36,7 +36,7 @@ export const fit5 = S => { // the picture and its pieces are told how large they
 // The hall. The whole dance so far is danced here, 7.3 m from side to side: 0.9 m of floor is left at each end
 // lifts: where each opens, and where its two doors meet. plate: the little screen over it. Both on the picture
 export const liftHall = make('lift-hall', { k: 200, rows: [885, 990], ends: [150, 1860] }, ({ X, Z, spot, walk, at }) => ({
-  start: { x: X(300), z: walk, heading: 0 }, way: [X(1500), 1.2, walk], lamp: [X(1000), Z(930)],
+  start: { x: X(660), z: walk, heading: 0 } /* half way along the hall: from here she and the lifts are in one picture */, way: [X(1500), 1.2, walk], lamp: [X(1000), Z(930)],
   lifts: [{ x: [1233.4, 1347.4], m: 1290.6, plate: [1282.6, 493.4, 1306, 505.4] }, { x: [1411, 1522], m: 1466, plate: [1457.6, 493.4, 1481, 505.4] }], liftRows: [538.6, 848],
   stairs: { x: [1692.6, 1828], rows: [538.6, 860], leaf: ['hall-door', 1726, 532] },
   dance: { x: X(1050), z: 1.75 }, top5: 1.7, /* top5: how deep in the floor the run from the top begins */
@@ -115,7 +115,7 @@ export function below(w, g, V) {
   const A = ART[w.set.id + '-ground']; if (!A?.ready || !w.stripUp) return; const at = hole(w, V), n = A.img.width / w.set.wide, [a, y0] = at(0, 1032), [b, y1] = at(2000, 1124.5), h = y1 - y0; g.drawImage(A.img, 0, 1032 * n, A.img.width, 92.5 * n, a, y0, b - a, h);
   const s = 58 * n, e = h / 92.5 * 58; for (let i = 0; i < 3; i++) { g.save(); g.translate(0, y1 + e * i - .5); if (i % 2 === 0) { g.translate(0, e); g.scale(1, -1); } g.drawImage(A.img, 0, 1066 * n, A.img.width, s, a, 0, b - a, e + .7); g.restore(); }
 }
-export function pool(w, g, V, x, z, k) { if (k < .01) return; const A = w.at(z), X = A.x(x), Y = A.y(0, z), G = g.createRadialGradient(0, 0, 0, 0, 0, 1); G.addColorStop(0, `rgba(255,244,206,${.72 * k})`); G.addColorStop(.7, `rgba(255,238,190,${.46 * k})`); G.addColorStop(1, 'rgba(255,238,190,0)'); g.save(); g.translate(X, Y); g.scale(1.75 * A.S, .58 * A.S); g.fillStyle = G; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore(); }
+export function pool(w, g, V, x, z, k) { if (k < .01) return; { const at = hole(w, V), [a, y0] = at(80, 111), [b, y1] = at(1920, 1014); g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = .62 * k; g.fillStyle = '#5d6884'; g.fillRect(a, y0, b - a, y1 - y0); g.restore(); } /* the rest of the hall goes darker, or nobody would see that there is a light */ const A = w.at(z), X = A.x(x), Y = A.y(0, z), G = g.createRadialGradient(0, 0, 0, 0, 0, 1); G.addColorStop(0, `rgba(255,244,206,${.72 * k})`); G.addColorStop(.7, `rgba(255,238,190,${.46 * k})`); G.addColorStop(1, 'rgba(255,238,190,0)'); g.save(); g.translate(X, Y); g.scale(1.75 * A.S, .58 * A.S); g.fillStyle = G; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore(); }
 
 // ---- things with a size of their own that can be turned: a list of flat pieces in metres, seen from where we sit ----
 const clip0 = (q, open) => { const r = [], n = q.length; q.forEach((a, i) => { const b = q[(i + 1) % n], end = open && i === n - 1, k = a[2] / (a[2] - b[2]), c = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, 0]; if (a[2] >= 0) { r.push(a); if (b[2] < 0 && !end) r.push([...c, 1]); } else if (b[2] >= 0 && !end) r.push(c); }); return r; }; /* a corner with a fourth number has no line after it */

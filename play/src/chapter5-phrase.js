@@ -31,6 +31,7 @@ const way = p => (((p - 1) % 9) + 9) % 9; /* 0 to 9 within a breath */
 export const breathAt = p => { const q = way(p); return q < 5 ? { way: 'out', u: q / 5, full: 1 - smooth(0, 1, q / 5) } : { way: 'in', u: (q - 5) / 4, full: smooth(0, 1, (q - 5) / 4) }; };
 const nine = p => Math.floor((p - 1) / 9), outAt = b => b * 9 + 1, inAt = b => b * 9 + 6;
 
+export const round5 = w => { const D = w.set.dance, z = w.set.z[1]; return w.hold_([[{ x: D.x - 3.35, z }, .2, 0], [{ x: D.x + 1.9, z }, 0, .3]], .46); }; /* all of it, with everybody who stands round her, and the picture stays where it is */
 const both = { full: 'off1', on: 'off1', early: 'off2', soon: 'off2', empty: 'off3', arrow: 'off3', tap: 'off3' };
 export const PHRASES5 = {
   'ebb-one': { pulses: [1, 9], pace: LEARN5, by: 1, off: both },
@@ -41,7 +42,7 @@ export const PHRASES5 = {
   'ebb-six': { pulses: [1, 45], pace: SUNG5, six: 1, off: { full: 'off1', on: 'off1', soon: 'off2', early: 'off2', empty: 'off3', arrow: 'off3', tap: 'off3' } },
 };
 PHRASES5['ebb-again'] = { ...PHRASES5['ebb-six'], off: { ...PHRASES5['ebb-six'].off, soon: 'off3' } };
-for (const k in PHRASES5) PHRASES5[k].cue = 'learn-ebb'; PHRASES5['ebb-six'].cue = PHRASES5['ebb-again'].cue = 'ebb-certain';
+for (const k in PHRASES5) { PHRASES5[k].cue = 'learn-ebb'; PHRASES5[k].wait = PHRASES5[k].six ? 'They are going to their places.' : 'Sunniva is coming to stand beside you.'; } PHRASES5['ebb-six'].cue = PHRASES5['ebb-again'].cue = 'ebb-certain';
 
 // The score still has Ebb in four nines, and the dance is five. A cue is used once it says of itself `pulses: 45`; until then the round is danced to the breath alone. (ebb-hum is used as it is)
 export const fits5 = (w, cue) => { try { return !!cue && w.sound.score?.listCues?.()[cue]?.pulses === PULSES5; } catch { return false; } };
@@ -78,7 +79,7 @@ export class Phrase5 {
     if (on && k === 'up' || on && this.taps.some(t => t.key === k)) { const t = this.taps.find(t => t.key === k && !this.tapped[t.n] && (this.hang?.what === 'tap' ? this.hang.n === t.n : Math.abs(p - t.n) <= HALF + .1)); if (t) { this.tapped[t.n] = 1; this.bad = null; return; } if (!this.segs.some(s => s.key === k)) return this.wrong(k); }
     if (TUNE.pressMode && on && !this.heart) { if (k === 'space') V.space = !V.space; else { const was = V[k]; for (const a of ARROWS) V[a] = false; V[k] = !was; } } else if (TUNE.pressMode && on && k === 'space') V.space = !V.space;
     if (this.heart) return;
-    if (k === 'space' && on && this.held('space') && this.state === 'run') { const b = nine(p), at = inAt(b); if (p > outAt(b) + HALF && p < at - HALF) { this.soonAt = at; this.wrongs++; this.bad = { t: 1.8, text: 'Not yet. Let go.' }; this.say('soon', p); } }
+    if (k === 'space' && on && this.held('space') && this.state === 'run') { const b = nine(p), at = inAt(b); if (p > outAt(b) + HALF && p < at - HALF) { this.soonAt = at; this.wrongs++; this.bad = { t: 1.8, text: 'Not yet. Let go.', to: at - .4 }; /* and not a moment into the breath in, when it would be the wrong thing to do */ this.say('soon', p); } }
     if (k === 'space' && !this.held('space') && this.running && way(p) >= 5 && this.p > this.p0 + .05) { const end = outAt(nine(p) + 1); if (p < end - HALF && p > end - 4 + .15) { this.roughs[nine(p)] = this.rough = end; this.say('early', p); } } /* the rest of it she takes by herself */
     if (on && k !== 'space' && this.running && !this.segs.some(s => s.key === k && p > s.a - 1.2 && p < s.b + .2)) this.wrong(k);
   }
@@ -112,7 +113,7 @@ export class Phrase5 {
   beat() { if (!this.cue || !this.w.sound.playing(this.cue)) return 0; const c = this.w.sound.counts(); if (c == null) return 0; const d = c * 2 - (this.p - this.p0); return d - Math.round(d); } /* how far the music's pulse is from hers. A wait moves her by whole pulses against it */
 
   update(dt) {
-    const w = this.w, b = w.b; this.idle += dt; if (this.bad && (this.bad.t -= dt) <= 0) this.bad = null; this.grace = this.pace > .45 ? HALF : HALF; if (this.over) { this.show(dt); return; }
+    const w = this.w, b = w.b; this.idle += dt; if (this.bad && ((this.bad.t -= dt) <= 0 || this.p >= this.bad.to)) this.bad = null; this.grace = this.pace > .45 ? HALF : HALF; if (this.over) { this.show(dt); return; }
     const here = this.here(dt);
     if (this.state === 'place') {
       const S = this.stand, dx = S.x - b.x, dir = w.keys.left || w.keys.right; this.near = Math.abs(dx) < .55; if (!this.auto && (!this.near || dir)) this.last_ = null;
@@ -167,7 +168,7 @@ export class Phrase5 {
   kept() { return { over: !!this.over || !!this.auto, value: this.auto ? this.o.most ?? .7 : this.value ?? null }; }
   take({ over, value }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(value); }); }
   view() {
-    const w = this.w; if (this.heart) return w.hold_([[w.b, 1.05, 1.05]], .5); if (this.six) return w.hold_([[w.b, 1.9, 1.9]], .43);
+    const w = this.w; if (this.heart) return w.hold_([[w.b, 1.05, 1.05]], .5); if (this.six && !this.data.from) return round5(w); if (this.six) return w.hold_([[w.b, 1.9, 1.9]], .43);
     const L = [[w.b, 1.2, 1.2]]; if (this.by) L.push([this.by.P.b, .9, .9]); return w.hold_(L, this.p > 40.5 ? .4 : .46); /* the tracking is weakest in the last four pulses, and we don't look at them closely */
   }
 
@@ -175,13 +176,13 @@ export class Phrase5 {
   saying() {
     if (this.over || this.auto) return ''; const press = TUNE.pressMode, Hold = this.Hold, H = this.hang, p = this.p, off = press ? 'Press space to let go.' : 'Let go of space.';
     if (this.state === 'place') return this.near ? '' : aimed(this.data.walkTo || 'Walk to the cross on the floor.', this.w.where?.dir);
-    if (this.heart) { if (this.state === 'ready') return ''; return H ? `${Hold} space to go on.` : ''; }
+    if (this.heart) { if (this.state === 'ready') return this.came ? '' : this.data.wait || ''; return H ? `${Hold} space to go on.` : ''; }
     if (this.state === 'ready') return !this.came ? this.data.wait || '' : way(this.p0) < 5 ? `${Hold} space to breathe in.` : 'Press space to begin.';
     if (this.state === 'lead') { if (H?.what === 'lead') return `${press ? 'Press' : 'Keep holding'} space until you are full.`; const n = Math.floor(p - this.lead); return COUNT_IN[clamp(way(this.p0) < 5 ? n + 1 : n, 0, 4)]; }
     if (H && H.t > .12) switch (H.what) {
-      case 'full': return `You're full. ${off}`; case 'empty': return `${Hold} space when you want the air back.`; case 'arrow': return `${Hold} ${NAME[H.key]}${H.again ? ' again' : ''}.`; case 'tap': return `Press ${NAME[H.key]}.`; case 'on': return `Let go of ${NAME[H.key]}.`;
+      case 'full': return `You're full. ${off}`; case 'empty': { const s = this.segs.find(s => p >= s.a && p < s.b - HALF && !this.held(s.key)); return s ? `${Hold} space and ${NAME[s.key]}.` : `${Hold} space when you want the air back.`; } case 'arrow': return `${Hold} ${NAME[H.key]}${H.again ? ' again' : ''}.`; case 'tap': return `Press ${NAME[H.key]}.`; case 'on': return `Let go of ${NAME[H.key]}.`;
     }
-    if (this.bad) return this.bad.text; if (this.rough > p) return 'Too soon. She takes the rest by herself.';
+    if (this.bad) return this.bad.text; if (this.rough - .7 > p) return 'Too soon. She takes the rest by herself.';
     const q = way(p), next = p + .6, s = this.segs.find(s => next >= s.a && p < s.b - HALF && !this.held(s.key)), t = this.taps.find(t => !this.tapped[t.n] && p > t.n - .9 && p < t.n + 1), top = p >= 36.2 && p < 37.5 && this.p1 > 37, sp = this.held('space');
     if (top && (sp || ARROWS.some(k => this.held(k)))) return 'Let go of every key.'; if (t) return `Press ${NAME[t.key]}${this.held('left') ? ', and keep holding ←' : ''}.`.replace('Press ↑, and keep holding ←.', 'Press ↑ too.');
     if (q > 8.35 && p < this.p1 - .7) return s && s.key !== 'space' ? `Let go of space, and hold ${NAME[s.key]}.` : press ? 'Press space to let go.' : 'Let go of space.';
@@ -204,14 +205,14 @@ export function strip5(B, counting) {
 }
 function draw({ p, B }) {
   const room = document.getElementById('stage').clientWidth - 60, W = Math.min(STEP * (PAST + AHEAD), room), d = Math.min(2, devicePixelRatio || 1); if (wide !== W + '/' + d) { wide = W + '/' + d; cv.width = W * d; cv.height = HIGH * d; cv.style.width = W + 'px'; cv.style.height = HIGH + 'px'; }
-  const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, HIGH); const here = B.state === 'ready' ? B.lead : p, X = q => (q - here + PAST) * STEP, a = Math.max(B.lead, here - PAST), z = Math.min(B.p1, here + W / STEP - PAST), ink = '#2a2320', red = '#8a1c18', pale = '#85755f';
+  const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, HIGH); const here = B.state === 'ready' ? B.lead : p, X = q => (q - here + PAST) * STEP, a = Math.max(B.lead, here - PAST), z = Math.min(B.p1, here + W / STEP - PAST), ink = '#2a2320', red = '#8a1c18', pale = '#85755f', idle = B.state === 'ready' && !B.came /* somebody is still on the way: nothing is asked for yet, and nothing is red */, count = q => q < B.p0 ? ['and', 5, 6, 7, 8][q - B.lead + (B.p0 - B.lead < 5 ? 1 : 0)] : way(q) < 5 ? way(q) + 1 : way(q) - 4 /* she is counted in as dancers are, and as the words under it say */;
   g.lineCap = g.lineJoin = 'round'; const path = (from, to) => { g.beginPath(); for (let q = from, i = 0; ; q = Math.min(to, q + .1), i++) { g[i ? 'lineTo' : 'moveTo'](X(q), lineY(q)); if (q >= to) break; } g.stroke(); };
-  for (let q = Math.ceil(a - .001); q < z; q++) { const w = way(q), first = w === 0 || w === 5; g.globalAlpha = q < here - .5 ? .45 : 1; g.fillStyle = Math.floor(here + 1e-6) === q ? red : first ? ink : pale; g.font = `${Math.floor(here + 1e-6) === q ? 22 : 17}px 'Covered By Your Grace'`; g.textAlign = 'center'; g.fillText(w < 5 ? w + 1 : w - 4, X(q + .5), 15); } g.globalAlpha = 1;
+  for (let q = Math.ceil(a - .001); q < z; q++) { const w = way(q), first = w === 0 || w === 5, now = !idle && Math.floor(here + 1e-6) === q; g.globalAlpha = q < here - .5 ? .45 : 1; g.fillStyle = now ? red : first ? ink : pale; g.font = `${now ? 22 : 17}px 'Covered By Your Grace'`; g.textAlign = 'center'; g.fillText(count(q), X(q + .5), 15); } g.globalAlpha = 1;
   if (z > here) { g.strokeStyle = '#a8977a'; g.lineWidth = 3; path(Math.max(a, here), z); } if (here > a) { g.strokeStyle = ink; g.lineWidth = 4.5; path(a, Math.min(here, z)); }
   // the keys, on two rows: space under the line that rises, the arrow in the hollow
-  const pill = (x0, x1, y, text, on, was, held) => { const l = Math.max(x0, -20), r = Math.min(x1, W + 20); if (r < l + 4) return; g.globalAlpha = was ? .4 : 1; g.beginPath(); g.roundRect(l + 1.5, y, r - l - 3, 19, 9.5); g.fillStyle = on ? held ? '#4a3b2a' : red : '#f2e8cc'; g.fill(); g.strokeStyle = on ? held ? ink : red : '#8d7a5c'; g.lineWidth = 1.5; g.stroke(); const mid = clamp((Math.max(l, 4) + Math.min(r, W - 4)) / 2, l + 14, r - 14); g.save(); g.clip(); g.fillStyle = on ? '#fff7e4' : ink; g.font = "13px 'Special Elite', monospace"; g.textAlign = 'center'; g.fillText(text, mid, y + 14); g.restore(); g.globalAlpha = 1; };
+  const pill = (x0, x1, y, text, on, was, held) => { const l = Math.max(x0, -20), r = Math.min(x1, W + 20); if (r < l + 4) return; on = on && !idle; g.globalAlpha = was ? .4 : 1; g.beginPath(); g.roundRect(l + 1.5, y, r - l - 3, 19, 9.5); g.fillStyle = on ? held ? '#4a3b2a' : red : '#f2e8cc'; g.fill(); g.strokeStyle = on ? held ? ink : red : '#8d7a5c'; g.lineWidth = 1.5; g.stroke(); const mid = clamp((Math.max(l, 4) + Math.min(r, W - 4)) / 2, l + 14, r - 14); g.save(); g.clip(); g.fillStyle = on ? '#fff7e4' : ink; g.font = "13px 'Special Elite', monospace"; g.textAlign = 'center'; const seen = Math.min(r, W - 4) - Math.max(l, 4) - 8, says = [text, text.replace('hold ', '')].find(t => g.measureText(t).width <= seen); if (says) g.fillText(says, mid, y + 14); g.restore(); g.globalAlpha = 1; }; /* a word is written whole or not at all */
   if (!B.heart) {
-    for (let b = nine(a) - 1; outAt(b) < z; b++) { const s = Math.max(inAt(b), B.lead), e = Math.min(outAt(b + 1), B.p1); if (e > a && s < z && e > s) pill(X(s), X(e), 64, e - s > 2 ? 'hold space' : 'space', here >= s - .02 && here < e, here >= e, B.held('space')); const o = outAt(b), oe = inAt(b); if (oe > a && o < z && oe <= B.p1 && o >= B.lead) { g.globalAlpha = here >= oe ? .4 : 1; g.fillStyle = here >= o && here < oe && B.held('space') ? red : pale; g.font = "13px 'Special Elite', monospace"; g.textAlign = 'center'; g.fillText('let go', X(o + 1.1), 78); g.globalAlpha = 1; } }
+    for (let b = nine(a) - 1; outAt(b) < z; b++) { const s = Math.max(inAt(b), B.lead), e = Math.min(outAt(b + 1), B.p1); if (e > a && s < z && e > s) pill(X(s), X(e), 64, e - s > 2 ? 'hold space' : 'space', here >= s - .02 && here < e, here >= e, B.held('space')); const o = outAt(b), oe = inAt(b); if (oe > a && o < z && oe <= B.p1 && o >= B.lead) { g.globalAlpha = here >= oe ? .4 : 1; g.fillStyle = !idle && here >= o && here < oe && B.held('space') ? red : pale; g.font = "13px 'Special Elite', monospace"; g.textAlign = 'center'; g.fillText('let go', X(o + 1.1), 78); g.globalAlpha = 1; } }
     for (const s of B.segs) if (s.b > a && s.a < z) pill(X(s.a), X(s.b), 84, (s.b - s.a > 1.6 ? 'hold ' : '') + NAME[s.key], here >= s.a && here < s.b, here >= s.b, B.held(s.key));
     g.font = "italic 15px 'IM Fell DW Pica', serif"; g.textAlign = 'left'; for (const [x, n, word] of [...B.segs.map(s => [s.at < a ? s.a : s.at, s.b, s.word]), ...B.none]) if (word && x > a - 1 && x < z) { g.globalAlpha = here >= n ? .4 : 1; g.fillStyle = ink; g.fillText(word, X(x) + 5, 115); } g.globalAlpha = 1;
     for (const t of B.taps) if (t.n > a - 1 && t.n < z) { const on = Math.abs(here - t.n) < .55 && !B.tapped[t.n], x = X(t.n); g.globalAlpha = B.tapped[t.n] ? .4 : 1; g.beginPath(); g.roundRect(x - 1, 63 - (way(t.n) >= 5 ? 24 : 0), 27, 19, 4); g.fillStyle = on ? red : '#f2e8cc'; g.fill(); g.strokeStyle = on ? red : ink; g.lineWidth = 1.6; g.stroke(); g.fillStyle = on ? '#fff7e4' : ink; g.font = "15px 'Special Elite', monospace"; g.textAlign = 'center'; g.fillText(NAME[t.key], x + 12.5, 78 - (way(t.n) >= 5 ? 24 : 0)); g.globalAlpha = 1; }

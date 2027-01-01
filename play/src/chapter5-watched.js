@@ -5,7 +5,7 @@
 //   ebb-remade     Berit dances it with Sunniva's hands on her back until she runs, the second breath and the fifth slowly
 import { clamp, smooth } from './draw.js';
 import { frame5, begins5, lowArm, SUNG5, PULSES5, LAST5 } from './chapter5-clip.js';
-import { breathAt, fits5 } from './chapter5-phrase.js';
+import { breathAt, fits5, round5 } from './chapter5-phrase.js';
 import { step5, at5 } from './chapter5-move.js';
 import { stride } from './clip.js';
 import { breathOf } from './chapter5-air.js';
@@ -20,17 +20,17 @@ export const WATCHED5 = {
     init(w, S) { const P = w.people.Sunniva; S.place = { ...spot(w), scale: P.b.scale }; S.on = { Sunniva: begins5(w, 2562, S.place), Berit: w.set.at.watch }; S.p = 1; },
     frame(w, S, dt) { const b = w.people.Sunniva.b, q = 1 + S.t / SUNG5, p = S.p = q < 42 ? q : Math.max(42, q - 3); b.clip5 = { f: frame5(p), place: S.place, own: S, loud: p < 45.9 ? .45 : 0, end: LAST5 }; const B = breathAt(clamp(p, 1, 45.99)); b.air5 = { k: B.full, shrug: 0 }; breathOf(w, 'sunniva').at(B.way, B.u, q < 42 || q > 45 ? 1 : 0, 1.3); sixth(w, S, p, dt, .7); w.b.look = { x: b.x, y: 1, z: b.z }; } },
   'ebb-left': { len: PULSES5 * SUNG5,
-    init(w, S) { S.on = { Sunniva: w.set.at.rail }; S.light = 0; },
+    init(w, S) { const R = w.set.at.rail; S.on = { Sunniva: R, Berit: { x: R.x + 1.5, z: R.z, face: .9 } }; S.light = 0; if (w.backs5) w.backs5.deep = 1; },
     frame(w, S, dt) { const p = 1 + S.t / SUNG5, D = w.set.dance; S.light = smooth(0, 1.6, S.t); sixth(w, S, p, dt, 1.15); w.people.Sunniva.b.look = w.b.look = { x: D.x, y: .3, z: D.z }; } },
   'ebb-remade': { len: 21.6, cue: 'ebb-remade',
     init(w, S) { S.place = spot(w); const s = begins5(w, 2562, S.place); S.on = { Berit: s, Sunniva: { x: s.x - Math.cos(s.face) * .48, z: s.z - Math.sin(s.face) * .48, face: s.face } }; S.p = 1; },
     frame(w, S, dt) {
       const slow = S.p >= 10 && S.p < 19 || S.p >= 37 && S.p < 46 ? 2 / 3 : 1; S.p = Math.min(46, S.p + dt / SUNG5 * slow); const f = frame5(S.p), B = breathAt(Math.min(45.99, S.p)), a = w.people.Sunniva.b, b = w.b; b.clip5 = { f, place: S.place, own: S, loud: S.p < 45.9 ? .42 : 0, end: LAST5 }; b.air5 = { k: breathAt(Math.max(1, Math.min(45.9, S.p - .3))).full, shrug: 0 }; a.air5 = { k: B.full, shrug: 0 }; breathOf(w, 'sunniva').at(B.way, B.u, 1, 1.2); breathOf(w, 'berit').at(B.way, Math.max(0, B.u - .06), .7, .7); sixth(w, S, S.p, dt, .5);
       // she goes where Berit's back goes, a step behind it, and at the run it leaves her hands
-      const ch = b.joint('chest'), sp = b.joint('spine'), ls = b.joint('lShoulder'), rs = b.joint('rShoulder'), l = [ls[0] - rs[0], ls[2] - rs[2]], n = Math.hypot(...l) || 1, back = [-l[1] / n, l[0] / n]; const hold = f < 2852; S.k = hold ? Math.min(1, (S.k ?? .3) + dt * 2) : Math.max(0, S.k - dt * 1.1);
+      const ch = b.joint('chest'), sp = b.joint('spine'), ls = b.joint('lShoulder'), rs = b.joint('rShoulder'), l = [ls[0] - rs[0], ls[2] - rs[2]], n = Math.hypot(...l) || 1, back = [-l[1] / n, l[0] / n]; const hold = f < 2852; S.k = hold ? Math.min(1, (S.k ?? .3) + dt * 2) : 1; if (hold) S.back = [...back, l[0] / n, l[1] / n]; const [bx, bz, lx, lz] = S.back || [...back, l[0] / n, l[1] / n]; /* when Berit runs, her hands stay up where the back was */
       if (hold) { const side = S.side ||= back.slice(); for (const i of [0, 1]) side[i] += (back[i] - side[i]) * (1 - Math.exp(-3 * dt)); const to = [ch[0] + side[0] * .5, ch[2] + side[1] * .5], dx = to[0] - a.x, dz = to[1] - a.z, d = Math.hypot(dx, dz), v = d > .1 ? Math.min(1.9, 3.2 * d) : 0; S.v = (S.v || 0) + clamp(v - (S.v || 0), -5 * dt, 5 * dt); const face = Math.atan2(ch[2] - a.z, ch[0] - a.x); if (S.v > .06) stride(w, a, dt, S.v, false, Math.atan2(dz, dx)); a.vx = a.vz = 0; a.heading += Math.atan2(Math.sin(face - a.heading), Math.cos(face - a.heading)) * (1 - Math.exp(-9 * dt)); a.face = face; a.want.fold = clamp((1.25 - ch[1]) * .9, 0, .75); }
       else { a.want.fold = 0; a.look = { x: b.x, y: b.gy + .8, z: b.z }; }
-      if (S.k > .02) { const m = [0, 1, 2].map(i => ch[i] * .7 + sp[i] * .3); S.at ||= m; if (hold) S.at = m; const h = s => ({ x: S.at[0] + back[0] * .13 + s * l[0] / n * .1, y: S.at[1] + .02, z: S.at[2] + back[1] * .13 + s * l[1] / n * .1, dir: [.5, .8, 0], palm: [1, 0, 0], curl: .05 }); a.hands = { l: h(1), r: h(-1) }; } else a.hands = { l: null, r: null };
+      if (S.k > .02) { const m = [0, 1, 2].map(i => ch[i] * .7 + sp[i] * .3); S.at ||= m; if (hold) S.at = m; const h = s => ({ x: S.at[0] + bx * .13 + s * lx * .1, y: S.at[1] + .02, z: S.at[2] + bz * .13 + s * lz * .1, dir: [.5, .8, 0], palm: [1, 0, 0], curl: .05 }); a.hands = { l: h(1), r: h(-1) }; } else a.hands = { l: null, r: null };
     } },
 };
 
@@ -51,6 +51,6 @@ export function watch5On(w, dt) {
 }
 export function endWatch5(w) { const S = w.watch5; if (!S) return; w.watch5 = w.watch3 = null; for (const b of [w.b, ...Object.values(w.people || {}).map(P => P.b)]) { if (b.clip5?.own === S) b.clip5 = null; b.air5 = null; } const a = w.people?.Sunniva?.b; if (a && S.id === 'ebb-remade') { a.hands = { l: null, r: null }; a.want.fold = 0; } if (w.finale?.kind === 'watched5') w.finale = null; }
 export function watch5View(w) {
-  const S = w.watch5; if (!S) return null; const D = w.set.dance, z = w.set.z[1]; if (S.id === 'ebb-warped') return w.hold_([[w.people.Sunniva.b, 1, 1], [w.b, .5, .5]], .5);
-  return w.hold_([[{ x: D.x - 3.35, z }, .2, 0], [{ x: D.x + 1.9, z }, 0, .3]], .46); /* all of it, and the picture stays where it is */
+  const S = w.watch5; if (!S) return null; if (S.id === 'ebb-warped') return w.hold_([[w.people.Sunniva.b, 1, 1], [w.b, .5, .5]], .5);
+  return round5(w);
 }
