@@ -34,3 +34,11 @@ One line in `score.js` (`writtenStretch`, the `mooring-noor` plan). Gemini had N
 - **Picture against sound.** The showings now start the cue so that pulse 1 falls where the foot falls, and follow the music's clock. No one has watched that. One thing is known to be off: **the rope's sound is now on pulse 1, 0.8 s in, where the picture lets go of the rope; before, the sound came at 1.15 s, when it reached the floor.** Either the picture lets go about 0.35 s sooner or the sound is asked for later; that is the game side's choice.
 - **A hang in the middle of a round:** the music's foot goes on at its own eights while the strip waits; Gemini's answer, section 8.
 - The stage showings and `HisHeart4` were driven by Gemini's probe, not again from here. Chapters five to seven were not played; their files are not changed, and `Top5` still asks for `top-mooring-noor` and its own count after it.
+
+## Settled in the game afterwards, 1 January
+
+The two points above about picture against sound, measured in the built game (flat figure, windowless) and changed in `play/src/` only. Nobody has listened yet.
+
+- **The rope** is silent when it is let go of and sounds when it lands. The sound stays on pulse 1; the picture lets go .32 s before it (`OPENS` in `chapter4-watched.js`), so the near end is on the floor within two frames of the sound.
+- **A hang:** after any wait the music, and the foot in it, used to be whole counts off for the rest of the round. The rounds now ask `post: 'none'`; Noor's foot is a single `bare-foot` asked for so as to be heard as it lands; and while she hangs, or has not come in, the cue is cut, and begins again on the next pulse she can be on (`hush()`, `again()`, `feet()` in `chapter4-rounds.js`). `score.wait()` answers null for `learn-mooring-piet`: it holds only cues with `stretches` or `ebb45`.
+- **From the top and by heart:** the foot in the music had no foot in the picture. Noor lifts and lands hers there too (`lift` in `chapter4-top.js`).

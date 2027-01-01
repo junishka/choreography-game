@@ -10,11 +10,12 @@ import { KEYS3, row3 } from './chapter3-phrase.js';
 import { COUNT3, COUNTS3, SUNG3, FROM3, TO3 } from './chapter3-clip.js';
 import { KEYS4, HELD4, COUNT4, SUNG4 } from './chapter4-phrase.js';
 import { begins5 } from './chapter5-clip.js';
-import { walking4 } from './chapter4-people.js';
+import { walking4, lifted } from './chapter4-people.js';
 import { TUNE } from './tuning.js';
 
 const HIS = { stretch: 'mooring-piet', beat: SUNG4 }, his = { ...HIS, frames: [2183, 2560], per: COUNT4, counts: 16, way: 'steps', keys: { ...KEYS4, 1: { ...KEYS4[1] } } };
 const PARTS4 = [...TOP.map(({ mark, with: _, ...p }) => p), { frames: [FROM3, TO3], per: COUNT3, counts: COUNTS3, way: 'steps', keys: KEYS3, stretch: 'mooring-noor', beat: SUNG3, mark: 'mooring' }, { ...HIS, frames: [TO3, TO3 + 1], per: .5, counts: 2, way: 'rest' } /* the film is cut here: she comes round into the next shape in two counts, and they are the two after Noor's foot */, his];
+const FEET = [-1, 3, 7, 11, 15];
 const ALONE = [{ ...HIS, frames: [2183, 2183], per: 24, counts: 2, way: 'rest' }, { ...his, mark: 'mooring' }];
 
 export class Top4 extends Top5 {
@@ -26,6 +27,8 @@ export class Top4 extends Top5 {
   any() { return TUNE.pressMode ? Object.values(this.virtual || {}).some(Boolean) : Object.values(HELD4).some(Boolean); }
   clear() { return !walking4(this.w) || (this.wait || 0) > 14; }
   others() { for (const P of Object.values(this.w.people || {})) if (!P.gone && !this.w.walks4?.[P.name]) P.b.look = { x: this.w.b.x, y: 1.2, z: this.w.b.z }; }
+  // Noor's foot is in the music of this run, and it stops with her and comes back with her: so it is seen as well. lift is read by chapter4.js
+  get lift() { const N = this.w.people?.Noor, b = N?.b; if (!b || N.gone || !this.running || this.over || this.w.walks4?.Noor || b.sit > .1 || b.chair > .1) return 0; return lifted(this.g - this.last.at + 1, this.fours ||= FEET.filter(f => f >= 1 || this.parts.length > 2)); } /* by heart and alone, the music begins on his first count, after her first foot */
   finish() { Top.prototype.finish.call(this, null); this.w.topped = null; }
   // his sixteen are written as in the round they were learned in: a hold says hold, and a key pressed while another is down has a box of its own under it. They stand in fours
   strip3() {
