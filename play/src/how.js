@@ -30,6 +30,9 @@ export const HOW = {
   'laying-out-arms': { good: 1, hold: 'Press space to stand ready. Two counts pass. Hold for five, and let go while the 5 is red. Hold again at once for four. Let two counts pass, and hold for the last five.', press: 'Press space to stand ready. Two counts go by. Press again while the 5 is red. Press at once for four, and again while the 4 is red. Let two counts go by, and do the last five the same way.' },
   'laying-out': { good: 1, hold: 'Press space to be ready. Two counts pass. Hold for five, and let go while the 5 is red. Hold again to go down, and let go while the 4 is red. Once is enough.', press: 'Press space to be ready. Two counts go by, with nothing pressed. Press again while the 5 is red. Press to go down, and again while the 4 is red. Once is enough.' },
 };
+// The aims are written in the story for a key that is held. With "press once to begin, once to end" on, these parts of them are said this way instead: aimAt() in main.js
+const PRESSED = [['Hold space, and watch.', 'Press space, and watch.'], ['When they all stop, take your hands off the keys.', 'When they all stop, press ← again.']];
+export const aimFor = (text, press) => press ? PRESSED.reduce((s, [a, b]) => s.replace(a, b), text) : text;
 // what a place is called on the slip when it says the way: "Hold → to walk to the bench." By the id a choice names with `# at:`, or by the room and the id where one id is two things. A person is called by their name without being listed, and what isn't listed is "there"
 export const PLACES = {
   'training-door': 'the door', whiteboard: 'the whiteboard', hoist: 'the hoist', 'index-card': 'Pell', 'tram-door': 'the tram door', 'shop-door': 'the shop door', ambrose: 'Ambrose', 'pass-door': 'the stage door', 'tape-cross-home': 'the pale cross', 'tape-cross-wing': 'the pale cross', 'stage-right-wing': 'the second curtain', 'nail-pair': 'the pattens', 'rehearsal-tape': 'the tape player', 'eight-lasts': 'the long shelf', 'eighth-pair': 'the window', boathook: 'the long pole', lamp: 'the lamp', stove: 'the stove',
@@ -40,5 +43,5 @@ export const PLACES = {
 export const OPEN = { title: 'Marking', forWhom: 'for Valeriia', /* a dedication, in handwriting under the title. Empty: nothing is shown */ chapter: '1. Laying Out', sound: 'Best with sound. All of it can be played without.', begin: 'Begin', key: 'space' };
 export const CLOSE = {
   title: '1. Laying Out', restore: 'Ambrose will go down to the floor for the last four counts, as it was made.', leave: 'The pairs will be there when the lights come up, and nobody will be seen to set them.', remake: 'The pairs will go from hand to hand, at the height of a bench.',
-  home: 'The eighth pair has its toes towards the stage.', out: 'The eighth pair has its toes towards the way out.', his: 'Only Ambrose knows which way the eighth pair is facing.', last: 'This was the first chapter of eight. The rest is being made.', again: 'Begin again',
+  home: 'The eighth pair has its toes towards the stage.', out: 'The eighth pair has its toes towards the way out.', his: 'Only Ambrose knows which way the eighth pair is facing.', last: 'This was the first chapter of eight.', again: 'Begin again',
 };

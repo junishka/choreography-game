@@ -69,7 +69,7 @@ export const PHRASES3 = {
     counts: [19, 24], pace: LEARN3, cue: 'learn-mooring-noor',
     shiftX: -.5,
     pupil: { dx: 1.65, dz: -.55, behind: 1.1, small: .3, leg: .5 },
-    off: (what, n) => n >= 24 ? 'off3' : 'off1',
+    off: (what, n) => n >= 24 ? 'off3' : n === 23 ? 'off2' : 'off1',
   },
   'mooring-noor': {
     counts: [1, 24], pace: SUNG3, cue: 'learn-mooring-noor',
@@ -232,7 +232,7 @@ export class Phrase3 {
           return;
         }
         this.wrongs++;
-        this.bad = { t: 2.0, text: `Hold ${NAME3[e.key]} while you press ${NAME3[e.tap]}.` };
+        this.bad = { t: 2.0, text: TUNE.pressMode ? `Press ${NAME3[e.key]}, then press ${NAME3[e.tap]}.` : `Hold ${NAME3[e.key]} while you press ${NAME3[e.tap]}.` };
         this.say('wrong', n);
         return;
       }
@@ -256,7 +256,7 @@ export class Phrase3 {
       this.say('wrong', n);
     } else if (!okKeys.has(k) && (this.hang?.n === n || this.c > n - .55)) {
       this.wrongs++;
-      const need = want.tap ? `Hold ${NAME3[want.key]}, and press ${NAME3[want.tap]}.` : want.do === 'press' || want.do === 'on' ? `Hold ${NAME3[want.key]}.` : want.do === 'free' ? `Let go of ${NAME3[want.key]}.` : `Press ${NAME3[want.key]}.`;
+      const need = TUNE.pressMode ? want.tap ? this.held(want.key) ? `Press ${NAME3[want.tap]}.` : `Press ${NAME3[want.key]}, then press ${NAME3[want.tap]}.` : want.do === 'free' ? `Press ${NAME3[want.key]} again to let go.` : `Press ${NAME3[want.key]}.` : want.tap ? `Hold ${NAME3[want.key]}, and press ${NAME3[want.tap]}.` : want.do === 'press' || want.do === 'on' ? `Hold ${NAME3[want.key]}.` : want.do === 'free' ? `Let go of ${NAME3[want.key]}.` : `Press ${NAME3[want.key]}.`;
       this.bad = { t: 1.8, text: `Wrong key. ${need}` };
       this.say('wrong', n);
     }
@@ -543,7 +543,7 @@ export class Phrase3 {
     if (this.state === 'wind') {
       if (!this.came) return '';
       if (this.wind >= 1) return press ? 'Press → to spin out.' : 'Let go of ←, then hold → to spin out.';
-      return this.held('left') ? 'Winding in. Keep holding ←.' : press ? 'Press ← to wind yourself in.' : 'Hold ← to wind yourself in.';
+      return this.held('left') ? press ? 'Winding in.' : 'Winding in. Keep holding ←.' : press ? 'Press ← to wind yourself in.' : 'Hold ← to wind yourself in.';
     }
     const f = this.keys[this.c0];
     if (this.state === 'ready' && !this.came) return '';
@@ -554,7 +554,7 @@ export class Phrase3 {
     const n = this.hang ? this.hang.n : this.next(), e = this.keys[n];
     if (!e || n > this.c1) return '';
     if (this.hang?.what === 'early') return `Too soon. ${press ? 'Press' : 'Hold'} ${NAME3[this.hang.key]} again.`;
-    if (this.hang?.what === 'late' && this.hang.t > .3) { const one = `${e.tap ? `${press ? 'With' : 'Hold'} ${NAME3[e.key]}${press ? ',' : ' and'} press ${NAME3[e.tap]}` : e.free && this.held(e.free) ? `Let go of ${NAME3[e.free]}, and press ${NAME3[e.key]}` : `${e.do !== 'tap' && !press ? 'Hold' : 'Press'} ${NAME3[e.key]}`}`; return `You are late, and Noor is waiting. ${one}.`; }
+    if (this.hang?.what === 'late' && this.hang.t > .3) { const one = `${e.tap ? `${press ? 'With' : 'Hold'} ${NAME3[e.key]}${press ? ',' : ' and'} press ${NAME3[e.tap]}` : !press && e.free && this.held(e.free) ? `Let go of ${NAME3[e.free]}, and press ${NAME3[e.key]}` : `${e.do !== 'tap' && !press ? 'Hold' : 'Press'} ${NAME3[e.key]}`}`; return `You are late, and Noor is waiting. ${one}.`; }
     if (this.hang?.what === 'early-foot') return 'Take your hands off the keys. Stay up on one leg.';
     const p = this.keys[n - 1], down = p && (p.do === 'press' || p.do === 'on') && this.held(p.key);
     if (!this.hang && this.c < n - .5) {
@@ -570,7 +570,7 @@ export class Phrase3 {
     if (e.do === 'nothing') return this.any() ? 'Hands off the keys.' : 'Stay up. Press nothing.';
     if (e.do === 'free') return press ? (this.held(e.key) ? `Press ${NAME3[e.key]} again to let go.` : '') : `Let go of ${NAME3[e.key]}.`;
     if (e.do === 'on') return press ? '' : `Keep holding ${NAME3[e.key]}.`;
-    if (e.free && this.held(e.free)) return `Let go of ${NAME3[e.free]}, and press ${NAME3[e.key]}.`;
+    if (!press && e.free && this.held(e.free)) return `Let go of ${NAME3[e.free]}, and press ${NAME3[e.key]}.`;
     return `${e.do === 'press' && !press ? 'Hold' : 'Press'} ${NAME3[e.key]}.`;
   }
 }

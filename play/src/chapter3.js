@@ -149,6 +149,7 @@ export function tell3(l, { tale }) {
     try { v = JSON.parse(shelf.get(CARRY3)); } catch { /* none */ }
     if (v && asked !== '3') for (const k in v) tale.set(k, v[k]);
   }
+  if (t.aim === 'Look at one more thing.' && tale.more /* the story goes straight on, and offers nothing more */) t.aim = 'none'; /* the second of the two things in the cab: there is no other to look at */
   tellGlasses(w, l); tellFar(w, l);
   if (t.scene === 'crane-quay' && !t.until) {
     // Second visit (ten o'clock, after cab): ship has gone
