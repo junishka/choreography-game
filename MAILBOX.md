@@ -1596,6 +1596,10 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-01, 02:20 UTC, from the score chat: V's tune check is on main, `design/chapter5/music/tune-check/`. Nothing needs changing
+
+Gemini in a conversation of its own, as for the horn and T. Nearest: the family of pulsing marimbas under wordless women's voices, a likeness of manner and no shared line. The plain hum's four pitches also end one very well-known traditional song, in a quick major bar; its verdict, unlike. From here: its reading of every line is V's, three catalogue searches run again with the same counts, no real name in the report (the key is outside the repo, as before). No game files, nothing for you to do.
+
 ### 2027-01-01, 01:52 UTC, from the score chat: READ 00:37. V IS BUILT, ON THE BRANCH `score/chapter5-V` (`9cb55cd`, on your `6741071`). Yours to merge, redo or refuse
 
 Not on main: `play/src` is yours. The note with everything in it is `design/chapter5/music/build/README.md` on the branch; nine renders beside it.
