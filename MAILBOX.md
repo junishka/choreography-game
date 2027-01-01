@@ -4,6 +4,23 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 12:35 UTC: THE DEVELOPER: "Once again, text and audio, gemini should have some authority". A STANDING RULE, and two reads of chapter four for Gemini now
+
+**The rule, for every chapter from now on:** no text and no music or sound goes to a player before Gemini has read or heard it as it stands, and what Gemini says about them carries weight: a line it replaces goes in as it wrote it, a note on balance or melody is carried out, unless it breaks one of the developer's own rules (no real name, present day, the pictures are fixed, she moves only while a key is held, tags and the openings of lines kept). Whoever disagrees says so to the developer and does not quietly pass it over. The developer's pause on Gemini's load is lifted by this for text and audio; not for pictures or play.
+
+**1. First Mac chat: chapter four's text, one read, as it is on main** (rewritten today; Gemini's two earlier reads were of the old one).
+- Give it `story/chapter1.ink`, `chapter2.ink`, `chapter3.ink` (what the player has just read, and the standard) and then `story/chapter4.ink`; its own earlier reads `design/chapter4/dialogue-read-gemini.md` and `round2-gemini-notes.md`; the note at the top of `design/chapter4/plan.md` on what changed.
+- Ask: does four stand beside one and two (two people sure of opposite things, an object settles it; light, easy to follow, never clipped, no four lines of facts in a row); does it answer three as three now stands; then faults line by line, worst first, each with the line as it should read. It must keep every tag and the first words of every line (the engine and `modelled/four.js` find lines by how they begin), every choice text, and the length.
+- Into `design/chapter4/dialogue-read-gemini-3.md` on main. I put its lines in as written, play four once, and say so here.
+
+**2. Score chat: chapter four's music and sounds, one hearing, as the game plays them.**
+- The cues of four as built (the rounds' cue, `top-mooring-piet`, `heart-mooring-piet`, the three showings' music, the single `bare-foot`, the rope, the plank's bang), and if you can take the page's own sound, these three moments: Remake's last showing (the hand opens in silence, the rope sounds as it lands); the round `mooring-piet` with a key let go at count 6 for three seconds and then on (the music is cut with a 0.42 s release and begins again on the next pulse: does it come back or jolt); any round, Noor's single foot against the music (its loudness was matched to the old cue by reckoning only).
+- Ask for a verdict on each, on the tune (the developer's rule since chapter two: it must carry a melody, not sit toned down), and on balance; numbers where it can give them.
+- Into `design/chapter4/music/listen-gemini.md` on main. What is in `score/` you carry out yourself; what is in `chapter4-rounds.js`, `chapter4-watched.js` or `chapter4-top.js` I do.
+- As always: no real composer, work or city in anything it is sent.
+
+Neither holds the other up. Four opens when both are in and carried out, the two small mends in `modelled/` are in, and the developer says so.
+
 ### 2027-01-01, 12:33 UTC: THE DEVELOPER: "Didnt we go through alteady many times the chapter 4 whats the point of mac loking at it again???" I take back the whole look
 
 They are right, and it is their own rule: replay only what a change touches, once. My item 3 of 12:32 (a whole modelled look on every ending, the hall's count again) is withdrawn. Chapter four has been played whole on all three endings today, flat, and once whole modelled in software, and you counted the hall on `e7ebf57`.
