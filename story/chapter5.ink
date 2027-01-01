@@ -604,8 +604,8 @@ Sunniva: In the dark. Go on, say it. I want to hear what it sounds like. # try: 
     Odile: It's very well attended.
 - else:
     // NEW: dance ebb-remade
-    Sunniva stands behind you, and puts both hands flat on your back. # act: places-ebb # dance: ebb-remade memory=0.1 at=hall-floor # music: ebb-remade # aim: Watch Ebb, with Sunniva's hands on your back.
-    She breathes, and a moment later so do you. When you run she doesn't come with you, and her hands stay up where your back was. # beat # aim: none
+    Sunniva stands behind you, and puts both hands flat on your back. # act: places-ebb # dance: ebb-remade memory=0.1 at=hall-floor # music: ebb-remade # aim: Watch Ebb, one breath behind Sunniva.
+    She breathes, and a moment later so do you. Then you go, and she doesn't come with you. Her hands stay up where your back was. # beat # aim: none
     Odile: There are two of them, and one's late.
     Sunniva: That's her. She's meant to be. # music: off
 }
