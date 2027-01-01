@@ -72,9 +72,9 @@ Piet: That's me, coming down from my big jump. I count in fours, one, five, nine
 
 Berit: I watched that jump every day. You weren't late.
 
-Piet: I was. You were too polite to say so. Noor wasn't, and she left me.
+Piet: I was. You were too polite to say so. Noor didn't say a thing, she just left.
 
-Berit: She says that was the argument.
+Berit: She says that was over an argument.
 
 Piet: What argument? # beat
 
@@ -123,7 +123,7 @@ Berit: Give me a bang, then, Bruno. # learn: mooring-wait kind=phrase with=bruno
 
 Bruno: She wasn't late. She was waiting for me. # beat
 
-Piet: Sit down and finish your pattern. Every third square red, and every fourth one blue, starting from one.
+Piet: Sit down and finish your pattern. Not in your head. Every third red, every fourth blue, from one.
 
 Bruno: They meet again on thirteen.
 
@@ -156,7 +156,7 @@ One good china egg cup, with chalk in it. # object: chalk-egg-cup
 -> things
 
 = clock
-Ten past four now, with a fingerprint on the long hand. # object: fast-clock
+Ten past four now, with a fingerprint on the long hand. Ten minutes fast. # object: fast-clock
 
 Piet: That's so that I'm never late.
 
@@ -181,9 +181,9 @@ Piet: Is it? It goes off at eleven. # aim: {c04_objects == 0:Look at one more th
 // NEW: act bruno-off. A car's horn, and he goes out by the door with his coat on one arm
 A car sounds its horn outside. Bruno puts his pattern on Piet's desk and goes. # act: bruno-off # aim: Ask Piet what he saw that night.
 
-* [Noor says that you were looking at me. # say]
+* [Noor says that you were looking at me, that night. # say]
 
-- Piet: I wasn't looking. I was counting. The band had five notes, and I thought you'd want to know how many times they went round. # aim: none
+- Piet: I wasn't looking. Not at first. I was counting those five notes, and I thought you'd want to know how many times they went round. # aim: none
 
 Berit: I was the one who lost the count.
 
@@ -191,7 +191,7 @@ Piet: No, I was. At sixty-one. And that one was your fault.
 
 Berit: Mine?
 
-Piet: Your lips were moving, and it wasn't fives. It was one, and then one, two. I thought, she keeps on starting again. And then I'd lost mine. # beat
+Piet: Your lips were moving from the start, not in fives. It was one, and then one, two. I thought, she keeps on starting again. And then I'd lost mine. # beat
 
 EAR: He's right. Not fives.
 
@@ -222,6 +222,8 @@ Berit: Noor's got something to tell you, too. It's three words.
 Piet: I can think of several.
 
 Berit: She says you'll want a drawing.
+
+Piet: I would. And I'd mark it.
 -> bigger_floor
 
 = bigger_floor
@@ -242,7 +244,7 @@ Piet: I know. I'm on the other end. # beat # aim: Leave the classroom.
 ~ c04_stage = "meet"
 
 // NEW: scene school-hall
-The east bank won. Piet wouldn't let go of the rope, so he crossed the school yard on his knees, and Pell timed him. # scene: school-hall # way: Saturday, in the school hall, out of the rain. # aim: Learn the rest of Piet's half.
+The east bank won. Piet wouldn't let go of the rope, so he crossed the yard on his knees while Pell timed him. Now she's on the bench. # scene: school-hall # way: Saturday, in the school hall, out of the rain. # aim: Learn the rest of Piet's half.
 
 { c04_oskar:
     Noor: Your door's very good. He pulled eleven people over, and then he helped them up.
@@ -275,7 +277,7 @@ Noor: Who's your dad?
 
 Bruno: Frank. # beat
 
-Piet: He's been very kind about it.
+Piet: He's been very kind, to my face.
 
 Noor: So why didn't you say?
 
@@ -293,7 +295,7 @@ Noor: It was for what you said! I said that one of us had to stop dancing, and y
 
 Piet: I thought it was time to go on. I was being polite. # beat
 
-HANDS: Between those two again. No coats, at least.
+HANDS: Between those two is her story. Still no coats.
 
 Noor: And what were you late for?
 
@@ -301,7 +303,7 @@ Piet: The jump. Two counts, every night.
 
 Noor: You were late for your own birthday. You were never late for that.
 
-Piet: I've got a diagram, in red and blue.
+Piet: I've got a diagram, upstairs on the board.
 
 Bruno: Shoes off in the hall! # aim: Ask Piet to show you the jump.
 
@@ -385,7 +387,7 @@ Piet: Eleven.
 
 Bruno: Thirteen. I started when she did.
 
-EAR: Her count, thirteen. His, eleven. Same floor.
+EAR: Her count, thirteen. His is eleven, and both are right.
 
 Bruno: That's where the red and the blue meet. # beat
 
@@ -432,7 +434,7 @@ Bruno: Seven. Right answer, wrong working.
 
 Piet: I'm forty-nine. I only mention it. # try: mooring
 
-* [Restore it. Piet listens for Noor's foot, and jumps, and never says sorry. # decision # voice: SPINE # at: hall-floor # do: stand]
+* [Restore it. Piet listens for {mooring_noor=="remake":Noor's rope|Noor's foot}, and jumps, and never says sorry. # decision # voice: SPINE # at: hall-floor # do: stand]
     ~ mooring_piet = "restore"
     ~ heed_spine++
     Berit: You wait, and you jump, {mooring_noor == "leave":and you hold your hand out|and she catches you}. # aim: none
@@ -446,10 +448,10 @@ Piet: I'm forty-nine. I only mention it. # try: mooring
     Berit: You've been sorry for twenty years. Have an evening off.
     Piet: They'll think I'm late.
     Berit: You and I will know that you aren't.
-* [Remake it. Piet holds one end of a long rope, and goes when it falls slack. # decision # voice: HANDS # at: tug-rope # do: hold]
+* [Remake it. Piet holds one end of a long rope, and goes when {mooring_noor=="leave":he lets it fall|it falls slack}. # decision # voice: HANDS # at: tug-rope # do: hold]
     ~ mooring_piet = "remake"
     ~ heed_hands++
-    Berit: You hold the rope. When it goes slack, you count two, and go. # aim: none
+    Berit: You hold the rope. {mooring_noor=="leave":Let go|When it falls}, count two, and go. # aim: none
     Piet: Then I don't have to listen for her. And at the end, {mooring_noor == "leave":where she used to catch|when she catches} my wrist?
     Berit: You'd have to give that up.
     Piet: I've only just got it back.
@@ -516,7 +518,7 @@ They get to it together, because Noor won't go first, and Bruno runs after them 
 ~ report_early = true
 It's one page, in pencil. "Eighth pair set, good." And lower down, "Wait: 4:10." # act: report-out # object: show-report
 
-Berit: Good? Ambrose thinks he set them wrong.
+Berit: Good? Ambrose thinks not, though Casimir said good.
 
 Pell: Then somebody had better read it to him.
 
@@ -597,7 +599,7 @@ It wasn't the shoes, or the man in row F, or the argument, or Piet. You're runni
     { c04_stage:
     - "drawing": Piet: Don't go. I've drawn it.
     - "learn": Piet: Don't go yet. There's more floor over here.
-    - else: Piet: Not yet. I've been getting ready to be asked.
+    - else: Piet: Not yet. I've still got something to tell you.
     }
 - what == "thing" && how == "early":
     Piet: Later. I should dust it first.
