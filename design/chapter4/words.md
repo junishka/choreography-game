@@ -1,18 +1,14 @@
-# Chapter four as a player reads it
+# Chapter 4 as a player reads it
 
-Counted as chapter three's is counted: every line of the story, and the answers that Berit says aloud. The speaker's name, the aims, the other answers, the instructions and the passing remarks are not counted. It was made from `story/chapter4.ink` by script, and nothing in it is retyped.
+Counted as chapter three's is: every line of the story, and the answers that Berit says aloud. The speaker's name, the aims, the other answers, the instructions and the passing remarks are not counted. Made from the story by `story/check/words.cjs`; nothing in it is retyped, so change the story and run it again.
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 1449 | school-street 28, piet-classroom 609, school-hall 812 |
-| leave | 1444 | school-street 28, piet-classroom 609, school-hall 807 |
-| remake | 1459 | school-street 28, piet-classroom 609, school-hall 822 |
+| restore | 1453 | school-street 28, piet-classroom 562, school-hall 863 |
+| leave | 1460 | school-street 28, piet-classroom 562, school-hall 870 |
+| remake | 1475 | school-street 28, piet-classroom 562, school-hall 885 |
 
-The table was counted again on 31 December, when the street was put before the classroom (`node story/check/words.cjs 4`): the street took the chapter's first two sentences from the classroom, and what is looked at on the way is said in passing and not counted. The numbers in the next paragraph are from before that.
-
-All 108 different paths were walked, with each of the three decisions about Noor's half and with her letter carried or not. The shortest is 1415 words, the longest 1455, the mean 1433. Chapter three as it stands today, counted the same way, has a mean of 1,417. Whether Berit found the egg cup in Noor's cab, and whether she offered Oskar for the rope, change one line each.
-
-The path below went before: Noor's half restored, and her letter carried across the river. In bold is what the player chose, or did.
+In bold is what the player chose, or did.
 
 ## One whole path, ending in "restore"
 
@@ -28,14 +24,16 @@ Piet Sorley danced the other half of Mooring, and he was looking straight at you
 ### piet-classroom
 
 *[Over the picture: In at the gate, and up the stairs.]*  
-*[Aim: Find out what Piet saw that night.]*  
 Piet: You're late. No, the clock's fast. You're exactly on time, I think.  
+*[Aim: Find out what Piet saw that night.]*  
 Berit: Hello, Piet.  
 He holds out his hand, just after you've put yours down.  
 Piet: It was my fault, that night. I can show you where. I've drawn it.  
-Berit: Can I take my coat off first?  
+Berit: You're the fourth person who's told me that.  
+Piet: Did the others draw theirs?  
+Berit: Can I take my coat off?  
 Piet: Of course. That's Bruno. His mother comes at four, by which she means half past.  
-Bruno: Are you the one who didn't come on?  
+Bruno: Are you the one who didn't come on? My dad told me.  
 Piet: Bruno!  
 Berit: Yes, that's me.  
 Bruno: Did you get told off?  
@@ -43,84 +41,88 @@ Berit: No. Nobody said anything. It was worse.
 
 - **Look at what Piet has drawn on the blackboard.**
 
-It's two pairs of feet and an arrow. One pair is marked nine, and the other pair is marked eleven.  
-Piet: That's me, coming down from my big jump. My half's in fours, so the strong ones are one, five, nine.  
-Piet: I ought to land on nine. I land on eleven. Two late, and so was everything after it.  
-Berit: I watched that jump every day for months. I'd have noticed.  
-Piet: You were too polite to say.  
+It's two pairs of feet and an arrow. One pair is marked nine, and the other eleven.  
+Piet: That's me, coming down from my big jump. I count in fours, one, five, nine. I ought to land on nine. I land on eleven.  
+Berit: I watched that jump every day. You weren't late.  
+Piet: I was. You were too polite to say so. Noor wasn't, and she left me.  
+Berit: She says that was the argument.  
+Piet: What argument?  
+SPINE: So one wasn't the only person who missed it.  
 Berit: What do you do before the jump?  
-Piet: I sit on the floor with my arms round my head. Do it with me. It's only four counts.  
+Piet: I sit on the floor with my arms round my head. Do it with me.  
 *[Aim: Learn the first four with Piet. Sit, bow, one arm, and fold.]*  
 **[She does it: mooring-sit]**  
 
 KNEE: Getting down is easy. Ask him about getting up.  
+*[Aim: Learn how Piet gets up.]*  
 Berit: What are you doing down here?  
 Piet: Being ashamed, I've always thought.  
 Berit: So how do you know when to get up?  
 Piet: Noor puts her foot down. Bang. I count two, and I go.  
-Berit: You can't see her.  
-Piet: No. I have to listen for her.  
 BREATH: it's dark in here, and warm, and you can hear everybody  
+Berit: Then you aren't ashamed. You're listening.  
+Piet: I can do both.  
 Bruno: I can do the bang.  
 Bruno is standing on a plank with a brick under the middle.  
 Piet: That's for learning about levers, Bruno.  
 Bruno: I'm learning.  
-Berit: Ready when you are, Bruno. Give me a bang.  
+Berit: Give me a bang, then, Bruno.  
 *[Aim: Stay folded till Bruno's plank bangs. Count two, and then hands, up, and run.]*  
 **[She does it: mooring-wait]**  
 
-Berit: You've run out of classroom.  
-Piet: I usually stop at the desk. See, Bruno? She started two late.  
+Piet: You see, Bruno? She started two late.  
+*[Aim: none]*  
 Bruno: She wasn't late. She was waiting for me.  
-Piet: That's a plank, Bruno, not a foot.  
 Piet: Sit down and finish your pattern. Every third square red, and every fourth one blue, starting from one.  
 Bruno: They meet again on thirteen.  
-Piet: Don't tell me. Colour it in, and show me.  
+Piet: Don't tell me. Colour it in.  
 *[Aim: Look at two things in the classroom while Bruno colours in.]*  
 
-- Look at the egg cup.
+- **Look at the egg cup.**
+- Look at the clock.
+- Look at Piet's chair.
+
+One good china egg cup, with chalk in it.  
+HANDS: Here's the other one.  
+Berit: Noor won't discuss the spoons.  
+Piet: No. I've got them. I keep meaning to say.  
+*[Aim: Look at one more thing.]*  
+
 - **Look at the clock.**
 - Look at Piet's chair.
 
-Ten past four, with a fingerprint on the long hand. It's ten minutes fast.  
+Ten past four now, with a fingerprint on the long hand.  
 Piet: That's so that I'm never late.  
 Berit: And are you?  
 Piet: I'm always early. I sit in the car and worry.  
-*[Aim: Look at one more thing.]*  
-
-- Look at the egg cup.
-- **Look at Piet's chair.**
-
-His chair's behind the desk, right under the window. A long way off, across the river, there's a crane with a light in it.  
-Berit: Whose light is that?  
-Piet: It goes off at eleven.  
-*[Aim: Look at one more thing.]*  
+*[Aim: none]*  
 A car sounds its horn outside. Bruno puts his pattern on Piet's desk and goes.  
 *[Aim: Ask Piet what he saw that night.]*  
 
 - **Noor says that you were looking at me.**
 
-Piet: I was counting for you. The band had five notes, round and round, while we waited. I thought you'd want to know how many times.  
-Berit: How many?  
-Piet: Sixty-one. And then I lost it.  
-Berit: How do you lose sixty-one?  
-Piet: I kept looking at you. Your lips were moving. You were counting too, and I got yours mixed up with mine.  
-Berit: What was I counting?  
-Piet: Not fives. It was one, and then one, two. I thought, she's starting again. She keeps on starting again.  
+Piet: I wasn't looking. I was counting. The band had five notes, and I thought you'd want to know how many times they went round.  
+*[Aim: none]*  
+Berit: I was the one who lost the count.  
+Piet: No, I was. At sixty-one. And that one was your fault.  
+Berit: Mine?  
+Piet: Your lips were moving, and it wasn't fives. It was one, and then one, two. I thought, she keeps on starting again. And then I'd lost mine.  
 EAR: He's right. Not fives.  
-Piet: I should have told you. But I'd been late, so I didn't like to say anything.  
+Piet: I should have told you, but I'd been late.  
 
 - **Give Piet the letter from Noor.**
 
-He looks at the stamp first, and then at the writing. He sits down on a very small chair.  
+He looks at the stamp, and sits down under the clock.  
+*[Aim: none]*  
 Piet: Is it long?  
 Berit: Four pages. She says it's wrong.  
 Piet: I'll get my red pencil.  
-Berit: Anyway, I need the rest of your half, and a floor that you can jump on.  
+Berit: Now I need a floor that you can jump on.  
 *[Aim: Find a bigger floor.]*  
-Piet: There's the school hall. It's free on Saturday, after the tug-of-war.  
-Berit: You know that Noor's coming to that?  
-Piet: Oh, yes. I'm on the other end.  
+Piet: The school hall's free on Saturday, after the tug-of-war.  
+Berit: Noor's pulling in that.  
+Piet: I know. I'm on the other end.  
+*[Aim: Leave the classroom.]*  
 
 - **Leave him to his marking.**
 
@@ -128,22 +130,39 @@ Piet: Oh, yes. I'm on the other end.
 ### school-hall
 
 *[Over the picture: Saturday, in the school hall, out of the rain.]*  
-The east bank won. Piet was the last man on the west bank's rope, and he didn't let go, so he crossed the school yard on his knees.  
-*[Aim: Get Piet and Noor to talk to each other.]*  
-Pell: One minute and fifty seconds. I'm only here for the stopwatch.  
-Noor: You leaned, Berit. That's all I ask of anybody.  
-Noor is at one end of the hall, and Piet's at the other. They haven't been in one room for twenty years, and neither of them is looking at the other.  
+The east bank won. Piet wouldn't let go of the rope, so he crossed the school yard on his knees, and Pell timed him.  
+*[Aim: Learn the rest of Piet's half.]*  
+Noor: You leaned, Berit.  
+Noor and Piet haven't been in one room for twenty years. They've each taken a side.  
 Piet: Would you tell her I've marked her letter?  
 Noor: Marked it?  
-Piet: Seven out of ten. It was very clear, and it was twelve years late.  
+Piet: Seven out of ten. Very clear, and twelve years late.  
 Noor: It's wrong, though. It says that he let go of me. I let go.  
 Piet: I know. That's where she lost the three.  
 Noor: You knew? I've told everybody that it was you.  
-Piet: I know. The man from the other crane has a boy in my class.  
-Noor: Frank.  
+Bruno: My dad says he dropped you.  
+Noor: Who's your dad?  
+Bruno: Frank.  
+Piet: He's been very kind about it.  
 Noor: So why didn't you say?  
-Piet: You seemed so sure. And I was late with everything else.  
+Piet: You'd left me. I thought it was for being late.  
+Noor: It was for what you said! I said that one of us had to stop dancing, and you said, "After you." Berit, you were standing between us. Tell him.  
+*[Aim: Tell them what you heard that night.]*  
+
+- **I was humming.**
+- I was holding the coats.
+
+Piet: You were. I couldn't hear a word she said.  
+Noor: Then what did you think I'd said?  
+*[Aim: none]*  
+Piet: I thought it was time to go on. I was being polite.  
+HANDS: Between those two again. No coats, at least.  
+Noor: And what were you late for?  
+Piet: The jump. Two counts, every night.  
+Noor: You were late for your own birthday. You were never late for that.  
+Piet: I've got a diagram, in red and blue.  
 Bruno: Shoes off in the hall!  
+*[Aim: Ask Piet to show you the jump.]*  
 
 - **Ask Piet to show you the jump.**
 
@@ -151,96 +170,121 @@ Piet: From the run, then. I'll say sorry now, in case there isn't time.
 *[She watches: mooring-sorry]*  
 *[Aim: Watch Piet's jump.]*  
 He comes down on one leg, without a sound, and says sorry.  
+*[Aim: none]*  
 Piet: Eleven. You see?  
-Berit: There's nothing wrong with it. Teach me.  
-Noor: I'll mark the fours with my foot. You need it for the landing.  
+Berit: Teach me, and I'll tell you who's right.  
+Noor: He's left me out. I'll mark the fours with my foot.  
 Piet: Two runs, get low, and jump. When you hear her foot, be on the floor.  
 *[Aim: Run and jump with Piet. Land when Noor puts her foot down.]*  
 **[She does it: mooring-leap]**  
 
 KNEE: I'd like to have been told about that.  
+*[Aim: Find out what comes after the landing.]*  
 Berit: And after you land?  
-Piet: Nothing. I say sorry, and that's the end of it.  
-Noor: It isn't the end. You came back.  
-Piet: Did I?  
-Noor: You turned round and came back. You stood on one leg, and I had you by the wrist.  
+Piet: I say sorry, and that's the end of it.  
+Noor: No, it isn't. You came back, and I had you by the wrist.  
+Piet: I'd remember that.  
+Noor: I didn't remember that I fell down. You might have told me.  
+Piet: I took the splinters out. I thought you'd noticed.  
 Noor: Berit, be Piet. Go over there, and wait for my foot.  
 *[Aim: Noor's foot, count two, and go: arms, leg, spin, spin. She catches your wrist.]*  
 **[She does it: mooring-back]**  
 
 She has you by the wrist, and she isn't letting go.  
-HANDS: Good grip. This is how we'd do it.  
-Piet: I'd forgotten that. I kept the wrong bit.  
+*[Aim: none]*  
+HANDS: This is how we'd do it. Good grip.  
+Piet: I kept the wrong bit.  
 Berit: Now you two.  
-Piet runs too fast and lands too soon. Noor's foot comes down when he's already looking round for it.  
+Piet lands too soon. He's already looking round when Noor's foot comes down.  
 *[She watches: mooring-help]*  
 *[Aim: Watch Piet and Noor try it.]*  
 Noor: I was waiting for him.  
+*[Aim: Give Piet and Noor a note.]*  
 Piet: I was hurrying for her.  
 
 - **Don't help each other.**
 
-Berit: Noor, put your foot down when it's time, and never mind where he is. Piet, don't go till you hear it.  
+Berit: Noor, put your foot down when it's time, wherever he is. Piet, don't go till you hear it.  
+*[Aim: none]*  
 Piet: Was that one of Odile's?  
 Berit: No. That's one of mine.  
 SPINE: One said that without looking round.  
 Bruno: I'll count. I'll start when she starts.  
-Noor: You too, Berit. All of it, then. Five, six, seven, eight.  
+Piet: You start when I start, Bruno.  
+Bruno: But she's first.  
+Noor: You too, Berit. All of it.  
 *[Aim: Dance all of Piet's half beside him. Start two counts after Noor's foot, and land with it.]*  
 **[She does it: mooring-piet]**  
 
 Bruno: You both landed on thirteen.  
+*[Aim: none]*  
 Piet: Eleven.  
-Bruno: Thirteen. I started when she did. You start two after.  
+Bruno: Thirteen. I started when she did.  
 EAR: Her count, thirteen. His, eleven. Same floor.  
-Bruno: And that's where the red and the blue meet. It's my homework.  
+Bruno: That's where the red and the blue meet.  
 Berit: You've been counting from yourself, Piet.  
-Piet sits down on the floor. For once he doesn't fold up.  
-Piet: I set that pattern every year. Every year somebody tells me it's thirteen.  
-Noor: I put my foot down, and there you were. Every time. That night, too.  
+Piet sits down on the floor, and doesn't fold up.  
+Piet: I set that pattern every year, and somebody always tells me it's thirteen.  
+Noor: I put my foot down, and there you were. That night, too.  
 Piet: Then it wasn't me.  
+BREATH: and out, and out, twenty years of it  
 Piet: I don't know what I'll do with my evenings.  
 Noor: You could stop looking at my crane.  
-Piet: How do you know that I look at your crane?  
+Piet: Who says I look at it?  
 Noor: I've got binoculars.  
+Piet: Then you've seen me wave.  
+Noor: When?  
+Piet: At eleven. As soon as I've put the light out.  
+Piet: I've never seen what comes before me. From the top, or this once more?  
+*[Aim: Answer Piet.]*  
+
+- From the top.
+- This once more.
+- This, by heart.
+- **That'll do for now.**
+
 Berit: So how do we do your half, on the stage?  
 *[Aim: Decide how Piet's half of Mooring will be done.]*  
-Piet: Couldn't you just give me a mark for it? Out of ten?  
+Piet: Couldn't you just give me a mark? Out of ten?  
 Berit: I don't give marks.  
+Bruno: Seven. Right answer, wrong working.  
 Piet: I'm forty-nine. I only mention it.  
 
 - **Restore it. Piet listens for Noor's foot, and jumps, and never says sorry.**
 - Leave it empty. The light stays on for sixteen counts, and Piet doesn't come.
 - Remake it. Piet holds one end of a long rope, and goes when it falls slack.
 
-Berit: You do it as it was. You wait, and you jump, and she catches you.  
-Piet: And if I'm late?  
-Berit: You won't be. You'll have nothing to be sorry for.  
+Berit: You wait, and you jump, and she catches you.  
+*[Aim: none]*  
 Piet: What do I do with my face?  
 Berit: Nothing. That's the hard part.  
 Noor puts her foot down, and you can see Piet hear it.  
 *[She watches: mooring-piet-restored]*  
 *[Aim: Watch Piet's half, as it was.]*  
 He lands, and opens his mouth, and shuts it. At the end Noor has him by the wrist.  
+*[Aim: none]*  
 Noor: You didn't say sorry.  
 Piet: I was going to say hello.  
-Barefoot, Noor goes out by one door, and Piet goes out by another. One's a cupboard and one's the kitchen.  
+Barefoot, Noor goes out by one door, and Piet by another. One's a cupboard and one's the kitchen.  
 *[Aim: Ask Pell how long they all waited for you.]*  
-Piet: It's this one.  
-They get to it together, and Bruno runs after them with the wet shoes. Pell stays on the bench.  
+Piet: It's this one. After you.  
+They get to it together, because Noor won't go first, and Bruno runs after them with the wet shoes. Pell stays on the bench.  
 
 - **How long did you all wait for me, that night?**
 
 Pell: My report's been in my bag for a fortnight, Lome. I was waiting for you to ask.  
+*[Aim: Read Pell's report.]*  
 It's one page, in pencil. "Eighth pair set, good." And lower down, "Wait: 4:10."  
 Berit: Good? Ambrose thinks he set them wrong.  
 Pell: Then somebody had better read it to him.  
 EAR: Four minutes ten. Sixty-one doesn't get you half way.  
-Under the wait there's a pale place, where something has been rubbed out.  
+Under that, something has been rubbed out.  
+*[Aim: Ask Pell what was rubbed out.]*  
 
 - **What was here?**
 
 Pell: Fuses.  
+*[Aim: none]*  
 Berit: Fuses?  
 Pell: This hall wants new ones. Goodnight, Lome.  
 *[Aim: Go home.]*  
@@ -249,59 +293,3 @@ It wasn't the shoes, or the man in row F, or the argument, or Piet. You're runni
 - **Put your coat on.**
 
 KNEE: Don't look at me.  
-
-## The other two endings, from the decision to the wrong doors
-
-### Leave it empty
-
-**Leave it empty. The light stays on for sixteen counts, and Piet doesn't come.**
-
-Berit: Nobody dances it. The floor's lit for sixteen counts, and you sit in row D.  
-Piet: So I needn't jump.  
-Berit: You've been sorry for twenty years. Have an evening off.  
-Piet: They'll think I'm late.  
-Berit: Yes. You and I will know that you aren't.  
-Noor puts her foot down, and nobody goes.  
-Bruno: When does he come on?  
-Piet: He doesn't. He's having an evening off.  
-Bruno: Is that allowed?  
-Berit: Yes.  
-Piet counts all sixteen, though. You can see his lips.  
-
-### Remake it
-
-**Remake it. Piet holds one end of a long rope, and goes when it falls slack.**
-
-Berit: You hold one end of the rope. When it goes slack, you count two, and you go.  
-Piet: Then I don't have to listen for her.  
-Berit: No.  
-Piet: And at the end, when she catches my wrist?  
-Berit: You'd have to give that up.  
-Piet: I've only just got it back.  
-Noor takes the far end, a long way off, and lets it drop.  
-At the end his hand goes out behind him, and there's only air in it.  
-Noor: I could have reached that.  
-Piet: I know. It's all right. I heard you not doing it.  
-
-## The same places, when something else was decided in chapter three
-
-**Noor's letter was not carried.** In the classroom, in place of the letter:
-
-Berit: Noor's got something to tell you, too. It's three words.  
-Piet: I can think of several.  
-Berit: She says you'll want a drawing.  
-
-In the hall, in place of the marks:
-
-Noor crosses the whole hall and gives Piet a piece of paper. She's drawn two people and a wrist.  
-Piet: "It was me."  
-Noor: I let go. It wasn't you. I did a drawing.  
-Piet: It's a good drawing. I knew that it was you, though. I was on the other end.  
-
-**How the dance begins, by what was decided for Noor's half.** One line each, in the order restore, leave, remake for Noor:
-
-- Piet restored: "Noor puts her foot down, and you can see Piet hear it." "Noor isn't dancing hers, so there's no foot. Piet listens for it all the same, and counts two, and goes." "Noor drops her end of the rope. It makes less noise than a foot, and Piet hears it."
-- Piet left: "Noor puts her foot down, and nobody goes." "They stand one on each side of the light, and nobody's in it." "Noor drops her end of the rope, and nobody goes."
-- Piet remade: "Noor takes the far end, a long way off, and lets it drop." "Noor isn't dancing hers, so the far end is tied to the wall bars. Piet has to let it fall by himself." "One rope goes right across the hall, from her hand to his. Noor drops her end."
-
-With Noor left and Piet restored, the line after the dance is: "He lands, and opens his mouth, and shuts it. At the end he puts his hand out for Noor, and nobody takes it."
