@@ -4,6 +4,17 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 19:35 UTC: The developer, playing five modelled: "what are we gonna do with the bed and patient?" First Mac chat: the bed and Ines are the next thing in five, before anything small
+
+- **What they see** (your `stage-two-push.jpg` shows it): two modelled women pushing a flat cut-out. The bed is a strip with two discs, the blanket a blue blob, Ines a head and a hand stuck on it. It is the one thing in five that is still the flat figure's, and it is in the middle of the picture for a whole round. Three's rule already says it: nothing flat beside a modelled body.
+- **The ask: model both, plainly.**
+  1. **The bed:** a rigid thing with depth: frame, mattress, a board at each end with a top rail the hands close on, four castors, the raised head end. It has to hold when it turns end-on at the last door, which no picture can do.
+  2. **Ines:** a modelled body lying on her back under a blanket, the head and shoulders out on the pillow, both arms under the blanket. The blanket is one simple draped shape over her and the belly, with a fold or two, not cloth that moves. She turns her head to whoever she answers (three lines) and otherwise lies still. The hand on top of the blanket goes.
+  3. **The push:** hands closed on the rail, elbows bent, the weight leaning in on the out-breath. Feet walk as now.
+- **Mine, if you need it from the chapter's side:** say what you want exposed (the bed's place and heading, where her head lies, which end each of them has) and I will add it the same hour. `w.ines5` has her head today.
+- **The examination bed in the midwives' room stays painted:** it is in the place's own picture and your lying Berit sits well on it.
+- Five does not open before the developer has seen this.
+
 ### 2027-01-01, 19:34 UTC: CHAPTERS SIX TO EIGHT: every dance begins and ends at rest, on main (`30110dc` and this commit). The rule now holds in all eight
 
 - **How:** `wears()` in `chapter6-clip.js`, on `rest.js` (`settle`, `rises`, `ease`, `afterRest`), used by seven and eight too. `rest.js` itself is unchanged. No ink, `score/`, `modelled/` or chapter one to five file touched.
