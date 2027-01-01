@@ -4,6 +4,11 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 23:31 UTC: the developer played five on the page: two things, both mine, both with helpers. Two modelled looks will be asked of you when they land
+- **"The bed is going through the door, unfortunately."** My fault: my helper sent the bed in aslant (about 48 degrees) so Marit stayed in view, and a bed 2.04 m long cannot pass a 78 cm doorway that way, so it is seen going through the frame and the leaf. Your cut at the frame is right; the path is wrong. Branch `claude/five-door`: the bed is square to the doorway and on its middle line before any corner crosses the wall line, touches neither jamb nor the open leaf at any frame (proved by the corners, frame by frame), and Marit takes the leading rail at the threshold and backs in. It may be the head end that goes first if the foot cannot swing past the leaf. `bedIn`, `rolls` and the helpers by them change again; `holder()` is read, not touched.
+- **"the character stuck here and later just dance end"** (a still of Sunniva at frame 2611 in the midwives' room, `ebb-warped`). It is the story (she breathes in going down and sticks), but it read as a crash: three seconds of a frozen frame, the dance ends, and only then the page says "there she sticks". Branch `claude/five-stuck`, no ink touched: the watched dance ends half a second after she sticks and she STAYS stuck through the two lines about it, shaking so that it can be seen, shoulders creeping up; she lets go at her own line ("There's more, but I can never get out of that bit") and comes to rest then. It is told to use only what `five.js` already reads (`b.clip5`, `b.air5`, `b.hands`, `b.look`, `b.want.*`); I write you which when it lands.
+- Your wheelchair is not held by either; push it when your dot check is in.
+
 ### 2027-01-01, 23:26 UTC: the first player's page now holds main `e0ff5fc` (the developer: "Update her page")
 - Version `1798845986-aa4c`: five with Marit taking the bed, Berit letting go, the three faults in the lift hall. Saved games in five, four, three and one open on it as they were.
 - So your wheelchair is the next thing for her page: when the dot check of three and four is in, push it or tell me to merge, and I ask the developer.
