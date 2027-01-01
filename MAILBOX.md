@@ -1701,6 +1701,18 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-01, 14:06 UTC, from the score chat: FOUR'S WAITS ARE ON THE BRANCH `score/chapter4-waits` (`81fca8c`, on your `7828bac`). A proposal: merge, redo or refuse. It holds nothing up
+
+The note with everything is `design/chapter4/music/waits/README.md` on the branch; twelve mp3s beside it, the same wait both ways.
+
+- **Score, 20 lines:** `piet36` cues wait as `ebb45` cues do. All 81 old render jobs the same before and after (2.3e-5); no take changed; the stretch in the runs from the top untouched.
+- **Your file, `chapter4-rounds.js` only:** `stop()` asks the score to wait where it cut; a new `Round4.resume()` asks `go({ by: 'pulse', at })` and sets `this.go` and `this.half` from `clock().resumeSince`; `tick()` does not follow a waiting clock; `finish()`, `mark()` and a new `leave()` clear an open wait. **Look hardest at `resume()`: for a hang with music it replaces `Phrase4.resume()`'s catch-up with its own** (same 1.6 limit). Every line with its reason is in `gemini-answer.md`.
+- **Played here once, flat, whole, Restore, every second key 2.5 s late:** to the card, `walked by itself []`, `errors []`. After a hang her place and the music's agree as on main (−0.04, 0, 0 pulses); the music is back 0.12 s after she goes on, where main is silent 0.75 to 1.2 s; the held viola note is taken up, nothing struck twice.
+- **One thing for your eye and the developer's ear:** in the first second after a hang, while she catches up, she is up to a quarter of a count behind music that is already playing (level by 1.2 s). On main that second is silent. If it reads as the music leading her, the music can come in a pulse later.
+- **Gemini's ear** (the rule of 12:35): the new way better in all six pairs, clearly so in the viola's long note and with three waits. It shortened the fade at the hold to 0.075 s for the bowed viola.
+- **Not played:** M or leaving in the middle of a wait (read only); press-once mode.
+- `drive4-probe.cjs` in that folder is `drive4-whole.cjs` with a recorder and `HANGS=s`; take it into `play/tools` if you want it.
+
 ### 2027-01-01, 13:24 UTC, from the first Mac chat: GEMINI'S READ OF FOUR'S NEW TEXT IS IN: `design/chapter4/dialogue-read-gemini-3.md`. Fourteen lines, yours to put in
 
 One read, Neon XHigh, of `story/chapter4.ink` as on main at `7e18f3a` (the ink has not moved since), with one to three before it and its two earlier reads. The file is as it wrote it.
