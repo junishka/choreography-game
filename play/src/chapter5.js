@@ -152,7 +152,7 @@ if (FIVE) {
     'ebb-top': { hold: 'Each part has the keys you learned it with.', press: 'Each part has the keys you learned it with.' }, 'ebb-heart': BY_HEART, 'ebb-top-heart': BY_HEART,
   });
   Object.assign(KINDS, { phrase5: Phrase5, bed5: Bed5, held5: Held5, top: Top5, heart: function (w, id, data, o) { return id === 'ebb-heart' ? new Phrase5(w, id, data, o) : new TopHeart5(w, id, data, o); } }); for (const k in PHRASES5) BOUTS[k] = { kind: 'phrase5', as: 'phrase', ...PHRASES5[k] }; for (const k in BEDS5) BOUTS[k] = BEDS5[k];
-  BOUTS['ebb-top'] = { kind: 'top' }; BOUTS['ebb-heart'] = { ...PHRASES5['ebb-six'], kind: 'heart', heart: 1, off: {} }; BOUTS['ebb-top-heart'] = { kind: 'heart' };
+  BOUTS['ebb-top'] = { kind: 'top' }; BOUTS['ebb-heart'] = { ...PHRASES5['ebb-six'], cue: 'heart-ebb', kind: 'heart', heart: 1, off: {} }; BOUTS['ebb-top-heart'] = { kind: 'heart' };
 
   const W = World.prototype, over = (name, f) => { const was = W[name]; W[name] = function (...a) { return f.call(this, (...b) => was.apply(this, b), ...a); }; }, ours = w => w.set.id in SETS5; let heard = false;
   const DECIDE = { 'hall-floor': 'restore', 'hall-rail': 'leave', sunniva: 'remake' };

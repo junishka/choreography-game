@@ -321,6 +321,46 @@ const PIET_T_REMADE_CELLO = [
   [50, .78], [47, .58], [43, .66], [47, .58], [50, .7],
 ];
 const PIET_T_FEET = new Set([0, 8, 16, 24, 32]);
+// Ebb, Version V ("Five Against Nine"): 45 pulses (five nines of 5 out + 4 in; 0..44).
+// Voice: [p0, lenPulses, midi, vel, keep]; Marimba: 45 pulses [midi, vel, keep]; Alto flute: [p0, lenPulses, midi, vel, keep, prev].
+const EBB_V_VOICE = [[0, 5, 60, .96, 1.15], [9, 5, 57, .95, 1.15], [18, 5, 57, .95, 1.15], [27, 5, 55, .94, 1.15]];
+const EBB_V_MARIMBA = [
+  [45, .86, .92], [52, .78, .36], [48, .78, .68], [45, .74, .68], [48, .78, .36], [45, .86, .92], [52, .78, .36], [48, .78, .68], [45, .74, .68],
+  [53, .78, .36], [48, .86, .92], [57, .78, .36], [53, .78, .68], [48, .74, .68], [53, .78, .36], [48, .86, .92], [57, .78, .36], [53, .78, .68],
+  [50, .74, .68], [54, .78, .36], [50, .86, .92], [57, .78, .36], [54, .78, .68], [50, .74, .68], [54, .78, .36], [50, .86, .92], [57, .78, .36],
+  [47, .78, .68], [43, .74, .68], [47, .78, .36], [43, .86, .92], [50, .78, .36], [47, .78, .68], [43, .74, .68], [47, .78, .36], [43, .86, .92],
+  [57, .671, .36], [52, .671, .68], [45, .636, .68], [52, .671, .36], [45, .74, .92], [57, .671, .36], [52, .671, .68], [45, .636, .68], [52, .671, .36],
+];
+const EBB_V_FLUTE = [
+  [5, 1, 57, .78, .48, 0], [6, 1, 60, .84, .48, 57], [7, 2, 64, .88, .76, 60],
+  [14, 1, 57, .78, .48, 0], [15, 1, 60, .84, .48, 57], [16, 2, 65, .88, .76, 60],
+  [23, 1, 57, .78, .48, 0], [24, 1, 62, .84, .48, 57], [25, 2, 66, .88, .76, 62],
+  [32, 1, 55, .78, .48, 0], [33, 1, 59, .84, .48, 55], [34, 2, 62, .88, .76, 59],
+  [41, 1, 57, .78, .48, 0], [42, 1, 60, .84, .48, 57], [43, 2, 64, .88, .76, 60],
+];
+const EBB_V_HUM = [[0, 4, 60, .74, 1.15], [9, 4, 57, .70, 1.15], [18, 4, 57, .70, 1.15], [27, 4, 55, .70, 1.15]];
+const EBB_V_HELD = [0, 5, 55, .80, 1.15];
+const EBB_V_REMADE_V1 = [
+  [0, 2, 64, .94, 1.15, 0], [2, 3, 60, .90, 1.10, 64],
+  [9, 2, 60, .94, 1.15, 0], [11, 3, 57, .90, 1.10, 60],
+  [18, 2, 62, .94, 1.15, 0], [20, 3, 54, .90, 1.10, 62],
+  [27, 2, 59, .94, 1.15, 0], [29, 3, 62, .92, 1.10, 59],
+];
+const EBB_V_REMADE_V2 = [[1, 4, 57, .86, 1.0], [10, 4, 53, .86, 1.0], [19, 4, 57, .86, 1.0], [28, 4, 55, .86, 1.0]];
+const EBB_V_REMADE_MARIMBA = [
+  [45, .86, .92], [48, .78, .36], [52, .78, .68], [45, .74, .68], [52, .78, .36], [45, .86, .92], [48, .78, .36], [52, .78, .68], [45, .74, .68],
+  [57, .78, .36], [48, .86, .92], [53, .78, .36], [57, .78, .68], [48, .74, .68], [57, .78, .36], [48, .86, .92], [53, .78, .36], [57, .78, .68],
+  [50, .74, .68], [57, .78, .36], [50, .86, .92], [54, .78, .36], [57, .78, .68], [50, .74, .68], [57, .78, .36], [50, .86, .92], [54, .78, .36],
+  [50, .78, .68], [43, .74, .68], [50, .78, .36], [43, .86, .92], [47, .78, .36], [50, .78, .68], [43, .74, .68], [50, .78, .36], [43, .86, .92],
+  [52, .671, .36], [57, .671, .68], [45, .636, .68], [57, .671, .36], [45, .74, .92], [52, .671, .36], [57, .671, .68], [45, .636, .68], [57, .671, .36],
+];
+const EBB_V_REMADE_FLUTE = [
+  [5, 1, 60, .78, .48, 0], [6, 1, 64, .84, .48, 60], [7, 2, 69, .88, .76, 64],
+  [14, 1, 60, .78, .48, 0], [15, 1, 65, .84, .48, 60], [16, 2, 69, .88, .76, 65],
+  [23, 1, 62, .78, .48, 0], [24, 1, 66, .84, .48, 62], [25, 2, 69, .88, .76, 66],
+  [32, 1, 59, .78, .48, 0], [33, 1, 62, .84, .48, 59], [34, 2, 67, .88, .76, 62],
+  [41, 1, 60, .78, .48, 0], [42, 1, 57, .84, .48, 60], [43, 2, 64, .88, .76, 57],
+];
 // Herring remade ("The Answered Line"): equal call-and-response duet between viola and clarinet, walking bass clarinet, shimmering 1-pulse marimba arpeggio, half-bar organ posts
 const ORG_PADS_PURE_F = [[60, 64, 67], [57, 60], [54, 57, 59], [59, 62, 64]]; // Am9, pure Fmaj (leaves E5/F5 clean), D6/9, G6/9
 const HERRING_REMADE = {
@@ -371,6 +411,11 @@ function placeSeven(P, o) {
     const p = Math.floor(P / STEPS), lp = ((p % 36) + 36) % 36, base = (p - lp) * STEPS;
     const [c, a, b] = lp < 12 ? [0, 0, 12] : lp < 24 ? [1, 12, 24] : lp < 30 ? [2, 24, 30] : [3, 30, 36];
     return { c, a: base + a * STEPS, b: base + b * STEPS, own: 3, bar: c, pass: Math.floor(p / 36), base, sing: o.piet36 !== 'foot', arc: 1 };
+  }
+  if (o.ebb45) {
+    const p = Math.floor(P / STEPS), span = o.ebb45 === 'held' ? 9 : o.ebb45 === 'hum' ? 36 : 45;
+    const lp = ((p % span) + span) % span, base = (p - lp) * STEPS, nine = Math.floor(lp / 9);
+    return { c: nine % 4, a: base + nine * 9 * STEPS, b: base + (nine + 1) * 9 * STEPS, own: 4, bar: nine, pass: Math.floor(p / span), base, sing: o.ebb45 === 'held' ? true : nine < 4, arc: 1 };
   }
   if (o.moveTo && P >= o.moveTo.at * STEPS) return { c: 3, a: o.moveTo.at * STEPS, b: Infinity, pass: 0, bar: 1, arc: .9, sing: false, frozen: true, base: 0 };
   if (o.freeze != null) return { c: 0, a: 0, b: o.moveTo ? o.moveTo.at * STEPS : Infinity, pass: 0, bar: 0, arc: .85, sing: false, frozen: true, base: 0 };
@@ -468,8 +513,42 @@ function writtenMooringPiet(P, o) {
   }
   return o.band ? out : bandToPiano(out);
 }
+function writtenEbbV(P, o) {
+  if (P % STEPS) return [];
+  const pRaw = Math.floor(P / STEPS), mode = o.ebb45, out = [], sc = o.ebbScale ?? 1;
+  const isStage = mode === 'certain' || mode === 'remade';
+  let p;
+  if (mode === 'held') p = ((pRaw % 9) + 9) % 9;
+  else if (mode === 'hum') p = ((pRaw % 36) + 36) % 36;
+  else if (o.loop > 0) { const lf = o.loopFrom || 0; p = ((lf + (((pRaw - lf) % o.loop) + o.loop) % o.loop) % 45 + 45) % 45; }
+  else p = ((pRaw % 45) + 45) % 45;
+  const add = (inst, seat, pulses, midi, vel, keep, x) => out.push({ inst: `band-${inst}`, seat: `band-${seat}`, d: pulses * STEPS, midi, vel: vel * sc, keep, w: keep > .9 ? 1 : keep > .5 ? .8 : .4, start: false, gain: 1, free: true, ...x });
+  if (mode === 'held') {
+    const [st, d, m, vel, kv] = EBB_V_HELD;
+    if (p === st) add('humlow', 'humlow', d, m, vel * 1.62, kv, { tune: true, start: true });
+    return o.band ? out : bandToPiano(out);
+  }
+  if (mode === 'hum') {
+    for (const [st, d, m, vel, kv] of EBB_V_HUM) if (st === p) add('hum', 'humfar', d, m, vel * 1.62 * .76, kv, { tune: true, start: true, take: { prev: 0 } });
+    return o.band ? out : bandToPiano(out);
+  }
+  if (mode === 'remade') {
+    for (const [st, d, m, vel, kv, prev] of EBB_V_REMADE_V1) if (st === p) add('hum', 'hum1', d, m, vel * 1.42, kv, { tune: true, start: st % 9 === 0, take: { prev } });
+    for (const [st, d, m, vel, kv] of EBB_V_REMADE_V2) if (st === p) add('hum2', 'hum2', d, m, vel * 1.32, kv, { tune: true, start: st === 1 });
+    const mr = EBB_V_REMADE_MARIMBA[p];
+    if (mr) add('ebbmarimba', 'ebbmarimba', 1, mr[0], mr[1] * .45, mr[2], { ring: true, start: p % 9 === 0 || p % 9 === 5, ending: isStage && p >= 41 });
+    for (const [st, d, m, vel, kv, prev] of EBB_V_REMADE_FLUTE) if (st === p) add('altoflute', 'altoflute', d, m, vel * .56, kv, { start: prev === 0, take: { prev }, ending: isStage && st >= 41 });
+    return o.band ? out : bandToPiano(out);
+  }
+  for (const [st, d, m, vel, kv] of EBB_V_VOICE) if (st === p) add('hum', 'hum', d, m, vel * 1.62, kv, { tune: true, start: true, take: { prev: 0 } });
+  const mr = EBB_V_MARIMBA[p];
+  if (mr) add('ebbmarimba', 'ebbmarimba', 1, mr[0], mr[1] * .45, mr[2], { ring: true, start: p % 9 === 0 || p % 9 === 5, ending: isStage && p >= 41 });
+  for (const [st, d, m, vel, kv, prev] of EBB_V_FLUTE) if (st === p) add('altoflute', 'altoflute', d, m, vel * .56, kv, { start: prev === 0, take: { prev }, ending: isStage && st >= 41 });
+  return o.band ? out : bandToPiano(out);
+}
 function writtenChairs(v, P, o) {
   if (o.piet36) return v === 0 ? writtenMooringPiet(P, o) : [];
+  if (o.ebb45) return v === 0 ? writtenEbbV(P, o) : [];
   if (o.ending === 'herring' && o.plan === 1 && o.state?.[1] === 'remade') return writtenHerringRemade(v, P, o);
   const at = placeSeven(P, o), C = FIELDS_SEVEN[at.c], out = [], tape = v === TAPE, round = o.plan === 'round', p = (P - (at.start ?? at.a)) / STEPS, remade = o.state?.[v] === 'remade';
   const add = (seat, pulses, midi, vel, keep, x) => out.push({ seat, inst: SEATS[seat]?.[0], d: pulses * STEPS, midi, vel, keep, w: keep > .9 ? 1 : keep > .5 ? .8 : .4, start: false, gain: .47, level: true, ...x });
@@ -609,7 +688,7 @@ const CHAIR = [null, 'clarinet', 'bassclar', 'viola', null, 'marimba', 'combo'];
  * here (samples/make-band.py), so loudness inside a note is theirs too; and their room is loaded with them.
  */
 const BAND_LEVEL = .34; // brings the sketch to the level of the rest of the game
-const PAN_BAND = { marimba: [.46, .28], organ: [-.42, .4], bassclar: [-.1, .24], horn: [-.12, .36], clarinet: [.1, .34], viola: [-.52, .48], soloviola: [-.14, .36], cello: [.18, .28], 'bare-foot': [.15, .30], rope: [-.16, .28], voice: [.36, .58], organ2: [.3, .4] };
+const PAN_BAND = { marimba: [.46, .28], ebbmarimba: [.22, .34], organ: [-.42, .4], bassclar: [-.1, .24], horn: [-.12, .36], clarinet: [.1, .34], altoflute: [-.20, .38], viola: [-.52, .48], soloviola: [-.14, .36], cello: [.18, .28], 'bare-foot': [.15, .30], rope: [-.16, .28], voice: [.36, .58], hum: [-.04, .26], humfar: [.16, .52], humlow: [-.04, .26], hum1: [-.15, .26], hum2: [.15, .26], organ2: [.3, .4] };
 const ACCENT = { // how hard each note of the figure, each chord and each low note is played, in order
   '5+6': { fig: ['100 72 82 88 72 68 88 72 82 102 74 84 90 72 68 88 72 78 84 80', '100 72 86 90 76 68 88 72 86 102 74 84 92 74 68 88 72 78 82 80'], organ: ['95 70 100 74', '98 74 102 76'], bass: '100 76 102 78' },
   '7+4': { fig: ['100 72 82 88 72 68 88 72 84 70 98 76 88 105 76 88 72 90 74 86', '100 72 86 90 76 68 88 72 84 70 98 76 88 105 76 90 72 90 74 86'], organ: ['95 70 92 106 76', '98 72 94 106 78'], bass: '100 76 96 108 80' },
@@ -671,6 +750,7 @@ export const STRETCHES = {
   'herring':    { id: 'herring',    counts: 13, unit: 3, rate: 1.101,   tail: 0,      plan: 'herring' },
   'mooring-noor': { id: 'mooring-noor', counts: 24, unit: 2, rate: 1,   tail: 0,      plan: 'mooring-noor' },
   'mooring-piet': { id: 'mooring-piet', counts: 18, unit: 2, rate: 1,   tail: 0,      plan: 'mooring-piet' },
+  'ebb':          { id: 'ebb',          counts: 45, unit: 1, rate: 1,   tail: 0,      plan: 'ebb', noVamp: true },
 };
 function buildStretches(list, basePd) {
   let step = 0, sec = 0;
@@ -726,11 +806,12 @@ function chordAtStretchStep(stretches, P) {
   if (s.plan === 'herring') return lp < 13 ? 0 : lp < 26 ? 1 : lp < 32 || !s.isLast ? 2 : 3;
   if (s.plan === 'mooring-noor') return Math.floor(lp / 12) % 4;
   if (s.plan === 'mooring-piet') return lp < 12 ? 0 : lp < 24 ? 1 : lp < 30 ? 2 : 3;
+  if (s.plan === 'ebb') return Math.floor(lp / 9) % 4;
   return 0;
 }
 /** Maps 'band-*' stretch events to recorded 'piano' seats when arrangement === 'piano'. */
 function bandToPiano(list) {
-  const map = { 'band-clarinet': ['clarinet', 'clarinet', .9], 'band-bassclar': ['bassclar', 'bassclar', .75], 'band-horn': ['bassclar', 'bassclar', .8], 'band-organ': ['organ', 'organ', .75], 'band-chord': ['organ', 'organ', .6], 'band-marimba': ['marimba', 'marimba', .7], 'band-viola': ['viola', 'viola', .8], 'band-soloviola': ['viola', 'viola', .85], 'band-cello': ['pedal', 'pedal', .65], 'band-voice': ['voice', 'voice', .8] };
+  const map = { 'band-clarinet': ['clarinet', 'clarinet', .9], 'band-bassclar': ['bassclar', 'bassclar', .75], 'band-horn': ['bassclar', 'bassclar', .8], 'band-organ': ['organ', 'organ', .75], 'band-chord': ['organ', 'organ', .6], 'band-marimba': ['marimba', 'marimba', .7], 'band-ebbmarimba': ['marimba', 'marimba', .5], 'band-viola': ['viola', 'viola', .8], 'band-soloviola': ['viola', 'viola', .85], 'band-cello': ['pedal', 'pedal', .65], 'band-voice': ['voice', 'voice', .8], 'band-hum': ['voice', 'voice', .7], 'band-humlow': ['voice', 'voice', .6], 'band-hum2': ['voice', 'voice', .65], 'band-altoflute': ['clarinet', 'clarinet', .5] };
   return list.flatMap((e) => {
     if (e.inst === 'band-bare-foot' || e.inst === 'band-rope') return [{ ...e, inst: e.inst.slice(5), seat: null, gain: .47 }];
     if (e.inst === 'band-chord' && e.take?.chord != null) return ORGAN_CHORDS[e.take.chord].slice(0, 3).map((m) => ({ ...e, inst: 'organ', seat: 'organ', midi: m, vel: e.vel * .42, gain: .47, level: true }));
@@ -812,6 +893,10 @@ function writtenStretch(l, v, P) {
   if (s.plan === 'mooring-piet') { // Piet's half (Version T, together_wrist), joined straight onto Noor's last pulse
     const at = P - s.stepStart;
     return writtenMooringPiet(at, { ...o, piet36: 'together', post: 'foot', wrist: true, pietScale: .64 });
+  }
+  if (s.plan === 'ebb') { // Ebb (Version V), joined straight onto Piet's last pulse (36 -> 1)
+    const at = P - s.stepStart;
+    return writtenEbbV(at, { ...o, ebb45: 'certain', ebbScale: .72 });
   }
   return [];
 }
@@ -923,7 +1008,7 @@ function stillHoles(states) {
 const ALL = [0, 1, 2, 3, 4, 5, 6];
 const BASE = { voices: 7, order: ALL, add: [], only: null, extra: [], play: {}, focus: null, remade: [], memory: null, density: 1, levels: [1, 1, 1, 1, 1, 1, 1],
   octave: [0, 0, 0, 0, 0, 0, 0], sustain: 1, bright: 1, room: 1, level: 1, bed: 0, tram: 0, rain: 0, tape: .25, human: 1, people: .7, top: false, length: 0,
-  freeze: null, field: 180, moveTo: null, plan: null, each: null, intro: null, tunes: null, backwards: false, turn: 125, rest: 0, rotate: 0, enter: null, leave: null, settle: null, hold: false, gap: false, square: false, full: false, shift: null, flat: false, eleven: '5+6', short: false, rate: 1, fade: 2.5, cut: 0, ending: null, stretches: null, tempoMap: null, piet36: null, post: null, wrist: null };
+  freeze: null, field: 180, moveTo: null, plan: null, each: null, intro: null, tunes: null, backwards: false, turn: 125, rest: 0, rotate: 0, enter: null, leave: null, settle: null, hold: false, gap: false, square: false, full: false, shift: null, flat: false, eleven: '5+6', short: false, rate: 1, fade: 2.5, cut: 0, ending: null, stretches: null, tempoMap: null, piet36: null, post: null, wrist: null, ebb45: null, loop: null, hold42: 0 };
 const CUE_TABLE = {
   // nobody playing: a section left as stillness. The room is still on
   'left': { only: [], tape: 0, people: 1, fade: 1 },
@@ -942,9 +1027,11 @@ const CUE_TABLE = {
   'top-herring': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['laying-out', 'rise', 'herring'], ending: 'herring' },
   'top-mooring-noor': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['laying-out', 'rise', 'herring', 'mooring-noor'], ending: 'mooring-noor' },
   'top-mooring-piet': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['laying-out', 'rise', 'herring', 'mooring-noor', 'mooring-piet'], ending: 'mooring-piet' },
+  'top-ebb': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, pulses: 45, stretches: ['laying-out', 'rise', 'herring', 'mooring-noor', 'mooring-piet', 'ebb'], ending: 'ebb' },
   'heart-herring': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['herring'], ending: 'herring' },
   'heart-mooring-noor': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['mooring-noor'], ending: 'mooring-noor' },
   'heart-mooring-piet': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, stretches: ['mooring-piet'], ending: 'mooring-piet' },
+  'heart-ebb': { only: [0], level: .64, memory: 0, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, fade: 1.5, pulses: 45, stretches: ['ebb'], ending: 'ebb' },
   // Mooring
   'table-tap': { only: [2], play: { 2: 'knuckle' }, memory: 0, room: .4, level: .82, tape: .05, tunes: [2], intro: 0, top: true, human: .25, people: .2, fade: .6 },
   'exercise-book': { only: [3], play: { 3: 'chime' }, memory: 0, human: 2.2, bright: .8, room: .5, tape: .2, intro: 0, top: true, level: .8, fade: 1 },
@@ -953,9 +1040,10 @@ const CUE_TABLE = {
   'mooring-certain': { add: [2, 3], tunes: [2, 3], voices: 3, memory: 0, level: .72, top: true, intro: 0 },
   'mooring-together': { only: [0], piet36: 'together', post: 'foot', wrist: true, memory: 0, level: .385, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, intro: 0, length: 36, ending: 'mooring-piet' },
   'mooring-foot': { only: [0], piet36: 'foot', post: 'foot', wrist: false, memory: 0, level: .68, bright: 1.05, room: .8, tape: 0, human: 0, people: 0, top: true, intro: 0, length: 0, ending: null, cut: .42 },
-  // Ebb
-  'ebb-hum': { only: [4], turn: 9, play: { 4: 'hum' }, memory: .06, room: 1.7, level: .6, people: .5, intro: 0, top: true, fade: 4 },
-  'ebb-certain': { add: [4], focus: 4, voices: 3, memory: 0 },
+  // Ebb (Version V: "Five Against Nine")
+  'ebb-hum': { only: [0], ebb45: 'hum', memory: .06, room: 1.7, level: .47, bright: 1.05, tape: 0, human: .3, people: .5, intro: 0, top: true, length: 0, fade: 4, cut: .08 },
+  'ebb-held': { only: [0], ebb45: 'held', pulses: 45, memory: 0, room: .8, level: .29, bright: 1.05, tape: 0, human: .3, people: .35, intro: 0, top: true, length: 0, fade: 1.5, cut: .42 },
+  'ebb-certain': { only: [0], ebb45: 'certain', pulses: 45, memory: 0, room: .8, level: .425, bright: 1.05, tape: 0, human: .3, people: .4, intro: 0, top: true, length: 45, ending: 'ebb' },
   // Reeds
   'table-keys': { only: [0], play: { 0: 'fingertip' }, memory: 0, room: .25, tape: .2, tunes: [], top: true, fade: .6 },
   'reeds-certain': { add: [5], focus: 5, voices: 3, memory: 0, level: .85 },
@@ -984,10 +1072,12 @@ for (const id of ['herring', 'mooring-noor', 'mooring', 'ebb', 'reeds']) {
 CUE_TABLE['herring-remade'] = { ...CUE_TABLE['herring-remade'], rate: .734, level: 1.08 };
 CUE_TABLE['mooring-noor-remade'] = { ...CUE_TABLE['mooring-noor-remade'], level: .85, tempoMap: [[0, 1], [16, 2 / 3], [34, 1]] };
 CUE_TABLE['mooring-piet-remade'] = { ...CUE_TABLE['mooring-piet-certain'], piet36: 'remade', post: 'rope', wrist: false, level: .415, tempoMap: [[0, 1], [28, 2 / 3]] };
+CUE_TABLE['ebb-remade'] = { ...CUE_TABLE['ebb-certain'], ebb45: 'remade', remade: [], level: .44, tempoMap: [[0, 1], [9, 2 / 3], [18, 1], [36, 2 / 3]] };
 // for learning: the same music, but it follows setMemory while it plays
 for (const [id, from] of [['laying-out', 'laying-out-certain'], ['herring', 'herring-certain'], ['mooring-noor', 'mooring-noor-certain'], ['mooring', 'mooring-certain'],
   ['ebb', 'ebb-certain'], ['reeds', 'reeds-certain'], ['holding', 'holding-certain'], ['inward', 'inward-solo']]) CUE_TABLE[`learn-${id}`] = { ...CUE_TABLE[from], memory: null, full: false, top: true, intro: 0, ...(id === 'herring' || id === 'mooring-noor' ? { length: 0, ending: null, cut: .42 } : {}) };
 CUE_TABLE['learn-mooring-piet'] = { ...CUE_TABLE['mooring-piet-certain'], piet36: 'loop', post: 'foot', wrist: true, memory: null, level: .42, length: 0, ending: null, cut: .42 };
+CUE_TABLE['learn-ebb'] = { ...CUE_TABLE['ebb-certain'], ebb45: 'loop', memory: null, length: 0, ending: null, cut: .42 };
 CUE_TABLE['learn-herring-rain'] = { ...CUE_TABLE['learn-herring'], rain: 1 }; // the same, learned out of doors: the rain of rain-square goes on under it
 const DEFAULT_CUES = Object.fromEntries(Object.entries(CUE_TABLE).map(([k, c]) => [k, { ...BASE, turn: c.only?.length < 3 ? 22 : c.voices < 4 ? 60 : 125, ...c }]));
 const MADE = { patten: .5, knuckle: .65 }; /* sound(): wood on wood stood out over the quiet cues */
@@ -997,7 +1087,7 @@ const SEVEN_CUES = { 'laying-out-certain': { room: .8, bright: 1.05, tape: 0, in
   'pulse-lost': { level: .42 }, performance: { level: .9 }, rehearsal: { level: .8 }, flood: { level: .9, enter: [268, 216, 168, 120, 84, 40, 0] } };
 /** And 'band' on top of that. The sketch opens softly for two elevens before the tune (intro: 2), but the dances on the stage are over in 27 and 19 counts, so here the tune starts at once. */
 /** How much louder a section's own cues have to be with 'band' to sit beside Laying Out: herring-certain, learn-herring and so on. */
-const BAND_LOUD = { herring: .66, shoal: .66, 'mooring-noor': .52, mooring: .90, holding: 1.9, ebb: 1.35, reeds: 1.3 }, sectionOf = (id) => id.replace(/^learn-|-(certain|remade|rain)$/g, '');
+const BAND_LOUD = { herring: .66, shoal: .66, 'mooring-noor': .52, mooring: .90, holding: 1.9, reeds: 1.3 }, sectionOf = (id) => id.replace(/^learn-|-(certain|remade|rain)$/g, '');
 const BAND_CUES = { 'laying-out-certain': { human: .3 }, 'laying-out-remade': { human: .3 }, 'learn-laying-out': { human: .3 }, 'mooring-noor-certain': { human: .3 }, 'mooring-noor-remade': { human: .3 }, 'learn-mooring-noor': { human: .3 }, 'mooring-certain': { human: .3 }, 'pulse-lost': { level: .6 }, 'short-count': { play: { [SOLO]: 'band-organ' }, level: .4, bright: .2, room: 1.05, people: 0 } };
 const FALLBACK_CUE = 'room-sparse';
 const ALIASES = { 'inward-wait': 'inward-wing', 'the-holding-certain': 'holding-certain', 'the-holding-remade': 'holding-remade' };
@@ -1186,7 +1276,7 @@ class Rig {
     const w = n.take || {}, off = (x) => Math.abs(x.midi - n.midi) * 100 + (x.chord !== w.chord ? 1e4 : 0) + (!!x.fade !== !!w.fade ? 20 : 0) + Math.abs(x.dur - n.full) * (x.dur < n.full ? 12 : 8) + (x.prev !== undefined && w.prev !== undefined && x.prev !== w.prev ? 2 : 0) + (x.br && w.br ? Math.abs(x.br - w.br) : 0);
     const take = all.reduce((a, b) => (off(b) < off(a) ? b : a)), { ctx } = this, s = ctx.createBufferSource(), out = ctx.createGain(), rate = 2 ** ((n.midi - take.midi) / 12);
     const offSec = n.tie && n.offset > 0 ? clamp(n.offset, 0, Math.max(0, take.dur - Math.min(n.dur, .35) - .05)) : 0;
-    const remTake = take.dur - offSec, length = Math.max(.05, (take.buffer.duration - take.from) / rate - offSec), ring = inst === 'band-marimba' && n.dur > .3, whole = ring || !!w.fade || n.dur >= remTake - .03, peak = n.vel * n.gain * take.gain;
+    const remTake = take.dur - offSec, length = Math.max(.05, (take.buffer.duration - take.from) / rate - offSec), ring = (inst === 'band-marimba' || inst === 'band-ebbmarimba') && n.dur > .3, whole = ring || !!w.fade || n.dur >= remTake - .03, peak = n.vel * n.gain * take.gain;
     s.buffer = take.buffer; s.playbackRate.value = rate; if (s.detune) { s.detune.setValueAtTime(n.det, n.t); s.detune.linearRampToValueAtTime(n.detEnd, n.t + n.dur); }
     const openTau = n.tie ? .04 : n.m > .02 ? .03 * n.m : 0, relAt = Math.max(n.t + .02, n.t + n.dur - .035);
     out.gain.value = 0; out.gain.setValueAtTime(openTau ? 0 : peak, n.t); if (openTau) out.gain.setTargetAtTime(peak, n.t, openTau); if (!whole) out.gain.setTargetAtTime(0, relAt, .045);
@@ -1584,7 +1674,7 @@ class Rig {
   /** One note. Returns { stopAt, stop(t) }. */
   play(inst, dest, n) {
     if (inst === 'band-bare-foot' || inst === 'band-rope' || inst === 'bare-foot' || inst === 'rope') return this.playHall(inst.replace(/^band-/, ''), dest, n);
-    if (inst.startsWith('band-')) { const x = this.playBand(inst, dest, n); if (x) return x; inst = { chord: 'organ', organ2: 'combo', soloviola: 'viola', cello: 'pedal' }[inst.slice(5)] || inst.slice(5); n = { ...n, gain: n.gain * .5 }; } // not loaded: the synthesised stand-in
+    if (inst.startsWith('band-')) { const x = this.playBand(inst, dest, n); if (x) return x; inst = { chord: 'organ', organ2: 'combo', soloviola: 'viola', cello: 'pedal', hum: 'voice', humlow: 'voice', hum2: 'voice', altoflute: 'clarinet', ebbmarimba: 'marimba' }[inst.slice(5)] || inst.slice(5); n = { ...n, gain: n.gain * .5 }; } // not loaded: the synthesised stand-in
     const taken = this.recording(inst, n); if (taken) return this.playRecording(taken, inst, dest, n);
     const { ctx, waves: W } = this, { t, dur, midi, vel, m, bright, det, detEnd } = n;
     const f = mtof(midi), peak = TRIM[inst] * vel * n.gain, soft = m * m;
@@ -1819,10 +1909,12 @@ class Engine {
 
   /** Open or close voice v. The first player's part comes from several chairs, which open and close together. */
   open(l, v, x, t, tau) { glide(l.gains[v].gate.gain, x, t, tau); if (v === 0 || v === TAPE) for (const s of Object.values(l.seats[v] || {})) glide(s.gate.gain, x, t, tau); }
-  startCue(id, cue, { from, now = false, eleven, tape, memory, rate, post, wrist } = {}) {
+  startCue(id, cue, { from, now = false, eleven, tape, memory, rate, post, wrist, loop, hold42 } = {}) {
     if (this.s.g && SEVEN_CUES[id]) cue = { ...cue, ...SEVEN_CUES[id], ...(this.s.band && BAND_CUES[id]) };
     if (this.s.band && BAND_LOUD[sectionOf(id)]) cue = { ...cue, level: cue.level * BAND_LOUD[sectionOf(id)] };
-    if (post !== undefined || wrist !== undefined) cue = { ...cue, ...(post !== undefined ? { post } : {}), ...(wrist !== undefined ? { wrist: !!wrist } : {}) };
+    if (post !== undefined || wrist !== undefined || loop !== undefined || hold42 !== undefined) {
+      cue = { ...cue, ...(post !== undefined ? { post } : {}), ...(wrist !== undefined ? { wrist: !!wrist } : {}), ...(loop !== undefined ? { loop: loop ? Math.max(1, Math.round(loop)) : null } : {}), ...(hold42 !== undefined ? { hold42: Math.max(0, +hold42 || 0) } : {}) };
+    }
     const bar = cue.bar && !now && this.current?.score.plan === 'laying' && !this.current.cue.freeze && from == null; // it waits for the end of the eleven that is playing
     const old = this.current, cutOld = !!(old && old.cue.cut), t = this.ctx.currentTime + (old || !cue.people || now ? .06 : .5); // from silence, leave time for somebody to breathe in
     if (id === 'inward-wing' && this.s.tape == null) this.s.tape = 0; // the tape comes off here and stays off
@@ -1852,19 +1944,28 @@ class Engine {
       layer.stopAt = cue.ending ? layer.stretchEnd + STEPS : layer.stretchEnd;
     } else {
       layer.stopAt = cue.length ? cue.length * STEPS : Infinity;
+      if (cue.ebb45) {
+        layer.waits = []; layer.activeWait = null;
+        if (cue.ebb45 === 'certain' && cue.hold42 > 0) {
+          const hStep = 41 * STEPS, hStart = at + (hStep - pulse) * basePd, hDur = cue.hold42 * basePd * STEPS;
+          layer.waits.push({ step: hStep, start: hStart, end: hStart + hDur, dur: hDur, noVamp: true, resumed: true, returnEnd: hStep });
+        }
+      }
     }
+    const inTau = cue.ebb45 === 'hum' ? cue.fade / 3 : old && !bar && !cutOld ? cue.fade / 4 : .02;
     layer.gains = Array.from({ length: PARTS }, (_, v) => {
       const gate = g(0), fade = g(0);
       const knuckle = cue.play[v] === 'knuckle';
       const bandSeat = this.s.band && TO_BAND[v] && !knuckle ? (v === 2 && (cue.each || cue.freeze != null) ? 'band-bassclar' : `band-${TO_BAND[v][0]}`) : null;
       gate.connect(fade).connect(bandSeat ? this.rig.seat(bandSeat).input : this.s.g && !knuckle && CHAIR[v] ? this.rig.seat(CHAIR[v]).input : strips[v].input);
       // the first voice in should speak at once when nothing else is sounding
-      glide(fade.gain, 1, at - .05, old && !bar && !cutOld ? cue.fade / 4 : .02);
+      glide(fade.gain, 1, at - .05, inTau);
       return { gate, fade };
     });
     const pietSeats = cue.piet36 || cue.stretches?.includes('mooring-piet') ? ['horn', 'soloviola', 'cello', 'bare-foot', 'rope'] : [];
-    layer.seats = {}; if (this.s.g) for (const v of [0, TAPE]) if (cue.only ? layer.on[v] : v === 0) layer.seats[v] = Object.fromEntries((this.s.band && v === 0 ? ['organ', 'pedal', ...[...new Set(['marimba', 'organ', 'bassclar', 'clarinet', 'viola', 'voice', ...(cue.stretches ? ['horn'] : []), ...pietSeats])].map((x) => `band-${x}`)] : ['lead', 'hand', 'low', 'organ', 'pedal', 'bassclar', 'viola', 'marimba']).map((k) => {
-      const gate = g(0), fade = g(0); gate.connect(fade).connect(this.rig.seat(k).input); glide(fade.gain, 1, at - .05, old && !bar && !cutOld ? cue.fade / 4 : .02); return [k, { gate, fade }]; }));
+    const ebbSeats = cue.ebb45 || cue.stretches?.includes('ebb') ? ['hum', 'humfar', 'humlow', 'hum1', 'hum2', 'ebbmarimba', 'altoflute'] : [];
+    layer.seats = {}; if (this.s.g) for (const v of [0, TAPE]) if (cue.only ? layer.on[v] : v === 0) layer.seats[v] = Object.fromEntries((this.s.band && v === 0 ? ['organ', 'pedal', ...[...new Set(['marimba', 'organ', 'bassclar', 'clarinet', 'viola', 'voice', ...(cue.stretches ? ['horn'] : []), ...pietSeats, ...ebbSeats])].map((x) => `band-${x}`)] : ['lead', 'hand', 'low', 'organ', 'pedal', 'bassclar', 'viola', 'marimba']).map((k) => {
+      const gate = g(0), fade = g(0); gate.connect(fade).connect(this.rig.seat(k).input); glide(fade.gain, 1, at - .05, inTau); return [k, { gate, fade }]; }));
     if (cue.bed || cue.tram || cue.people || cue.rain) this.startBed(layer, old);
     if (old) {
       if (cutOld) this.endLayer(old, this.ctx.currentTime + .01, old.cue.cut, true);
@@ -1884,7 +1985,7 @@ class Engine {
   }
   compose(l) {
     const c = l.cue, tunes = c.tunes ?? (c.plan === 'round' ? ALL : [c.focus ?? (c.only ? (c.only.includes('tape') ? 0 : c.only.find((x) => x < 7)) : l.on.findIndex((x) => x))]), first = tunes[0] ?? c.focus ?? c.only?.find((x) => x < 7) ?? 0;
-    l.score = { g: this.s.g, band: this.s.band, tap: !!c.play[0], knuckle: c.play[2] === 'knuckle', tape: !!c.only?.includes('tape'), plan: c.plan ?? (first > 0 && first < 7 ? first : 'laying'), each: c.each, intro: c.intro ?? undefined, backwards: c.backwards, tunes, piano: this.s.arrangement !== 'old-organ', F: l.cue.field * STEPS, freeze: l.cue.freeze, eleven: l.eleven, short: l.cue.short, square: l.cue.square, full: !!l.cue.full, hold: l.cue.hold, gap: l.cue.gap, moveTo: l.cue.moveTo, turn: l.cue.turn, ending: l.cue.ending, piet36: c.piet36, post: c.post, wrist: c.wrist, seed: this.s.visit,
+    l.score = { g: this.s.g, band: this.s.band, tap: !!c.play[0], knuckle: c.play[2] === 'knuckle', tape: !!c.only?.includes('tape'), plan: c.plan ?? (first > 0 && first < 7 ? first : 'laying'), each: c.each, intro: c.intro ?? undefined, backwards: c.backwards, tunes, piano: this.s.arrangement !== 'old-organ', F: l.cue.field * STEPS, freeze: l.cue.freeze, eleven: l.eleven, short: l.cue.short, square: l.cue.square, full: !!l.cue.full, hold: l.cue.hold, gap: l.cue.gap, moveTo: l.cue.moveTo, turn: l.cue.turn, ending: l.cue.ending, piet36: c.piet36, post: c.post, wrist: c.wrist, ebb45: c.ebb45, loop: c.loop, loopFrom: Math.floor(l.p0 / STEPS), seed: this.s.visit,
       state: ALL.map((v) => (l.cue.remade.includes(v) || (!l.cue.only && !l.cue.add.includes(v) && this.s.voices[v] === 'remade') ? 'remade' : true)) };
   }
   setEleven(mode) {
@@ -1960,9 +2061,16 @@ class Engine {
   timeAt(l, p) {
     if (l.stretches) {
       let shift = 0;
-      for (const w of l.waits) if (p >= w.step) shift += w.dur;
+      for (const w of l.waits) if (p >= (w.resumeStep ?? w.step)) shift += (w.shift ?? w.dur);
       if (l.activeWait && p >= l.activeWait.step) return Infinity;
       return l.t0 + pieceSecAt(l.stretches, p) - pieceSecAt(l.stretches, l.p0) + shift;
+    }
+    if (l.waits) {
+      let shift = 0;
+      for (const w of l.waits) if (p >= (w.resumeStep ?? w.step)) shift += (w.shift ?? w.dur);
+      if (l.activeWait && p >= l.activeWait.step) return Infinity;
+      const base = l.tempoMap ? mapTime(l.tempoMap, p) - mapTime(l.tempoMap, l.p0) : (p - l.p0) * l.pd;
+      return l.t0 + base + shift;
     }
     if (l.tempoMap) return l.t0 + mapTime(l.tempoMap, p) - mapTime(l.tempoMap, l.p0);
     return l.t0 + (p - l.p0) * l.pd;
@@ -1972,6 +2080,17 @@ class Engine {
       const info = this.stretchClockInfo(l, t);
       return Math.min(l.holdAt, Math.max(l.p0, info.step));
     }
+    if (l.waits) {
+      let prior = 0;
+      for (const w of l.waits) {
+        if (t >= w.start && t < w.end) return Math.min(l.holdAt, Math.max(l.p0, w.step));
+        if (t >= w.end) prior += (w.shift ?? w.dur);
+      }
+      if (l.activeWait && t >= l.activeWait.start) return Math.min(l.holdAt, Math.max(l.p0, l.activeWait.step));
+      const el = Math.max(0, t - l.t0 - prior);
+      const raw = l.tempoMap ? mapStep(l.tempoMap, el + mapTime(l.tempoMap, l.p0)) : l.p0 + el / l.pd;
+      return Math.min(l.holdAt, Math.max(l.p0, raw));
+    }
     if (l.tempoMap) return Math.min(l.holdAt, Math.max(l.p0, mapStep(l.tempoMap, Math.max(0, t - l.t0) + mapTime(l.tempoMap, l.p0))));
     return Math.min(l.holdAt, Math.max(l.p0, l.p0 + (t - l.t0) / l.pd));
   }
@@ -1979,10 +2098,10 @@ class Engine {
   stretchClockInfo(l, t) {
     const ss = l.stretches, last = ss[ss.length - 1], baseSec = pieceSecAt(ss, l.p0);
     // Check if t lies inside a completed or open wait interval
-    let waitHit = null, priorWait = 0;
+    let waitHit = null, priorWait = 0, priorShift = 0;
     for (const w of l.waits) {
       if (t >= w.start && t < w.end) { waitHit = w; break; }
-      if (t >= w.end) priorWait += w.dur;
+      if (t >= w.end) { priorWait += w.dur; priorShift += (w.shift ?? w.dur); }
     }
     if (!waitHit && l.activeWait && t >= l.activeWait.start) waitHit = l.activeWait;
     if (waitHit) {
@@ -1995,7 +2114,7 @@ class Engine {
         step: waitHit.step, whole: Math.floor(waitHit.step / STEPS) * STEPS, phase: 0,
         stretch: s.id, stretchIndex: s.idx, count: countIdx + 1, of: s.counts, countPhase: 1,
         countSeconds: s.countSec, period: s.pulseSec, rate: s.rate,
-        countHeardAt: this.heardTime(l.t0 + cStart - baseSec + priorWait),
+        countHeardAt: this.heardTime(l.t0 + cStart - baseSec + priorShift),
         nextCountHeardAt: waitHit.end < Infinity ? this.heardTime(waitHit.end) : null,
         nextPulseAt: nextVamp, nextPulseHeardAt: this.heardTime(nextVamp),
         waiting: true, waitPending: false,
@@ -2005,7 +2124,7 @@ class Engine {
         field: waitHit.chord,
       };
     }
-    const pieceSec = Math.max(0, t - l.t0 - priorWait) + baseSec;
+    const pieceSec = Math.max(0, t - l.t0 - priorShift) + baseSec;
     const waitPending = !!(l.activeWait && t < l.activeWait.start);
     if (pieceSec >= last.secEnd) {
       const cStart = last.secStart + (last.counts - 1) * last.countSec;
@@ -2013,9 +2132,9 @@ class Engine {
         step: l.stretchEnd, whole: l.stretchEnd, phase: 0,
         stretch: last.id, stretchIndex: last.idx, count: last.counts, of: last.counts, countPhase: 1,
         countSeconds: last.countSec, period: last.pulseSec, rate: last.rate,
-        countHeardAt: this.heardTime(l.t0 + cStart - baseSec + priorWait),
+        countHeardAt: this.heardTime(l.t0 + cStart - baseSec + priorShift),
         nextCountHeardAt: null,
-        nextPulseAt: l.t0 + last.secEnd - baseSec + priorWait, nextPulseHeardAt: this.heardTime(l.t0 + last.secEnd - baseSec + priorWait),
+        nextPulseAt: l.t0 + last.secEnd - baseSec + priorShift, nextPulseHeardAt: this.heardTime(l.t0 + last.secEnd - baseSec + priorShift),
         waiting: false, waitPending, waitHeardAt: waitPending ? this.heardTime(l.activeWait.start) : null,
         resumeHeardAt: null, waitedSeconds: priorWait, vampPhase: 0, field: 0,
       };
@@ -2034,31 +2153,42 @@ class Engine {
       stretch: s.id, stretchIndex: s.idx, count: countIdx + 1, of: s.counts,
       countPhase: clamp((pieceSec - cStart) / cDur),
       countSeconds: s.countSec, period: s.pulseSec, rate: s.rate,
-      countHeardAt: this.heardTime(l.t0 + cStart - baseSec + priorWait),
-      nextCountHeardAt: waitPending && l.activeWait.step <= s.stepStart + (countIdx + 1) * s.unit * STEPS ? null : this.heardTime(l.t0 + cStart + cDur - baseSec + priorWait),
+      countHeardAt: this.heardTime(l.t0 + cStart - baseSec + priorShift),
+      nextCountHeardAt: waitPending && l.activeWait.step <= s.stepStart + (countIdx + 1) * s.unit * STEPS ? null : this.heardTime(l.t0 + cStart + cDur - baseSec + priorShift),
       nextPulseAt: safeNext, nextPulseHeardAt: this.heardTime(safeNext),
       waiting: false, waitPending, waitHeardAt: waitPending ? this.heardTime(l.activeWait.start) : null,
       resumeHeardAt: null, waitedSeconds: priorWait, vampPhase: 0,
       field: chordAtStretchStep(ss, whole),
     };
   }
-  /** Hold the current stretch cue after finishing the count it is in. Returns heardAt (ms) of the hold, or null. */
+  /** Hold the current stretch or pulse-waitable Ebb cue after finishing the count/pulse it is in. Returns heardAt (ms) of the hold, or null. */
   wait() {
-    const l = this.current; if (!l?.stretches || l.finished) return null;
+    const l = this.current; if (!l || (!l.stretches && !l.waits) || l.finished) return null;
     if (l.activeWait) return this.heardTime(l.activeWait.start);
-    const now = this.ctx.currentTime, bounds = [];
-    for (const s of l.stretches) {
-      for (let k = (s.idx === 0 ? 1 : 0); k < s.counts; k++) bounds.push(s.stepStart + k * s.unit * STEPS);
+    const now = this.ctx.currentTime;
+    let holdStep = null, holdTime = Infinity, stretchIdx = 0, stretchId = null, chord = 0, unit = 1, pd = l.pd, noVamp = true;
+    if (l.stretches) {
+      const bounds = [];
+      for (const s of l.stretches) {
+        for (let k = (s.idx === 0 ? 1 : 0); k < s.counts; k++) bounds.push(s.stepStart + k * s.unit * STEPS);
+      }
+      if (l.cue.ending) bounds.push(l.stretchEnd);
+      for (const b of bounds) {
+        const bt = this.timeAt(l, b);
+        if (bt >= now + WAIT_MARGIN) { holdStep = b; holdTime = bt; break; }
+      }
+      if (holdStep == null) return null;
+      const prevStep = Math.max(0, holdStep - STEPS), s = stretchForStep(l.stretches, prevStep);
+      stretchIdx = s.idx; stretchId = s.id; chord = chordAtStretchStep(l.stretches, prevStep); unit = s.unit; pd = s.pd; noVamp = !!s.noVamp;
+    } else {
+      const minStep = Math.ceil(l.p0 / STEPS) * STEPS;
+      let k = Math.max(minStep, Math.ceil(this.pulseAt(l, now + WAIT_MARGIN) / STEPS) * STEPS);
+      while (k < l.stopAt && this.timeAt(l, k) < now + WAIT_MARGIN) k += STEPS;
+      if (k >= l.stopAt) return null;
+      holdStep = k; holdTime = this.timeAt(l, holdStep);
+      pd = l.tempoMap ? mapPd(l.tempoMap, Math.max(l.p0, holdStep - STEPS)) : l.pd;
+      noVamp = true;
     }
-    if (l.cue.ending) bounds.push(l.stretchEnd);
-    let holdStep = null, holdTime = Infinity;
-    for (const b of bounds) {
-      const bt = this.timeAt(l, b);
-      if (bt >= now + WAIT_MARGIN) { holdStep = b; holdTime = bt; break; }
-    }
-    if (holdStep == null) return null;
-    const prevStep = Math.max(0, holdStep - STEPS), s = stretchForStep(l.stretches, prevStep);
-    const chord = chordAtStretchStep(l.stretches, prevStep);
     // Cancel any already-scheduled future piece notes >= holdStep, and cleanly release any crossing note at holdTime
     const faded = [];
     for (const n of l.notes) {
@@ -2066,20 +2196,20 @@ class Engine {
       if (n.pieceStep >= holdStep) {
         if (n.rec) n.rec.cancelled = true;
         n.stop(now);
-      } else if (n.end > holdTime + .05) {
-        n.fadeAt?.(holdTime, .03);
+      } else if (noVamp ? (n.noteEnd ?? n.end) > holdTime + .05 : n.end > holdTime + .05) {
+        n.fadeAt?.(holdTime, noVamp ? .14 : .03);
         faded.push(n);
       }
     }
     if (l.next > holdStep) l.next = holdStep;
     for (const sub of this.subs) { const at = sub.at.get(l); if (at != null && at > holdStep) sub.at.set(l, holdStep); }
-    l.activeWait = { step: holdStep, start: holdTime, end: Infinity, stretchIdx: s.idx, stretchId: s.id, chord, unit: s.unit, pd: s.pd, vampNext: 0, faded };
+    l.activeWait = { step: holdStep, start: holdTime, end: Infinity, stretchIdx, stretchId, chord, unit, pd, noVamp, vampNext: 0, faded };
     this.tick();
     return this.heardTime(holdTime);
   }
-  /** Resume a waiting stretch cue at the next count (default) or pulse of the vamp. Returns heardAt (ms), or null. */
-  go({ by = 'count' } = {}) {
-    const l = this.current; if (!l?.stretches || !l.activeWait) return null;
+  /** Resume a waiting stretch or pulse-waitable Ebb cue at the next count (default), pulse, or immediately (noVamp). For noVamp waits, optional `at` names the 0-based pulse within the Ebb cue or stretch to resume from (never past the held step). Returns heardAt (ms), or null. */
+  go({ by = 'count', at } = {}) {
+    const l = this.current; if (!l || (!l.stretches && !l.waits) || !l.activeWait) return null;
     const w = l.activeWait, now = this.ctx.currentTime;
     if (now < w.start - WAIT_MARGIN) {
       for (const n of l.notes) if (!n.done && n.vamp) { if (n.rec) n.rec.cancelled = true; n.stop(now); }
@@ -2088,43 +2218,80 @@ class Engine {
       this.tick();
       return this.heardTime(w.start);
     }
-    const gridSec = by === 'pulse' ? w.pd * STEPS : w.pd * STEPS * w.unit;
-    const k = Math.max(1, Math.ceil((Math.max(now + GO_MARGIN, w.start) - w.start) / gridSec));
-    const resumeTime = w.start + k * gridSec;
-    for (const n of l.notes) {
-      if (n.done || !n.vamp) continue;
-      if (n.start >= resumeTime - .005) { if (n.rec) n.rec.cancelled = true; n.stop(now); }
-      else if (n.end > resumeTime + .04) n.fadeAt?.(resumeTime, .025);
+    let resumeTime, resumeStep = w.step, backSec = 0;
+    if (w.noVamp) {
+      resumeTime = Math.max(now + GO_MARGIN, w.start);
+      if (at != null && Number.isFinite(+at)) {
+        const base = l.stretches ? stretchForStep(l.stretches, Math.max(0, w.step - STEPS)).stepStart : l.p0;
+        const want = base + Math.max(0, Math.floor(+at)) * STEPS;
+        resumeStep = clamp(want, base, w.step);
+        if (resumeStep < w.step) {
+          const pure = (p) => (l.stretches ? pieceSecAt(l.stretches, p) - pieceSecAt(l.stretches, l.p0) : l.tempoMap ? mapTime(l.tempoMap, p) - mapTime(l.tempoMap, l.p0) : (p - l.p0) * l.pd);
+          backSec = pure(w.step) - pure(resumeStep);
+          for (const n of l.notes) if (!n.done && !n.vamp && n.pieceStep != null && n.pieceStep >= resumeStep) n.fadeAt?.(Math.min(now, Math.max(0, resumeTime - .02)), .025);
+          if (l.next > resumeStep) l.next = resumeStep;
+          for (const sub of this.subs) { const sa = sub.at.get(l); if (sa != null && sa > resumeStep) sub.at.set(l, resumeStep); }
+        }
+      }
+    } else {
+      const gridSec = by === 'pulse' ? w.pd * STEPS : w.pd * STEPS * w.unit;
+      const k = Math.max(1, Math.ceil((Math.max(now + GO_MARGIN, w.start) - w.start) / gridSec));
+      resumeTime = w.start + k * gridSec;
+      for (const n of l.notes) {
+        if (n.done || !n.vamp) continue;
+        if (n.start >= resumeTime - .005) { if (n.rec) n.rec.cancelled = true; n.stop(now); }
+        else if (n.end > resumeTime + .04) n.fadeAt?.(resumeTime, .025);
+      }
     }
-    w.end = resumeTime; w.dur = resumeTime - w.start; w.resumed = false; w.faded = null;
-    w.returnEnd = w.step < l.stretchEnd ? w.step + stretchForStep(l.stretches, w.step).unit * STEPS : l.stopAt;
+    w.end = resumeTime; w.dur = resumeTime - w.start; w.resumeStep = resumeStep; w.shift = w.dur + backSec; w.resumed = false; w.faded = null;
+    w.returnEnd = l.stretches ? (resumeStep < l.stretchEnd ? resumeStep + stretchForStep(l.stretches, resumeStep).unit * STEPS : l.stopAt) : resumeStep + STEPS;
     l.waits.push(w); l.activeWait = null;
     this.tick();
     return this.heardTime(resumeTime);
   }
   /** Take up again, softly, any sustained notes that would still be sounding at step after a wait ends. */
   resumeTies(l, step, resumeTime, now) {
-    if (!l.stretches || step <= l.p0 || step >= l.stretchEnd) return;
-    const tH = pieceSecAt(l.stretches, step), sH = stretchForStep(l.stretches, step);
-    const startQ = Math.max(Math.ceil(l.p0 / STEPS) * STEPS, Math.floor((step - 64) / STEPS) * STEPS);
+    if (step <= l.p0) return;
+    const isStruck = (e, inst) => e.ring || inst === 'band-marimba' || inst === 'band-ebbmarimba' || inst === 'marimba' || inst === 'piano' || inst === 'band-cello' || inst === 'band-bare-foot' || inst === 'band-rope' || inst === 'bare-foot' || inst === 'rope';
+    if (l.stretches) {
+      if (step >= l.stretchEnd) return;
+      const tH = pieceSecAt(l.stretches, step), sH = stretchForStep(l.stretches, step);
+      const startQ = Math.max(Math.ceil(l.p0 / STEPS) * STEPS, Math.floor((step - 64) / STEPS) * STEPS);
+      for (let Q = startQ; Q < step; Q += STEPS) {
+        const sQ = stretchForStep(l.stretches, Q), tQ = pieceSecAt(l.stretches, Q);
+        const list = writtenStretch(l, 0, Q);
+        list.forEach((e, k) => {
+          const inst = l.cue.play[0] || e.inst || INST[0];
+          if (isStruck(e, inst)) return;
+          const startSec = tQ + ((e.late || 0) + (e.after || 0)) * sQ.pd;
+          const origDur = e.sec ?? e.d * sQ.pd, rem = startSec + origDur - tH;
+          if (rem <= .08) return;
+          this.note(l, 0, { ...e, late: 0, after: 0, start: false, free: true, sec: rem, full: origDur, offset: Math.max(0, tH - startSec), tie: true, pd: sQ.pd },
+            step, k + 100 + (step - Q), resumeTime, now, { pieceStep: step, stretch: sH.id, tie: true, origStep: Q, origK: k });
+        });
+      }
+      return;
+    }
+    if (!l.cue.ebb45 || step >= l.stopAt) return;
+    const pureSec = (p) => (l.tempoMap ? mapTime(l.tempoMap, p) - mapTime(l.tempoMap, l.p0) : (p - l.p0) * l.pd);
+    const tH = pureSec(step), startQ = Math.max(Math.ceil(l.p0 / STEPS) * STEPS, Math.floor((step - 16) / STEPS) * STEPS);
     for (let Q = startQ; Q < step; Q += STEPS) {
-      const sQ = stretchForStep(l.stretches, Q), tQ = pieceSecAt(l.stretches, Q);
-      const list = writtenStretch(l, 0, Q);
+      const tQ = pureSec(Q), pdQ = l.tempoMap ? mapPd(l.tempoMap, Q) : l.pd;
+      const list = writtenEbbV(Q, l.score);
       list.forEach((e, k) => {
         const inst = l.cue.play[0] || e.inst || INST[0];
-        if (e.ring || inst === 'band-marimba' || inst === 'marimba' || inst === 'piano' || inst === 'band-cello' || inst === 'band-bare-foot' || inst === 'band-rope' || inst === 'bare-foot' || inst === 'rope') return;
-        const startSec = tQ + ((e.late || 0) + (e.after || 0)) * sQ.pd;
-        const origDur = e.sec ?? e.d * sQ.pd, rem = startSec + origDur - tH;
+        if (isStruck(e, inst)) return;
+        const origDur = e.sec ?? (l.tempoMap ? pureSec(Q + e.d) - tQ : e.d * pdQ), rem = tQ + origDur - tH;
         if (rem <= .08) return;
-        this.note(l, 0, { ...e, late: 0, after: 0, start: false, free: true, sec: rem, full: origDur, offset: Math.max(0, tH - startSec), tie: true, pd: sQ.pd },
-          step, k + 100 + (step - Q), resumeTime, now, { pieceStep: step, stretch: sH.id, tie: true, origStep: Q, origK: k });
+        this.note(l, 0, { ...e, late: 0, after: 0, start: false, free: true, sec: rem, full: origDur, offset: Math.max(0, tH - tQ), tie: true, pd: pdQ },
+          step, k + 100 + (step - Q), resumeTime, now, { pieceStep: step, tie: true, origStep: Q, origK: k });
       });
     }
   }
   tickVamp(l, now, until) {
     const list = l.activeWait ? [...l.waits, l.activeWait] : l.waits;
     for (const w of list) {
-      if (w.end <= now) continue;
+      if (w.noVamp || w.end <= now) continue;
       const pulseSec = w.pd * STEPS;
       while (true) {
         const vt = w.start + w.vampNext * pulseSec;
@@ -2254,7 +2421,7 @@ class Engine {
     const last = this.taps[this.taps.length - 1]; if (last && now - last.t > 2.4) { this.taps = []; this.leanTo = 0; } // nobody counting: come home
     this.leanMs += (this.leanTo - this.leanMs) * (1 - Math.exp(-dt / .9)); if (!this.leanTo && Math.abs(this.leanMs) < .3) this.leanMs = 0;
     for (const l of this.layers) {
-      const horizon = l.stretches ? (this.s.offline ? .25 : .22) : (last && this.horizon === HORIZON ? .3 : this.horizon);
+      const horizon = l.stretches || l.waits ? (this.s.offline ? .25 : .22) : (last && this.horizon === HORIZON ? .3 : this.horizon);
       const until = now + horizon; // answer sooner while somebody is leading or in a waitable stretch cue
       if (l.stretches) this.tickVamp(l, now, until);
       while (l.next < l.holdAt && this.timeAt(l, l.next) < until) {
@@ -2266,7 +2433,7 @@ class Engine {
             const endAt = this.timeAt(l, l.next);
             if (this.current === l) this.onEnd?.(l.id, endAt);
             if (l.cue.ending) {
-              const shortEnd = l.cue.ending === 'mooring-noor' || l.cue.ending === 'mooring-piet';
+              const shortEnd = l.cue.ending === 'mooring-noor' || l.cue.ending === 'mooring-piet' || l.cue.ending === 'ebb';
               l.endSilenceAt = endAt + (shortEnd ? 2.6 : 3.8);
               if (l.bed) for (const p of Object.values(l.bed.parts)) glide(p.bus.gain, 0, l.endSilenceAt, shortEnd ? .35 : .55);
             }
@@ -2274,7 +2441,7 @@ class Engine {
           if (!l.cue.ending) this.people(l, l.next, this.timeAt(l, l.next), now);
           l.next++; continue; // the players have stopped; the room stays on unless the cue ends in silence
         }
-        if (l.stretches) for (const w of l.waits) if (!w.resumed && w.step === l.next) { w.resumed = true; this.resumeTies(l, w.step, this.timeAt(l, w.step), now); }
+        if (l.waits) for (const w of l.waits) if (!w.resumed && (w.resumeStep ?? w.step) === l.next) { w.resumed = true; const rs = w.resumeStep ?? w.step; this.resumeTies(l, rs, this.timeAt(l, rs), now); }
         this.pulse(l, l.next++, now);
       }
       for (const n of l.notes) if (n.done) l.notes.delete(n);
@@ -2313,7 +2480,7 @@ class Engine {
         this.open(l, v, this.levelFor(l, v), Math.max(now, t - .03), .012);
         l.gains.forEach((g, i) => { if (i !== v && l.joined[i]) this.open(l, i, this.levelFor(l, i), Math.max(now, t), .6); });
       }
-      list.forEach((e, k) => this.note(l, v, e, P, k, t, now, l.stretches ? { pieceStep: P, stretch: stretchId } : null));
+      list.forEach((e, k) => this.note(l, v, e, P, k, t, now, l.stretches ? { pieceStep: P, stretch: stretchId } : l.waits ? { pieceStep: P } : null));
     }
     l.fresh = false;
   }
@@ -2323,11 +2490,13 @@ class Engine {
     const { cue } = l; if (!cue.people || P % 5 || this.h(P, 77, 1) > .05 * cue.people) return;
     const x = this.h(P, 77, 2), kind = x < .5 ? 'thump' : x < .8 ? 'chair' : 'page', v = Math.floor(this.h(P, 77, 3) * 7);
     const at = t + .1 * this.h(P, 77, 4); if (at < now + .01) return;
-    l.notes.add(this.rig.play(kind, l.gains[FEET].fade, { t: at, dur: .25, midi: 40 + v, vel: .5 + .5 * this.h(P, 77, 5), gain: cue.level, m: 0, bright: cue.bright, det: 0, detEnd: 0, seed: this.h(P, 77, 6) }));
+    const pn = this.rig.play(kind, l.gains[FEET].fade, { t: at, dur: .25, midi: 40 + v, vel: .5 + .5 * this.h(P, 77, 5), gain: cue.level, m: 0, bright: cue.bright, det: 0, detEnd: 0, seed: this.h(P, 77, 6) });
+    if (l.stretches || l.waits) pn.pieceStep = P;
+    l.notes.add(pn);
   }
 
   note(l, v, e, P, k, t, now, meta = null) {
-    const returnFull = !!(l.stretches && !meta?.vamp && l.waits.some((w) => P >= w.step && P < w.returnEnd));
+    const returnFull = !!((l.stretches || l.waits) && !meta?.vamp && l.waits.some((w) => P >= (w.resumeStep ?? w.step) && P < w.returnEnd));
     const { cue } = l, pd = e.pd || (l.stretches ? stretchForStep(l.stretches, P).pd : l.tempoMap ? mapPd(l.tempoMap, P) : l.pd), m = returnFull ? 0 : this.memoryFor(l), long = e.d >= 8, handed = cue.play[v], inst = handed || e.inst || INST[v];
     if (e.optional && !this.rig.takes[inst]?.length) return;
     if (handed && (e.inst === 'inbreath' || (e.inst === 'pedal' && handed !== 'fingertip'))) return;
@@ -2346,7 +2515,7 @@ class Engine {
     const [ms, bent] = e.tie || e.exact ? [0, 0] : habit(v, P, F, e.midi, leap, this.ruth, e.inst); if (!e.tie && !e.exact && own && e.inst !== 'pedal') this.lastMidi[v] = e.midi;
     const late = e.tie || e.exact ? 0 : ms + together(P, F) + who.hand * (1 + .8 * (P % F) / F) * this.bell(P, v, 20 + k); if (!e.tie && !e.exact && v === 0 && !e.inst) this.ruth = late;
     const body = e.tie || e.exact ? 0 : (H * late + this.leanFor(l)) / 1000;
-    const baseDur = l.tempoMap ? Math.max(pd * .5, this.timeAt(l, P + e.d) - t) : e.d * pd;
+    const baseDur = l.tempoMap ? Math.max(pd * .5, l.waits ? mapTime(l.tempoMap, P + e.d) - mapTime(l.tempoMap, P) : this.timeAt(l, P + e.d) - t) : e.d * pd;
     let at = t + shift + body, dur = e.sec ?? baseDur * (long ? 1 : cue.sustain * (e.d === 1 ? .94 : .97)) * (1 + .05 * H * this.bell(P, v, 30));
     if (e.ring && inst === 'marimba') dur = .45; else if (inst.startsWith('band-') && e.sec == null) dur = baseDur; else if (['marimba', 'foot', 'knuckle', 'fingertip', 'kick', 'rail'].includes(inst)) dur = .2;
     if (!long && cue.sustain > 1 && e.sec == null) dur = Math.min(dur, baseDur + 2.2);
@@ -2354,7 +2523,7 @@ class Engine {
     let wall = Math.min(e.free ? Infinity : placeAt(P + (cue.shift?.[v] || 0), l.score).b - (cue.shift?.[v] || 0), e.ending ? Infinity : l.stopAt);
     const base = P - (P % STILL_SPAN);
     for (const [a] of this.holesFor(l)) for (const w of [base + a, base + a + STILL_SPAN]) if (w > P && w < wall) wall = w;
-    if (wall < Infinity) { const wallSec = l.tempoMap ? this.timeAt(l, wall) - t : (wall - P) * pd; dur = Math.min(dur, Math.max(pd * .5, wallSec - .02 - Math.max(0, body))); }
+    if (wall < Infinity) { const wallSec = l.tempoMap ? (l.waits ? mapTime(l.tempoMap, wall) - mapTime(l.tempoMap, P) : this.timeAt(l, wall) - t) : (wall - P) * pd; dur = Math.min(dur, Math.max(pd * .5, wallSec - .02 - Math.max(0, body))); }
     if (at < now + .004) { // woke late: a long tone may still enter, a short one is simply missed
       if (!long || at + dur - now < .8) { if (now - at > .03) return; }
       dur -= Math.max(0, now + .004 - at); at = now + .004;
@@ -2367,6 +2536,7 @@ class Engine {
     const half = (hP % (F / 2)) / (F / 2), arms = v === 5 ? 1 - .14 * (hP % 80) / 80 : 1;
     const vel = e.exact ? e.vel : (cue.flat ? .72 : e.vel) * arms * Math.max(.35, 1 + H * (.05 - .1 * half + who.touch * .6 * this.bell(hP, v, 32 + hK))) * (1 - .3 * m * this.h(hP, v, 7));
     const note = this.rig.play(inst, (!handed && l.seats[v]?.[e.seat] || l.gains[v]).gate, { take: e.take, full: e.full ?? e.sec ?? baseDur, offset: e.offset || 0, tie: !!e.tie, t: at, dur, midi, vel, gain: e.gain ?? 1, level: e.level, m, bright: cue.bright, det, detEnd, seed: this.h(hP, v, 8) });
+    note.noteEnd = at + dur;
     if (meta) { if (meta.pieceStep != null) note.pieceStep = meta.pieceStep; if (meta.vamp) note.vamp = true; }
     l.notes.add(note);
     if (e.start && !handed && cue.people && P !== l.p0 && (v === 1 || v === 2 || v === 3)) { // the breath, or the bow, before the note
@@ -2521,7 +2691,7 @@ function makeScore(options, offlineCtx) {
       if (id == null || id === 'off') { wanted = null; eng?.silence(2.5, true); return 'off'; }
       const k = resolveCue(id);
       if (opts.eleven && wanted?.id === k && opts.from == null) { wanted.opts = opts; eng?.setEleven(opts.eleven); return k; }
-      if (wanted?.id === k && opts.from == null && opts.post == null && opts.wrist == null && ended !== k) return k;
+      if (wanted?.id === k && opts.from == null && opts.post == null && opts.wrist == null && opts.loop == null && opts.hold42 == null && ended !== k) return k;
       wanted = { id: k, opts }; ended = null;
       if (eng) { eng.startCue(k, cues[k], opts); eng.tick(); }
       return k;
@@ -2600,10 +2770,17 @@ function makeScore(options, offlineCtx) {
           waiting: info.waiting, waitPending: info.waitPending, waitHeardAt: info.waitHeardAt, resumeHeardAt: info.resumeHeardAt,
           waitedSeconds: info.waitedSeconds, vampPhase: info.vampPhase };
       }
-      const lean = eng.leanFor(l) / 1000, t = (offlineCtx ? ctx.currentTime : eng.toAudio(performance.now())) - lean, P = eng.pulseAt(l, t), whole = Math.floor(P / STEPS) * STEPS, next = eng.timeAt(l, t < l.t0 ? l.p0 : whole + STEPS) + lean;
-      const one = eng.timeAt(l, (Math.floor(P / 10) + 1) * 10) + lean, curPd = l.tempoMap ? mapPd(l.tempoMap, whole) : l.pd, curRate = l.tempoMap ? eng.pd / curPd : l.rate;
-      return { ...eng.describe(l, whole), started: t >= l.t0, finished: !!l.finished, phase: (P - whole) / STEPS, period: curPd * STEPS, rate: curRate, lean: lean * 1000,
-        audioTime: ctx.currentTime, nextPulseAt: next, nextPulseHeardAt: eng.heardTime(next), nextFiveAt: one, nextFiveHeardAt: eng.heardTime(one), waiting: false };
+      const lean = eng.leanFor(l) / 1000, t = (offlineCtx ? ctx.currentTime : eng.toAudio(performance.now())) - lean, P = eng.pulseAt(l, t), whole = Math.floor(P / STEPS) * STEPS, nextRaw = eng.timeAt(l, t < l.t0 ? l.p0 : whole + STEPS), next = Number.isFinite(nextRaw) ? nextRaw + lean : null;
+      const oneRaw = eng.timeAt(l, (Math.floor(P / 10) + 1) * 10), one = Number.isFinite(oneRaw) ? oneRaw + lean : null, curPd = l.tempoMap ? mapPd(l.tempoMap, whole) : l.pd, curRate = l.tempoMap ? eng.pd / curPd : l.rate;
+      let waitHit = null, priorWait = 0;
+      if (l.waits) {
+        for (const w of l.waits) { if (t >= w.start && t < w.end) { waitHit = w; break; } if (t >= w.end) priorWait += w.dur; }
+        if (!waitHit && l.activeWait && t >= l.activeWait.start) waitHit = l.activeWait;
+      }
+      const waitPending = !!(l.activeWait && !waitHit && t < l.activeWait.start);
+      return { ...eng.describe(l, whole), started: t >= l.t0, finished: !!l.finished, phase: waitHit ? 0 : (P - whole) / STEPS, period: curPd * STEPS, rate: curRate, lean: lean * 1000,
+        audioTime: ctx.currentTime, nextPulseAt: next, nextPulseHeardAt: next != null ? eng.heardTime(next) : null, nextFiveAt: one, nextFiveHeardAt: one != null ? eng.heardTime(one) : null,
+        waiting: !!waitHit, ...(l.waits ? { waitPending, waitHeardAt: waitHit ? eng.heardTime(waitHit.start) : waitPending ? eng.heardTime(l.activeWait.start) : null, resumeHeardAt: waitHit && waitHit.end < Infinity ? eng.heardTime(waitHit.end) : null, waitedSeconds: priorWait + (waitHit ? Math.max(0, t - waitHit.start) : 0) } : {}) };
     },
     /**
      * The player has made a count. Pass event.timeStamp. Returns { pulse, offset, habit, spread, steadiness, lean }, or null.

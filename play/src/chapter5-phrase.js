@@ -54,7 +54,7 @@ export class Phrase5 {
     [this.p0, this.last] = data.pulses; this.p1 = this.last + 1; this.p = this.p0; this.pace = data.pace || LEARN5; this.heart = data.heart;
     this.segs = (data.segs || SEGS).filter(s => s.b > this.p0 && s.a < this.p1).map(s => ({ ...s, a: Math.max(s.a, this.p0), b: Math.min(s.b, this.p1) })); this.taps = data.taps || TAPS.filter(t => t.n >= this.p0 && t.n < this.p1); this.none = data.none || NONE;
     this.lead = this.p0 - (way(this.p0) < 5 ? 4 : 5); /* the count-in: the breath before the first one */
-    w.b.release(); this.lay(); if (data.cue && !fits5(w, data.cue)) this.cue = null; else this.cue = data.cue; w.sound.memory(.55); this.breath = breathOf(w, 'berit'); this.hers = breathOf(w, 'sunniva');
+    w.b.release(); this.lay(); if (data.cue && !fits5(w, data.cue)) this.cue = null; else this.cue = data.cue; this.follow = data.follow || null; w.sound.memory(.55); this.breath = breathOf(w, 'berit'); this.hers = breathOf(w, 'sunniva');
     if (data.from) { this.state = 'run'; this.came = 1; this.speed = .8; } /* the last part of the run from the top: she is dancing already */
   }
   // where she dances, and where whoever is with her does
@@ -109,8 +109,8 @@ export class Phrase5 {
   }
   say(what, p) { const k = this.data.off?.[what]; if (k && !this.told[k]) { this.told[k] = 1; this.w.remark(this.id, k); } }
 
-  music() { const s = this.w.sound; if (this.cue && !this.cued) { this.cued = 1; s.cue(this.cue, { from: (Math.max(0, this.p0 - 1)) % PULSES5, now: true, rate: SUNG5 / this.pace }); } }
-  beat() { if (!this.cue || !this.w.sound.playing(this.cue)) return 0; const c = this.w.sound.counts(); if (c == null) return 0; const d = c * 2 - (this.p - this.p0); return d - Math.round(d); } /* how far the music's pulse is from hers. A wait moves her by whole pulses against it */
+  music() { const s = this.w.sound; if (this.cue && !this.cued) { this.cued = 1; const span = this.last - this.p0 + 1; s.cue(this.cue, { from: (Math.max(0, this.p0 - 1)) % PULSES5, now: true, rate: SUNG5 / this.pace, ...(span === 9 && this.cue === 'learn-ebb' ? { loop: 9 } : {}) }); } }
+  beat() { const id = this.cue || this.follow; if (!id || !this.w.sound.playing(id)) return 0; const sc = this.w.sound.score, ck = sc?.context?.state === 'running' ? sc.clock() : null; if (!ck) return 0; if (this.waitResume) { if (performance.now() < this.waitResume.until) return this.waitResume.at - (this.p - this.p0); this.waitResume = null; } if (ck.waiting) return 0; if (ck.stretch) return ck.stretch === 'ebb' ? (ck.count - 1 + ck.phase) - (this.p - this.p0) : 0; return (ck.sinceCue + ck.phase) - (this.p - this.p0); } /* how far the music's pulse is from hers; wait()/go({ at }) keeps them on the same pulse */
 
   update(dt) {
     const w = this.w, b = w.b; this.idle += dt; if (this.bad && ((this.bad.t -= dt) <= 0 || this.p >= this.bad.to)) this.bad = null; this.grace = this.pace > .45 ? HALF : HALF; if (this.over) { this.show(dt); return; }
@@ -123,16 +123,17 @@ export class Phrase5 {
     if (this.state === 'ready' && this.auto && here) this.begin();
     if (this.state === 'lead' || this.running) this.go(dt);
     if ((this.idle > 14 && this.state === 'ready' || this.hang?.t > 6 && this.hang.what !== 'let') && !this.told.help) { this.told.help = 1; w.remark(this.id, 'help'); }
-    const done = clamp((this.p - this.p0) / (this.p1 - this.p0)); this.memory += ((this.hang ? .75 : .5 * (1 - done)) - this.memory) * (1 - Math.exp(-3 * dt)); if (this.cue) w.sound.memory(this.memory); this.show(dt);
+    const done = clamp((this.p - this.p0) / (this.p1 - this.p0)); this.memory += ((this.hang ? .75 : .5 * (1 - done)) - this.memory) * (1 - Math.exp(-3 * dt)); if (this.cue || this.follow) w.sound.memory(this.memory); this.show(dt);
   }
 
   go(dt) {
-    const H = this.asked(this.p);
+    const H = this.asked(this.p), id = this.cue || this.follow, sc = id && this.w.sound.playing(id) ? this.w.sound.score : null;
     if (H) {
       if (!this.hang || this.hang.what !== H.what || this.hang.n !== H.n) { this.hang = { ...H, t: 0 }; if (!/lead|let/.test(H.what)) { this.hung[H.what + H.n] = 1; this.say(H.what, this.p); } }
+      if (this.running && sc && !this.musicHeld) { this.musicHeld = 1; this.waitResume = null; this.hangBreath = H.what === 'full' || H.what === 'empty' ? H.n : null; sc.wait(); }
       this.hang.t += dt; this.speed *= Math.exp(-9 * dt); if (this.speed < .02) this.speed = 0; /* she comes to rest and doesn't stop dead */
-    } else { this.hang = null; const hurry = this.rough > this.p ? 1.7 : 1; this.speed += (hurry - this.speed) * (1 - Math.exp(-(this.speed < hurry ? 11 : 5) * dt)); }
-    const d = this.hang ? 0 : clamp(this.beat(), -.35 * dt / this.pace, .35 * dt / this.pace); let p = this.p + dt / this.pace * this.speed + d;
+    } else { if (this.musicHeld) { this.musicHeld = 0; const at = this.hangBreath != null ? this.hangBreath - this.p0 : Math.ceil(this.p - this.p0); this.hangBreath = null; const res = sc?.go({ by: 'pulse', at }); if (res != null) this.waitResume = { until: res, at }; } this.hang = null; const hurry = this.rough > this.p ? 1.7 : 1; this.speed += (hurry - this.speed) * (1 - Math.exp(-(this.speed < hurry ? 11 : 5) * dt)); }
+    const d = this.hang ? 0 : clamp(this.beat(), -.65 * dt / this.pace, .55 * dt / this.pace); let p = this.p + Math.max(0, dt / this.pace * this.speed + d);
     if (this.hang) p = Math.min(p, this.hang.stop ??= this.p + .3); if (this.rough && p >= this.rough) { this.rough = null; this.speed = 1; }
     if (this.state === 'lead' && p >= this.p0) { this.state = 'run'; this.music(); if (TUNE.pressMode && way(this.p0) >= 5) this.virtual.space = this.virtual.space || false; }
     if (TUNE.pressMode && this.running) for (const s of this.segs) if (this.p < s.b && p >= s.b && !this.segs.some(q => q.key === s.key && q.a === s.b)) this.virtual[s.key] = false; /* pressed once, an arrow lasts for as long as it is asked for */
@@ -140,7 +141,7 @@ export class Phrase5 {
   }
 
   finish(v) {
-    if (this.over) return; this.p = this.p1; this.over = 'done'; const w = this.w; w.keys.left = w.keys.right = false; const all = this.segs.length + this.taps.length + 2 * Math.max(1, Math.round((this.p1 - this.p0) / 9)), wrong = Object.keys(this.hung).length + Object.keys(this.roughs).length * .5;
+    if (this.over) return; if (this.musicHeld) { this.musicHeld = 0; this.hangBreath = null; this.waitResume = null; this.w.sound.score?.go({ by: 'pulse' }); } this.p = this.p1; this.over = 'done'; const w = this.w; w.keys.left = w.keys.right = false; const all = this.segs.length + this.taps.length + 2 * Math.max(1, Math.round((this.p1 - this.p0) / 9)), wrong = Object.keys(this.hung).length + Object.keys(this.roughs).length * .5;
     this.value = v == null ? null : (this.auto ? 1 : clamp(1 - wrong / all, .1, 1)) * (this.o.most ?? .7); if (this.cue && this.data.last !== 0) w.after_(2.4, () => { if (w.sound.playing(this.cue)) w.sound.cue('off'); });
     w.after_(this.heart ? 1.4 : .7, () => { this.done = w.t; this.o.finish(this.value); });
   }
@@ -163,8 +164,8 @@ export class Phrase5 {
     this.six?.breathe(this.full, this.shrug, this.p, live, B, this);
   }
 
-  mark() { if (this.over || this.auto) return; this.auto = true; this.hang = null; this.pace = Math.min(this.pace, SUNG5); if (this.state === 'ready') this.begin(); }
-  leave() { this.over = 'left'; this.done = this.w.t; this.o.finish(null); }
+  mark() { if (this.over || this.auto) return; if (this.musicHeld) { this.musicHeld = 0; this.hangBreath = null; this.waitResume = null; this.w.sound.score?.go({ by: 'pulse' }); } this.auto = true; this.hang = null; this.pace = Math.min(this.pace, SUNG5); if (this.state === 'ready') this.begin(); }
+  leave() { if (this.musicHeld) { this.musicHeld = 0; this.hangBreath = null; this.waitResume = null; this.w.sound.score?.go({ by: 'pulse' }); } this.over = 'left'; this.done = this.w.t; this.o.finish(null); }
   kept() { return { over: !!this.over || !!this.auto, value: this.auto ? this.o.most ?? .7 : this.value ?? null }; }
   take({ over, value }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(value); }); }
   view() {

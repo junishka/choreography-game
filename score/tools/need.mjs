@@ -57,9 +57,23 @@ const remadeSet=new Set(remadeTakes.map(r=>r[0]+','+r[1]));
 const slow=f(extra).filter(([inst,midi,steps,,,fade])=>inst==='clarinet'&&!remadeSet.has(inst+','+midi)&&(fade==='1'?!maxDur(co,inst,midi,fade):+steps>Math.max(maxDur(c1,inst,midi,fade),maxDur(co,inst,midi,fade))+.5)).map(r=>[r[0],r[1],r[5]==='1'?r[2]:String(Math.max(8.4,Math.ceil(+r[2]*5)/5)),r[3],r[4],r[5],r[6]]);
 const haveHorn=new Set([...hornRows,...remadeTakes].filter(r=>r[0]==='horn'&&r[5]==='0').map(r=>r[1]+','+Math.round(+r[2]*10)));
 const pietTakes=f(piet).filter(r=>r[0]!=='horn'||!haveHorn.has(r[1]+','+Math.round(+r[2]*10))).sort((a,b)=>a[0].localeCompare(b[0])||+a[1]-+b[1]||+a[2]-+b[2]);
-const coExtra=[...slow,...hornRows,...mooringChords,...remadeTakes,...pietTakes];
+// Chapter 5 (Ebb, Version V): remade hum (Sunniva, Berit, low-held), wooden alto flute, and felt-muffled low marimba across rate 1, 0.75, and 2/3
+const ebb=new Map();
+const goEbb=(o,fromP,toP,sc)=>{for(let P=fromP;P<toP;P++)for(const e of writtenAt(0,P,o)){if(!e.inst?.startsWith('band-'))continue;const inst=e.inst.slice(5);const prev=(inst==='hum'||inst==='altoflute')?(e.take?.prev||0):0;const st=inst==='ebbmarimba'?2:+(e.d*sc).toFixed(2);const k=[inst,e.midi,st,prev,'',0].join();ebb.set(k,(ebb.get(k)||0)+1);}};
+goEbb({...base,ebb45:'certain'},0,90,1);
+goEbb({...base,ebb45:'loop'},0,90,1/.75);
+goEbb({...base,ebb45:'hum'},0,72,1);
+goEbb({...base,ebb45:'held'},0,18,1);
+goEbb({...base,ebb45:'held'},0,18,1/.75);
+goEbb({...base,ebb45:'remade'},0,18,1);
+goEbb({...base,ebb45:'remade'},18,36,1.5);
+goEbb({...base,ebb45:'remade'},36,72,1);
+goEbb({...base,ebb45:'remade'},72,90,1.5);
+const ebbTakes=f(ebb).sort((a,b)=>a[0].localeCompare(b[0])||+a[1]-+b[1]||+a[2]-+b[2]||+a[3]-+b[3]);
+const coExtra=[...slow,...hornRows,...mooringChords,...remadeTakes,...pietTakes,...ebbTakes];
 fs.writeFileSync(new URL('../samples/band-notes.json',import.meta.url),JSON.stringify({c1:f(c1),co:baseCo,co_extra:coExtra}));
 for(const m of[c1,co]){const c={};for(const k of m.keys()){const i=k.split(',')[0];c[i]=(c[i]||0)+1}console.log(m.size,c)}
-console.log('co_extra',coExtra.length,'(clarinet:',slow.length,'horn:',hornRows.length,'chord:',mooringChords.length,'remade:',remadeTakes.length,'piet:',pietTakes.length+')');
+console.log('co_extra',coExtra.length,'(clarinet:',slow.length,'horn:',hornRows.length,'chord:',mooringChords.length,'remade:',remadeTakes.length,'piet:',pietTakes.length,'ebb:',ebbTakes.length+')');
 console.log('horn takes:',hornRows.map(r=>`${r[1]}@${(+r[2]*.2).toFixed(2)}s${r[5]==='1'?'(fade)':''}`).join(' '));
 console.log('piet takes:',pietTakes.map(r=>`${r[0]}:${r[1]}@${(+r[2]*.2).toFixed(2)}s`).join(' '));
+console.log('ebb takes:',ebbTakes.map(r=>`${r[0]}:${r[1]}@${(+r[2]*.2).toFixed(2)}s${r[3]!=='0'?`(p${r[3]})`:''}`).join(' '));

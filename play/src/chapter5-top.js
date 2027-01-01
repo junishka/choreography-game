@@ -37,7 +37,8 @@ export class Top5 extends Top {
   clear() { return !!this.came || (this.wait || 0) > 14; }
   begin() { const s = this.w.sound; this.cued = 1; this.lost = 0; if (s.score?.context?.state === 'running') s.cue(this.cue5, { from: 0, now: true, memory: 'follow' }); else this.mute(); }
   read() {
-    if (this.silent) return super.read(); const s = this.w.sound, c = s.playing(this.cue5) && s.score?.context?.state === 'running' ? s.score.clock() : null; if (!c?.stretch) return null; const own = this.parts.filter(p => p.stretch === c.stretch); if (!own.length) return null;
+    if (this.silent) return super.read(); const s = this.w.sound, c = s.playing(this.cue5) && s.score?.context?.state === 'running' ? s.score.clock() : null; if (!c?.stretch) return null; const own = this.parts.filter(p => p.stretch === c.stretch);
+    if (!own.length) return { G: this.end + (c.count - 1 + (c.started ? c.phase : 0)) / 2, begun: c.started, still: false, held: c.waiting, start: c.waitHeardAt, end: c.resumeHeardAt, next: c.nextCountHeardAt, each: c.countSeconds * 1000 };
     const at = own[0].at, last = own.at(-1), stretched = c.count === c.of && last.tail ? 1 + last.tail / c.countSeconds : 1, f = Math.min(1, c.countPhase * stretched); return { G: at + c.count - 1 + (c.started ? f : 0), begun: c.started, still: stretched > 1 && f === 1, held: c.waiting, start: c.waitHeardAt, end: c.resumeHeardAt, next: c.nextCountHeardAt, each: c.countSeconds * 1000 };
   }
   tick(dt) { // where the music ends and the dance doesn't, the page goes on with the count
@@ -54,7 +55,8 @@ export class Top5 extends Top {
   // the last count of his half is over, and she is in the first shape of Ebb
   finish() {
     if (this.over || this.inner5) return; const w = this.w, by = this.data.kind === 'heart' || this.data.heart, o = { ...this.o, finish: () => {} }; this.g = this.end; this.frames.push(FIRST5); if (this.cue5 === 'top-mooring-piet') w.after_(3, () => { if (w.sound.playing(this.cue5)) w.sound.cue('off'); });
-    const P = this.last.place, I = this.inner5 = new Phrase5(w, this.id, { ...PHRASES5['ebb-six'], pace: SUNG5, cue: null, off: {}, place: P, from: 1, heart: by ? 1 : 0, kind: this.data.kind }, o); if (TUNE.pressMode) I.virtual = { space: by ? true : false }; I.outer = this;
+    if (this.waiting && !this.silent) w.sound.score?.go({ by: 'pulse' });
+    const P = this.last.place, I = this.inner5 = new Phrase5(w, this.id, { ...PHRASES5['ebb-six'], pace: SUNG5, cue: null, follow: this.cue5 === 'top-ebb' ? this.cue5 : null, off: {}, place: P, from: 1, heart: by ? 1 : 0, kind: this.data.kind }, o); if (TUNE.pressMode) I.virtual = { space: by ? true : false }; I.outer = this;
     const end = I.finish.bind(I); I.finish = v => { if (I.over) return; end(v); this.over = 'done'; w.keys.left = w.keys.right = false; w.after_(1.6, () => { this.done = w.t; this.o.finish(null); }); };
   }
   mark() { if (this.over) return; const w = this.w, b = w.b; this.over = 'done'; if (this.inner5) this.inner5.over = 'done'; w.sound.cue('off'); b.clip5 = null; b.release(); w.after_(1, () => this.o.finish(null)); } /* nearly two minutes of it with nothing to press would be watching, so it counts as done: she stands up out of it where she is */
