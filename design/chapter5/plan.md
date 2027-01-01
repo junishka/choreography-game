@@ -216,7 +216,7 @@ About 1,870 words on a path, against 1,460 for chapter three. The difference is 
 | `ebb-warped` | 2562 to 2611, held there | as breath 1, but the five of the out are taken with a breath in: shoulders up, chest lifted, the arms nearer the body. At 2611 she stays, and shakes a little | Sunniva, in uniform and clogs | 2, and 3 held |
 | `ebb-restored` | 2562 to 2932 | whole | Sunniva, barefoot, the six with their backs to her. She lands on the left hand first and is slower off the floor: hold 2918 for three pulses more | 19 |
 | `ebb-left` | none | the count only | A light on clean floor, six backs that breathe, no voice. Sunniva at the rail, looking at it | 18 |
-| `ebb-remade` | 2562 to 2932 | whole, and two thirds of that in breaths 2 and 5 | Berit, with Sunniva's hands flat on her back. Sunniva's breath goes a pulse before Berit's. In breath 4 she runs with her as far as the jump and stands where the jump began, her hands still up | 21 |
+| `ebb-remade` | 2562 to 2932 | whole, and two thirds of that in breaths 2 and 5 | Berit, alone. Before it Sunniva lays both hands flat on her back, and they stand still and breathe once together, Sunniva first. Then Berit goes and Sunniva stays where she is, her hands up in the air for two counts and then slowly down, and breathes (restaged 1 January: no hands on a back that moves) | 21 |
 
 The rule "danced twice, watched little" holds: before she can dance it only five pulses are ever shown, and after the decision only the form chosen.
 

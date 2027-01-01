@@ -126,8 +126,7 @@ export function tell5(l, { tale }) {
   hears(w, l); if (/^Look at one more thing/.test(t.aim || '') && tale.get('c05_objects') >= 2) t.aim = AIM5.both; /* that was the second of two */
   const act = t.act, X = w.shown ||= {}, A = w.set.at, P = n => w.people?.[n], text = l.text || '', S = P('Sunniva'), go = (n, s, o = {}) => w.goes5(n, { ...s, v: 1.3, ...o });
   if (t.scene || t.learn) w.who5 = null; if (l.who && !l.voice && l.who !== 'Berit') w.who5 = l.who; X.stage = tale.get('c05_stage'); w.dance5 = null; if (t.dance && t.music && t.music !== 'off') { w.dance5 = t.music; delete t.music; } else if (t.music && t.music !== 'off' && t.music !== 'ebb-hum' && t.music !== 'rain-square' && !fits5(w, t.music)) delete t.music;
-  if (w.watch5?.done && (t.learn || t.act || t.scene || t.dance || /Berit: It was a pity/.test(text) || t.aim === 'Ask Odile why she stopped Inward.' || w.watch5.id === 'ebb-warped' && l.who)) { endWatch5(w); if (S && X.odile && t.aim === 'Ask Odile why she stopped Inward.') go('Sunniva', { x: w.b.x > A.odile.x ? 6.2 : w.b.x - 1.15, z: 1.55, face: .3 }); /* to where Berit is, and in front of neither of them */ }
-  if (w.watch5?.id === 'ebb-remade' && w.watch5.done && l.who && S) { S.b.hands = { l: null, r: null }; S.b.want.fold = 0; } /* they were up where Berit's back was until that had been said */
+  if ((w.watch5?.done || X.remade) && (t.learn || t.act || t.scene || t.dance || /Berit: It was a pity/.test(text) || t.aim === 'Ask Odile why she stopped Inward.' || w.watch5?.id === 'ebb-warped' && l.who)) { endWatch5(w); X.remade = null; if (S && X.odile && t.aim === 'Ask Odile why she stopped Inward.') go('Sunniva', { x: w.b.x > A.odile.x ? 6.2 : w.b.x - 1.15, z: 1.55, face: .3 }); /* to where Berit is, and in front of neither of them */ }
   if (S && S.sits && /Mind the lamp|Get up\. Get up/.test(text)) S.sits = null;
   // the hall
   if (act === 'lift-opens') { const L = w.lifts5[0]; X.lift = 1; L.want = 1; sound5(w, 'lift'); }
@@ -224,6 +223,7 @@ if (FIVE) {
       if (X.hall !== 'six') { const N = P('Sunniva', A.sunniva, { cups: 1 }); N.in5 = 0; if (X.lift === 1) w.lifts5[0] = { open: 1, want: 1 }; else if (X.lift === 2) N.gone = 1; /* the page was opened again: the lift stands open with her in it, or she has gone up */ }
       else {
         S.line.forEach((s, i) => P(PORTERS5[i], PORTERS5[i] === 'Oskar' ? A.oskar : s)); const O = P('Odile', A.odile); O.b.seatY = .5; O.b.chair = O.b.want.chair = 1; w.chair5 = { x: A.odile.x, z: A.odile.z, turn: A.odile.face }; const N = P('Sunniva', X.atDoor ? { ...A.door, face: .3 } : X.by ? A.asks : X.stood ? A.desk : A.sunniva, { coat: 1 }); if (!X.stood && !X.down) N.gone = 1; else if (X.down && !X.by) { N.b.place(A.desk.x, A.desk.z, A.desk.face); N.b.face = A.desk.face; }
+        if (X.remade) { const s = X.remade, G = backs(w, X.backs || 'ring'); N.b.place(s.x, s.z, s.face); N.b.face = s.face; for (const n in G.spots) { const o = G.spots[n], q = w.people[n].b; q.place(o.x, o.z, o.face); q.face = o.face; } } /* just after she stood behind Berit: she is there still, and they have their backs to her */
         if (X.odileGone) { O.gone = 1; w.people.Oskar.gone = 1; w.chair5 = null; } if (X.stairs) for (const n of PORTERS5) w.people[n].gone = 1; /* they have taken the stairs */
       }
     } else if (S === ward) {
@@ -265,7 +265,7 @@ if (FIVE) {
     if (w.tin5) { w.tin5.t += dt; b.look = { x: b.x + .2, y: .5, z: b.z + .4 }; b.hands = { l: { p: [.3, .5, -.06], dir: [1, .1, .3], palm: [0, 1, 0], curl: .4 }, r: { p: [.32, .52, .1], dir: [1, .1, -.3], palm: [0, .4, -1], curl: .5 } }; P.hold = w.tin5.t > .8 ? w.tin5.open ? 'tin5-open' : 'tin5' : null; return; }
     if (P.hold === 'tin5' || P.hold === 'tin5-open') P.hold = null;
     if (P.cups) { b.hands = { l: { p: [.3, 1.0, -.2], dir: [1, .1, 0], palm: [0, 0, 1], curl: .8 }, r: { p: [.3, 1.0, .2], dir: [1, .1, 0], palm: [0, 0, -1], curl: .8 } }; P.hold = 'cups5'; return; }
-    if (P.coat && idle && !w.watch5) { b.hands = { l: { p: [.24, .98, -.12], dir: [.6, .1, .6], palm: [0, 1, 0], curl: .4 }, r: null }; P.hold = 'coat5'; } else if (P.hold === 'coat5') { P.hold = w.walks5.Sunniva && !w.watch5 ? 'coat5' : null; if (!w.walks5.Sunniva && !(w.watch5?.id === 'ebb-remade')) b.hands = { l: null, r: null }; }
+    if (P.coat && idle && !w.watch5) { b.hands = { l: { p: [.24, .98, -.12], dir: [.6, .1, .6], palm: [0, 1, 0], curl: .4 }, r: null }; P.hold = 'coat5'; } else if (P.hold === 'coat5') { P.hold = w.walks5.Sunniva && !w.watch5 ? 'coat5' : null; if (!w.walks5.Sunniva) b.hands = { l: null, r: null }; }
     if (w.set.id === 'maternity-corridor' && !w.bout && idle && !P.sits && !w.bedOut && b.hands.l && !w.arm5) b.hands = { l: null, r: null };
   }
 
