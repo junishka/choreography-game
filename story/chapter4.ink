@@ -434,7 +434,7 @@ Bruno: Seven. Right answer, wrong working.
 
 Piet: I'm forty-nine. I only mention it. # try: mooring
 
-* [Restore it. Piet listens for {mooring_noor=="remake":Noor's rope|Noor's foot}, and jumps, and never says sorry. # decision # voice: SPINE # at: hall-floor # do: stand]
+* [Restore it. Piet listens for {mooring_noor == "remake":Noor's rope|Noor's foot}, and jumps, and never says sorry. # decision # voice: SPINE # at: hall-floor # do: stand]
     ~ mooring_piet = "restore"
     ~ heed_spine++
     Berit: You wait, and you jump, {mooring_noor == "leave":and you hold your hand out|and she catches you}. # aim: none
@@ -448,10 +448,10 @@ Piet: I'm forty-nine. I only mention it. # try: mooring
     Berit: You've been sorry for twenty years. Have an evening off.
     Piet: They'll think I'm late.
     Berit: You and I will know that you aren't.
-* [Remake it. Piet holds one end of a long rope, and goes when {mooring_noor=="leave":he lets it fall|it falls slack}. # decision # voice: HANDS # at: tug-rope # do: hold]
+* [Remake it. Piet holds one end of a long rope, and goes when {mooring_noor == "leave":he lets it fall|it falls slack}. # decision # voice: HANDS # at: tug-rope # do: hold]
     ~ mooring_piet = "remake"
     ~ heed_hands++
-    Berit: You hold the rope. {mooring_noor=="leave":Let go|When it falls}, count two, and go. # aim: none
+    Berit: You hold the rope. {mooring_noor == "leave":Let go|When it falls}, count two, and go. # aim: none
     Piet: Then I don't have to listen for her. And at the end, {mooring_noor == "leave":where she used to catch|when she catches} my wrist?
     Berit: You'd have to give that up.
     Piet: I've only just got it back.
