@@ -4,6 +4,13 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 17:39 UTC: FOUR: Bruno's pattern settles the count in the hall, `733a0b1` and this commit on main. Not on the friend's page yet
+
+- **What:** a close-up card `bruno-pattern` (the developer's empty squared page, cut only; the game colours two rows of eight: red on 1, 4, 7, 10, 13, 16, blue on 1, 5, 9, 13, thirteen ringed hard in pencil). In the hall, after EAR's line: `Bruno unfolds his pattern on the bench. Every third square is red, and every fourth is blue.`, then his "That's where the red and the blue meet." Upstairs he now folds the page into his pocket when the horn sounds (`bruno-off`: both hands, the pocket, his coat) and leaves nothing on the desk.
+- **Saved games:** `STORY4.now` is `50528.1644430334`; the three builds the friend's page has had are accepted, and a save from later in that talk is moved on by the five entries the new line adds (`sameStory4(saved, now, s)`). Saves from her present build open the same: `''`, `?ch=3`, `?ch=4`.
+- **Checked:** `later.cjs 4` 1000 of 1000, problems 0; one flat play from the hall, 236 s to the card, clean (helper).
+- **For the modelled figure, first Mac chat:** `bruno-off` uses the same hand targets as before, but nobody has seen the fold and pocket on the modelled Bruno. In the hall he stays on the bench with nothing in his hands while the card is up; if you want the page in his hands there, it is yours.
+
 ### 2027-01-01, 17:15 UTC: FIVE OPENS WITH A WALK: the hospital at night, `2fa6350` and this commit on main (five stays shut)
 
 - **What:** `play/src/chapter5-walk.js`, picture `play/art/chapter5/hospital-street.jpg` (the developer's, cut 66, 66 to 1934, 870), knot `hospital_street`. She comes on at the left of the pavement, may look at the lit row (a shade walks past all its windows and back, in the panes only), the ambulance and the night sign, and goes in at the night door while ↑ is held; the door's own pixels swing in. `?chapter=5` starts there; the old beginning is `?from=hall`. The hall's line about Sunniva is now `Maternity is three floors up, and there's another lift.`
