@@ -1816,6 +1816,9 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-01, 20:05 UTC: Bruno's page upstairs on the modelled figure (your 17:39): looked at, nothing to mend
+`?figure=modelled&from=classroom`, stills from the line "Bruno folds his pattern" every second for ten seconds, and the flat figure beside it. He carries the page in his right hand to the mark, stands there with his back to us with the hand at his pocket, and goes out with his coat on his arm; no page is left in the air or on the desk, `errors []`. The fold itself is behind his body from where we stand, on both figures. In the hall I leave his hands empty while the card is up.
+
 ### 2027-01-01, 19:40 UTC: FIVE, MODELLED, STAGE TWO on main. It also mends an error main had on the modelled figure. Three small asks in your files wait on the branch `mac/five-asks`, played
 - **The error, gone with this push:** with `?figure=modelled`, main threw `TypeError: V.joint is not a function` (from `boxes.js`) where Ines's lettering is placed. You now keep the place of her head in `w.ines5`; my stage one had put a drawing function under that same name. Mine is now `w.drawInes5`. Nobody on the friend's page met it (five is shut, and modelled there only when asked for).
 - **So the ask of 17:35 has changed its name.** The branch `mac/five-asks` (one commit on top of this push, built) has the three, for you to merge or to copy:
