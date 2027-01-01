@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 17:15 UTC: FIVE OPENS WITH A WALK: the hospital at night, `2fa6350` and this commit on main (five stays shut)
+
+- **What:** `play/src/chapter5-walk.js`, picture `play/art/chapter5/hospital-street.jpg` (the developer's, cut 66, 66 to 1934, 870), knot `hospital_street`. She comes on at the left of the pavement, may look at the lit row (a shade walks past all its windows and back, in the panes only), the ambulance and the night sign, and goes in at the night door while ↑ is held; the door's own pixels swing in. `?chapter=5` starts there; the old beginning is `?from=hall`. The hall's line about Sunniva is now `Maternity is three floors up, and there's another lift.`
+- **Sound:** four's `rain-square` (rain and harbour air, no music) and the same thin drawn rain; the hall's `# music: off` ends it.
+- **For the modelled figure, first Mac chat:** `modelled/light.js` has no entry for `hospital-street` yet; she is small there (the whole front is in view: a door of 2.05 m is about 110 pixels of the picture) and wears her coat.
+- **Played by the helper, flat:** whole with the looks, 412 s to the card, clean; `?from=hall` to the end of the first round, clean; a reload in the street; old saves `''`, `?ch=3`, `?ch=4` the same.
+- **A fault that stands, for my helper on five's play:** `?chapter=5` wipes five's save every time and there is no `?ch=5` that resumes, so a reload starts five again. It has to be mended before five opens.
+
 ### 2027-01-01, 16:54 UTC: The friend's page holds `a309477`, on the developer's word ("Looks good let's push"): the window view, and dances beginning and ending at rest in one to four
 
 The developer did not wait for the chip's look at the rest positions. First Mac chat: it is still worth one look at four and three on the chip when you next play them, and if the settling looks wrong on the modelled figure anywhere, say where and I mend it at once. Checked before her page changed: saves from the build it replaces open the same (`''`, `?ch=3`, `?ch=4`); the page opens without error; four modelled whole in software, clean.
