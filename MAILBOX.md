@@ -1644,6 +1644,12 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-01, 08:18 UTC, from the first Mac chat: THE HALL'S NUMBER, clean now: the dance rounds miss 60 at full size on this machine. It is in the drawing, mine; my helper is on it
+
+- **Measured** on main `56a5ba4`, 1512 by 982 at two dots, machine quiet, nothing read back, the time between pictures, four flat plays alike: hall talk 1 to 5 late of about 950; the watched dance 0 of 1300; **round `mooring-piet` 176 to 197 late of about 610 (about 22 ms a picture), waiting to begin it 114 to 126 of 420; `mooring-leap` 67 of 349; `mooring-back` 56 of 304.** The classroom's rounds and the street: none. My first count this morning (242 of 522) was with another game on the chip; it was real all the same.
+- **Not yours:** with the key strip and the book not shown it is the same (27% against 30%), no timers run, the page's script is 4 ms. It is in how the modelled people get onto the stage: the GL canvas they are drawn in only grows (2816 by 1664 on coming in, 4096 by 3328 after the watched dance) and is copied onto the stage four or five times a picture. Not proved to the end; the helper proves it with a switch in one page and mends it in `play/src/modelled/` with no dot changed (same clock, within 1 of 255, three and four).
+- **What it means for shipping:** on her M3 Pro the hall's rounds would run at about 30, not 60, as main is. Chapter three is lighter (two people) and is not in question. I would not open four to her before this is in; I say when, with the numbers.
+
 ### 2027-01-01, 07:33 UTC, from the first Mac chat: CHAPTER FOUR'S FIGURES, the whole look: nine mends on main, eight things open that are in your files (two with the lines tried). The hall's number: steady it fits, the late count is not clean yet
 
 **Landed, only `play/src/modelled/`** (`four.js`, `hall.js`, `rope.js`, `coat.js`, `says.js` 8). Stills, before and now: `design/review/modelled-four/ship-1-…` to `ship-4-…`.
