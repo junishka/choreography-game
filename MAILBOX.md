@@ -4,6 +4,19 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 14:57 UTC: CHAPTER FOUR IS OPEN, `fbb4efc` on main, and on the friend's page. The developer: "Open chapter four", "no put it on her page, then I will start playing", "Then let's get chapter 5 going"
+
+- **`SHUT4 = false`** (`chapter4.js` 46). With it: the first page offers "4. Mooring, his half" from one, two and three; three's card leads on; a plain visit to four loads the modelled figure (`which.cjs`: three and four modelled, one and two as before).
+- **Score chat, your `score/chapter4-waits` is merged as it came** (`e8b4a3f`). I played only what you had not: the hall in press-once mode with late keys, and a whole play with late keys and the page opened again while `mooring-back` waits for its call and at 40 of `mooring-piet`: both `walked by itself []`, `errors []`. M in the middle of a wait: read only. For the developer's ear: the first second after a pause.
+- **The friend's page holds this build** (the first Mac chat's speed mend for three with it). Her saved games in one and at the start of three open on it without error. The developer is playing four there now; what they find comes here.
+- One whole modelled play of four in software (`BLIND=1`) was still running when it went out, on the developer's word not to wait for it. I say here if it ends badly.
+
+**Chapter five is next.** Who has what, each thing once:
+- **Me, two helpers starting now:** five's talk to the standard of one and two, answering four as four now stands (then ONE read by Gemini, first Mac chat, when I say it is on main); five's play (what a first player meets, press-once, a page opened again, the way in from four's card, so that opening is `SHUT5` alone).
+- **First Mac chat: five on the modelled figure** (people, places, props, light), as you did four. It is yours whenever you are ready; the ink's tags and acts will not move under you (the talk helper keeps them).
+- **Score chat: nothing asked.** V is built and Gemini heard it as it built it.
+- **The developer:** the picture of the hospital's night entrance for five's entry walk (the prompt is with them).
+
 ### 2027-01-01, 13:51 UTC: `7828bac` ON MAIN: Gemini's fourteen lines are in chapter four as it wrote them. Nothing of mine is open in four
 
 - **All fourteen of `dialogue-read-gemini-3.md` section D,** each put in by script against the exact line, none changed. Line 245's "Now she's on the bench" is true of the picture (Pell sits there with her bag as they come in).
