@@ -1,12 +1,12 @@
 // What stands and hangs beside the people in chapter four and is neither painted in the picture of the place nor in anybody's hand: the doors of the hall as they open, the long rope, Bruno's pattern where he has left it on the desk, and everybody's shoes. The chapter draws the first three flat (chapter4-sets.js, chapter4-people.js); beside a body that has a light and a dark side they are drawn here, where the chapter has them and when.
 //   door(w, g, V, i, o, inner)      one of the three doors, o of the way open: what is behind it, whoever is going through (inner), and the leaf, which turns on its hinges
-//   strung(w, g, S)                 the rope of a watched dance (S: w.watch4), from hand to hand, and as it falls
+//   strung(w, g, S, part)           the rope of a watched dance (S: w.watch4), from hand to hand, and as it falls. part: once he has let go of it, only as much as lies on our side of him ('near') or beyond him ('far')
 //   onDesk(w, M, g)                 the pattern on the desk: the sheet that he had in his hand
 //   stood(w, g)                     the shoes beside the way out, once they are off
 import { ART } from '../art.js';
 import { farEnd } from '../chapter4-watched.js';
 import { clamp, lerp, restJoints } from './skeleton.js';
-import { rope } from './rope.js';
+import { rope, knot } from './rope.js';
 
 // ---------- the doors ----------
 const BEHIND = [['#1c1612', '#2c231b'], ['#43443e', '#6d6658'], ['#7d6846', '#8c7450']]; // a cupboard, the way out and the kitchen: the wall that is seen there, and the floor
@@ -22,9 +22,13 @@ export function door(w, g, V, i, o, inner) {
 // ---------- the rope ----------
 // Taut from the one hand to the other, a little slack in it. The far end is let go of, and falls; the slack runs along the floor to him; and when he goes he lets go of his. The chapter says who has it and when (chapter4-watched.js): S.rope.drop, how far it has fallen at her end, and mine, whether he still has his
 const fist = (w, F, p) => { if (!F) return [...p]; const V = w.at(p[2]), m = w.set.middle; return [m + (F.X - V.x(m)) / V.S, (V.y(0, p[2]) - F.Y) / V.S, p[2]]; }; // where his fist is seen (four.js), at the depth it is at: he is drawn in the size of the spot he stands on
-export function strung(w, g, S) {
-  const r = S.rope, his = r.his && w.people.Piet.b.joint('rHand'), a = r.held = r.hold || !r.held ? farEnd(w, S) : r.held, has = r.his && r.mine !== false, z = r.his ? has ? r.near = fist(w, r.fist, his) : r.near : r.end || (S.id === 'mooring-piet-restored' ? [9.5, .03, .55] : null); if (!z) return; if (has) r.gone = 0; else if (r.his) r.gone ||= w.t; const f = r.drop * r.drop, h = r.gone ? clamp((w.t - r.gone) / .5) ** 2 : 0, A = [a[0] + (S.tied ? 0 : .06 * Math.sign(a[0] - z[0])) /* at both ends it goes on through the hand */, lerp(a[1], .025, f), a[2]], B = [z[0] + (has ? .06 * Math.sign(z[0] - a[0]) : 0), lerp(z[1], .025, h), z[2]], d = Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]), sag = Math.max(r.his ? .30 : .25, lerp(0, 1.5, f), 1.5 * h);
-  if (has) { const to = [A[0] - z[0], A[1] - z[1] - 4 * sag, A[2] - z[2]], l = Math.hypot(...to); for (let i = 0; i < 3; i++) B[i] = z[i] - to[i] / l * .07; } /* it goes on through his fist the way it comes to it */ const len = Math.hypot(d, sag / .4); if (has && w.laid?.rope) { w.laid.rope(w, g, A, B, len); r.fist?.put(g); } else rope(w, g, A, B, len, []); } // where he has it, it is drawn after both of them: so Noor's hand is laid over it again, as in the quay's (index.js), and then his. Otherwise the hands that have it are drawn after it, and close over its ends
+// Tied to the wall bars, it is at their second post: the chapter's own place for that end is a metre and a half short of them, in front of bare wall (farEnd), and it let go there by itself. Where the post is, is read off the picture of the hall: its column, and how far out from the back wall it stands
+const POST = [1821, 1.22, .67], post = w => { const S = w.set, V = w.view(), A = w.at(POST[2]); return [S.middle + (V.x(S.pixel[0](POST[0])) - A.x(S.middle)) / A.S, POST[1], POST[2]]; };
+const ON = .34; // where his end comes down: so much nearer to us than his hand was, clear of his knees
+export function strung(w, g, S, part) {
+  const r = S.rope, his = r.his && w.people.Piet.b.joint('rHand'), a = r.held = S.tied ? post(w) : r.hold || !r.held ? farEnd(w, S) : r.held, has = r.his && r.mine !== false, z = r.his ? has ? r.near = fist(w, r.fist, his) : r.near : r.end || (S.id === 'mooring-piet-restored' ? [9.5, .03, .55] : null); if (!z) return; if (has) r.gone = 0; else if (r.his) r.gone ||= w.t; const f = r.drop * r.drop, h = r.gone ? clamp((w.t - r.gone) / .5) ** 2 : 0, A = [a[0] + (S.tied ? 0 : .06 * Math.sign(a[0] - z[0])) /* at both ends it goes on through the hand */, lerp(a[1], .025, S.tied ? 0 : f) /* tied to the wall bars it stays up there */, a[2]], B = [z[0] + (has ? .06 * Math.sign(z[0] - a[0]) : 0), lerp(z[1], .025, h), z[2] + ON * h], d = Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]), sag = Math.max(r.his ? .30 : .25, lerp(0, 1.5, f), 1.5 * h);
+  if (has) { const to = [A[0] - z[0], A[1] - z[1] - 4 * sag, A[2] - z[2]], l = Math.hypot(...to); for (let i = 0; i < 3; i++) B[i] = z[i] - to[i] / l * .07; } /* it goes on through his fist the way it comes to it */ const len = Math.hypot(d, sag / .4); if (part) { const P = w.people.Piet.b.z, x = w.at(P).x(lerp(A[0], B[0], clamp((P - A[2]) / (z[2] + ON - A[2] || 1)))), left = (A[0] > B[0]) === (part === 'near'); g.save(); g.beginPath(); g.rect(left ? x - 9e3 : x, -9e3, 9e3, 18e3); g.clip(); rope(w, g, A, B, len, []); if (S.tied && part === 'far') knot(w, g, A); g.restore(); return; } /* it lies across the depth he dances at: what is this side of that is over him, and the rest behind him, each by itself */
+  if (has && w.laid?.rope) { w.laid.rope(w, g, A, B, len); if (S.tied) knot(w, g, A); r.fist?.put(g); } else rope(w, g, A, B, len, []); } // where he has it, it is drawn after both of them: so Noor's hand is laid over it again, as in the quay's (index.js), and then his. Otherwise the hands that have it are drawn after it, and close over its ends
 
 // ---------- the pattern ----------
 let kept = null;

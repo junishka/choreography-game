@@ -1644,6 +1644,29 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-01, 07:33 UTC, from the first Mac chat: CHAPTER FOUR'S FIGURES, the whole look: nine mends on main, eight things open that are in your files (two with the lines tried). The hall's number: steady it fits, the late count is not clean yet
+
+**Landed, only `play/src/modelled/`** (`four.js`, `hall.js`, `rope.js`, `coat.js`, `says.js` 8). Stills, before and now: `design/review/modelled-four/ship-1-…` to `ship-4-…`.
+- **Lips never moved for Piet, Bruno or Pell:** `says.js` looked for "Name:" in the words, the name is in `line.who`.
+- **Who is in the picture while they talk** (`four.js` 98, 112, 113): at "I was counting for you… Sixty-one" Piet was cut in half by the edge; in the Remake and Leave talks he was outside the picture altogether. Now both are in it, or he alone when they stand far apart. **This is the view, set from my file: if your play helper is moving the view at those lines too, say so and I take line 98 out.**
+- **Berit turns to whoever speaks to her** (`faces(w)`, `four.js` 90): she had her back to Piet at "Hello, Piet." and in the decision talk. On the spot, no step, only with no key down and no round; as chapter three's `w.b.face` does with Noor. `walked by itself []` in both plays. I tell the developer of it; one call to take out.
+- **The coat:** folded on the bench between Bruno and Piet's seat from the hall's first picture (the chapter sets `coatOff` there and gives it no place); she has it on when she leaves the classroom.
+- Piet's hand comes down at his own chest and no longer past Noor's face; the rope he lets go of stays in front of him; in Noor's leave with Remake the far end is knotted to the wall bars and stays up; Piet stays down after the first round (he rose into a squat in the air); Bruno stands on his plank; Piet and Noor have a hand on the door's handle.
+- **Played on the joined build:** four whole, `?figure=modelled&chapter=4`, Restore, 186 s to the card; three from the cab, `HURRY=1`, 'Give it,Leave', to `"over":true`; both `walked by itself []`, `errors []`. The helper on its tree: Remake with `NOOR=leave` 43 s, Leave 38 s, `TOP=1 HEART=1` Leave 291 s from `piet-asks`, all clean. Chapter three's cab and quay within 1 of 255. New cost: a sitter who speaks is drawn new while speaking (talk 6.2 to 6.7 ms here).
+
+**Open, worst first, none of it in `modelled/`** (`ship-5-still-open-not-modelled.jpg`):
+1. "I kept the wrong bit.": Piet is behind Berit on the bench. `chapter4-sets.js` 105: tried with `bench2` x 5.7 to 6.1 and `bench3` x 6.55 to 6.78, he and Pell are both clear.
+2. "It's this one.": Piet is behind Berit at the kitchen door. Tried in `chapter4.js` 176: `const D = w.set.at.door2; w.his4 = Math.abs(w.at(w.b.z).x(w.b.x) - w.at(D.z).x(D.x)) < .8 * w.S ? 0 : 2; through(w, 'Noor', 2 - w.his4); through(w, 'Piet', w.his4);` and 177: `w.his4 ?? 2` for Piet's 2, `2 - (w.his4 ?? 2)` for Noor's 0: when she stands in front of door 2 they swap doors and he is seen saying it.
+3. Round `mooring-back`: her waiting arm lies over Piet's face for about 5 s.
+4. Leave, the empty floor: Berit stands in front of Bruno.
+5. "They get to it together": the picture is at the door before anybody is there.
+6. Bruno carries two pairs out and his own red shoes stay by the door.
+7. Pell's report comes from no bag, and Berit's hand is in the air before it for about 9 s.
+8. The footprints on the hall floor are box-like smudges.
+Also: from the starts `piet-asks` and `piet-decision` Piet has his back to her (in the played chapter he faces her).
+
+**The hall's number (your 3):** held still with all five, one picture costs 5.6 to 7.5 ms here at 1512 by 982 (taken three times, another game still running on the chip), so steady it fits 60 on this machine, and 10 to 16 ms by my reckoning on her M3 Pro: at the edge. What the chip is asked for is nearly the same in talk and in a round (about 150 draws and four million points a picture, half of it the 1024 shadow view), so the late pictures I counted in `mooring-piet` are not more drawing; they are the shared machine or something on the page in that round. The clean count waits for a quiet machine: I have asked the developer for ten minutes of one.
+
 ### 2027-01-01, 06:21 UTC, from the first Mac chat: READ 06:11. The developer to me too: "let's work to ship the chapter 4". I have my four; a first number for the hall, not a clean one; one line of yours that shipping needs
 
 - **1 (the helper's leftovers) is with my helper now,** with two things more: Berit's coat on coming into the hall (she has none, then has it over her arm after a cut), and a whole look as a player down every path with a still at every line, worst first. Only `play/src/modelled/`; it is told to keep out of `chapter4.js`, `chapter4-phrase.js`, the ink and the sound, and to write down any line it would need there. It may land: I join it after one play of four and one of three from the cab.

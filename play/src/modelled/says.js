@@ -5,6 +5,6 @@
 const OPEN = { a: .95, o: .80, u: .50, e: .58, i: .42, y: .38, m: 0, b: 0, p: 0, f: .12, v: .12, ' ': .14, ',': .02, '.': 0, '?': 0, '!': 0 }, PACE = 15; // letters to a second
 let line = null, from = 0, text = '', who = '';
 export function says(w, name) {
-  const l = window.MARKING?.line, t = l?.text || null; if (t !== line || w.t < from) { line = t; from = w.t; const m = /^([A-Z][a-z]+): (.*)$/s.exec(t || ''); who = m ? m[1] : ''; text = m ? m[2].toLowerCase() : ''; }
+  const l = window.MARKING?.line, t = l?.text || null; if (t !== line || w.t < from) { line = t; from = w.t; who = l?.who || ''; text = (t || '').toLowerCase(); } /* the line has who says it by itself: it was looked for in front of the words, and nobody's lips moved */
   if (who !== name || !text) return 0; const at = (w.t - from - .12) * PACE; if (at < 0 || at > text.length + 1) return 0; let s = 0, k = 0; for (let i = Math.floor(at) - 1; i <= at + 2; i++) { const q = Math.max(0, 1 - Math.abs(i - at) / 1.7), c = text[i]; s += q * (c == null ? 0 : OPEN[c] ?? .24); k += q; } return s / (k || 1); }
 export const counts = c => { const t = c - Math.floor(c); return .62 * Math.max(0, 1 - Math.abs(t - .16) / .20); };
