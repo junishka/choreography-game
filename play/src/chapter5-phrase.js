@@ -15,7 +15,7 @@ import { beside, unbeside } from './beside.js';
 import { aimed } from './whereto.js';
 import { clamp, lerp, smooth } from './draw.js';
 import { HELD3 as HELD, NAME3 as NAME, COUNT_IN } from './chapter3-phrase.js';
-import { frame5, begins5, lowArm, SUNG5, LEARN5, PULSES5, LAST5 } from './chapter5-clip.js';
+import { frame5, begins5, lowArm, SUNG5, LEARN5, PULSES5, REST5 } from './chapter5-clip.js';
 import { step5, at5, go5 } from './chapter5-move.js';
 import { breathOf } from './chapter5-air.js';
 
@@ -143,7 +143,7 @@ export class Phrase5 {
   finish(v) {
     if (this.over) return; if (this.musicHeld) { this.musicHeld = 0; this.hangBreath = null; this.waitResume = null; this.w.sound.score?.go({ by: 'pulse' }); } this.p = this.p1; this.over = 'done'; const w = this.w; w.keys.left = w.keys.right = false; const all = this.segs.length + this.taps.length + 2 * Math.max(1, Math.round((this.p1 - this.p0) / 9)), wrong = Object.keys(this.hung).length + Object.keys(this.roughs).length * .5;
     this.value = v == null ? null : (this.auto ? 1 : clamp(1 - wrong / all, .1, 1)) * (this.o.most ?? .7); if (this.cue && this.data.last !== 0) w.after_(2.4, () => { if (w.sound.playing(this.cue)) w.sound.cue('off'); });
-    w.after_(this.heart ? 1.4 : .7, () => { this.done = w.t; this.o.finish(this.value); });
+    w.after_(REST5 + .25, () => { /* she has come to rest */ this.done = w.t; this.o.finish(this.value); });
   }
 
   // ---- what is seen of it ----
@@ -155,13 +155,14 @@ export class Phrase5 {
     this.dress(dt, B, live);
   }
   dress(dt, B, live) {
-    const w = this.w, b = w.b, on = this.running && !this.over; if (this.state !== 'place') b.clip5 = { f: frame5(Math.max(this.p, this.p0)) - (this.data.seam || 0) * (1 - smooth(0, 1, this.p - this.p0)) /* out of the run from the top: chapter5-top.js */, place: this.place, own: this, loud: on && !this.hang ? .45 : 0, join: this.data.from, end: this.over === 'done' ? LAST5 : 0 };
+    const w = this.w, b = w.b, on = this.running && !this.over, still = !this.data.from && !this.over && (this.state === 'ready' || this.state === 'lead' && this.p < this.p0 - 1.02), into = this.state === 'lead' ? { into: Math.max(.2, (this.p0 - this.p) * this.pace) } : null; /* she stands at rest while she is counted in, and goes into the first shape on the last count */
+    if (still) { b.clip5 = null; b.face = this.stand.face; } else if (this.state !== 'place') b.clip5 = { f: frame5(Math.max(this.p, this.p0)) - (this.data.seam || 0) * (1 - smooth(0, 1, this.p - this.p0)) /* out of the run from the top: chapter5-top.js */, place: this.place, own: this, loud: on && !this.hang ? .45 : 0, join: this.data.from, end: this.over === 'done' ? frame5(this.p) : 0, ...into }; /* wherever the round leaves off, she comes to rest out of it (wear5) */
     const q = this.by; if (q && this.came) {
       const a = q.P.b, p = Math.max(this.p0, this.p + (on && !this.hang ? .25 * smooth(this.p0, this.p0 + .6, this.p) * (1 - smooth(this.p1 - .5, this.p1, this.p)) : 0)), c = q.p = Math.max(q.p || 0, p); /* a hair before her, so that she can be followed */
       if (c >= 37 && this.p1 > 38) { if (a.clip5) { a.clip5 = null; q.bent = 1; } a.face = q.stand.face > 1.2 ? 1.2 : .5; a.want.fold = c < 42 ? .62 : 0; a.air5 = { k: B.full, shrug: 0 }; } /* the hands she leaves out: she bends over her knees and waits there */
-      else { a.clip5 = { f: frame5(c), place: q.place, own: this, loud: on ? .16 : 0 }; a.air5 = { k: this.full, shrug: 0 }; }
+      else if (still) { a.clip5 = null; a.face = q.stand.face; } else { a.clip5 = { f: frame5(c), place: q.place, own: this, loud: on ? .16 : 0, end: this.over === 'done' ? frame5(c) : 0, ...into }; a.air5 = { k: this.full, shrug: 0 }; }
     }
-    this.six?.breathe(this.full, this.shrug, this.p, live, B, this);
+    this.six?.breathe(this.over ? .45 : this.full, this.shrug, this.p, live, B, this);
   }
 
   mark() { if (this.over || this.auto) return; if (this.musicHeld) { this.musicHeld = 0; this.hangBreath = null; this.waitResume = null; this.w.sound.score?.go({ by: 'pulse' }); } this.auto = true; this.hang = null; this.pace = Math.min(this.pace, SUNG5); if (this.state === 'ready') this.begin(); }

@@ -16,13 +16,13 @@ export const WATCHED5 = {
   'ebb-warped': { len: 5.4,
     init(w, S) { const P = w.people.Sunniva, D = w.set.dance; S.place = { x: D.x, z: D.z, ref: 2562, turn: 0, scale: P.b.scale, own: lowArm }; S.on = { Sunniva: begins5(w, 2562, S.place) }; },
     frame(w, S) { const b = w.people.Sunniva.b, u = clamp(S.t / 2.2), p = 1 + 4.9 * u, stuck = smooth(2.1, 2.6, S.t), f = Math.min(2611, frame5(p)) + stuck * Math.sin(S.t * 31) * .22; b.clip5 = { f, place: S.place, own: S, loud: u < 1 ? .3 : 0 }; b.air5 = { k: smooth(0, 2, S.t), shrug: .35 * u + .5 * stuck + Math.sin(S.t * 24) * .03 * stuck }; breathOf(w, 'sunniva').at('in', u, u < 1 ? 1 : 0, 1.2); w.b.look = { x: b.x, y: 1, z: b.z }; } },
-  'ebb-restored': { len: PULSES5 * SUNG5 + 1.6, cue: 'ebb-certain',
+  'ebb-restored': { len: PULSES5 * SUNG5 + 3, /* the breath that she waits on her hands, and then she comes to rest */ cue: 'ebb-certain',
     init(w, S) { const P = w.people.Sunniva; S.place = { ...spot(w), scale: P.b.scale }; S.on = { Sunniva: begins5(w, 2562, S.place), Berit: w.set.at.watch }; S.p = 1; },
     frame(w, S, dt) { const b = w.people.Sunniva.b, q = 1 + S.t / SUNG5, p = S.p = q < 42 ? q : Math.max(42, q - 3); b.clip5 = { f: frame5(p), place: S.place, own: S, loud: p < 45.9 ? .45 : 0, end: LAST5 }; const B = breathAt(clamp(p, 1, 45.99)); b.air5 = { k: B.full, shrug: 0 }; breathOf(w, 'sunniva').at(B.way, B.u, q < 42 || q > 45 ? 1 : 0, 1.3); sixth(w, S, p, dt, .7); w.b.look = { x: b.x, y: 1, z: b.z }; } },
   'ebb-left': { len: PULSES5 * SUNG5,
-    init(w, S) { const R = w.set.at.rail; S.on = { Sunniva: R, Berit: { x: R.x + 1.5, z: R.z, face: .9 } }; S.light = 0; if (w.backs5) w.backs5.deep = 1; },
+    init(w, S) { const R = w.set.at.rail; S.on = { Sunniva: R, Berit: w.set.at.watch }; S.light = 0; if (w.backs5) w.backs5.deep = 1; },
     frame(w, S, dt) { const p = 1 + S.t / SUNG5, D = w.set.dance; S.light = smooth(0, 1.6, S.t); sixth(w, S, p, dt, 1.15); w.people.Sunniva.b.look = w.b.look = { x: D.x, y: .3, z: D.z }; } },
-  'ebb-remade': { len: 21.6, cue: 'ebb-remade',
+  'ebb-remade': { len: 23.1, /* the dance is 21.6 */ cue: 'ebb-remade',
     init(w, S) { S.place = spot(w); const s = begins5(w, 2562, S.place); S.on = { Berit: s, Sunniva: { x: s.x - Math.cos(s.face) * .48, z: s.z - Math.sin(s.face) * .48, face: s.face } }; S.p = 1; },
     frame(w, S, dt) {
       const slow = S.p >= 10 && S.p < 19 || S.p >= 37 && S.p < 46 ? 2 / 3 : 1; S.p = Math.min(46, S.p + dt / SUNG5 * slow);
@@ -48,13 +48,13 @@ function gather(w, S, dt) {
 export function watch5On(w, dt) {
   const S = w.watch5, F = w.finale; if (!S) return; const mine = F?.kind === 'watched5', skip = mine && F.t >= F.len;
   if (!S.ready) { if (skip) { S.ready = 1; S.t = S.D.len; S.done = w.t; w.finale = null; return; } if (!gather(w, S, dt)) return; }
-  if (skip) S.t = S.D.len; if (S.done) { if (S.id === 'ebb-left') S.light = 1; return; }
+  if (skip) S.t = S.D.len; if (S.done) { if (S.id === 'ebb-left') S.light = 1; if (S.id === 'ebb-warped') { S.t += dt; S.D.frame(w, S, dt); } /* she sticks there until she speaks: tell5 lets go of her */ return; }
   const sc = S.music && w.sound.playing(S.music) ? w.sound.score : null, ck = sc?.context?.state === 'running' ? sc.clock() : null;
-  S.ck = ck; if (!skip && ck && !ck.started) { S.D.frame(w, S, 0); return; }
+  S.ck = ck; if (!skip && ck && !ck.started) return; /* they stand at rest until the music has begun, and go into the dance with it */
   S.t += dt; if (!skip && S.id === 'ebb-restored' && ck && ck.started && !ck.finished) { const mt = (ck.sinceCue + ck.phase) * SUNG5 + (ck.waitedSeconds || 0); S.t += clamp(mt - S.t, -dt * .5, dt * .5); }
-  S.D.frame(w, S, dt); if (mine) F.t = Math.min(F.len, S.t); if (S.t >= S.D.len) { S.done = w.t; if (mine) w.finale = null; if (S.id === 'ebb-warped') endWatch5(w); }
+  S.D.frame(w, S, dt); if (mine) F.t = Math.min(F.len, S.t); if (S.t >= S.D.len) { S.done = w.t; if (mine) w.finale = null; }
 }
-export function endWatch5(w) { const S = w.watch5; if (!S) return; w.watch5 = w.watch3 = null; for (const b of [w.b, ...Object.values(w.people || {}).map(P => P.b)]) { if (b.clip5?.own === S) b.clip5 = null; b.air5 = null; } const a = w.people?.Sunniva?.b; if (a && S.id === 'ebb-remade') { a.hands = { l: null, r: null }; a.want.fold = 0; } if (w.finale?.kind === 'watched5') w.finale = null; }
+export function endWatch5(w) { const S = w.watch5; if (!S) return; w.watch5 = w.watch3 = null; for (const b of [w.b, ...Object.values(w.people || {}).map(P => P.b)]) { if (b.clip5?.own === S) { b.clip5 = null; if (S.id === 'ebb-warped') b.rest5 = 1; } b.air5 = null; } const a = w.people?.Sunniva?.b; if (a && S.id === 'ebb-remade') { a.hands = { l: null, r: null }; a.want.fold = 0; } if (w.finale?.kind === 'watched5') w.finale = null; }
 export function watch5View(w) {
   const S = w.watch5; if (!S) return null; if (S.id === 'ebb-warped') return w.hold_([[w.people.Sunniva.b, 1, 1], [w.b, .5, .5]], .5);
   return round5(w);

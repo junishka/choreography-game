@@ -40,7 +40,7 @@ export const liftHall = make('lift-hall', { k: 200, rows: [885, 990], ends: [150
   lifts: [{ x: [1233.4, 1347.4], m: 1290.6, plate: [1282.6, 493.4, 1306, 505.4] }, { x: [1411, 1522], m: 1466, plate: [1457.6, 493.4, 1481, 505.4] }], liftRows: [538.6, 848],
   stairs: { x: [1692.6, 1828], rows: [538.6, 860], leaf: ['hall-door', 1726, 532] },
   dance: { x: X(1050), z: 1.75 }, top5: 1.7, /* top5: how deep in the floor the run from the top begins */
-  at: { sunniva: at(1284, 824, { face: Math.PI / 2 }), odile: at(1466, 893, { face: -1.35 }), oskar: at(1470, 928, { face: -1.4 }), inLift: at(1462, 830), stairs: at(1712, 880), up: at(1711, 826), desk: at(545, 886, { face: .5 }), rail: at(600, 887, { face: .25 }), watch: at(600, 887, { face: .5 }), door: at(398, 885, { face: .35 }) },
+  at: { sunniva: at(1284, 824, { face: Math.PI / 2 }), odile: at(1466, 893, { face: -1.35 }), oskar: at(1470, 928, { face: -1.4 }), inLift: at(1462, 830), stairs: at(1712, 880), up: at(1711, 826), desk: at(545, 886, { face: .5 }), asks: { x: X(1050) - 2.1, z: 1, face: .35 }, rail: at(600, 887, { face: .25 }), watch: { x: 8.25, z: 1.2, face: Math.PI - .3 } /* beside Odile, on the far side of her: what is said after the dance is said to her */, door: at(398, 885, { face: .35 }) },
   // before anybody asks anything of them, they stand in front of the lifts
   line: [945, 1030, 1118, 1205, 1290, 1375].map((q, i) => at(q, i % 2 ? 893 : 886, { face: -Math.PI / 2 + (i % 3 - 1) * .1 })),
   zones: [['hall-rail', X(790), .9], ['lift-one', X(1290), .5]],

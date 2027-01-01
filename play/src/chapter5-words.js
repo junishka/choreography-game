@@ -5,3 +5,5 @@ export const ENDINGS5 = {
   remake: 'Sunniva will stand behind Berit with her hands on her back, and breathe first.',
 };
 export const CLOSE5 = { knee: 'There is nothing wrong with your knee.', last: 'This was the fifth chapter of eight. The rest is being made.' };
+// What the page says she is about, where the story has one line for the first time and the last
+export const AIM5 = { both: 'Wait for Sunniva.', odile: 'Go over to Odile.' };
