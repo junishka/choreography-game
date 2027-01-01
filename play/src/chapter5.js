@@ -8,7 +8,7 @@ import { BOUTS, KINDS } from './bout.js';
 import { OTHERS } from './company.js';
 import { Drawn } from './drawn.js';
 import { HOLD } from './handling.js';
-import { HOW, OPEN } from './how.js';
+import { HOW, OPEN, PLACES } from './how.js';
 import { saveAs } from './saved.js';
 import { eightPairs } from './front.js';
 import { line, shape, clamp, lerp, smooth } from './draw.js';
@@ -77,6 +77,7 @@ export function before5(l, w) {
   if (t.by) { const G = waits(l, w); if (G) return G; }
   const S = w.people?.Sunniva, t0 = w.t, hold = (most, test) => ({ quiet: 1, test: () => w.t - t0 > most || test() });
   if (/^Well, don.t look at me/.test(l.text || '') && S && !X.by) { X.by = 1; w.who5 = w.last5 = 'Sunniva'; w.goes5('Sunniva', { ...w.set.at.asks, v: 1.3 }); return hold(3, () => !w.walks5.Sunniva && inView(w, S.b)); } /* she comes nearer first: this is asked of the two of them */
+  if (/^You.re holding yourself up/.test(l.text || '') && S && !w.lies5) { lies(w); return hold(8, () => w.lies5?.k >= 1 && S.on5); } /* when she is down, and Sunniva sits by her */
   if (/^She.s gone before she says what/.test(l.text || '') && S && !S.gone) return hold(9, () => S.gone); /* said when it has been seen */
  /* Odile can't come to her: where a dance has left her at the other end of the hall, she goes over before she speaks to her, and the player walks her */
   const C = w.chair5, far = (/^Odile\?$/.test(l.text || '') || /^It was a pity that you/.test(l.text || '')) && C && !w.shown.odileGone && C.x - w.b.x > 2.7; if (far) { if (w.watch5?.done) endWatch5(w); l.tags.until = AIM5.odile; return { test: () => C.x - w.b.x < 2.1, way: [C.x, 1.2, C.z], to: C.x - 1.95 }; }
@@ -116,7 +117,7 @@ function backs(w, how) {
 export function tell5(l, { tale }) {
   if (!FIVE || !the5) return; if (l.tags.chapter && asked !== '5' && !Q.get('from')) { let v = null; try { v = JSON.parse(shelf.get(CARRY5)); } catch { /* none */ } for (const k in v || {}) tale.set(k, v[k]); }
   const t = l.tags, w = the5;
-  hears(w, l); if (/^Look at one more thing/.test(t.aim || '') && tale.get('c05_objects') >= 1) t.aim = AIM5.both; /* that was the second of two */
+  hears(w, l); if (/^Look at one more thing/.test(t.aim || '') && tale.get('c05_objects') >= 2) t.aim = AIM5.both; /* that was the second of two */
   const act = t.act, X = w.shown ||= {}, A = w.set.at, P = n => w.people?.[n], text = l.text || '', S = P('Sunniva'), go = (n, s, o = {}) => w.goes5(n, { ...s, v: 1.3, ...o });
   if (t.scene || t.learn) w.who5 = null; if (l.who && !l.voice && l.who !== 'Berit') w.who5 = l.who; X.stage = tale.get('c05_stage'); w.dance5 = null; if (t.dance && t.music && t.music !== 'off') { w.dance5 = t.music; delete t.music; } else if (t.music && t.music !== 'off' && t.music !== 'ebb-hum' && !fits5(w, t.music)) delete t.music;
   if (w.watch5?.done && (t.learn || t.act || t.scene || t.dance || /Berit: It was a pity/.test(text) || t.aim === 'Ask Odile why she stopped Inward.' || w.watch5.id === 'ebb-warped' && l.who)) { endWatch5(w); if (S && X.odile && t.aim === 'Ask Odile why she stopped Inward.') go('Sunniva', { x: w.b.x > A.odile.x ? 6.2 : w.b.x - 1.15, z: 1.55, face: .3 }); /* to where Berit is, and in front of neither of them */ }
@@ -148,7 +149,7 @@ export function tell5(l, { tale }) {
   if (act === 'sideways') sits(w, 'Sunniva', A.chair, 1);
   if (/puts her hand flat on the wall/.test(text) || act === 'palm-wall') { if (S) { S.sits = null; S.on5 = 0; const lies = w.lies5; go('Sunniva', lies ? A.palm : { ...A.palm }, { then: () => { w.palm5 = { t: 0 }; } }); } }
   if (act === 'sunniva-up' && S) { S.sits = null; go('Sunniva', A.sunniva); }
-  if (act === 'call-bell') { w.bell5 = 5; sound5(w, 'buzz'); }
+  if (act === 'call-bell') { w.bell5 = 8; sound5(w, 'buzz'); }
   if (act === 'sunniva-out' && S) { S.sits = null; X.out = 1; go('Sunniva', { ...A.round, face: Math.PI }, { v: 1.6, then: () => go('Sunniva', { ...A.inside, face: -1.6 }, { v: 1.5, through: 1, then: () => go('Sunniva', { ...A.door, face: -1.6 }, { v: 1.3, through: 1, then: () => { S.gone = 1; } }) }) }); } /* round in front of the armchair */
   if (act === 'sunniva-back' && S) { X.out = 0; S.gone = 0; S.b.place(A.door.x, A.door.z, Math.PI / 2); go('Sunniva', { ...A.inside, face: .9 }, { through: 1, then: () => go('Sunniva', { ...A.round, face: 0 }, { through: 1, then: () => go('Sunniva', A.sunniva) }) }); }
   if (/^My turn\. Lie on the bed/.test(text) && S) go('Sunniva', { x: A.sit.x - .95, z: A.sit.z, face: .3 }); if (/You're holding yourself up/.test(text)) lies(w); if (/One of her hands has gone to your knee/.test(text) && w.lies5) w.lies5.knee = 0; if (/You sit up, take a big breath/.test(text) && w.lies5) w.lies5.curl = 0; if (/Get up\. Get up/.test(text)) gets(w);
@@ -192,6 +193,7 @@ if (FIVE) {
   Object.assign(KINDS, { phrase5: Phrase5, bed5: Bed5, held5: Held5, top: Top5, heart: function (w, id, data, o) { return id === 'ebb-heart' ? new Phrase5(w, id, data, o) : new TopHeart5(w, id, data, o); } }); for (const k in PHRASES5) BOUTS[k] = { kind: 'phrase5', as: 'phrase', ...PHRASES5[k] }; for (const k in BEDS5) BOUTS[k] = BEDS5[k];
   BOUTS['ebb-top'] = { kind: 'top', rests: 1 }; BOUTS['ebb-heart'] = { ...PHRASES5['ebb-six'], cue: 'heart-ebb', kind: 'heart', heart: 1, off: {} }; BOUTS['ebb-top-heart'] = { kind: 'heart', rests: 1 };
 
+  Object.assign(PLACES, { 'lift-two': 'the other lift', 'ward-door': 'the open door', 'midwives-door': 'the lit door', 'watch-ebb': 'the bed', 'exam-bed': 'the bed', 'peppermint-tin': 'the shelf', 'baby-wall': 'the photographs', 'shift-menu': 'the menu', 'pell-stopwatch': 'the stopwatch', 'midwives-out': 'the door', 'corridor-wall': 'Sunniva', 'tin-lid': 'the tin', 'corridor-end': 'the lift', 'hall-floor': 'the middle of the floor', 'hall-rail': 'the handrail', 'front-door': 'the front door' }); /* what the places are called when the page says the way */
   const W = World.prototype, over = (name, f) => { const was = W[name]; W[name] = function (...a) { return f.call(this, (...b) => was.apply(this, b), ...a); }; }, ours = w => w.set.id in SETS5; let heard = false;
   const DECIDE = { 'hall-floor': 'restore', 'hall-rail': 'leave', sunniva: 'remake' };
   over('remark', function (was, what, how, n) { return was(ours(this) && how === 'try' && DECIDE[what] || what, how, n); });
@@ -200,7 +202,8 @@ if (FIVE) {
   over('at', function (was, z) { const S = this.set; if (!ours(this)) return was(z); const V = this.view(), s = V.S * S.size(z), c = V.x(S.middle); return { S: s, x: x => c + (x - S.middle) * s, y: (y, w) => this.F - y * s + z * V.S * .28 + (w - z) * s * .28 }; });
   over('aim', function (was, V) { const A = was(V); if (A && ours(this) && !this.lies5) A.y = Math.max(A.y - this.H * .05 * this.zk, this.H - (this.H - A.zy) * A.z); return A; });
   over('wearing', function (was) { const o = was(); if (ours(this)) { o.coat = 0; o.shoes = this.shown?.bare ? 0 : 1; } return o; });
-  W.goes5 = function (n, to) { go5(this, n, to); }; W.sits5 = function (n, s) { const P = this.people[n]; if (!P.on5 && !this.walks5?.[n]) sits(this, n, s); }; W.six5 = function (B) { if (B.data.from) return this.backs5; const how = this.shown?.backs || 'ring'; return this.backs5?.how === how ? Object.assign(this.backs5, { wait: 0 }) : backs(this, how); };
+  const CAB = 1366, IN_FRONT = 1.28; /* the cupboard with the kettle stands against the wall: whoever goes past it goes round in front of it */
+  W.goes5 = function (n, to) { const b = this.people?.[n]?.b, x = this.set === midwives && this.set.pixel[0](CAB); if (x && to && b && !to.through && !to.back && (b.x - x) * (to.x - x) < 0 && Math.min(b.z, to.z) < IN_FRONT - .1 && !this.bout) { const s = Math.sign(to.x - x); go5(this, n, { x: x - s * .55, z: IN_FRONT, v: to.v, through: 1, then: () => go5(this, n, { x: x + s * .55, z: IN_FRONT, v: to.v, through: 1, then: () => go5(this, n, to) }) }); return; } go5(this, n, to); }; W.sits5 = function (n, s) { const P = this.people[n]; if (!P.on5 && !this.walks5?.[n]) sits(this, n, s); }; W.six5 = function (B) { if (B.data.from) return this.backs5; const how = this.shown?.backs || 'ring'; return this.backs5?.how === how ? Object.assign(this.backs5, { wait: 0 }) : backs(this, how); };
   W.line5 = function () { const how = this.shown?.backs; backs(this, 'line'); if (how) this.shown.backs = how; };
   if (!W.toward) W.toward = function (kx, v) { const B = this.bout, z = B?.stand?.z ?? this.set.box?.[3]; if (!ours(this) || z == null) return { x: kx * v, z: 0 }; return { x: kx * v, z: clamp((z - this.b.z) * 1.4, -.5, .5) }; };
   W.back5 = function (b, dt, d, X, Z, face) { const v = Math.min(2.2, d / Math.max(dt, 1e-3)); b.phase = (b.phase - v * dt / 1.25 + 1) % 1; b.x = X; b.z = Z; b.heading = b.face = face; b.vx = b.vz = 0; b.lock = { l: null, r: null }; b.off = { l: [0, 0], r: [0, 0] }; b.walk5 = v; };
@@ -316,7 +319,7 @@ if (FIVE) {
       const bedIn = this.bed5 && this.bed5.z < 1.15, outside = () => { const B = this.bed5; drawBed(this, g, { ...B, out: 1 }); inesHead(this, g, { ...B, out: 1 }, { shut: Math.sin(this.t * .9) > .97 }); }, bed = () => { drawBed(this, g, this.bed5); inesHead(this, g, this.bed5, { shut: Math.sin(this.t * .9) > .97 }); };
       front.push([-8, () => wardOut(this, g, V, this.door5.wardO, () => { who(S.at.out.x, .9).forEach(inn); if (bedIn && near5(this.bed5.x, S.at.from)) bed(); })]); front.push([-7.9, () => drawDoor(this, g, V, this.door5.farO, () => { who(S.at.away.x, .9).forEach(inn); if (bedIn && near5(this.bed5.x, S.at.gone)) bed(); })]);
       if (this.bed5) front.push([Math.max(this.bed5.z, .02), () => bedIn ? outside() : bed()]); if (this.bell5 > 0) front.push([-7, () => redLamp(this, g, V, smooth(0, .4, this.bell5))]);
-    } else { front.push([-8, () => door(S.door, S.at.door.x)]); if (this.bell5 > 0) front.push([-7, () => redLamp(this, g, V, smooth(0, .4, this.bell5) * (.6 + .4 * Math.sin(this.t * 9)))]); }
+    } else { front.push([-8, () => door(S.door, S.at.door.x)]); if (this.bell5 > 0) front.push([-7, () => redLamp(this, g, V, smooth(0, .4, this.bell5) * (.82 + .18 * Math.sin(this.t * 9)))]); }
     was(front, g, V, B);
   });
   const S0 = w => w.set !== ward || w.shown.ward !== 'three';

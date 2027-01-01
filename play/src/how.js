@@ -31,7 +31,7 @@ export const HOW = {
   'laying-out': { good: 1, hold: 'Press space to be ready. Two counts pass. Hold for five, and let go while the 5 is red. Hold again to go down, and let go while the 4 is red. Once is enough.', press: 'Press space to be ready. Two counts go by, with nothing pressed. Press again while the 5 is red. Press to go down, and again while the 4 is red. Once is enough.' },
 };
 // The aims are written in the story for a key that is held. With "press once to begin, once to end" on, these parts of them are said this way instead: aimAt() in main.js
-const PRESSED = [['Hold space, and watch.', 'Press space, and watch.'], ['When they all stop, take your hands off the keys.', 'When they all stop, press ← again.']];
+const PRESSED = [['Hold space, and watch.', 'Press space, and watch.'], ['When they all stop, take your hands off the keys.', 'When they all stop, press ← again.'], ['Let go for longer than you hold.', 'Breathe out for longer than you breathe in.'], ['At the top of the jump, let go of everything.', 'At the top of the jump, press space to let go.']];
 export const aimFor = (text, press) => press ? PRESSED.reduce((s, [a, b]) => s.replace(a, b), text) : text;
 // what a place is called on the slip when it says the way: "Hold → to walk to the bench." By the id a choice names with `# at:`, or by the room and the id where one id is two things. A person is called by their name without being listed, and what isn't listed is "there"
 export const PLACES = {
