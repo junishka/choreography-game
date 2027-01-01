@@ -15,10 +15,11 @@ The script and `words.md` are right where this file differs.
 - **Noor asks what comes before her half** (`noor_asks`, after `mooring-noor`). The answers are `mooring-top` (frames 161 to 2182, everything so far), `mooring-noor` once more, `mooring-noor-heart`, and, once all of it has been danced, `mooring-top-heart`. By heart is one key held and nothing to read. She asks again after every run; "Another night." leads to the arm held out.
 - **The strip is under her feet** while she dances, and not at the top of the picture.
 - **The closing card has "Watch the dance again"**: the form that was decided on.
+- **The talk was sharpened (1 January).** Noor is sure of three things and wrong about all of them: that her half is ten counts, that she never fell, and that the quarrel stopped Berit. She bets on the second with a place on her rope on Saturday, and loses. In the cab Berit has one more answer to choose (after the humming). At the decision Noor wants to stop at ten, and Berit is the one who says.
 - **In Remake Noor's steps follow the music**, as in the restored form, and the rope is in her hand from the start.
 - **The way to go is marked** in every place: named on the slip, a ring on the floor, a paper arrow at the edge when the place is out of the picture.
 
-The words of a path are now about 1,470 to 1,520, not 1,380.
+The words of a path are counted in `words.md`.
 
 ## 1. What the real frames say
 

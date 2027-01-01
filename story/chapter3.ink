@@ -27,7 +27,7 @@ VAR c03_stage = "rope"
 // NEW: scene dock-road
 The tram doesn't come out this far, so you've walked from the bridge. # chapter: Mooring, her half # scene: dock-road # way: The Tuesday after, at about eight. # music: rain-square # auto # aim: Follow the road to the quay, and find Noor Haddix.
 
-You have two parts of Inward now. The third is called Mooring, and it's for two people.
+You have two parts of Inward now. The third is called Mooring. It's for two people, and they don't speak.
 
 * [Go on to the quay. # at: road-end]
 
@@ -38,6 +38,8 @@ You have two parts of Inward now. The third is called Mooring, and it's for two 
 
 // NEW: scene long-quay. The ship is at the next berth and isn't Noor's
 Noor Haddix danced the first half of Mooring. Now she works here, under the red crane or on top of it. # scene: long-quay # music: rain-square # way: Round the end of the stacks, and out on to the quay. # aim: Walk along the quay to the red crane.
+
+KNEE: Under it. I vote for under.
 
 * [Go in under the crane. # at: under-crane]
 
@@ -51,7 +53,9 @@ Noor: Stop there. That's where things land. # scene: crane-quay # way: Round the
 
 Berit: Hello, Noor.
 
-Noor: You want Mooring. I've still got it, and I've got a ship at nine. How heavy are you?
+Noor: You want Mooring. I've got every step of it, and I've got a ship at nine. How heavy are you?
+
+SPINE: One is not cargo.
 
 Berit: Why?
 
@@ -64,7 +68,7 @@ Noor: Then you'll be good at it. Pick up that end.
 Berit: I came about the dance.
 
 // NEW: learn kind=rope. She runs, and the rope between them has to stay straight
-Noor: This is about the dance. I move, you move, and the rope stays off the ground. # learn: mooring-rope kind=rope with=noor # aim: Keep the rope straight between you and Noor. When she stops, lean back on it.
+Noor: You can have the dance when I've seen you on a rope. I move, you move, and it stays off the ground. # learn: mooring-rope kind=rope with=noor # aim: Keep the rope straight between you and Noor. When she stops, lean back on it.
 
 + [Go on. # learned]
 ~ c03_stage = "learn"
@@ -79,14 +83,18 @@ Noor: This is about the dance. I move, you move, and the rope stays off the grou
     Berit: He's a hospital porter. He's very careful.
     Noor: Bring him.
 
-- Berit: And Mooring?
+- Berit: You said I could have the dance.
 
 // NEW: act helmet-off, the first time: nobody dances in a hard hat. It goes on again at ship-horn
 Noor: Let me get the hat off first. # act: helmet-off
 
-Noor: Same as the rope. One of us is the post, and stands still with an arm out. The other one's the boat, and goes out on the end of it. I'm the boat first, and then Piet is.
+Noor: You've just done it. One of us is the post, and stands still with an arm out. The other's the boat, and goes out on the end of it. I'm the boat first.
 
-Piet Sorley danced the other half. He and Noor lived together then, and they don't now.
+Piet Sorley danced the other half. He and Noor lived together then.
+
+Berit: How is Piet?
+
+Noor: Across the river. That's how I like him.
 
 * [Watch Noor's half. # at: watch]
 
@@ -95,27 +103,33 @@ Piet Sorley danced the other half. He and Noor lived together then, and they don
 
 EAR: Ten.
 
-Noor: And then Piet sits down with his arms round his head. He gets up, he runs, he jumps, and he lands on one leg like a stork.
+Noor: And then it's Piet. He sits down, he gets up, he runs, he jumps, and he lands on one leg like a stork.
 
-Berit: That's Piet's half. What do you do, after you lean?
+Berit: That's his half. You stopped at ten, and your music goes on to twenty-four.
 
-Noor: I wait for him.
+Noor: That's to give me something to listen to. I'm waiting for him.
 
-Berit: Your half is twenty-four counts. You wait for fourteen?
+Berit: For fourteen counts?
 
-Noor: I'm very patient. Your turn. Stay on the old coal belt. It's dry, and it's softer than it looks.
+Noor: You've met Piet.
+
+EAR: Fourteen short.
+
+Noor: Your turn. Stay on the old coal belt. It's dry, and it's softer than it looks.
 
 // NEW: act coat-off. In sight, and it lies there for as long as it is off
-You take your coat off, and put it down out of the rain. # act: coat-off
+You take your coat off. # act: coat-off
 
 // NEW: counts 1 to 6, with this chapter's own keys
-Noor: It goes in threes. Reach, kick, turn, and then step, spring, and a long one. # learn: mooring-out kind=phrase with=noor at=belt # aim: Learn the way out. Reach, kick, turn, then step, spring, and a long step.
+Noor: It goes in threes. Do it with me. # learn: mooring-out kind=phrase with=noor at=belt # aim: Learn the way out. Reach, kick, turn, then step, spring, and a long step.
 
 + [Go on. # learned]
 
 - Noor: You kicked my crane.
 
-Berit: It's very close.
+Berit: It was in the way.
+
+Noor: It was here first.
 
 // NEW: counts 7 to 12, wrist to wrist
 Noor: Now I'm Piet. Give me your wrist, and lean till there's only me keeping you up. # learn: mooring-lean kind=phrase with=noor at=belt # aim: Lean on Noor's wrist. She opens her hand on eight. Stay up on one leg.
@@ -125,12 +139,14 @@ Noor: Now I'm Piet. Give me your wrist, and lean till there's only me keeping yo
 
 - Berit: You dropped me. # music: off
 
-Noor: That's the dance. Piet lets go on eight. I'm used to it.
+Noor: Piet dropped you. That's what he does. He lets go on eight, and leaves you standing on one leg.
+
+KNEE: On me, she means.
 
 // NEW: act ship-horn
 A ship sounds its horn, and Noor goes for the ladder. # act: ship-horn # aim: Go up after Noor.
 
-Noor: Forty boxes. You can come up and watch, if you don't mind heights.
+Noor: Forty boxes. You can come up and watch, unless you're frightened.
 
 KNEE: Nobody has asked me about ladders.
 
@@ -145,7 +161,7 @@ KNEE: Nobody has asked me about ladders.
 // NEW: scene crane-cab
 The cab has a glass floor. Noor sits with the whole harbour between her boots, and a red box coming up at her on four ropes. # scene: crane-cab # way: Up the ladder, forty metres. # aim: Look at two things in the cab while Noor works.
 
-Noor: Stand behind me, and talk if you like. I can lift and talk.
+Noor: Stand behind me, and don't touch anything. You can talk. I don't promise to listen.
 
 -> things
 
@@ -164,7 +180,11 @@ One good china egg cup, with three pencils standing in it. # object: egg-cup
 
 HANDS: They sell those in twos.
 
-Noor: There were two. Piet's got the other one. We divided everything very fairly. # aim: Look at one more thing.
+Noor: There were two. Piet's got the other one. We divided everything very fairly.
+
+Berit: Who got the spoons?
+
+Noor: We don't discuss the spoons. # aim: Look at one more thing.
 ~ saw_eggcup = true
 ~ c03_objects++
 -> things
@@ -174,7 +194,11 @@ It's addressed to Piet Sorley. The stamp is the kind they stopped selling twelve
 
 Berit: You never posted this.
 
-Noor: The postbox is down there. # aim: Look at one more thing.
+Noor: The postbox is down there.
+
+Berit: You go down there every night.
+
+Noor: It's shut by then. # aim: Look at one more thing.
 ~ c03_saw_envelope = true
 ~ c03_objects++
 -> things
@@ -184,7 +208,9 @@ Across the river there's one lit window. There are very small chairs in it, upsi
 
 Berit: Whose window is that?
 
-Noor: It goes off at eleven. # aim: Look at one more thing.
+Noor: It goes off at eleven.
+
+SPINE: One asked who, and was told when. # aim: Look at one more thing.
 ~ c03_saw_window = true
 ~ c03_objects++
 -> things
@@ -199,55 +225,56 @@ Berit: Shouldn't you stop it?
 
 Noor: If I chase it, it swings more. I leave it alone, and it stops.
 
+Berit: Is that what you did about Piet?
+
+Noor: Yes. He stopped, too.
+
 * [Pell says you were next to me on opening night. Was I frightened? # say]
 
-- Noor: You? You were holding our coats. Piet and I were having an argument, in whispers, and you were in the middle of it.
+- Noor: You were upset. Piet and I were having an argument, in whispers, and you were in the middle, holding our coats.
 
-Berit: What was it about?
+HANDS: What coats? We weren't there.
 
-Noor: Which one of us was going to give up dancing first. We both won.
-
-Berit: I don't remember an argument.
-
-Noor: Don't worry, I don't feel bad about it. We upset you, you couldn't go on, and I've thought it through. I think it through most nights.
+Noor: It was about which of us would give up dancing first. You heard every word, and then you couldn't go on. So I left him that week, and I was right.
 
 Berit: Did I look upset?
 
-Noor: No, that's what was so annoying. You were humming.
+Noor: No. I was trying to leave a man, and you were humming.
 
-Berit: Humming what?
+* [Humming what? # say]
+    Noor: It wasn't even a tune.
+* [Sorry. Was it loud? # say]
+    Noor: I had to whisper round it.
 
-Noor: It wasn't a tune. It was a little bit, and then the same bit and a bit more, on and on. I had to whisper round it.
-
-Berit: That was the solo. I'd have been going over it.
-
-Noor: You sounded like somebody checking that they'd packed. # beat
+- Noor: It was a little bit, and then the same bit and a bit more, on and on. You sounded like somebody checking that they'd packed. # beat
 
 BREATH: but you can't hum if you're frightened, there isn't the air for it
 
-Berit: So I wasn't frightened. On Sunday I lost the count in Herring, and I thought that was what happened, that night.
+Berit: That was my solo. I was going over it. I never heard a word you said.
 
-Noor: I couldn't tell you. When it was time for you to come on, I had my back to you.
+Noor: You must have. I said terrible things.
 
-Berit: How long did you all wait?
+Berit: In whispers?
 
-Noor: As long as it takes to read a letter twice.
+Noor: They were terrible whispers.
+
+Berit: So I wasn't frightened, and I wasn't upset. It wasn't you.
+
+Noor: Then what did I leave him for? # beat
+
+Berit: I don't know. I thought I'd lost the count. Didn't you see?
+
+Noor: When you were meant to come on, I had my back to you. We waited as long as it takes to read a letter twice.
 
 Berit: Casimir says it was ninety seconds.
 
 Noor: Casimir only reads the beginning.
 
-Berit: You haven't asked how he is.
-
-Noor: How is he?
-
 { herring:
-- "leave": Berit: He's having a rest.
-- "remake": Berit: Slower. It suits him.
-- else: Berit: In the middle, with people all round him.
+- "leave": Berit: He counted to the end on Sunday, in the dark.
+- "remake": Berit: He gets to the end now. It takes him longer.
+- else: Berit: He got to the end on Sunday, and waited for somebody.
 }
-
-Noor: Good.
 
 // NEW: music table-tap is in the score. act knuckles: she knocks on the lever, in threes
 Her knuckles are knocking on the lever, in threes. She doesn't seem to know. # act: knuckles # music: table-tap # aim: See what your hand does with Noor's threes.
@@ -264,13 +291,17 @@ EAR: Twenty-four. # music: off
 
 Noor: What's that?
 
-Berit: That's you, after you lean. You don't wait for Piet. You fall down.
+Berit: That's your other fourteen counts. You don't wait for Piet. You fall down.
 
-Noor: I've never fallen down in my life. Ask anybody in this harbour.
+Noor: I've never fallen down in my life. Ask Frank, in the other crane.
 
 Berit: You did it twice, every time we ran it.
 
-Noor: Show me on the ground, when the ship's empty.
+Noor: I'll bet you. If I fall down, you're off my rope. If I don't, you pull on Saturday.
+
+KNEE: Take the bet.
+
+Noor: On the ground, when the ship's empty.
 
 * [Climb down with her. # at: cab-hatch]
 
@@ -280,21 +311,23 @@ Noor: Show me on the ground, when the ship's empty.
 === floor ===
 ~ c03_stage = "floor"
 
-Noor: Forty boxes, and I went through the dance in my head with every one. Nobody falls down in it. # scene: crane-quay # way: Down again. It's ten, and the ship has gone. # aim: Show Noor the part she has forgotten.
+Noor: Forty boxes, and I went through it in my head with every one. Nobody falls down. You're on my rope. # scene: crane-quay # way: Down again. It's ten, and the ship has gone. # aim: Show Noor the part she has forgotten.
 
-Berit: You had splinters. Somebody had to take them out of your hands with a needle, every Friday.
+Berit: You had splinters in your hands, every Friday. Somebody took them out with a needle.
 
-Noor: That was Piet.
+Noor: Piet had the splinters.
 
-Berit: It was you.
+Berit: Piet had the needle.
 
 // NEW: act palms
 She takes her gloves off, and has a look at her hands. # act: palms # beat
 
-Noor: Boots off, then. You can't spin like that from standing still. Wind yourself up in the rope, and I'll pull.
+HANDS: Heel of the palm. That's where a floor gets in.
+
+Noor: Boots off, then. Show me. Wind yourself up in the rope, and I'll pull.
 
 // NEW: counts 13 to 18. She winds in first: hold left, and the spin runs backwards
-Berit: Not too hard. It's the spin, then hands down, a leg up, and over. # learn: mooring-down kind=phrase with=noor at=belt # aim: Wind yourself in. Then spin, down, leg, over your arm, and up.
+Berit: Not too hard. Spin, hands down, a leg up, and over. # learn: mooring-down kind=phrase with=noor at=belt # aim: Wind yourself in. Then spin, down, leg, over your arm, and up.
 
 + [Go on. # learned]
 
@@ -302,21 +335,21 @@ Berit: Not too hard. It's the spin, then hands down, a leg up, and over. # learn
 
 Noor: And what does Piet do, while I'm down there?
 
-Berit: He stands still. He's the post.
+Berit: Nothing. He's the post.
 
-Noor: I do remember him standing there. # beat
+Noor: He drops me, and then he stands there. That's Piet all over. # beat
 
 // NEW: act helmet-off
-Noor: Move over. What's the second one like? # act: helmet-off
+Noor: Move over. So far that's only you falling down. # act: helmet-off
 
 // NEW: counts 19 to 24, Noor beside her and a little behind
-Berit: Lower. You go right down, and you come up by one knee, turning. # learn: mooring-again kind=phrase with=noor at=belt # aim: Fall the second time, with Noor. Spin, right down, leg, over, one knee, and up.
+Berit: The second one's lower. You come up by one knee, turning. # learn: mooring-again kind=phrase with=noor at=belt # aim: Fall the second time, with Noor. Spin, right down, leg, over, one knee, and up.
 
 + [Go on. # learned]
 
 - Noor gets up with black hands, and she's laughing.
 
-Noor: Twice! And nobody helped me?
+Noor: Twice! All right, you're off my rope. And nobody helped me up?
 
 Berit: Nobody had to. I used to watch it from the side. It was the best thing in Mooring.
 
@@ -352,7 +385,7 @@ Noor: {That's all of mine. What comes before it? I only ever saw it from the win
 + [{Once more, by heart. Just your half.|Your half, by heart.} # say]
     Noor: {Go on, then. I'll keep quiet.|I'll keep quiet.} # learn: mooring-noor-heart kind=heart with=noor at=belt # aim: Dance Noor's half by heart. Hold space, and watch.
     ++ [Go on. # learned]
-+ {c03_tops > 0} [{All of it, by heart.|All of it, by heart, again.} # say]
++ {c03_tops > 0} [All of it, by heart. # say]
     Noor: {Good. I'll be here when you get to Mooring.|I'll be here.} # learn: mooring-top-heart kind=heart with=noor at=belt # aim: Dance all of it by heart. Hold space, and watch.
     ++ [Go on. # learned]
 + [{Another night.|That'll do.} # say]
@@ -364,7 +397,7 @@ Noor: {That's all of mine. What comes before it? I only ever saw it from the win
 === post_ ===
 ~ c03_stage = "post"
 
-Noor: Not yet. Let me lean, once. Stand here, put your arm out, and be Piet. You let go on eight.
+Noor: Not yet. I want my lean. Stand here, put your arm out, and be Piet. You let go on eight.
 
 // NEW: learn kind=post. Noor dances counts 1 to 12. The player holds her wrist, and it goes before the player can let go
 Berit: I'm not very good at letting go. # learn: mooring-post kind=post writes=sure_mooring_noor most=0.9 with=noor at=belt # aim: Hold Noor's wrist when she gives it to you. Let go on eight.
@@ -376,8 +409,8 @@ Berit: I'm not very good at letting go. # learn: mooring-post kind=post writes=s
 Noor: You see? You let go, the same as he did.
 
 * [I didn't. You'd already gone. # say]
-    Noor: He lets go. That's how it starts.
-    Berit: I was going to. My hand's still shut, and there's nothing in it.
+    Noor: You let go. I felt it.
+    Berit: Then look at my hand. It's still shut, and there's nothing in it.
 * [Hold her wrist again, and don't let go at all. # voice: HANDS # at: noor # do: hold]
     ~ heed_hands++
     On eight her hand comes out of yours again. You never opened yours.
@@ -389,7 +422,7 @@ Noor: For twenty years I've told everybody that he let go.
 
 Berit: Who's everybody?
 
-Noor: Frank. He drives the other crane.
+Noor: Frank. He's been very kind about it.
 
 { c03_saw_envelope:
     Noor: And it's what the letter's about. It's four pages long, and it's wrong. # aim: Decide what to do about Noor's letter.
@@ -403,12 +436,12 @@ Noor: Frank. He drives the other crane.
     Berit: I got a letter last week, twenty years late. Don't wait that long.
 }
 
-Noor: What do I do with mine, then?
+Noor: Mine's only twelve. What do I do with it?
 
 // NEW: act letter-over
 * [Give it to me, and I'll take it to him. # say]
     ~ envelope = "taken"
-    Noor: I brought it down in my jacket. I thought you'd be seeing him. But it's wrong.
+    Noor: It's in my jacket. I brought it down for you. That was when I was right.
     Berit: Then he can correct it.
     Noor: He'd like that. He's a teacher. # act: letter-over
 * [Write him a shorter one. # say]
@@ -425,17 +458,17 @@ Noor: What do I do with mine, then?
 
 Berit: So how do we do your half, on the stage? # aim: Decide how Noor's half of Mooring will be done.
 
-Noor: Don't ask me. It's not my piece.
+Noor: We stop at ten. Nobody needs to see me on the floor.
 
-Berit: It's not mine, either.
+Berit: It's twenty-four.
 
-Noor: Well, you're the one carrying it about.
+Noor: I've got the bruises. Who says we have to do them all?
 
 SPINE: One looks round for whoever is in charge. One finds a crane.
 
-Berit: You must want something.
+Berit: I do, I think.
 
-Noor: I want to win on Saturday. # try: mooring
+Noor: Go on, then. I'll tell you if you're wrong. # try: mooring
 
 * [Restore it. Noor dances it as it was, and Piet holds her wrist. # decision # voice: SPINE # at: belt # do: stand]
     ~ mooring_noor = "restore"
@@ -448,7 +481,7 @@ Noor: I want to win on Saturday. # try: mooring
 * [Leave it empty. Somebody stands with an arm out for twenty-four counts, and nobody takes it. # decision # voice: BREATH # at: empty-belt # do: stand]
     ~ mooring_noor = "leave"
     ~ heed_breath++
-    Berit: Nobody dances it. The post stands there with an arm out, all the way through.
+    Berit: The post stands there all the way through, and nobody comes.
     Noor: So I don't have to be in a room with him.
     Berit: No.
     Noor: People will think that somebody's late.
@@ -475,6 +508,7 @@ Noor: I want to win on Saturday. # try: mooring
     // NEW: dance mooring-noor-left
     You stand on the belt with your arm out, and Noor goes and stands where the audience would be. # dance: mooring-noor-left memory=1 at=belt # music: off # aim: Hold your arm out, for nobody.
     By sixteen your arm is shaking. She doesn't come and take it. # beat
+    HANDS: Still nobody.
     Noor: That's horrible.
     Berit: Shall I stop?
     Noor: No. Finish it. I want to see how long it is.
@@ -535,10 +569,15 @@ Berit: Where do I find him?
 
 Noor: Behind that window. He marks schoolbooks there till eleven. He'll tell you that night was all his fault, so have something to eat first.
 
+Berit: You told me it was yours.
+
+Noor: I said it first.
+
 { c03_oskar:
-    Noor: And bring your door on Saturday. # aim: Go home along the quay.
+    Noor: You're off my rope. A bet's a bet. But send me your door on Saturday. # aim: Go home along the quay.
 - else:
-    Noor: And think about Saturday. # aim: Go home along the quay.
+    Noor: You're off my rope. A bet's a bet.
+    Berit: I'll be there on Saturday. I know how to lean. # aim: Go home along the quay.
 }
 
 * [Walk home. # at: quay-end]
