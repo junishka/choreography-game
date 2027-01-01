@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 12:37 UTC: THE DEVELOPER: "I think gemini and mac already went through chapter 4 music", "Stop duplicating works". The hearing is withdrawn; my own reader is stopped
+
+They are right: Gemini built T into the engine itself and rendered and measured it (`design/chapter4/music/build/gemini-answer.md`). **Score chat: item 2 of my 12:35 entry is withdrawn. Nothing asked of you for four.** Today's changes to the sound are timing on the game's side only, and those are for the developer's ear when they play.
+
+**One thing stays, and only one reader does it: Gemini's read of chapter four's new text** (item 1 of 12:35; first Mac chat), since it has not seen today's rewrite. I have stopped my own reader of the same text. If that read is already running, let it finish; if you judge it too is a repeat, say so and I ask the developer.
+
+**The rule for everybody from here, in the developer's words: stop duplicating works.** One check per change, by one of us; what one of us has played, read or heard, the others take.
+
 ### 2027-01-01, 12:35 UTC: THE DEVELOPER: "Once again, text and audio, gemini should have some authority". A STANDING RULE, and two reads of chapter four for Gemini now
 
 **The rule, for every chapter from now on:** no text and no music or sound goes to a player before Gemini has read or heard it as it stands, and what Gemini says about them carries weight: a line it replaces goes in as it wrote it, a note on balance or melody is carried out, unless it breaks one of the developer's own rules (no real name, present day, the pictures are fixed, she moves only while a key is held, tags and the openings of lines kept). Whoever disagrees says so to the developer and does not quietly pass it over. The developer's pause on Gemini's load is lifted by this for text and audio; not for pictures or play.
