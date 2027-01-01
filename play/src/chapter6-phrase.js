@@ -1,5 +1,6 @@
 // Chapter six's rounds. Something arrives, and the player answers it. SPACE IS A FOOT ON THE FLOOR: down, it stays; up, it is in the air. THE ARROW IS WHERE THE WIND TAKES HER, and Up is coming up again.
-//   place     she walks to the cross. ready: she stands in the first shape. lead: five, six, seven, eight. run: she dances
+//   place     she walks to the cross. ready: she stands there, at rest. lead: five, six, seven, eight, and on the last of it she goes into the first shape (stands(), rest.js). run: she dances. At the end she comes to rest (rests()), and what is said next waits for that
+//   data.keeps   the page says that the hand may come down: it stays up till then (w.hand6, chapter6.js)
 //   p         where she is, in pulses. It goes on by itself while what is asked for is being done, and otherwise it stands still (hang). Late costs a wait and never a restart
 //   gust      the wind that is on its way or here: { n, t }, t in pulses, 0 when it gets to her. From -2 it is heard and seen
 //     answered   its arrow is pressed between half a pulse before it and a whole pulse after it, with a foot on the floor: she is taken
@@ -16,7 +17,8 @@ import { clamp, smooth } from './draw.js';
 import { HELD3 as HELD, NAME3 as NAME, COUNT_IN } from './chapter3-phrase.js';
 import { begins5 } from './chapter5-clip.js';
 import { step5, at5 } from './chapter5-move.js';
-import { frame6, place6, bend6, sink6, lands6, SUNG6, LEARN6, PULSES6 } from './chapter6-clip.js';
+import { frame6, place6, bend6, sink6, lands6, lets6, SUNG6, LEARN6, PULSES6 } from './chapter6-clip.js';
+import { START, afterRest } from './rest.js';
 import { windOf, tap6 } from './chapter6-air.js';
 
 const HALF = .5, ARROWS = ['left', 'right', 'up', 'down'], SWAY = { left: [-.2, 0], right: [.2, 0], up: [0, -.12], down: [0, .2] };
@@ -30,9 +32,9 @@ const cue = 'learn-reeds';
 export const PHRASES6 = {
   'reeds-one': { pulses: [1, 8], pace: LEARN6, by: 1, still: 1, marks: 1, cue, off: { early: 'off1', missed: 'off2', again: 'off3' } },
   'reeds-two': { pulses: [5, 22], pace: LEARN6, by: 1, still: 1, marks: 1, cue, off: { early: 'off1', foot: 'off2', missed: 'off3', arrow: 'off3', lift: 'off3' } },
-  'reeds-three': { pulses: [19, 35], more: 4, pace: LEARN6, by: 1, still: 1, marks: 1, cue, off: { lift: 'off1', set: 'off1', foot: 'off1', hand: 'off2', again: 'off3', missed: 'help', early: 'help' } },
+  'reeds-three': { pulses: [19, 35], more: 4, keeps: 1, pace: LEARN6, by: 1, still: 1, marks: 1, cue, off: { lift: 'off1', set: 'off1', foot: 'off1', hand: 'off2', again: 'off3', missed: 'help', early: 'help' } },
   reeds: { pulses: [1, 35], pace: SUNG6, by: 1, still: 1, cue, off: { early: 'off1', foot: 'off2', arrow: 'off2', missed: 'off3' } },
-  'reeds-six': { pulses: [1, 35], more: 4, pace: SUNG6, six: 1, cue: 'reeds-certain', off: { early: 'off1', missed: 'off2', foot: 'off3', arrow: 'off3', lift: 'off3' } },
+  'reeds-six': { pulses: [1, 35], more: 4, keeps: 1, pace: SUNG6, six: 1, cue: 'reeds-certain', off: { early: 'off1', missed: 'off2', foot: 'off3', arrow: 'off3', lift: 'off3' } },
   'reeds-again': { pulses: [1, 35], pace: SUNG6, six: 1, cue: 'reeds-certain', off: { early: 'off1', again: 'off2', missed: 'off3', foot: 'off3', arrow: 'off3' } },
 };
 // The score still has Reeds in four elevens. A cue is used once it says of itself `pulses: 35`; until then the round is danced to the wind and two fingertips
@@ -53,6 +55,11 @@ export class Phrase6 {
     const P = w.people?.Hedda; this.hedda = d.by && P && !P.gone ? P : null; this.six = d.six ? w.six6?.(this) || null : null;
   }
   shape(w, q) { const S = this.sway, wait = this.hang?.what === 'wind' || this.now_?.word === 'wait' ? Math.sin(w.t * 1.9) * .012 : 0, wob = this.hang?.what === 'foot' ? Math.sin(this.hang.t * 9) * .1 * Math.exp(-this.hang.t * 1.1) + Math.sin(w.t * 5) * .012 : 0, k = S ? Math.sin(Math.min(1, S.t / S.len) * Math.PI) * (1 - .35 * S.t / S.len) * S.k : 0; bend6(w, q, wait + wob + (S ? S.d[0] * k : 0), S ? S.d[1] * k : 0); if (this.sink > .004) sink6(w, q, this.sink); }
+  // late: whoever goes a little after her stands a little longer, and comes to rest a little after her
+  get rise() { return clamp(START / this.pace, 1, 2); } /* pulses. START seconds before the first one, and not more than two of them: the count is a quick one */
+  stands(late = 0) { return !this.data.from && !this.over && (this.state === 'ready' || this.state === 'lead' && this.p - late < this.p0 - this.rise); }
+  rests(late = 0) { return this.let6 != null && this.let6 / this.pace >= late; }
+  worn(late = 0) { return { own: this, stands: this.stands(late), into: this.data.from ? START : this.rise * this.pace, rest: this.rests(late) }; }
   now() { return null; } down() {} up() {} floor() {}
   owns() { return this.state !== 'place'; }
   get running() { return this.state === 'run'; }
@@ -109,7 +116,7 @@ export class Phrase6 {
   beat() { if (!this.cue || !this.w.sound.playing(this.cue)) return 0; const c = this.w.sound.counts(); if (c == null) return 0; const d = c * 2 - (this.p - this.p0); return d - Math.round(d); } /* a wait moves her by whole pulses against the music */
 
   update(dt) {
-    const w = this.w, b = w.b; this.idle += dt; if (this.bad && (this.bad.t -= dt) <= 0) this.bad = null; if (this.sway && (this.sway.t += dt) >= this.sway.len) this.sway = null; if (this.over) { this.show(dt); return; } const here = this.here(dt);
+    const w = this.w, b = w.b; this.idle += dt; if (this.bad && (this.bad.t -= dt) <= 0) this.bad = null; if (this.sway && (this.sway.t += dt) >= this.sway.len) this.sway = null; if (this.let6 != null) this.let6 += dt; if (this.over) { this.show(dt); return; } const here = this.here(dt);
     if (this.state === 'place') {
       const S = this.stand, dir = w.keys.left || w.keys.right; this.near = Math.abs(S.x - b.x) < .55; if (!this.auto && (!this.near || dir)) this.last_ = null; else if (step5(w, b, this.last_ ||= { ...S, v: 1.1 }, dt) && at5(b, S)) this.state = 'ready'; /* the last half metre on her own feet, and round to the way it begins */
     }
@@ -119,7 +126,7 @@ export class Phrase6 {
   }
 
   go(dt) {
-    const w = this.w; if (this.said6) { this.said6 -= dt; if (this.said6 <= 0) this.finish(1); return; } if (this.bad?.until && this.since() >= -HALF) this.bad = null; /* what was said about a key that came too soon goes when the wind can be answered: it told her to wait while she had to press */ const H = this.asked(this.p), step = dt / this.pace; let p = this.p;
+    const w = this.w; if (this.said6) { this.said6 -= dt; if (this.said6 < 1.1 && !this.data.keeps) this.let6 ??= 0; /* she has heard it, and the hand comes down */ if (this.said6 <= 0) this.finish(1); return; } if (this.bad?.until && this.since() >= -HALF) this.bad = null; /* what was said about a key that came too soon goes when the wind can be answered: it told her to wait while she had to press */ const H = this.asked(this.p), step = dt / this.pace; let p = this.p;
     if (H) {
       if (!this.hang || this.hang.what !== H.what || this.hang.n !== H.n) { this.hang = { ...H, t: 0 }; this.tick = 0; if (H.what === 'wind') { if (!this.gust || this.gust.n !== H.n) this.gust = { n: H.n, t: 0 }; } else if (!/lead|let/.test(H.what)) this.hung[H.what + H.n] = 1; }
       const h = this.hang; h.t += dt; if (h.t > .2 && !h.said && !/wind|lead|let/.test(h.what)) { h.said = 1; if (h.what === 'hand' && this.told[this.data.off?.hand]) this.say('again'); this.say(h.what); }
@@ -139,13 +146,13 @@ export class Phrase6 {
 
   finish(v) {
     if (this.over) return; this.over = 'done'; const w = this.w; w.keys.left = w.keys.right = false; const all = this.moves.length + this.winds.length; this.value = v == null ? null : (this.auto ? 1 : clamp(1 - Object.keys(this.hung).length / all, .1, 1)) * (this.o.most ?? .7);
-    if (this.cue && this.data.last !== 0) w.after_(1.2, () => { if (w.sound.playing(this.cue)) w.sound.cue('off'); }); w.after_(this.heart ? 1.4 : this.last === 35 ? .3 : .8, () => { this.done = w.t; w.wind6 = null; this.o.finish(this.value); });
+    if (this.cue && this.data.last !== 0) w.after_(1.2, () => { if (w.sound.playing(this.cue)) w.sound.cue('off'); }); const go = () => { this.done = w.t; w.wind6 = null; this.o.finish(this.value); }; if (this.data.keeps) { w.hand6 = { B: this }; w.after_(.3, go); } else { if (!this.data.next) this.let6 ??= 0; afterRest(w, .5, go); }
   }
 
   // ---- what is seen of it ----
   show(dt) {
     const w = this.w, b = w.b, on = this.running && !this.over; this.q += (this.p - this.q) * (1 - Math.exp(-15 * dt)); if (this.q < this.p0) this.q = this.p0; const G = this.gust, live = (on || this.state === 'lead') && G && G.t > -2.1 && G.t < 1.6; this.sink += ((this.hang?.what === 'hand' && this.hang.t > .12 ? 1 : 0) - this.sink) * (1 - Math.exp(-4 * dt));
-    w.wind6 = live ? { t: G.t, n: G.n, missed: !G.done && G.t > .2 } : null; if (live) windOf(w).at(G.t, this.data.six ? .8 : .9, G.n + (G.missed || 0)); if (this.state !== 'place') { b.clip5 = { f: frame6(this.q, this.more), place: this.place, own: this, loud: 0, join: this.data.from && this.joined }; this.joined = 1; if (on) lands6(w, b, .4); }
+    w.wind6 = live ? { t: G.t, n: G.n, missed: !G.done && G.t > .2 } : null; if (live) windOf(w).at(G.t, this.data.six ? .8 : .9, G.n + (G.missed || 0)); if (this.state !== 'place') { b.clip5 = { f: frame6(this.q, this.more), place: this.place, loud: 0, join: this.data.from && this.joined, ...this.worn() }; this.joined = 1; if (b.clip5.stands) b.face = this.stand.face; if (on) lands6(w, b, .4); }
     if (this.hedda && this.came && !this.over && !this.data.still) this.teach(dt, on); this.six?.dance(this, on, dt);
   }
   // Hedda beside her. still: she stands there with her hands put away and shows none of it, as in the three rounds that are found and the whole one after them (chapter6-find.js). Without it her head goes, and her feet don't
@@ -235,7 +242,7 @@ export class Tape6 {
     if (!down && !this.air && this.i < 4) { if (this.clock < .25 && this.i) this.say('early'); this.air = 1; this.clock = 0; } else if (down && this.air) this.sets = 1;
   }
   update(dt) {
-    const w = this.w, b = w.b, S = this.S; this.idle += dt; if (this.over && this.done) return;
+    const w = this.w, b = w.b, S = this.S; this.idle += dt; if (this.over) return;
     if (this.state === 'place') { const T = this.stand, dir = w.keys.left || w.keys.right; this.near = Math.abs(T.x - b.x) < .55; if (!this.auto && (!this.near || dir)) this.last_ = null; else if (step5(w, b, this.last_ ||= { ...T, v: 1.1 }, dt) && at5(b, T)) this.state = 'ready'; }
     if (this.state === 'ready' && this.auto) { this.state = 'run'; } this.beat(dt); if (this.state === 'run') {
       this.clock += dt; if (this.auto) { if (!this.air && this.clock > .45 && this.i < 4) { this.air = 1; this.clock = 0; } else if (this.air && this.clock > .5) this.sets = 1; } if (this.air) { this.lift = Math.min(1, this.lift + dt / .32); if (this.sets && this.lift > .8) { this.air = 0; this.sets = 0; this.clock = 0; this.landing = 1; } }
@@ -246,7 +253,7 @@ export class Tape6 {
     if (this.state !== 'place') { const f = (i, lift, go, up, s, z, off) => ({ x: S.x + off, z, i, lift, go: go || 0, up, one: S.one, s }); b.step6 = f(this.i, this.lift, this.go, this.air, 1, S.berit, -3 * S.one); } const P = w.people?.Hedda; if (P && this.state === 'run') { const H = this.h; P.b.step6 = { x: S.x, z: S.z, i: H.i, lift: H.lift, go: H.go || 0, up: H.up, one: S.one, s: P.b.scale }; }
   }
   beat(dt) { this.knock += dt; const need = this.state === 'run' && !this.auto && this.i < 4 && this.clock > .55 && !this.landing ? .8 : .62; if (this.knock > need) { this.knock = 0; this.n = (this.n || 0) + 1; this.w.knock6?.(this.n); } }
-  finish(v) { if (this.over) return; const w = this.w; this.over = 'done'; this.value = v; w.keys.left = w.keys.right = false; w.after_(.7, () => { this.done = w.t; for (const b of [w.b, w.people?.Hedda?.b]) if (b?.step6) { const s = b.step6; b.step6 = null; b.place(s.x + .3 + 2.5 * s.one, s.z, 0); b.face = 0; } this.o.finish(v); }); }
+  finish(v) { if (this.over) return; const w = this.w; this.over = 'done'; this.value = v; w.keys.left = w.keys.right = false; w.after_(.15, () => { for (const b of [w.b, w.people?.Hedda?.b]) if (b?.step6) { const s = b.step6, from = b.trod6 || b.pose; b.step6 = null; b.place(s.x + .3 + 2.5 * s.one, s.z, 0); b.face = 0; lets6(w, b, from); } /* the last foot is down, and the other one comes up to it */ afterRest(w, .55, () => { this.done = w.t; this.o.finish(v); }); }); }
   mark() { if (!this.over) this.auto = true; } leave() { this.over = 'left'; this.o.finish(null); } kept() { return { over: !!this.over || !!this.auto, value: null }; } take({ over }) { if (!over) return; this.over = 'done'; this.done = this.w.t; this.w.after_(.4, () => this.o.finish(1)); }
   view() { const w = this.w, S = this.S; return w.hold_([[{ x: S.x + .7, z: S.z }, 2.4, 1.7]], .47); }
   saying() { if (this.over || this.auto) return ''; const press = TUNE.pressMode; if (this.state === 'place') return this.near ? '' : aimed('Walk to the edge of the tape, next to Hedda.', this.w.where?.dir); if (this.state === 'ready') return `${press ? 'Press' : 'Hold'} space. Both feet are on the floor.`; if (this.i >= 4) return ''; return this.air ? `${press ? 'Press' : 'Hold'} space. The foot goes over, and down.` : `${press ? 'Press space' : 'Let go of space'}. The foot comes up.`; }
