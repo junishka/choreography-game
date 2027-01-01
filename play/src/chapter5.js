@@ -15,6 +15,7 @@ import { line, shape, clamp, lerp, smooth } from './draw.js';
 import { arms3 } from './chapter3-move.js';
 import { armTo, PALM, SHUT } from './body.js';
 import { ENDINGS5, CLOSE5, AIM5 } from './chapter5-words.js';
+import SUNNIVA from '../art/front/sunniva.webp'; /* the first page of this chapter is hers */
 import { SETS5, CARDS5, fit5, liftHall, ward, midwives, morning, hole, doorway, below, drawLift, drawDoor, wardOut, redLamp, pool, drawBed, inesHead, wheelchair, BED } from './chapter5-sets.js';
 import { PEOPLE5, PORTERS5, details5 } from './chapter5-people.js';
 import { flat } from './chapter2-people.js';
@@ -32,8 +33,8 @@ import { walk5, go5, soft5, step5, at5 } from './chapter5-move.js';
 import { begin5, watch5On, watch5View, endWatch5, WATCHED5 } from './chapter5-watched.js';
 import { sound5, stale, breathOf } from './chapter5-air.js';
 
-const Q = new URLSearchParams(location.search), KEY5 = 'marking-play-5-1', OPENED = 'marking-chapter', CARRY5 = 'marking-carry-5';
-// The way in is shut to players. Set it to false, and nothing else in this file: chapter four's card goes on to this one, the first page of every chapter offers it, its own card goes back to chapter four, and it is taken up again where it was left. Which figure it opens with is in which.js, and is a line of its own there
+const Q = new URLSearchParams(location.search), KEY5 = 'marking-play-5-1', OPENED = 'marking-chapter', CARRY5 = 'marking-carry-5', BEGUN5 = 'marking-begun-5'; /* BEGUN5: what had been carried over when the saved game was begun */
+// The way in is shut to players. Set it to false, and nothing else in this file: chapter four's card goes on to this one, the first page of every chapter offers it, its own card goes back to chapter four, it is taken up again where it was left, and which.js gives it the modelled figure
 export const SHUT5 = true;
 // what goes on from chapter four: everything that was decided, heard and seen so far, for this chapter and for those after it. Kept from chapter four's closing card, and read when this one is opened from there, and not by ?chapter=5
 const KEEP5 = ['heed_knee', 'heed_spine', 'heed_breath', 'heed_hands', 'heed_ear', 'laying_out', 'herring', 'mooring_noor', 'mooring_piet', 'letter', 'envelope', 'theory', 'asked', 'told', 'facing', 'report_early', 'saw_shirt', 'saw_eggcup', 'sure_laying_out', 'sure_herring', 'sure_mooring_noor', 'sure_mooring_piet'];
@@ -70,23 +71,26 @@ export function closing5(tale, sheet, again) {
 }
 export function onward5(tale) { // a button on chapter four's closing card
   if (tale && window.MARKING_STORY_5) { const v = {}; for (const k of KEEP5) { const x = tale.get(k); if (x != null) v[k] = x; } shelf.set(CARRY5, JSON.stringify(v)); }
-  const card = document.getElementById('close'); if (SHUT5 || !window.MARKING_STORY_5 || !card) return; const b = document.createElement('button'), last = card.querySelector('.last'); b.textContent = 'Go on to the fifth chapter'; b.style.marginRight = '8px'; b.onclick = () => openCh('5'); if (last) last.textContent = last.textContent.replace(' The rest is being made.', ''); card.insertBefore(b, card.querySelector('button'));
+  const card = document.getElementById('close'); if (SHUT5 || !window.MARKING_STORY_5 || !card) return; const b = document.createElement('button'), last = card.querySelector('.last'); b.textContent = 'Go on to the fifth chapter'; b.style.marginRight = '8px'; b.onclick = () => openCh('5', shelf.get(BEGUN5) === shelf.get(CARRY5)); /* taken up where it was left. Begun again only when chapter four has been danced again since, and what it ended with is no longer what this chapter was begun with */ if (last) last.textContent = last.textContent.replace(' The rest is being made.', ''); card.insertBefore(b, card.querySelector('button'));
 }
 
 // ---- before a line is said: which of its two visits a place is having, and what a line waits for ----
 export function before5(l, w, took) {
-  if (!FIVE) return null; const t = l.tags, X = w.shown ||= {}; if (took && !t.scene && w.again5 && w.shownWas !== w.shown && w.set.id in SETS5) w.again5(1); /* a page opened again: everybody is where they were before the line is taken up, or a round would begin without its bed or its porters */ if (t.scene === 'lift-hall') X.hall = t.act === 'lift-opens' ? 'night' : 'six'; if (t.scene === 'maternity-corridor') { X.ward = t.auto ? 'one' : 'three'; X.bare = X.ward === 'three' ? 1 : 0; if (!took) X.sat = X.tin = 0; } if (t.scene === 'midwives-room') { X.room = 'in'; if (!took) X.risen = X.lying = X.out = 0; }
+  if (!FIVE) return null; const t = l.tags, X = w.shown ||= {}; if (took && t.act === 'lift-shuts') X.lift = 1; /* she is still in it while that is said */ if (took && t.act === 'porters-stairs') X.stairs = 0; if (took && !t.scene && w.again5 && w.shownWas !== w.shown && w.set.id in SETS5) w.again5(1); /* a page opened again: everybody is where they were before the line is taken up, or a round would begin without its bed or its porters */ if (t.scene === 'lift-hall') X.hall = t.act === 'lift-opens' ? 'night' : 'six'; if (t.scene === 'maternity-corridor') { X.ward = t.auto ? 'one' : 'three'; X.bare = X.ward === 'three' ? 1 : 0; if (!took) X.sat = X.tin = 0; } if (t.scene === 'midwives-room') { X.room = 'in'; if (!took) X.risen = X.lying = X.out = 0; }
   if (t.by) { const G = waits(l, w); if (G) return G; }
   const S = w.people?.Sunniva, t0 = w.t, hold = (most, test) => ({ quiet: 1, test: () => w.t - t0 > most || test() });
   if (/^Well, don.t look at me/.test(l.text || '') && S && !X.by) { X.by = 1; w.who5 = w.last5 = 'Sunniva'; w.goes5('Sunniva', { ...w.set.at.asks, v: 1.3 }); return hold(3, () => !w.walks5.Sunniva && inView(w, S.b)); } /* she comes nearer first: this is asked of the two of them */
   if (/^You.re holding yourself up/.test(l.text || '') && S && !w.lies5) { lies(w); return hold(8, () => w.lies5?.k >= 1 && S.on5); } /* when she is down, and Sunniva sits by her */
  /* Odile can't come to her: where a dance has left her at the other end of the hall, she goes over before she speaks to her, and the player walks her */
+  const still = b => { let was = -1e9, t = w.t; return () => { const x = onPage(w, b); if (Math.abs(x - was) > .6) t = w.t; was = x; return w.t - t > .1; }; }; /* the picture has come to rest: what is said is put beside whoever says it once, where they are then */
+  if (t.act === 'odile-speaks' && w.people?.Odile && w.chair5 && !w.bout) { X.odile = 1; w.who5 = 'Odile'; w.look5 = w.chair5.x - w.b.x > 2.7; const O = w.people.Odile.b, rests = still(O); return hold(3, () => rests() && inView(w, O, .8)); } /* she hasn't been looked at before this: the picture goes to her first, with room beside her as there is for all that she says after it. When Berit is too far off for both of them to be in it, it is hers alone until Berit speaks (look5) */ else if (l.who === 'Berit') w.look5 = 0;
+  if (/Why is it under my chin/.test(l.text || '') && S && w.lies5 && (w.walks5.Sunniva || w.palm5 || w.wall5)) { const rests = still(S.b); return hold(9, () => rests() && !w.walks5.Sunniva && inView(w, S.b)); } /* when she is at the wall */
   const C = w.chair5, far = (/^Odile\?$/.test(l.text || '') || /^It was a pity that you/.test(l.text || '')) && C && !w.shown.odileGone && C.x - w.b.x > 2.7; if (far) { if (w.watch5?.done) endWatch5(w); l.tags.until = AIM5.odile; return { test: () => C.x - w.b.x < 2.1, way: [C.x, 1.2, C.z], to: C.x - 1.95 }; }
   const side = l.who === 'Odile' ? .8 : .935; /* she needs room beside her, or what she says is laid over the porters */
   const P = l.who && !l.voice && !w.bout && !w.finale && !t.scene && !t.act && !t.learn && (l.who === 'Berit' ? { b: w.b } : w.people?.[l.who]); if (P && !P.gone && P.in5 == null && ours5(w) && !inView(w, P.b, side)) { if (l.who !== 'Berit') w.who5 = l.who; else if (!w.chair5) w.who5 = null; return hold(1.5, () => inView(w, P.b, side)); } /* the picture goes to whoever speaks before they do, and what they say is put beside them */
   return null;
 }
-const ours5 = w => w.set.id in SETS5, inView = (w, b, side = .935) => { const V = w.view(), x = w.toScreen(V, w.at(b.z).x(b.x), 0)[0]; return x > w.W * .065 && x < w.W * side; };
+const ours5 = w => w.set.id in SETS5, onPage = (w, b) => w.toScreen(w.view(), w.at(b.z).x(b.x), 0)[0], inView = (w, b, side = .935) => { const x = onPage(w, b); return x > w.W * .065 && x < w.W * side; };
 
 // ---- who is talking: she turns to them, and Sunniva to her. It stays so until she walks. Flat and painted figure only: the modelled one turns by modelled/ (see chapter four) ----
 const hears = (w, l) => { const t = l.tags; if (t.scene || t.learn || t.dance) w.talker5 = null; if (t.scene) w.last5 = null; if (!l.who || l.voice) return; if (l.who !== 'Berit') w.last5 = l.who; w.talker5 = w.last5; };
@@ -117,7 +121,7 @@ function backs(w, how) {
 
 // ---- before every line from show() in main.js ----
 export function tell5(l, { tale }) {
-  if (!FIVE || !the5) return; if (l.tags.chapter && asked !== '5' && !Q.get('from')) { let v = null; try { v = JSON.parse(shelf.get(CARRY5)); } catch { /* none */ } for (const k in v || {}) tale.set(k, v[k]); }
+  if (!FIVE || !the5) return; if (l.tags.chapter && asked !== '5' && !Q.get('from')) { let v = null; try { v = JSON.parse(shelf.get(CARRY5)); } catch { /* none */ } for (const k in v || {}) tale.set(k, v[k]); shelf.set(BEGUN5, shelf.get(CARRY5)); }
   const t = l.tags, w = the5;
   hears(w, l); if (/^Look at one more thing/.test(t.aim || '') && tale.get('c05_objects') >= 2) t.aim = AIM5.both; /* that was the second of two */
   const act = t.act, X = w.shown ||= {}, A = w.set.at, P = n => w.people?.[n], text = l.text || '', S = P('Sunniva'), go = (n, s, o = {}) => w.goes5(n, { ...s, v: 1.3, ...o });
@@ -126,8 +130,8 @@ export function tell5(l, { tale }) {
   if (w.watch5?.id === 'ebb-remade' && w.watch5.done && l.who && S) { S.b.hands = { l: null, r: null }; S.b.want.fold = 0; } /* they were up where Berit's back was until that had been said */
   if (S && S.sits && /Mind the lamp|Get up\. Get up/.test(text)) S.sits = null;
   // the hall
-  if (act === 'lift-opens') { const L = w.lifts5[0]; L.want = 1; sound5(w, 'lift'); }
-  if (act === 'lift-shuts') w.after_(1.5, /* while she says it */ () => { sound5(w, 'click'); w.lifts5[0].want = 0; sound5(w, 'doors'); w.after_(1.2, () => { if (S && X.hall === 'night') S.gone = 1; }); });
+  if (act === 'lift-opens') { const L = w.lifts5[0]; X.lift = 1; L.want = 1; sound5(w, 'lift'); }
+  if (act === 'lift-shuts') X.lift = 2; if (act === 'lift-shuts') w.after_(1.5, /* while she says it */ () => { sound5(w, 'click'); w.lifts5[0].want = 0; sound5(w, 'doors'); w.after_(1.2, () => { if (S && X.hall === 'night') S.gone = 1; }); });
   if (/^Sunniva gets out of the lift|^I'm off shift|^Again\?|^You've gone/.test(text) && P('Mags') && !P('Mags').gone && P('Mags').b.x < 3.5 && w.line5) { w.line5(); const G = w.backs5, on = () => { if (w.bout || w.backs5 !== G || G.there(.1)) return; w.after_(.1, on); }; on(); } /* the dance is over: they go back to the lifts, and stand in front of nobody who speaks */
   if (/^I'm off shift|^Again\?|^You've gone/.test(text) && S && !S.gone && X.down && !w.walks5.Sunniva && !X.by) { const dx = S.b.x - w.b.x; if (Math.abs(dx) < .8) go('Sunniva', { x: w.b.x - 1.15 < w.set.bounds[0] + .4 ? w.b.x + 1.15 : w.b.x - 1.15, z: .62, face: .35 }); } /* out from behind Berit, when she has ended there */
   if (t.learn && X.hall === 'six' && S && !S.gone && X.down && Math.hypot(S.b.x - A.desk.x, S.b.z - A.desk.z) > .3) go('Sunniva', A.desk);
@@ -141,7 +145,7 @@ export function tell5(l, { tale }) {
   if (act === 'lift-for-odile') { w.backs5 = null; const O = P('Oskar'), C = w.chair5; w.lifts5[1].want = 1; sound5(w, 'lift'); go('Oskar', { x: C.x + Math.cos(C.turn + Math.PI) * .72, z: C.z + Math.sin(C.turn + Math.PI) * .72, face: C.turn }, { then: () => { w.wheel5 = { t: 0, turn: C.turn, x: C.x, z: C.z }; } }); if (!O) w.wheel5 = { t: 0, turn: C.turn, x: C.x, z: C.z }; }
   if (act === 'lift-goes') { w.wheel5 && (w.wheel5.last = 1); w.after_(.9, function shut() { if (w.wheel5 && w.wheel5.t < WHEEL) return w.after_(.3, shut); w.lifts5[1].want = 0; sound5(w, 'doors'); w.after_(1.3, () => { X.odileGone = 1; for (const n of ['Odile', 'Oskar']) if (P(n)) P(n).gone = 1; w.chair5 = null; }); }); }
   if (act === 'sunniva-to-door' && S) { S.b.want.chair = S.b.chair = 0; X.atDoor = 1; w.after_(1.5, () => go('Sunniva', A.door, { through: 0, v: 1.6 })); /* once she has said it */ }
-  if (act === 'porters-stairs') PORTERS5.filter(n => P(n) && !P(n).gone && !(n === 'Oskar' && w.wheel5)).sort((a, b) => P(b).b.x - P(a).b.x).forEach((n, i) => w.after_(i * .7, () => go(n, { ...A.stairs, face: -1.4 }, { v: 1.5, then: () => go(n, { ...A.up, face: -1.4 }, { v: 1.2, through: 1, then: () => { P(n).gone = 1; } }) })));
+  if (act === 'porters-stairs') X.stairs = 1; if (act === 'porters-stairs') PORTERS5.filter(n => P(n) && !P(n).gone && !(n === 'Oskar' && w.wheel5)).sort((a, b) => P(b).b.x - P(a).b.x).forEach((n, i) => w.after_(i * .7, () => go(n, { ...A.stairs, face: -1.4 }, { v: 1.5, then: () => go(n, { ...A.up, face: -1.4 }, { v: 1.2, through: 1, then: () => { P(n).gone = 1; } }) })));
   // the ward
   if (act === 'bed-out') { bedOut(w); w.path = null; w.b.face = .2; }
   if (act === 'ines-in') bedIn(w);
@@ -151,7 +155,7 @@ export function tell5(l, { tale }) {
   if (act === 'tin-out') { X.tin = 1; w.tin5 = { t: 0 }; } if (t.object === 'tin-open') { sound5(w, 'tape'); X.tin = 2; if (w.tin5) w.tin5.open = 1; } if (/try Ebb with six people/.test(text)) { X.sitting = 0; X.tin = 0; w.tin5 = null; }
   // the midwives' room
   if (act === 'sideways') sits(w, 'Sunniva', A.chair, 1);
-  if (/puts her hand flat on the wall/.test(text) || act === 'palm-wall') { if (S) { S.sits = null; S.on5 = 0; const lies = w.lies5; go('Sunniva', lies ? A.palm : { ...A.palm }, { then: () => { w.palm5 = { t: 0 }; } }); } }
+  if (/puts her hand flat on the wall/.test(text) || act === 'palm-wall') { if (S) { S.sits = null; S.on5 = 0; const lies = w.lies5; go('Sunniva', lies ? A.palm : { ...A.palm }, { then: () => { w.palm5 = { t: 0 }; if (w.lies5) w.wall5 = 1; /* she is in the picture for as long as she stands there */ } }); } }
   if (act === 'sunniva-up' && S) { S.sits = null; X.risen = 1; go('Sunniva', A.sunniva); }
   if (act === 'call-bell') { w.bell5 = 8; sound5(w, 'buzz'); }
   if (act === 'sunniva-out' && S) { S.sits = null; X.out = 1; X.risen = 1; go('Sunniva', { ...A.round, face: Math.PI }, { v: 1.6, then: () => go('Sunniva', { ...A.inside, face: -1.6 }, { v: 1.5, through: 1, then: () => go('Sunniva', { ...A.door, face: -1.6 }, { v: 1.3, through: 1, then: () => { S.gone = 1; } }) }) }); } /* round in front of the armchair */
@@ -161,7 +165,7 @@ export function tell5(l, { tale }) {
 const WHEEL = 4.6;
 function sits(w, n, s, sideways) { const P = w.people[n]; P.on5 = 0; w.goes5(n, { ...s, v: 1.25, then: () => { P.sits = { ...s, sideways }; P.on5 = 1; P.b.seatY = s.y || .43; } }); }
 function lies(w) { const A = w.set.at; if (w.lies5) return; w.shown.lying = 1; w.path = null; w.lies5 = { k: 0, tight: 1, head: 0, air: .5, x: A.bed.x, z: A.bed.z, y: A.bed.y, from: null, out: w.set.spots['exam-bed'].z }; sits(w, 'Sunniva', A.sit); w.people.Sunniva.b.seatY = A.sit.y; }
-function gets(w) { w.shown.lying = 0; if (w.lies5) w.lies5.up = 1; const S = w.people.Sunniva; S.sits = null; S.on5 = 0; w.palm5 = null; w.goes5('Sunniva', { ...w.set.at.sunniva, v: 1.3 }); }
+function gets(w) { w.shown.lying = 0; if (w.lies5) w.lies5.up = 1; const S = w.people.Sunniva; S.sits = null; S.on5 = 0; w.palm5 = null; w.wall5 = w.look5 = 0; w.goes5('Sunniva', { ...w.set.at.sunniva, v: 1.3 }); }
 function comesDown(w, quick) { // out of the lift, with her coat over one arm, and along behind them to the desk
   const S = w.people?.Sunniva, A = w.set.at; if (!S || !S.gone && !S.in5 || w.shown.hall !== 'six') return; S.gone = 0; S.in5 = 0; S.coat = 1; w.shown.down = 1; S.b.place(A.sunniva.x, A.sunniva.z, Math.PI / 2); w.lifts5[0].want = 1; sound5(w, 'lift');
   w.after_(quick ? .7 : 1.3, () => { S.in5 = null; w.goes5('Sunniva', { x: A.sunniva.x - .1, z: .41, face: Math.PI, v: 1.2, through: 1, then: () => { w.lifts5[0].want = 0; w.goes5('Sunniva', { x: A.desk.x + .5, z: .41, face: Math.PI, v: 1.25, through: 1, then: () => w.goes5('Sunniva', { ...A.desk, v: 1.1 }) }); } }); });
@@ -183,7 +187,7 @@ export const strip5 = (B, counting) => { if (FIVE) slip5(B?.inner5 && !B.over ? 
 
 if (FIVE) {
   window.MARKING_STORY = window.MARKING_STORY_5; saveAs(KEY5); if (asked === '5') shelf.set(KEY5, null); else if (!SHUT5 && !Q.get('from')) shelf.set(OPENED, '5');
-  Object.assign(OPEN, { chapter: '5. Ebb', other: SHUT5 ? { label: 'or go back to the first chapter', go: first } : { label: 'or go back to 4. Mooring, his half', go: () => openCh('4', true) }, more: SHUT5 ? [] : [{ label: 'or go back to 3. Mooring, her half', go: () => openCh('3') }, { label: 'or go back to 2. Herring', go: () => openCh('2') }, { label: 'or go back to 1. Laying Out', go: first }] }); Object.assign(CARDS, CARDS5); Object.assign(OTHERS, PEOPLE5); Object.assign(rooms, SETS5); Object.assign(SETS, SETS5);
+  Object.assign(OPEN, { chapter: '5. Ebb', face: SUNNIVA, other: SHUT5 ? { label: 'or go back to the first chapter', go: first } : { label: 'or go back to 4. Mooring, his half', go: () => openCh('4', true) }, more: SHUT5 ? [] : [{ label: 'or go back to 3. Mooring, her half', go: () => openCh('3') }, { label: 'or go back to 2. Herring', go: () => openCh('2') }, { label: 'or go back to 1. Laying Out', go: first }] }); Object.assign(CARDS, CARDS5); Object.assign(OTHERS, PEOPLE5); Object.assign(rooms, SETS5); Object.assign(SETS, SETS5);
   Object.assign(HOW, {
     'ebb-bed': { hold: 'Hold → and breathe with space: hold it to breathe in, let go to breathe out. The bed rolls when you let go.', press: 'Press → once, and breathe with space: press to breathe in, press again to breathe out. The bed rolls on the breath out.' },
     'ebb-held': { hold: 'Hold space: in for four. Let go: out for five.', press: 'Press space: in for four. Again: out for five.' },
@@ -214,13 +218,13 @@ if (FIVE) {
 
   // ---- arriving: who is there, and what has already happened ----
   function arrive(w) {
-    const S = w.set, A = S.at, X = w.shown ||= {}; w.shownWas = w.shown; w.ambHere = false; w.walks5 = {}; w.watch5 = w.watch3 = w.backs5 = w.bed5 = w.bedOut = w.lies5 = w.palm5 = w.arm5 = w.tin5 = w.wheel5 = w.chair5 = null; w.bell5 = 0; w.lifts5 = [{ open: 0, want: 0 }, { open: 0, want: 0 }]; w.door5 = { ward: 0, wardO: 0, far: 0, farO: 0 }; w.b.air5 = null; w.b.clip5 = null;
+    const S = w.set, A = S.at, X = w.shown ||= {}; w.shownWas = w.shown; w.ambHere = false; w.wall5 = w.look5 = 0; w.walks5 = {}; w.watch5 = w.watch3 = w.backs5 = w.bed5 = w.bedOut = w.lies5 = w.palm5 = w.arm5 = w.tin5 = w.wheel5 = w.chair5 = null; w.bell5 = 0; w.lifts5 = [{ open: 0, want: 0 }, { open: 0, want: 0 }]; w.door5 = { ward: 0, wardO: 0, far: 0, farO: 0 }; w.b.air5 = null; w.b.clip5 = null;
     const P = (n, s, o) => Object.assign(w.person(n, s), o);
     if (S === liftHall) {
-      if (X.hall !== 'six') P('Sunniva', A.sunniva, { cups: 1 }).in5 = 0;
+      if (X.hall !== 'six') { const N = P('Sunniva', A.sunniva, { cups: 1 }); N.in5 = 0; if (X.lift === 1) w.lifts5[0] = { open: 1, want: 1 }; else if (X.lift === 2) N.gone = 1; /* the page was opened again: the lift stands open with her in it, or she has gone up */ }
       else {
-        S.line.forEach((s, i) => P(PORTERS5[i], PORTERS5[i] === 'Oskar' ? A.oskar : s)); const O = P('Odile', A.odile); O.b.seatY = .5; O.b.chair = O.b.want.chair = 1; w.chair5 = { x: A.odile.x, z: A.odile.z, turn: A.odile.face }; const N = P('Sunniva', X.by ? A.asks : X.stood ? A.desk : A.sunniva, { coat: 1 }); if (!X.stood && !X.down) N.gone = 1; else if (X.down && !X.by) { N.b.place(A.desk.x, A.desk.z, A.desk.face); N.b.face = A.desk.face; }
-        if (X.odileGone) { O.gone = 1; w.people.Oskar.gone = 1; w.chair5 = null; }
+        S.line.forEach((s, i) => P(PORTERS5[i], PORTERS5[i] === 'Oskar' ? A.oskar : s)); const O = P('Odile', A.odile); O.b.seatY = .5; O.b.chair = O.b.want.chair = 1; w.chair5 = { x: A.odile.x, z: A.odile.z, turn: A.odile.face }; const N = P('Sunniva', X.atDoor ? { ...A.door, face: .3 } : X.by ? A.asks : X.stood ? A.desk : A.sunniva, { coat: 1 }); if (!X.stood && !X.down) N.gone = 1; else if (X.down && !X.by) { N.b.place(A.desk.x, A.desk.z, A.desk.face); N.b.face = A.desk.face; }
+        if (X.odileGone) { O.gone = 1; w.people.Oskar.gone = 1; w.chair5 = null; } if (X.stairs) for (const n of PORTERS5) w.people[n].gone = 1; /* they have taken the stairs */
       }
     } else if (S === ward) {
       const N = P('Sunniva', A.sunniva); P('Marit', A.away).gone = 1; if (X.ward !== 'three') { if (X.bed === 1) { w.bed5 = { ...A.bed, turn: 0, breath: .5 }; N.b.place(A.bed.x + 1.44, A.bed.z, Math.PI); N.b.face = Math.PI; } else if (!X.bed) N.gone = 1; } else { if (X.sat) { N.b.place(A.sit.x, A.sit.z, A.sit.face ?? 0); N.sits = { ...A.sit }; N.on5 = 1; if (X.tin) w.tin5 = { t: 9, open: X.tin > 1 ? 1 : 0 }; } w.b.place(X.fromRoom === 0 ? S.start.x : S.spots['midwives-door'].x, S.start.z, Math.PI); w.b.face = Math.PI; w.cam = w.camAt(); }
@@ -293,14 +297,14 @@ if (FIVE) {
 
   // ---- how near we are ----
   over('near', function (was) {
-    const v = this.bout?.view?.() || this.watch5 && !(this.watch5.done && this.who5 === 'Odile') && watch5View(this); if (v) return v; if (this.finale?.kind === 'watched5') return null; if (!ours(this)) return was(); const P = this.people || {}, z = this.set.z[1];
+    const v = this.bout?.view?.() || this.watch5 && !(this.watch5.done && this.who5 === 'Odile') && watch5View(this); if (v) return v; if (this.finale?.kind === 'watched5') return null; if (!ours(this)) return was(); const P = this.people || {}, z = this.set.z[1]; if (this.look5 && this.chair5 && P.Odile && !this.bout && !this.finale) return this.hold_([[P.Odile.b, 2.5, 2.3]], .5);
     const said = !this.bout && !this.finale && !this.lies5 && !this.bed5 && !this.arm5 && !this.palm5 && !this.tin5 && !this.shown.sitting && !Object.keys(this.hot).length && P[this.who5], to = said && !said.gone && said.in5 == null && said.b; /* whoever is speaking is in the picture, and Berit with them where there is room */
     if (said && this.shown.odile && this.shown.by && !this.shown.atDoor && this.chair5 && !this.watch5 && P.Sunniva && !P.Sunniva.gone && P.Odile) { const L = [[this.b, .5, .5], [P.Odile.b, .7, 1.2], [P.Sunniva.b, .5, .5]]; if (Math.max(...L.map(q => q[0].x + q[2])) - Math.min(...L.map(q => q[0].x - q[1])) < this.W / this.S - .1) return this.hold_(L, .5); } /* the last talk is between the three of them: one picture of it, and not to and fro at every line */
     if (to) { const v = this.W / this.S, c = this.camAt(), d = to.x - this.b.x; if (to.x < c + .5 || to.x > c + v - .5 || this.who5 === 'Sunniva' && this.shown.odile && !this.shown.atDoor) return Math.abs(d) < v - 1.2 ? this.hold_([[this.b, .5, .5], [to, .6, .6]], .4) : Math.abs(d) < v - .9 ? this.hold_([[this.b, .42, .42], [to, .42, .42]], .4) : { ...this.hold_([[to, d > 0 ? v - 1.1 : .8, d > 0 ? .8 : v - 1.1]], .4), z: 1 }; }
     const N5 = P.Sunniva, seen = N5 && !N5.gone ? N5.b : null, v5 = this.W / this.S, me = [this.b, .5, .5]; if (!this.bout && !this.finale && this.set === midwives) { const D = { x: this.set.at.door.x, z }, fit = (...L) => { while (L.length > 1 && Math.max(...L.map(q => q[0].x + q[2])) - Math.min(...L.map(q => q[0].x - q[1])) > v5 - .2) L.pop(); return this.hold_(L, .5); }; /* the last of them is left out when there is no room */
       if (this.bell5 > 0 || this.shown.out && seen) return seen ? fit([D, .7, .7], [seen, .6, .6], me) : fit([D, .7, .7], me); /* the lamp over the door, and whoever goes out under it */
       if (seen && (this.hot['watch-ebb'] || this.hot['exam-bed'] && !this.lies5 || this.lies5?.up)) return fit([seen, .6, .6], me); }
-    if (this.lies5 && !this.palm5) return this.hold_([[{ x: this.lies5.x, z }, 1.1, .95]], .7); if (this.tin5 || this.shown.sitting && !this.shown.up5 && this.b.sit > .5) return this.hold_([[this.b, .7, .4], [P.Sunniva.b, .4, .8]], .8); if (this.arm5 || this.palm5) return this.hold_([[P.Sunniva.b, .8, .8], [this.b, .5, .5]], .55); if (this.bedOut || this.bed5) return this.hold_([[{ x: this.bed5?.x ?? this.set.at.away.x, z }, 2.2, 2.2]], .42);
+    if (this.lies5 && !this.palm5 && !this.wall5) return this.hold_([[{ x: this.lies5.x, z }, 1.1, .95]], .7); if (this.tin5 || this.shown.sitting && !this.shown.up5 && this.b.sit > .5) return this.hold_([[this.b, .7, .4], [P.Sunniva.b, .4, .8]], .8); if (this.arm5 || this.palm5 || this.wall5) return this.hold_([[P.Sunniva.b, .8, .8], [this.b, .5, .5]], .55); if (this.bedOut || this.bed5) return this.hold_([[{ x: this.bed5?.x ?? this.set.at.away.x, z }, 2.2, 2.2]], .42);
     if (this.set === ward && seen && this.hot['corridor-wall'] && !this.bout && Math.abs(seen.x - this.b.x) < v5 - 1.4) return this.hold_([[this.b, .5, .5], [seen, .8, .8]], .5); /* she has sat down by the wall, and is who Berit walks to */
     if (this.set === liftHall && !this.bout && !this.finale) { const X = this.shown, [one, two] = this.set.lifts.map(L => ({ x: this.set.pixel[0](L.m), z })), S = P.Sunniva; if (X.hall === 'night' && S && !S.gone) return this.hold_([[this.b, .5, .5], [one, .6, .8]], .46); if (X.hall === 'night' && two.x - this.b.x < this.W / this.S - 1.2 && !this.keys.left) return this.hold_([[this.b, .5, .5], [one, .6, .6], [two, .6, .7]], .46); /* and when she has gone up, the lift that is shut, and the other */ if (X.hall === 'six' && !X.down && !X.stood && !X.odile && !X.odileGone && !this.backs5) return this.hold_([[this.b, .4, .4], [two, .6, .6]], .46); } /* who is talked to is seen: the lift with Sunniva in it, and the six with their backs to her */
     if (this.set === liftHall && !this.bout && !this.finale && P.Sunniva && !P.Sunniva.gone && !this.shown.atDoor && Object.values(this.hot).some(c => c.decision) && Math.abs(P.Sunniva.b.x - this.b.x) < v5 - 1.2) return this.hold_([[this.b, .5, .5], [P.Sunniva.b, .55, .55]], .5); /* what is to be done is done with her: she is in the picture as far as there is room */

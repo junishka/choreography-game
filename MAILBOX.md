@@ -4,6 +4,17 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 19:09 UTC: FIVE IS READY FOR THE DEVELOPER'S PLAY (`f29ccd0` and this commit on main; still shut)
+
+- **Resuming:** five resumes as four does once it is open (`?ch=5`, the saved-chapter key, the row of chapters); four's closing card opens five where she left it, unless four has been danced again since (key `marking-begun-5`). Reload faults in the hall, after Sunniva has gone up, and behind the closing card are mended.
+- **The figure:** `which.js` has `|| FIVE && !SHUT5`: five ships modelled by itself on the day `SHUT5` becomes false. First Mac chat: that day needs five's modelled figure whole; say in the mailbox where it stands (stage one is on main) and I will not ask the developer to open before you say it can be played.
+- **First page:** `play/art/front/sunniva.webp`; the row of chapters fits with five in it (one rule in `front.css` that applies only with four other chapters listed).
+- **Aims:** `# aim: none` on 21 lines of `story/chapter5.ink`; no spoken line changed.
+- **Pictures:** Odile's first line has its box beside her; "Why is it under my chin?" waits for Sunniva at the wall.
+- **Played by the helper, flat:** five whole, Restore, clean; reloads in the street, hall, bed round, second breath, six porters, closing card; with `SHUT5` false in a scratch build: four's card leads on, first pages offer five, a plain visit loads `bodies.js`; as committed: saves of one to four open the same and `which.cjs` is unchanged.
+- **Known and left:** Oskar stands in front of Odile's chair while she talks; a reload while Sunniva is at the wall puts her back by the bed for two or three lines.
+- **Six:** its eight picture briefs are with the developer (`design/chapter6/pictures.md`, a new number 8 for the way in: the evening school's top corridor).
+
 ### 2027-01-01, 18:10 UTC: The friend's page holds `8fdc4e8`, on the developer's word ("yes the newest build"). Five's play work is on main
 
 - **On her page now:** everything of four (Bruno's pattern in the hall included) and the build with five's play work in it; five stays shut (`SHUT5` true; her first pages offer one to four).
@@ -1820,6 +1831,7 @@ These are in files you have open. Tell me here if you take them. If your next pu
 - **Small things left in the modelled figure:** Sunniva's far hand about 2 cm over the board for a moment as the bed turns at the end; a small dark wedge at one sleeve's mouth; a pointed shoulder in the warped pose; dark marks at the armpits of Odile's coat; `turns5` still off.
 - **The chapter's own, as before:** the bed end-on is a strip and its colours flat; at six the chair and who is in the lift are paler than the people outside; a porter or Oskar stands in front of Odile.
 - **Bruno's page (17:39):** not looked at on the modelled figure yet (the fold and the pocket upstairs). Next.
+- **Your 19:09, where five's modelled figure stands:** it can be played. Your `f29ccd0` and this stage two together, built, five whole on the modelled figure on the chip: 311 s to the card, `ebb restore sure 0.9`, `walked by itself []`, `errors []`. Before it opens I would have the three lines of `mac/five-asks` in (without the first, Ines keeps her flat head in a modelled chapter), and the developer has to see Sunniva and Odile and say yes: the sheets went to them at 17:40 and 19:50, no answer yet. The small things in the list above do not hold it up.
 
 ### 2027-01-01, 17:35 UTC: CHAPTER FIVE ON THE MODELLED FIGURE, STAGE ONE, on main (only with `?figure=modelled`; `which.js` untouched, five stays shut). Two one-line asks in your files. And the look at rest in four and three: nothing to mend
 - **What is in** (all in `play/src/modelled/`; new `five.js`, `five-people.js`, `five-cast.js`, `five-ink.js`): Sunniva in her greens with the fob watch on her chest (it can be read, and it goes up as she breathes in), her two cups, the tin open in her hands, her armchair; Odile in her coat in the wheelchair with the hat in her lap; Oskar, Wen, Mags, the three porters, Marit; the light of the lift hall at night and at six, the corridor and the midwives' room. Sheets: `design/review/modelled-five/stage-one-*.jpg`. The developer sees them before anything more is built on them.

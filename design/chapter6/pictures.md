@@ -93,6 +93,16 @@ Look for: one cigarette, and that it is old.
 
 ---
 
+## 8. The way in: the top corridor of the evening school (`school-landing`)
+
+Asked for on 1 January: every chapter opens with a walk, and the two before this one were streets. This one is indoors.
+
+Attach the hospital hall with the two lifts and the drawing room (number 1), so that it is the same hand and the same building as the room it leads to.
+
+> Same hand and paper as the attached pictures. The top-floor corridor of an old city evening school, on a rainy Friday evening in winter, present day. Seen straight on, like a stage from the stalls, the long wall parallel to the picture, 2000 by 1125 or bigger in the same proportion, with the same tan paper margin and thin ruled frame. At the far left the head of a stone staircase with an iron rail comes up into the corridor, and beside it a tall window with rain on it and a street lamp's light outside. Along the wall, from left to right: a row of coat hooks with wet coats and two umbrellas dripping into a tin tray; a long run of charcoal life drawings pinned up unframed, every one of the same upright old woman seen from a different side, none of them showing her face clearly; a classroom door with a dark glass pane; a mop in a bucket; and at the far right a second door with a lit frosted pane and a line of warm light under it. Old linoleum, a dado rail, cream paint gone yellow, two hanging lamps, one of them dim. The foot of the wall is two thirds of the way down the picture, and below it the floor is bare from one side to the other: nothing stands on it. No people, no lettering, no numbers: notices and door plates are left blank. The upper left third quiet.
+
+She comes up at the stairhead on the left and walks to the lit door on the right. Three things to look at on the way: the coats, the drawings, the mop.
+
 ## Not needed
 
 - The stage: chapter one's.

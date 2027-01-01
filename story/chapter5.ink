@@ -85,7 +85,7 @@ Berit: Shoulders down, Sunniva, and breathe out when we go. # learn: ebb-bed kin
 
 + [Go on. # learned]
 
-- Berit: It only rolled when I breathed out. You held your breath the whole way.
+- Berit: It only rolled when I breathed out. You held your breath the whole way. # aim: none
 
 Sunniva: I did not.
 
@@ -141,7 +141,7 @@ She goes low to one side, and low to the other, and there she sticks. The watch 
 
 BREATH: and she's still got all of it, she hasn't let go
 
-Sunniva: There's more, but I can never get out of that bit. It's meant to hurt.
+Sunniva: There's more, but I can never get out of that bit. It's meant to hurt. # aim: none
 
 Berit: It never used to. From the side it looked like somebody putting down heavy shopping.
 
@@ -260,7 +260,7 @@ Berit: Look at your watch.
 
 Sunniva: It's five to two. Why is it under my chin? # beat
 
-Sunniva: Oh, for heaven's sake. I've been breathing it backwards for twenty years.
+Sunniva: Oh, for heaven's sake. I've been breathing it backwards for twenty years. # aim: none
 
 Sunniva: Get up. Get up, quick.
 ~ c05_stage = "learn"
@@ -270,14 +270,14 @@ Sunniva: Out for five, and you go over low, and back. In for four, and it turns 
 
 + [Go on. # learned]
 
-- Sunniva: Shopping! That's a lot easier. # beat
+- Sunniva: Shopping! That's a lot easier. # beat # aim: none
 
 // NEW: pulses 10 to 18. The slowest in of the five
 Sunniva: Next one. You fold up, one arm gets away from you, and you fold again. Then wait. The air comes back by itself. # learn: ebb-two kind=phrase with=sunniva at=lino # aim: Learn the second breath. Fold, one arm up, and close. Then let the breath in slowly.
 
 + [Go on. # learned]
 
-- The bell rings. # act: call-bell
+- The bell rings. # act: call-bell # aim: none
 
 Sunniva: Four again. The next bit runs, so I'll see you in the corridor. Give her an hour. # act: sunniva-out # aim: Go out to the corridor.
 
@@ -300,7 +300,7 @@ Sunniva: This time you sit back, right down, till there's nothing left. And the 
 
 + [Go on. # learned]
 
-- Sunniva: Now it's the run, and the jump, and you come down on your hands. I can't show you the hands.
+- Sunniva: Now it's the run, and the jump, and you come down on your hands. I can't show you the hands. # aim: none
 
 Berit: Why not?
 
@@ -321,7 +321,7 @@ Berit: Then at the top of the jump I breathe out, and drop. # learn: ebb-four ki
 
 + [Go on. # learned]
 
-- Sunniva: You're on your hands with nothing in you, and it still isn't over.
+- Sunniva: You're on your hands with nothing in you, and it still isn't over. # aim: none
 
 Berit: What could you see of the others, from down there?
 
@@ -334,7 +334,7 @@ Sunniva: All five, then. I'll come with you as far as my arm does. # learn: ebb 
 ~ c05_stage = "talk"
 
 // NEW: act baby-cries. A gasp, and then the cry, behind the last door along
-- Behind the last door somebody takes a breath, and yells. # act: baby-cries # music: off # beat
+- Behind the last door somebody takes a breath, and yells. # act: baby-cries # music: off # beat # aim: none
 
 Sunniva: They breathe in first. Everybody only hears the yell. Marit's with Ines. Sit down a minute. # aim: Sit down with Sunniva, and ask about your knee.
 
@@ -404,7 +404,7 @@ Berit: How did you sleep?
 
 Sunniva: Till four the next afternoon. I thought it was grief. # beat
 
-Sunniva: So I had the tablets. And I've been guarding peppermints for twenty years.
+Sunniva: So I had the tablets. And I've been guarding peppermints for twenty years. # aim: none
 
 HANDS: Have one. They're still good.
 
@@ -488,7 +488,7 @@ Mags: I can do that. I've been married. # beat
 
 + [Go on. # learned]
 
-- Oskar: I felt that in my back. When you let go.
+- Oskar: I felt that in my back. When you let go. # aim: none
 
 Wen: It's forty-five. Five nines. I didn't look.
 
@@ -506,10 +506,10 @@ Sunniva: {I'm off shift, and I'm not tired. From the top, or this once more?|Aga
     ++ [Go on. # learned]
     ~ c05_tops++
     { c05_tops:
-    - 1: Sunniva: I never saw Noor and Piet. I was always round the back, being sick.
+    - 1: Sunniva: I never saw Noor and Piet. I was always round the back, being sick. # aim: none
         Berit: At rehearsals?
         Sunniva: I was very punctual.
-    - 2: Sunniva: That's most of a dance, you know.
+    - 2: Sunniva: That's most of a dance, you know. # aim: none
     }
 + [{This once more.|Ebb once more.} # say]
     Mags: {Backs, everybody.|Backs.} # learn: ebb-again kind=phrase writes=sure_ebb most=0.9 with=wen at=hall-floor # aim: Dance Ebb once more, with the porters round you.
@@ -544,7 +544,7 @@ SPINE: One has stood up straight for her all the same.
 
 * [You heard us. Am I doing it right? # say]
 
-- Odile: Right for what?
+- Odile: Right for what? # aim: none
 
 Berit: For you.
 
@@ -561,7 +561,7 @@ Sunniva: In the dark. Go on, say it. I want to hear what it sounds like. # try: 
 * [Restore it. Sunniva dances it as it was, and comes down on her hands. # decision # voice: SPINE # at: hall-floor # do: stand]
     ~ ebb = "restore"
     ~ heed_spine++
-    Berit: You dance it. All five breaths, and the hands at the end.
+    Berit: You dance it. All five breaths, and the hands at the end. # aim: none
     Sunniva: On this shoulder?
     Berit: On the other one.
     Sunniva: People will hear me land.
@@ -570,7 +570,7 @@ Sunniva: In the dark. Go on, say it. I want to hear what it sounds like. # try: 
 * [Leave it empty. Six people stand with their backs to a light, and nobody is in it. # decision # voice: BREATH # at: hall-rail # do: stand]
     ~ ebb = "leave"
     ~ heed_breath++
-    Berit: You needn't.
+    Berit: You needn't. # aim: none
     Sunniva: Say it again.
     Berit: You needn't. The light comes on, and six people don't look at it. That's all.
     Sunniva: And if somebody asks who the light was for?
@@ -579,7 +579,7 @@ Sunniva: In the dark. Go on, say it. I want to hear what it sounds like. # try: 
 * [Remake it. Sunniva stands behind Berit with her hands on her back, and breathes first. # decision # voice: HANDS # at: sunniva # do: hold]
     ~ ebb = "remake"
     ~ heed_hands++
-    Berit: You don't dance it. You stand behind me and breathe, and I go when you go.
+    Berit: You don't dance it. You stand behind me and breathe, and I go when you go. # aim: none
     Sunniva: That's only what I do all night.
     Berit: I know.
     Sunniva: You're terrible at it. You don't let anybody hold you.
@@ -592,20 +592,20 @@ Sunniva: In the dark. Go on, say it. I want to hear what it sounds like. # try: 
 - ebb == "restore":
     // NEW: dance ebb-restored
     The porters turn their backs, and Sunniva walks into the middle. # act: places-ebb # dance: ebb-restored memory=0.1 at=hall-floor # music: ebb-certain # aim: Watch Ebb, as it was.
-    She does all five breaths, and comes down on her left hand, and then on her right. # beat
+    She does all five breaths, and comes down on her left hand, and then on her right. # beat # aim: none
     Odile: One of your hands came down before the other, Sunniva.
     Sunniva: The other one's retiring. # music: off
 - ebb == "leave":
     // NEW: dance ebb-left
     The porters turn their backs on a piece of clean floor. You can hear them breathe. # act: places-ebb # dance: ebb-left memory=1 at=hall-floor # music: off # aim: Watch the light, and nobody there.
-    Sunniva is the only one who looks. She looks at it all the way through. # beat
+    Sunniva is the only one who looks. She looks at it all the way through. # beat # aim: none
     Odile: Who's dancing?
     Berit: Nobody.
     Odile: It's very well attended.
 - else:
     // NEW: dance ebb-remade
     Sunniva stands behind you, and puts both hands flat on your back. # act: places-ebb # dance: ebb-remade memory=0.1 at=hall-floor # music: ebb-remade # aim: Watch Ebb, with Sunniva's hands on your back.
-    She breathes, and a moment later so do you. When you run she doesn't come with you, and her hands stay up where your back was. # beat
+    She breathes, and a moment later so do you. When you run she doesn't come with you, and her hands stay up where your back was. # beat # aim: none
     Odile: There are two of them, and one's late.
     Sunniva: That's her. She's meant to be. # music: off
 }
@@ -626,7 +626,7 @@ Odile: So it had. And then I said, "Ten o'clock tomorrow."
 
 Sunniva: You never did. I was there.
 
-Odile: I said it to seven backs. Then I stood on that stage in this coat till noon, and nobody came. # beat
+Odile: I said it to seven backs. Then I stood on that stage in this coat till noon, and nobody came. # beat # aim: none
 
 Sunniva: I was asleep. I'd had the wrong tin.
 
@@ -653,7 +653,7 @@ Odile: I didn't make that one. I saw it.
 * [Where did you see it? # say]
 
 // NEW: act lift-goes. The doors shut on Odile and Oskar
-- Oskar: Sorry, it's shutting. Mind your fingers. # act: lift-goes # beat
+- Oskar: Sorry, it's shutting. Mind your fingers. # act: lift-goes # beat # aim: none
 
 Sunniva: Somebody will have to tell the others about ten o'clock. And your knee. # aim: Go home.
 
