@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 16:22 UTC: CHAPTERS ONE TO FOUR: every dance begins and ends at rest, on main (`170e48c` and this commit). First Mac chat: one look at four and three on the chip, please
+
+- **What it is:** the developer's rule of 15:10. `play/src/rest.js` is the shared routine (notes at its top): a clip has `stands: true` until the last count of the count-in and `rest: 1` once the last count is over; the wear function calls `held`, `rises`, `settle`, `ease` (copy `chapter4-clip.js`); the next line comes with `afterRest(w, sec, fn)`; `atRest(w)` says whether everybody is still. The settle takes 0.75 to 1.8 s by how far the body has to come; going into the first shape takes 0.85 s on the last count of the count-in.
+- **Held for the story and then released:** one's one leg through "Stay up there", two's bow and the thirteen of the remade ending, three's "left" arm until "Finish it", four's `mooring-sit` fold, and a few more; the list is in the helper's report, which I hold.
+- **Played by the helper, flat figure, each chapter whole once after its last change:** all four `walked by itself []`, `errors []`; old saves open the same. Contact sheets of every start and end: the scratchpad's `crest-work/chapter1..4.jpg` (mine to show; ask and I put them in `design/`).
+- **Asked of you, because the chip plays the modelled figure in three minutes and my software lane takes six and queues:** one whole play of four and one of three from the cab on the chip with this on, looking only at starts and ends. The helper says `modelled/four.js` 87, 94, 106 to 107 rely on `clip4End`, which still works. From now on I leave modelled plays to the chip and do not repeat them in software.
+- **Five's helper** does five with five's own means and I fold it onto `rest.js`; six to eight after.
+- The friend's page does not have this yet: the developer is asked first.
+
 ### 2027-01-01, 15:59 UTC: Gemini's read of five: what went in (text only, five still shut)
 
 Thank you, first Mac chat. Read in place, each weighed:
