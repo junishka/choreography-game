@@ -62,14 +62,20 @@ function gather(w, S, dt) {
 function begins(w, S) {
   S.ready = 1; if (S.music) w.sound.cue(S.music, { from: 0, now: true, ...(S.id === 'ebb-restored' ? { hold42: 3 } : {}) }); return true;
 }
+// skipped, at whatever moment: everybody is at once where the whole of it would have left them, whoever danced in the last shape of it, and they come to rest from that as they do after it. A jump in time, and seen as one: nobody slides there
+function skips(w, S) {
+  const puts = (b, s) => { b.place(s.x, s.z, s.face); b.face = s.face; for (const k of ['sit', 'chair', 'fold']) b[k] = b.want[k] = 0; b.look = null; };
+  if (!S.ready) for (const n in S.on) { const b = bodyOf(w, n); if (b) puts(b, S.on[n]); } if (w.backs5 && S.id !== 'ebb-warped') for (const n in w.backs5.spots) { const P = w.people[n]; if (!P || P.gone) continue; delete w.walks5?.[n]; puts(P.b, w.backs5.spots[n]); }
+  for (const b of [w.b, ...Object.values(w.people || {}).map(P => P.b)]) if (b.soft3) b.soft3.cut = null; S.ready = 1; S.out = 9; /* and the last breath of it has gone */
+}
 export function watch5On(w, dt) {
   const S = w.watch5, F = w.finale; if (!S) return; const mine = F?.kind === 'watched5', skip = mine && F.t >= F.len;
-  if (!S.ready) { if (skip) { S.ready = 1; S.t = S.D.len; S.done = w.t; w.finale = null; S.D.over?.(w, S); return; } if (!gather(w, S, dt)) return; }
+  if (skip && !S.done) skips(w, S); else if (!S.ready && !gather(w, S, dt)) return;
   if (skip) S.t = S.D.len; if (S.done) { if (S.id === 'ebb-left') S.light = 1; if (S.id === 'ebb-warped') { S.t += dt; S.D.frame(w, S, dt); } /* she sticks there until she speaks: tell5 lets go of her */ return; }
   const sc = S.music && w.sound.playing(S.music) ? w.sound.score : null, ck = sc?.context?.state === 'running' ? sc.clock() : null;
   S.ck = ck; if (!skip && ck && !ck.started) { S.D.goes?.(w, S, dt); return; } /* they stand at rest until the music has begun, and go into the dance with it */
   S.t += dt; if (!skip && S.id === 'ebb-restored' && ck && ck.started && !ck.finished) { const mt = (ck.sinceCue + ck.phase) * SUNG5 + (ck.waitedSeconds || 0); S.t += clamp(mt - S.t, -dt * .5, dt * .5); }
-  S.D.frame(w, S, dt); if (mine) F.t = Math.min(F.len, S.t); if (S.t >= S.D.len) { S.done = w.t; S.D.over?.(w, S); if (mine) w.finale = null; }
+  S.D.frame(w, S, dt); if (skip) for (const n in S.on) { const b = bodyOf(w, n); if (b?.clip5?.own === S) b.clip5Cut = true; } if (mine) F.t = Math.min(F.len, S.t); if (S.t >= S.D.len) { S.done = w.t; S.D.over?.(w, S); if (mine) w.finale = null; }
 }
 export function endWatch5(w) { const S = w.watch5; if (!S) return; w.watch5 = w.watch3 = null; for (const b of [w.b, ...Object.values(w.people || {}).map(P => P.b)]) { if (b.clip5?.own === S) { b.clip5 = null; if (S.id === 'ebb-warped') b.rest5 = 1; } b.air5 = null; } const a = w.people?.Sunniva?.b; if (a && S.id === 'ebb-remade') { a.hands = { l: null, r: null }; a.want.fold = 0; } if (w.finale?.kind === 'watched5') w.finale = null; }
 export function watch5View(w) {
