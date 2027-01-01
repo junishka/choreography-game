@@ -67,7 +67,7 @@ export const pietClassroom = make('piet-classroom', { k: 284, f: 780, horizon: 5
   cut: { id: 'piet-desk', box: [1180, 620, 1600, 900], z: Z(DESK_AT) },
   at: {
     desk: { x: at(1292, 826), z: Z(826), face: 2.1 },
-    board: { x: at(1112, 838), z: Z(838), face: Math.PI - .5 },
+    board: { x: at(914, 836), z: Z(836), face: Math.PI - .5 }, /* beside his drawing, with her on the other side of him: he points at it, and she isn't in between */
     rug: { x: at(622, 840), z: Z(840), face: .4, sit: 1 }, /* where he sits for both fours, and she in the middle, on `dance`: she needs the whole of the rug to run over in the second, and nobody is moved between them. At a metre and a half straight to her left he would be on the plank */
     chair: { x: at(729, 822), z: Z(822), face: 1.25, chair: .45 }, /* the only chair on the floor that isn't behind the desk */
     pattern: { x: at(392, 874), z: Z(874), face: .7, sit: 1, up: .13 }, /* on the plank, over its brick: the tables have their chairs on them */
@@ -82,7 +82,7 @@ export const pietClassroom = make('piet-classroom', { k: 284, f: 780, horizon: 5
   ],
   spots: {
     'coat-hook': spot(512, [215, 556], { face: Math.PI + .5 }),
-    blackboard: spot(985, [728, 520], { face: Math.PI + .5 }), /* to the right of it: she would be in front of the drawing anywhere else */
+    blackboard: spot(1052, [728, 520], { face: Math.PI + .5 }), /* to the right of it: she would be in front of the drawing anywhere else */
     'fast-clock': spot(729, [729, 336]),
     'reading-rug': spot(892, [892, 862], { face: 0 }),
     'exercise-books': spot(1152, [1258, 676], { face: -.6 }),
@@ -107,6 +107,7 @@ export const schoolHall = make('school-hall', { k: 153, f: 549, horizon: 370, se
     foot: { x: 6.95, z: 1.25, face: Math.PI - .2 }, /* Noor, for the leap: past where it ends, so that her foot is seen all the time */
     first: { x: 5.55, z: .85, face: 1.9 }, /* for all of it she begins here, in sight of where he sits, and goes on to post2 before he runs */
     post: { x: 5.4, z: .75, face: 1.5 }, /* and for the way back: behind where Berit stops */
+    aside: { x: 7.95, z: .5, face: Math.PI - 1 }, /* Piet, while Berit is being him: on the bench he would be behind Noor */
     post2: { x: 7.35, z: .4, face: 1.4 }, /* for all of it: past the end of the bench, and clear of his leg when he turns */
     far: { x: 9.9, z: 1.5, face: Math.PI - .3 }, bars: { x: 10.9, z: 1.7, face: Math.PI - .3 },
     ...Object.fromEntries([450, 1182, 1552].flatMap((q, i) => [['door' + i, { x: at(q, 573), z: Z(573), face: -1.5 }], ['in' + i, { x: at(q, 549) , z: -.55, face: -1.5 }]])),

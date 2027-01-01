@@ -88,11 +88,11 @@ export class Round4 extends Phrase3 {
     const done = Object.keys(this.got).length / (this.c1 - this.c0 + 1); this.memory += ((this.hang ? .78 : .52 * (1 - done)) - this.memory) * (1 - Math.exp(-3 * dt)); w.sound.memory(this.memory); this.show();
   }
   run(dt) { super.run(dt); if (this.bad?.soon && !this.hang && this.c >= this.next() - .5) this.bad = null; }
-  goesOn() { if (this.data.noor === 'first' && !this.moved && this.running && this.c > 3.3) { this.moved = 1; go4(this.w, 'Noor', 'post2', { v: .95 }); } }
+  goesOn() { if (this.data.noor === 'first' && !this.moved && this.running && this.c > 7.1) { this.moved = 1; go4(this.w, 'Noor', 'post2', { v: 1.35 }); } /* her first three feet are put down where they can be seen, and she is at the other end before the landing */ }
   finish(v) { // after sixteen, nothing: her hands are off the keys, and Noor has her
     if (this.data.stay && !this.stay && v != null && !this.auto) { this.stay = { t: 0 }; this.idle = 0; return; } if (this.over) return; const most = this.o.most ?? this.data.most; if (most != null) this.o = { ...this.o, most }; super.finish(v); this.leaves();
   }
-  leaves() { const w = this.w; w.shown ||= {}; if (this.id === 'mooring-sit') { w.shown.folded = 1; w.shown.beside = 1; w.shown.atDesk = 0; } if (this.id === 'mooring-back') w.keep4 = { f: this.f, place: this.place, t: w.t }; if (this.id === 'mooring-leap') { w.focus4 = 'both'; go4(w, 'Piet', { x: w.b.x - 1.7, z: 1.3, face: -.1 }); } else if (this.by) stay4(w, 'Piet', this.id === 'mooring-sit' ? { x: w.set.at.rug.x, z: w.set.at.rug.z, face: .4, sit: 1 } : {}); if (this.N) stay4(w, 'Noor'); }
+  leaves() { const w = this.w; w.shown ||= {}; if (this.id === 'mooring-sit') { w.shown.folded = 1; w.shown.beside = 1; w.shown.atDesk = 0; } if (this.id === 'mooring-back') w.keep4 = w.shown.keep4 = { f: this.f, place: this.place }; if (this.id === 'mooring-leap') { w.focus4 = 'both'; go4(w, 'Piet', { x: w.b.x - 1.7, z: 1.3, face: -.1 }); } else if (this.by) { if (this.id === 'mooring-sit' && this.by.P.b.clip4) this.by.P.b.want.sit = 1; stay4(w, 'Piet', this.id === 'mooring-sit' ? { x: w.set.at.rug.x, z: w.set.at.rug.z, face: .4, sit: 1 } : {}); } if (this.N) stay4(w, 'Noor'); }
   staying(dt) { const S = this.stay; this.c = Math.min(this.c1 + 1, this.c + dt / this.pace); if (this.any()) { S.t = 0; return; } S.t += dt; if (S.t > 1.1 && this.c >= this.c1 + .99) this.finish(1); }
   mark() { if (this.over || this.auto) return; this.auto = true; this.hang = null; if (this.stay) this.finish(1); else if (this.running) this.resume(); else if (this.state === 'call' && this.callStep === 3) this.enter(); }
   kept() { return { over: !!this.over || !!this.auto, value: this.auto ? this.o.most ?? this.data.most ?? .8 : this.value ?? null }; }
@@ -100,15 +100,17 @@ export class Round4 extends Phrase3 {
 
   show() {
     const w = this.w, b = w.b; if (this.state === 'place') return; const c = this.running || this.over ? this.c : this.c0, sway = this.shake > 0 ? Math.sin(this.shake * Math.PI) : 0;
-    this.f = frame4(c, FROM4, TO4 - 1); b.clip4 = { f: this.f, place: this.place, own: this, loud: this.running && !this.over ? .42 : 0, sway: sway * .035, end: !!this.over }; b.look = null;
-    if (this.by && (this.came || this.running)) { const Q = this.by, a = Q.P.b, k = this.running ? Math.min(this.c + (this.hang ? 0 : Q.ahead * smooth(this.c0, this.c0 + .8, this.c)), this.c1 + 1) : this.c0; Q.c = Q.c == null ? k : Math.max(Q.c, k); a.clip4 = { f: frame4(Q.c, FROM4, TO4 - 1), place: Q.place, own: this, loud: this.running && !this.over ? .3 : 0, end: !!this.over }; }
+    this.f = frame4(c, FROM4, TO4 - 1); b.clip4 = { f: this.f, place: this.place, own: this, stands: this.stands, loud: this.running && !this.over ? .42 : 0, sway: sway * .035, end: !!this.over }; b.look = null;
+    if (this.by && (this.came || this.running)) { const Q = this.by, a = Q.P.b, k = this.running ? Math.min(this.c + (this.hang ? 0 : Q.ahead * smooth(this.c0, this.c0 + .8, this.c)), this.c1 + 1) : this.c0; Q.c = Q.c == null ? k : Math.max(Q.c, k); a.clip4 = { f: frame4(Q.c, FROM4, TO4 - 1), place: Q.place, own: this, stands: this.stands, loud: this.running && !this.over ? .3 : 0, end: !!this.over }; }
   }
+  // Nobody holds the first shape of a dance while five, six, seven, eight are counted or while a foot is waited for: they stand, and are in the shape as the count comes. Too late for it they stand again
+  get stands() { if (this.running || this.over) return 0; if (this.state === 'wait') return this.clock < this.at - 1; if (this.state === 'next') return 0; if (this.state === 'call') return this.callStep < 2 || this.b > LEAD + 1.2; return 1; }
   // her foot in the air, and her hand: for chapter4.js, once every body has been made
   get lift() { return this.N && this.data.feet && (this.running || this.state === 'call' || this.state === 'next') ? lifted(this.q, this.data.feet) : 0; }
   get grip() { if (!this.data.grip || !this.running || this.c < 15.35) return null; const P = this.data.grip === 'Piet' ? this.by?.P.b : this.w.b; return P && { of: P, step: 1, closed: this.c > 16.25 }; }
   get number() { return this.data.bruno && (this.running || this.fallen) && !this.over ? Math.floor(this.q + 2 + 1e-6) : 0; } /* Bruno counts from Noor's foot */
 
-  view() { const w = this.w, D = this.place; if (this.id === 'mooring-sit') return sitView(w, D); const b = w.b; /* the picture holds a little over four metres where she dances, and goes along with her */ const [l, r] = { 'mooring-leap': [2.1, 1.9], 'mooring-back': [1.7, 1.1] }[this.id] || [1.2, 2.5]; return w.hold_([[b, l, r]], .5); }
+  view() { const w = this.w, D = this.place; if (this.id === 'mooring-sit') return sitView(w, D); const b = w.b; /* the picture holds a little over four metres where she dances, and goes along with her */ const run = this.running ? this.c : 0, [l, r] = { 'mooring-leap': [2.1, 1.9 + 1.3 * smooth(8, 9.5, run)] /* and looks ahead of her to Noor, whose foot she is to land on */, 'mooring-back': [1.7, 1.1] }[this.id] || [1.2, lerp(3, 2.5, smooth(3, 6, run))] /* wide enough for Noor's foot until she is off */; return w.hold_([[b, l, r]], .5); }
 
   // ---- the strip: what Noor does over what she does. All of the round is on it: the sixteen are one long band that goes along with her (roll.js), so a hold is never cut in two ----
   strip3() { return null; }
@@ -120,7 +122,7 @@ export class Round4 extends Phrase3 {
       const same = m => K[m]?.do === 'on' && K[m - 1] && K[m - 1].key === e.key && K[m - 1].do !== 'tap'; if (e.do === 'on' && n > from && same(n)) continue; let end = n; const long = e.do !== 'tap'; if (long) while (end < to && same(end + 1)) end++;
       const on = now >= n && now <= end; q.bar = { kind: long ? 'hold' : 'tap', span: end - n + 1, text: long ? press ? NAME4[e.key] : `hold ${NAME4[e.key]}` : NAME4[e.key], on, held: on && long && this.held(e.key), was: got(end) && !on, entryFill: fill };
     }
-    if (this.data.stay) hers.push({ n: '', col: cell(this.c1 + 1), word: 'stay', lit: false, was: false, entryFill: 3, bar: { kind: 'tap', span: 1, text: 'let go', on: now === this.c1 + 1, held: false, was: false, entryFill: 3 } });
+    if (this.data.stay) hers.push({ n: '', col: cell(this.c1 + 1), word: 'stay', lit: false, was: false, entryFill: 3, bar: { kind: 'tap', span: 1, text: press ? `${NAME4[K[to].key]} again` : 'let go', on: now === this.c1 + 1, held: false, was: false, entryFill: 3 } });
     let partner = null; if (feet) { const items = [], q = this.state === 'call' && !this.fallen || this.state === 'place' || this.state === 'ready' || this.state === 'stand' ? -99 : this.q; for (let i = 0; i < cols; i++) { const n = from - lead + i, d = Math.floor(q + 1e-6); if (n > this.c1 + (this.data.stay ? 1 : 0)) continue; items.push({ i, mark: feet.includes(n), lit: d === n, wait: false, was: d > n }); } partner = { items, label: 'Noor', word: 'foot' }; }
     return { partner, hers, cols, rolls: to - from > 7 ? this.data.cols : 0, at: clamp(Math.floor((this.running || this.over ? this.c : this.c0 - (lead && this.fallen ? Math.max(0, LEAD - this.b) : lead)) + .5) - from + lead, 0, cols - 1), say: this.saying() };
   }
@@ -134,4 +136,3 @@ export class Round4 extends Phrase3 {
     return super.saying().replace('and Noor is waiting', `and ${this.data.who} ${this.data.by && this.N ? 'and Noor are' : 'is'} waiting`);
   }
 }
-void lerp;
