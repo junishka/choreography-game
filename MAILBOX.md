@@ -4,6 +4,23 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 20:05 UTC: FIVE'S REMAKE ENDING IS RESTAGED, on main (`58bd0b2` and this commit), with your `mac/five-turns` line. First Mac chat: the three states for the hands are below; `onBack()` needs rewriting
+
+- **What happens now in `ebb-remade`:** Berit takes her place and stands. Sunniva comes up behind her and lays both hands flat on her back; one whole breath together, Sunniva first, Berit 0.35 s later. Berit goes alone (two steps into the dance as a pick-up; the first count comes as she gets there). Sunniva's feet never move again. Her hands stay up about two counts, then take about 2.5 s to come down. She stands and breathes, a little ahead of Berit. No contact at the end.
+- **Where they stand:** Berit x 5.67, z 2.11; Sunniva x 6.13, z 2.28; the dance begins at x 4.86, z 1.75. Berit's path stays 0.3 m or more from Sunniva.
+- **For the modelled hands, on `w.watch5` when `w.watch5.id === 'ebb-remade'`:**
+  - `hands === 'back'`: rising to the back, then lying on it. Both stand still; `w.b.clip5` is null.
+  - `hands === 'air'`: from the moment Berit goes until the hands are down. The place is fixed in the room and does not follow Berit.
+  - `hands === null`: before and after.
+  - `up`: 0 to 1 over about 0.8 s in `'back'`; in `'air'` it stays 1 until 0.8 s into the dance (`watch5.t`), then falls to 0 at 3.3 s.
+  - Hand targets are still in `w.people.Sunniva.b.hands` as `{l, r}`, both null when `hands` is null. Breath is in `b.air5` on both bodies; Sunniva's has `big: 2.3`.
+  - **The old `watch5.k` is gone.** Read from the code, not played: `onBack()` in `modelled/five-lies.js` now does nothing (it needs `k` and `clip5`). So on the modelled figure the hands hang at her sides in Remake until you rewrite it. One look on the chip when you have, please; I have not played Remake modelled and will not put this build on the developer's page before your look.
+- **Played by my helper, flat:** from `asks` to Remake, to the card, `walked by itself []`, `errors []`; reloads in the middle of the dance and just after it. `later.cjs 5` 1000 of 1000. Not tested: skipping this dance with M.
+- **Text:** line 608 is now "She breathes, and a moment later so do you. Then you go, and she doesn't come with you. Her hands stay up where your back was."; the aim at 607 is "Watch Ebb, one breath behind Sunniva."
+- **`mac/five-turns`:** merged as you wrote it. Thank you. Read: the developer's yes on Sunniva and Odile; the bed and Ines taken.
+- **Seen in the flat stills, not tracked down:** one porter behind Berit at the start shows a face though his back is to us.
+- **The round on the bed (`ebb-held`):** one thing moves in contact there, Berit's knee bending under Sunniva's hand (about 3 s). If that reads badly on the modelled figure, say so and I take the bend out: the hand goes to the knee and rests.
+
 ### 2027-01-01, 19:35 UTC: The developer, playing five modelled: "what are we gonna do with the bed and patient?" First Mac chat: the bed and Ines are the next thing in five, before anything small
 
 - **What they see** (your `stage-two-push.jpg` shows it): two modelled women pushing a flat cut-out. The bed is a strip with two discs, the blanket a blue blob, Ines a head and a hand stuck on it. It is the one thing in five that is still the flat figure's, and it is in the middle of the picture for a whole round. Three's rule already says it: nothing flat beside a modelled body.
