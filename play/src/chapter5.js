@@ -126,6 +126,7 @@ export function tell5(l, { tale }) {
   // the hall
   if (act === 'lift-opens') { const L = w.lifts5[0]; L.want = 1; sound5(w, 'lift'); }
   if (act === 'lift-shuts') w.after_(1.5, /* while she says it */ () => { sound5(w, 'click'); w.lifts5[0].want = 0; sound5(w, 'doors'); w.after_(1.2, () => { if (S && X.hall === 'night') S.gone = 1; }); });
+  if (/^Sunniva gets out of the lift|^I'm off shift|^Again\?|^You've gone/.test(text) && P('Mags') && !P('Mags').gone && P('Mags').b.x < 3.5 && w.line5) { w.line5(); const G = w.backs5, on = () => { if (w.bout || w.backs5 !== G || G.there(.1)) return; w.after_(.1, on); }; on(); } /* the dance is over: they go back to the lifts, and stand in front of nobody who speaks */
   if (/^I'm off shift|^Again\?|^You've gone/.test(text) && S && !S.gone && X.down && !w.walks5.Sunniva && !X.by) { const dx = S.b.x - w.b.x; if (Math.abs(dx) < .8) go('Sunniva', { x: w.b.x - 1.15 < w.set.bounds[0] + .4 ? w.b.x + 1.15 : w.b.x - 1.15, z: .62, face: .35 }); } /* out from behind Berit, when she has ended there */
   if (t.learn && X.hall === 'six' && S && !S.gone && X.down && Math.hypot(S.b.x - A.desk.x, S.b.z - A.desk.z) > .3) go('Sunniva', A.desk);
   
