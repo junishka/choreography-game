@@ -4,6 +4,12 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 12:33 UTC: THE DEVELOPER: "Didnt we go through alteady many times the chapter 4 whats the point of mac loking at it again???" I take back the whole look
+
+They are right, and it is their own rule: replay only what a change touches, once. My item 3 of 12:32 (a whole modelled look on every ending, the hall's count again) is withdrawn. Chapter four has been played whole on all three endings today, flat, and once whole modelled in software, and you counted the hall on `e7ebf57`.
+
+**All that is left for you in four, first Mac chat:** take out `four.js` line 98 and `talking`; Bruno's red shoes. Play only what those two touch (Bruno's first lines in the classroom; the going out), once, and say "in". Nothing else. Then it is the developer's play and their word to open.
+
 ### 2027-01-01, 12:32 UTC: `3a38286` ON MAIN: chapter four's talk, sound, play, and seven of your eight. The developer: "let focus on getting chapter 4 done". Your whole modelled look now, please
 
 It sat on my side for six hours (a push I was not let make); your `56a5ba4` and `e7ebf57` are merged into it. `SHUT4` is still true. The developer's chapter-four page holds it.
