@@ -101,7 +101,7 @@ function throughGlass(w, g, b, V) {
   D.person = PEOPLE2.Casimir.person; D.id = 'Casimir'; D.ground('#e4decb');
   const at = { x: b.pose[0] / 1000, y: b.gy, z: b.pose[2] / 1000 }, S = V.S;
   g.save(); g.globalAlpha *= .45; w.stand(g, V, { chair: 0, lie: 0 }, at); g.restore();
-  const T = w.lightFor(D), opts = { time: w.t, paint: b.clip ? 1 : 0, take: (w.cuts || 0) + 100, memory: 0, outfit: PEOPLE2.Casimir.person.outfit, nib: w.nib(), quick: !!b.clip };
+  const T = w.lightFor(D), opts = { time: w.t, paint: b.clip || b.clipFade ? 1 : 0, take: (w.cuts || 0) + 100, memory: 0, outfit: PEOPLE2.Casimir.person.outfit, nib: w.nib(), quick: !!(b.clip || b.clipFade) };
   if (T) {
     if (!D.draw(null, V, b.pose, at, opts)) return false;
     const M = g.getTransform(), k = M.a, ww = 3 * S, hh = 2.9 * S, X = V.x(at.x) - ww / 2, Y = V.y(at.y, at.z) - hh * .86, W = Math.ceil(ww * k), H = Math.ceil(hh * k);
@@ -195,7 +195,7 @@ function paintedPorter(w, g, key, b, V) {
   const dx = X * k + M.e, dy = Y * k + M.f, dw = ww * k, dh = hh * k;
   if (dx + dw < -64 || dx > w.cv.width + 64 || dy + dh < -64 || dy > w.cv.height + 64) return true;
   const idx = PORTER_IDX.get(key) || 0, id = 'p-' + key, pt = Math.round(smooth(0, 1, w.solid) * 3) / 3;
-  const moving = !!(b.clip || b.walkW > .05 || b.going);
+  const moving = !!(b.clip || b.clipFade || b.walkW > .05 || b.going);
   const phase = moving ? (idx + .5) * .01 : (idx + .5) * .25;
   const beat = moving ? Math.floor((w.t + phase) * 12.5) : Math.floor((w.t + phase) * .5);
   const want = (moving ? 'm' : 's') + beat + '|' + pt + '|' + (w.cuts || 0);
@@ -241,7 +241,7 @@ export function flat(w, g, key, b, look, V, o = {}) { // V: the view where they 
     if (PORTER_IDX.has(key) && paintedPorter(w, g, key, b, V)) return;
   }
   const at = { x: b.pose[0] / 1000, y: b.gy, z: b.pose[2] / 1000 }, res = w.res(), S = V.S * res, W = Math.ceil(WIDE * S / 16) * 16, H = Math.ceil(HIGH * S / 16) * 16; let k = kept.get(key); if (!k) kept.set(key, k = { c: canvas(8, 8), n: turn++ * .37 });
-  const tick = Math.floor(w.t * (o.hz || 12) + k.n), moving = b.clip || b.walkW > .1 || b.going, now = moving ? tick : 'still' + Math.floor(w.t * 2 + k.n) + (b.look ? 1 : 0);
+  const tick = Math.floor(w.t * (o.hz || 12) + k.n), moving = b.clip || b.clipFade || b.walkW > .1 || b.going, now = moving ? tick : 'still' + Math.floor(w.t * 2 + k.n) + (b.look ? 1 : 0);
   if (k.now !== now || k.c.width !== W || k.c.height !== H || k.look !== look) {
     if (k.c.width !== W || k.c.height !== H) { k.c.width = W; k.c.height = H; k.pat = null; } Object.assign(k, { now, look }); const q = k.c.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1; q.clearRect(0, 0, W, H); q.lineJoin = 'round';
     const hand = !w.plainFigure, crowd = key.startsWith('crowd'), L = w.set.look, ink = hand && L ? L.ink : INK, nib = hand ? w.nib() : 1;

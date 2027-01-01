@@ -5,13 +5,14 @@
 //   rememberedAt(w, front, g)  the drawing, from World.render()
 // The page: while the last line of the chapter is on it, w.finale is set, and the page then does what it does for the last dance (watching(), skip() and the slip in main.js): it waits, says so, and M ends it.
 import { REMEMBERED } from './company.js';
+import { Figure } from './rest.js';
 import { canvas, clamp, smooth } from './draw.js';
 
 // ---- to change ----
-const FROM = 81, TO = 980; // frames of motion.json, first and last. This is Laying Out (design/dance-score/mapping.md) from where the dancer first moves: frames 0 to 80 are her standing and waiting, and six of them standing so for three to five seconds under "Watch" read as a page that had stopped. They still stand at 81 while they come up (UP) and while the second three wait (LATE). Then the walk on, the quiet bow and arm fold, the balance, the turn, and down to sitting. They end sitting, with their arms open. Getting up again, 981 to 1164, begins chapter two (rise.js)
+const FROM = 81, TO = 980; // frames of motion.json, first and last. This is Laying Out (design/dance-score/mapping.md) from where the dancer first moves: frames 0 to 80 are her standing and waiting, and six of them standing so for three to five seconds under "Watch" read as a page that had stopped. They still stand at 81 while they come up (UP) and while the second three wait (LATE). Then the walk on, the quiet bow and arm fold, the balance, the turn, and down to sitting. They end sitting, and their arms come in. Getting up again, 981 to 1164, begins chapter two (rise.js)
 const TURN = -60; // degrees the whole dance is turned on the floor
 const LATE = 1.6; // seconds between the first three and the other three: two counts
-const UP = 1, HELD = 1, OVER = 2; // they come up, hold the last shape, and go over
+const UP = 1, REST = 2, OVER = 2; // they come up, come to rest after the last shape, sitting with their hands in their lap (rest.js), and go over
 // where the middle of each one's travel is, in metres (x from the left of the picture, z towards us), how tall they are, and whether they begin with the first three or the second
 const PLACES = {
   emeric: { x: 6.16, z: 1.81, scale: 1.08, late: 0 }, sunniva: { x: 4.15, z: 2.18, scale: .96, late: 1 }, hedda: { x: 5.49, z: 2.35, scale: .98, late: 0 },
@@ -27,10 +28,10 @@ function put(w, D, n, u, out) {
   for (let i = 0; i < q.length; i += 3) { const a = q[i] - X, b = q[i + 2] - Z; out[i] = at.x * 1000 + (a * c - b * s) * scale; out[i + 1] = q[i + 1] * scale; out[i + 2] = at.z * 1000 + (a * s + b * c) * scale; } return at;
 }
 function begin(w) {
-  const m = w.m, p = m.i.pelvis * 3, D = { t: 0, gone: 0, len: UP + (TO - FROM) / m.fps + LATE + HELD, turn: TURN * Math.PI / 180, raw: new Float32Array(m.n * 3), mx: 0, mz: 0, them: {}, ends: [] };
+  const m = w.m, p = m.i.pelvis * 3, D = { t: 0, gone: 0, len: UP + (TO - FROM) / m.fps + LATE + REST, turn: TURN * Math.PI / 180, raw: new Float32Array(m.n * 3), mx: 0, mz: 0, them: {}, ends: [] };
   let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let f = FROM; f <= TO; f++) { const q = m.at(f / m.fps, D.raw); x0 = Math.min(x0, q[p]); x1 = Math.max(x1, q[p]); z0 = Math.min(z0, q[p + 2]); z1 = Math.max(z1, q[p + 2]); } D.mx = (x0 + x1) / 2; D.mz = (z0 + z1) / 2; // the middle of the travel
-  for (const n of WHO) { const o = D.them[n] = { pose: new Float32Array(m.n * 3), c: canvas(8, 8), at: null }; let a = null, b = null; // how far to either side each of them ever reaches: the view holds all of it from the start, and stays still
-    for (let u = 0; u <= (TO - FROM) / m.fps; u += .1) { const at = put(w, D, n, u, o.pose), V = w.at(at.z); for (let i = 0; i < o.pose.length; i += 3) { const x = o.pose[i] / 1000, X = V.x(x); if (!a || X < a.X) a = { X, x, z: at.z }; if (!b || X > b.X) b = { X, x, z: at.z }; } } D.ends.push([a, .06, 0], [b, 0, .06]); }
+  for (const n of WHO) { const o = D.them[n] = { who: new Figure(w, PLACES[n].scale), to: new Float32Array(m.n * 3), c: canvas(8, 8), at: null }; o.pose = o.who.pose; let a = null, b = null; // how far to either side each of them ever reaches: the view holds all of it from the start, and stays still
+    for (let u = 0; u <= (TO - FROM) / m.fps; u += .1) { const at = put(w, D, n, u, o.to), V = w.at(at.z); for (let i = 0; i < o.to.length; i += 3) { const x = o.to[i] / 1000, X = V.x(x); if (!a || X < a.X) a = { X, x, z: at.z }; if (!b || X > b.X) b = { X, x, z: at.z }; } } D.ends.push([a, .06, 0], [b, 0, .06]); }
   return D;
 }
 // the same again, from the closing card (again.js): it begins by itself, as it did the first time, once her hands are marking and there is none on
@@ -40,12 +41,13 @@ export const AGAIN = { id: 'inward-marked', memory: .9,
   end(w) { w.recall = { done: 1 }; w.pinned = false; } };
 
 export function remember(w, dt) {
+  const m = w.m;
   if (!w.marking || w.set.id !== 'weighhouse-stage') { if (w.recall) { w.recall = null; w.pinned = false; } return; }
   if (!w.recall) { w.recall = document.getElementById('close') && !w.again ? { done: 1 } : begin(w); /* a finished chapter opened again has only the card */ } const D = w.recall; if (D.done) return;
   let F = w.finale; if (F?.t >= D.len || D.t >= D.len) D.gone = Math.max(D.gone, 1e-6); // at its end, or M was pressed
-  if (D.gone) { D.gone += dt; if (F) w.finale = null; if (D.gone > OVER) { D.done = 1; w.pinned = false; } } // they stay in the shape they had reached, and go over. The page may go on from here
+  if (D.gone) { D.gone += dt; if (F) w.finale = null; if (D.gone > OVER) { D.done = 1; w.pinned = false; } } // they are at rest, or come to it if it was skipped, and go over. The page may go on from here
   else { D.t = Math.min(D.len, D.t + dt); w.pinned = true; /* she is watching: the arrows wait, as in the last dance */ if (!F && (!w.busy || w.again)) F = w.finale = { id: 'remembered', kind: 'remembered', len: D.len, paint: 0, set: {}, prints: [] }; /* not busy: this is the last line, see show() in main.js */ if (F) { F.t = D.t; F.c = D.t / .8; } }
-  for (const n of WHO) { const o = D.them[n]; o.at = put(w, D, n, D.t - UP - (PLACES[n].late ? LATE : 0), o.pose); }
+  for (const n of WHO) { const o = D.them[n], u = D.t - UP - (PLACES[n].late ? LATE : 0), p = m.i.pelvis * 3; if (D.gone || u >= (TO - FROM) / m.fps) o.who.rest(dt, o.sits ??= o.pose[p + 1] < 600); else { put(w, D, n, u, o.to); o.who.dance(o.to, dt); } o.at = { x: o.pose[p] / 1000, y: 0, z: o.pose[p + 2] / 1000 }; }
   D.a = D.gone ? 1 - smooth(0, OVER, D.gone) : 1; if (D.t < UP) D.a = Math.min(D.a, smooth(0, UP, D.t));
 }
 export function rememberedView(w) { const D = w.recall; if (!D || D.done) return null; const s = w.set.at.wing; return w.hold_([[s, .42, .4], ...D.ends], .5); } // her in the wing, and everything they will need

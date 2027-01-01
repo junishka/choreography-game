@@ -6,6 +6,7 @@
 //   the keys     this chapter's listener (HELD3)
 //   the music    the cue `top-mooring-noor`: top-herring with Mooring's twenty-four counts after it, in one tempo map
 import { TUNE } from './tuning.js';
+import { afterRest } from './rest.js';
 import { Top, TOP } from './top.js';
 import { KEYS3, HELD3, Phrase3, row3 } from './chapter3-phrase.js';
 import { COUNT3, COUNTS3, SUNG3, FROM3, TO3, postSpot } from './chapter3-clip.js';
@@ -57,10 +58,10 @@ export class Top3 extends Top {
     N.b.look = null; if (c >= 1 || w.walks3?.Noor || Math.hypot(N.b.x - this.postPos.backX, N.b.z - this.postPos.backZ) > .06) Phrase3.prototype.post.call(this);
   }
   show() {
-    const b = this.w.b; if (this.state === 'place' || this.over === 'done' && !b.clip3) return; const p = this.part; this.f = this.frame(); const moving = this.running && !this.over && !this.hang; if (this.running) this.frames.push(this.f);
-    b.clip3 = { f: this.f, place: p.place, own: this, loud: moving ? .4 : 0 };
+    const b = this.w.b; if (this.state === 'place' || this.over === 'done' && !b.clip3) return; const p = this.part; this.f = this.frame(); const moving = this.running && !this.over && !this.hang; if (this.running) this.frames.push(this.f); if (this.stands) { b.clip3 = null; return; }
+    b.clip3 = { f: this.f, place: p.place, own: this, loud: moving ? .4 : 0, stands: 0 };
   }
-  finish(v) { if (this.over) return; const w = this.w; this.g = this.end; this.over = 'done'; w.keys.left = w.keys.right = false; w.after_(1.6, () => { this.done = w.t; this.o.finish(v); }); } /* the last chord is heard before anybody speaks */
+  finish(v) { if (this.over) return; const w = this.w; this.g = this.end; this.over = 'done'; w.keys.left = w.keys.right = false; afterRest(w, 1.6, () => { this.done = w.t; this.o.finish(v); }); } /* the last chord is heard before anybody speaks */
   mark() { if (this.over) return; const w = this.w, b = w.b; this.over = 'done'; w.sound.cue('off'); b.clip3 = null; b.release(); w.after_(1, () => this.o.finish(null)); } /* over a minute of it with nothing to press would be watching, so it counts as done: she stands up out of it where she is */
   take({ over }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => this.o.finish(null)); }
   view() {

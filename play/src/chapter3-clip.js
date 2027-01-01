@@ -3,6 +3,7 @@
 // Also places the partner ("the post") cleanly beside the lean so the post's right hand meets the dancer's right wrist on counts 7 to 8 (frames 1738 to 1760), and then steps back before the two falls.
 import { armTo, OPEN, SHUT } from './body.js';
 import { clamp, lerp, smooth } from './draw.js';
+import { held, settle, rises, ease } from './rest.js';
 
 export const FROM3 = 1590, TO3 = 2182, COUNTS3 = 24, COUNT3 = (TO3 + 1 - FROM3) / COUNTS3, FPS = 30;
 export const OWN3 = COUNT3 / FPS;
@@ -66,9 +67,10 @@ export function postSpot(place, scale = 1) {
 
 // Apply chapter 3 clip on a body, with smooth blending into and out of the dance and foot/hand floor contact sounds.
 export function wear3(w, b, dt) {
-  let N = b.clip3; const was = b.clip3Was;
-  /* The passage stops where the film cuts to another camera, and at that frame she is half way up: on her toes, heels 22 cm off the floor, both arms straight over her head. Every round and every watched dance held that frame for as long as its last line was read (the developer, 31 December: "not finishing the dance in that very strange position"). So a body that has come to the last frame is let go of there: it comes down out of the reach onto its feet, over a second and a half, and stands. Whoever set the frame still owns the dance; only the picture of her is let go */
-  b.clip3End = N && N.f >= TO3 - .01 ? (b.clip3End || 0) + dt : 0; const ended = b.clip3End > .1; if (ended) N = null;
+  let N = b.clip3; const last = N, was = b.clip3Was;
+  /* The passage stops where the film cuts to another camera, and at that frame she is half way up: on her toes, heels 22 cm off the floor, both arms straight over her head. Every round and every watched dance held that frame for as long as its last line was read (the developer, 31 December: "not finishing the dance in that very strange position"). So a body that has come to the last frame is let go of there: it comes down out of the reach onto its feet, over a second and a half, and stands. Whoever set the frame still owns the dance; only the picture of her is let go.
+     And so wherever else a dance ends (N.rest), and before it begins: she stands until the last count before her first (held() in rest.js; the developer, 31 December: one rule, everywhere) */
+  b.clip3End = N && (N.rest || N.f >= TO3 - .01) ? (b.clip3End || 0) + dt : 0; const ended = N?.rest || b.clip3End > .1; if (ended) N = null; const waits = held(b, 'three', N); if (waits) N = null; const rising = !!N && b.clip3Waited; b.clip3Waited = waits;
   if (!N && !was && !b.clip3Fade) return;
   // Signal busy() in world.js and exact in company.js so every dancing/blending frame draws exact (no stretched heads or torn limbs)
   b.stir = true;
@@ -77,14 +79,13 @@ export function wear3(w, b, dt) {
   if (N) { at = pose3(w, N.f, N.place, M); to = M; }
   if (b.clip3Cut) { b.clip3Fade = null; b.clip3Cut = false; }
   else if (N ? !was || Math.abs(N.f - was.f) > 16 || N.place !== was.place : was) {
-    b.clip3Fade = { t: 0, len: ended ? 1.5 : .55, from: (b.soft3?.shown || b.pose).slice() }; /* from what was last seen of her. It was from the last dance she did, wherever that had been */
+    const from = b.soft3?.shown || b.pose; b.clip3Fade = !N ? settle(w, b, from, { sits: b.want.sit, len: last && !last.rest && ended ? 1.5 : 0 }) : rising ? rises(from) : { t: 0, len: .55, from: from.slice() }; /* from what was last seen of her. It was from the last dance she did, wherever that had been */
   }
-  if (!N && was) { b.place(b.x, b.z, b.heading); b.face = Math.cos(b.heading) < 0 ? Math.PI : 0; }
   b.clip3Was = N ? { f: N.f, place: N.place } : null;
   const F = b.clip3Fade;
   if (F) {
-    F.t += dt;
-    if (F.t >= F.len) b.clip3Fade = null;
+    if (F.rest || F.starts) { const q = ease(w, F, b, to, dt); if (q) to = q; else b.clip3Fade = null; }
+    else if ((F.t += dt) >= F.len) b.clip3Fade = null;
     else to = w.passage.mix(F.from, to, smooth(0, F.len, F.t), b.clip3Mix ||= new Float32Array(w.m.n * 3));
   }
   if (to !== b.pose) b.pose.set(to);

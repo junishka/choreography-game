@@ -18,14 +18,15 @@ import { piece } from './art.js';
 import { line, shape, letter as write, clamp, smooth, INK } from './draw.js';
 import { SETS2, CARDS2, fit } from './chapter2-sets.js';
 import { PEOPLE2, PAINTED, PORTERS, flat, forget, mirror, inGlass } from './chapter2-people.js';
-import { wearClip, handOver, stride, poseAt, frameAt } from './clip.js';
+import { wearClip, handOver, stride, poseAt, frameAt, SUNG } from './clip.js';
+import { START } from './rest.js';
 import { Phrase, PHRASES, listen, strip } from './phrase.js';
 import { Flock, FLOCKS, crowd, oldMan, flockOn, Leaving } from './flock.js';
 import CASIMIR from '../art/front/casimir.webp'; /* the first page of this chapter is his */
 import { Lead, LEAD, NUMBER } from './lead.js';
 import { Rise, RISES, risen, toFloor, joinFloor, floorOn } from './rise.js';
 import { offerAgain } from './again.js';
-import { begin, watchOn, watchView, watchAt, endWatch, crowd as porters, theirs, learnt, lateOf, wayOf, WATCHED, DARK } from './watched.js';
+import { begin, watchOn, watchView, watchAt, endWatch, inGlass as behindGlass, crowd as porters, theirs, learnt, lateOf, wayOf, WATCHED, DARK } from './watched.js';
 import { startElbow, elbowOn, elbowGrip } from './elbow.js';
 import { roam, places, shoes, off, teach, SIDE } from './chapter2-walk.js'; /* and on the stage nobody vanishes */
 import { joinBench, toBench, atBench } from './chapter2-bench.js'; /* after Herring they go and sit down, in sight */
@@ -46,7 +47,7 @@ let the = null; // the world, once it goes anywhere
 const showing = (id, memory, music) => ({ id, memory,
   dress(w) { w.dance2 = music; Object.assign(w.shown ||= {}, { wing: 0 }); w.walks = {}; w.canon = w.topped = null; for (const n of [...PORTERS, 'Casimir']) if (w.people[n]) w.people[n].gone = 0; w.b.place(SIDE.x, w.set.z[1], Math.PI - .35); w.b.face = Math.PI - .35; },
   stands(w) { const L = Object.entries(w.walks || {}).map(([n, o]) => [w.people[n].b, { x: o.x, z: o.z, face: o.face }]); w.walks = {}; return L; } /* they are where they would have walked to */,
-  held: w => w.watch, end(w, held) { endWatch(w); w.watch = w.canon = null; w.walks = {}; if (held) { held.gone = 0; held.a = 1; w.watch = held; } } /* she stands under the card in the last of her own thirteen */ });
+  held: w => w.watch, end(w, held) { endWatch(w); w.watch = w.canon = null; w.walks = {}; if (held) { held.gone = 0; held.a = 1; w.watch = held; } } /* she stands under the card where her own thirteen left her */ });
 const SHOWINGS = { restore: showing('herring-restored', .1, 'herring-certain'), leave: showing('herring-left', 1, null), remake: showing('herring-remade', .1, 'herring-remade') }; /* as the story has them, after the decision */
 export function closing2(tale, sheet, again) {
   if (!TWO) return false; const { c, el } = sheet('close', '2. Herring'), way = tale.get('herring'), L = tale.get('letter');
@@ -71,7 +72,7 @@ export function emptied(l, go) {
 
 // while Oskar goes to her the others do not leave: they have stopped on ten, and wait about where they are, clear of the way he goes, to do the last three counts with her (all of them together: shoal() below)
 function stayBy(w) { const U = w.elbow?.walkers || [], x = u => w.people[u.name].b.x; for (const u of U) if (u.name === 'Casimir') Object.assign(u, { tx: 9.9, tz: 1 }); else Object.assign(u, { tx: Math.max(3.4, x(u)), tz: w.people[u.name].b.z }); U.filter(u => u.name !== 'Casimir' && x(u) > 5.2).sort((a, b) => x(a) - x(b)).forEach((u, i) => Object.assign(u, { tx: 5.4 + i * .68, tz: i % 2 ? 1.3 : .85 })); }
-function shoal(w) { const B = w.bout; if (B?.id !== 'herring-elbow' || B.state === 'place') return; const at = B.shoal ||= {}, k = learnt(B.c); for (const n of [...PORTERS, 'Casimir']) { const P = w.people[n]; if (n === 'Oskar' || !P || P.gone) continue; const b = P.b; P.path = null; w.goes(n, null); b.look = null; at[n] ||= { x: b.x, z: b.z, ref: frameAt(11), turn: 0, scale: b.scale }; b.clip = { f: frameAt(clamp(B.c - lateOf(n, k), 11, 13.98)), place: wayOf(n, k, at[n]), own: B, loud: B.running && !B.over ? .15 : 0 }; } }
+function shoal(w) { const B = w.bout; if (B?.id !== 'herring-elbow') return; if (B.over || B.stands) { for (const P of Object.values(w.people)) if (P.b.clip?.own === B && P.name !== 'Oskar') P.b.clip = null; return; } const at = B.shoal ||= {}, k = learnt(B.c); for (const n of [...PORTERS, 'Casimir']) { const P = w.people[n]; if (n === 'Oskar' || !P || P.gone) continue; const b = P.b; P.path = null; w.goes(n, null); b.look = null; at[n] ||= { x: b.x, z: b.z, ref: frameAt(11), turn: 0, scale: b.scale }; b.clip = { f: frameAt(clamp(B.c - lateOf(n, k), 11, 13.98)), place: wayOf(n, k, at[n]), own: B, loud: B.running ? .15 : 0 }; } }
 
 const ONE_MORE = 'Look at one more thing.';
 // ---- before every line, from show() in main.js: what this chapter's tags do that the engine does not know ----
@@ -81,6 +82,8 @@ export function tell(l, { tale, book, card, bout }) {
   if (t.chapter && !Q.get('from')) { let v = null; try { v = JSON.parse(shelf.get(CARRY)); } catch { /* none */ } if (v && asked !== '2') for (const k in v) tale.set(k, v[k]); } // what was decided in chapter one. The first line does not depend on it, and the second does
   if (t.aim === ONE_MORE && tale.more /* the story goes straight on, and offers nothing more */) t.aim = 'none'; /* the second of the two things in the store: there is no other to look at */
   if (w.watch?.done && (t.learn || t.act || t.scene || t.move) && !/curtain/.test(act)) endWatch(w);
+  if (w.watch?.id === 'herring-remade' && w.watch.done && t.music === 'off') endWatch(w); /* they are let go of on thirteen */
+  if (w.keeps && (l.who === 'Pell' || t.scene || t.move || t.act)) w.keeps = 0;
   if (act === 'coat-off') w.cut(() => { S.coat = 1; }, .7);
   if (act === 'out-backwards' && C) { C.path = null; const D = w.set.at.door; w.goes('Casimir', { x: D.x + .1, z: D.z, face: 0, v: 1.05, back: 1, then: () => { C.gone = 1; } }); S.coat = 0; }
   if (act === 'to-bench') toBench(w); if (act === 'to-floor') toFloor(w); if (act === 'places') places(w, tale.get('herring'));
@@ -124,7 +127,7 @@ if (TWO) {
   over('size', function (was) { fit(this.set); was(); });
   over('enter_', function (was, id) {
     was(id); if (!ours(this)) return; const S = this.set, A = S.at; this.ambHere = false; if (this.ringing) this.sound.make('phone', { stop: true }); this.watch = this.canon = this.crowd = this.leaving = this.elbow = this.ringing = this.curtain = null; this.walks = {}; forget(); const C = this.shown ||= {}; C.shirt = 0; C.phone = 0; C.env = 0;
-    if (id === 'vold-store') { C.coat = 1; const b = this.behind = new Body(this.m, { scale: 1.05, seed: 7 }); b.ground = this.b.ground; b.place(0, 0, .6); b.face = .6; return; } this.behind = null;
+    if (id === 'vold-store') { C.coat = 1; const b = this.behind = new Body(this.m, { scale: 1.05, seed: 7 }); b.ground = this.b.ground; const s = behindGlass(this); b.place(s.x, s.z, s.face); b.face = s.face; return; } this.behind = null;
     this.person('Casimir', A.casimir); const c = this.people.Casimir.b; if (id === 'tram-terminus') { this.b.seatY = A.bench.y; c.seatY = A.sits.y; this.trams = { left: { x: 0, go: 0 }, right: { x: 0, go: 0 } }; }
     if (id === 'weighhouse-stage') PORTERS.forEach((n, i) => this.person(n, { x: [5.9, 6.7, 7.6, 5.5, 6.3, 7.15, 8.0, 5.05][i], z: [.95, 1.05, .9, .5, .45, .5, .4, .7][i], face: .5 }));
   });
@@ -147,9 +150,10 @@ if (TWO) {
       if (this.crowd?.last) { const o = this.crowd.last, on = !this.leaving; if (on) { o.s = o.b.x > S.home + 1.3 ? -o.v : 0; o.b.going = o.s; } o.b.hands = { r: { p: [.3, 1.0, .12], dir: [1, -.1, 0], palm: [0, 1, 0], curl: .5 }, l: { p: [.3, 1.0, -.05], dir: [1, -.1, 0], palm: [0, 1, 0], curl: .5 } }; if (on) stride(this, o.b, dt, o.s, false); }
       for (const k of ['left', 'right']) { const T = this.trams[k]; if (T.go && Math.abs(T.x) > 1500) T.go = 0; if (X.sq === 'gone' && !T.go) { T.x = k === 'left' ? -1500 : 1500; } if (T.go) { T.v = (T.v || 0) + dt * (k === 'left' ? 480 : 260); T.x += T.go * T.v * dt; } T.open = k === 'left' ? !this.leaving?.shut && (X.sq === 'home' || X.sq === 'left') : X.sq === 'left' || X.sq === 'right'; } }
     watchOn(this, dt); walkOn(this, dt); elbowOn(this, dt);
-    if (this.canon && !this.watch) for (const o of porters(this, this.canon.c)) { const b = P[o.who].b, c = clamp(1 - o.late, o.from, o.to); o.place = this.canon['p' + o.who] ||= { x: o.x, z: o.z, ref: frameAt(1), turn: 0, scale: b.scale }; wayOf(o.who, o.much, o.place); b.clip = 1 - o.late > .5 ? { f: frameAt(c), place: o.place, own: this.canon, loud: .15 } : null; } /* until just before her first count they stand and watch her, and then they do what she does */ shoal(this);
-    if (C && !C.gone) { const b = C.b, o = b.clip || this.walks.Casimir; C.hold = X.env ? 'letter' : null; b.hands = X.phone ? { r: { p: [.12, b.chair > .5 ? 1.13 : 1.52, .13], dir: [-.2, .9, -.3], palm: [-.2, 0, -1], curl: .7 }, l: null } : X.env && !o ? HOLD.offer : { l: null, r: null }; }
+    if (this.canon && !this.watch) for (const o of porters(this, this.canon.c)) { const b = P[o.who].b, c = clamp(1 - o.late, o.from, o.to); o.place = this.canon['p' + o.who] ||= { x: o.x, z: o.z, ref: frameAt(1), turn: 0, scale: b.scale }; wayOf(o.who, o.much, o.place); b.clip = 1 - o.late > 1 - START / SUNG ? { f: frameAt(c), place: o.place, own: this.canon, loud: .15 } : null; } /* until just before her first count they stand and watch her, and then they do what she does */ shoal(this);
+    if (C && !C.gone) { const b = C.b, o = b.clip || this.walks.Casimir; C.hold = X.env ? 'letter' : null; b.hands = X.phone ? { r: { p: [.12, b.chair > .5 ? 1.13 : 1.52, .13], dir: [-.2, .9, -.3], palm: [-.2, 0, -1], curl: .7 }, l: null } : X.env && !o ? HOLD.offer : b.want.sit ? b.hands : { l: null, r: null }; }
     if (X.shirt) this.b.hands = HOLD.paper; for (const n of ['Wen', 'Mags', 'Oskar']) if (P[n] && !this.bout && !this.finale && !this.busy && !this.seen['by' + n] && Math.abs(P[n].b.x - this.b.x) < .4 && this.t - this.remarkAt > 8) { this.seen['by' + n] = 1; this.remark(n.toLowerCase(), 'near'); }
+    if (this.behind) { const b = this.behind; b.update(dt, null); wearClip(this, b, dt); }
     risen(this); floorOn(this, dt); const all = [this.b, ...Object.values(P).map(p => p.b)]; for (const b of all) { if (!b.clip && !b.clipWas && !b.clipFade) b.clipShown = null; /* into the next dance they go from how they stand, and not from the last thing they danced */ if (b.clip?.own instanceof Phrase && this.bout !== b.clip.own) b.clip = null; handOver(this, b); if (b !== this.b) wearClip(this, b, dt); } wearClip(this, this.b, dt); elbowGrip(this); if (P.Oskar?.b.clip?.grip) wearClip(this, P.Oskar.b, 0); for (const b of all) (b.seenPose ||= new Float32Array(this.m.n * 3)).set(b.pose);
     if (this.ringing) { const r = this.ringing; r.t += dt; const u = r.t % 2.8; r.on = r.t < 7.5 && (u < .35 || (u > .58 && u < .95)); if (r.t < 6.5 && Math.floor(r.t / 2.8) >= r.n) { r.n++; this.sound.make('phone', { level: 1 }); } if (r.t > 7.5) this.ringing = null; } if (this.curtain) this.curtain.t += dt;
   });
@@ -192,8 +196,8 @@ if (TWO) {
   // the studio seen from the store: small, bright, and behind glass
   W.through = function (g, V) {
     const S = this.set, [a, b, lo, hi] = S.pane, T = S.there, o = this.watch?.cast?.find(o => o.glass), B = this.behind, q = B.seen ||= new Float32Array(this.m.n * 3), s = V.S * T.k, X = V.x(T.x), Y = V.y(T.y, 0); let at = { x: 0, y: 0, z: 0 };
-    if (o) at = poseAt(this, o.f ?? frameAt(o.from), { ...o.place, ref: frameAt(11.6), scale: 1.05 }, q); else { B.update(this.dt2 || 0, null); q.set(B.pose); }
-    g.save(); g.beginPath(); g.rect(V.x(a), V.y(hi, 0), (b - a) * V.S, (hi - lo) * V.S); g.clip(); flat(this, g, 'through', { pose: q, gy: 0, clip: o ? 1 : 0, walkW: 0 }, inGlass.casimir, { S: s, x: x => X + x * s, y: (y, z) => Y - y * s + z * s * .2 }); g.fillStyle = 'rgba(214,220,206,.18)'; g.fillRect(V.x(a), V.y(hi, 0), (b - a) * V.S, (hi - lo) * V.S); g.restore();
+    q.set(B.pose);
+    g.save(); g.beginPath(); g.rect(V.x(a), V.y(hi, 0), (b - a) * V.S, (hi - lo) * V.S); g.clip(); flat(this, g, 'through', { pose: q, gy: 0, clip: B.clip || B.clipFade ? 1 : 0, walkW: 0 }, inGlass.casimir, { S: s, x: x => X + x * s, y: (y, z) => Y - y * s + z * s * .2 }); g.fillStyle = 'rgba(214,220,206,.18)'; g.fillRect(V.x(a), V.y(hi, 0), (b - a) * V.S, (hi - lo) * V.S); g.restore();
   };
   over('stageFloor', function (was, g, V) { was(g, V); const S = this.set; if (!S.marks || !this.shown?.marks) return; const B = this.bout?.data.kind === 'lead' && !this.bout.over ? this.bout : null, zf = S.z[1] + .55; for (const n in S.marks) { // the numbers are along the front edge, each straight before its place, so that nobody ever stands on one. The one that is asked for is lit, and so is its place
     const m = S.marks[n], A = this.at(m.z), F = this.at(zf), x = A.x(m.x), on = B?.here === n, ask = B?.now_?.mark === n; if (B) { g.save(); g.lineWidth = A.S * (ask ? .035 : .018); g.strokeStyle = ask ? '#ffd27a' : '#efe6d0'; g.globalAlpha = ask ? 1 : on ? .9 : .4; g.beginPath(); g.ellipse(x, A.y(0, m.z), .38 * A.S, .15 * A.S, 0, 0, Math.PI * 2); if (ask) { g.save(); g.globalAlpha = on ? .4 : .2; g.fillStyle = '#ffd27a'; g.fill(); g.restore(); } g.stroke(); g.restore(); }

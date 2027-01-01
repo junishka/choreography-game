@@ -434,7 +434,7 @@ Bruno: Seven. Right answer, wrong working.
 
 Piet: I'm forty-nine. I only mention it. # try: mooring
 
-* [Restore it. Piet listens for {mooring_noor=="remake":Noor's rope|Noor's foot}, and jumps, and never says sorry. # decision # voice: SPINE # at: hall-floor # do: stand]
+* [Restore it. Piet listens for {mooring_noor == "remake":Noor's rope|Noor's foot}, and jumps, and never says sorry. # decision # voice: SPINE # at: hall-floor # do: stand]
     ~ mooring_piet = "restore"
     ~ heed_spine++
     Berit: You wait, and you jump, {mooring_noor == "leave":and you hold your hand out|and she catches you}. # aim: none
@@ -448,10 +448,10 @@ Piet: I'm forty-nine. I only mention it. # try: mooring
     Berit: You've been sorry for twenty years. Have an evening off.
     Piet: They'll think I'm late.
     Berit: You and I will know that you aren't.
-* [Remake it. Piet holds one end of a long rope, and goes when {mooring_noor=="leave":he lets it fall|it falls slack}. # decision # voice: HANDS # at: tug-rope # do: hold]
+* [Remake it. Piet holds one end of a long rope, and goes when {mooring_noor == "leave":he lets it fall|it falls slack}. # decision # voice: HANDS # at: tug-rope # do: hold]
     ~ mooring_piet = "remake"
     ~ heed_hands++
-    Berit: You hold the rope. {mooring_noor=="leave":Let go|When it falls}, count two, and go. # aim: none
+    Berit: You hold the rope. {mooring_noor == "leave":Let go|When it falls}, count two, and go. # aim: none
     Piet: Then I don't have to listen for her. And at the end, {mooring_noor == "leave":where she used to catch|when she catches} my wrist?
     Berit: You'd have to give that up.
     Piet: I've only just got it back.
@@ -577,13 +577,34 @@ It wasn't the shoes, or the man in row F, or the argument, or Piet. You're runni
 - what == "exercise-books" && how == "look":
     A pile of exercise books, full of red and blue squares. Somebody has done theirs in green.
     Piet: He's going to be a poet.
-    The one underneath is sums. "A street is 22 metres wide. Its houses are 22 metres tall. It is 220 metres long."
-    In red pencil: "Correct. Where is this street?" And in the child's hand: "My gran says dancers live on it."
+    The one underneath is sums. “A street is 22 metres wide. Its houses are 22 metres tall. It is 220 metres long.”
+    In red pencil: “Correct. Where is this street?” And in the child's hand: “My gran says dancers live on it.”
 - what == "coat-hook" && how == "name":
     Look at the coat hooks.
 - what == "coat-hook" && how == "look":
     One of them has a P on it. It's as high as your elbow.
     Piet: The class gave it to me. I have to kneel.
+- what == "window" && how == "name":
+    Look out of the window.
+- what == "window" && how == "look":
+    Rain on the glass. Down there is the quay, and a street you never noticed from the ground.
+// NEW: the view from the window (play/src/chapter4-window.js). What is said when it rests on a thing, once each
+- what == "window-crane" && how == "look":
+    Noor's crane, across the water. {c04_saw_window:From up there, this window was the only one lit.|There's a light on in the cab.}
+- what == "window-crane" && how == "light":
+    The light in the cab goes off, and on again.
+    KNEE: That's either Noor or the fuse.
+- what == "window-street" && how == "look":
+    A straight street between two long yellow houses, exactly alike. It looks as wide as they are tall.
+    EAR: Twenty-two metres. Somebody measured.
+- what == "window-studio" && how == "look":
+    One row of tall windows is lit. Somebody in there has a hand on a rail, and is being told to do it again.
+    SPINE: I'm standing up straight. I don't know why.
+- what == "window-theatre" && how == "look":
+    The street ends at the back of a theatre. It's a short walk to work.
+    KNEE: Two hundred and twenty metres.
+- what == "window-away" && how == "look":
+    Piet: The children think the crane's a giraffe. I've stopped correcting them.
 - what == "confiscated-jar" && how == "name":
     Look at the jar on the shelf.
 - what == "confiscated-jar" && how == "look":

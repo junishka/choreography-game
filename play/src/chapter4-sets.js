@@ -89,6 +89,7 @@ export const pietClassroom = make('piet-classroom', { k: 284, f: 780, horizon: 5
     'chalk-egg-cup': spot(1405, [1320, 678], { face: Math.PI + .7 }), /* it stays in sight beside her */
     'big-chair': spot(1555, [1348, 438], { face: Math.PI + .7 }), /* what the chair looks at: the crane's light */
     'classroom-door': spot(1812, [1885, 480], { face: 0 }),
+    window: spot(1655, [1400, 440], { face: Math.PI + .7, again: 1 }), /* between the desk and the cupboard: in front of the desk she would be in the way of it. again: it can be looked out of as often as she likes (chapter4-window.js) */
   },
 }));
 

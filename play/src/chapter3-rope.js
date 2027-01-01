@@ -125,7 +125,7 @@ export class Rope {
       this.leanT += dt;
       this.tautLean = true;
       this.leanPlace ||= { x: b.x, z: b.z, ref: 1747, turn: 180, scale: 1 };
-      b.clip3 = { f: 1747, place: this.leanPlace, own: this, loud: 0 };
+      b.clip3 = { f: 1747, place: this.leanPlace, own: this, loud: 0, stands: 0 };
       if (this.leanT >= 1.8) this.end();
       return;
     }
