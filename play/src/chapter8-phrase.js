@@ -1,5 +1,6 @@
 // Chapter eight's rounds: "One more each time." Nobody counts her in. It begins when the player does, and each change of the keys makes the next thing happen (STEPS8 in chapter8-clip.js).
 //   Add8   a round made of passes. A pass goes from the fold as far as its five, and every new pass begins again from the fold: space folds her up, on the music's own pulse, with the film run backwards
+// She sits down and folds up when she is there, because it begins so; standing, she stands until the first key. At the end she comes to rest where it left her, sitting, and then the next thing is said (rest.js). keeps: she stays in the last shape first, because that is what they talk about (HELD8 in chapter8.js)
 // How it goes: place (she walks there), ready, run. p is where she is in the pass, in pulses; n, which pass. She moves only while the keys of the moment are down; the last move of all is to let go of everything, and it is the only one.
 // The next key may come early (EARLY), and then she goes straight on. Comes it later, she stays in the shape she is in and breathes, for as long as the player likes. Nothing is ever late and nothing begins again that the player didn't begin.
 //   wrong key     she begins that move, and comes back out of it in a pulse. A second one in the round: the key that is wanted stays drawn for the rest of the round
@@ -14,18 +15,20 @@ import { begins7, sample7 } from './chapter7-clip.js';
 import { frame8, STEPS8, SUNG8, LEARN8, FIRST8, standing8 } from './chapter8-clip.js';
 import { step5, at5 } from './chapter5-move.js';
 import { note8 } from './chapter8-air.js';
+import { START, afterRest } from './rest.js';
 
 const KEYS = ['left', 'right', 'up', 'down', 'space'], EARLY = .9, GAP = .16, UP = [1, 2, 3, 4, 5, 4, 3, 2, 1];
 // passes: how many fives each of them has. small: on her feet, by herself. keys: up to which pass the newest key is drawn. ring: everybody else does it round her
 export const PHRASES8 = {
   'inward-stairs': { passes: [1, 2], small: 1, pace: LEARN8, shut: 1, from: 1 },
   'inward-floor': { passes: [1, 2, 3], pace: LEARN8 },
-  'inward-open': { passes: [1, 2, 3, 4, 5], pace: LEARN8 },
+  'inward-open': { passes: [1, 2, 3, 4, 5], pace: LEARN8, keeps: 1 },
   inward: { passes: UP, pace: SUNG8, keys: 2 },
-  'inward-all': { passes: UP, pace: SUNG8, keys: 0, ring: 1 },
+  'inward-all': { passes: UP, pace: SUNG8, keys: 0, ring: 1, keeps: 1 },
   'inward-again': { passes: UP, pace: SUNG8, keys: 0 },
-  'inward-night': { passes: UP, pace: SUNG8, keys: 0, night: 1 },
+  'inward-night': { passes: UP, pace: SUNG8, keys: 0, night: 1, keeps: 1 },
 };
+export const lap8 = (w, b) => ({ face: b.heading, hands: w.lapHands() }); /* how somebody sits on the floor when it is over */
 
 export class Add8 {
   constructor(w, id, data, o) {
@@ -41,6 +44,8 @@ export class Add8 {
     this.place = d.place || (this.small ? standing8(w, at.x, at.z, { much: .62, face: at.face ?? .9 }) : { x: at.x, z: at.z, ref: FIRST8, turn: at.turn || 0, scale: 1 }); const s = begins7(w, frame8(1), this.place); this.startAt = this.stand = { x: s.x, z: s.z, face: s.face };
     if (d.ring) this.ring = w.ring8?.(this) || null;
   }
+  get sits() { return !this.small && !this.data.place && !this.w.again; } /* and not standing up again at once */
+  get keeps() { return !!this.data.keeps && !this.w.again && !(this.night && this.night !== 'inward-restored'); }
   now() { return null; } down() {} up() {} floor() {}
   owns() { return this.state !== 'place'; }
   get running() { return this.state === 'run'; }
@@ -102,14 +107,14 @@ export class Add8 {
   tempo(late) { if (this.auto || this.heart) return; const to = late > .6 ? .85 : late > .12 ? .95 : 1.1; this.rate = clamp(this.rate + (to - this.rate) * .35, .85, 1.15); }
   sing() { const n = Math.floor(this.p + 1e-3); if (n === this.lastN || n >= this.to) return; this.lastN = n; note8(this.w, n, { soft: this.small ? .8 : 1, back: this.back && this.p < 1 + this.back.len }); this.total5 = (this.total5 || 0) + 1; }
   finish(v) {
-    if (this.over) return; this.over = 'done'; const w = this.w; w.keys.left = w.keys.right = false; this.value = v == null ? null : (this.auto ? 1 : clamp(1 - this.faults / 14, .2, 1)) * (this.o.most ?? .7); w.after_(this.data.place ? 2 : this.night ? 2.2 : 1.3, () => { this.done = w.t; this.o.finish(this.value); });
+    if (this.over) return; this.over = 'done'; const w = this.w; w.keys.left = w.keys.right = false; this.value = v == null ? null : (this.auto ? 1 : clamp(1 - this.faults / 14, .2, 1)) * (this.o.most ?? .7); const go = () => { this.done = w.t; this.o.finish(this.value); }; if (this.keeps) return w.after_(this.night ? 2.2 : 1.3, go); const stay = this.data.place ? .7 : 0; /* the end of the whole piece: it is seen for a moment */ w.after_(stay, () => { this.let8 = 1; }); afterRest(w, stay + .5, go);
   }
 
   // ---- what is seen of it ----
   frame() { const B = this.back, f = frame8(this.p); if (!B) return f; const k = (this.p - 1) / B.len; if (k >= 1) return this.p >= 6 ? f : frame8(1 + (this.p - 1 - B.len) * 5 / (5 - B.len)); return lerp(B.f, FIRST8, smooth(0, 1, k)); } /* down quickly, and then the first five in what is left of it */
   show(dt) {
     const w = this.w, b = w.b; if (this.state === 'place') return; const f = this.f = this.frame(), P = this.place; if (!P.was8) { P.was8 = 1; const own = P.own; P.own = (w, q, g) => { this.sway(q, g); own?.(w, q, g); }; } this.breath = (this.breath || 0) + dt;
-    b.clip5 = { f, place: P, own: this, loud: 0, join: this.data.place ? 1 : 0 }; this.ring?.dance(this, f, dt);
+    b.clip5 = { f, place: P, own: this, loud: 0, join: this.data.place ? 1 : 0, stands: !!this.small && this.state === 'ready', rest: !!this.let8 }; if (b.clip5.stands) b.face = this.stand.face; if (this.let8 && this.sits && b.worn?.was) b.restSeat = lap8(w, b); this.ring?.dance(this, f, dt);
   }
   // held still, she breathes; a wrong key begins another move and lets go of it; and what comes next stirs when nobody has come for it
   sway(q, f) {

@@ -7,6 +7,7 @@ import { Top5, TopHeart5 } from './chapter5-top.js';
 import { begins5, frame5 } from './chapter5-clip.js';
 import { Phrase6, PHRASES6 } from './chapter6-phrase.js';
 import { FIRST6, SUNG6 } from './chapter6-clip.js';
+import { afterRest } from './rest.js';
 
 const WIDE = { left: -2.45, right: 6.15 }; /* how far the middle of her goes to each side of where she begins, over the whole of it. Reeds takes the left edge from -1.55 to here */
 const more = Run => class extends Run {
@@ -17,9 +18,11 @@ const more = Run => class extends Run {
   finish() { // Ebb is over, and she is standing open with her arms wide
     if (this.over || this.inner5) return; super.finish(); const E = this.inner5, w = this.w, kind = this.data.kind, by = kind === 'heart' || this.data.heart; if (!E) return; E.data.then = { key: 'left', word: 'the wind,' }; const over = w.after_;
     E.finish = () => { if (E.over) return; const at = begins5(w, frame5(45.999), E.place); E.over = 'done'; this.k6 = this.six6; const I = this.inner5 = new Phrase6(w, this.id, { ...PHRASES6.reeds, pulses: [1, 35], pace: SUNG6, cue: null, off: {}, by: 0, marks: 0, from: 1, heart: by ? 1 : 0, kind, place: { x: at.x, z: at.z, ref: FIRST6, turn: 0, scale: 1 } }, { ...this.o, finish: () => {} }); I.outer = this; if (TUNE.pressMode) I.virtual = { space: true };
-      I.six = this.six6; const end = I.finish.bind(I); I.finish = v => { if (I.over) return; end(v); this.over = 'done'; w.keys.left = w.keys.right = false; w.after_(1.6, () => { this.done = w.t; w.wind6 = null; this.o.finish(null); }); }; };
+      I.six = this.six6; const end = I.finish.bind(I); I.finish = v => { if (I.over) return; end(v); this.over = 'done'; w.keys.left = w.keys.right = false; afterRest(w, .5, () => { this.done = w.t; w.wind6 = null; this.o.finish(null); }); }; };
     void over;
   }
+  show() { if (!this.inner5 && this.stands) { const b = this.w.b; this.f = this.frame(); b.clip5 = null; if (this.state !== 'place') b.face = this.stand.face; return; } super.show(); } /* she stands until the last count before the first */
+  mark() { if (this.over) return; const w = this.w; this.over = 'done'; if (this.inner5) this.inner5.over = 'done'; w.sound.cue('off'); this.inner5 = null; w.b.clip5 = null; w.b.release(); w.wind6 = null; afterRest(w, .5, () => this.o.finish(null)); }
   view() { const w = this.w; if (this.inner5?.asks6 && !this.inner5.heart) return w.hold_([[{ x: this.inner5.place.x, z: w.b.z }, 2.3, 1.4]], .46); return super.view(); }
   telling() { const T = super.telling(); return T?.[0] === 'They are going to the lifts.' ? ['They are getting out of your way.', T[1]] : T; }
 };

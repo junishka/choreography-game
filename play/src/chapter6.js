@@ -18,11 +18,11 @@ import { ENDINGS6, CLOSE6 } from './chapter6-words.js';
 import { SETS6, CARDS6, life, hall, kitchen, hole, inHole, again as over6, easel, strips, seat6, windBehind, windOver, tea, hairs, light6 } from './chapter6-sets.js';
 import { PEOPLE6, PORTERS6, PUPILS, details6, folds6, shakes6, sleeve6, tremble } from './chapter6-people.js';
 import { flat } from './chapter2-people.js';
-import { wear5, begins5 } from './chapter5-clip.js';
+import { begins5 } from './chapter5-clip.js';
 import { strip5 as slip5 } from './chapter5-phrase.js';
 import { Phrase6, PHRASES6, Tape6, TAPE6, fits6, strip6 as slip6 } from './chapter6-phrase.js';
 import { Find6, FINDS } from './chapter6-find.js';
-import { frame6, bend6, FIRST6 } from './chapter6-clip.js';
+import { frame6, bend6, wear6, bare6, FIRST6 } from './chapter6-clip.js';
 import { Top6, TopHeart6 } from './chapter6-top.js';
 import { listen3 } from './chapter3-phrase.js';
 import { BY_HEART } from './heart.js';
@@ -56,9 +56,9 @@ const everybody = w => [w.b, ...Object.values(w.people || {}).map(P => P.b)];
 
 // ---- the closing card ----
 const showing = (id, memory, music) => ({ id, memory,
-  dress(w) { endWatch6(w); w.fall6 = null; for (const b of everybody(w)) { b.clip5 = b.clip5Was = b.clip5Fade = null; b.clip5Cut = true; b.reed6 = null; if (b.soft3) b.soft3.cut = null; } w.walks5 = {}; w.dance6 = music; for (const n of ['Hedda', 'Ruth', ...PORTERS6]) if (w.people[n]) { w.people[n].gone = 0; w.people[n].sits = null; } const A = w.set.at; if (w.people.Ruth) w.people.Ruth.sits = A.ruth; w.chairs6 = { hedda: { ...A.hedda }, ruth: { ...A.ruth } }; w.quick6 = 1; },
+  dress(w) { endWatch6(w); w.fall6 = null; for (const b of everybody(w)) { bare6(b); b.reed6 = null; } w.walks5 = {}; w.dance6 = music; for (const n of ['Hedda', 'Ruth', ...PORTERS6]) if (w.people[n]) { w.people[n].gone = 0; w.people[n].sits = null; } const A = w.set.at; if (w.people.Ruth) w.people.Ruth.sits = A.ruth; w.chairs6 = { hedda: { ...A.hedda }, ruth: { ...A.ruth } }; w.quick6 = 1; },
   stands(w) { const S = w.watch6, A = w.set.at, L = Object.entries(S.on).map(([n, s]) => [n === 'Berit' ? w.b : w.people[n].b, s]); if (w.people.Ruth) L.push([w.people.Ruth.b, A.ruth]); PORTERS6.forEach((n, i) => { if (!S.on[n] && w.people[n]) L.push([w.people[n].b, A.line[i]]); }); w.settle6(); w.quick6 = 0; if (S.D.sits) { const h = w.people.Hedda; h.sits = { ...S.on.Hedda, y: .45 }; h.b.chair = h.b.want.chair = 1; } return L; },
-  end(w) { endWatch6(w); w.fall6 = null; w.dance6 = null; w.walks5 = {}; for (const P of Object.values(w.people)) P.sits = null; } });
+  end(w) { endWatch6(w); w.fall6 = null; for (const b of everybody(w)) bare6(b); w.dance6 = null; w.walks5 = {}; for (const P of Object.values(w.people)) P.sits = null; } });
 const SHOWINGS = { restore: showing('reeds-restored', .1, 'reeds-certain'), leave: showing('reeds-left', 1, null), remake: showing('reeds-remade', .1, 'reeds-remade') };
 export function closing6(tale, sheet, again) {
   if (!SIX) return false; if (the6) { the6.said = null; the6.next = ''; } /* the last thing her back said is on the page. Beside her it lay over the card's first button */ const { c, el } = sheet('close', '6. Reeds'), way = tale.get('reeds'); el('p', '', ENDINGS6[way] || ''); el('p', '', CLOSE6.knee); c.append(eightPairs(6)); el('p', 'last', CLOSE6.last);
@@ -74,9 +74,9 @@ export function before6(l, w) { return SIX && l.tags.by ? waits(l, w) || null : 
 const ROUND = [['Wen', -.72, -.85, .30], ['Mags', .66, -1.0, .22], ['Oskar', 1.36, -.8, .42], ['Porter1', -2.1, -.1, .26], ['Porter2', 2.04, -.05, .36], ['Porter3', -1.42, .72, .48]];
 function six(w, B, row) {
   const wide = w.shown?.apart || 1, A = w.set.at, G = { wait: 0, sway: null, spots: {} }; for (const [i, [n, x, z, late]] of ROUND.entries()) { const P = w.people?.[n]; if (!P || P.gone) continue; const at = row ? A.line[i] : null, place = { x: (B?.place?.x ?? 0) + x * wide, z: (B?.place?.z ?? 0) + z, ref: FIRST6, turn: 0, scale: P.b.scale, small: .3 }; if (at) { const s = begins5(w, FIRST6, { ...place, x: at.x, z: at.z }); place.x = at.x * 2 - s.x; place.z = at.z * 2 - s.z; } G.spots[n] = { place, late, at }; place.own = (w_, q) => { const S = G.sway, k = S && (i === 0 || i === 3) ? Math.sin(clamp(S.t / .9) * Math.PI) * .16 * S.d : 0; bend6(w_, q, Math.sin(w.t * 1.7 + i * 2.2) * .012 + k); if (G.hands) { const [a, c] = tremble(w.t, i * 1.9); for (const j of ['lHand', 'lIndex', 'lPinky', 'lThumb']) { const o = w.m.i[j] * 3; q[o] += a * 7 * G.hands * (.5 + i % 3 * .3); q[o + 1] += c * 5 * G.hands; } } }; }
-  G.there = dt => { let all = true; G.wait += dt; for (const n in G.spots) { const P = w.people[n], s = G.spots[n], to = s.at || begins5(w, frame6(1), s.place); if (P.gone) continue; P.path = null; if (Math.hypot(P.b.x - to.x, P.b.z - to.z) < .1) { P.b.face = to.face; continue; } all = false; if (!w.walks5?.[n]) go5(w, n, { ...to, v: 1.25, t: 6 }); } return all || G.wait > 14; };
+  G.there = dt => { let all = true; G.wait += dt; for (const n in G.spots) { const P = w.people[n], s = G.spots[n], to = s.at || begins5(w, frame6(1), s.place); if (P.gone) continue; P.path = null; if (Math.hypot(P.b.x - to.x, P.b.z - to.z) < .1 && !w.walks5?.[n] /* and has come to a stop there */) { P.b.face = to.face; continue; } all = false; if (!w.walks5?.[n]) go5(w, n, { ...to, v: 1.25, t: 6 }); } return all || G.wait > 14; };
   G.lean = k => { G.sway = { t: 0, d: k === 'left' ? -1 : k === 'right' ? 1 : .4 }; };
-  G.dance = (B, on, dt) => { if (G.sway && (G.sway.t += dt) > .9) G.sway = null; if (B.state === 'place') return; G.hands = B.p > 32.4 && on ? smooth(32.4, 34, B.p) : 0; for (const n in G.spots) { const P = w.people[n], s = G.spots[n]; if (P.gone || w.walks5?.[n]) continue; const p = Math.max(B.p0, B.p - s.late); s.p = (s.p ?? p) + (p - (s.p ?? p)) * (1 - Math.exp(-14 * dt)); P.b.clip5 = { f: frame6(s.p, B.more), place: s.place, own: B }; P.b.going = .5; P.b.look = null; } };
+  G.dance = (B, on, dt) => { if (G.sway && (G.sway.t += dt) > .9) G.sway = null; if (B.state === 'place') return; G.hands = B.p > 32.4 && on ? smooth(32.4, 34, B.p) : 0; for (const n in G.spots) { const P = w.people[n], s = G.spots[n]; if (P.gone || w.walks5?.[n]) continue; const p = Math.max(B.p0, B.p + (B.let6 || 0) / B.pace - s.late), end = B.p1 - .001; s.p = (s.p ?? p) + (p - (s.p ?? p)) * (1 - Math.exp(-14 * dt)); s.p = Math.min(s.p, end); P.b.clip5 = { f: frame6(s.p, B.more), place: s.place, ...B.worn(s.late) }; P.b.going = P.b.clip5.stands ? 0 : .5; P.b.look = null; } };
   return G;
 }
 
@@ -95,6 +95,7 @@ export function tell6(l, { tale }) {
   if (!tale.six6) { const bark = tale.bark; tale.six6 = 1; tale.bark = function (scene, what, how) { const f = 'c06_bark_' + String(scene).replace(/-/g, '_'); try { if (this.ink?.HasFunction?.(f)) return String(this.ink.EvaluateFunction(f, [what, how], true).output || '').trim(); } catch { /* then as in every chapter */ } return bark.call(this, scene, what, how); }; seated6(tale, w); }
   X.stage = tale.get('c06_stage'); w.dance6 = null; if (t.dance && t.music && t.music !== 'off') { w.dance6 = t.music; delete t.music; } else if (t.music && t.music !== 'off' && !fits6(w, t.music, t.music === 'table-keys' ? [8, 35] : [35])) delete t.music; /* table-keys is still the phrase of the first score */
   if (w.watch6?.done && (t.learn || t.act || t.scene || t.dance || /^That's enough|^It was me/.test(text))) { if (w.watch6.id === 'reeds-restored') w.fall6 = w.watch6; endWatch6(w); }
+  if (w.hand6?.B.over && !w.bout) { const h = w.hand6; w.after_(/^(Put it down now|You can all put your hands)/.test(text) ? .5 : 0, () => { if (w.hand6 === h) w.hand6 = null; }); } /* the hands that were kept up come down as she says it */
   // what stands at the top of the page as `now:`, where the story's own is about something that is over, or that nobody is to do
   if (t.dance === 'reeds-remade') t.aim = 'Watch them all go when Hedda\'s hand goes.'; if (/^You can walk me home/.test(text)) t.aim = 'Walk home with Hedda.'; if (/^As long as a cigarette|puts the telephone back/.test(text)) t.aim = 'none'; w.says6 = l.who || null;
   // the class
@@ -169,7 +170,7 @@ if (SIX) {
 
   // ---- arriving: who is there, and what has already happened ----
   function arrive(w) {
-    const S = w.set, A = S.at, X = w.shown ||= {}; w.shownWas = w.shown; w.walks5 = {}; Object.assign(w, { watch6: null, backs5: null, sit6: null, freeze6: null, laying6: null, knocks6: null, pill6: null, play6: 0, bill6: null, phone6: null, gives6: null, wind6: null, fall6: null, fetching6: null, chairTo6: null, ambWalk6: null, wipes6: 0, chairs6: null, hands6: HANDS(), tapped6: null }); w.b.clip5 = null; w.b.step6 = null; w.b.gone6 = 0;
+    const S = w.set, A = S.at, X = w.shown ||= {}; w.shownWas = w.shown; w.walks5 = {}; Object.assign(w, { watch6: null, backs5: null, sit6: null, freeze6: null, laying6: null, knocks6: null, pill6: null, play6: 0, bill6: null, phone6: null, gives6: null, wind6: null, fall6: null, hand6: null, fetching6: null, chairTo6: null, ambWalk6: null, wipes6: 0, chairs6: null, hands6: HANDS(), tapped6: null }); w.b.clip5 = null; w.b.step6 = null; w.b.gone6 = 0;
     const P = (n, s, o) => Object.assign(w.person(n, s), o), sat = (n, s) => { const p = P(n, s); p.sits = s; p.b.seatY = s.y; p.b.chair = p.b.want.chair = 1; return p; };
     if (S !== stage) w.ambHere = false;
     if (S === life) { S.posing = X.off ? 0 : 1; delete w.layers.back; for (const s of S.seats) if (s.n) sat(s.n, { ...s, face: -Math.PI / 2 }); const H = P('Hedda', X.off ? A.talk : A.box); H.b.ground = x => { const [a, b] = S.boxAt.x; return S.boxAt.y * (H.off6 ? 0 : 1 - smooth(b - .02, b + .3, x)); }; if (X.off) H.off6 = 1; H.b.place(H.b.x, H.b.z, H.b.heading); }
@@ -197,13 +198,13 @@ if (SIX) {
     for (const n in this.people || {}) hands(this, n, this.people[n], dt);
     if (S === life && this.sit6) b.hands = { l: null, r: { p: [.44, 1.02 + .02 * Math.sin(this.t * 3), .14], dir: [1, .3, 0], palm: [0, 0, -1], curl: .7 } };
     if (this.pose6x !== b.step6) { this.pose6x = b.step6; }
-    for (const q of everybody(this)) { const own = q.clip5?.own; if (own && own !== this.watch6 && this.bout !== own && this.bout?.inner5 !== own && (own instanceof Phrase6 || own instanceof Top6 || own instanceof TopHeart6 || own.asks6)) { q.clip5 = null; q.going = 0; } wear5(this, q, dt); }
+    for (const q of everybody(this)) { const own = q.clip5?.own; if (own && own !== this.watch6 && own !== this.hand6?.B && this.bout !== own && this.bout?.inner5 !== own && (own instanceof Phrase6 || own instanceof Top6 || own instanceof TopHeart6 || own.asks6)) { q.clip5 = null; q.going = 0; } wear6(this, q, dt); }
     if (this.bout !== null) this.lasts6 = 1; for (const q of [b, h]) if (q?.step6) tread(this, q, q.step6);
     if (h) heddas(this, H, h, dt); if (R && !R.gone) R.b.stir = true;
     soft5(this, b, dt); if (h && !this.fall6 && !this.watch6?.dancing) soft5(this, h, dt);
   });
   over('touch', function (was, id, run) { const s = this.spot(id), at = this.sit6; if (!at || !s || Math.abs(s.x - at.x) > .3) return was(id, run); this.touching = id; this.touchT = 0; this.on.touch?.(id); }); /* what is in front of her where she sits is taken sitting down */
-  over('startBout', function (was, id, args, fn) { if (this.watch6) endWatch6(this); this.touching = null; this.sit6 = null; if (ours(this)) this.b.want.chair = 0; return was(id, args, fn); });
+  over('startBout', function (was, id, args, fn) { if (this.watch6) endWatch6(this); this.touching = null; this.sit6 = null; this.hand6 = null; if (ours(this)) this.b.want.chair = 0; return was(id, args, fn); });
   over('playDance', function (was, id, memory) { if (!begin6(this, id, memory, this.dance6)) was(id, memory); });
   function aside(w) { // Berit is walked at somebody who only stands there: they step back out of the way
     const b = w.b, K = w.keys, dir = (K.right ? 1 : 0) - (K.left ? 1 : 0) || Math.sign(w.path ? w.path.x - b.x : 0); if (!dir || w.watch6 || w.bout?.owns?.()) return; for (const [n, P] of Object.entries(w.people || {})) { const q = P.b, dx = q.x - b.x; if (P.gone || P.sits || n === 'Pell' || w.set === life && !w.shown.off || w.set === hall || w.walks5[n] || q.clip5 || dx * dir < 0 || Math.abs(dx) > 1.3 || Math.abs(q.z - b.z) > .5) continue; if (w.path && Math.abs(w.path.x - b.x) < Math.abs(dx) - .5) continue; go5(w, n, { x: q.x, z: Math.max(w.set.z[0] - .2, b.z - .8), face: dx > 0 ? Math.PI : 0, v: 1.1 }); }
@@ -234,13 +235,13 @@ if (SIX) {
     if (b.reeds6 !== P) b.reeds6 = P; if (Math.abs(lean) + Math.abs(Rd.z) > .002) bend6(w, b.pose, lean, Rd.z);
     folds6(w, b, D.free); const out = Math.max(D.free.l, D.free.r); sleeve6(w, b, (.55 + .5 * (S?.sleeves || 0)) * (1 - D.free.r)); if (S?.sleeves) sleeve6(w, b, S.sleeves * .9, 'r'); if (D.free.l > .3) shakes6(w, b, { l: D.shake * 1.5 * D.free.l }); void out; void I; void A;
     // the restored one is danced over the top of all that, and comes out of it and goes back into it gently
-    const F = S?.dancing ? S : w.fall6; if (F?.dancing) { if (F !== S) { F.k6 -= dt / 1.1; if (F.k6 <= 0) { w.fall6 = null; return; } } else F.k6 = Math.min(1, (F.k6 || 0) + dt / .8); const n = b.pose.length, a = F.was6 ||= new Float32Array(n); a.set(b.pose); const c = F.dancing.chair; restored6(w, b, F.dancing.p, F, c); const u = smooth(0, 1, F.k6); if (u < 1) b.pose.set(w.passage.mix(a, b.pose, u, F.mix6 ||= new Float32Array(n))); }
+    const F = S?.dancing ? S : w.fall6; if (F?.dancing) { if (F !== S || S.lets) { F.k6 -= dt / 1.1; if (F.k6 <= 0) { w.fall6 = null; return; } } else F.k6 = Math.min(1, (F.k6 || 0) + dt / .8); const n = b.pose.length, a = F.was6 ||= new Float32Array(n); a.set(b.pose); const c = F.dancing.chair; restored6(w, b, F.dancing.p, F, c); const u = smooth(0, 1, F.k6); if (u < 1) b.pose.set(w.passage.mix(a, b.pose, u, F.mix6 ||= new Float32Array(n))); }
   }
   // one foot over the tape, and then the other. s: which step it is (i), how far the foot is up (lift) and how far it has gone over (go)
   function tread(w, b, s) {
     const q = b.pose, I = w.m.i, K = b.scale || 1, set = (n, v) => { const i = I[n] * 3; for (let k = 0; k < 3; k++) q[i + k] = v[k] * 1000; }, land = i => i < 0 ? s.x - .06 - (i % 2 ? .03 : 0) : s.x + .3 + i * s.one, ease = smooth(0, 1, s.go), foot = i => { const c = i % 2 ? 'r' : 'l', now = s.i % 2 ? 'r' : 'l', last = c === now ? land(s.i - 2) : land(s.i - 1); return c === now ? { x: lerp(last, land(s.i), ease), y: .24 * s.lift * (1 - ease * ease) * K, on: 0 } : { x: last, y: 0, on: 1 }; }, F = { l: foot(0), r: foot(1) }, up = s.lift * (1 - ease), st = s.i % 2 ? 'l' : 'r', mid = (F.l.x + F.r.x) / 2, px = lerp(mid, F[st].x + .05, .55 * smooth(0, .6, up)); b.x = px; b.z = s.z; b.vx = b.vz = 0; b.heading = b.face = 0; b.lock = { l: null, r: null };
     const p = I.pelvis * 3, dx = px * 1000 - q[p], dz = s.z * 1000 - q[p + 2], low = -clamp(Math.abs(F.l.x - F.r.x) - .2, 0, .4) * 90 - 12; for (let i = 0; i < q.length; i += 3) { q[i] += dx; q[i + 2] += dz; q[i + 1] += low; }
-    const g = (b.gy || 0) * 1000; for (const c of 'lr') { const f = F[c], h = [0, 1, 2].map(i => q[I[c + 'Hip'] * 3 + i]), z = h[2] + (c === 'l' ? -12 : 12), tip = c === st ? 0 : .3 * up, an = [f.x * 1000 - 60 * K, g + 85 * K + f.y * 1000 + tip * 60, z], [kn, to] = ik(h, an, 401 * K, 392 * K, [1, .1, 0]), d = [to[0] / 1000, to[1] / 1000, to[2] / 1000]; set(c + 'Knee', kn.map(v => v / 1000)); set(c + 'Ankle', d); set(c + 'Heel', [d[0] - .05 * K, d[1] - (.065 - tip * .1) * K, d[2]]); set(c + 'Toe', [d[0] + .16 * K, d[1] - (.07 + tip * .18) * K, d[2]]); } b.stir = true;
+    const g = (b.gy || 0) * 1000; for (const c of 'lr') { const f = F[c], h = [0, 1, 2].map(i => q[I[c + 'Hip'] * 3 + i]), z = h[2] + (c === 'l' ? -12 : 12), tip = c === st ? 0 : .3 * up, an = [f.x * 1000 - 60 * K, g + 85 * K + f.y * 1000 + tip * 60, z], [kn, to] = ik(h, an, 401 * K, 392 * K, [1, .1, 0]), d = [to[0] / 1000, to[1] / 1000, to[2] / 1000]; set(c + 'Knee', kn.map(v => v / 1000)); set(c + 'Ankle', d); set(c + 'Heel', [d[0] - .05 * K, d[1] - (.065 - tip * .1) * K, d[2]]); set(c + 'Toe', [d[0] + .16 * K, d[1] - (.07 + tip * .18) * K, d[2]]); } b.stir = true; (b.trod6 ||= new Float32Array(q.length)).set(q);
   }
 
   // ---- how near we are ----

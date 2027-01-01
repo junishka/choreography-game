@@ -1,5 +1,5 @@
 // Finding what comes next (chapter six). Hedda shows nothing, so before each of the three rounds in the kitchen Berit looks for the next move herself, in front of the one person who knows it.
-// Ruth taps how long it is on the table. Berit stands in the pose the last move ended in. AN ARROW HELD: she marks one thing that could follow, half size. Let go of, she comes back to the pose. She moves for nothing else.
+// Ruth taps how long it is on the table. Berit stands at the cross, and as the tapping begins she goes into the pose the last move ended in, and stays in it: that is what the looking is about. When it is found she comes to rest, and then they talk. AN ARROW HELD: she marks one thing that could follow, half size. Let go of, she comes back to the pose. She moves for nothing else.
 //   FINDS     n: how many pulses Ruth taps. p0: the pulse of Reeds she stands at the beginning of. quiet: from this tap on Ruth hardly touches the table. tries: what can be tried
 //     key     the arrow. The right one has the arrow the dance has there, where the dance has one
 //     frames  of motion.json, danced evenly over so many pulses (n). The right one has none: it is Reeds itself, from p0 on. turn: which way round it is put down, in degrees
@@ -16,6 +16,7 @@ import { begins5 } from './chapter5-clip.js';
 import { step5, at5 } from './chapter5-move.js';
 import { frame6, place6, bend6, LEARN6 } from './chapter6-clip.js';
 import { tap6 } from './chapter6-air.js';
+import { afterRest } from './rest.js';
 import { sheet, arrow, text, rows, fell, INK6, RED6, PALE6, SLIP6 } from './chapter6-phrase.js';
 
 const MARK = .34, REST = 3, ARROWS = ['left', 'right', 'up', 'down'], NUM = { 4: 'four', 7: 'seven' };
@@ -35,7 +36,7 @@ export const FINDS = {
 
 export class Find6 {
   constructor(w, id, data, o) {
-    Object.assign(this, { w, id, data, o, find6: 1, asks6: 1, state: 'place', tried: {}, cur: null, on: null, idle: 0, beat: -1.2, hinted: 0, queue: [], back: 0, note: '', over: null, auto: null, waits: 0, fly: 0 });
+    Object.assign(this, { w, id, data, o, find6: 1, asks6: 1, state: 'place', tried: {}, cur: null, on: null, idle: 0, beat: -2.3, hinted: 0, queue: [], back: 0, note: '', over: null, auto: null, waits: 0, fly: 0 });
     Object.assign(this, { started: true, holding: false, seq: [], prints: [], pairs: [], changes: [], offs: 0, stage: 0, taught: 0, memory: .55, paint: 0 }); /* what the rest of the game asks of any round */
     w.b.release(); if (w.sound.playing?.('table-keys')) w.sound.cue('off'); /* her tapping has to be heard by itself */ w.wind6 = null; w.play6 = 1;
     this.f0 = frame6(data.p0); this.place = { ...place6(w, 'find'), own: (w_, q) => this.stir(w_, q) }; this.place.z -= data.back || 0; /* it is all in the feet, and the slip would lie over them */ this.startAt = this.stand = begins5(w, this.f0, this.place);
@@ -69,7 +70,7 @@ export class Find6 {
     if (this.state === 'place') {
       const S = this.stand, dir = w.keys.left || w.keys.right; this.near = Math.abs(S.x - b.x) < .55; if (!this.auto && (!this.near || dir)) this.last_ = null; else if (step5(w, b, this.last_ ||= { ...S, v: 1.1 }, dt) && at5(b, S) && here) { this.state = 'try'; this.idle = 0; } return;
     }
-    if (this.state === 'found') { this.fly = Math.min(1, this.fly + dt / .7); this.t += dt; if (this.cur && (this.t > 1.3 || !this.held() || this.auto)) this.home(); if (this.t > 2.6 && !this.cur) this.finish(); this.show(); return; }
+    if (this.state === 'found') { this.fly = Math.min(1, this.fly + dt / .7); this.t += dt; if (this.cur && (this.t > 1.3 || !this.held() || this.auto)) { this.cur = null; this.rests = 1; } if (this.t > 2.6 && !this.cur) this.finish(); this.show(); return; }
     const c = this.held(); if (c && this.cur?.c !== c) { if (this.cur) this.home(); this.cur = { c, p: 0, v: 0 }; this.beat = 0; this.tap(0); this.note = ''; this.idle = 0; } else if (!c && this.cur) { const q = this.cur; if (!q.seen && q.p > .4) this.note = 'short'; this.home(); this.beat = -1.6; this.idle = 0; }
     this.tick(dt); const q = this.cur;
     if (q) {
@@ -83,19 +84,19 @@ export class Find6 {
     const was = Math.floor(this.beat); this.beat += dt / this.pace * (this.cur ? this.cur.v : 1); const k = Math.floor(this.beat); if (k !== was && k >= 0 && k < this.n) this.tap(k); if (!this.cur && this.beat >= this.n + REST) { this.beat = 0; this.tap(0); }
   }
   tap(k) { const w = this.w, soft = this.data.quiet != null && k >= this.data.quiet; if (this.state !== 'try') return; w.tapped6 = w.t; tap6(w, k + 1, soft ? .06 : .26); }
-  home() { this.cur = null; const b = this.w.b; this.place.small = 0; b.clip5Was = null; } /* back to the pose, in half a second, wherever she had got to */
+  home() { this.cur = null; const b = this.w.b; this.place.small = 0; b.again6 = 1; } /* back to the pose, in half a second, wherever she had got to */
   found() { this.state = 'found'; this.t = 0; this.tell('right'); this.look(this.w.b, 2.3); /* the chin */ this.at6 = this.at6 || null; }
-  finish(v = null) { if (this.over) return; const w = this.w; this.over = 'done'; w.keys.left = w.keys.right = false; w.b.marks6 = null; w.after_(.5, () => { this.done = w.t; this.look(null); this.o.finish(v); }); }
+  finish(v = null) { if (this.over) return; const w = this.w; this.over = 'done'; w.keys.left = w.keys.right = false; w.b.marks6 = null; this.rests = 1; afterRest(w, .5, () => { this.done = w.t; this.look(null); this.o.finish(v); }); }
 
   show() {
     const b = this.w.b, q = this.cur, c = q?.c, k = q ? smooth(0, .5, q.p) : 0; if (c) c.place.small = MARK * k; b.marks6 = q ? { k } : null;
-    b.clip5 = { f: !c ? this.f0 : c.right ? frame6(this.data.p0 + Math.min(q.p, c.n - .001)) : lerp(...c.frames, q.p / c.n), place: c ? c.place : this.place, own: this, loud: 0 };
+    if (q) this.began = 1; b.clip5 = { stands: !this.began && !this.taken && this.state === 'try' && this.beat < -1.7, rest: !!this.rests, f: !c ? this.f0 : c.right ? frame6(this.data.p0 + Math.min(q.p, c.n - .001)) : lerp(...c.frames, q.p / c.n), place: c ? c.place : this.place, own: this, loud: 0 };
   }
   mark() { if (this.over || this.auto) return; this.auto = true; if (this.state === 'place') { this.came = 1; this.near = 1; } }
   leave() { this.over = 'left'; this.done = this.w.t; this.w.b.marks6 = null; this.o.finish(null); }
   // a saved game: what has been tried stays crossed out, and she stands in the pose again
   kept() { return { over: !!this.over || !!this.auto || this.state === 'found', at: this.state !== 'place', tried: { ...this.tried }, hinted: this.hinted }; }
-  take({ over, at, tried, hinted }) { const w = this.w; if (over) { this.over = 'done'; w.after_(.4, () => { this.done = w.t; this.o.finish(null); }); return; } this.tried = { ...tried }; this.hinted = Math.min(1, hinted || 0); if (at) { const S = this.stand; w.b.place(S.x, S.z, S.face); w.b.face = S.face; w.b.clip5Cut = true; this.state = 'try'; this.came = 1; } }
+  take({ over, at, tried, hinted }) { const w = this.w; if (over) { this.over = 'done'; w.after_(.4, () => { this.done = w.t; this.o.finish(null); }); return; } this.tried = { ...tried }; this.hinted = Math.min(1, hinted || 0); if (at) { const S = this.stand; w.b.place(S.x, S.z, S.face); w.b.face = S.face; w.b.clip5Cut = true; this.state = 'try'; this.came = this.taken = 1; } }
   view() { const w = this.w, S = this.stand, L = [[{ x: S.x, z: S.z }, this.tries.some(t => t.turn) ? 1.45 : 1.15, .95]]; if (this.hed) L.push([this.hed.b, .5, .5]); return w.hold_(L, .46); }
 
   // ---- the slip ----

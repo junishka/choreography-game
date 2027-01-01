@@ -9,6 +9,7 @@ import { ik, armTo } from './body.js';
 import { begins5, pose5 } from './chapter5-clip.js';
 import { step5, at5 } from './chapter5-move.js';
 import { frame6, bend6, SUNG6, FIRST6, WINDS6 } from './chapter6-clip.js';
+import { START, atRest } from './rest.js';
 import { windOf } from './chapter6-air.js';
 import { fits6 } from './chapter6-phrase.js';
 import { tremble } from './chapter6-people.js';
@@ -46,9 +47,9 @@ export const WATCHED6 = {
       for (const r of S.ring) S.on[r.n] = begins5(w, FIRST6, r.place);
     },
     frame(w, S, dt) {
-      const h = w.people.Hedda.b, G = S.go, i = G.reduce((k, g, j) => S.t >= g[0] ? j : k, -1), near = G.find(g => S.t < g[0] + 1.2 && S.t > g[0] - 1.6), d = near ? S.t - near[0] : -9, last = S.t > G[2][0] + 1.1; S.up = smooth(.2, 1.3, S.t) * (last ? 1 : 1 - .75 * (smooth(-.12, .18, d) * (1 - smooth(.5, 1.1, d)))); S.shake = last ? smooth(15, 18, S.t) : near ? smooth(-1.5, -.5, d) * (d < .1 ? 1 : 0) : 0; S.way = i === 1 ? 1 : i === 2 ? 0 : -1; w.wind6 = null; void h; if (near && d > -1.4 && d < .9) { w.wind6 = { t: d / SUNG6 * .55, n: i, b: h, missed: 0 }; windOf(w).at(d / SUNG6 * .55, .6, i); }
+      const h = w.people.Hedda.b, G = S.go, i = G.reduce((k, g, j) => S.t >= g[0] ? j : k, -1), near = G.find(g => S.t < g[0] + 1.2 && S.t > g[0] - 1.6), d = near ? S.t - near[0] : -9, last = S.t > G[2][0] + 1.1; S.up = (S.lets ? 1 - smooth(0, .9, S.lets) : 1) * smooth(.2, 1.3, S.t) * (last ? 1 : 1 - .75 * (smooth(-.12, .18, d) * (1 - smooth(.5, 1.1, d)))); S.shake = last ? smooth(15, 18, S.t) : near ? smooth(-1.5, -.5, d) * (d < .1 ? 1 : 0) : 0; S.way = i === 1 ? 1 : i === 2 ? 0 : -1; w.wind6 = null; void h; if (near && d > -1.4 && d < .9) { w.wind6 = { t: d / SUNG6 * .55, n: i, b: h, missed: 0 }; windOf(w).at(d / SUNG6 * .55, .6, i); }
       for (const r of S.ring) { const P = r.n === 'Berit' ? null : w.people[r.n], b = P ? P.b : w.b; if (P?.gone) continue; let p = 1; for (const [j, g] of G.entries()) { const t = S.t - g[0] - r.late * SUNG6; if (t < 0) { if (j) p = Math.max(p, G[j - 1][2]); break; } const own = Math.min(g[2], g[1] + t / SUNG6 * (j === 2 ? .8 : 1)); if (j === 2 && !r.at) { const f = r.now ||= b.clip5?.place, s = begins5(w, frame6(9), r.place), z = { ...r.place, ref: 3177 }; const c = begins5(w, frame6(27), z); r.at = { ...z, x: r.place.x + s.x - c.x, z: r.place.z + s.z - c.z }; void f; } p = own; if (j === 2 && t / SUNG6 * .8 > 2.6) p = Math.min(34, 29.6 + (t / SUNG6 * .8 - 2.6)); }
-        const third = p >= 27, sway = Math.sin(S.t * 1.7 + r.place.x) * .012, trem = third && !r.full && S.t > 16.5 ? 1 : 0; b.clip5 = { f: frame6(third ? p : Math.min(p, 9)), place: Object.assign(third && r.at ? r.at : r.place, { own: (w_, q) => { bend6(w_, q, sway); if (trem) { const [a, c] = tremble(w.t, r.place.x * 3), m = w.m.i.lHand * 3; for (const j of ['lHand', 'lIndex', 'lPinky', 'lThumb']) { const o = w.m.i[j] * 3; q[o] += a * 5; q[o + 1] += c * 4; } void m; } } }), own: S }; if (P) b.going = .5; if (r.full) b.look = null; }
+        const third = p >= 27, sway = Math.sin(S.t * 1.7 + r.place.x) * .012, trem = third && !r.full && S.t > 16.5 ? 1 : 0; b.clip5 = { f: frame6(third ? p : Math.min(p, 9)), place: Object.assign(third && r.at ? r.at : r.place, { own: (w_, q) => { bend6(w_, q, sway); if (trem) { const [a, c] = tremble(w.t, r.place.x * 3), m = w.m.i.lHand * 3; for (const j of ['lHand', 'lIndex', 'lPinky', 'lThumb']) { const o = w.m.i[j] * 3; q[o] += a * 5; q[o + 1] += c * 4; } void m; } } }), own: S, stands: S.t < G[0][0] - START - .25 + r.late * SUNG6 /* they stand round her until she puts her hand up, and are in the first shape before it goes */, rest: S.lets > r.late * SUNG6 }; if (P) b.going = .5; if (r.full) b.look = null; }
     } },
 };
 
@@ -65,7 +66,7 @@ function gather(w, S, dt) {
 export function watch6On(w, dt) {
   const S = w.watch6, F = w.finale; if (!S) return; const mine = F?.kind === 'watched6', skip = mine && F.t >= F.len;
   if (!S.ready) { if (skip) { w.settle6?.(); S.ready = 1; S.t = S.D.len; S.done = w.t; w.finale = null; if (S.id === 'reeds-warped') endWatch6(w); else S.skipped = 1; return; } if (!gather(w, S, dt)) return; }
-  if (S.skipped) return; if (skip) S.t = S.D.len; S.t += dt; S.D.frame(w, S, dt); if (S.done) return; if (mine) F.t = Math.min(F.len, S.t); if (S.t >= S.D.len) { S.done = w.t; if (mine) w.finale = null; if (S.id === 'reeds-warped') endWatch6(w); } /* the other three are held, as they are at the end, until the page says that it's over */
+  if (S.skipped) return; if (skip) S.t = S.D.len; S.t += dt; if (S.lets) S.lets += dt; S.D.frame(w, S, dt); if (S.done) return; if (mine) F.t = Math.min(F.len, S.t); if (S.t >= S.D.len) { if (w.again && !(S.lets > .5 && atRest(w) && !w.fall6) && !(S.lets > 4)) { if (!S.lets) { S.lets = 1e-6; if (S.dancing) w.fall6 = S; } if (mine) F.t = F.len - .01; return; } /* watched from the card, no page says that it is over: they come to rest by themselves, and then it is */ S.done = w.t; if (mine) w.finale = null; if (S.id === 'reeds-warped') endWatch6(w); } /* the other three are held, as they are at the end, until the page says that it's over */
 }
 export function endWatch6(w) { const S = w.watch6; if (!S) return; w.watch6 = null; w.wind6 = null; for (const b of [w.b, ...Object.values(w.people || {}).map(P => P.b)]) if (b.clip5?.own === S) { b.clip5 = null; b.going = 0; } if (w.finale?.kind === 'watched6') w.finale = null; }
 export function watch6View(w) {
