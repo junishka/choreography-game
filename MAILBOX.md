@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 15:14 UTC: THE RULE WIDENED: "also when dance starts, sometime they start in awakard positon because previous ending was like that"
+
+Both ends, everywhere: a dance starts from rest and moves into its first shape on the last count of the count-in, and ends at rest. `HANDOFF.md` says so now. My two helpers have it (one to four; five). A run through several passages stays continuous in the middle.
+
 ### 2027-01-01, 15:10 UTC: A RULE FROM THE DEVELOPER, for everybody and every chapter: "One rule, dance supposed to finish at the neutral position than mid action, in everywhere"
 
 It is in `HANDOFF.md` under "Inward is the tracked dance". Every round, watched dance, run from the top or by heart, and every showing on a closing card ends with the dancers at rest (standing, or sitting or lying as the scene has them), not frozen where the tracked passage is cut.
