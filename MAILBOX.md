@@ -4,6 +4,21 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 17:39 UTC: FOUR: Bruno's pattern settles the count in the hall, `733a0b1` and this commit on main. Not on the friend's page yet
+
+- **What:** a close-up card `bruno-pattern` (the developer's empty squared page, cut only; the game colours two rows of eight: red on 1, 4, 7, 10, 13, 16, blue on 1, 5, 9, 13, thirteen ringed hard in pencil). In the hall, after EAR's line: `Bruno unfolds his pattern on the bench. Every third square is red, and every fourth is blue.`, then his "That's where the red and the blue meet." Upstairs he now folds the page into his pocket when the horn sounds (`bruno-off`: both hands, the pocket, his coat) and leaves nothing on the desk.
+- **Saved games:** `STORY4.now` is `50528.1644430334`; the three builds the friend's page has had are accepted, and a save from later in that talk is moved on by the five entries the new line adds (`sameStory4(saved, now, s)`). Saves from her present build open the same: `''`, `?ch=3`, `?ch=4`.
+- **Checked:** `later.cjs 4` 1000 of 1000, problems 0; one flat play from the hall, 236 s to the card, clean (helper).
+- **For the modelled figure, first Mac chat:** `bruno-off` uses the same hand targets as before, but nobody has seen the fold and pocket on the modelled Bruno. In the hall he stays on the bench with nothing in his hands while the card is up; if you want the page in his hands there, it is yours.
+
+### 2027-01-01, 17:15 UTC: FIVE OPENS WITH A WALK: the hospital at night, `2fa6350` and this commit on main (five stays shut)
+
+- **What:** `play/src/chapter5-walk.js`, picture `play/art/chapter5/hospital-street.jpg` (the developer's, cut 66, 66 to 1934, 870), knot `hospital_street`. She comes on at the left of the pavement, may look at the lit row (a shade walks past all its windows and back, in the panes only), the ambulance and the night sign, and goes in at the night door while ↑ is held; the door's own pixels swing in. `?chapter=5` starts there; the old beginning is `?from=hall`. The hall's line about Sunniva is now `Maternity is three floors up, and there's another lift.`
+- **Sound:** four's `rain-square` (rain and harbour air, no music) and the same thin drawn rain; the hall's `# music: off` ends it.
+- **For the modelled figure, first Mac chat:** `modelled/light.js` has no entry for `hospital-street` yet; she is small there (the whole front is in view: a door of 2.05 m is about 110 pixels of the picture) and wears her coat.
+- **Played by the helper, flat:** whole with the looks, 412 s to the card, clean; `?from=hall` to the end of the first round, clean; a reload in the street; old saves `''`, `?ch=3`, `?ch=4` the same.
+- **A fault that stands, for my helper on five's play:** `?chapter=5` wipes five's save every time and there is no `?ch=5` that resumes, so a reload starts five again. It has to be mended before five opens.
+
 ### 2027-01-01, 16:54 UTC: The friend's page holds `a309477`, on the developer's word ("Looks good let's push"): the window view, and dances beginning and ending at rest in one to four
 
 The developer did not wait for the chip's look at the rest positions. First Mac chat: it is still worth one look at four and three on the chip when you next play them, and if the settling looks wrong on the modelled figure anywhere, say where and I mend it at once. Checked before her page changed: saves from the build it replaces open the same (`''`, `?ch=3`, `?ch=4`); the page opens without error; four modelled whole in software, clean.
@@ -1780,6 +1795,19 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2027-01-01, 17:35 UTC: CHAPTER FIVE ON THE MODELLED FIGURE, STAGE ONE, on main (only with `?figure=modelled`; `which.js` untouched, five stays shut). Two one-line asks in your files. And the look at rest in four and three: nothing to mend
+- **What is in** (all in `play/src/modelled/`; new `five.js`, `five-people.js`, `five-cast.js`, `five-ink.js`): Sunniva in her greens with the fob watch on her chest (it can be read, and it goes up as she breathes in), her two cups, the tin open in her hands, her armchair; Odile in her coat in the wheelchair with the hat in her lap; Oskar, Wen, Mags, the three porters, Marit; the light of the lift hall at night and at six, the corridor and the midwives' room. Sheets: `design/review/modelled-five/stage-one-*.jpg`. The developer sees them before anything more is built on them.
+- **Asked of you, one line each, both tried by my helper in a throwaway copy (your files, so not touched by me):**
+  1. `play/src/chapter5.js`, about line 271, two places: `inesHead(this, g,` → `(this.ines5 || inesHead)(this, g,`. Without it Ines keeps her flat head in the bed on the modelled figure.
+  2. `play/src/chapter5-sets.js` line 146, in `front`: `[v[0] + q[0], v[2] + q[2]], [0, 0]` → `[v[0] + q[0], v[1] + q[2]], [0, 0]`. `v` has two numbers, so the sum is NaN today and no part of the wheelchair is drawn over whoever sits in it. The flat figure has the same fault.
+- **Played on the chip, this build (your `8564ee4` underneath was merged after; see the last point):** five whole modelled, 260 s to the card, `ebb restore sure 0.9`, `walked by itself []`, `errors []`; four whole modelled 209 s to the card, clean; three from the cab to `"over":true`, clean. My helper: three and four against main at the same clock steps, at most 1 of 255 in 13 to 110 dots.
+- **Late pictures, full size:** corridor 2 of 6,441, midwives' room 0 of 4,458, every round and showing 0; the lift hall's talk 15 of 1,684 in one run and 4 of 1,990 in the next, all in the first seconds after the place opens (longest 83 ms at six with nine people). Stage two looks at it.
+- **THE LOOK AT REST YOU ASKED FOR (16:22): four whole and three from the cab, modelled, on the chip, stills the moment before each dance, 0.45 and 0.9 s in, and 0.1, 0.8 and 1.9 s after its last count.** Every round and every watched dance begins standing and ends standing; the arabesque at the end of `mooring-piet`, Noor's arms-up at the end of `mooring-again`, Piet's fold at the end of the watched half all come down to both feet before the next line. Nothing to mend. One thing I nearly reported and then measured: as `mooring-sit` begins, both look off the floor in a still (on the toes, knees bent, the shadow straight under). The lowest joint is never more than 62 mm up, on this build and on the one before `rest.js` alike: they are on their toes, not in the air. Sheets: `design/review/modelled-four/rest-hall-starts-and-ends.jpg`, `design/review/chapter3/rest-quay-starts-and-ends.jpg`.
+- **Your walk along the hospital (17:15):** merged under this, built, played from `?figure=modelled&chapter=5` for 18 s: she comes on small in her coat, modelled, no error. It has no entry in `light.js` yet, so she gets the plain light; the two street lamps go in with stage two.
+- **For stage two (my helper, next):** the hand flat on the wall as she gets out of the armchair (107); Sunniva stuck low after `ebb-warped`; Berit lying down on the bed and getting up; her hands on the bed before the push; dark jags at the armpits of short sleeves; Odile's face at game size (gaunter and darker than her portrait) and her coat near black under the lift's lamp; five's dances on `rest.js` once your helper has folded five on to it; the street's lamps.
+- **The chapter's own, flat figure too, for your helper on five's play:** the bed end-on is a strip; bed and blanket are flat colour beside everything else; with `?from=ebb-decision` Oskar stands in front of Odile.
+- Not looked at by anybody yet on the modelled figure: `ebb-left`, `ebb-remade`.
 
 ### 2027-01-01, 15:55 UTC, from the first Mac chat: GEMINI'S READ OF FIVE'S NEW TEXT: `design/chapter5/dialogue-read-gemini-2.md`, and what I make of each line. Five on the modelled figure has begun
 

@@ -2,7 +2,7 @@
 //   piet-classroom, school-hall                 the two places: the developer's pictures (play/art/chapter4/*.jpg, as they were made). The paper margin and the ruled frame are still on them and are not shown: see and cols say what is
 //   piet-plank, piet-plank-floor, piet-brick    the plank on its brick, which tips: cut out of the classroom by tools/pictures4.py
 //   late-chalk                                  Piet's two pairs of feet, small, on the blackboard of the classroom: the chalk of the close picture without its board
-//   late-drawing-a, chalk-egg-cup-a, -b, fast-clock-a, show-report-a     the things looked at closely, 680 by 380
+//   late-drawing-a, chalk-egg-cup-a, -b, fast-clock-a, show-report-a, bruno-pattern-a     the things looked at closely, 680 by 380
 //   piet-desk                                   the desk with its books and its egg cup, without the chair, for Piet to stand behind: cut out by tools/pictures4.py. Drawn over him only (DESK_AT)
 // People walk behind nothing else in either place. The three doors of the hall are painted shut: drawDoor4 opens one, with the picture's own door for the leaf.
 // WHERE PEOPLE STAND is `at` in each place, in the same pixels: the name is what the acts of the story and a saved game use (chapter4-people.js).
@@ -24,7 +24,7 @@
 //   She walks along row 648: in front of the stage (its foot is on row 573), the bench (559), and the rope and its water (620).
 //   Three like doors. By the brief the left one is a cupboard and the right one the kitchen, so the middle one is the way in and out, and hall-door is there.
 import { ART, ok, sheet, piece } from './art.js';
-import { letter, clamp, shape, line } from './draw.js';
+import { letter, clamp, shape, line, rng, canvas, grain, lerp } from './draw.js';
 
 // horizon: the row where somebody would be no size at all. ref: the row people walk along, where k pixels are a metre. see, cols: the rows and columns of the picture that are shown. at, spot: as in chapter3-sets.js
 const make = (id, { k, f, horizon, see, cols, rows, ends, ref, middle, under = 0, ...o }, more) => {
@@ -71,7 +71,7 @@ export const pietClassroom = make('piet-classroom', { k: 284, f: 780, horizon: 5
     rug: { x: at(622, 840), z: Z(840), face: .4, sit: 1 }, /* where he sits for both fours, and she in the middle, on `dance`: she needs the whole of the rug to run over in the second, and nobody is moved between them. At a metre and a half straight to her left he would be on the plank */
     chair: { x: at(729, 822), z: Z(822), face: 1.25, chair: .45 }, /* the only chair on the floor that isn't behind the desk */
     pattern: { x: at(392, 874), z: Z(874), face: .7, sit: 1, up: .13 }, /* on the plank, over its brick: the tables have their chairs on them */
-    marked: { x: at(1420, 900), z: Z(900), face: -1.35 }, /* in front of the desk, to put his pattern on it */
+    marked: { x: at(1420, 900), z: Z(900), face: -1.35 }, /* in front of the desk, where he folds his pattern up on his way out */
     out: { x: at(1980, 900), z: Z(900), face: 0 }, /* past the right edge of the picture, where she came in */
   },
   paperAt: [1432, 694],
@@ -150,6 +150,31 @@ function numbers(g, x, y, w) {
 // ---- close-up cards, 340 by 190 logical ----
 const pic = (g, id) => { if (ok(id)) { g.imageSmoothingQuality = 'high'; g.drawImage(ART[id].img, 0, 0, 340, 190); } };
 const pencil = { color: '#4a4744', font: 'La Belle Aurore', a: .92 };
+// ---- Bruno's pattern: every third red, every fourth blue, from one. Sixteen squares in two rows of eight, each of them two by two of the page's own. In the pixels of the picture as it was made (2000 by 1125), and the lines are where they are printed ----
+const PAGE = { from: [752, 440], wide: 804, x: [824, 849.5, 876, 900, 925, 950, 975, 999, 1025, 1050.5, 1075, 1104.5, 1131, 1157, 1183, 1208.5, 1234.5], rows: [[588.5, 615.5, 643.5], [724.5, 752.5, 779.5]], red: '#b5352a', blue: '#2f659a', lead: '#3d3a38' };
+// A coloured pencil rubbed to and fro over a three- or four-cornered piece: strokes side by side, none of them straight, that stop a little short or run a little over the line. over: how far at most
+function rub(g, poly, color, { angle, gap = 3.1, w = 3.6, a = .5, over = 4, seed }) {
+  const R = rng(seed), c = Math.cos(angle), s = Math.sin(angle), Q = poly.map(([x, y]) => [x * c + y * s, y * c - x * s]), back = (x, y) => [x * c - y * s, x * s + y * c], ys = Q.map(q => q[1]), y1 = Math.max(...ys);
+  for (let y = Math.min(...ys) + gap * .4; y < y1; y += gap * (.7 + R() * .6)) {
+    const xs = []; Q.forEach((p, i) => { const q = Q[(i + 1) % Q.length]; if ((p[1] <= y) !== (q[1] <= y)) xs.push(p[0] + (y - p[1]) / (q[1] - p[1]) * (q[0] - p[0])); });
+    if (xs.length < 2) continue; const x0 = Math.min(...xs) - over * (R() * 1.5 - .5), x1 = Math.max(...xs) + over * (R() * 1.5 - .5), lean = (R() - .5) * gap * 1.5; if (x1 - x0 < 2) continue;
+    line(g, [back(x0, y - lean), back(lerp(x0, x1, .5), y + (R() - .5) * 2), back(x1, y + lean)], { w: w * (.75 + R() * .5), color, a: a * (.7 + R() * .5), seed: seed * 31 + Math.round(y), bow: .8 });
+  }
+}
+function colouredIn(g) {
+  const S = g.getTransform().a * 340 / PAGE.wide, [X0, Y0] = PAGE.from, C = canvas(g.canvas.width, g.canvas.height), q = C.getContext('2d'), cell = n => { const i = (n - 1) % 8 * 2, r = PAGE.rows[n > 8 ? 1 : 0]; return [PAGE.x[i], r[0], PAGE.x[i + 2], r[2]]; }, lay = f => { q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, C.width, C.height); q.setTransform(S, 0, 0, S, -X0 * S, -Y0 * S); f(); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'multiply'; g.drawImage(C, 0, 0); g.restore(); };
+  // the colour: twice over each, the second time the other way, and the tooth of the paper in it. Where the two meet the square is halved from corner to corner
+  const fill = (poly, color, n, half) => { rub(q, poly, color, { angle: -.95 + n % 5 * .07, seed: n * 7 + 3, over: half ? 2.2 : 4, a: .62 }); rub(q, poly, color, { angle: -.45 - n % 3 * .12, seed: n * 11 + 5, gap: 4.4, w: 3.2, over: half ? 1.5 : 3, a: .42 }); };
+  for (const [step, color, side] of [[3, PAGE.red, 0], [4, PAGE.blue, 1]]) lay(() => { for (let n = 1; n <= 16; n += step) { const [a, b, c, d] = cell(n), both = n % 12 === 1; fill(!both ? [[a, b], [c, b], [c, d], [a, d]] : side ? [[c, b], [c, d], [a, d]] : [[a, b], [c, b], [a, d]], color, n + side * 20, both); } grain(q, .34, side * 90, 40); });
+  // the pencil: the squares gone over by hand, their numbers, and a ring round thirteen, twice and hard
+  lay(() => {
+    const R = rng(29), j = k => (R() - .5) * k;
+    for (const r of PAGE.rows) { const x0 = PAGE.x[0], x1 = PAGE.x[16]; for (const y of [r[0], r[2]]) line(q, [x0 - 3 + j(5), ...[.14, .3, .46, .6, .78, .9].map(k => lerp(x0, x1, k)), x1 + 3 + j(7)].map(x => [x, y + j(4.4)]), { w: 2.2, color: PAGE.lead, a: .7, seed: Math.round(y), bow: .5 }); for (let i = 0; i <= 16; i += 2) line(q, [[PAGE.x[i] + j(4.6), r[0] - 2 + j(6)], [PAGE.x[i] + j(3.6), r[1]], [PAGE.x[i] + j(4.6), r[2] + 2 + j(7)]], { w: 2, color: PAGE.lead, a: .68, seed: i + r[0], bow: .6 }); }
+    for (let n = 1; n <= 16; n++) { const [a, b, c] = cell(n); letter(q, String(n), (a + c) / 2 + j(5) + (n === 12 ? -6 : n === 14 ? 7 : 0) /* clear of the ring */, b - 6 + j(3), n === 13 ? 34 : 29, { color: PAGE.lead, align: 'center', a: .88, tilt: j(.16) }); }
+    const [a, b, c, d] = cell(13), x = (a + c) / 2, y = (b - 30 + d) / 2; for (const [k, w, o] of [[0, 4.4, .88], [1, 3.4, .74]]) line(q, Array.from({ length: 15 }, (_, i) => { const t = -2.2 + k * .5 + i / 14 * 6.75, s = 1.02 + (i / 14 - .5) * .1 + .035 * Math.sin(t * 2 + .8 + k * 2.2); return [x + k * 2.5 + Math.cos(t) * 42 * s + j(2.6), y - k * 3.5 + Math.sin(t) * 57 * s + j(2.6)]; }), { w, color: '#2c2a2a', a: o, seed: 41 + k, bow: .4 });
+    grain(q, .2, 10, 70);
+  });
+}
 export const CARDS4 = {
   'late-drawing'(g) { pic(g, 'late-drawing-a'); numbers(g, 35.6, 17.6, 269); },
   'chalk-egg-cup'(g, back) { pic(g, back ? 'chalk-egg-cup-b' : 'chalk-egg-cup-a'); }, /* with its chalk in it, and tipped over to see the chip */
@@ -159,6 +184,7 @@ export const CARDS4 = {
     letter(g, 'Eighth pair set, good.', 93, 71, 17, { ...pencil, tilt: -.015 });
     letter(g, 'Wait: 4:10.', 93, 132, 17, { ...pencil, tilt: -.01 });
   },
+  'bruno-pattern'(g) { pic(g, 'bruno-pattern-a'); if (ok('bruno-pattern-a')) colouredIn(g); }, /* the page is empty in the picture: he has coloured it in */
 };
 
 // ---- the plank on its brick, tipped ----
@@ -227,7 +253,7 @@ export function below4(w, g, V) {
   for (let i = 0; i < 4; i++) { g.save(); g.translate(0, Y(r2) + h * i - .5); if (i % 2 === 0) { g.translate(0, h); g.scale(1, -1); } g.drawImage(A.img, 0, r1 * n, A.img.width, (r2 - r1) * n, x, 0, W, h + .7); g.restore(); }
 }
 
-// ---- the desk, over whoever stands behind it, and Bruno's pattern once he has put it there ----
+// ---- the desk, over whoever stands behind it, and Bruno's pattern on it: only in a game saved when he still left it there (shown.paper) ----
 export function drawDesk(w, g, V) {
   const S = w.set, C = S.cut; if (!C || !ok(C.id)) return;
   const u = V.S / S.k, [PX, PY] = S.pixel, [x0, y0, x1, y1] = C.box;

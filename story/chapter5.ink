@@ -18,13 +18,26 @@ VAR c05_tops = 0
 // Where the chapter has got to, for the doors: "night", "bed", "room", "things", "held", "learn", "corridor", "talk", "six", "asks", "decide", "end"
 VAR c05_stage = "night"
 
--> lift_hall ->
+-> hospital_street ->
+
+// ------------------------------------------------------------------
+=== hospital_street ===
+
+// NEW: scene hospital-street. What there is to look at on the way is in bark_hospital_street
+Sunniva Krall danced Ebb, the fourth part of Inward. She's a midwife here, on nights. You've worked in the same building for eleven years, and you've never once met her in the lift. # chapter: Ebb # scene: hospital-street # way: The hospital, Wednesday night, at twenty to one. # music: rain-square # auto # aim: Go in at the night entrance.
+
+KNEE: We could ask her another night. # auto
+
+// NEW: she goes in while the up arrow is held (play/src/chapter5-walk.js)
+* [Go in. # at: night-door # do: hold]
+
+- -> lift_hall
 
 // ------------------------------------------------------------------
 === lift_hall ===
 
 // NEW: scene lift-hall, and act lift-opens. Sunniva is in the lift from the first frame that the doors are open
-The lift comes down by itself, and opens. There's a woman in it with a cup of tea in each hand. # chapter: Ebb # scene: lift-hall # way: The hospital, Wednesday night, at ten to one. # music: off # act: lift-opens # aim: Find Sunniva, who danced Ebb.
+The lift comes down by itself, and opens. There's a woman in it with a cup of tea in each hand. # scene: lift-hall # way: The hospital, Wednesday night, at ten to one. # music: off # act: lift-opens # aim: Find Sunniva, who danced Ebb.
 
 Sunniva: Oh, no.
 
@@ -35,7 +48,7 @@ Sunniva: I can't. I've got my hands full. # act: lift-shuts
 
 HANDS: She did that with her elbow.
 
-You work in the basement here, and Sunniva Krall is a midwife, three floors up. She danced Ebb, the fourth part of Inward. # aim: Take the other lift, and go up to Sunniva.
+Maternity is three floors up, and there's another lift. # aim: Take the other lift, and go up to Sunniva.
 
 * [Take the other lift. # at: lift-two]
 
@@ -666,6 +679,24 @@ HANDS: We forgot.
 
 // ------------------------------------------------------------------
 // Said in passing. One function for each scene id. how: near, pass, touch, run, back, early, name, look, try, help, off1, off2, off3.
+
+=== function bark_hospital_street(what, how) ===
+{
+- what == "lit-windows" && how == "name":
+    Look up at the lit windows.
+- what == "lit-windows" && how == "look":
+    One row is lit, and all the rest are dark. Somebody walks past every window of it, in no hurry, and then walks back.
+- what == "ambulance" && how == "name":
+    Look at the ambulance.
+- what == "ambulance" && how == "look":
+    The ambulance has its back doors open, and nobody in it.
+    HANDS: Somebody left in a hurry. Or arrived in one.
+- what == "night-sign" && how == "name":
+    Read the night sign.
+- what == "night-sign" && how == "look":
+    “Night entrance. Ring once.” Under it somebody has added, “We heard you.”
+    HANDS: We only want to ring it twice now.
+}
 
 === function bark_lift_hall(what, how) ===
 {

@@ -15,6 +15,9 @@ import { sill } from './sill.js';
 import { SHUT } from '../body.js';
 import { turnOver } from '../front.js';
 import { joinFour } from './four.js';
+import { joinFive } from './five.js';
+import { CAST5 } from './five-cast.js';
+import { FIVE } from '../chapter5.js';
 import { Larger } from './larger.js';
 import file from 'bodies:'; // their bodies, made and packed when the game was built (make.mjs): a file beside this one
 
@@ -45,7 +48,7 @@ const NOTHING = () => {}, lies = g => { const t = g.getTransform(); return [t.a,
 const smooth = (g, R) => { const draw = CanvasRenderingContext2D.prototype.drawImage; g.drawImage = (c, ...a) => { if (!R.laid(g, c, a)) draw.call(g, c, ...a); }; return () => { delete g.drawImage; }; };
 
 export function joinModelled(w) {
-  let M, none = false; const no = e => { console.error('no modelled figure here:', e); none = true; }; try { M = new Modelled(w.m.names || window.MARKING_MOTION.joints); } catch (e) { no(e); return; } bodies.then(text => M.give(text)).catch(no); const over = (name, fn) => { w[name] = function (...a) { const was = (...b) => Object.getPrototypeOf(w)[name].apply(w, b); return fn(was, ...a); }; }, here = () => !!PLACES[w.set?.id] && !w.plainFigure && !none, noor = () => w.people?.Noor;
+  let M, none = false; const no = e => { console.error('no modelled figure here:', e); none = true; }; try { M = new Modelled(w.m.names || window.MARKING_MOTION.joints, null, FIVE ? CAST5 : {}); } catch (e) { no(e); return; } bodies.then(text => M.give(text)).catch(no); const over = (name, fn) => { w[name] = function (...a) { const was = (...b) => Object.getPrototypeOf(w)[name].apply(w, b); return fn(was, ...a); }; }, here = () => !!PLACES[w.set?.id] && !w.plainFigure && !none, noor = () => w.people?.Noor;
   over('among', (was, g, V, at, f, fig, under) => {
     if (fig !== w.figB || !here()) return was(g, V, at, f, fig, under); let o = null; fig.draw = (_, V_, pose, at_, o_) => { o = { ...o_, pose }; return true; }; try { f(null); } finally { delete fig.draw; } // what the painted one would have been asked for
     w.redraw_ = null; o.pose = hold(w, w.b, noor()?.gone ? null : noor()?.b, o.pose, o.fingers); const F = sill(w, o.pose); if (F) o.pose = F.pose; under?.(o.pose); const G = glasses(w, M), F4 = w.has4_(w.b), T = given(w) ? { letter: letter(w, w.b, 'r') } : F4?.things || overArm(w, w.b); const put = M.draw(w, V, M.people.berit, o.pose, at, { wear: o.outfit.coat ? 'coat' : 'tunic', shoes: o.outfit.shoes, fingers: G ? [0, 1].map(i => w.b.handW[i ? 'r' : 'l'] > .5 ? ROUND : o.fingers[i]) : F4 ? [o.fingers[0], F4.r] : pinch(w, clutch(w, w.b, o.fingers)), things: G ? { glasses: G.frame } : T || null, asked: asks(w, w.b), exact: F, told: told(danced(w, w.b)?.f), calm: calm(w.b), clip: danced(w, w.b) }); const strap = () => G.strap(g, put, put.things.glasses, () => near(w, put, w.b, o.pose)); if (G?.away) strap(); put(g); if (G && !G.away) strap(); hands(w, put, w.b, o.pose); w.redraw_ = put; return true; });
@@ -68,5 +71,6 @@ export function joinModelled(w) {
   over('stand', (was, g, V, b, at) => { if (!here() || b !== w.b && b !== noor()?.b) was(g, V, b, at); });
   Object.defineProperty(w, 'laid', { configurable: true, get: () => here() ? { rope: (w, g, A, B, len) => rope(w, g, A, B, len, [...HANDS.values()].flat()), turns } : null }); // asked for in chapter3.js, where the rope is drawn
   joinFour(w, M, here, calm); // Piet, and chapter four's two places
+  joinFive(w, M, here, calm); // Sunniva, Odile and the porters, and chapter five's three
   w.modelled = M; return M;
 }

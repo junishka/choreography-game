@@ -1,4 +1,4 @@
-// Chapter five, Ebb, on the same engine and in the manner of chapter3.js: its own save, ?chapter=5, and ?from= hall | corridor | room | held | night-floor | talk | six | asks | ebb-decision | lifts-again.
+// Chapter five, Ebb, on the same engine and in the manner of chapter3.js: its own save, ?chapter=5, and ?from= hospital-street | hall | corridor | room | held | night-floor | talk | six | asks | ebb-decision | lifts-again.
 // The story is story/chapter5.ink. What is danced and how is in design/chapter5/plan.md. The files: chapter5-clip (the tracked passage), -air (the breath and the other sounds), -phrase (the rounds and their slip), -bed (the two rounds without a dance), -top (from the top), -watched, -move, -people, -sets.
 // It touches nothing while another chapter is open. TO LET PLAYERS IN set SHUT5 to false: there is then a button for it on chapter four's closing card
 import { World } from './world.js';
@@ -27,6 +27,7 @@ import { BY_HEART } from './heart.js';
 import { joinBeside } from './beside.js';
 import { offerAgain } from './again.js';
 import { waits } from './walks.js';
+import { joinWalk5 } from './chapter5-walk.js'; /* the street outside the hospital */
 import { walk5, go5, soft5, step5, at5 } from './chapter5-move.js';
 import { begin5, watch5On, watch5View, endWatch5, WATCHED5 } from './chapter5-watched.js';
 import { sound5, stale, breathOf } from './chapter5-air.js';
@@ -40,6 +41,7 @@ const shelf = { get(k) { try { return localStorage.getItem(k); } catch { return 
 const alone5 = { laying_out: 'restore', herring: 'restore', letter: 'taken', mooring_noor: 'restore', envelope: 'taken', mooring_piet: 'restore', report_early: true, theory: 'knee' };
 let the5 = null; const was5 = o => () => { the5.shown = { ...the5.shown, ...o }; }, late = { ...alone5, c05_objects: 2, c05_tin: true, saw_wall: true };
 export const FROM5 = {
+  'hospital-street': ['hospital_street', 'blank', alone5],
   hall: ['lift_hall', 'blank', alone5],
   corridor: ['maternity', 'lift-hall', alone5],
   room: ['midwives_room', 'maternity-corridor', { ...alone5, c05_stage: 'bed' }],
@@ -119,7 +121,7 @@ export function tell5(l, { tale }) {
   const t = l.tags, w = the5;
   hears(w, l); if (/^Look at one more thing/.test(t.aim || '') && tale.get('c05_objects') >= 2) t.aim = AIM5.both; /* that was the second of two */
   const act = t.act, X = w.shown ||= {}, A = w.set.at, P = n => w.people?.[n], text = l.text || '', S = P('Sunniva'), go = (n, s, o = {}) => w.goes5(n, { ...s, v: 1.3, ...o });
-  if (t.scene || t.learn) w.who5 = null; if (l.who && !l.voice && l.who !== 'Berit') w.who5 = l.who; X.stage = tale.get('c05_stage'); w.dance5 = null; if (t.dance && t.music && t.music !== 'off') { w.dance5 = t.music; delete t.music; } else if (t.music && t.music !== 'off' && t.music !== 'ebb-hum' && !fits5(w, t.music)) delete t.music;
+  if (t.scene || t.learn) w.who5 = null; if (l.who && !l.voice && l.who !== 'Berit') w.who5 = l.who; X.stage = tale.get('c05_stage'); w.dance5 = null; if (t.dance && t.music && t.music !== 'off') { w.dance5 = t.music; delete t.music; } else if (t.music && t.music !== 'off' && t.music !== 'ebb-hum' && t.music !== 'rain-square' && !fits5(w, t.music)) delete t.music;
   if (w.watch5?.done && (t.learn || t.act || t.scene || t.dance || /Berit: It was a pity/.test(text) || t.aim === 'Ask Odile why she stopped Inward.' || w.watch5.id === 'ebb-warped' && l.who)) { endWatch5(w); if (S && X.odile && t.aim === 'Ask Odile why she stopped Inward.') go('Sunniva', { x: w.b.x > A.odile.x ? 6.2 : w.b.x - 1.15, z: 1.55, face: .3 }); /* to where Berit is, and in front of neither of them */ }
   if (w.watch5?.id === 'ebb-remade' && w.watch5.done && l.who && S) { S.b.hands = { l: null, r: null }; S.b.want.fold = 0; } /* they were up where Berit's back was until that had been said */
   if (S && S.sits && /Mind the lamp|Get up\. Get up/.test(text)) S.sits = null;
@@ -339,5 +341,5 @@ if (FIVE) {
   });
   // what isn't a choice yet, and is asked for all the same
   addEventListener('keydown', e => { const w = the5; if (e.key !== ' ' || e.repeat || !w || !ours(w) || w.bout || w.finale || w.watch5 && !w.watch5.done || w.nearest() || !Object.keys(w.hot).length) return; const S = w.set.spots, id = ['front-door', 'corridor-end', 'midwives-out'].find(n => S[n] && Math.abs(S[n].x - w.b.x) < .6) || Object.keys(S).find(n => Math.abs(S[n].x - w.b.x) < .45) && 'thing'; if (id && w.t - (w.early5 || -9) > 2) { w.early5 = w.t; w.remark(id, 'early'); } }, true);
-  joinBeside(W); void HOLD; void begins5; void breathAt; void midwives; void step5; void at5; void WATCHED5;
+  joinWalk5(W); joinBeside(W); void HOLD; void begins5; void breathAt; void midwives; void step5; void at5; void WATCHED5;
 }

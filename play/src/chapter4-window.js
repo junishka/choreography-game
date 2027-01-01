@@ -2,7 +2,7 @@
 // The arrows move the view, left and right and up and down, only while they are held. When it rests on a thing for a moment there is a line about it, once (story/chapter4.ink, bark_piet_classroom, window-...). Space comes away, or L, at any time.
 // Nothing waits on it and the story knows nothing of it. It is not a round: there is no bout, nobody is moved, and the keys are kept from everything else for as long as she is looking.
 //   joinWindow4(W)   from chapter4.js, when chapter four is open
-//   sameStory4(a, b) from main.js: a game saved before these lines were in the story is still taken up
+//   sameStory4(a, b, s) from main.js: a game saved before these lines were in the story is still taken up, and so is one from before Bruno's pattern in the hall
 // w.outside is there while she looks (main.js: the foot of the page and the slip at the top), and w.window4 until the room is back. Neither is in the saved game, so a page closed in the middle of it opens in the room. What has been said already is in w.shown.window4, and that is
 import { ART } from './art.js';
 import { HOW } from './how.js';
@@ -23,9 +23,14 @@ const CAB = { box: [1660, 200, 130, 200], wall: [1732, 249, 12, 7], grain: [1767
 const ID = 'window', REST = .55, GAP = 2.4, NEXT = 1.9, BLINK = 1.9, OUT = .5, AFTER = 1.2; /* seconds: resting on a thing before it is seen. Between two things. Between the lines about one. From the line about the crane until its light goes; how long it is out; and from its going until something is said about it */
 const SWALLOW = { arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right', arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down' }, $ = id => document.getElementById(id), running = () => !!$('pause')?.hidden;
 
-// The story as it was before this, in the two forms that are about: what the first player has, and the one this was made from. They differ from this one in nothing but what bark_piet_classroom says, which is no place that a saved game can be in. Only for this very story: whoever changes chapter4.ink again and wants old games kept has to look again, and write its number here
-const STORY4 = { now: '50390.450448202', before: ['47767.4071951045', '48003.4057819807'] };
-export const sameStory4 = (saved, now) => saved === now || now === STORY4.now && STORY4.before.includes(saved);
+// The story as it was before, in the forms that are about. The first two are from before this view of the window: they differ in nothing but what bark_piet_classroom says, which is no place that a saved game can be in. The third is from before Bruno unfolded his pattern in the hall. That is one line more, in the last talk of the hall, and a saved game keeps its place as a number in the row of what is said there: whatever came after the new line has moved on by as many as the line takes (`more`), and a game saved there is moved with it. One that was saved with Bruno's "That's where the red and the blue meet" on the page opens on the new line, and his follows.
+// Only for this very story: whoever changes chapter4.ink again and wants old games kept has to look again, and write its number here
+const STORY4 = { now: '50528.1644430334', before: ['47767.4071951045', '48003.4057819807', '50390.450448202'], more: { in: 'hall.0.g-5', at: 11, by: 5 } };
+export function sameStory4(saved, now, s) { // s: the saved game itself
+  if (saved === now) return true; if (now !== STORY4.now || !STORY4.before.includes(saved)) return false;
+  const { in: row, at, by } = STORY4.more, on = (_, a, n) => a + (+n > at ? +n + by : n), name = row.replace(/\./g, '\\.'); if (typeof s?.ink === 'string') s.ink = s.ink.replace(new RegExp(`("cPath":"${name}","idx":)(\\d+)`, 'g'), on).replace(new RegExp(`("previousContentObject":"${name}\\.)(\\d+)`, 'g'), on);
+  return true;
+}
 
 // ---- looking ----
 const frame = w => { const s = Math.max(ZOOM * w.H / TALL, w.W / MOST), hx = w.W / 2 / s, hy = w.H / 2 / s; return { s, x: [hx, WIDE - hx], y: [hy, TALL - hy] }; }; /* the picture ends where her view of it does */
