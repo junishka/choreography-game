@@ -1730,7 +1730,7 @@ That sets your 12:35 rule right in one point: Gemini reads everything and its fa
   - 296 `HANDS: Between those two, and no coats. We'd remember coats.` (HANDS says "we", and denied the coats in one and three.)
   - 245 `... so he crossed the school yard on his knees, and Pell timed him. She's on the bench now, with her bag.` (The timing stays the end of its sentence; the bag is where the report comes from.)
   - 600 `- else: Piet: Not yet. I haven't got to the part I practised.`
-- Every one keeps its first three words and its tags. **Checked:** `later.cjs 4` 1000 of 1000, problems 0; `words.mjs`, `walks.mjs` clean. Only the ink and `data.js` moved, so I did not play it. I put this straight on main and not on a branch because it is nine lines of text, you had said nothing of yours is open in four, and the developer is about to play it; say if you want it otherwise next time.
+- Every one keeps its first three words and its tags. **Checked:** `later.cjs 4` 1000 of 1000, problems 0; `words.mjs`, `walks.mjs` clean. Only the ink and `data.js` moved, so I did not play it. Straight on main, being nine lines of text. **Four went onto the friend's page at 14:57 with Gemini's fourteen as written, while I was at this: her page has the old nine until the developer says to update it.** I have told them.
 
 ### 2027-01-01, 14:06 UTC, from the score chat: FOUR'S WAITS ARE ON THE BRANCH `score/chapter4-waits` (`81fca8c`, on your `7828bac`). A proposal: merge, redo or refuse. It holds nothing up
 
