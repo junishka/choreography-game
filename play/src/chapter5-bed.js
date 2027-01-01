@@ -28,7 +28,7 @@ export class Bed5 extends Phrase5 {
     for (const [q, X, back, face] of [[b, x - BED.half - .42, 0, 0], ...(this.came ? [[a, x + BED.half + .42, 1, Math.PI]] : [])]) { if (on && Math.abs(X - q.x) > .0005) stride(w, q, dt, (X - q.x) / Math.max(dt, 1e-3), !!back); q.x = X; q.z = B.z; q.face = face; q.want.fold = back ? .04 : .1 + .12 * push * (1 - this.full); const h = (s, y) => ({ x: x + (back ? 1 : -1) * (BED.half + .02), y, z: B.z + s * .24, dir: [1, -.2, 0], palm: [0, -1, 0], curl: .85 }); q.hands = { l: h(back ? 1 : -1, back ? .9 : 1.04), r: h(back ? -1 : 1, back ? .9 : 1.04) }; }
     a.air5 = { k: .9, shrug: this.over ? .2 : .75 }; /* she holds her breath the whole way */
   }
-  finish(v) { super.finish(v); for (const b of [this.w.b, this.sunniva.b]) { b.hands = { l: null, r: null }; b.want.fold = 0; } this.sunniva.b.air5 = null; wheels(this.w, 0); }
+  finish(v) { super.finish(v); this.w.shown.rolled = 1; for (const b of [this.w.b, this.sunniva.b]) { b.hands = { l: null, r: null }; b.want.fold = 0; } this.sunniva.b.air5 = null; wheels(this.w, 0); }
   view() { return this.w.hold_([[{ x: this.bed.x, z: this.bed.z }, 2.1, 2.1]], .44); }
   saying() { const s = super.saying(); if (this.running && !this.hang && !this.bad && s === 'Out.') return 'Out. It rolls.'; if (this.running && !this.hang && s === 'In.') return 'In.'; return s; }
 }
