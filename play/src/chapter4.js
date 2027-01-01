@@ -175,11 +175,11 @@ function rightDoor(w) {
 }
 // Neither goes first, and so they go in at it one behind the other. Bruno has only just seen it: he is at the shoes when they are through, takes up what they forgot, and runs
 function together(w) {
-  const P = w.people, X = w.shown, D = w.set.at, who = X.who; for (const [n, h] of [['Piet', 'way2'], ['Noor', 'way1']]) if (P[n]?.gone) { P[n].gone = 0; P[n].b.place(D[h].x, D[h].z, D[h].face); P[n].b.face = D[h].face; } /* opened again at this line */
+  const P = w.people, X = w.shown, D = w.set.at, who = X.who, k = w.tog4 = (w.tog4 || 0) + 1, mine = () => w.tog4 === k; /* a page opened again at this line tells it twice, and it is the second that counts */
   Object.assign(who, { Piet: 'gone', Noor: 'gone', Bruno: 'gone' }); /* and a page opened again after it doesn't find them waiting there */
   const at = n => !P[n] || P[n].gone || !walking4(w, n) && P[n].b.z > 0 && Math.abs(P[n].b.x - D.door1.x) < 1.2, go = n => { if (P[n]) P[n].b.hands = { l: null, r: null }; through(w, n, 1, { gone: 1 }); };
-  when(w, () => at('Piet') && at('Noor'), () => { go('Piet'); w.after_(.55, () => go('Noor')); });
-  const B = P.Bruno; if (!B || B.gone) return; when(w, () => P.Noor?.door4 === 1 || P.Noor?.gone, () => go4(w, 'Bruno', 'shoes', { v: 2.4, last: 'gone', then: () => { const b = B.b, lay = (x, y) => ({ x: D.door1.x + x, y, z: D.door1.z + .12, dir: [.3, -1, 0], palm: [0, 0, -1], curl: .8 }), l = lay(.80, .13), r = lay(1.18, .13);
+  when(w, () => at('Piet') && at('Noor'), () => { if (!mine()) return; go('Piet'); w.after_(.55, () => go('Noor')); });
+  const B = P.Bruno; if (!B || B.gone) return; when(w, () => P.Noor?.door4 === 1 || P.Noor?.gone, () => mine() && go4(w, 'Bruno', 'shoes', { v: 2.4, last: 'gone', then: () => { const b = B.b, lay = (x, y) => ({ x: D.door1.x + x, y, z: D.door1.z + .12, dir: [.3, -1, 0], palm: [0, 0, -1], curl: .8 }), l = lay(.80, .13), r = lay(1.18, .13);
     b.do({ len: .95, fold: [[.42, b.foldFor(r, 1)], [.56, b.foldFor(r, 1)], [.95, 0]], l: [[.42, l], [.56, l], [.95, null]], r: [[.42, r], [.56, r], [.95, null]], at: [[.5, () => { B.hold = 'shoes4'; w.sound.foot('boards', .2); }]], then: () => through(w, 'Bruno', 1, { gone: 1, v: 2.4 }) }); } }), 20);
 }
 // Pell's bag stands by the end of the bench. The report is taken out of it, and at the end the bag goes too
@@ -370,7 +370,7 @@ if (FOUR) {
   over('dancing', function (was, dt) {
     was(dt);
     if (!ours(this)) return;
-    if (this.shownWas !== this.shown) { this.shownWas = this.shown; this.keep4 = this.shown.keep4 || null; /* a game opened again while Noor has her by the wrist: they are as they were */ if (!this.shown.who) this.shown.who = null; if (!this.bout) { this.bruno4 = null; const held = Object.values(this.people || {}).map(q => [q.name, q.hold]); place4(this); for (const [n, h] of held) if (this.people[n]) this.people[n].hold = h; if (this.shown.plank) { const P = this.people.Bruno; P.b.want.sit = P.b.sit = 0; } } else if (!this.people?.Piet) place4(this); }
+    if (this.shownWas !== this.shown) { this.shownWas = this.shown; this.keep4 = this.shown.keep4 || null; /* a game opened again while Noor has her by the wrist: they are as they were */ if (!this.shown.who) this.shown.who = null; if (!this.bout) { this.bruno4 = null; const held = Object.values(this.people || {}).map(q => [q.name, q.hold]), door = this.set.doors && /^They get to it together/.test(window.MARKING?.line?.text || '') && this.shown.who; if (door) Object.assign(door, { Piet: 'way2', Noor: 'way1', Bruno: 'bench1' }); place4(this); for (const [n, h] of held) if (this.people[n]) this.people[n].hold = h; if (door) together(this); if (this.shown.took4 && !this.shown.bag4 && this.people.Pell && !this.people.Pell.gone) this.people.Pell.hold = 'report4'; if (this.shown.plank) { const P = this.people.Bruno; P.b.want.sit = P.b.sit = 0; } } else if (!this.people?.Piet) place4(this); }
     const b = this.b, D = this.set.dance, X = this.shown || {}, P = this.plankState, B = this.bout, ps = Object.values(this.people || {}).filter(q => !q.gone);
     this.doorO4.forEach((_, i) => { const n = ps.some(q => q.door4 === i && this.set.doors && Math.abs(q.b.x - this.set.at['door' + i].x) < .8 && q.b.z < 1.2); /* open for whoever is on the way through it, and shut again behind them */ this.doorO4[i] += clamp((n ? 1 : 0) - this.doorO4[i], -dt / .5, dt / .35); });
     watch4On(this, dt); acts4(this, dt); aside4(this); walk4(this, dt); seat4(this, dt); heard4In(this); turn4(this); if (this.set.plank) onPlank(this, dt); late(this);
