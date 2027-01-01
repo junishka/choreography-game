@@ -6,6 +6,7 @@ const NAMES = 'Berit KNEE SPINE BREATH HANDS EAR'.split(' ');
 // who speaks, and the last line that is said, or the last words a player chooses
 // also: a second file of the chapter. set: other things decided before it, each with what it may be. join: a line that the game answers by going to another knot, once, until a variable is true (play/src/chapter4.js, tell4)
 const CHAPTERS = {
+  2: { who: 'Casimir Pell Mags Oskar Wen Driver', last: 'EAR: Thirteen.', decision: 'herring', before: { laying_out: 3 }, set: { told: ['unknown', 'shoes', 'knee'], facing: ['home', 'out', 'his'] }, least: 600 },
   3: { who: 'Noor', last: 'EAR: You do that when you\'re about to go on.', decision: 'mooring_noor', before: { laying_out: 3, herring: 3 }, set: { letter: ['taken', 'read', 'left'] }, least: 600 },
   4: { who: 'Piet Bruno Noor Pell', last: 'KNEE: Don\'t look at me.', decision: 'mooring_piet', also: 'chapter4-asks.ink', join: { line: 'Berit: So how do we do your half, on the stage?', to: 'piet_asks', until: 'c04_asked' }, before: { laying_out: 3, herring: 3, mooring_noor: 3 }, set: { envelope: ['taken', 'left'], saw_eggcup: [true, false], c04_oskar: [true, false], c04_saw_window: [true, false] }, least: 600 },
   6: { who: 'Hedda Ruth Mags Oskar Wen Pell Ambrose Casimir', last: 'SPINE: One has been meaning to.', quiet: { voice: 'KNEE', after: 'Hedda: Shut the door, Berit. There\'s a draught.' }, decision: 'reeds', before: { laying_out: 3, herring: 3, mooring_noor: 3, mooring_piet: 3, ebb: 3 } },
@@ -15,7 +16,7 @@ const CHAPTERS = {
   8: { who: 'Emeric Pell Mags Oskar Wen Ambrose Casimir Noor Piet Sunniva Hedda Ruth Odile Emil Child', last: 'You go in.', until: { voice: 'KNEE', line: 'Berit: Are you still there?' }, decision: 'inward', before: { laying_out: 3, herring: 3, mooring_noor: 3, mooring_piet: 3, ebb: 3, reeds: 3, holding: 3 },
     from: { facing: ['home', 'out', 'his'], kept_programme: [true, false], sum_done: [true, false], heed_knee: [0, 1, 5], heed_spine: [0, 2, 8], heed_breath: [0, 2, 8], heed_hands: [0, 2, 8], heed_ear: [0, 1, 2] } },
 };
-const TAG = /^(chapter: .+|scene: [a-z-]+|object: [a-z-]+|music: [a-z-]+|dance: [a-z-]+ memory=(0(\.\d+)?|1)( at=[a-z-]+)?|beat|auto|aim: .+|until: .+|way: .+|by: [a-z-]+|act: [a-z-]+|try: [a-z]+|learn: [a-z-]+ kind=(find|rope|post|far|add|night|wheel|bed|breathe|phrase|top|heart)( writes=sure_[a-z_]+)?( most=0\.\d+)?( with=[a-z]+)?( at=[a-z-]+)?)$/;
+const TAG = /^(chapter: .+|scene: [a-z-]+|object: [a-z-]+|music: [a-z-]+|dance: [a-z-]+ memory=(0(\.\d+)?|1)( at=[a-z-]+)?|beat|auto|pace: (walk|still)|hold: [a-z-]+|light: [a-z-]+|move: [a-z]+ to=[a-z-]+|aim: .+|until: .+|way: .+|by: [a-z-]+|act: [a-z-]+|try: [a-z]+|learn: [a-z-]+ kind=(flock|rise|place|find|rope|post|far|add|night|wheel|bed|breathe|phrase|top|heart)( writes=sure_[a-z_]+)?( most=0\.\d+)?( with=[a-z]+)?( at=[a-z-]+)?)$/;
 const CTAG = /^(voice: (KNEE|SPINE|BREATH|HANDS|EAR)|decision|at: [a-z-]+|do: (hold|stand|lie|sit)|say|learned)$/;
 module.exports = function later(n, walks = 1000) {
   walks = Math.max(walks, CHAPTERS[n]?.least || 0); /* fewer walks than that and some line of it is missed by chance */
@@ -47,11 +48,20 @@ module.exports = function later(n, walks = 1000) {
   // lines of the story that no walk reached. A line with a choice of words in it ({a|b}) is looked for by its first plain stretch of ten letters or more
   const all = [...seen].join('\n'), missed = []; for (let l of src.split('// Said in passing')[0].split('\n')) { l = l.trim(); if (!l || /^(\/\/|VAR|~|->|=|\{|\}|INCLUDE)/.test(l)) continue; l = l.replace(/^- ("\w+"|else): (?=\S)/, '').split(' #')[0].replace(/^[*+\-\s]+/, '').replace(/^>.*/, '').replace(/^\d+: /, '').replace(/^\(\w+\)\s*/, '').replace(/^(\w+ == )?"?\w+"?:\s*$/, '').replace(/^\{[^}]*\}\s*\[/, '['); const q = l.split(/[{}|\[\]]/).map(x => x.trim()).filter(x => x.length > 9 && !/ (==|>=|>) |^\w+\([^)]*\)/.test(x)); for (const x of q) if (!all.includes(x)) missed.push(x); }
   // what is said in passing: every one can be said, and an inner voice keeps to a short line
-  const S = new Story(json); let fn = '', barks = 0; for (const l of src.split('\n')) { const f = l.match(/^=== function (\w+)/); if (f) { fn = f[1]; continue; } const m = l.match(/^- what == "([^"]+)"(?: && c\d+_stage [!=]= "[^"]+")? && how == "([^"]+)"/); if (!fn || !m) continue; barks++; const stage = l.match(/(c\d+_stage) == "([^"]+)"/); if (stage) S.variablesState[stage[1]] = stage[2]; const out = S.EvaluateFunction(fn, [m[1], m[2]], true).output.trim(); if (!out) prob('nothing is said: ' + fn + ' ' + m[1] + ' ' + m[2]); for (const t of out.split('\n')) { const v = t.trim().match(/^([A-Z][A-Za-z]*):/); if (v && !names.has(v[1])) prob('unknown speaker: ' + t); } }
+  const B = module.exports.barks(new Story(json), src), barks = B.length; for (const { fn, what, how, out } of B) { if (!out.length) prob('nothing is said: ' + fn + ' ' + what + ' ' + how); for (const t of out) { const v = t.match(/^([A-Z][A-Za-z]*):/); if (v && !names.has(v[1])) prob('unknown speaker: ' + t); } }
   console.log(`\nchapter ${n} by itself: compile messages: ${errs.length}`, errs, `| walks ${walks}, reached the end ${ended} | words said, shortest ${counts[0]}, middle ${counts[walks >> 1]} | most choices ${longest} | endings`, ends);
   console.log('  lines never reached:', missed.length, missed, '| said in passing:', barks, '| problems:', problems.size, [...problems].slice(0, 12), '| long dashes:', (src.match(/[\u2013\u2014]/g) || []).length);
   console.log('  rounds:', [...ids.learn].join(' '), '\n  dances:', [...ids.dance].join(' '), '\n  acts:', [...ids.act].join(' '));
   if (errs.length || ended < walks || problems.size || missed.length) process.exitCode = 1; return { json, last: C.last };
 };
 module.exports.CHAPTERS = CHAPTERS;
+// What is said in passing, called as the game calls it, for every line of a bark_ function that names a what and a how. Some of it is said only at certain stages of the chapter (cNN_stage), so each is asked for at every stage that the ink names, and out holds all that it can say. Empty: it is never said at all
+module.exports.barks = (S, src) => {
+  const name = src.match(/^VAR (c\d+_stage) =/m)?.[1], stages = name ? [...new Set([...src.matchAll(new RegExp(`${name} *[!=]?= *"([^"]*)"`, 'g'))].map(m => m[1]))] : [null], all = []; let fn = '';
+  for (const l of src.split('\n')) {
+    const f = l.match(/^=== (?:function )?(\w+)/); if (f) { fn = /^=== function/.test(l) ? f[1] : ''; continue; } const what = fn && l.match(/^- what == "([^"]+)"/)?.[1]; if (!what) continue;
+    for (const [, how] of l.matchAll(/how == "([^"]+)"/g)) { const out = new Set(); for (const s of stages) { if (name) S.variablesState[name] = s; for (const t of S.EvaluateFunction(fn, [what, how], true).output.split('\n')) if (t.trim()) out.add(t.trim()); } all.push({ fn, what, how, out: [...out] }); }
+  }
+  return all;
+};
 if (require.main === module) for (const n of process.argv[2] ? [process.argv[2]] : Object.keys(CHAPTERS)) module.exports(n, +process.argv[3] || 1000);

@@ -47,14 +47,15 @@ console.log('median words in runs of more than four lines',med(R,'hard'),'and of
 for(const v of [0.6,0.8]){walk.sure=v;const q=[];for(let i=0;i<200;i++)q.push(walk(cs=>Math.floor(rnd()*cs.length),i%4===0));stat('random, bouts report '+v,q)}walk.sure=null;
 for(const n of ['laying_out','told','asked','c01_way_in','facing']){const c={};R.forEach(r=>c[r.v(n)]=(c[r.v(n)]||0)+1);console.log(n,c)}
 const norm=s=>s.replace(/\s+/g,' ').trim();const joined=[...allLines,...allChoices].map(norm).join('\n');
-const miss=[];for(let l of body.split('\n')){l=l.trim();if(!l||/^(\/\/|VAR|~|->|=|INCLUDE)/.test(l))continue;
-  l=l.replace(/^- (?=\w+ (>=|==))[^:]+:/,'').replace(/^\{[^:|]+:/,'').replace(/\}$/,'').replace(/^[*\-\s]+(else: *)?/,'').replace(/^\{[^}]*\}\s*/,'').replace(/[\[\]{}]/g,'');
-  for(const p of l.split(' | ')){const q=norm(p.split(' #')[0]);if(q&&q!=='else:'&&q!=='+ Go on.'&&!/^(->|> )/.test(q)&&!joined.includes(q))miss.push(q)}}
+// not looked for: slice_opening, the short opening of the shop by itself (?test=shop), which the chapter never goes through. A choice of words in the middle of a line ({saw_hook:this|that}) is looked for piece by piece
+const miss=[];for(let l of body.replace(/=== slice_opening ===[\s\S]*?(?=\n=== )/,'').split('\n')){l=l.trim();if(!l||/^(\/\/|VAR|~|->|=|INCLUDE)/.test(l))continue;
+  l=l.replace(/^- (?=\w+ (>=|==))[^:]+:/,'').replace(/^\{[^:|]+:/,'').replace(/\}$/,'').replace(/^[*\-\s]+(else: *)?/,'').replace(/^\{[^}]*\}\s*/,'');if(/^[^{#]+\{\w+:[^}]*\}/.test(l))l=l.split(' #')[0].replace(/\{\w+:([^}|]*)\|?([^}]*)\}/g,' | $1 | $2 | ');l=l.replace(/[\[\]{}]/g,'');
+  for(const p of l.split(' | ')){const q=norm(p.split(' #')[0]);if(q&&q!=='else:'&&!/^(\w+:|[.,])$/.test(q)&&q!=='+ Go on.'&&!/^(->|> )/.test(q)&&!joined.includes(q))miss.push(q)}}
 console.log('source lines never reached:',miss.length,miss);
 console.log([...tagsSeen.keys()].sort().join('\n'));
 console.log('problems:',problems.size,[...problems].slice(0,10));
 console.log('dashes:',(src.match(/[\u2013\u2014]/g)||[]).length);
 if(process.argv[2])fs.writeFileSync(process.argv[2],walk(cs=>Math.floor(rnd()*cs.length)).out.join('\n'));
-{const S=new Story(json);let fn='',n=0,bad=[];for(const l of src.split('\n')){let m=l.match(/^=== function (\w+)/);if(m){fn=m[1];continue}m=l.match(/^- what == "([^"]+)" && how == "([^"]+)"/);if(fn&&m){n++;const r=S.EvaluateFunction(fn,[m[1],m[2]],true).output.trim().split('\n').map(x=>x.trim());for(const t of r){if(!t)bad.push('empty '+fn+' '+m[1]+' '+m[2]);const v=t.match(/^(KNEE|SPINE|BREATH|HANDS|EAR): (.*)/);if(v&&v[2].split(/\s+/).length>8)bad.push('over eight words: '+t)}}}
-console.log('barks called:',n,'| bark problems:',bad)}
-if(!process.env.INK){const later=require('./later.cjs');for(const n of Object.keys(later.CHAPTERS))later(n)}
+const later=require('./later.cjs');const bad=[],B=later.barks(new Story(json),src);for(const{fn,what,how,out}of B){if(!out.length)bad.push('empty '+fn+' '+what+' '+how);for(const t of out){const v=t.match(/^(KNEE|SPINE|BREATH|HANDS|EAR): (.*)/);if(v&&v[2].split(/\s+/).length>8)bad.push('over eight words: '+t)}}
+console.log('barks called:',B.length,'| bark problems:',bad);if(errs.length||problems.size||miss.length||bad.length)process.exitCode=1;
+if(!process.env.INK){for(const n of Object.keys(later.CHAPTERS))later(n)}

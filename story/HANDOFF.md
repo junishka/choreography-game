@@ -46,7 +46,7 @@ From the project folder, with Node:
     node ../story/check/walks.mjs               # 1,500 random walks over the built game
     node ../story/check/transcript.mjs          # writes story/check/transcript.txt, one whole path with aims and word counts
 
-`rules.cjs` should say `compile messages: 0` and `problems: 0`. It also lists ten empty `bark_tull_shop` remarks (they speak only while she is looking round the shop) and the `slice_opening` lines as never reached. Both are expected.
+`rules.cjs` should say `compile messages: 0`, `problems: 0`, `source lines never reached: 0` and no bark problems, and then the same of each later chapter (`later.cjs`), and end with exit code 0. A remark is asked for at every stage of its chapter that the ink names, so one that is said only while she is looking round the shop is not called empty. `slice_opening` is left out: the chapter never goes through it.
 
 `play-through.cjs` plays the game in a browser from what is on the screen. It needs Playwright, and the full path of a dist folder: `node story/check/play-through.cjs /full/path/play/dist`. Its count of how long things take is not a player's.
 
