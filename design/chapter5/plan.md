@@ -6,6 +6,17 @@ Everything here is a spoiler. The script is `story/chapter5.ink`, a path as it i
 
 **The answer and the keys are the same thing.** The habit of the hand is to hold a key down for effort. That is Sunniva's mistake. Here holding is the breath in, and everything that goes down, goes when you let go.
 
+## What the story now does that this plan did not have (1 January)
+
+The script and `words.md` are right where this file differs. The talk was sharpened to answer chapters three and four as they now stand.
+
+- **Berit arrives sure that it was her knee**, because four people have said that it was their fault and it wasn't. Sunniva is as sure that it wasn't the knee: she thinks it was her tablets. Each of them wants the blame. What Berit has just danced on that knee settles the one, and the opened tin settles the other.
+- **The watch pinned to Sunniva's chest is the thing that proves her wrong, twice.** It goes up when she breathes in to go down. And in the corridor they watch its hand go round once, to see how long her "minute" is against Pell's 4:10.
+- **The humming and the moving lips** are Berit's proof that she wasn't asleep. Sunniva says that she was talking in her sleep.
+- **The run:** Sunniva is sure that it goes on the breath out, by Berit's own rule for beds.
+- **Odile and Berit each think that the other cancelled.** Odile said "Ten o'clock tomorrow" to seven backs.
+- **What was decided about Mooring is remembered** in what Piet rang about, and in "You let Piet off" or "You let Noor off".
+
 ## 1. What the real frames say
 
 Measured in `motion/motion.json`, frames 2562 to 2932: 371 frames, 12.4 s. Heights are of the head, in metres.
