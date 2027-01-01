@@ -25,7 +25,9 @@ export const WATCHED5 = {
   'ebb-remade': { len: 21.6, cue: 'ebb-remade',
     init(w, S) { S.place = spot(w); const s = begins5(w, 2562, S.place); S.on = { Berit: s, Sunniva: { x: s.x - Math.cos(s.face) * .48, z: s.z - Math.sin(s.face) * .48, face: s.face } }; S.p = 1; },
     frame(w, S, dt) {
-      const slow = S.p >= 10 && S.p < 19 || S.p >= 37 && S.p < 46 ? 2 / 3 : 1; S.p = Math.min(46, S.p + dt / SUNG5 * slow); const f = frame5(S.p), B = breathAt(Math.min(45.99, S.p)), a = w.people.Sunniva.b, b = w.b; b.clip5 = { f, place: S.place, own: S, loud: S.p < 45.9 ? .42 : 0, end: LAST5 }; b.air5 = { k: breathAt(Math.max(1, Math.min(45.9, S.p - .3))).full, shrug: 0 }; a.air5 = { k: B.full, shrug: 0 }; breathOf(w, 'sunniva').at(B.way, B.u, 1, 1.2); breathOf(w, 'berit').at(B.way, Math.max(0, B.u - .06), .7, .7); sixth(w, S, S.p, dt, .5);
+      const slow = S.p >= 10 && S.p < 19 || S.p >= 37 && S.p < 46 ? 2 / 3 : 1; S.p = Math.min(46, S.p + dt / SUNG5 * slow);
+      if (S.ck && S.ck.started && !S.ck.finished) S.p = clamp(S.p + clamp(1 + S.ck.sinceCue + S.ck.phase - S.p, -dt * 3, dt * 3), 1, 46);
+      const f = frame5(S.p), B = breathAt(Math.min(45.99, S.p)), a = w.people.Sunniva.b, b = w.b; b.clip5 = { f, place: S.place, own: S, loud: S.p < 45.9 ? .42 : 0, end: LAST5 }; b.air5 = { k: breathAt(Math.max(1, Math.min(45.9, S.p - .3))).full, shrug: 0 }; a.air5 = { k: B.full, shrug: 0 }; breathOf(w, 'sunniva').at(B.way, B.u, 1, 1.2); breathOf(w, 'berit').at(B.way, Math.max(0, B.u - .06), .7, .7); sixth(w, S, S.p, dt, .5);
       // she goes where Berit's back goes, a step behind it, and at the run it leaves her hands
       const ch = b.joint('chest'), sp = b.joint('spine'), ls = b.joint('lShoulder'), rs = b.joint('rShoulder'), l = [ls[0] - rs[0], ls[2] - rs[2]], n = Math.hypot(...l) || 1, back = [-l[1] / n, l[0] / n]; const hold = f < 2852; S.k = hold ? Math.min(1, (S.k ?? .3) + dt * 2) : 1; if (hold) S.back = [...back, l[0] / n, l[1] / n]; const [bx, bz, lx, lz] = S.back || [...back, l[0] / n, l[1] / n]; /* when Berit runs, her hands stay up where the back was */
       if (hold) { const side = S.side ||= back.slice(); for (const i of [0, 1]) side[i] += (back[i] - side[i]) * (1 - Math.exp(-3 * dt)); const to = [ch[0] + side[0] * .5, ch[2] + side[1] * .5], dx = to[0] - a.x, dz = to[1] - a.z, d = Math.hypot(dx, dz), v = d > .1 ? Math.min(1.9, 3.2 * d) : 0; S.v = (S.v || 0) + clamp(v - (S.v || 0), -5 * dt, 5 * dt); const face = Math.atan2(ch[2] - a.z, ch[0] - a.x); if (S.v > .06) stride(w, a, dt, S.v, false, Math.atan2(dz, dx)); a.vx = a.vz = 0; a.heading += Math.atan2(Math.sin(face - a.heading), Math.cos(face - a.heading)) * (1 - Math.exp(-9 * dt)); a.face = face; a.want.fold = clamp((1.25 - ch[1]) * .9, 0, .75); }
@@ -41,13 +43,16 @@ export function begin5(w, id, memory, music) {
 const bodyOf = (w, n) => n === 'Berit' ? w.b : w.people[n]?.b;
 function gather(w, S, dt) {
   S.wait = (S.wait || 0) + dt; let all = !w.backs5 || S.id === 'ebb-warped' || w.backs5.there(dt); for (const n in S.on) { const b = bodyOf(w, n), o = (S.walk ||= {})[n] ||= { ...S.on[n], v: 1.35 }; if (!b) continue; if (n !== 'Berit') w.people[n].path = null; for (const k of ['sit', 'chair', 'fold']) b.want[k] = 0; const near = step5(w, b, o, dt); if (!near) o.ok = 0; else { b.look = null; if (at5(b, S.on[n])) o.ok = 1; } if (!o.ok) all = false; }
-  if (!all && S.wait < 16) return false; S.ready = 1; if (S.music) w.sound.cue(S.music, { from: 0, now: true }); return true;
+  if (!all && S.wait < 16) return false; S.ready = 1; if (S.music) w.sound.cue(S.music, { from: 0, now: true, ...(S.id === 'ebb-restored' ? { hold42: 3 } : {}) }); return true;
 }
 export function watch5On(w, dt) {
   const S = w.watch5, F = w.finale; if (!S) return; const mine = F?.kind === 'watched5', skip = mine && F.t >= F.len;
   if (!S.ready) { if (skip) { S.ready = 1; S.t = S.D.len; S.done = w.t; w.finale = null; return; } if (!gather(w, S, dt)) return; }
   if (skip) S.t = S.D.len; if (S.done) { if (S.id === 'ebb-left') S.light = 1; return; }
-  S.t += dt; S.D.frame(w, S, dt); if (mine) F.t = Math.min(F.len, S.t); if (S.t >= S.D.len) { S.done = w.t; if (mine) w.finale = null; if (S.id === 'ebb-warped') endWatch5(w); }
+  const sc = S.music && w.sound.playing(S.music) ? w.sound.score : null, ck = sc?.context?.state === 'running' ? sc.clock() : null;
+  S.ck = ck; if (!skip && ck && !ck.started) { S.D.frame(w, S, 0); return; }
+  S.t += dt; if (!skip && S.id === 'ebb-restored' && ck && ck.started && !ck.finished) { const mt = (ck.sinceCue + ck.phase) * SUNG5 + (ck.waitedSeconds || 0); S.t += clamp(mt - S.t, -dt * .5, dt * .5); }
+  S.D.frame(w, S, dt); if (mine) F.t = Math.min(F.len, S.t); if (S.t >= S.D.len) { S.done = w.t; if (mine) w.finale = null; if (S.id === 'ebb-warped') endWatch5(w); }
 }
 export function endWatch5(w) { const S = w.watch5; if (!S) return; w.watch5 = w.watch3 = null; for (const b of [w.b, ...Object.values(w.people || {}).map(P => P.b)]) { if (b.clip5?.own === S) b.clip5 = null; b.air5 = null; } const a = w.people?.Sunniva?.b; if (a && S.id === 'ebb-remade') { a.hands = { l: null, r: null }; a.want.fold = 0; } if (w.finale?.kind === 'watched5') w.finale = null; }
 export function watch5View(w) {
