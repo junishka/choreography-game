@@ -18,7 +18,7 @@ export function step5(w, b, o, dt) {
   if (d < .03) { b.going = 0; b.look = null; b.vx = b.vz = 0; b.lock = { l: null, r: null }; b.off = { l: [0, 0], r: [0, 0] }; if (o.face != null) b.face = o.face; return true; }
   stride(w, b, dt, Math.min(s, d / Math.max(dt, 1e-3)), false, s > .05 ? Math.atan2(o.vz, o.vx) : b.heading); b.going = s; b.lock = { l: null, r: null }; b.off = { l: [0, 0], r: [0, 0] }; return false;
 }
-export function go5(w, n, to) { w.walks5 ||= {}; if (!to) delete w.walks5[n]; else w.walks5[n] = { ...to }; }
+export function go5(w, n, to) { w.walks5 ||= {}; const A = w.set.at, b = w.people?.[n]?.b, near = p => Math.hypot(p.x - A.chair.x, p.z - A.chair.z) < .3; if (to && A?.front && b && !to.round && near(b) !== near(to)) return go5(w, n, { ...A.front, v: to.v, through: 1, round: 1, then: () => go5(w, n, { ...to, round: 1 }) }); /* round the arm of the armchair, not through it */ if (!to) delete w.walks5[n]; else w.walks5[n] = { ...to }; }
 export function walk5(w, dt) {
   for (const n in w.walks5) { const o = w.walks5[n], P = w.people?.[n]; if (!P || P.gone) { delete w.walks5[n]; continue; } P.path = null; P.b.clip5 = null; for (const k of ['sit', 'chair', 'kneel', 'fold']) P.b.want[k] = 0; if ((o.back ? back3 : step5)(w, P.b, o, dt)) { if (w.walks5[n] === o) delete w.walks5[n]; o.then?.(); } }
 }
