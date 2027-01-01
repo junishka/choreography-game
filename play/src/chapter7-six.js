@@ -16,12 +16,13 @@ const less = f => .62 * (1 - smooth(3405, 3429, f)); /* how much smaller. On the
 
 function group(w, at) {
   const place = {}; for (const n of PORTERS7) place[n] = { x: at[n][0], z: at[n][1], ref: 3248, turn: 0, scale: w.people[n].b.scale, small: less, leg: .5 }; let start = null; const G = { place, wait: 0, begins: () => start ||= Object.fromEntries(PORTERS7.map(n => [n, begins7(w, 3248, place[n])])),
-    show(own, p, dt, lift = 0) { for (const n of PORTERS7) { const P = w.people[n]; if (P.gone) continue; const b = P.b, q = behind(n, p); b.clip5 = { f: frame7(q), place: place[n], own, loud: p > 1 && p < 17 ? .16 : 0 }; b.look = null; b.air5 = p > 16 ? { k: .3 + lift * .7, shrug: lift * .25, big: 1.4 } : null; } },
+    show(own, p, dt, lift = 0) { for (const n of PORTERS7) { const P = w.people[n]; if (P.gone) continue; const b = P.b, q = behind(n, p); b.clip5 = { f: frame7(q), place: place[n], loud: p > 1 && p < 17 ? .16 : 0, ...own.worn(LATE[n], 1) }; b.look = null; b.air5 = p > 16 ? { k: .3 + lift * .7, shrug: lift * .25, big: 1.4 } : null; } },
     there(dt) { let all = true; G.wait += dt; const to = G.begins(); for (const n of PORTERS7) { const P = w.people[n], b = P.b; if (P.gone) continue; P.path = null; if (b.up7) { all = false; continue; } if (at5(b, to[n])) { b.look = null; continue; } if (b.clip5?.place === place[n]) continue; all = false; if (!w.walks5?.[n]) go5(w, n, { ...to[n], v: 1.25 }); } return all || G.wait > 15; },
     dance(round, p, dt) { if (!round.came) return; if (round.state === 'ready' || round.state === 'lead' || round.running || round.over) { const u = (p - 1) % 5; G.show(round, p, dt, p > 16 && p < 31 ? smooth(0, .3, u) * Math.exp(-u * 1.3) : 0); } } }; /* on each new five six backs lift a little, with her key, and settle */
   return G;
 }
 export function six7(w, round) { const D = round.place, F = FORM[w.shown.form] || FORM.scattered; return group(w, Object.fromEntries(PORTERS7.map(n => [n, [D.x + F[n][0], D.z + F[n][1]]]))); }
 export const porters7 = (w, at) => group(w, at);
-export function wall7(w) { const go = (n, s) => { if (w.people[n] && !w.people[n].gone) go5(w, n, { ...s, v: 1.3 }); }; w.wallAt7 = PORTERS7.map((n, i) => [n, { x: WALL[i], z: .35, face: 1.3 }]); w.wallAt7.push(['Emeric', { x: 9.0, z: .75, face: 2.4 }]); for (const [n, s] of w.wallAt7) go(n, s); w.wall7T = w.t; }
+export const WALL7 = [...PORTERS7.map((n, i) => [n, { x: WALL[i], z: .35, face: 1.3 }]), ['Emeric', { x: 9.0, z: .75, face: 2.4 }]];
+export function wall7(w) { const go = (n, s) => { if (w.people[n] && !w.people[n].gone) go5(w, n, { ...s, v: 1.3 }); }; w.wallAt7 = WALL7; for (const [n, s] of w.wallAt7) go(n, s); w.wall7T = w.t; }
 export const backing7 = w => !w.wallAt7 || w.t - w.wall7T > 14 || w.wallAt7.every(([n, s]) => !w.people[n] || w.people[n].gone || !w.walks5?.[n] && !w.people[n].b.up7 && Math.abs(w.people[n].b.x - s.x) < .4);

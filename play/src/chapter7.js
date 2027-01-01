@@ -31,8 +31,9 @@ import { strip6 as slip6 } from './chapter6-phrase.js';
 import { windOver, hairs } from './chapter6-sets.js';
 import { stale6 } from './chapter6-air.js';
 import { wear7, sink7 } from './chapter7-clip.js';
+import { bare6 } from './chapter6-clip.js';
 import { sound7, flows, still7 } from './chapter7-air.js';
-import { begin7, resume7, watch7On, watch7View, endWatch7 } from './chapter7-watched.js';
+import { begin7, resume7, watch7On, watch7View, endWatch7, lets7 } from './chapter7-watched.js';
 import { six7, porters7, wall7, backing7 } from './chapter7-six.js';
 import { PEOPLE7, PORTERS7, details7 } from './chapter7-people.js';
 import { SETS7, CARDS7, seaLock, cabin, drawWheel, drawGates, drawLamps, drawShip, drawDoor, drawBuzz, drawAway, stools, bagShape, sackShape } from './chapter7-sets.js';
@@ -64,9 +65,9 @@ const first = () => { const u = new URL(location.href); for (const k of ['from',
 // ---- the closing card ----
 const everybody = w => [w.b, ...Object.values(w.people || {}).map(P => P.b)];
 const showing = (id, memory, music) => ({ id, memory,
-  dress(w) { endWatch7(w); for (const b of everybody(w)) { b.clip5 = b.clip7Was = b.clip7Fade = null; b.clip5Cut = true; b.head7 = null; if (b.soft3) b.soft3.cut = null; } w.walks5 = {}; w.down7 = null; Object.assign(w.shown ||= {}, { held7: null, downs: null, last7: null, stool: 0, cups: 0, tea7: 0 }); w.dance7 = music; for (const n of ['Emeric', ...PORTERS7]) { const P = w.people[n]; P.gone = 0; P.sits = P.arms = null; if (id === 'holding-left' && n !== 'Emeric') P.hold = 'cup7'; } w.drape = 1; },
+  dress(w) { endWatch7(w); for (const b of everybody(w)) { bare6(b); b.head7 = null; } w.walks5 = {}; w.down7 = null; Object.assign(w.shown ||= {}, { held7: null, downs: null, last7: null, stool: 0, cups: 0, tea7: 0 }); w.dance7 = music; for (const n of ['Emeric', ...PORTERS7]) { const P = w.people[n]; P.gone = 0; P.sits = P.arms = null; if (id === 'holding-left' && n !== 'Emeric') P.hold = 'cup7'; } w.drape = 1; },
   stands(w) { const S = w.watch7; return Object.entries(S.on).map(([n, s]) => [n === 'Berit' ? w.b : w.people[n].b, s]); },
-  end(w) { endWatch7(w); w.dance7 = null; w.walks5 = {}; for (const P of Object.values(w.people)) { P.b.air5 = null; P.arms = null; } for (const b of everybody(w)) { b.clip5 = b.clip7Was = b.clip7Fade = null; b.clip5Cut = true; } } });
+  end(w) { endWatch7(w); w.dance7 = null; w.walks5 = {}; for (const P of Object.values(w.people)) { P.b.air5 = null; P.arms = null; } for (const b of everybody(w)) bare6(b); } });
 const SHOWINGS = { restore: showing('holding-restored', .1, 'holding-certain'), leave: showing('holding-left', 1, null), remake: showing('holding-remade', .1, 'holding-remade') };
 export function closing7(tale, sheet, again) {
   if (!SEVEN) return false; if (the7) the7.said = null; const { c, el } = sheet('close', '7. The Holding'), way = tale.get('holding'); el('p', '', ENDINGS7[way] || ''); el('p', '', CLOSE7.all); c.append(eightPairs(7)); el('p', 'last', CLOSE7.last);
@@ -104,6 +105,8 @@ export function tell7(l, { tale }) {
   if (t.learn === 'holding-stay') X.gates ||= 'opens'; if (/^The gates are open/.test(text)) X.gates = 'open';
   if (act === 'ship-through') { X.gates = 'open'; w.ship7 = { t: 0 }; sound7(w, 'horn'); }
   if (/^I've got it\.( You can get up|\s*Up you get)/.test(text)) rises(w);
+  if (w.keep7 && !w.bout) { const K = w.keep7, me = w.b; if (/^Yes\. It never really stops/.test(text)) w.after_(.6, () => { K.who = [me]; }); else if (!/^(I'm still going down|One of us is on our back)/.test(text)) w.keep7 = null; } /* in the bow for as long as they talk about it: he comes up first, and she when they have done */
+  if (/^(Your left foot is on the line|I saw you)/.test(text)) w.after_(.6, () => lets7(w));
   if (act === 'log-written') { w.book7 = { t: 0 }; if (E) { E.hold = 'book7'; sound7(w, 'paper'); w.after_(4.5, () => { if (!w.book7 || w.set !== seaLock) return; w.book7 = null; E.hold = null; w.goes5('Emeric', { ...A.leave, v: 1.2 }); }); } } else if (t.scene && E) { E.hold = null; w.book7 = null; }
   // the stage
   if (act === 'stage-edge') { X.bag = 'desk'; X.sack = 1; X.em = 'edge'; X.six = 'on'; sound7(w, 'bag'); }
@@ -118,7 +121,7 @@ export function tell7(l, { tale }) {
   if (t.try) w.drape = 0;
 }
 function sits(w, n, s) { const P = w.people[n]; P.on7 = 0; w.goes5(n, { ...s, v: 1.25, then: () => { P.sits = { ...s }; P.on7 = 1; P.b.seatY = s.y || .46; } }); }
-function rises(w) { const X = w.shown; X.held7 = X.downs = X.last7 = null; w.down7 = null; endWatch7(w); for (const P of Object.values(w.people || {})) if (P.b.clip5?.own === 'held') P.b.clip5 = null; } /* whoever was left on the floor gets up */
+function rises(w) { const X = w.shown; X.held7 = X.downs = X.last7 = null; X.up77 = 0; w.down7 = null; endWatch7(w); for (const P of Object.values(w.people || {})) if (P.b.clip5?.own === 'held') P.b.clip5 = null; } /* whoever was left on the floor gets up */
 function bares(w) { const X = w.shown, E = w.people.Emeric; if (X.bare || !E) return; X.em = 'side'; w.goes5('Emeric', { x: 9.35, z: 1.2, face: 0, v: 1.35, then: () => { X.bare = 1; sound7(w, 'cloth'); w.goes5('Emeric', { ...w.set.at.side, v: 1.2 }); } }); } /* his coat, his hat and his boots stay on Pell's desk */
 
 export const strip7 = (B, counting) => { if (!SEVEN) return; const I = B && !B.over && B.inner5 ? B.inner5 : B; slip5(I instanceof Phrase5 ? I : null, counting); slip6(I?.asks6 ? I : null, counting); slip7(I instanceof Phrase7 ? I : null, counting); };
@@ -160,18 +163,18 @@ if (SEVEN) {
   function keeper(w, s) { const P = w.person('Emeric', s), b = P.b; let v = null; Object.defineProperty(b, 'look', { configurable: true, enumerable: true, get: () => w.shown?.looks ? v : null, set: q => { v = q; } }); return P; }
   const lying = (w, n, s) => { const P = w.people[n]; if (!P || !s) return; P.b.clip5 = { f: s.f, place: { x: s.x, z: s.z, ref: 3248, turn: 0, scale: s.scale }, own: 'held', loud: 0 }; P.b.clip5Cut = true; };
   function arrive(w) {
-    const S = w.set, A = S.at, X = w.shown ||= {}; w.shownWas = w.shown; w.ambHere = false; w.walks5 = {}; w.watch7 = w.watch3 = w.backs5 = w.wallAt7 = w.away7 = w.ship7 = w.press7 = w.book7 = w.curtain = w.down7 = null; w.radio7 = w.buzz7 = 0; w.door7 = { open: 0, want: 0 }; w.b.air5 = w.b.clip5 = null; w.free7 = X.wheel === 'done' ? 1 : 0; if (S === seaLock && !X.bag) X.bag = 'on'; w.wheel7 = { turn: 0, to: 0, pin: X.wheel === 'done' ? 1 : 0 };
+    const S = w.set, A = S.at, X = w.shown ||= {}; w.shownWas = w.shown; w.ambHere = false; w.walks5 = {}; w.watch7 = w.watch3 = w.backs5 = w.wallAt7 = w.away7 = w.ship7 = w.press7 = w.book7 = w.curtain = w.down7 = w.keep7 = null; w.radio7 = w.buzz7 = 0; w.door7 = { open: 0, want: 0 }; w.b.air5 = w.b.clip5 = null; w.free7 = X.wheel === 'done' ? 1 : 0; if (S === seaLock && !X.bag) X.bag = 'on'; w.wheel7 = { turn: 0, to: 0, pin: X.wheel === 'done' ? 1 : 0 };
     if (S === seaLock) { const E = keeper(w, X.wheel === 'done' ? A.stand : A.emeric); if (/^(in|out|gauge)$/.test(X.em) && X.lock !== 'slack') E.gone = 1; if (X.lock === 'slack') { if (X.wheel !== 'done') w.wheel7.pin = 1; w.b.place(A.out.x, A.out.z, A.out.heading); w.cam = w.camAt(); } }
     else if (S === cabin) { const E = keeper(w, A.dark); if (/^(gauge|out|in)$/.test(X.em)) E.gone = 1; else { E.sits = { ...A.dark }; E.on7 = 1; E.b.seatY = A.dark.y; E.b.chair = E.b.want.chair = 1; } if (X.em === 'gauge') w.away7 = { t: 3 }; }
     else if (S === stage) {
       delete w.people.Casimir; const px = [5.7, 6.3, 7.0, 7.6, 6.0, 7.3], pz = [.95, 1.05, .95, .9, .55, .5]; PORTERS7.forEach((n, i) => { const c = X.cups && X.stay ? S.cups[i][1] : null, P = w.person(n, c || { x: px[i], z: pz[i], face: .5 }); if (X.six === 'tea') P.gone = 1; if (c) P.hold = 'cup7'; }); const E = keeper(w, A[X.em] || A.edge); if (X.em === 'places') { E.b.place(S.seven.emeric[0], S.seven.emeric[1], 0); E.b.face = 0; } if (X.pell && w.people.Pell) { w.people.Pell.b.place(7.35, 1.25, Math.PI); w.people.Pell.b.face = Math.PI; }
     }
-    lying(w, 'Emeric', X.held7); for (const n in X.downs || {}) lying(w, n, X.downs[n]); if (S === stage && X.last7) resume7(w, X.last7);
+    lying(w, 'Emeric', X.held7); for (const n in X.downs || {}) lying(w, n, X.downs[n]); if (S === stage && X.last7) resume7(w, X.last7, X.up77);
   }
   over('enter_', function (was, id) { was(id); if (ours(this)) arrive(this); });
 
   // ---- every frame ----
-  const taken = w => w.bout?.owns?.() || w.bout?.inner5 || !!w.watch7 && !w.watch7.done, KEPT = (w, q, own) => q !== w.b && w.down7?.by === own;
+  const taken = w => w.bout?.owns?.() || w.bout?.inner5 || !!w.watch7 && !w.watch7.done, KEPT = (w, q, own) => q !== w.b && w.down7?.by === own || w.keep7?.by === own && w.keep7.who.includes(q);
   over('update', function (was, dt) { const K = this.keys; this.dt7 = dt; if (ours(this) && taken(this)) this.keys = {}; try { was(dt); } finally { if (this.keys !== K) this.keys = K; } });
   over('zones', function (was, dt) { if (!this.finale && (!this.watch7 || this.watch7.done)) was(dt); });
   over('dancing', function (was, dt) {
@@ -219,7 +222,7 @@ if (SEVEN) {
     for (const n of ['nose', 'lEar', 'rEar']) { const p = at(n).map((a, i) => a - h[i]), dot = p[0] * ax[0] + p[1] * ax[1] + p[2] * ax[2], cr = [ax[1] * p[2] - ax[2] * p[1], ax[2] * p[0] - ax[0] * p[2], ax[0] * p[1] - ax[1] * p[0]]; for (let i = 0; i < 3; i++) q[I[n] * 3 + i] = h[i] + p[i] * C + cr[i] * S + ax[i] * dot * (1 - C); } b.stir = true;
   }
 
-  over('startBout', function (was, id, args, fn) { if (this.watch7) endWatch7(this); if (ours(this)) { if (this.down7 || this.shown.downs || this.shown.held7) rises(this); this.touching = null; this.drape = 0; const E = this.people?.Emeric; if (E) { E.sits = null; E.hold = null; this.book7 = null; if (id !== 'holding-wheel' && this.set === seaLock) this.shown.em = 'boards'; } if (id === 'holding-heart' || id === 'holding-again' || id === 'holding-six') { this.wallAt7 = null; if (this.shown.bare) this.goes5('Emeric', { ...this.set.at.side, v: 1.3 }); } } return was(id, args, fn); });
+  over('startBout', function (was, id, args, fn) { if (this.watch7) endWatch7(this); this.keep7 = null; if (ours(this)) { if (this.down7 || this.shown.downs || this.shown.held7) rises(this); this.touching = null; this.drape = 0; const E = this.people?.Emeric; if (E) { E.sits = null; E.hold = null; this.book7 = null; if (id !== 'holding-wheel' && this.set === seaLock) this.shown.em = 'boards'; } if (id === 'holding-heart' || id === 'holding-again' || id === 'holding-six') { this.wallAt7 = null; if (this.shown.bare) this.goes5('Emeric', { ...this.set.at.side, v: 1.3 }); } } return was(id, args, fn); });
   over('endBout', function (was, v, fn) { for (const P of Object.values(this.people || {})) P.b.air5 = null; was(v, fn); if (ours(this)) this.wallAt7 = null; });
   over('playDance', function (was, id, memory) { if (!begin7(this, id, memory, this.dance7)) was(id, memory); });
 

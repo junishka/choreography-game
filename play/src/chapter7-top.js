@@ -13,6 +13,7 @@ import { Top5 } from './chapter5-top.js';
 import { Phrase7, PHRASES7 } from './chapter7-phrase.js';
 import { reeds7, REEDS7, LAST_KEY } from './chapter7-reeds.js';
 import { begins7, pose7, SUNG7 } from './chapter7-clip.js';
+import { afterRest } from './rest.js';
 
 const HIS = { stretch: 'mooring-piet', beat: SUNG4 };
 const PARTS7 = [
@@ -33,7 +34,7 @@ export class Top7 extends Top5 {
   update(dt) { if (this.state === 'place' && !this.over && !this.inner5) { this.came = 0; const ok = !this.w.backing7 || this.w.backing7(); super.update(dt); this.came = ok ? 1 : 0; return; } super.update(dt); const I = this.inner5; if (I?.strip5 && I.sayingWas == null) { const was = I.saying.bind(I); I.sayingWas = 1; I.saying = () => I.running && I.p > 44.2 && !I.hang ? 'Keep holding space.' : was(); } }
   finish() { // the last count of Mooring is over: chapter five puts Ebb in. When Ebb is over Reeds comes, and then the Holding
     if (this.over || this.inner5) return; const w = this.w; super.finish(); const E = this.inner5, by = E.heart, o = { ...this.o, finish: () => {} }, P = this.last.place; if (!E) return; E.data.then = { key: 'left', word: 'the wind,' }; /* what comes after the last breath in is on the line before it is asked for */
-    const end = v => { w.keys.left = w.keys.right = false; void v; this.over = 'done'; w.after_(1.8, () => { this.done = w.t; this.o.finish(null); }); };
+    const end = v => { w.keys.left = w.keys.right = false; void v; this.over = 'done'; afterRest(w, 1, () => { this.done = w.t; this.o.finish(null); }); };
     E.finish = () => { if (E.over || this.inner5 !== E) return; E.over = 'done'; this.frames.push(REEDS7.first); const R = this.inner5 = reeds7(w, this.id, P, o, by ? { heart: 1 } : {}); R.outer = this; if (TUNE.pressMode) R.virtual = { space: true };
       R.finish = () => { if (R.over || this.inner5 !== R) return; R.over = 'done'; const N = REEDS7.pulses, back = by ? [] : [{ key: LAST_KEY, a: 1 - N, b: 1, word: '', main: 1 }], H = this.inner5 = new Phrase7(w, this.id, { ...PHRASES7['holding-again'], pace: SUNG7, six: 0, cue: null, place: P, from: LAST_KEY, shows: back, heart: by ? 1 : 0, kind: this.data.kind }, o); H.outer = this; H.pressed.space = -9; if (TUNE.pressMode) H.virtual = { space: true, [H.main[0].key]: !!R.virtual[H.main[0].key] }; /* pressed already, at the end of Reeds */ const last = H.finish.bind(H); H.finish = v => { if (H.over) return; last(v); end(v); }; }; };
   }
@@ -47,7 +48,8 @@ export class Top7 extends Top5 {
     if (this.g > this.end - .6) return [TUNE.pressMode ? 'Press → to let go, and press ←.' : 'Let go of →, and hold ←.', T[1]];
     return T;
   }
-  mark() { if (this.over) return; if (this.inner5) this.inner5.over = 'done'; const I = this.inner5; this.inner5 = null; super.mark(); this.inner5 = I; if (I) I.over = 'done'; }
+  show() { if (!this.inner5 && this.stands) { const b = this.w.b; this.f = this.frame(); b.clip5 = null; if (this.state !== 'place') b.face = this.stand.face; return; } super.show(); } /* she stands until the last count before the first */
+  mark() { if (this.over) return; const w = this.w; this.over = 'done'; if (this.inner5) this.inner5.over = 'done'; this.inner5 = null; w.sound.cue('off'); w.b.clip5 = null; w.b.release(); afterRest(w, .5, () => this.o.finish(null)); } /* she comes to rest where she is, out of whatever she was in */
   view() { const w = this.w; if (this.data.kind === 'heart' && (this.inner5?.strip7 || this.inner5?.asks6)) return this.inner5.view(); const v = super.view(); if (v && this.running) v.z = Math.min(2.2, v.z * 1.12); /* a little nearer, so that there is floor under her feet for the strip */ return v; }
 }
 const Heart = heart(Top7);

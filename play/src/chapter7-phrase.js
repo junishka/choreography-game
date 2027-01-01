@@ -2,7 +2,7 @@
 //   Phrase7   a round of the dance: some of the thirty pulses of chapter7-clip.js, with whoever is beside her or for the six she teaches. Wheel7 (chapter7-wheel.js) is the same round with a wheel in it and no dance
 // Two rows. MAIN is the relay itself: its keys take over from one another and there must never be a gap. OVER are the arrows that lie on top of the long hold on space (6 to 14): under them space does the holding, and between them there may be a small gap.
 // NEVER MORE THAN TWO KEYS ARE NEEDED AT ONCE, and never space with two arrows: some keyboards do not report that. With space held an arrow may be let go of half a pulse before the next goes down (the plan's way out, taken from the beginning), and nothing here asks whether a third key is down. The pairs that are down together: ← and →, → and ↑, ↑ and space, space and ↓, space and ←, space and →.
-// How it goes: place (she walks there), ready, lead (five, six, seven, eight), run. p is where she is, in pulses. Late costs a wait and never a restart. What can stand in her way:
+// How it goes: place (she walks there), ready (she stands there, at rest), lead (five, six, seven, eight, and on the last of it she goes into the first shape), run. At the end she comes to rest, and what is said next waits for that (rest.js). data.down: who stays down until the page lets them up. data.keeps: she stays in the last shape herself, because that is what they talk about (w.keep7). p is where she is, in pulses. Late costs a wait and never a restart. What can stand in her way:
 //   first    the first key is not down on one: nothing has begun
 //   gap      nothing is held: she stops where she is and the hold goes out of her (sink7). Either key takes it up again, the one she had or the next
 //   late     the last key is still down and the next has not come. She stays, held, for as long as the player likes. Nobody says anything for a long time
@@ -17,6 +17,7 @@ import { HELD3 as HELD, NAME3 as NAME, COUNT_IN } from './chapter3-phrase.js';
 import { frame7, begins7, SUNG7, LEARN7 } from './chapter7-clip.js';
 import { step5, at5 } from './chapter5-move.js';
 import { sound7 } from './chapter7-air.js';
+import { START, afterRest } from './rest.js';
 
 export const WIN = .5; /* how much of a pulse a key may be early or late: .3 s while it is learned, .2 s at the dance's own speed */
 const ARROWS = ['left', 'right', 'up', 'down'], KEYS = [...ARROWS, 'space'];
@@ -27,7 +28,7 @@ const STAY = 16.9; /* from here nothing moves */
 
 export const PHRASES7 = {
   'holding-go': { pulses: [1, 5], pace: LEARN7, by: 1 },
-  'holding-stop': { pulses: [4, 10], pace: LEARN7, by: 1 },
+  'holding-stop': { pulses: [4, 10], pace: LEARN7, by: 1, keeps: 1 },
   'holding-round': { pulses: [9, 15], pace: LEARN7, by: 1 },
   'holding-stay': { pulses: [14, 30], pace: LEARN7, by: 1, gates: 1 },
   holding: { pulses: [1, 30], pace: SUNG7, by: 1, down: 'Emeric' },
@@ -56,6 +57,11 @@ export class Phrase7 {
     const P = w.people?.Emeric && !w.people.Emeric.gone ? w.people.Emeric : null; if (d.by && P) { P.path = null; const s = w.set.beside; this.by = { P, place: { x: this.place.x + s.x, z: this.place.z + s.z, ref: this.ref, turn: 0, scale: P.b.scale } }; this.by.stand = begins7(w, this.frame(this.p0), this.by.place); }
     if (d.six) this.six = w.six7?.(this) || null;
   }
+  // late: whoever goes a little after her stands a little longer, and comes to rest a little after her. other: it is one of the six, or whoever is beside her
+  get rise() { return clamp(START / this.pace, 1, 2); } /* pulses */
+  stands(late = 0) { return !this.data.from && !this.over && (this.state === 'ready' || this.state === 'lead' && this.p - late < this.p0 - this.rise); }
+  rests(late = 0, other) { return this.let7 != null && this.let7 / this.pace >= late && !(other && this.data.down); }
+  worn(late = 0, other = 0) { return { own: this, stands: this.stands(late), into: this.data.from ? START : this.rise * this.pace, rest: this.rests(late, other) }; }
   now() { return null; } down() {} up() {} floor() {}
   owns() { return this.state !== 'place'; }
   get running() { return this.state === 'run'; }
@@ -105,7 +111,7 @@ export class Phrase7 {
   }
 
   update(dt) {
-    const w = this.w, b = w.b; this.idle += dt; if (this.bad && (this.bad.t -= dt) <= 0) this.bad = null; if (this.twitch && (this.twitch.t += dt) > .7) this.twitch = null; if (this.over) { this.hang = null; this.show(dt); return; }
+    const w = this.w, b = w.b; this.idle += dt; if (this.bad && (this.bad.t -= dt) <= 0) this.bad = null; if (this.twitch && (this.twitch.t += dt) > .7) this.twitch = null; if (this.let7 != null) this.let7 += dt; if (this.over) { this.hang = null; this.show(dt); return; }
     const here = this.here(dt);
     if (this.state === 'place') {
       const S = this.stand, dx = S.x - b.x, dir = w.keys.left || w.keys.right; this.near = Math.abs(dx) < .6; if (b.up7) this.last_ = null; else if (!this.auto && (!this.near || dir)) this.last_ = null;
@@ -137,13 +143,13 @@ export class Phrase7 {
   finish(v) {
     if (this.over) return; this.p = this.p1; this.over = 'done'; const w = this.w; w.keys.left = w.keys.right = false; const all = this.main.length + this.upper.length, wrong = Object.values(this.faults).reduce((a, b) => a + b, 0);
     this.value = v == null ? null : (this.auto ? 1 : clamp(1 - wrong / (all + 2), .1, 1)) * (this.o.most ?? .7); if (this.cue) w.after_(2.4, () => { if (w.sound.playing(this.cue)) w.sound.cue('off'); });
-    if (this.data.down) w.down7 = { who: this.data.down, by: this }; w.after_(this.heart ? 2.6 : this.data.from ? 1.6 : 1.1, () => { this.done = w.t; this.o.finish(this.value); });
+    if (this.data.down) w.down7 = { who: this.data.down, by: this }; const go = () => { this.done = w.t; this.o.finish(this.value); }; if (this.data.keeps) { w.keep7 = { by: this, who: [w.b, this.by?.P.b] }; return w.after_(.6, go); } this.let7 = this.heart ? -.8 : 0; /* watched, and seen from near: she is folded up for a moment before she lets go of it */ afterRest(w, this.heart ? 1 : .5, go);
   }
 
   // ---- what is seen of it ----
   show(dt) {
-    const w = this.w, b = w.b, on = this.running && !this.over, loud = on && !this.hang ? .45 : 0; if (this.over) this.sunk *= Math.exp(-6 * dt); if (this.state === 'place') return; const p = Math.max(this.p, this.p0); b.clip5 = { f: this.frame(p), place: this.place, own: this, loud, join: this.data.from ? 1 : 0 }; b.sunk7 = this.sunk; b.twitch7 = this.twitch; b.five7 = on && p > 21 ? 1 : 0;
-    const q = this.by; if (q && this.came) { const ahead = on && !this.hang ? .12 * smooth(this.p0, this.p0 + .6, p) * (1 - smooth(this.p1 - .5, this.p1, p)) : 0, c = q.p = Math.max(q.p || 0, p + ahead); q.P.b.clip5 = { f: this.frame(Math.min(c, this.p1)), place: q.place, own: this, loud: loud * .4 }; } /* a hair before her, so that he can be followed */
+    const w = this.w, b = w.b, on = this.running && !this.over, loud = on && !this.hang ? .45 : 0; if (this.over) this.sunk *= Math.exp(-6 * dt); if (this.state === 'place') return; const p = Math.max(this.p, this.p0); b.clip5 = { f: this.frame(p), place: this.place, loud, join: this.data.from ? 1 : 0, ...this.worn() }; if (b.clip5.stands) b.face = this.stand.face; b.sunk7 = this.sunk; b.twitch7 = this.twitch; b.five7 = on && p > 21 ? 1 : 0;
+    const q = this.by; if (q && this.came) { const ahead = on && !this.hang ? .12 * smooth(this.p0, this.p0 + .6, p) * (1 - smooth(this.p1 - .5, this.p1, p)) : 0, c = q.p = Math.max(q.p || 0, p + ahead); q.P.b.clip5 = { f: this.frame(Math.min(c, this.p1)), place: q.place, loud: loud * .4, ...this.worn(0, 1) }; if (q.P.b.clip5.stands) q.P.b.face = q.stand.face; } /* a hair before her, so that he can be followed */
     this.six?.dance(this, p, dt);
   }
 

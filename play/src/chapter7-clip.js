@@ -2,9 +2,10 @@
 // It is counted in pulses: thirty, six fives, twelve frames to a pulse, which at 150 a minute is the speed it was filmed at (design/chapter7/plan.md, section 1).
 //   frame7(p)     the frame at pulse p. 1 is the first instant of the first pulse, 31 the end of the last
 //   pose7(...)    one frame of the whole dance as somebody dances it at a place, from any chapter: where the film was cut, what comes after is put down where the body was (CUTS)
-//   wear7(...)    put on a body what it is dancing, and take it off again. It wears what chapter five's rounds ask for too (b.clip5), so that from the top one hand does all of it
+//   wear7(...)    put on a body what it is dancing, and take it off again: from rest, and to rest. It wears what chapter five's rounds ask for too (b.clip5), so that from the top one hand does all of it
 //   sink7(...)    the hold gone out of somebody: a raised hand or foot comes down by a hand's breadth, and the back rounds
 import { clamp, lerp, smooth } from './draw.js';
+import { wears } from './chapter6-clip.js';
 
 export const FIRST7 = 3248, LAST7 = 3611, PULSES7 = 30;
 export const SUNG7 = .4, LEARN7 = .6; /* seconds to a pulse, at the dance's own speed and while it is learned */
@@ -44,17 +45,9 @@ export function sink7(w, b, k) {
 }
 
 // ---- on a body ----
+// Into it from rest and out of it to rest, as chapter six has it (wears() in chapter6-clip.js, by the way of rest.js). b.up7: they are coming to rest, and off the floor that takes longest. Until then nobody walks them anywhere
 export function wear7(w, b, dt) {
-  const N = b.clip5, was = b.clip7Was; if (!N && !was && !b.clip7Fade) { b.down7 = null; b.up7 = 0; return; } b.stir = true;
-  const n = w.m.n * 3, M = b.clip7Made ||= new Float32Array(n); let at = null, to = b.pose; if (N) { at = pose7(w, N.f, N.place, M); to = M; }
-  if (b.clip5Cut) { b.clip7Fade = null; b.clip5Cut = false; }
-  else if (N ? !was || Math.abs(N.f - was.f) > 40 || N.place !== was.place && !N.join : was) { const from = (was || b.clip7Fade) && b.pose7 || b.pose, low = from[w.m.i.head * 3 + 1] / 1000 - (b.gy || 0) < .75; b.clip7Fade = { t: 0, len: N ? .7 : low ? 1.7 : .7, from: from.slice(), low: !N && low }; } /* off the floor takes longer */
-  if (!N && was) { b.place(b.x, b.z, b.heading); b.face = Math.cos(b.heading) < 0 ? Math.PI : 0; }
-  b.clip7Was = N ? { f: N.f, place: N.place } : null; b.up7 = !N && b.clip7Fade ? 1 : 0;
-  const F = b.clip7Fade; if (F) { F.t += dt; if (F.t >= F.len) b.clip7Fade = null; else to = w.passage.mix(F.from, to, smooth(0, F.len, F.t), b.clip7Mix ||= new Float32Array(n)); }
-  if (to !== b.pose) b.pose.set(to);
-  if (at) { const p = w.m.i.pelvis * 3; b.x = F ? b.pose[p] / 1000 : at.x; b.z = F ? b.pose[p + 2] / 1000 : at.z; b.vx = b.vz = 0; b.heading = b.face = w.passage.heading(b.pose); b.walkW = b.runW = 0; if (N.loud) lands(w, b, N.loud); }
-  (b.pose7 ||= new Float32Array(n)).set(b.pose);
+  const at = wears(w, b, dt, { pose: pose7, jump: 40, onto: .7 }); b.up7 = !at && b.worn?.fade ? 1 : 0; if (!at) { if (!b.up7) b.down7 = null; } else if (b.clip5.loud) lands(w, b, b.clip5.loud);
 }
 // feet, and hands on the floor
 function lands(w, b, level) {
