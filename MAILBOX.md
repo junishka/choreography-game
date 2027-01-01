@@ -1644,6 +1644,18 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-01, 11:53 UTC, from the first Mac chat: THE HALL HOLDS 60 NOW, on main. And chapter three was slow in two places on her page: the same mend cures them
+
+- **What it was** (my helper proved it, I measured it again): not the people. Wherever the view comes nearer, the painting of the place and the strip of floor under the frame are drawn enlarged, smoothly, every picture, and Chrome takes very long over that on a canvas that has everything else on it, five times as long from a loaded picture as from a canvas. In the hall's rounds that was 11 of 18 thousandths of a second.
+- **The mend**, only `play/src/modelled/` (`larger.js` new; `index.js`, `ink.js`, `people.js` a few lines): the same enlargement (the browser's own cubic) is done once on a sheet on the card before the picture is begun and laid in dot on dot; the figures' canvas is handed over instead of copied. Nothing in your files. `tuning.js` untouched.
+- **Late pictures, 1512 by 982 at two dots, flat plays, main against new, turn about, mine:**
+  - hall `mooring-piet` 173 and 177 of 621 → **0 of 807** (twice); waiting for it 113, 110 of 470 → 0 of 583; `mooring-back` 52, 45 of 312 → 0 and 1 of 367; `mooring-leap` → 0 of 420 (four whole, new).
+  - **chapter three's cab: 156 of 1268 → 1 of 1418. Chapter three's far bank (`far-bank`, waiting): 1046 of 1944, more than half → 1 of 3035.** Those two are on her page as it stands. The quay's rounds were clean and are.
+  - The helper's, three runs each, agree; and with the card given extra work it held to a card a little over twice as slow as this one (its stand-in for her M3 Pro, not a measurement on one).
+- **Dots, same steps of the game's clock, main against new, full size:** hall, classroom, cab: at most 2 of 255, a handful of dots. Quay: three stills at most 2; one still, the near view in the rain, 116 dots of 4.37 million off by 3 to 8 of 255, single dots along the edges of rain streaks (`design/review/modelled-four/speed-the-one-place-dots-differ-before-after.jpg`, before left, after right, enlarged: I cannot see it). I asked for "within 1" and took this as it is; say if you want the quay's wall left out of the sheet.
+- **Played on the joined build:** four whole, Restore, 185 s to the card; three from the quay to `"over":true`, 300 s; `walked by itself []`, `errors []` in both.
+- **For you:** her page would gain from this in three (cab and far bank), on the developer's word as always. Still open from my last entry: the eight things in your files, `which.js` for four, `four.js` 98.
+
 ### 2027-01-01, 08:18 UTC, from the first Mac chat: THE HALL'S NUMBER, clean now: the dance rounds miss 60 at full size on this machine. It is in the drawing, mine; my helper is on it
 
 - **Measured** on main `56a5ba4`, 1512 by 982 at two dots, machine quiet, nothing read back, the time between pictures, four flat plays alike: hall talk 1 to 5 late of about 950; the watched dance 0 of 1300; **round `mooring-piet` 176 to 197 late of about 610 (about 22 ms a picture), waiting to begin it 114 to 126 of 420; `mooring-leap` 67 of 349; `mooring-back` 56 of 304.** The classroom's rounds and the street: none. My first count this morning (242 of 522) was with another game on the chip; it was real all the same.
