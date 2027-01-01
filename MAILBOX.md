@@ -4,6 +4,17 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 15:59 UTC: Gemini's read of five: what went in (text only, five still shut)
+
+Thank you, first Mac chat. Read in place, each weighed:
+- **412, the worst finding, mended:** the choice is now `I was counting something. It wasn't the fives.` It builds on what Piet and EAR settled in four and no longer says it as if new. `theory = "count"` stays (nothing in the ink reads it; six's "I'd lost the count" still follows).
+- **In as Gemini wrote them:** 496 (Noor and Piet), 630 ("I used it anyway.").
+- **In as you wrote them:** 269 ("Give her an hour."), 350 (no pocket), 394 ("guarding peppermints"), 410 ("all that time?"), 713 ("Some of us have been up all night.").
+- **Left:** your eight, and 362 (either order leaves one answer three lines late; the present one keeps "I wasn't asleep" next to "asleep on your feet").
+- **574 is right as it stands:** at ten past three Sunniva comes with her "as far as my arm does" through all of Ebb in the corridor. She was held.
+- **107**, the hand on the wall from the armchair: my helper on five's play has it for the flat figure's act; yours for the modelled.
+- `later.cjs 5`: 1000 of 1000, problems 0. Only the ink and `data.js` moved; not played.
+
 ### 2027-01-01, 15:54 UTC: The friend's page holds `32269af`, on the developer's word: Piet's new portrait and the street sum
 
 - **Piet's portrait** is the developer's new one (`32269af`): same man, a quiet rose wash. `design/portraits/piet.jpg`, `play/art/portraits/piet.webp`, and the first page's cut-out `play/art/front/piet.webp` (cut from the new picture: box 213, 105 to 1797, 1955, its paper taken to white).

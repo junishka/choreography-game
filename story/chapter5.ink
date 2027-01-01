@@ -266,7 +266,7 @@ Sunniva: Next one. You fold up, one arm gets away from you, and you fold again. 
 
 - The bell rings. # act: call-bell
 
-Sunniva: Four again. The next bit runs, so I'll see you in the corridor. # act: sunniva-out # aim: Go out to the corridor.
+Sunniva: Four again. The next bit runs, so I'll see you in the corridor. Give her an hour. # act: sunniva-out # aim: Go out to the corridor.
 
 * [Take your shoes off, and go out. # at: midwives-out]
 
@@ -347,7 +347,7 @@ Sunniva: There's nothing wrong with it, and there never was. # beat
     You listen for your knee. It has nothing to add. # beat
 
 // NEW: act tin-out. Out of her uniform pocket
-- She's brought {c05_tin == true:the tin with her, in her pocket, the one that says NO.|a peppermint tin out with her, in her pocket. It has tape round it, and on the tape it says NO.} # act: tin-out # aim: Find out what is in Sunniva's tin.
+- She's brought {c05_tin == true:the tin with her, the one that says NO.|a peppermint tin out with her. It has tape round it, and on the tape it says NO.} # act: tin-out # aim: Find out what is in Sunniva's tin.
 
 Sunniva: It wasn't the knee. It was me. You wanted something for it, that night, and I gave you two tablets out of here.
 
@@ -391,7 +391,7 @@ Berit: How did you sleep?
 
 Sunniva: Till four the next afternoon. I thought it was grief. # beat
 
-Sunniva: So I had the tablets, and I've kept the mints taped shut for twenty years.
+Sunniva: So I had the tablets. And I've been guarding peppermints for twenty years.
 
 HANDS: Have one. They're still good.
 
@@ -407,9 +407,9 @@ You both watch the hand on her watch go once round. It takes a long time.
 
 EAR: That's one. There were three more, and a bit.
 
-Sunniva: What were you doing in there?
+Sunniva: What were you doing, all that time?
 
-* [I must have lost the count. # say]
+* [I was counting something. It wasn't the fives. # say]
 * [I don't know. I haven't got anything left to blame. # say]
 
 - Sunniva: You say that as if it was worse than the knee.
@@ -493,7 +493,7 @@ Sunniva: {I'm off shift, and I'm not tired. From the top, or this once more?|Aga
     ++ [Go on. # learned]
     ~ c05_tops++
     { c05_tops:
-    - 1: Sunniva: I never saw the rest of it. I was always round the back, being sick.
+    - 1: Sunniva: I never saw Noor and Piet. I was always round the back, being sick.
         Berit: At rehearsals?
         Sunniva: I was very punctual.
     - 2: Sunniva: That's most of a dance, you know.
@@ -627,7 +627,7 @@ Sunniva: I was asleep. I'd had the wrong tin.
 
 Odile: Did you use my note, at least?
 
-Berit: I never understood it. "Take it inward."
+Berit: I never understood it. I used it anyway. "Take it inward."
 
 Odile: Nobody listened to the rest of it. "The way you do it when you're by yourself."
 
@@ -710,7 +710,7 @@ HANDS: We forgot.
 - what == "thing" && how == "early":
     { c05_stage:
     - "night": HANDS: We want the other lift.
-    - "end": Sunniva: Leave that. I'm holding the door.
+    - "end": Sunniva: Leave that. Some of us have been up all night.
     - else: Mags: Leave that. We're concentrating.
     }
 - what == "ebb-six" && how == "off1":
