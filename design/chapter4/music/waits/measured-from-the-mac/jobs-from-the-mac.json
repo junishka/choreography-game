@@ -1,0 +1,486 @@
+{
+ "four_wait_viola_1_old": {
+  "duration": 13.5,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:0,now:true,rate:1,post:'none'})"
+   ],
+   [
+    3.5,
+    "s=>s.cue('off')"
+   ],
+   [
+    6.1,
+    "s=>s.cue('learn-mooring-piet',{from:9,now:true,rate:1,post:'none'})"
+   ],
+   [
+    12.2,
+    "s=>s.cue('off')"
+   ]
+  ]
+ },
+ "four_wait_viola_1_new": {
+  "duration": 13.5,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:0,now:true,rate:1,post:'none'})"
+   ],
+   [
+    3.45,
+    "s=>s.wait()"
+   ],
+   [
+    6.12,
+    "s=>s.go({by:'pulse',at:9})"
+   ],
+   [
+    12.2,
+    "s=>s.cue('off')"
+   ]
+  ]
+ },
+ "four_wait_viola_075_old": {
+  "duration": 16.5,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:0,now:true,rate:0.75,post:'none'})"
+   ],
+   [
+    4.65,
+    "s=>s.cue('off')"
+   ],
+   [
+    7.3,
+    "s=>s.cue('learn-mooring-piet',{from:9,now:true,rate:0.75,post:'none'})"
+   ],
+   [
+    15.0,
+    "s=>s.cue('off')"
+   ]
+  ]
+ },
+ "four_wait_viola_075_new": {
+  "duration": 16.5,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:0,now:true,rate:0.75,post:'none'})"
+   ],
+   [
+    4.6,
+    "s=>s.wait()"
+   ],
+   [
+    7.32,
+    "s=>s.go({by:'pulse',at:9})"
+   ],
+   [
+    15.0,
+    "s=>s.cue('off')"
+   ]
+  ]
+ },
+ "four_wait_cello_1_old": {
+  "duration": 14.0,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:0,now:true,rate:1,post:'none'})"
+   ],
+   [
+    4.7,
+    "s=>s.cue('off')"
+   ],
+   [
+    7.3,
+    "s=>s.cue('learn-mooring-piet',{from:12,now:true,rate:1,post:'none'})"
+   ],
+   [
+    12.8,
+    "s=>s.cue('off')"
+   ]
+  ]
+ },
+ "four_wait_cello_1_new": {
+  "duration": 14.0,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:0,now:true,rate:1,post:'none'})"
+   ],
+   [
+    4.65,
+    "s=>s.wait()"
+   ],
+   [
+    7.32,
+    "s=>s.go({by:'pulse',at:12})"
+   ],
+   [
+    12.8,
+    "s=>s.cue('off')"
+   ]
+  ]
+ },
+ "four_wait_cello_075_old": {
+  "duration": 17.5,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:0,now:true,rate:0.75,post:'none'})"
+   ],
+   [
+    6.25,
+    "s=>s.cue('off')"
+   ],
+   [
+    8.9,
+    "s=>s.cue('learn-mooring-piet',{from:12,now:true,rate:0.75,post:'none'})"
+   ],
+   [
+    16.0,
+    "s=>s.cue('off')"
+   ]
+  ]
+ },
+ "four_wait_cello_075_new": {
+  "duration": 17.5,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:0,now:true,rate:0.75,post:'none'})"
+   ],
+   [
+    6.15,
+    "s=>s.wait()"
+   ],
+   [
+    8.92,
+    "s=>s.go({by:'pulse',at:12})"
+   ],
+   [
+    16.0,
+    "s=>s.cue('off')"
+   ]
+  ]
+ },
+ "four_wait_three_1_old": {
+  "duration": 23.5,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:0,now:true,rate:1,post:'none'})"
+   ],
+   [
+    1.9,
+    "s=>s.cue('off')"
+   ],
+   [
+    4.52,
+    "s=>s.cue('learn-mooring-piet',{from:5,now:true,rate:1,post:'none'})"
+   ],
+   [
+    10.42,
+    "s=>s.cue('off')"
+   ],
+   [
+    13.06,
+    "s=>s.cue('learn-mooring-piet',{from:20,now:true,rate:1,post:'none'})"
+   ],
+   [
+    16.6,
+    "s=>s.cue('off')"
+   ],
+   [
+    19.22,
+    "s=>s.cue('learn-mooring-piet',{from:29,now:true,rate:1,post:'none'})"
+   ],
+   [
+    22.2,
+    "s=>s.cue('off')"
+   ]
+  ]
+ },
+ "four_wait_three_1_new": {
+  "duration": 23.5,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:0,now:true,rate:1,post:'none'})"
+   ],
+   [
+    1.85,
+    "s=>s.wait()"
+   ],
+   [
+    4.52,
+    "s=>s.go({by:'pulse',at:5})"
+   ],
+   [
+    10.35,
+    "s=>s.wait()"
+   ],
+   [
+    13.04,
+    "s=>s.go({by:'pulse',at:20})"
+   ],
+   [
+    16.55,
+    "s=>s.wait()"
+   ],
+   [
+    19.22,
+    "s=>s.go({by:'pulse',at:29})"
+   ],
+   [
+    22.2,
+    "s=>s.cue('off')"
+   ]
+  ]
+ },
+ "four_wait_three_075_old": {
+  "duration": 28.5,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:0,now:true,rate:0.75,post:'none'})"
+   ],
+   [
+    2.55,
+    "s=>s.cue('off')"
+   ],
+   [
+    5.2,
+    "s=>s.cue('learn-mooring-piet',{from:5,now:true,rate:0.75,post:'none'})"
+   ],
+   [
+    13.1,
+    "s=>s.cue('off')"
+   ],
+   [
+    15.75,
+    "s=>s.cue('learn-mooring-piet',{from:20,now:true,rate:0.75,post:'none'})"
+   ],
+   [
+    20.45,
+    "s=>s.cue('off')"
+   ],
+   [
+    23.1,
+    "s=>s.cue('learn-mooring-piet',{from:29,now:true,rate:0.75,post:'none'})"
+   ],
+   [
+    27.0,
+    "s=>s.cue('off')"
+   ]
+  ]
+ },
+ "four_wait_three_075_new": {
+  "duration": 28.5,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:0,now:true,rate:0.75,post:'none'})"
+   ],
+   [
+    2.45,
+    "s=>s.wait()"
+   ],
+   [
+    5.18,
+    "s=>s.go({by:'pulse',at:5})"
+   ],
+   [
+    13.0,
+    "s=>s.wait()"
+   ],
+   [
+    15.72,
+    "s=>s.go({by:'pulse',at:20})"
+   ],
+   [
+    20.35,
+    "s=>s.wait()"
+   ],
+   [
+    23.08,
+    "s=>s.go({by:'pulse',at:29})"
+   ],
+   [
+    27.0,
+    "s=>s.cue('off')"
+   ]
+  ]
+ },
+ "mine_game-way": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 14,
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:8,now:true,rate:.75,post:'none'})"
+   ],
+   [
+    2.2,
+    "s=>s.wait()"
+   ],
+   [
+    5.0,
+    "s=>s.go({by:'pulse'})"
+   ],
+   [
+    8.1,
+    "s=>s.wait()"
+   ],
+   [
+    10.6,
+    "s=>s.go({by:'pulse'})"
+   ],
+   [
+    13.5,
+    "s=>s.cue('off')"
+   ]
+  ]
+ },
+ "mine_no-wait": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 14,
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-mooring-piet',{from:8,now:true,rate:.75,post:'none'})"
+   ],
+   [
+    13.5,
+    "s=>s.cue('off')"
+   ]
+  ]
+ }
+}
