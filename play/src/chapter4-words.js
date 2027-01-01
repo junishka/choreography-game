@@ -6,5 +6,5 @@ export const ENDINGS4 = {
 };
 export const CLOSE4 = {
   knee: 'It wasn\u2019t Piet either. There is only the knee left to ask.',
-  last: 'That is the end of the fourth chapter.',
+  last: 'This was the fourth chapter of eight. The rest is being made.',
 };

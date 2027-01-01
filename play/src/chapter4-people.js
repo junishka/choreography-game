@@ -86,7 +86,7 @@ export function wrist4(w, n, o, dt) {
 
 // ---- drawing ----
 export function drawPerson4(w, g, V, P) {
-  const b = P.b, bare = P.name !== 'Pell' && w.shown?.bare && w.set.id === 'school-hall' && !P.shod, look = bare || P.name === 'Piet' && w.shown?.pietBare ? bareLook[P.name] : PEOPLE4[P.name].look; if (!b.chair && !P.inside) w.stand(g, V, b, { x: b.x, y: b.gy, z: b.z });
+  const b = P.b, bare = P.name !== 'Pell' && w.shown?.bare && w.set.id === 'school-hall' && P.hold !== 'shoes4' /* he has stepped into his own before he runs out with theirs */, look = bare || P.name === 'Piet' && w.shown?.pietBare ? bareLook[P.name] : PEOPLE4[P.name].look; if (!b.chair && !P.inside) w.stand(g, V, b, { x: b.x, y: b.gy, z: b.z });
   const under = P.hold === 'coat4'; if (under) held4(w, g, V, b, P.hold); drawWalker(g, b.pose, w.m, V, look, Math.floor(w.t * 3) % 3); if (P.hold && !under) held4(w, g, V, b, P.hold);
 }
 const J = (w, V, b, n) => { const p = b.joint(n); return [V.x(p[0]), V.y(p[1], p[2])]; };

@@ -60,7 +60,7 @@ export function closing5(tale, sheet, again) {
   const b = el('button', '', 'Begin it again'); b.onclick = again; if (the5?.set === liftHall && SHOWINGS[way]) offerAgain(the5, c, b, SHOWINGS[way]); const f = el('button', '', 'Back to the first chapter'); f.onclick = first; f.style.marginLeft = '8px'; c.tabIndex = -1; c.focus({ preventScroll: true }); return true;
 }
 export function onward5() { // a button on chapter four's closing card
-  if (SHUT5 || !window.MARKING_STORY_5) return; const card = document.getElementById('close'); if (!card) return; const b = document.createElement('button'); b.textContent = 'Go on to the fifth chapter'; b.style.marginRight = '8px'; b.onclick = () => { const u = new URL(location.href); for (const k of ['from', 'as', 'ch']) u.searchParams.delete(k); u.searchParams.set('chapter', '5'); location.replace(u); }; card.insertBefore(b, card.querySelector('button'));
+  if (SHUT5 || !window.MARKING_STORY_5) return; const card = document.getElementById('close'); if (!card) return; const b = document.createElement('button'); b.textContent = 'Go on to the fifth chapter'; b.style.marginRight = '8px'; b.onclick = () => { const u = new URL(location.href); for (const k of ['from', 'as', 'ch']) u.searchParams.delete(k); u.searchParams.set('chapter', '5'); location.replace(u); }; const last = card.querySelector('.last'); if (last) last.textContent = last.textContent.replace(' The rest is being made.', ''); card.insertBefore(b, card.querySelector('button'));
 }
 
 // ---- before a line is said: which of its two visits a place is having, and what a line waits for ----

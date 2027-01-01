@@ -21,7 +21,7 @@ const foot = (w, inSec = 0) => w.sound.make('bare-foot', { level: 1, ...(inSec >
 const rope = (w, inSec = 0) => w.sound.make('rope', { level: 1, ...(inSec > 0 ? { heardAt: performance.now() + inSec * 1000 } : {}) });
 const stageOpts = S => S.music === 'mooring-piet-certain' ? { post: S.noor === 'remake' ? 'rope' : 'none', wrist: S.noor === 'remake' } : S.music === 'mooring-together' ? { post: 'foot', wrist: true } : { post: 'rope', wrist: false };
 const dances = (w, S, f, loud = .4) => { w.people.Piet.b.clip4 = { f: clamp(f, 2183, 2560), place: S.place, own: S, loud, end: 1 }; };
-const room4 = (w, S, c, x, dt) => { if (c >= 6.5) step5(w, w.b, S.back4 ||= { ...SEES, x, v: 1.2 }, dt); }; /* he comes at her when he runs, and she goes back out of his way: not as far when Noor is there */
+const room4 = (w, S, c, x, dt) => { if (c >= 6.5) step5(w, w.b, S.back4 ||= { ...SEES, x, v: 1.2 }, dt); if (c >= 12 && x > 9.5 && S.back4.x < 10) S.back4 = { ...SEES, x: 10.8, v: 1.2 }; /* and once he is past the middle, clear of the kitchen door: that is where he goes out after it */ }; /* he comes at her when he runs, and she goes back out of his way: not as far when Noor is there */
 const watches = (w, n, b, y = 1) => { const q = n === 'Berit' ? w.b : w.people[n]?.b; if (q) q.look = { x: b.x, y, z: b.z }; };
 // the rope from her hand to his, or to the bars
 const farEnd = (w, S) => { if (S.tied) return [11.35, 1.25, 1]; const h = w.people.Noor.b.joint('rHand'); return [h[0], h[1], h[2]]; };
@@ -41,7 +41,7 @@ export const WATCHED4 = {
       if (S.noor === 'remake') { falls(S); if (!S.music) once(S, 'rope1', LANDS - ahead(w), () => rope(w, LANDS - S.t)); }
       S.grip = S.noor !== 'leave' && c > 15.35 ? { of: P, step: 1, closed: c > 16.25 } : null; } },
   'mooring-piet-left': { len: 2.4 + 16 * SUNG4 + .6,
-    init(w, S) { S.noor = w.noor4 || 'restore'; S.on = { Piet: S.noor === 'leave' ? { x: 5.85, z: 1.3, face: .1 } : w.set.at.bench2, Berit: { x: 5, z: 2.1, face: .1 } /* not in front of him: he counts with his lips */, Noor: { x: 8.8, z: 1.4, face: Math.PI - .1 } }; S.sit = S.noor === 'leave' ? null : 'bench2'; S.light = 0; S.x = 7.15; S.z = 1.9; if (S.noor === 'remake') S.rope = { drop: 0, end: [6, .03, 1.5] }; },
+    init(w, S) { S.noor = w.noor4 || 'restore'; S.on = { Piet: S.noor === 'leave' ? { x: 5.85, z: 1.3, face: .1 } : w.set.at.bench2, Berit: { x: 3.9, z: 2.1, face: .1 } /* in front of nobody: Piet counts with his lips, and it is Bruno who asks when he comes on */, Noor: { x: 8.8, z: 1.4, face: Math.PI - .1 } }; S.sit = S.noor === 'leave' ? null : 'bench2'; S.light = 0; S.x = 7.15; S.z = 1.9; if (S.noor === 'remake') S.rope = { drop: 0, end: [6, .03, 1.5] }; },
     frame(w, S) {
       S.light = smooth(0, 1.4, S.t); S.c = 1 + (S.t - 2.4) / SUNG4; const at = { x: S.x, z: S.z }; for (const n of ['Berit', 'Noor', 'Piet']) watches(w, n, at, .4); S.lips = S.c >= 1 && S.c < 17 ? Math.floor(S.c) : 0;
       const lead = ahead(w);
@@ -88,6 +88,6 @@ export function endWatch4(w, quick) {
 // as many of them as the picture is wide enough for, the one who matters most first: two who stand seven metres apart used to be cut off at either edge, and one of them was he who danced
 const fits = (w, list) => { const L = []; let a = 1e9, b = -1e9; for (const q of list) { const V = w.at(q[0].z), a1 = Math.min(a, V.x(q[0].x - q[1])), b1 = Math.max(b, V.x(q[0].x + q[2])); if (L.length && b1 - a1 > w.W) continue; a = a1; b = b1; L.push(q); } return w.hold_(L, .5); };
 export function watch4View(w) {
-  const S = w.watch4; if (!S) return null; const P = w.people.Piet.b, N = w.people.Noor.b, id = S.id; if (id === 'mooring-piet-left') return w.hold_([[{ x: 5, z: 2.1 }, .4, 0], [{ x: 8.8, z: 1.4 }, 0, .4]], .5); if (/restored/.test(id) || /remade/.test(id) && !S.tied && S.c < 3) return fits(w, [[P, .8, .8], [N, .5, .5], [w.b, .35, .35]]); if (/remade/.test(id) && S.c < 7) return fits(w, [[P, .8, .8], [w.b, .35, .35]]); return fits(w, [[P, 1.6, 2.1], ...(/remade/.test(id) ? [[w.b, .35, .35]] : [])]); /* the picture goes along with him */
+  const S = w.watch4; if (!S) return null; const P = w.people.Piet.b, N = w.people.Noor.b, id = S.id; if (id === 'mooring-piet-left') return w.hold_([[{ x: 3.9, z: 2.1 }, .4, 0], [{ x: 8.8, z: 1.4 }, 0, .4]], .5); if (/restored/.test(id) || /remade/.test(id) && !S.tied && S.c < 3) return fits(w, [[P, .8, .8], [N, .5, .5], [w.b, .35, .35]]); if (/remade/.test(id) && S.c < 7) return fits(w, [[P, .8, .8], [w.b, .35, .35]]); return fits(w, [[P, 1.6, 2.1], ...(/remade/.test(id) ? [[w.b, .35, .35]] : [])]); /* the picture goes along with him */
 }
 export { farEnd };

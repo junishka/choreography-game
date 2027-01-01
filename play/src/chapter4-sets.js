@@ -109,9 +109,13 @@ export const schoolHall = make('school-hall', { k: 153, f: 549, horizon: 370, se
     post: { x: 5.4, z: .75, face: 1.5 }, /* and for the way back: behind where Berit stops */
     aside: { x: 7.95, z: .5, face: Math.PI - 1 }, /* Piet, while Berit is being him: on the bench he would be behind Noor */
     post2: { x: 7.35, z: .4, face: 1.4 }, /* for all of it: past the end of the bench, and clear of his leg when he turns */
+    way1: { x: 6.93, z: .98, face: .35 }, way2: { x: 8.42, z: .98, face: Math.PI - .35 }, /* on either side of the way out, for two who won't go first */
+    shoes: { x: 8.6, z: .98, face: -1.9 }, /* Bruno, before the shoes that stand there (modelled/hall.js, stood) */
+    atBag: { x: 6.72, z: .62, face: .25 }, /* Pell, up from the bench, to get at the bag */
     far: { x: 9.9, z: 1.5, face: Math.PI - .3 }, bars: { x: 10.9, z: 1.7, face: Math.PI - .3 },
     ...Object.fromEntries([450, 1182, 1552].flatMap((q, i) => [['door' + i, { x: at(q, 573), z: Z(573), face: -1.5 }], ['in' + i, { x: at(q, 549) , z: -.55, face: -1.5 }]])),
   },
+  bag: { x: 7.0, z: .5 }, /* Pell's, on the floor at the end of the bench */
   zones: [
     ['tug-rope', X(270), .8],
     ['bench', X(960), .5],
@@ -238,4 +242,31 @@ export function drawDoor4(w, g, V, i, o, inner) {
   if (o < .01) return; const S = w.set, D = S.doors[i], u = V.S / S.k, [PX, PY] = S.pixel, [a, b] = D.px, [r0, r1] = D.rows, x = V.x(PX(a)), y = V.y(PY(r0), 0), W = (b - a) * u, H = (r1 - r0) * u, A = ART[S.id + '-ground'];
   g.save(); g.beginPath(); g.rect(x, y, W, H); g.clip(); g.fillStyle = ['#1d1713', '#54544c', '#8a7350'][i]; g.fillRect(x, y, W, H); g.fillStyle = 'rgba(20,14,10,.35)'; g.fillRect(x, y + H * .93, W, H * .07); inner?.(); g.restore();
   if (!A?.ready) return; const k = A.img.width / S.wide, leaf = W * (1 - .8 * o); g.save(); g.drawImage(A.img, a * k, r0 * k, (b - a) * k, (r1 - r0) * k, i === 0 ? x : x + W - leaf, y, leaf, H); g.fillStyle = `rgba(20,14,10,${.3 * o})`; g.fillRect(i === 0 ? x : x + W - leaf, y, leaf, H); g.restore();
+}
+
+// ---- what a foot of hers leaves on the floor: damp, drawn with a wet brush and no two alike. p: where the front of it was put (x, z), which way it went (h), which foot (left), bare or shod ----
+// In metres, from the heel (0) to the front of it (.25), and out from the middle of her: the outside is + for either foot
+const BARE = [[.006, .004], [.026, .030], [.072, .031], [.120, .029], [.168, .043], [.196, .040], [.204, .008], [.192, -.034], [.158, -.036], [.122, -.010], [.078, -.004], [.034, -.026], [.010, -.018]], TOES = [[.232, -.030, .0150], [.235, -.006, .0098], [.229, .012, .0090], [.219, .028, .0084], [.206, .042, .0078]], SHOD = [[[.092, .030], [.140, .043], [.198, .042], [.240, .020], [.250, -.008], [.232, -.034], [.180, -.040], [.120, -.030], [.090, -.022]], [[.002, .006], [.016, .030], [.052, .032], [.058, .002], [.050, -.027], [.014, -.026]]];
+export function drawPrint4(w, g, p, color, a) {
+  const S = w.set, n = Math.abs(Math.round(p.x * 977 + p.z * 131)), r = k => (Math.sin(n * 12.9898 + k * 78.233) * 43758.5453 % 1 + 1) % 1, turn = p.h + (p.left ? -1 : 1) * (.10 + .10 * r(1)), C = Math.cos(turn), N = Math.sin(turn), out = p.left ? -1 : 1, load = .75 + .5 * r(2);
+  const at = ([u, v]) => { const d = u - .225, q = v * out, x = p.x + d * C - q * N, z = p.z + d * N + q * C, A = w.at(z); return [A.x(x), A.y(S.ground(x), z)]; }, loose = (L, m) => L.map(([u, v], i) => [u + (r(i + m) - .5) * .007, v + (r(i + m + 30) - .5) * .007]);
+  const wash = (L, m, k) => { const q = loose(L, m).map(at); shape(g, q, color, { a: Math.min(1, a * 1.15 * load * k) }); line(g, [...q, q[0]], { w: 1.1, color, a: Math.min(1, a * 1.5 * load * k), seed: n % 97 + m }); }; /* it dries from the middle: the edge is darker */
+  if (!p.bare) { SHOD.forEach((L, i) => wash(L, 7 * i, i ? 1.1 : .9)); return; }
+  wash(BARE, 3, 1); TOES.forEach(([u, v, s], i) => { if (i && r(50 + i) < .16) return; /* not every toe comes down every time */ const k = s * (.85 + .35 * r(60 + i)); wash([0, 1, 2, 3, 4, 5, 6].map(j => [u + Math.cos(j * .9) * k * 1.15, v + Math.sin(j * .9) * k]), 70 + 9 * i, .9); });
+}
+
+// ---- Pell's bag: old canvas with a leather flap, and its strap. On the floor at the end of the bench; or in his right hand, when he goes (b), and then, in the doorway (i), no more of it than the doorway shows ----
+export function drawBag4(w, g, V, b = null, i = -1) {
+  const S = w.set; const x = S.bag.x, z = S.bag.z; let A = w.at(z), X = A.x(x), Y = A.y(0, z);
+  if (b) { const h = b.joint('rHand'); A = w.at(b.z); X = A.x(h[0]); Y = A.y(h[1] - .50, h[2]); }
+  const s = A.S, p = (u, v) => [X + u * s, Y - v * s], ink = '#1d1410', edge = (L, seed, k = 1) => line(g, L, { w: Math.max(1, .0085 * s * k), color: ink, seed });
+  g.save(); if (i >= 0) { const D = S.doors[i], u = V.S / S.k, [PX, PY] = S.pixel; if (w.doorO4[i] < .3) { g.restore(); return; } g.beginPath(); g.rect(V.x(PX(D.px[0])), V.y(PY(D.rows[0]), 0), (D.px[1] - D.px[0]) * u, (D.rows[1] - D.rows[0]) * u); g.clip(); }
+  if (!b) for (const [k, a] of [[.22, .16], [.185, .2]]) { g.globalAlpha = a; g.fillStyle = '#1a0f08'; g.beginPath(); g.ellipse(...p(.012, .004), k * s, k * .17 * s, .02, 0, 7); g.fill(); } g.globalAlpha = 1;
+  const strap = b ? [p(-.13, .27), p(-.075, .40), p(-.005, .495), p(.07, .41), p(.135, .265)] : [p(-.135, .27), p(-.20, .20), p(-.235, .09), p(-.215, .018), p(-.15, .012)]; line(g, strap, { w: Math.max(2, .030 * s), color: ink, seed: 21 }); line(g, strap, { w: Math.max(1.2, .018 * s), color: '#7a5536', seed: 21 });
+  const body = [p(-.158, .008), p(-.172, .11), p(-.150, .262), p(-.02, .282), p(.142, .258), p(.168, .12), p(.152, .004), p(.01, -.004)], flap = [p(-.158, .262), p(-.02, .292), p(.150, .260), p(.161, .165), p(.118, .118), p(-.01, .104), p(-.125, .122), p(-.168, .172)];
+  shape(g, body, '#5f6147'); shape(g, [p(-.158, .008), p(-.168, .10), p(-.08, .085), p(.04, .055), p(.165, .07), p(.152, .004), p(.01, -.004)], '#45472f', { a: .75 }); edge([...body, body[0]], 31); /* washes that don't quite fill their outline */
+  shape(g, flap.map(([a, c], k) => [a + (k % 3 - 1) * .005 * s, c + .004 * s]), '#7d5a3a'); shape(g, [p(-.135, .255), p(-.02, .280), p(.10, .262), p(.02, .215), p(-.11, .215)], '#9a7450', { a: .7 }); edge([...flap, flap[0]], 32);
+  for (const u of [-.085, .078]) { shape(g, [p(u - .013, .135), p(u + .012, .138), p(u + .014, .070), p(u - .011, .066)], '#4d3320'); edge([p(u - .013, .135), p(u - .011, .066), p(u + .014, .070), p(u + .012, .138)], 40 + u * 50, .8); line(g, [p(u - .017, .100), p(u + .018, .102)], { w: Math.max(1, .010 * s), color: '#c2a262', seed: 5 }); }
+  for (const [u, v, a] of [[-.10, .045, -.2], [-.02, .03, .1], [.09, .05, .2]]) line(g, [p(u - .03, v), p(u + .03, v + a * .05)], { w: Math.max(.8, .005 * s), color: '#2c2d1c', a: .5, seed: u * 90 | 0 });
+  g.restore();
 }

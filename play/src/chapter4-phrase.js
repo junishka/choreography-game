@@ -773,6 +773,7 @@ export class Phrase4 {
     const n = this.hang ? this.hang.n : this.next(), e = this.keys[n];
     if (!e || n > this.c1) return '';
     if (this.hang?.what === 'early') return `Too soon. ${press ? 'Press' : 'Hold'} ${NAME4[this.hang.key]} again.`;
+    if (this.hang?.what === 'late' && this.hang.t > .3) return `You are late, and Bruno is waiting. ${e.do === 'tap' || press ? 'Press' : 'Hold'} ${NAME4[e.key]}.`; /* as the other rounds say it */
     const p = this.keys[n - 1], down = p && (p.do === 'press' || p.do === 'on') && this.held(p.key);
     if (!this.hang && this.c < n - .5) return down ? (press ? '' : `Keep holding ${NAME4[p.key]}.`) : '';
     if (e.do === 'on') return press ? '' : `Keep holding ${NAME4[e.key]}.`;
