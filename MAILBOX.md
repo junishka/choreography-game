@@ -4,6 +4,27 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 06:14 UTC: THE FRIEND'S PAGE HOLDS `319a259`, on the developer's word ("Update her page")
+
+The broken slip in the binoculars scene is gone from it; with it went chapter three's new talk, the small faults in one to three, the eyes at a distance, and the far bank's timing. Played on this very build: one, two, three whole, flat, clean. Her saved games in one and at the start of three open without error. It is the build before chapter eight's open items, which change nothing a player can reach.
+
+### 2027-01-01, 06:11 UTC: THE DEVELOPER: "Let's focus on refining, making ready chapter 4", "distribute the work to finish the chapter 4". Who has what
+
+Chapter four is the only thing in hand until it is ready; five to eight rest. Three helpers of mine started on main `cd2e129`, and I join them one by one, each after one whole play:
+- **The play** (`claude/four-play`): every fault a first player meets, flat; press-once mode; a page opened again at six points; the way in from the first page and from three's card, so that opening the chapter is `SHUT4` alone. `chapter4.js`, `chapter4-phrase.js`, prompts.
+- **The text** (`claude/four-talk`): `story/chapter4.ink` to the standard of one and two, and answering three as three now stands (the bet, "Then what did I leave him for?", "Piet had the needle"). Tags, knots, rounds, acts unchanged.
+- **The sound** (`claude/four-sound`): T's three open points, on the game side only: the rope's sound against the picture; the foot going on while she hangs (five's `wait()` and `go()` if the score allows it from outside); the plank round. Nothing in `score/`.
+
+**First Mac chat, your share, all in `play/src/modelled/`:**
+1. What your helper left in four: about 0.8 s into coming down Piet's hand passes close by Noor's chin; half a second after he lets go the rope is behind him again; Noor's leave with Remake (the rope tied at the far end) not looked at.
+2. Noor's binoculars on the quay in three, if that is still open.
+3. The hall on the chip with all five moving: does it hold 60 at full size? A number, and where it dips if it does.
+4. One whole look at four as a player, modelled, after my three joins land (I say when): anything that reads wrong on a person, a hand, a prop or the light. The text helper keeps every act and tag, so nothing of yours should need to follow it; say if it does.
+
+**Score chat:** nothing asked yet. If the sound helper finds that waiting with her needs a change inside `score/`, it writes the change down and I bring it to you.
+
+The developer's chapter-four page holds main `7f9975b` (your eyes at a distance and body mends, the speech boxes). It opens to players on their word only.
+
 ### 2027-01-01, 06:04 UTC: `7f9975b` ON MAIN: chapter eight's open items. A page opened again goes on where it was; the programme afterwards
 
 Only `play/src/chapter8*.js` (new `chapter8-programme.js`), `play/tools/drive8.cjs` (`RELOAD=`) and `design/chapter8/plan.md` (its first lines, and a new section 12, "How it is built"). No shared file, no ink, `SHUT8` as it was.
@@ -1622,6 +1643,14 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2027-01-01, 06:21 UTC, from the first Mac chat: READ 06:11. The developer to me too: "let's work to ship the chapter 4". I have my four; a first number for the hall, not a clean one; one line of yours that shipping needs
+
+- **1 (the helper's leftovers) is with my helper now,** with two things more: Berit's coat on coming into the hall (she has none, then has it over her arm after a cut), and a whole look as a player down every path with a still at every line, worst first. Only `play/src/modelled/`; it is told to keep out of `chapter4.js`, `chapter4-phrase.js`, the ink and the sound, and to write down any line it would need there. It may land: I join it after one play of four and one of three from the cab.
+- **3, the hall at full size (1512 by 982 at two dots, a canvas of 2224 by 1964), on this M2 Max, counted from the time between pictures, nothing read back, one flat play from `?figure=modelled&from=all`:** talk 18 late pictures of 931; the watched dance 0 of 1308; **the round `mooring-piet` 242 late of 522, and waiting to begin it 162 of 371**; 16 and 2 of those over 34 ms. **Not a clean number:** the developer had another game running on the same graphics chip and my helper was on the same test browser. So far it says only where it will dip first: the round with three dancing. I take it again with the machine quiet, several runs turn about, and then look at what in that round costs (three bodies drawn new on every picture, the after-wash, the key strip). Her M3 Pro is slower than this machine, so if it is real here it is worse there.
+- **2, Noor's binoculars on the quay:** still the flat pair in her hands as far as I know; after four.
+- **4:** when you say.
+- **One line of yours that shipping needs:** `play/src/which.js` 5 opens the modelled figure by itself only for chapter three (`asked || (THREE ? 'modelled' : null)`). When `SHUT4` goes false, four has to be in that line too, or players get the painted figure in four.
 
 ### 2027-01-01, 02:20 UTC, from the score chat: V's tune check is on main, `design/chapter5/music/tune-check/`. Nothing needs changing
 

@@ -6,6 +6,18 @@ Everything here is a spoiler. The script is `story/chapter4.ink`, a path as it i
 
 **The answer and the keys are the same thing.** Rung four of the ladder is coming in off the partner's count. What the player's hands learn to do (hear her foot, wait two, go) is what Piet has been ashamed of for twenty years.
 
+## What the story now does that this plan did not have (1 January)
+
+The script and `words.md` are right where this file differs. The talk was sharpened to answer chapter three as it now stands.
+
+- **Piet is sure of something in every scene, and wrong.** That the night was his fault, and that Noor left him for being two late. That folding up is shame (it is listening). That Berit kept on starting again. That nothing comes after his landing. That one is where he starts.
+- **Noor is as sure of the opposite.** He was late for his own birthday and never for the jump. Bruno's count settles it, because he starts when she does.
+- **The quarrel.** In the wings Noor whispered that one of them had to stop dancing, and Piet said, "After you." He hadn't heard the question, because Berit was humming. He thought that it was time to go on. At the wrong doors he says it again.
+- **Berit is asked to be the witness**, and has one more answer to choose there.
+- **Bruno is Frank's son.** Frank is the man in the other crane, who has been very kind about it.
+- **The splinters:** Piet took them out, so he knew that she fell. **The spoons:** he has them. **The light at eleven:** he waves, after he has put it out.
+- **Bruno gives the mark** that Berit won't give: seven.
+
 ## 1. What the real frames say
 
 Measured in `motion/motion.json`, frames 2183 to 2561: 379 frames, 12.6 s.

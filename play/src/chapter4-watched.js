@@ -4,6 +4,7 @@
 //   mooring-piet-restored   all sixteen, two counts after Noor's foot, and she has him by the wrist at the end
 //   mooring-piet-left       a light on the floor for sixteen counts, and nobody in it. He counts them with his lips
 //   mooring-piet-remade     he holds the end of a rope, and goes two counts after it falls. The last four are slower, and nobody catches him
+// The rope is silent when it is let go of, and is heard when it lands: that is on the music's first pulse, .8 s in, where Noor's foot would be, and so the hand opens before it (OPENS)
 // The last three depend on what was decided about Noor's half (w.noor4: restore, leave or remake): a foot, nothing at all, or a rope that is dropped
 import { clamp, smooth } from './draw.js';
 import { frame4, FOLD_FRAME, SUNG4, COUNT4 } from './chapter4-phrase.js';
@@ -12,6 +13,9 @@ import { step5, at5 } from './chapter5-move.js';
 import { lifted, stay4 } from './chapter4-people.js';
 
 const RATE = COUNT4 / SUNG4, piet = (w, x, z = 1.75) => ({ x, z, ref: FOLD_FRAME, turn: 0, scale: w.people.Piet.b.scale }), MID = 4.6, SEES = { x: 8.9, z: 2.2, face: Math.PI }; /* SEES: where Berit watches all of it from, so that she is in the picture with him from the first count. Her part of the floor begins at 1.89, and a place further back than that is one she never comes to */ /* frames to a second at the dance's own speed. MID: where he sits down when he dances all of it, so that what he puts his wrist into isn't the bench */
+const LANDS = .8, FALLS = .55, OPENS = LANDS - FALLS / 1.7; /* the end that is let go of is on the floor when drop is 1 / 1.7 (drawRope4), and the other end when it is 1 */
+const falls = S => { S.rope.drop = clamp((S.t - OPENS) / FALLS); S.rope.hold = S.t < OPENS; };
+const ahead = w => (w.sound.score?.latency?.() || 0) + .04;
 const once = (S, k, t, f) => { if (S.t >= t && !S[k]) { S[k] = 1; f(); } };
 const foot = (w, inSec = 0) => w.sound.make('bare-foot', { level: 1, ...(inSec > 0 ? { heardAt: performance.now() + inSec * 1000 } : {}) });
 const rope = (w, inSec = 0) => w.sound.make('rope', { level: 1, ...(inSec > 0 ? { heardAt: performance.now() + inSec * 1000 } : {}) });
@@ -28,25 +32,25 @@ export const WATCHED4 = {
     frame(w, S) { dances(w, S, Math.min(2443, 2325 + S.t * RATE), .1); watches(w, 'Berit', w.people.Piet.b); watches(w, 'Noor', w.people.Piet.b); } },
   'mooring-help': { len: (2372 - 2325) / RATE + 48 / (RATE * 1.35) + 23 / RATE + 1.9,
     init(w, S) { S.place = piet(w, 2.3, 1.9); S.on = { Piet: begins4(w, 2325, S.place), Berit: { x: 8.3, z: 2.4, face: Math.PI }, Noor: w.set.at.foot }; S.f = 2325; },
-    frame(w, S, dt) { S.f = Math.min(2443, S.f + dt * RATE * (S.f > 2372 && S.f < 2420 ? 1.35 : .987)); dances(w, S, S.f, .3); if (S.f > 2392 && S.up == null) S.up = S.t; if (S.f >= 2423 && S.land == null) S.land = S.t; if (S.land != null) once(S, 'foot', S.land + .8, () => foot(w)); S.lift = S.up == null ? 0 : smooth(0, .35, S.t - S.up) * (S.land == null ? 1 : 1 - smooth(.66, .8, S.t - S.land)); watches(w, 'Berit', w.people.Piet.b); const P = w.people.Piet.b; watches(w, 'Noor', P); } },
+    frame(w, S, dt) { S.f = Math.min(2443, S.f + dt * RATE * (S.f > 2372 && S.f < 2420 ? 1.35 : .987)); dances(w, S, S.f, .3); if (S.f > 2392 && S.up == null) S.up = S.t; if (S.f >= 2423 && S.land == null) S.land = S.t; if (S.land != null) once(S, 'foot', S.land + .8 - ahead(w), () => foot(w, S.land + .8 - S.t)); S.lift = S.up == null ? 0 : smooth(0, .35, S.t - S.up) * (S.land == null ? 1 : 1 - smooth(.66, .8, S.t - S.land)); watches(w, 'Berit', w.people.Piet.b); const P = w.people.Piet.b; watches(w, 'Noor', P); } },
   'mooring-piet-restored': { len: 2.4 + 16 * SUNG4 + 1.7,
     init(w, S) { S.place = piet(w, MID); S.noor = w.noor4 || 'restore'; S.on = { Piet: begins4(w, 2183, S.place), Berit: SEES, Noor: w.set.at.post2 }; S.c = -2; if (S.noor === 'remake') S.rope = { drop: 0 }; },
     frame(w, S, dt) {
       S.c = 1 + (S.t - 2.4) / SUNG4; const c = Math.max(1, S.c), N = w.people.Noor.b, P = w.people.Piet.b; dances(w, S, frame4(Math.min(c, 16.95)), .4); room4(w, S, c, 9.7, dt); watches(w, 'Berit', P); if (c < 14) watches(w, 'Noor', P);
       if (S.noor === 'restore') { S.lift = lifted(S.c, [-1, 3, 7, 11, 15]); if (!S.music) for (const f of [-1, 3, 7, 11, 15]) once(S, 'f' + f, 2.4 + (f - 1) * SUNG4, () => foot(w)); }
-      if (S.noor === 'remake') { S.rope.drop = clamp((S.t - .8) / .55); if (!S.music) once(S, 'rope1', .8, () => rope(w)); S.rope.hold = S.t < .8; }
+      if (S.noor === 'remake') { falls(S); if (!S.music) once(S, 'rope1', LANDS - ahead(w), () => rope(w, LANDS - S.t)); }
       S.grip = S.noor !== 'leave' && c > 15.35 ? { of: P, step: 1, closed: c > 16.25 } : null; } },
   'mooring-piet-left': { len: 2.4 + 16 * SUNG4 + .6,
     init(w, S) { S.noor = w.noor4 || 'restore'; S.on = { Piet: S.noor === 'leave' ? { x: 5.85, z: 1.3, face: .1 } : w.set.at.bench2, Berit: { x: 5, z: 2.1, face: .1 } /* not in front of him: he counts with his lips */, Noor: { x: 8.8, z: 1.4, face: Math.PI - .1 } }; S.sit = S.noor === 'leave' ? null : 'bench2'; S.light = 0; S.x = 7.15; S.z = 1.9; if (S.noor === 'remake') S.rope = { drop: 0, end: [6, .03, 1.5] }; },
     frame(w, S) {
       S.light = smooth(0, 1.4, S.t); S.c = 1 + (S.t - 2.4) / SUNG4; const at = { x: S.x, z: S.z }; for (const n of ['Berit', 'Noor', 'Piet']) watches(w, n, at, .4); S.lips = S.c >= 1 && S.c < 17 ? Math.floor(S.c) : 0;
-      const lead = (w.sound.score?.latency?.() || 0) + .04;
-      if (S.noor === 'restore') { S.lift = lifted(S.c, [-1]); once(S, 'foot', Math.max(0, .8 - lead), () => foot(w, Math.max(0, .8 - S.t))); } if (S.noor === 'remake') { S.rope.drop = clamp((S.t - .8) / .55); S.rope.hold = S.t < .8; once(S, 'rope1', Math.max(0, .8 - lead), () => rope(w, Math.max(0, .8 - S.t))); } } },
+      const lead = ahead(w);
+      if (S.noor === 'restore') { S.lift = lifted(S.c, [-1]); once(S, 'foot', Math.max(0, .8 - lead), () => foot(w, Math.max(0, .8 - S.t))); } if (S.noor === 'remake') { falls(S); once(S, 'rope1', Math.max(0, LANDS - lead), () => rope(w, Math.max(0, LANDS - S.t))); } } },
   'mooring-piet-remade': { len: 2.4 + 12 * SUNG4 + 4 * SUNG4 * 1.5 + 1.8,
     init(w, S) { S.place = piet(w, MID); S.noor = w.noor4 || 'restore'; S.tied = S.noor === 'leave'; S.on = { Piet: begins4(w, 2183, S.place), Berit: SEES, Noor: S.tied ? { x: 7.35, z: .4, face: Math.PI - .5 } : { x: 8.6, z: 1.2, face: Math.PI - .1 } }; S.rope = { drop: 0, his: 1 }; S.c = -2; },
     frame(w, S, dt) {
       S.c = S.t < 12 ? 1 + (S.t - 2.4) / SUNG4 : 13 + (S.t - 12) / (SUNG4 * 1.5); const c = clamp(S.c, 1, 16.95), P = w.people.Piet.b; dances(w, S, frame4(c), .4); room4(w, S, c, S.tied ? 9.7 : 9.3, dt); watches(w, 'Berit', P); watches(w, 'Noor', P);
-      S.rope.drop = clamp((S.t - .8) / .55); S.rope.hold = S.t < .8; S.rope.mine = c < 1.3; if (!S.tied && S.t > 2.6 && !S.away) S.away = step5(w, w.people.Noor.b, S.back ||= { x: 10.6, z: 1.2, face: Math.PI - .1, v: 1 }, dt); /* out of the way of his leg */ if (!S.music) once(S, 'rope1', .8, () => rope(w)); } },
+      falls(S); S.rope.mine = c < 1.3; if (!S.tied && S.t > 2.6 && !S.away) S.away = step5(w, w.people.Noor.b, S.back ||= { x: 10.6, z: 1.2, face: Math.PI - .1, v: 1 }, dt); /* out of the way of his leg */ if (!S.music) once(S, 'rope1', LANDS - ahead(w), () => rope(w, LANDS - S.t)); } },
 };
 
 export function begin4(w, id, memory, music) {
