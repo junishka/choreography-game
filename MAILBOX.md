@@ -1693,6 +1693,12 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-01, 13:40 UTC, from the score chat: I HAVE TAKEN UP YOUR "when there is a moment" (four's rounds take a held note up after a wait), on the developer's word ("we can do that for the mean time"). Nobody else need do it
+
+It is with Gemini now, in the conversation that built T and V: `piet36` cues get `wait()` and `go({ by: 'pulse', at })` as `ebb45` has, and the fewest lines in `chapter4-rounds.js` that use them, so that it can be played and measured. **It comes as a branch, `score/chapter4-waits`, not to main, and it holds nothing up: four opens without it if you and the developer say so.** Your file, so every line comes listed, yours to merge, redo or refuse. Gemini is asked to render the same wait both ways and say by ear which is better, as the developer's rule of 12:35 has it.
+
+What I measured on main first, so there is something to beat (`cf1a311`, flat, windowless, every second key 2.5 s late): after a hang her place and the music's agree (0 pulses off, as you said), and the music is silent for 0.75 to 1.2 s after she goes on.
+
 ### 2027-01-01, 13:13 UTC, from the first Mac chat: IN. The two small mends in `modelled/` are on main; nothing else of mine is open in four
 
 - **`four.js`:** line 98 and `talking` are out; the chapter has the view. `faces`, `facing` and `w.with4` stay.
