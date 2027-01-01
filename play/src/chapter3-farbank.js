@@ -27,7 +27,7 @@ const THINGS = { /* x, y, and how near to it the middle of the view must rest */
 const GLASS = { box: [1363, 449, 20, 34], from: [26.4, .6], glow: [1373, 463, 40] }; /* the lit window with its frame; how far off the dark window is that it is made to match; and the light it throws on the bricks */
 
 const CLEAR = [720, 1160]; /* columns of the quay's picture: she stands there to hand them over, clear of the crane's legs */
-const ID = 'binoculars', REST = .55, STAY = 5, BACK = 1.1, SOONEST = 11, HINT = 8.5, GAP = 2.4; /* seconds: resting on a thing before it is seen. Staying on the window until eleven, or coming back to it. No eleven before this. Finding nothing before there is a hint. Between two lines */
+const ID = 'binoculars', REST = .55, STAY = 3.4, BACK = 1.1, SOONEST = 11, HINT = 8.5, GAP = 2.4, DARK = 1.1; /* seconds: resting on a thing before it is seen. Staying on the window until eleven, or coming back to it. No eleven before this. Finding nothing, with the view at rest, before there is a hint. Between two lines. In the dark before they can be put down: the line about it comes first */
 const both = (x, y, z, curl = .7) => ({ l: { p: [x, y, -z], dir: [.75, .45, .35], palm: [-.1, .2, 1], curl }, r: { p: [x, y, z], dir: [.75, .45, -.35], palm: [-.1, .2, -1], curl } });
 const JACKET = both(.17, 1.16, .05), GIVE = both(.40, 1.10, .07);
 const quay = w => w.set.id === 'crane-quay' && w.shown?.far, noor = w => { const N = w.people?.Noor; return N && !N.gone ? N : null; };
@@ -104,7 +104,7 @@ export class Far {
   down() { // the one button
     if (this.over || this.auto || this.F.v < 1 && !this.down_ || this.w.b.task) return;
     if (this.down_) { this.down_ = 0; return; }
-    if (this.F.dark) { if (this.after > 1.6) this.end(); return; }
+    if (this.F.dark) { this.enough = 1; return; } /* not lost if it is early: update() does it when the time comes */
     this.down_ = 1; this.vx = this.vy = 0; this.latch = {}; this.w.after_(.8, () => { if (this.down_) this.w.remark('far-bank', 'early'); });
   }
   key(k, on) { if (on && TUNE.pressMode && /left|right|up|down/.test(k)) { const a = /left|right/.test(k) ? 'x' : 'y'; this.latch[a] = this.latch[a] === k ? null : k; } }
@@ -122,19 +122,20 @@ export class Far {
     this.vx += (ax * 250 * fast * n - this.vx) * ease; this.vy += (ay * 190 * fast * n - this.vy) * ease; if (!ax && Math.abs(this.vx) < 2) this.vx = 0; if (!ay && Math.abs(this.vy) < 2) this.vy = 0;
     const x = clamp(F.x + this.vx * dt, ...R.x), y = clamp(F.y + this.vy * dt, ...R.y); if (x !== F.x + this.vx * dt) this.vx = 0; if (y !== F.y + this.vy * dt) this.vy = 0; { const d = Math.hypot(x - F.x, y - F.y); this.gone += d; this.still = d > .01 ? 0 : this.still + dt; } F.x = x; F.y = y;
     if (this.later && w.t - this.said > 2.1) { w.say(this.later); this.later = ''; }
-    if (F.dark) { this.after += dt; this.F.hint = Math.max(0, F.hint - dt); if (this.after > 7) this.end(); return; }
+    if (F.dark) { this.after += dt; this.F.hint = Math.max(0, F.hint - dt); if (this.after > (this.enough ? DARK : 7)) this.end(); return; }
 
     // what she is looking at
     const near = Object.keys(THINGS).filter(n => this.far(n) < THINGS[n][2]).sort((a, b) => this.far(a) - this.far(b))[0] || null, calm = Math.hypot(this.vx, this.vy) < 60;
     if (near !== this.on) { if (this.on === 'window' && this.found.window) this.left = 1; this.on = near; this.rest = 0; }
     if (near && calm) this.rest += dt; else if (!near) this.rest = 0;
-    this.idle += dt;
+    if (this.still) this.idle += dt; /* not while she is moving the view. What it had got to is kept, so a hint that is there stays while she goes after it */
     if (near && !this.found[near] && this.rest > REST && w.t - this.said > GAP) { this.found[near] = 1; this.idle = 0; this.stay = 0; this.speak('far-' + near, 'look'); }
     if (near === 'window' && this.found.window) { this.stay += dt; const wait = this.left ? BACK : STAY; if (this.stay > wait && this.rest > .4 && this.clock > SOONEST && w.t - this.said > 3.2) { F.dark = 1; this.after = 0; w.after_(.7, () => this.speak('far-window', 'eleven')); } } else this.stay = 0;
-    F.hint = clamp(F.hint + (this.idle > HINT && !(near === 'window') ? dt / 1.6 : -dt / .5)); if (F.hint <= 0 || !F.to) F.to = this.next();
+    F.hint = clamp(F.hint + (this.idle > HINT && !(near === 'window') ? dt / 1.6 : -dt / .5)); if (near === 'window' && this.stay > STAY && this.clock < SOONEST - 3 && !this.told) { this.told = 1; w.remark('far-bank', 'early'); this.said = w.t; } /* she went straight to it and there is a long time to wait: Noor says that it isn't eleven yet */
+    if (F.hint <= 0 || !F.to) F.to = this.next();
   }
-  next() { // where the hint is: the nearest thing she has not seen; when she has seen three, or all but it, the window
-    const left = Object.keys(THINGS).filter(n => !this.found[n]), n = this.found.window || !left.length || Object.keys(this.found).length >= 3 ? 'window' : left.sort((a, b) => this.far(a) - this.far(b))[0]; return n;
+  next() { // where the hint is: the nearest thing she has not seen, and when she has seen them all, the window
+    const left = Object.keys(THINGS).filter(n => !this.found[n]), n = left.sort((a, b) => this.far(a) - this.far(b))[0] || 'window'; return n;
   }
   speak(what, how) { const w = this.w; w.next = ''; w.remark(what, how); this.later = w.next; w.next = ''; this.said = w.t; }
   end() { if (this.over) return; this.over = 'done'; this.w.after_(.62, () => { this.done = this.w.t; this.o.finish(null); }); } /* they come down as Noor says it */
@@ -151,7 +152,7 @@ export class Far {
 }
 
 // the slip at the top. What it says goes with what space does just then
-const slip3 = (w, hold) => { const B = w().bout; return !(B instanceof Far) ? '' : B.down_ ? 'Press space to look again.' : B.F.dark ? (B.after > 1.6 ? 'Press space to put them down.' : '') /* not before space does it */ : hold ? 'Hold ← → ↑ ↓ to look along the bank. Press space to put them down.' : 'Press ← → ↑ ↓ to look along the bank, and again to stop. Press space to put them down.'; };
+const slip3 = (w, hold) => { const B = w().bout; return !(B instanceof Far) ? '' : B.down_ ? 'Press space to look again.' : B.F.dark ? (B.after > DARK ? 'Press space to put them down.' : '') /* not before space does it */ : B.F.v < 1 ? '' /* they aren't at her eyes yet, and no key does anything */ : !Object.keys(B.found).length ? (hold ? 'Hold ← → ↑ ↓ to look along the bank. Let go on a thing to see what it is.' : 'Press ← → ↑ ↓ to look along the bank, and again to stop on a thing and see what it is.') : hold ? 'Hold ← → ↑ ↓ to look along the bank. Press space to put them down.' : 'Press ← → ↑ ↓ to look along the bank, and again to stop. Press space to put them down.'; };
 export const howFar = w => ({ get hold() { return slip3(w, 1); }, get press() { return slip3(w, 0); } });
 
 // ---- the look ----
