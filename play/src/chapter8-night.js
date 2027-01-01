@@ -19,7 +19,7 @@ import { spotLight, WINGS } from './chapter8-sets.js';
 import { sound8 } from './chapter8-air.js';
 
 export const LATE8 = { Ambrose: 0, Casimir: 0, Noor: .1, Piet: .14, Sunniva: .08, Hedda: .05, Emeric: .18, Wen: .12, Mags: .24, Oskar: .3, Porter1: .16, Porter2: .2, Porter3: .27 };
-const X8 = 8.1, MID = 2.0, OFF = 15.2, KEYS = ['left', 'right', 'up', 'down', 'space'];
+const X8 = 7.9, MID = 2.0, OFF = 15.2, KEYS = ['left', 'right', 'up', 'down', 'space'];
 
 // ---- the keys: tracks that are held, [key, from, to] in frames, and taps, [key, at] ----
 const at = (a, n) => c => a + (c - 1) * n, H = at(1165, 32.7), N = at(1590, 24.7), P = at(2183, 23.7), E5 = frame5, R6 = frame6, O7 = frame7;
@@ -37,16 +37,16 @@ export const keysAt = (D, f) => KEYS.filter(k => D.hold.some(([q, a, b]) => q ==
 const starts = D => [...new Set(D.hold.map(h => Math.round(h[1])))].sort((a, b) => a - b);
 
 // ---- who is in it. [name, metres from the middle, depth, { late, small: only marked, own, stand }] ----
-const six = (o = {}, xs = [-2.1, -1.25, -.4, .5, 1.35, 2.2], zs = [.75, 1.15, .6, 1.2, .7, 1.1]) => PORTERS8.map((n, i) => [n, xs[i], zs[i], o]), rest = (lead, o = {}) => SEVEN8.filter(n => n !== lead).map((n, i) => [n, [-2.4, -1.5, -.7, .8, 1.6, 2.5][i], [.9, .6, 1.1, .6, 1.0, .75][i], o]);
+const six = (o = {}, xs = [-2.1, -1.25, -.4, .5, 1.35, 2.2], zs = [.75, 1.15, .6, 1.2, .7, 1.1]) => PORTERS8.map((n, i) => [n, xs[i], zs[i], o]), rest = (lead, o = {}) => SEVEN8.filter(n => n !== lead).map((n, i) => [n, [-2.2, -1.45, -.75, .8, 1.5, 2.2][i], [.9, .6, 1.1, .6, 1.0, .75][i], o]);
 const ropes = n => ({ rope: n });
 export const FORMS = {
-  'laying-out-restored': { cast: [['Ambrose', 0, MID, {}], ...rest('Ambrose', { small: .62 })], pairs: 8 }, 'laying-out-left': { cast: [], light: [[0, MID, 2.1]], pairs: 8 }, 'laying-out-remade': { cast: SEVEN8.map((n, i) => [n, -2.4 + i * .8, 1.5 + i % 2 * .12, { up: 1, late: i * .34 }]), pass: 1 },
+  'laying-out-restored': { cast: [['Ambrose', 0, MID, {}], ...rest('Ambrose', { small: .62 })], pairs: 8 }, 'laying-out-left': { cast: [], light: [[0, MID, 2.1]], pairs: 8 }, 'laying-out-remade': { cast: SEVEN8.map((n, i) => [n, -2.2 + i * .73, 1.5 + i % 2 * .12, { up: 1, late: i * .34 }]), pass: 1 },
   'herring-restored': { cast: [['Casimir', 0, MID, {}], ...six({ small: .35 })] }, 'herring-left': { cast: [], lights: 7, beside: 'Casimir' }, 'herring-remade': { cast: [['Casimir', 0, MID, { small: .5 }], ...six({ small: .5 })] },
   'mooring-noor-restored': { cast: [['Noor', 0, MID, {}], ['@', 1.25, MID - .35, { stand: 1, arm: 1, face: Math.PI }]] }, 'mooring-noor-left': { cast: [['Oskar', .3, MID, { stand: 1, arm: 1, face: Math.PI }]], light: [[-.5, MID, 1.5]], beside: 'Noor' }, 'mooring-noor-remade': { cast: [['Noor', 0, MID, {}]], ...ropes('Noor') },
   'mooring-piet-restored': { cast: [['Piet', 0, MID, {}], ['Noor?', 1.5, MID - .4, { stand: 1, arm: 1, face: Math.PI }]] }, 'mooring-piet-left': { cast: [], light: [[0, MID, 1.9]] }, 'mooring-piet-remade': { cast: [['Piet', 0, MID, {}]], ...ropes('Piet') },
   'ebb-restored': { cast: [['Sunniva', 0, MID, {}], ...six({ stand: 1, face: -1.57 })] }, 'ebb-left': { cast: six({ stand: 1, face: -1.57 }), light: [[0, MID, 1.8]], beside: 'Sunniva' }, 'ebb-remade': { cast: [['Sunniva', -.55, MID - .3, { stand: 1, back: 1, face: .2 }]], on: 1 },
   'reeds-restored': { cast: [['Hedda', 0, MID, {}]], chair: [-1.1, MID - .5] }, 'reeds-left': { cast: [['Hedda', 0, MID, { stand: 1, face: 1.2, away: 1 }]], chair: [-1.1, MID - .5], light: [[0, MID, 1.5]] }, 'reeds-remade': { cast: [['Hedda', 0, MID, { sit: 1 }], ...six({ late: .5, small: .4 })] },
-  'holding-restored': { cast: SEVEN8.map((n, i) => [n, [-1.9, 1.9, -1.15, 1.15, -2.5, 2.5, 0][i], [1.0, .95, 1.9, 1.95, 2.1, 2.0, .7][i], {}]), light: [[0, MID, .8]] }, 'holding-left': { cast: [['Emeric', 2.4, .5, { stand: 1, face: 2.6, away: 1 }]], light: [[0, MID, 1.7]] }, 'holding-remade': { cast: SEVEN8.map((n, i) => [n, [-1.9, 1.9, -1.15, 1.15, -2.5, 2.5, 0][i], [1.0, .95, 1.9, 1.95, 2.1, 2.0, .7][i], {}]), turns: 1 },
+  'holding-restored': { cast: SEVEN8.map((n, i) => [n, 1.1 + [-1.8, 1.8, -1.15, 1.15, -.9, .9, 0][i], [.75, .8, 2.1, 2.15, .6, .65, .55][i], {}]), light: [[1.1, 2.1, .8]], settle: 1 }, 'holding-left': { cast: [['Emeric', 2.4, .5, { stand: 1, face: 2.6, away: 1 }]], light: [[0, MID, 1.7]] }, 'holding-remade': { cast: SEVEN8.map((n, i) => [n, 1.1 + [-1.8, 1.8, -1.15, 1.15, -.9, .9, 0][i], [.75, .8, 2.1, 2.15, .6, .65, .55][i], {}]), turns: 1, settle: 1 },
 };
 const PART = id => id.replace(/-(restored|left|remade)$/, '');
 
@@ -57,7 +57,7 @@ export function centred(w, f0, f1, x, z, o = {}) { const key = f0 + '/' + f1, R 
 export const ARM8 = { l: null, r: { p: [.52, 1.24, .02], dir: [1, -.1, 0], palm: [0, 1, 0], curl: .25 } }, FOLD8 = { l: { p: [.27, 1.12, -.1], dir: [.3, 0, 1], palm: [-1, 0, 0], curl: .5 }, r: { p: [.29, 1.1, .03], dir: [.3, 0, -1], palm: [-1, 0, 0], curl: .5 } }, BACK8 = { l: { p: [.42, 1.2, -.12], dir: [1, .2, 0], palm: [1, 0, 0], curl: .05 }, r: { p: [.42, 1.2, .12], dir: [1, .2, 0], palm: [1, 0, 0], curl: .05 } }, AWAY8 = { l: { p: [-.14, .98, -.1], dir: [0, -1, 0], palm: [1, 0, 0], curl: .4 }, r: { p: [-.14, .98, .1], dir: [0, -1, 0], palm: [1, 0, 0], curl: .4 } };
 export function begin8(w, id) {
   const F = FORMS[id], part = PART(id), D = PARTS8N[part]; if (!F) return null; end8(w); const Xs = w.shown, S = w.night8 = { id, part, F, D, t: 0, f: D.f[0], ready: 0, done: 0, wait: 0, cast: [], lit: 0 }; w.sound.memory(.1);
-  for (let [n, dx, z, o] of F.cast) { if (n === '@') n = Xs.f8?.['mooring-piet'] === 'leave' ? 'Oskar' : 'Piet'; if (n === 'Noor?') { if (Xs.f8?.['mooring-noor'] === 'leave') continue; n = 'Noor'; } const Q = w.people[n]; if (!Q) continue; const scale = Q.b.scale || 1, x = X8 + dx; let place = null, s; if (!o.stand) { place = o.up ? standing8(w, x, z, { much: 1, face: 0, scale }) : centred(w, ...D.f, x, z, { scale, small: o.small || 0 }); s = begins7(w, D.f[0], place); } else s = { x, z, face: o.face ?? 0 }; S.cast.push({ n, o, place, s, late: (o.late ?? 0) + (LATE8[n] || 0) }); }
+  for (let [n, dx, z, o] of F.cast) { if (n === '@') n = Xs.f8?.['mooring-piet'] === 'leave' ? 'Oskar' : 'Piet'; if (n === 'Noor?') { if (Xs.f8?.['mooring-noor'] === 'leave') continue; n = 'Noor'; } const Q = w.people[n]; if (!Q) continue; const scale = Q.b.scale || 1, x = X8 + dx; let place = null, s; if (!o.stand) { place = o.up ? standing8(w, x, z, { much: 1, face: 0, scale }) : centred(w, ...D.f, x, z, { scale, small: o.small || 0 }); if (F.settle) { const e = begins7(w, D.f[1], place); place.x += x - e.x; place.z += z - e.z; } s = begins7(w, D.f[0], place); } else s = { x, z, face: o.face ?? 0 }; S.cast.push({ n, o, place, s, late: (o.late ?? 0) + (LATE8[n] || 0) }); }
   if (F.beside) S.side = F.beside; const on = new Set([...S.cast.map(c => c.n), S.side].filter(Boolean)); for (const [n, Q] of Object.entries(w.people)) if (!on.has(n) && !Q.gone && (SEVEN8.includes(n) || PORTERS8.includes(n))) leaves(w, n);
   for (const c of S.cast) { const Q = w.people[c.n]; if (Q.gone) { Q.gone = 0; Q.b.place(OFF - 2.4, clamp(c.s.z - .3, .4, 2.4), Math.PI); } Q.b.hands = { l: null, r: null }; w.goes5(c.n, { ...c.s, v: 2.3, then: () => { c.here = 1; } }); }
   if (S.side) { const Q = w.people[S.side], A = w.set.at.wing; if (Q.gone) { Q.gone = 0; Q.b.place(.7, 1.6, 0); } w.goes5(S.side, { x: A.x - .85, z: A.z - .7, face: .3, v: 1.5 }); } return S;
@@ -77,10 +77,10 @@ export function night8On(w, dt) {
 export function night8Draw(w, front, g, V) {
   const S = w.night8; if (!S) return; const { F } = S, k = smooth(0, 1, S.lit) * (S.done && !F.light ? 1 : 1);
   for (const [dx, z, r] of F.light || []) front.push([-5, () => spotLight(w, g, V, X8 + dx, z, k, r)]);
-  if (F.lights) front.push([-5, () => { for (let i = 0; i < F.lights; i++) { const q = clamp((S.f - S.D.f[0]) / (S.D.f[1] - S.D.f[0])), sway = Math.sin(q * 13 * Math.PI / 2 + i * .12) * .75 * smooth(0, .08, q) * (1 - smooth(.93, 1, q)); spotLight(w, g, V, X8 - 2.4 + i * .8 + sway, 1 + i % 2 * .9, k, .42); } }]);
+  if (F.lights) front.push([-5, () => { for (let i = 0; i < F.lights; i++) { const q = clamp((S.f - S.D.f[0]) / (S.D.f[1] - S.D.f[0])), sway = Math.sin(q * 13 * Math.PI / 2 + i * .12) * .75 * smooth(0, .08, q) * (1 - smooth(.93, 1, q)); spotLight(w, g, V, X8 - 2.2 + i * .74 + sway, 1 + i % 2 * .9, k, .42); } }]);
   const pair = (x, z, d = 1, y = 0) => front.push([z + (y ? .2 : 0), () => w.shoePair(g, w.at(z), x, y, z, d, .9)]);
-  if (F.pairs) for (let i = 0; i < 8; i++) pair(X8 - 2.6 + i * .74, 2.72 + i % 2 * .1, i === 7 ? -1 : 1);
-  if (F.pass) { const t = S.t * .55; for (let j = 0; j < 8; j++) { const u = t - j * 1.5; if (u > 6.4) pair(X8 + 2.55, 1.9 + j % 4 * .22, 1); else if (u < 0) { if (u > -1.5) pair(X8 - 2.5, 1.75, 1, .78); } else { const e = Math.floor(u), q = u - e; pair(X8 - 2.3 + (e + smooth(.3, 1, q)) * .8, 1.78, 1, .78 + Math.sin(smooth(.3, 1, q) * Math.PI) * .1); } } }
+  if (F.pairs) for (let i = 0; i < 8; i++) pair(X8 - 2.45 + i * .7, 2.72 + i % 2 * .1, i === 7 ? -1 : 1);
+  if (F.pass) { const t = S.t * .55; for (let j = 0; j < 8; j++) { const u = t - j * 1.5; if (u > 6.4) pair(X8 + 2.4, 1.9 + j % 4 * .22, 1); else if (u < 0) { if (u > -1.5) pair(X8 - 2.3, 1.75, 1, .78); } else { const e = Math.floor(u), q = u - e; pair(X8 - 2.05 + (e + smooth(.3, 1, q)) * .73, 1.78, 1, .78 + Math.sin(smooth(.3, 1, q) * Math.PI) * .1); } } }
   if (F.chair) { const [dx, z] = F.chair; front.push([z, () => chair(w, g, X8 + dx, z)]); }
   if (F.rope) front.push([MID - .6, () => { const b = w.people[F.rope]?.b; if (!b) return; const A = w.at(b.z), h = b.joint('rHand'), q = (S.f - S.D.f[0]) / (S.D.f[1] - S.D.f[0]), held = q < .5, W = w.at(.1), a = [W.x((1250 - 79) / 165), W.y(.35, .1)], m = held ? [A.x(h[0]), A.y(h[1], h[2])] : [A.x(b.x + .9), A.y(0, b.z)]; line(g, held ? [a, [(a[0] + m[0]) / 2, Math.max(a[1], m[1]) + 14], m] : [a, [a[0] + 10, W.y(0, .4)], [(a[0] + m[0]) / 2, w.at(.8).y(0, .8)], m], { w: 3.2, color: '#d8c79b', seed: 21 }); }]);
 }
