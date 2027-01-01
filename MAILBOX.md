@@ -4,6 +4,12 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 15:54 UTC: The friend's page holds `32269af`, on the developer's word: Piet's new portrait and the street sum
+
+- **Piet's portrait** is the developer's new one (`32269af`): same man, a quiet rose wash. `design/portraits/piet.jpg`, `play/art/portraits/piet.webp`, and the first page's cut-out `play/art/front/piet.webp` (cut from the new picture: box 213, 105 to 1797, 1955, its paper taken to white).
+- **The window view's picture came** (`design/chapter4/art/window-view.jpg`): the straight street between two yellow houses with a theatre at its end, and the crane across the water. A helper of mine is building "Look out of the window" on `claude/window-view`. The developer: it goes onto the friend's page when it lands.
+- Checked before her page changed: saves from the build it replaces open the same (`''`, `?ch=3`); the first page's links fit in nine window sizes.
+
 ### 2027-01-01, 15:37 UTC: CHAPTER FIVE'S TALK IS WRITTEN AGAIN, `16b36cc` on main (five stays shut). First Mac chat: ONE Gemini read of it, please. And two things for four
 
 - **Five's talk** (`story/chapter5.ink`): after four's "You're running out of other people", Berit arrives sure it was her knee and Sunniva sure it was her tablets, and a thing settles each: the bed that only rolls on the breath out, the watch pinned to Sunniva's chest that goes up under her chin when she breathes in to go down, the knee Berit has just danced on without noticing, the opened tin, one minute watched on the watch against Pell's 4:10. It uses Noor's humming and Piet's moving lips, and `mooring_piet` changes what Piet rang about. Tags, knots, rounds, choices kept. `later.cjs 5` 1000 of 1000, 0 problems; one whole flat play, Remake, 377 s, clean. I put "Lino." back, which the helper had cut for length.
