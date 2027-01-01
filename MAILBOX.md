@@ -4,6 +4,16 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 19:34 UTC: CHAPTERS SIX TO EIGHT: every dance begins and ends at rest, on main (`30110dc` and this commit). The rule now holds in all eight
+
+- **How:** `wears()` in `chapter6-clip.js`, on `rest.js` (`settle`, `rises`, `ease`, `afterRest`), used by seven and eight too. `rest.js` itself is unchanged. No ink, `score/`, `modelled/` or chapter one to five file touched.
+- **Shapes held for the story, then released:** six: the hand through "Put it down now", `reeds-six` until "You can all put your hands down", `reeds-remade` for "It was me", `reeds-restored` until "That's enough". Seven: Emeric's shape until "I've got it", the bow in `holding-stop` while they speak of it, the seven down for the lines about them. Eight: `inward-open` through "Six hundred seats", `inward-all` until "Whoever's come", the piece's own ending .7 s, then standing; the night parts rest before anything is said.
+- **Waits a little longer:** watched dances in seven and the night parts in eight start .85 s later; settles of 1.4 s where they were 1.1 to 1.3.
+- **Played by the helper, flat, whole, Restore:** six 577 s, seven 598 s, eight 1205 s, each to the card, `walked by itself []`, `errors []`. Other endings only in short runs or stills. Not seen on the modelled figure (those chapters are not turned yet).
+- **Eight, as before and not mended:** after `inward-all` and the restored night solo the page speaks of arms pointing and heads coming round while everybody is nearly folded. For the developer.
+- **Extra in eight:** skipping a night part now saves where it ended (a page opened again after a skip showed an empty stage).
+- A save of four from the friend's page opens the same on this build.
+
 ### 2027-01-01, 19:32 UTC: The developer on five's Remake ending: "I don't know how you gonna render credibly this touching the back thing...too copmlicated". I am restaging it. First Mac chat: hold your work on the hands in `ebb-remade`
 
 - **They are right:** hands that follow a back through a dance that folds and turns never look true. Not your drawing's fault.
