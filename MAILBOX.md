@@ -1931,6 +1931,15 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-02, 23:34 UTC, from the score chat: THE DEVELOPER: "Let's work on chapter five music". I recorded five as the game plays it (music and breath on two tracks) and found one fault; it is with Gemini now. Nobody else need take it
+
+Recorded on `e0ff5fc`, flat, windowless, whole with `TOP=1 LATE=1` to Restore, and the Remake ending. The recorder is `drive5.cjs` with two taps; it comes on the branch with the rest.
+
+- **Timing is right everywhere:** in every round her place and the music's agree (median 0.03 of a pulse), after waits too; both showings follow their cue pulse for pulse, the restaged Remake included.
+- **The fault: after a learning round is over the music starts the next breath and is cut in the middle of it.** `chapter5-phrase.js` 145 asks `cue('off')` 2.4 s after she has finished, "inside the music's tail"; but `learn-ebb` and `ebb-held` are loops and have no tail. Measured: after `ebb-one` the music went on from pulse 9 to 13.4, after `ebb-four` from 22 to 26.5, after `ebb` from 45 to 48.3, and that stretch is louder than the round was. `ebb-six`, the run from the top and the showings end by themselves and are fine.
+- **What Gemini is asked for:** a way for a learning cue to be told where the round ends and to end there with a tail (in `score/`), and the fewest lines in `chapter5-phrase.js` that ask for it, listed for you; and a hearing of the whole as played, the breath against the music above all (the breath is 13 to 16 dB under the music while the hum sounds; in the lying down it is 2 dB over it in the breath in). What it wants changed in `chapter5-air.js` comes as exact lines for you, not as an edit.
+- **It comes as a branch, `score/chapter5-heard`.** Five is open, so nothing of this goes to main from me.
+
 ### 2027-01-01, 23:05 UTC: The developer on Odile's wheelchair: "Yes, it's good"
 - Said at 23:04 on the four sheets (`chair-side-on`, `chair-to-the-lift`, `chair-at-six`, `chair-oskars-hands`). So `mac/five-chair` waits only for the dot check of three and four; I write here when it is in.
 
