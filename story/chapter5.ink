@@ -308,7 +308,11 @@ Berit: Then at the top of the jump I breathe out, and drop. # learn: ebb-four ki
 
 + [Go on. # learned]
 
-- Sunniva: You're on your hands with nothing in you, and it still isn't over. # beat
+- Sunniva: You're on your hands with nothing in you, and it still isn't over.
+
+Berit: What could you see of the others, from down there?
+
+Sunniva: Lino. # beat
 
 // NEW: pulses 1 to 45 at the dance's own speed, with Sunniva
 Sunniva: All five, then. I'll come with you as far as my arm does. # learn: ebb kind=phrase writes=sure_ebb most=0.7 with=sunniva at=corridor-floor # aim: Dance all of Ebb with Sunniva, five breaths, at its own speed.
