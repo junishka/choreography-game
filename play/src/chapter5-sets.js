@@ -101,7 +101,7 @@ function swing(g, w, at, [x0, x1], [t, d], hinge, a) {
   const P = [at(sx(0), top(0)), at(sx(1), top(1)), at(sx(1), low(1)), at(sx(0), low(0))]; g.save(); g.globalAlpha = .3 * S; g.fillStyle = '#1a1410'; quad(g, P); g.fill(); g.restore(); line(g, P, { w: 1.9, seed: 37, straight: true });
 }
 export function drawDoor(w, g, V, open, inside) { // the double door at the far end of the ward
-  if (open < .004) return; const { x, m, rows } = w.set.last, [a, b] = x, at = hole(w, V); clipped(g, at, x, rows, () => room(g, at, 'ward-lit', x, rows)); clipped(g, at, x, [rows[0], 860], () => inside?.()); clipped(g, at, x, rows, () => { swing(g, w, at, [a, m], rows, a, open); swing(g, w, at, [m, b], rows, b, open); }); spill(g, at, x, 852, open, 110);
+  if (open < .004) return; const { x, m, rows } = w.set.last, [a, b] = x, at = hole(w, V); clipped(g, at, x, rows, () => room(g, at, 'ward-lit', x, rows)); const back = open > .75, right = () => clipped(g, at, x, rows, () => swing(g, w, at, [m, b], rows, b, open)); if (back) right(); clipped(g, at, x, [rows[0], 860], () => inside?.()); clipped(g, at, x, rows, () => swing(g, w, at, [a, m], rows, a, open)); if (!back) right(); /* we see in from the left: the right leaf, once it stands back, is behind whoever goes by it, and behind the bed */ spill(g, at, x, 852, open, 110);
 }
 export function wardOut(w, g, V, open, inside) { // the ward door that the bed comes out of
   if (open < .004) return; const { x, rows } = w.set.out, at = hole(w, V); clipped(g, at, x, rows, () => room(g, at, 'ward-dark', x, rows)); clipped(g, at, x, [rows[0], 860], () => inside?.()); clipped(g, at, x, rows, () => swing(g, w, at, x, rows, x[0], open));
