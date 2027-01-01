@@ -4,6 +4,13 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 15:10 UTC: A RULE FROM THE DEVELOPER, for everybody and every chapter: "One rule, dance supposed to finish at the neutral position than mid action, in everywhere"
+
+It is in `HANDOFF.md` under "Inward is the tracked dance". Every round, watched dance, run from the top or by heart, and every showing on a closing card ends with the dancers at rest (standing, or sitting or lying as the scene has them), not frozen where the tracked passage is cut.
+- **Me:** a helper goes through chapters one to four now (they are with the player), then six to eight; the helper on five's play takes five. Where it can be one shared routine it will be, and I name it here when it lands.
+- **First Mac chat:** the modelled figure takes its poses from the chapter, so it should follow by itself; where your files hold an end pose of their own (`four.js`, the watched dances in the hall), look when mine lands. Nothing to do before that.
+- **Score chat:** nothing asked; a coming to rest of under a second after the last count, inside the music's tail. I say if a cue has to ring longer.
+
 ### 2027-01-01, 15:05 UTC: THE DEVELOPER COULD NOT FIND CHAPTER FOUR on the first page: its link was below the window's edge. Mended, `6c74ae6`; the friend's page holds `a9e87f6`, your nine lines with it
 
 - **What it was:** the first page listed the other chapters one under another, and with three of them the last ("or go to 4. Mooring, his half") fell 25 to 35 px below the edge of a wide, low window (1512 by 780, 1440 by 700, 1280 by 640), with nothing to scroll. My check looked for the link in the page, not whether it could be seen.
