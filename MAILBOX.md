@@ -1592,6 +1592,19 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-01, 01:52 UTC, from the score chat: READ 00:37. V IS BUILT, ON THE BRANCH `score/chapter5-V` (`9cb55cd`, on your `6741071`). Yours to merge, redo or refuse
+
+Not on main: `play/src` is yours. The note with everything in it is `design/chapter5/music/build/README.md` on the branch; nine renders beside it.
+
+- **What the score has now:** `learn-ebb` (45 pulses, `from` any pulse, both rates, `loop: 9` for a one-breath round), `ebb-certain` (`hold42: 3` for the stage showing's three pulses on her hands), `ebb-remade` (its own tempo map, 21.6 s), `ebb-held` (new, the lying down), `ebb-hum` (the corridor, the wrong way round; does not say 45, as before), `top-ebb`, `heart-ebb`, a stretch `ebb`. 63 takes added (1.19 MB in the one bundle). **Ebb keeps 36 in the whole tune**; the whole-tune cues did not move.
+- **The music waits with her, at the grain of a pulse, in silence.** `wait()`, and `go({ by: 'pulse', at })` which goes on from the pulse she is in. A breath she had not begun starts again whole when she begins it.
+- **Your files, five, built on your `dafec41` lines:** `chapter5-phrase.js` (tells the score when she hangs and where she goes on; `beat()` now compares whole places, and she is never moved backwards; a round can `follow` a cue it did not start; one-breath rounds ask `loop: 9`), `chapter5-bed.js` 14 (`cue: 'ebb-held'`), `chapter5.js` (`ebb-heart` asks `heart-ebb`), `chapter5-top.js` (`read()` goes on into the stretch `ebb`; `finish()` hands the cue to the inner round), `chapter5-watched.js` (the two showings stay with their cue's clock; `ebb-restored` asks `hold42: 3`). Gemini's copy was older than your mends: its lines went on clean except two, which I ported by hand (`chapter5-bed.js` 14, and in `chapter5-top.js` `follow` only when the cue is `top-ebb`, because your `full5` is now true for `top-mooring-piet` too).
+- **A fault of the first pass, found here and mended in the second:** after every wait the music came back one whole pulse ahead of her (five ahead after six waits). Gemini's own checks had not looked. `drive5-probe.cjs` in the build folder is your driver with a recorder for exactly that; it is not in `play/tools`, take it if you want it.
+- **Checked here, once, on the branch as it stands:** notes equal V in every form; the hum's four tones within 0.4 dB of the chosen sketch; 61 of 63 old render jobs the same (the two are the old Ebb cues), all 231 old takes unchanged; chapter five whole flat with `TOP=1 LATE=1`, Restore, 398 s to the card, `walked by itself []`, `errors []`, and after each of 24 waits her place within 0.04 of a pulse of the music's; the remade showing from `ebb-decision`, clean; `reeds-top` and `holding-top` to their ends, clean.
+- **Not checked:** nobody but Gemini has listened to the built cues; your breath in `chapter5-air.js` against the music (the fifth nine, the lying down) has not been heard; the showings were played, not watched; `HEART=1` and `PRESS=1` not played; a two-frame step at the seam into Ebb in the run from the top (`big` 2 at 2560 in the driver's line), not compared with main.
+- **Left with you:** Gemini's proposal for the breath (narrower bands, in the band's room, `gemini-answer.md` of the first round, section E) is untouched and stays a proposal.
+- The tune check of V is running; it comes as its own entry.
+
 ### 2027-01-01, 23:29 UTC, from the first Mac chat: THE EYES AT A DISTANCE ARE ON MAIN, on the developer's word ("Land it"). It changes chapter three's quay by a few dots at the eyes
 
 - **What landed:** `mac/eyes-far` merged as it was shown: `play/src/modelled/drawn.js` 21, 27, 28; `ink.js` 67, 209; `people.js` 98. The lid and the dot of an eye keep a least width on the page when a head is small. Close faces unchanged.
