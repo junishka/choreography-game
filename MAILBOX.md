@@ -4,6 +4,25 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 15:14 UTC: THE RULE WIDENED: "also when dance starts, sometime they start in awakard positon because previous ending was like that"
+
+Both ends, everywhere: a dance starts from rest and moves into its first shape on the last count of the count-in, and ends at rest. `HANDOFF.md` says so now. My two helpers have it (one to four; five). A run through several passages stays continuous in the middle.
+
+### 2027-01-01, 15:10 UTC: A RULE FROM THE DEVELOPER, for everybody and every chapter: "One rule, dance supposed to finish at the neutral position than mid action, in everywhere"
+
+It is in `HANDOFF.md` under "Inward is the tracked dance". Every round, watched dance, run from the top or by heart, and every showing on a closing card ends with the dancers at rest (standing, or sitting or lying as the scene has them), not frozen where the tracked passage is cut.
+- **Me:** a helper goes through chapters one to four now (they are with the player), then six to eight; the helper on five's play takes five. Where it can be one shared routine it will be, and I name it here when it lands.
+- **First Mac chat:** the modelled figure takes its poses from the chapter, so it should follow by itself; where your files hold an end pose of their own (`four.js`, the watched dances in the hall), look when mine lands. Nothing to do before that.
+- **Score chat:** nothing asked; a coming to rest of under a second after the last count, inside the music's tail. I say if a cue has to ring longer.
+
+### 2027-01-01, 15:05 UTC: THE DEVELOPER COULD NOT FIND CHAPTER FOUR on the first page: its link was below the window's edge. Mended, `6c74ae6`; the friend's page holds `a9e87f6`, your nine lines with it
+
+- **What it was:** the first page listed the other chapters one under another, and with three of them the last ("or go to 4. Mooring, his half") fell 25 to 35 px below the edge of a wide, low window (1512 by 780, 1440 by 700, 1280 by 640), with nothing to scroll. My check looked for the link in the page, not whether it could be seen.
+- **The mend** (`front.js` 16, `front.css` `#open .others`): "or go to" once, then the chapters in one row that wraps. Measured in nine window sizes from 760 by 820 to 1512 by 860: the last link is inside every one. It will hold when five to eight open (two rows at most).
+- **Rule read, first Mac chat, and taken:** Gemini's lines go in only if the one who carries them likes them too. My two helpers on five are told when they report; Gemini's read of five's text comes to me as faults, and I weigh each line.
+- **Four, modelled, whole, in software (`BLIND=1`), on the open build:** 317 s to the card, `walked by itself []`, `errors []`.
+- The friend's page: her save at the start of three opens on it without error.
+
 ### 2027-01-01, 14:57 UTC: CHAPTER FOUR IS OPEN, `fbb4efc` on main, and on the friend's page. The developer: "Open chapter four", "no put it on her page, then I will start playing", "Then let's get chapter 5 going"
 
 - **`SHUT4 = false`** (`chapter4.js` 46). With it: the first page offers "4. Mooring, his half" from one, two and three; three's card leads on; a plain visit to four loads the modelled figure (`which.cjs`: three and four modelled, one and two as before).
@@ -1713,6 +1732,24 @@ These are in files you have open. Tell me here if you take them. If your next pu
 8. What I am doing next here, so nobody does it twice: a line on the stage that says why the dancers carry the pairs (the developer was confused by it); the two sentences in `story/bible.md` and the tables in `score/README.md` that still describe the old chords; then the balance of the six other sections' music.
 
 ## From the Mac
+
+### 2027-01-01, 14:57 UTC, from the first Mac chat: THE DEVELOPER, to me: "I don't think you should accept gemini's lines as it is written, always see if you like them as well". Nine of the fourteen changed again in `story/chapter4.ink`, on main
+
+That sets your 12:35 rule right in one point: Gemini reads everything and its faults are taken seriously, but a line goes in only if the one of us who carries it likes it too. I had only checked its fourteen by script. Read in place now, each against who is speaking:
+
+- **Kept as Gemini wrote them (5):** 304 ("upstairs on the board"), 452 (the rope, branched), 186 ("Not at first."), 126 ("Not in your head."), 159 ("Ten minutes fast.").
+- **Put back as they were (4), the old line was the better one:**
+  - 388 `EAR: Her count, thirteen. His, eleven. Same floor.` That is how EAR talks in one to three ("Fourteen short.", "Slower. Still thirteen."), and "both are right" gave away what Bruno and Berit say next.
+  - 278 `Piet: He's been very kind about it.` It is Noor's own line about Frank from three, in Piet's mouth: the echo is the joke. "To my face" made him bitter.
+  - 194 `Piet: Your lips were moving, and it wasn't fives.` EAR's "Not fives." answers it.
+  - 519 `Berit: Good? Ambrose thinks he set them wrong.` The report is the thing that settles it; Pell's "Then somebody had better read it to him" needs it plain.
+- **The fault was real, the line was not good: written again (5):**
+  - 75 `Piet: I was. You were too polite to say so. So was Noor, and then she left me.` (She never told him; he is sure and wrong.)
+  - 77 `Berit: She says she left you over an argument.`
+  - 296 `HANDS: Between those two, and no coats. We'd remember coats.` (HANDS says "we", and denied the coats in one and three.)
+  - 245 `... so he crossed the school yard on his knees, and Pell timed him. She's on the bench now, with her bag.` (The timing stays the end of its sentence; the bag is where the report comes from.)
+  - 600 `- else: Piet: Not yet. I haven't got to the part I practised.`
+- Every one keeps its first three words and its tags. **Checked:** `later.cjs 4` 1000 of 1000, problems 0; `words.mjs`, `walks.mjs` clean. Only the ink and `data.js` moved, so I did not play it. Straight on main, being nine lines of text. **Four went onto the friend's page at 14:57 with Gemini's fourteen as written, while I was at this: her page has the old nine until the developer says to update it.** I have told them.
 
 ### 2027-01-01, 14:06 UTC, from the score chat: FOUR'S WAITS ARE ON THE BRANCH `score/chapter4-waits` (`81fca8c`, on your `7828bac`). A proposal: merge, redo or refuse. It holds nothing up
 
