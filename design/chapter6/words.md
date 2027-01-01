@@ -4,9 +4,9 @@ Counted as chapter three's is: every line of the story, and the answers that Ber
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 2447 | life-class 259, brill-hall 169, brill-kitchen 1257, weighhouse-stage 762 |
-| leave | 2422 | life-class 259, brill-hall 169, brill-kitchen 1257, weighhouse-stage 737 |
-| remake | 2441 | life-class 259, brill-hall 169, brill-kitchen 1257, weighhouse-stage 756 |
+| restore | 2421 | life-class 259, brill-hall 176, brill-kitchen 1252, weighhouse-stage 734 |
+| leave | 2396 | life-class 259, brill-hall 176, brill-kitchen 1252, weighhouse-stage 709 |
+| remake | 2415 | life-class 259, brill-hall 176, brill-kitchen 1252, weighhouse-stage 728 |
 
 In bold is what the player chose, or did.
 
@@ -41,7 +41,7 @@ Hedda: You've stopped drawing, Berit. It's Parkinson's. You can draw it, or you 
 - **I'm drawing it.**
 - How do you keep so still?
 
-Hedda: Good. Kind people always leave it out.  
+Hedda: Nobody here ever draws it. They leave it out, to be kind.  
 Mags: That's half past eight, everybody.  
 Hedda: Berit's is all wrong, and it isn't kind. It's quite like me.  
 Mags has drawn the left sleeve four times, one on top of the other.  
@@ -50,7 +50,7 @@ Hedda looks at that one for longer than she looked at yours.
 Berit: I've come about Reeds.  
 *[Aim: Get Hedda to talk about Reeds.]*  
 Hedda: I know. Sunniva rang me. She asked me everything twice.  
-Hedda: You can walk me home. It's only round the corner. Don't take my arm, and don't tell me I'm marvellous.  
+Hedda: You can walk me home. Don't take my arm, and don't tell me I'm marvellous.  
 Berit: I wouldn't dare.  
 
 - **Go out with her.**
@@ -61,15 +61,15 @@ Berit: I wouldn't dare.
 *[Over the picture: Round the corner, and in at her street door.]*  
 Hedda shares a ground-floor flat with Ruth Ebeling, who wrote the music for Inward. There's white tape across the hall floor, one strip for every step.  
 *[Aim: Follow Hedda to the kitchen.]*  
-Hedda: Mind the tape. It isn't for you.  
+Hedda: Mind the tape. I only walk on it to please Ruth.  
 Halfway along the hall the floor's still wet. The tape stops there, and so does she.  
-Berit: Are your feet stuck?  
-Hedda: They are. Don't push me, and don't say "come on".  
-Berit: I teach people not to. Do you want a line to step over, or somebody to count?  
-Hedda: A line. There were four more of them this morning.  
+Berit: Is this to please her, too?  
+Hedda: My feet are stuck. Don't push me, and don't say "come on".  
+Berit: I teach people not to. I'll count you in.  
+Hedda: I've been counted in all my life. I want a line to step over. There were four more of them this morning.  
 *[Aim: Give Hedda something to step over.]*  
 Ruth: I washed the floor!  
-Hedda: That's Ruth. She washed the floor, and she's washed away my kitchen. The tape's on the nail, by the coats.  
+Hedda: That's Ruth. She's washed away my kitchen. The tape's on the nail, by the coats.  
 
 - **Put down four new strips of tape, a step apart.**
 
@@ -122,26 +122,24 @@ Hedda: That's better. You want Reeds, so stand over there and watch.
 
 - **Watch Reeds.**
 
-She stands in the middle of the kitchen with her hands under her arms, and she doesn't move.  
+She stands there with her hands under her arms, and she doesn't move.  
 *[She watches: reeds-warped]*  
 Berit: That's what you do on the box.  
 Hedda: And that's all that anybody's getting.  
 *[Aim: Find out what has happened to the rest of Reeds.]*  
-Berit: You were all blown about in it. The wind came five times. I used to stand at the side and feel cold.  
-Hedda: Oh, I can still be blown about. Anybody can do that. It's the end that I can't do, so I don't do any of it.  
+Berit: But you were blown about in it, five times. I used to stand at the side and feel cold.  
+Hedda: Oh, I can still be blown about. Anybody can. It's the end that I can't do, so I don't do any of it.  
 Ruth: It wasn't wind. It was water.  
 Hedda: It was wind.  
-Ruth: I wrote the tide coming in, Hedda. How else do you get to the Flood, at the end, when it all goes backwards?  
+Ruth: I wrote the tide coming in, Hedda.  
 Hedda: You wrote it, and I stood in it. It was wind.  
-Berit: How long has this been going on?  
-Ruth: Since the first rehearsal.  
 
 - **When it gets to you, Hedda, what moves first?**
 
 Hedda opens her mouth, and shuts it again.  
 Hedda: My head. My head goes, and there's always one foot that stays exactly where it is.  
 Berit: Show me that. Never mind about the end.  
-Hedda: No. I can't start it, and if I did, I couldn't stop it.  
+Hedda: No. If I start it, I'll have to finish it.  
 *[Aim: Find out how Reeds begins.]*  
 Ruth: I can tell you how long it is. What it is, you'd have to ask her.  
 Hedda: Don't.  
@@ -163,6 +161,8 @@ Hedda: Now do it properly. Wait till the wind gets to you. Don't go to meet it.
 Berit: How do I know when the next one's coming?  
 Ruth: You don't. I saw to that. There's a beat in it, but there isn't a count. The man on the marimba used to cry.  
 She plays the table with two fingers. In all the cups, the tea starts to shiver.  
+Ruth: You see? Water.  
+Hedda: It does that if you blow on it.  
 Ruth: The next one's longer. It's seven.  
 *[Aim: Find the third wind. Ruth is tapping seven.]*  
 **[She does it: find-two]**  
@@ -185,16 +185,16 @@ Hedda: It's a silly bit. You won't get it.
 
 Berit: But that's the tape! You showed me that in the hall.  
 Hedda: I did not.  
-Berit: A foot comes up, and over, and down, and then the other one. You do it all the way in from the street.  
+Berit: The tape's still on the floor. A foot up, and over, and down, and then the other one. You do it all the way in from the street.  
 Hedda: That's from the physiotherapist.  
-Ruth: That's from me. That's the tide. It comes in under you, and it lifts your feet.  
-Berit: So you're both right. Four times it's the head that goes, and that's wind. Then it's only feet, and that's water.  
+Ruth: That's from me. It's the tide. It comes in under you, and it lifts your feet.  
+Berit: My head never moved, that time. So that one's water, and the other four were wind.  
 Ruth: Thank you.  
 Hedda: Four to one.  
 Berit: And the last one's both at once, isn't it?  
 They both nod, and then they both look sorry that they did.  
 Berit: What comes after the last one?  
-Hedda: You come up with one hand in the air, and it stays there, and nothing moves. That's why Reeds was mine. The young ones could all be blown about. I was the only one who could stop.  
+Hedda: You come up with one hand in the air, and it stays there, and nothing moves. That's why Reeds was mine. I was the only one who could stop.  
 Berit: Show me.  
 Hedda: No.  
 
@@ -214,7 +214,7 @@ Hedda: Now you. The feet, and the last one, and then you put your hand up and ke
 
 Hedda: Put it down now. You could have stopped a while ago. I was looking.  
 Berit: My arm's shaking.  
-Hedda: Yes. They do that.  
+Hedda: So it is.  
 Ruth: All of it, then. I've got two fingers that still do as they're told.  
 *[Aim: Dance all of Reeds for Hedda, at its own speed. Five winds, and then your hand.]*  
 **[She does it: reeds]**  
@@ -226,10 +226,12 @@ Hedda: You've gone red. Sit down, before you fall on the piano.
 
 Berit: There's a grey dress behind the door. I had one just like it, for my solo.  
 *[Aim: Ask Hedda about the dress.]*  
-Hedda: It was going to be my solo. They'd made me the dress, and then Odile gave it to you.  
+Hedda: Yours was the second one. That's the first. Look how long it is.  
+Berit: It's your size.  
+Hedda: It was going to be my solo. Then Odile gave it to you.  
 Berit: Nobody ever told me that.  
 Hedda: Nobody told me, either. I read it on the notice board.  
-Hedda: I had that dress on under my costume, that night. I stood in the corridor and I said, "I hope she doesn't go on." I said it aloud, to a fire extinguisher.  
+Hedda: I had that dress on under my costume, that night. I said, "I hope she doesn't go on." Aloud, in the corridor, to a fire extinguisher.  
 Berit: And then I didn't.  
 Hedda: And then you didn't. I've wished for a great many things, and that's the only one I ever got.  
 Ruth: She's rather proud of it.  
@@ -238,13 +240,18 @@ Ruth: She's rather proud of it.
 - **How long did you all wait for me, that night?**
 
 Hedda: As long as a cigarette.  
-Ruth: A hundred and twenty-five times.  
+Ruth: You never lit it. It's still in that silver case.  
+Hedda: I know how long one takes.  
+Ruth: It was a hundred and twenty-five times.  
 Berit: A hundred and twenty-five what?  
 Ruth: Rounds. I had five notes, and the band went round and round them, waiting for you. Then I took my hands off. One too soon, I've always thought.  
 Berit: It wouldn't have helped. I'd lost the count.  
-Ruth: No, you hadn't. Who told you that?  
-Berit: I lost it again the other week, in front of the porters. I stopped dead.  
-Ruth: You did. I'll bet your feet didn't. When a dancer's lost, her feet go and look for the count. I was watching your curtain for a foot, that night, because a foot was my cue. There wasn't one.  
+Ruth: You hadn't.  
+Berit: I lost it again the other week, in front of the porters.  
+Ruth: Then sit there, and listen.  
+She plays her five notes on the table, round and round. Then she leaves one out, and your foot goes feeling about for it.  
+Ruth: That's lost. The foot goes and looks.  
+Ruth: I was watching the bottom of your curtain, that night, because your foot was my cue. Nothing came out to look.  
 BREATH: and the panting, that was afterwards, that was outside, in the rain  
 
 - **Piet saw my lips moving. One, and then one, two. How far does my solo go?**
@@ -280,7 +287,7 @@ Oskar: I am.
 Hedda: What of?  
 Oskar: You, mostly.  
 Hedda: Good. Stand where I can see you.  
-Berit: This one's called Reeds. A wind comes, five times. Your head goes with it, and one foot stays where it is. At the end a hand goes up, and stays up till Hedda says.  
+Berit: This one's called Reeds. A wind comes, five times. Your head goes, and one foot stays. At the end you put a hand up, and keep it up till Hedda says.  
 Wen: What do we count?  
 Berit: We don't. You watch me. When I go, you go.  
 Wen puts the pencil away. It takes a moment to find a pocket for it.  
@@ -289,7 +296,7 @@ Wen puts the pencil away. It takes a moment to find a pocket for it.
 - Stand an arm's length apart.
 
 Mags: I've driven buses like this.  
-Berit: I'll give you four, so that you know how fast it is. After that it's weather.  
+Berit: I'll count you in. After that it's weather.  
 Berit: Five, six, seven, eight.  
 *[Aim: Dance Reeds for the porters. They go when you go. Keep your hand up till Hedda says.]*  
 **[She does it: reeds-six]**  
@@ -332,9 +339,9 @@ Hedda: He's very rude, but it's a good question. Who does say?
 *[Aim: Decide how Reeds will be done on the stage.]*  
 Berit: I don't know.  
 Hedda: Then I will. I'll stand there with my hands put away, and that's all they get. Write that down, Pell.  
-Pell looks at you, and doesn't write anything.  
-Berit: Is that an order?  
-Hedda: Of course it is. You needn't take it. Nobody ever does.  
+Pell has a pencil ready, and doesn't write anything.  
+Hedda: What are you waiting for?  
+Pell: Lome.  
 
 - **Restore it. Hedda dances it, as far down as she can go, and at the end she puts her left hand up.**
 - Leave it still. The wind comes five times, and Hedda stands there with her hands put away.
@@ -352,8 +359,8 @@ She goes only as far down as she can come up from, five times, with her right ha
 *[Aim: Watch Hedda dance Reeds.]*  
 It's still, and then it isn't. Nobody coughs.  
 Hedda: That's enough.  
-Ruth: My music finished a long time ago.  
-Hedda: You always did.  
+Ruth: My music stopped a long time ago.  
+Hedda: It always did.  
 Hedda gets Ruth to hold up the telephone for her.  
 *[Aim: Find out who Hedda is ringing.]*  
 Berit: Who are you ringing?  
@@ -367,10 +374,10 @@ Mags: I brought you your sleeve.
 Hedda: Which one of the four?  
 Mags: All of them.  
 Hedda: It can hang over the piano. That'll give it something to look at.  
-There are tape crosses all over this floor. Hedda goes out across them as if somebody had put them there for her.  
+Hedda goes out over the tape crosses on the floor, as if somebody had put them there for her.  
 The porters go to look for their shoes, and Ambrose goes with them. Pell is wiping the cups.  
 *[Aim: Find out what Pell wants to ask you.]*  
-Pell: There's something I've wondered about, Lome. You left your bag in the dressing room that night, and I sent it round to you. Did you ever get it?  
+Pell: You left your bag in the dressing room that night, Lome. I sent it round to you. Did you ever get it?  
 Berit: Yes. It's in the hall cupboard.  
 Pell: I never looked. What was in it?  
 
