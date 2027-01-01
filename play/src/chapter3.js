@@ -449,7 +449,7 @@ if (THREE) {
     // the rope she winds herself into, and spins out of
     const Q = this.wound; if (Q && this.ropeAt) {
       const b = this.b, p = b.joint('pelvis'), A = this.ropeAt, up = Q.state === 'place' ? 0 : smooth(0, .05, Q.wind), out = Q.running || Q.over ? smooth(13, 14.4, Q.c) : 0, fall = Q.running || Q.over ? smooth(14, 15.2, Q.c) : 0, side = Math.sign(A[0] - p[0]);
-      if (!out) Q.tied = [p[0] + side * .1, lerp(.03, p[1] + .07, up), p[2] + .06]; const T = Q.tied, F = [A[0] + side * -.55, .03, A[2] + .2], e = [lerp(T[0], F[0], out), lerp(T[1], F[1], fall), lerp(T[2], F[2], out)], d = Math.hypot(e[0] - A[0], e[1] - A[1], e[2] - A[2]);
+      if (!out || !Q.tied) Q.tied = [p[0] + side * .1, lerp(.03, p[1] + .07, up), p[2] + .06]; const T = Q.tied, F = [A[0] + side * -.55, .03, A[2] + .2], e = [lerp(T[0], F[0], out), lerp(T[1], F[1], fall), lerp(T[2], F[2], out)], d = Math.hypot(e[0] - A[0], e[1] - A[1], e[2] - A[2]);
       rope(Math.max(b.z, N.b.z) + .05, A, e, d + lerp(.5, .1, Q.wind * (1 - fall)));
       if (Q.wind > .02 && out < .75) front.push([b.z + .06, () => (this.laid?.turns || drawTurns)(this, g, b, Q.wind * 3 * (1 - out / .75))]);
     }
