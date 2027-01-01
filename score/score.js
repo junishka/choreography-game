@@ -1944,7 +1944,7 @@ class Engine {
       layer.stopAt = cue.ending ? layer.stretchEnd + STEPS : layer.stretchEnd;
     } else {
       layer.stopAt = cue.length ? cue.length * STEPS : Infinity;
-      if (cue.ebb45) {
+      if (cue.ebb45 || cue.piet36) {
         layer.waits = []; layer.activeWait = null;
         if (cue.ebb45 === 'certain' && cue.hold42 > 0) {
           const hStep = 41 * STEPS, hStart = at + (hStep - pulse) * basePd, hDur = cue.hold42 * basePd * STEPS;
@@ -2197,7 +2197,7 @@ class Engine {
         if (n.rec) n.rec.cancelled = true;
         n.stop(now);
       } else if (noVamp ? (n.noteEnd ?? n.end) > holdTime + .05 : n.end > holdTime + .05) {
-        n.fadeAt?.(holdTime, noVamp ? .14 : .03);
+        n.fadeAt?.(holdTime, noVamp ? (l.cue.piet36 ? .075 : .14) : .03);
         faded.push(n);
       }
     }
@@ -2272,15 +2272,15 @@ class Engine {
       }
       return;
     }
-    if (!l.cue.ebb45 || step >= l.stopAt) return;
+    if ((!l.cue.ebb45 && !l.cue.piet36) || step >= l.stopAt) return;
     const pureSec = (p) => (l.tempoMap ? mapTime(l.tempoMap, p) - mapTime(l.tempoMap, l.p0) : (p - l.p0) * l.pd);
     const tH = pureSec(step), startQ = Math.max(Math.ceil(l.p0 / STEPS) * STEPS, Math.floor((step - 16) / STEPS) * STEPS);
     for (let Q = startQ; Q < step; Q += STEPS) {
       const tQ = pureSec(Q), pdQ = l.tempoMap ? mapPd(l.tempoMap, Q) : l.pd;
-      const list = writtenEbbV(Q, l.score);
+      const list = l.cue.piet36 ? writtenMooringPiet(Q, l.score) : writtenEbbV(Q, l.score);
       list.forEach((e, k) => {
         const inst = l.cue.play[0] || e.inst || INST[0];
-        if (isStruck(e, inst)) return;
+        if (isStruck(e, inst) || (l.cue.piet36 && inst === 'pedal')) return;
         const origDur = e.sec ?? (l.tempoMap ? pureSec(Q + e.d) - tQ : e.d * pdQ), rem = tQ + origDur - tH;
         if (rem <= .08) return;
         this.note(l, 0, { ...e, late: 0, after: 0, start: false, free: true, sec: rem, full: origDur, offset: Math.max(0, tH - tQ), tie: true, pd: pdQ },
@@ -2515,7 +2515,7 @@ class Engine {
     const [ms, bent] = e.tie || e.exact ? [0, 0] : habit(v, P, F, e.midi, leap, this.ruth, e.inst); if (!e.tie && !e.exact && own && e.inst !== 'pedal') this.lastMidi[v] = e.midi;
     const late = e.tie || e.exact ? 0 : ms + together(P, F) + who.hand * (1 + .8 * (P % F) / F) * this.bell(P, v, 20 + k); if (!e.tie && !e.exact && v === 0 && !e.inst) this.ruth = late;
     const body = e.tie || e.exact ? 0 : (H * late + this.leanFor(l)) / 1000;
-    const baseDur = l.tempoMap ? Math.max(pd * .5, l.waits ? mapTime(l.tempoMap, P + e.d) - mapTime(l.tempoMap, P) : this.timeAt(l, P + e.d) - t) : e.d * pd;
+    const baseDur = l.tempoMap ? Math.max(pd * .5, l.waits && (l.cue.ebb45 || l.waits.length) ? mapTime(l.tempoMap, P + e.d) - mapTime(l.tempoMap, P) : this.timeAt(l, P + e.d) - t) : e.d * pd;
     let at = t + shift + body, dur = e.sec ?? baseDur * (long ? 1 : cue.sustain * (e.d === 1 ? .94 : .97)) * (1 + .05 * H * this.bell(P, v, 30));
     if (e.ring && inst === 'marimba') dur = .45; else if (inst.startsWith('band-') && e.sec == null) dur = baseDur; else if (['marimba', 'foot', 'knuckle', 'fingertip', 'kick', 'rail'].includes(inst)) dur = .2;
     if (!long && cue.sustain > 1 && e.sec == null) dur = Math.min(dur, baseDur + 2.2);
@@ -2523,7 +2523,7 @@ class Engine {
     let wall = Math.min(e.free ? Infinity : placeAt(P + (cue.shift?.[v] || 0), l.score).b - (cue.shift?.[v] || 0), e.ending ? Infinity : l.stopAt);
     const base = P - (P % STILL_SPAN);
     for (const [a] of this.holesFor(l)) for (const w of [base + a, base + a + STILL_SPAN]) if (w > P && w < wall) wall = w;
-    if (wall < Infinity) { const wallSec = l.tempoMap ? (l.waits ? mapTime(l.tempoMap, wall) - mapTime(l.tempoMap, P) : this.timeAt(l, wall) - t) : (wall - P) * pd; dur = Math.min(dur, Math.max(pd * .5, wallSec - .02 - Math.max(0, body))); }
+    if (wall < Infinity) { const wallSec = l.tempoMap ? (l.waits && (l.cue.ebb45 || l.waits.length) ? mapTime(l.tempoMap, wall) - mapTime(l.tempoMap, P) : this.timeAt(l, wall) - t) : (wall - P) * pd; dur = Math.min(dur, Math.max(pd * .5, wallSec - .02 - Math.max(0, body))); }
     if (at < now + .004) { // woke late: a long tone may still enter, a short one is simply missed
       if (!long || at + dur - now < .8) { if (now - at > .03) return; }
       dur -= Math.max(0, now + .004 - at); at = now + .004;
@@ -2772,15 +2772,17 @@ function makeScore(options, offlineCtx) {
       }
       const lean = eng.leanFor(l) / 1000, t = (offlineCtx ? ctx.currentTime : eng.toAudio(performance.now())) - lean, P = eng.pulseAt(l, t), whole = Math.floor(P / STEPS) * STEPS, nextRaw = eng.timeAt(l, t < l.t0 ? l.p0 : whole + STEPS), next = Number.isFinite(nextRaw) ? nextRaw + lean : null;
       const oneRaw = eng.timeAt(l, (Math.floor(P / 10) + 1) * 10), one = Number.isFinite(oneRaw) ? oneRaw + lean : null, curPd = l.tempoMap ? mapPd(l.tempoMap, whole) : l.pd, curRate = l.tempoMap ? eng.pd / curPd : l.rate;
-      let waitHit = null, priorWait = 0;
+      let waitHit = null, priorWait = 0, resumeW = null;
       if (l.waits) {
         for (const w of l.waits) { if (t >= w.start && t < w.end) { waitHit = w; break; } if (t >= w.end) priorWait += w.dur; }
         if (!waitHit && l.activeWait && t >= l.activeWait.start) waitHit = l.activeWait;
+        resumeW = waitHit && waitHit.resumeStep != null && waitHit.end < Infinity ? waitHit : null;
+        if (!resumeW) for (let i = l.waits.length - 1; i >= 0; i--) if (l.waits[i].resumeStep != null && t < l.waits[i].end) { resumeW = l.waits[i]; break; }
       }
       const waitPending = !!(l.activeWait && !waitHit && t < l.activeWait.start);
       return { ...eng.describe(l, whole), started: t >= l.t0, finished: !!l.finished, phase: waitHit ? 0 : (P - whole) / STEPS, period: curPd * STEPS, rate: curRate, lean: lean * 1000,
         audioTime: ctx.currentTime, nextPulseAt: next, nextPulseHeardAt: next != null ? eng.heardTime(next) : null, nextFiveAt: one, nextFiveHeardAt: one != null ? eng.heardTime(one) : null,
-        waiting: !!waitHit, ...(l.waits ? { waitPending, waitHeardAt: waitHit ? eng.heardTime(waitHit.start) : waitPending ? eng.heardTime(l.activeWait.start) : null, resumeHeardAt: waitHit && waitHit.end < Infinity ? eng.heardTime(waitHit.end) : null, waitedSeconds: priorWait + (waitHit ? Math.max(0, t - waitHit.start) : 0) } : {}) };
+        waiting: !!waitHit, ...(l.waits ? { waitPending, waitHeardAt: waitHit ? eng.heardTime(waitHit.start) : waitPending ? eng.heardTime(l.activeWait.start) : null, resumeHeardAt: waitHit && waitHit.end < Infinity ? eng.heardTime(waitHit.end) : null, resumeSince: resumeW ? ((resumeW.resumeStep ?? resumeW.step) - l.p0) / STEPS : null, waitedSeconds: priorWait + (waitHit ? Math.max(0, t - waitHit.start) : 0) } : {}) };
     },
     /**
      * The player has made a count. Pass event.timeStamp. Returns { pulse, offset, habit, spread, steadiness, lean }, or null.

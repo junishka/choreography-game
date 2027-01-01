@@ -1,7 +1,7 @@
 // Chapter four, Mooring, his half, on the same engine and in the manner of chapter5.js.
 //   - ?chapter=4 opens it at the start: she walks along the street to the school's gate, and in to Piet's classroom. The from= names are in FROM4.
 //   - The files: -clip (the tracked passage), -phrase (round two, and the slip), -rounds (the other four), -top (from the top, by heart), -watched, -people, -sets, -words, -walk (the street). The story is story/chapter4.ink, with story/chapter4-asks.ink for what Piet asks when the half is learned.
-//   - The way in for players is shut (SHUT4 = true); only ?chapter=4 and its ?from= open it.
+//   - The way in for players is open (SHUT4 = false, on the developer's word, 1 January).
 //   - Touches nothing when chapter one, two or three is open.
 import { World } from './world.js';
 import { SETS, CARDS } from './sets.js';
@@ -43,7 +43,7 @@ const KEEP4 = { ...Object.fromEntries(['heed_knee', 'heed_spine', 'heed_breath',
 
 // The way in is shut to players: no button on chapter three's closing card, and no saved-chapter hijack.
 // Only ?chapter=4 and its ?from= open it. Set it to false, and nothing else: the first page offers the chapter, chapter three's card goes on to it, and which.js gives it the modelled figure.
-export const SHUT4 = true;
+export const SHUT4 = false;
 
 let the4 = null;
 // the thing that was looked at closely last

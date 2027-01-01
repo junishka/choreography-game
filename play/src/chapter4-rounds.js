@@ -3,7 +3,7 @@
 //   mooring-leap    7 to 12 in the hall. Counted in, and she is running. A key pressed while another is held: up on 10, down on 11, and 11 is where Noor's foot comes down
 //   mooring-back    13 to 16. Nobody counts her in: Noor's foot, two, and she goes. After 16, nothing: Noor has her by the wrist
 //   mooring-piet    all sixteen at the dance's own speed, off Noor's foot, with Piet exactly beside her and Bruno counting from the foot
-// What is heard goes with what is seen. The cue is asked for without the foot (post: 'none'), and the foot is a sound of its own, heard when Noor's foot comes down in the picture: feet(). While she hangs, or has not come in, the music is silent, and it begins again on the first pulse (half a count) that she is on when she goes on: hush(), again(). (score.wait() does not hold this cue: it is for chapter five's cues and the runs from the top)
+// What is heard goes with what is seen. The cue is asked for without the foot (post: 'none'), and the foot is a sound of its own, heard when Noor's foot comes down in the picture: feet(). While she hangs in a round, score.wait() holds the music in silence on the next pulse and score.go({ by: 'pulse', at }) takes it up again on the pulse she is on (resume()); before she comes in, hush() and again() keep it quiet until her entry.
 // q is where the two of them are, in his count: it runs before she goes too, so that the foot two counts before hers has a place in it. Everybody else follows q, and so they slow down with her and wait
 import { TUNE } from './tuning.js';
 import { clamp, lerp, smooth } from './draw.js';
@@ -46,10 +46,11 @@ export class Round4 extends Phrase3 {
 
   // ---- the music and the foot ----
   get late4() { return this.w.sound.score?.latency?.() || 0; } /* seconds between asking for a sound and hearing it */
-  strike(n) { this.quiet = 0; this.tune = null; this.deaf = performance.now() + (this.late4 + .1) * 1000; this.w.sound.cue(this.data.cue, { from: (Math.round(2 * (n + 1)) + 36) % 36, now: true, rate: SUNG4 / this.pace, post: 'none' }); } /* the music from his count n */
-  hush() { this.tune = null; if (this.quiet || !this.data.cue) return; this.quiet = 1; if (this.w.sound.playing(this.data.cue)) this.w.sound.cue('off'); }
+  strike(n) { this.quiet = 0; this.held4 = 0; this.from0 = n; this.tune = null; this.deaf = performance.now() + (this.late4 + .1) * 1000; this.w.sound.cue(this.data.cue, { from: (Math.round(2 * (n + 1)) + 36) % 36, now: true, rate: SUNG4 / this.pace, post: 'none' }); } /* the music from his count n */
+  hush() { this.tune = null; this.held4 = 0; if (this.quiet || !this.data.cue) return; this.quiet = 1; if (this.w.sound.playing(this.data.cue)) this.w.sound.cue('off'); }
+  unhold() { if (!this.held4) return; this.held4 = 0; this.w.sound.score?.go?.({ by: 'pulse' }); }
   tick(dt) { // as in Phrase3, but the music may have begun between two counts (half), and until it is heard it has no place to be followed
-    this.clock += dt / this.pace; const s = this.w.sound, c = performance.now() < this.deaf || !this.data.cue || !s.playing(this.data.cue) ? null : s.counts(); if (c == null) return; const d = c + (this.half || 0) - this.clock; this.clock += clamp(d - Math.round(d), -dt * .35, dt * .35);
+    this.clock += dt / this.pace; const s = this.w.sound, c = performance.now() < this.deaf || this.held4 || !this.data.cue || !s.playing(this.data.cue) ? null : s.counts(); if (c == null) return; const d = c + (this.half || 0) - this.clock; this.clock += clamp(d - Math.round(d), -dt * .35, dt * .35);
   }
   again(dt) { // the cue is heard .055 and the delay after it is asked for, and so it is asked for that much before its place
     const soon = this.late4 + .055;
@@ -100,7 +101,16 @@ export class Round4 extends Phrase3 {
   }
   stomp(f, t = 0) { this.w.sound.make('bare-foot', { level: f === 11 ? .7 : .6, ...(t > 0 ? { heardAt: performance.now() + t * 1000 } : {}) }); } /* as loud as the cue itself has it, and the landing a little more */
 
-  stop(n, what, key) { super.stop(n, what, key); this.hush(); }
+  stop(n, what, key) { const was = this.hang; super.stop(n, what, key); if (was) return; const s = this.w.sound; if (this.running && this.data.cue && !this.quiet && s.playing(this.data.cue) && s.score?.wait?.() != null) this.held4 = 1; else this.hush(); }
+  resume() {
+    const H = this.hang; if (!this.held4) { super.resume(); return; } this.held4 = 0; this.hang = null;
+    const sc = this.w.sound.score, f0 = this.from0 ?? this.c0, at = Math.max(0, Math.ceil(2 * (this.c - f0) - 1e-6)), res = sc?.go?.({ by: 'pulse', at }), ck = sc?.clock?.();
+    if (res == null || !ck) { super.resume(); return; }
+    const real = ck.resumeSince != null, nRes = f0 + (real ? ck.resumeSince : ck.sinceCue + ck.phase) / 2, dtGo = real ? Math.max(0, (res - performance.now()) / 1000) / this.pace : 0;
+    let m = H?.what === 'early' && this.keys[H.n]?.tap && this.c < H.n ? H.n : Math.max(Math.ceil(2 * (this.c + .25)) / 2, Math.ceil(2 * nRes) / 2), T = this.clock + dtGo + (m - nRes);
+    while (T - this.clock < .25 || (m - this.c) / (T - this.clock) > 1.6) { m += .5; T += .5; }
+    this.go = { from: this.c, t: this.clock, m, T }; this.half = ((f0 + T - m) % 1 + 1) % 1; this.deaf = (real ? res : performance.now()) + 60;
+  }
   update(dt) {
     const w = this.w, b = w.b; this.tick(dt); this.again(dt); this.idle += dt; if (this.bad && (this.bad.t -= dt) <= 0) this.bad = null; this.shake = Math.max(0, this.shake - dt / .7);
     if (this.over) { if (this.over === 'done' && this.running) this.c = Math.min(this.c1 + 1, this.c + dt / this.pace); this.show(); return; }
@@ -113,16 +123,17 @@ export class Round4 extends Phrase3 {
     const was = this.q; if (this.stay) this.staying(dt); else if (this.running) { this.run(dt); this.q = Math.max(this.q, this.c); this.goesOn(); }
     this.feet(dt, was);
     if (this.idle > 14 && !this.told.help && this.state !== 'run' || this.hang?.t > 6 && !this.told.help) { this.told.help = 1; w.remark(this.id, 'help'); }
-    const done = Object.keys(this.got).length / (this.c1 - this.c0 + 1); this.memory += ((this.quiet ? 0 /* it comes back whole, and is forgotten again as she goes on */ : .52 * (1 - done)) - this.memory) * (1 - Math.exp(-3 * dt)); w.sound.memory(this.memory); this.show();
+    const done = Object.keys(this.got).length / (this.c1 - this.c0 + 1); this.memory += ((this.quiet || this.held4 ? 0 /* it comes back whole, and is forgotten again as she goes on */ : .52 * (1 - done)) - this.memory) * (1 - Math.exp(-3 * dt)); w.sound.memory(this.memory); this.show();
   }
   run(dt) { super.run(dt); if (this.bad?.soon && !this.hang && this.c >= this.next() - .5) this.bad = null; }
   goesOn() { if (this.data.noor === 'first' && !this.moved && this.running && this.c > 7.1) { this.moved = 1; go4(this.w, 'Noor', 'post2', { v: 1.35 }); } /* her first three feet are put down where they can be seen, and she is at the other end before the landing */ }
   finish(v) { // after sixteen, nothing: her hands are off the keys, and Noor has her
-    if (this.data.stay && !this.stay && v != null && !this.auto) { this.stay = { t: 0 }; this.idle = 0; return; } if (this.over) return; const most = this.o.most ?? this.data.most; if (most != null) this.o = { ...this.o, most }; super.finish(v); this.leaves();
+    this.unhold(); if (this.data.stay && !this.stay && v != null && !this.auto) { this.stay = { t: 0 }; this.idle = 0; return; } if (this.over) return; const most = this.o.most ?? this.data.most; if (most != null) this.o = { ...this.o, most }; super.finish(v); this.leaves();
   }
   leaves() { const w = this.w; w.shown ||= {}; if (this.id === 'mooring-sit') { w.shown.folded = 1; w.shown.beside = 1; w.shown.atDesk = 0; } if (this.id === 'mooring-back') w.keep4 = w.shown.keep4 = { f: this.f, place: this.place }; if (this.id === 'mooring-leap') { w.focus4 = 'both'; go4(w, 'Piet', { x: w.b.x - 1.7, z: 1.3, face: -.1 }); } else if (this.by) { if (this.id === 'mooring-sit' && this.by.P.b.clip4) this.by.P.b.want.sit = 1; stay4(w, 'Piet', this.id === 'mooring-sit' ? { x: w.set.at.rug.x, z: w.set.at.rug.z, face: .4, sit: 1 } : {}); } if (this.N) stay4(w, 'Noor'); }
   staying(dt) { const S = this.stay; this.c = Math.min(this.c1 + 1, this.c + dt / this.pace); if (this.any()) { S.t = 0; return; } S.t += dt; if (S.t > 1.1 && this.c >= this.c1 + .99) this.finish(1); }
-  mark() { if (this.over || this.auto) return; this.auto = true; this.hang = null; if (this.stay) this.finish(1); else if (this.running) this.resume(); else if (this.state === 'call' && this.callStep === 3) this.enter(); }
+  mark() { if (this.over || this.auto) return; this.auto = true; this.hang = null; if (this.stay) this.finish(1); else if (this.running) this.resume(); else { this.unhold(); if (this.state === 'call' && this.callStep === 3) this.enter(); } }
+  leave() { this.unhold(); super.leave(); }
   kept() { return { over: !!this.over || !!this.auto, value: this.auto ? this.o.most ?? this.data.most ?? .8 : this.value ?? null }; }
   take({ over, value }) { if (!over) return; this.over = 'done'; this.leaves(); this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(value); }); }
 
