@@ -4,7 +4,7 @@
 //   to her (it goes with the cloth or the skin): the streaks of the dry brush, the uneven drying, the wandering edge between two washes, where the pen thins and breaks, and how heavy it is
 //   to neither (one number for the whole figure, the same in every frame): the slip between colour and line
 const glsl = String.raw;
-export const STUFFS = 13; // how many stuffs there are colours for, nothing at 0: OF in model.js
+export const STUFFS = 15; /* how many stuffs there are colours for, nothing at 0: OF in model.js */
 export const HEAD = glsl`#version 300 es
 precision highp float; precision highp int; precision highp sampler2D;
 `;
