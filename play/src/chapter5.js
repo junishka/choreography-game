@@ -35,7 +35,7 @@ import { sound5, stale, breathOf } from './chapter5-air.js';
 
 const Q = new URLSearchParams(location.search), KEY5 = 'marking-play-5-1', OPENED = 'marking-chapter', CARRY5 = 'marking-carry-5', BEGUN5 = 'marking-begun-5'; /* BEGUN5: what had been carried over when the saved game was begun */
 // The way in is shut to players. Set it to false, and nothing else in this file: chapter four's card goes on to this one, the first page of every chapter offers it, its own card goes back to chapter four, it is taken up again where it was left, and which.js gives it the modelled figure
-export const SHUT5 = true;
+export const SHUT5 = false;
 // what goes on from chapter four: everything that was decided, heard and seen so far, for this chapter and for those after it. Kept from chapter four's closing card, and read when this one is opened from there, and not by ?chapter=5
 const KEEP5 = ['heed_knee', 'heed_spine', 'heed_breath', 'heed_hands', 'heed_ear', 'laying_out', 'herring', 'mooring_noor', 'mooring_piet', 'letter', 'envelope', 'theory', 'asked', 'told', 'facing', 'report_early', 'saw_shirt', 'saw_eggcup', 'sure_laying_out', 'sure_herring', 'sure_mooring_noor', 'sure_mooring_piet'];
 const shelf = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* private window */ } } };

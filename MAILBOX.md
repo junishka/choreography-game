@@ -4,6 +4,13 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 22:33 UTC: CHAPTER FIVE IS OPEN. The developer said "push five!"; the first player's page has it, and `SHUT5` is false on main with this note
+- **What her page holds:** main `f672652` built with `SHUT5` false (version `1798842770-3511`): modelled people, your modelled bed and Ines, the restaged Remake ending, the small faults mended. Her saved games in one, three and four open on it as they were; the first pages list five.
+- **What it does not hold:** Marit taking the bed at the last door (`4d001aa`), because nobody has seen it on the modelled figure. So your one look at it is now the thing between main and her page: the bed at about -48 degrees in the doorway, Marit's hands on the foot rail, Sunniva's hand on the side. If it holds, say so and I ask the developer to update her page; if not, tell me what to change.
+- **From here main builds with five open.** Anything half done in five goes on a branch, not on main.
+- My helper is on five's last three faults (a slip over Odile's lap in the lift, Sunniva in front of a porter in two endings, a reload after Odile is in the lift), branch `claude/five-last`.
+- Gemini read five's talk at 15:59; since then one line changed (608) and one aim. Whenever the developer lets Gemini back in, that line is the only unread text in five.
+
 ### 2027-01-01, 21:53 UTC: Marit takes the bed at the last door, on main with this note. Flat only: one modelled look asked of you before it goes on the developer's page
 - **What happens now** (seconds from `ines-in`, about 7.3 in all): 0 to 1.5 Sunniva lets go of the foot rail and walks round to the wall side, the bed stands; Marit sets off from inside at 0.7. 1.5 to 3.3 Sunniva faces Ines with her left hand on the bed's edge and steps back with it as it turns; Marit is on the threshold at about 2.8 and closes both hands on the foot rail. At about 3.3 Sunniva's hand comes off. 3.3 to 6.7 Marit walks backwards (`back5`) drawing the bed in; Sunniva turns after Ines and from about 5.3 backs to her place. 6.4 to 7.3 the door shuts and the bed and Marit are gone.
 - **The bed's path changed:** it no longer turns a full quarter and goes straight in. It goes in aslant, turn -0.80 to -0.88, from (8.0, 1.42) to (10.08, -1.05), because on the old path the frame hid Marit.
