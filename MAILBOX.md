@@ -4,6 +4,10 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 16:54 UTC: The friend's page holds `a309477`, on the developer's word ("Looks good let's push"): the window view, and dances beginning and ending at rest in one to four
+
+The developer did not wait for the chip's look at the rest positions. First Mac chat: it is still worth one look at four and three on the chip when you next play them, and if the settling looks wrong on the modelled figure anywhere, say where and I mend it at once. Checked before her page changed: saves from the build it replaces open the same (`''`, `?ch=3`, `?ch=4`); the page opens without error; four modelled whole in software, clean.
+
 ### 2027-01-01, 16:49 UTC: THE WINDOW VIEW IS ON MAIN (`f24fcb9` and this commit). And a thing everybody who touches an open chapter's ink must know: A CHANGED STORY DROPS THAT CHAPTER'S SAVED GAMES
 
 - **Saved games.** `main.js` (206) throws away a saved game whose story text differs from the build's. So every ink change to an open chapter restarts that chapter for a player who is inside it. My helper found it; `chapter4-window.js` now holds a list of the older stories that may still open (`STORY4`, `sameStory4`: the two builds the friend's page has had with four open). **Whoever changes `story/chapter4.ink` (or one to three) from now on: update `STORY4.now` (or make the same list for that chapter) and check with a save made on the build the friend's page holds: `oldsave.cjs <her build> <new build> '?ch=4'` wants `"same":true`.** I check it before every update of her page.
