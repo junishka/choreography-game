@@ -72,9 +72,9 @@ Piet: That's me, coming down from my big jump. I count in fours, one, five, nine
 
 Berit: I watched that jump every day. You weren't late.
 
-Piet: I was. You were too polite to say so. Noor didn't say a thing, she just left.
+Piet: I was. You were too polite to say so. So was Noor, and then she left me.
 
-Berit: She says that was over an argument.
+Berit: She says she left you over an argument.
 
 Piet: What argument? # beat
 
@@ -191,7 +191,7 @@ Piet: No, I was. At sixty-one. And that one was your fault.
 
 Berit: Mine?
 
-Piet: Your lips were moving from the start, not in fives. It was one, and then one, two. I thought, she keeps on starting again. And then I'd lost mine. # beat
+Piet: Your lips were moving, and it wasn't fives. It was one, and then one, two. I thought, she keeps on starting again. And then I'd lost mine. # beat
 
 EAR: He's right. Not fives.
 
@@ -244,7 +244,7 @@ Piet: I know. I'm on the other end. # beat # aim: Leave the classroom.
 ~ c04_stage = "meet"
 
 // NEW: scene school-hall
-The east bank won. Piet wouldn't let go of the rope, so he crossed the yard on his knees while Pell timed him. Now she's on the bench. # scene: school-hall # way: Saturday, in the school hall, out of the rain. # aim: Learn the rest of Piet's half.
+The east bank won. Piet wouldn't let go of the rope, so he crossed the school yard on his knees, and Pell timed him. She's on the bench now, with her bag. # scene: school-hall # way: Saturday, in the school hall, out of the rain. # aim: Learn the rest of Piet's half.
 
 { c04_oskar:
     Noor: Your door's very good. He pulled eleven people over, and then he helped them up.
@@ -277,7 +277,7 @@ Noor: Who's your dad?
 
 Bruno: Frank. # beat
 
-Piet: He's been very kind, to my face.
+Piet: He's been very kind about it.
 
 Noor: So why didn't you say?
 
@@ -295,7 +295,7 @@ Noor: It was for what you said! I said that one of us had to stop dancing, and y
 
 Piet: I thought it was time to go on. I was being polite. # beat
 
-HANDS: Between those two is her story. Still no coats.
+HANDS: Between those two, and no coats. We'd remember coats.
 
 Noor: And what were you late for?
 
@@ -387,7 +387,7 @@ Piet: Eleven.
 
 Bruno: Thirteen. I started when she did.
 
-EAR: Her count, thirteen. His is eleven, and both are right.
+EAR: Her count, thirteen. His, eleven. Same floor.
 
 Bruno: That's where the red and the blue meet. # beat
 
@@ -518,7 +518,7 @@ They get to it together, because Noor won't go first, and Bruno runs after them 
 ~ report_early = true
 It's one page, in pencil. "Eighth pair set, good." And lower down, "Wait: 4:10." # act: report-out # object: show-report
 
-Berit: Good? Ambrose thinks not, though Casimir said good.
+Berit: Good? Ambrose thinks he set them wrong.
 
 Pell: Then somebody had better read it to him.
 
@@ -599,7 +599,7 @@ It wasn't the shoes, or the man in row F, or the argument, or Piet. You're runni
     { c04_stage:
     - "drawing": Piet: Don't go. I've drawn it.
     - "learn": Piet: Don't go yet. There's more floor over here.
-    - else: Piet: Not yet. I've still got something to tell you.
+    - else: Piet: Not yet. I haven't got to the part I practised.
     }
 - what == "thing" && how == "early":
     Piet: Later. I should dust it first.
