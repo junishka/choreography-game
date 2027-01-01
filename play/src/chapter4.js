@@ -196,7 +196,8 @@ export function tell4(l, { tale } = {}) {
   w.noor4 = tale?.get('mooring_noor'); w.meet4 = tale?.get('c04_stage') === 'meet'; w.dance4 = null; if (t.dance && t.music && t.music !== 'off') { w.dance4 = t.music; delete t.music; } /* the music begins when they are all in their places */
   if (t.object) close4 = t.object;
   talk4(w, l);
-  if (w.watch4?.done && (act || t.learn || t.dance || t.scene || /didn.t say sorry|could have reached|having an evening off/.test(said) && w.watch4.id !== 'mooring-piet-left')) endWatch4(w);
+  /* (when the rope has been let go of it lies there while they talk, and until they go: see farEnd) */
+  if (w.watch4?.done && (act || t.learn || t.dance || t.scene || /didn.t say sorry|having an evening off/.test(said) && w.watch4.id !== 'mooring-piet-left')) endWatch4(w);
   if (w.keep4 && !/^She has you by the wrist|This is how we.d do it/.test(said)) w.keep4 = X.keep4 = null;
   // What she takes off, and puts on again to go. Each behind a held picture, and everybody is where they were
   if (/^Of course\. That's Bruno/.test(said) && !X.coatOff) w.modelled ? coatOff(w) : w.cut(() => { X.coatOff = 1; }, .45); /* a modelled one takes it off in sight, and lays it down: chapter3-coat.js */
