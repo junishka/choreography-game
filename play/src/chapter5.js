@@ -78,7 +78,6 @@ export function before5(l, w, took) {
   const S = w.people?.Sunniva, t0 = w.t, hold = (most, test) => ({ quiet: 1, test: () => w.t - t0 > most || test() });
   if (/^Well, don.t look at me/.test(l.text || '') && S && !X.by) { X.by = 1; w.who5 = w.last5 = 'Sunniva'; w.goes5('Sunniva', { ...w.set.at.asks, v: 1.3 }); return hold(3, () => !w.walks5.Sunniva && inView(w, S.b)); } /* she comes nearer first: this is asked of the two of them */
   if (/^You.re holding yourself up/.test(l.text || '') && S && !w.lies5) { lies(w); return hold(8, () => w.lies5?.k >= 1 && S.on5); } /* when she is down, and Sunniva sits by her */
-  if (/^She.s gone before she says what/.test(l.text || '') && S && !S.gone) return hold(9, () => S.gone); /* said when it has been seen */
  /* Odile can't come to her: where a dance has left her at the other end of the hall, she goes over before she speaks to her, and the player walks her */
   const C = w.chair5, far = (/^Odile\?$/.test(l.text || '') || /^It was a pity that you/.test(l.text || '')) && C && !w.shown.odileGone && C.x - w.b.x > 2.7; if (far) { if (w.watch5?.done) endWatch5(w); l.tags.until = AIM5.odile; return { test: () => C.x - w.b.x < 2.1, way: [C.x, 1.2, C.z], to: C.x - 1.95 }; }
   const side = l.who === 'Odile' ? .8 : .935; /* she needs room beside her, or what she says is laid over the porters */
