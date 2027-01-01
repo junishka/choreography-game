@@ -9,13 +9,14 @@
 //   b.restSeat = { face, hands }   for who ends sitting on the floor: which way they sit there, and where their hands are (KNEES)
 //   afterRest(w, sec, fn)   fn once everybody who danced is at rest, and not before sec. What is said next waits for this, and for nothing else. till(): whoever is still dancing has come to their last count too
 //   atRest(w)               is everybody?
-import { ik } from './body.js';
+//   new Figure(w, scale)    somebody who is only drawn, from a pose of their own, and is no body in w: stand(x, z, face, dt), dance(pose, dt), rest(dt, sits), one of them every frame, and its .pose is what to draw
+import { Body, ik } from './body.js';
 import { TREE } from './passage.js';
 import { clamp, lerp, smooth } from './draw.js';
 
 export const START = .85;
 export const KNEES = { l: { p: [.34, .4, -.2], dir: [1, -.2, .2], palm: [0, -1, 0], curl: .3 }, r: { p: [.34, .4, .2], dir: [1, -.2, -.2], palm: [0, -1, 0], curl: .3 } }; /* somebody sits on the floor with their hands on their knees */
-const ARM = TREE.map(([n]) => /Elbow|Wrist|Hand|Thumb|Index|Pinky/.test(n)), LEG = TREE.map(([n]) => /Knee|Ankle|Heel|Toe/.test(n));
+let ARM, LEG; /* made when they are first wanted: passage.js, where TREE is, asks for this file */
 
 export function held(b, slot, N) {
   const H = b.began ||= {}, was = H[slot]; if (!N) { H[slot] = null; return false; }
@@ -43,6 +44,7 @@ export function ease(w, F, b, to, dt) {
   const I = w.m.i, gy = (b.gy || 0) * 1000, K = b.scale || 1, u = F.t / F.len, P = (q, n) => { const i = I[n] * 3; return [q[i], q[i + 1], q[i + 2]]; }, far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]), mixed = (p, q, k) => p.map((v, d) => lerp(v, q[d], k)), less = (p, q) => p.map((v, d) => v - q[d]);
   const S = F.feet ||= (() => { const up = (q, c) => Math.max(0, Math.min(P(q, c + 'Toe')[1], P(q, c + 'Heel')[1]) - gy), L = {}; for (const c of 'lr') L[c] = { from: up(A, c), to: up(to, c), out: Math.hypot(P(A, c + 'Ankle')[0] - A[0], P(A, c + 'Ankle')[2] - A[2]) };
     const first = Math.abs(L.l.from - L.r.from) > 60 ? L.l.from > L.r.from ? 'l' : 'r' : Math.abs(L.l.to - L.r.to) > 60 ? L.l.to < L.r.to ? 'l' : 'r' : L.l.out > L.r.out ? 'l' : 'r'; for (const c of 'lr') L[c].w = c === first ? [0, .58] : [.38, .96]; return L; })();
+  ARM ||= TREE.map(([n]) => /Elbow|Wrist|Hand|Thumb|Index|Pinky/.test(n)); LEG ||= TREE.map(([n]) => /Knee|Ankle|Heel|Toe/.test(n));
   const mid = smooth(.02, .92, u), trunk = smooth(0, .92, u), arms = smooth(.06, 1, u); w.passage.into_(F, to, mid, out, n => ARM[n] ? arms : LEG[n] ? mid : trunk);
   const foot = {}; let y = lerp(A[1], to[1], mid); for (const c of 'lr') { // where each foot is by now
     const T = S[c], [a, z] = T.w, k = smooth(a, z, u), p = P(A, c + 'Ankle'), q = P(to, c + 'Ankle'), at = mixed(p, q, k), d = Math.hypot(p[0] - q[0], p[2] - q[2]), arc = (smooth(25, 70, d) * 32 + clamp((d - 70) * .2, 0, 55)) * K * (1 - smooth(30, 110, Math.max(T.from, T.to))) * Math.sin(clamp((u - a) / (z - a)) * Math.PI); at[1] += arc;
@@ -51,6 +53,14 @@ export function ease(w, F, b, to, dt) {
   const H = w.passage.heading(out), fx = Math.cos(H) * 30, fz = Math.sin(H) * 30; for (const c of 'lr') { const { k, at, L1, L2 } = foot[c], hip = P(out, c + 'Hip'), bend = q => less(P(q, c + 'Knee'), mixed(P(q, c + 'Hip'), P(q, c + 'Ankle'), .5)), [kn, an] = ik(hip, at, L1, L2, mixed(bend(A), bend(to), mid).map((v, i) => v + [fx, 0, fz][i])); out.set(kn, I[c + 'Knee'] * 3); out.set(an, I[c + 'Ankle'] * 3);
     for (const n of ['Heel', 'Toe']) { const a = less(P(A, c + n), P(A, c + 'Ankle')), z = less(P(to, c + n), P(to, c + 'Ankle')), v = mixed(a, z, k), l = lerp(Math.hypot(...a), Math.hypot(...z), k) / (Math.hypot(...v) || 1); out.set(v.map((q, i) => an[i] + q * l), I[c + n] * 3); } }
   const e = smooth(.84, 1, u); if (e > 0) for (let i = 0; i < out.length; i++) out[i] = lerp(out[i], to[i], e); return out;
+}
+
+export class Figure {
+  constructor(w, scale = 1) { this.w = w; this.b = new Body(w.m, { scale, seed: scale * 50 }); this.b.ground = w.b.ground; this.pose = new Float32Array(w.m.n * 3); this.at = 'new'; }
+  stand(x, z, face, dt) { const b = this.b; if (this.at !== 'stands') { this.at = 'stands'; b.place(x, z, face); b.face = face; } b.update(dt, null); this.pose.set(b.pose); }
+  dance(pose, dt) { if (this.at === 'stands') this.F = rises(this.pose); this.at = 'dances'; this.fade(pose, dt); }
+  rest(dt, sits) { const b = this.b, w = this.w; if (this.at === 'new') return true; if (this.at !== 'rests') { const was = this.at; this.at = 'rests'; if (was === 'dances') { const h = w.passage.heading(this.pose); b.place(this.pose[0] / 1000, this.pose[2] / 1000, h); b.restSeat = sits ? { face: h, hands: w.lapHands() } : null; this.F = settle(w, b, this.pose, { sits }); } } b.update(dt, null); this.fade(b.pose, dt); return !this.F; }
+  fade(to, dt) { const q = this.F && ease(this.w, this.F, this.b, to, dt); if (!q) this.F = null; this.pose.set(q || to); }
 }
 
 const all = w => [w.b, w.amb, w.behind, ...Object.values(w.people || {}).map(P => P.b), ...Object.values(w.company || {}).map(c => c.b)].filter(Boolean);

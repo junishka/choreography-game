@@ -2,10 +2,12 @@
 //   Which frames: OPENING and PASSAGE in bout.js. A place in it is p, in counts: -2 to 0 the two for nothing, 0 to 5 the five, 5 to 9 the four.
 //   A body dances by having `dancing` set: { p, spot, small, passage }. wear() then puts the tracked pose on it, every frame, after everything else has moved it.
 //   spot: { x, z, turn, scale }. x, z is where the foot she balances on stands (that is where the tape is); turn, in degrees, is how far the whole dance is turned on the floor.
+//   stands: she is being counted in, and isn't dancing yet: she stands where it begins. Without it, from the last count before the first, she goes into the first shape; and when `dancing` is taken away she comes to rest from wherever she is, standing, or sitting if want.sit is set (rest.js).
 //   small, 0 to 1: how much of it is only marked. Ambrose is past sixty: the leg goes a little way up, the arms go to the shoulder, and the steps, the turn and the sitting down are the same.
 import { PASSAGE } from './bout.js';
 import { ik, CLIPS } from './body.js';
 import { clamp, lerp, smooth } from './draw.js';
+import { settle, rises, ease } from './rest.js';
 
 export const TREE = [['spine', 'pelvis'], ['chest', 'spine'], ['neck', 'chest'], ['head', 'neck'], ['nose', 'head'], ['lEar', 'head'], ['rEar', 'head'], ...'lr'.split('').flatMap(c => [['Shoulder', 'chest'], ['Elbow', c + 'Shoulder'], ['Wrist', c + 'Elbow'], ['Hand', c + 'Wrist'], ['Thumb', c + 'Wrist'], ['Index', c + 'Wrist'], ['Pinky', c + 'Wrist'], ['Hip', 'pelvis'], ['Knee', c + 'Hip'], ['Ankle', c + 'Knee'], ['Heel', c + 'Ankle'], ['Toe', c + 'Ankle']].map(([a, b]) => [c + a, b]))];
 const SIDE = TREE.map(([a]) => /^[lr](Elbow|Wrist|Hand|Thumb|Index|Pinky)$/.test(a) ? a[0] === 'l' ? -1 : 1 : 0); /* an arm's bones: which side is theirs */
@@ -44,6 +46,8 @@ export class Passage {
   pose(p, spot, small, y, out, P = PASSAGE) {
     const f = this.frameOf(p, P), q = this.frame(f, this.raw, P), k = small ? small * (P.down ? 1 - smooth(5.1, 5.9, p) : 1) : 0; if (k > .001) q.set(this.smaller(q, k, out, P.leg ? lerp(P.leg[0], k * .75, P.leg[1] == null ? 0 : smooth(P.leg[1], P.leg[2], p)) : undefined)); /* nobody sits down by half */ this.calm(q, HEAD);
     const [ox, oz] = this.origin(P), a = (spot.turn || 0) * Math.PI / 180, C = Math.cos(a), S = Math.sin(a), K = spot.scale || 1; for (let i = 0; i < q.length; i += 3) { const x = q[i] - ox, z = q[i + 2] - oz; out[i] = spot.x * 1000 + (x * C - z * S) * K; out[i + 1] = y * 1000 + q[i + 1] * K; out[i + 2] = spot.z * 1000 + (x * S + z * C) * K; } return { x: out[0] / 1000, y, z: out[2] / 1000 }; }
+  // somebody who was still in the last shape of it when a game was saved: at rest there
+  restAt(b, D, hands) { const P = D.passage || PASSAGE, q = new Float32Array(this.m.n * 3), at = this.pose(D.p, D.spot, D.small || 0, 0, q, P), a = this.heading(q); b.place(at.x, at.z, a); b.face = a; if (D.p > 6 && P.down) { b.sit = b.want.sit = 1; b.hands = { ...hands }; b.handW = { l: 1, r: 1 }; } }
   // how far somebody has come by the end of it, from the foot they began on (metres). For whoever has to end in a place
   travel(turn, scale = 1, P = PASSAGE) { return this.end[(P.id || '') + ':' + turn + ':' + scale] ||= this.pose(P.third ? 14 : P.four ? 9 : 5, { x: 0, z: 0, turn, scale }, 0, 0, new Float32Array(this.m.n * 3), P); }
   endingAt(x, z, turn, scale, P = PASSAGE) { const e = this.travel(turn, scale, P); return { x: x - e.x, z: z - e.z, turn, scale }; }
@@ -51,10 +55,11 @@ export class Passage {
   hands(q) { const i = this.m.i, h = c => i[c + 'Hand'] * 3; return { x: (q[h('l')] + q[h('r')]) / 2000, z: (q[h('l') + 2] + q[h('r') + 2]) / 2000 }; }
   hand(q, c = 'l') { const k = this.m.i[c + 'Hand'] * 3; return { x: q[k] / 1000, y: q[k + 1] / 1000, z: q[k + 2] / 1000 }; }
   // put on a body what it is dancing. Into it and out of it, and wherever it jumps, the one body turns into the other in half a second; b.cutTo: not this time, the picture was held
-  wear(b, dt) {
-    const D = b.dancing, was = b.wore; if (!D && !was && !b.fade) { b.shown = null; return; } const T = this.w ||= new Float32Array(this.m.n * 3), P = D?.passage || PASSAGE, f = D ? this.frameOf(D.p, P) : 0; let to = b.pose, at = null;
+  wear(b, dt, w) {
+    let D = b.dancing; if (D?.stands) { const q = this.pose(D.p, D.spot, D.small || 0, 0, this.w ||= new Float32Array(this.m.n * 3), D.passage), h = this.heading(this.w); if (b.cutTo) { b.cutTo = false; b.wore = b.fade = b.shown = null; b.place(q.x, q.z, h); } b.face = h; D = null; }
+    const was = b.wore; if (!D && !was && !b.fade) { b.shown = null; return; } if (!D || b.fade) b.stir = true; const T = this.w ||= new Float32Array(this.m.n * 3), P = D?.passage || PASSAGE, f = D ? this.frameOf(D.p, P) : 0; let to = b.pose, at = null;
     if (D) { at = this.pose(D.p, D.spot, D.small || 0, b.ground(D.spot.x, D.spot.z), T, P); to = T; }
-    if (b.cutTo) { b.fade = null; b.cutTo = false; } else if (D ? !was || D.passage !== was.passage || Math.abs(f - was.f) > 10 || Math.hypot(D.spot.x - was.spot.x, D.spot.z - was.spot.z) > .05 : was) b.fade = { t: 0, len: D ? .55 : b.task ? .3 : .6, from: (b.shown || b.pose).slice() };
-    b.wore = D ? { p: D.p, f, passage: D.passage, spot: D.spot } : null; if (b.fade) { const F = b.fade; F.t += dt; if (F.t >= F.len) b.fade = null; else to = this.mix(F.from, to, smooth(0, F.len, F.t), this.x ||= new Float32Array(this.m.n * 3)); }
-    if (to !== b.pose) b.pose.set(to); if (at) { b.x = at.x; b.z = at.z; b.vx = b.vz = 0; b.heading = b.face = this.heading(b.pose); b.walkW = 0; } (b.shown ||= new Float32Array(this.m.n * 3)).set(b.pose); }
+    if (b.cutTo) { b.fade = null; b.cutTo = false; } else if (D ? !was || D.passage !== was.passage || Math.abs(f - was.f) > 10 || Math.hypot(D.spot.x - was.spot.x, D.spot.z - was.spot.z) > .05 : was) { const from = b.shown || b.pose; if (D && !was) b.fade = rises(from); else if (D || b.task || b.want.kneel > .5 /* not an ending: he goes on from there by himself */) b.fade = { t: 0, len: D ? .55 : b.task ? .3 : .6, from: from.slice() }; else { if (b.want.sit) b.restSeat ||= { face: this.heading(from), hands: w.lapHands() }; b.fade = settle(w, b, from, { sits: b.want.sit }); } }
+    b.wore = D ? { p: D.p, f, passage: D.passage, spot: D.spot } : null; if (b.fade) { const F = b.fade; if (F.rest || F.starts) { const q = ease(w, F, b, to, dt); if (q) to = q; else b.fade = null; } else if ((F.t += dt) >= F.len) b.fade = null; else to = this.mix(F.from, to, smooth(0, F.len, F.t), this.x ||= new Float32Array(this.m.n * 3)); }
+    if (to !== b.pose) b.pose.set(to); if (at) { b.x = b.fade ? b.pose[0] / 1000 : at.x; b.z = b.fade ? b.pose[2] / 1000 : at.z; b.vx = b.vz = 0; b.heading = b.face = this.heading(b.pose); b.walkW = 0; } (b.shown ||= new Float32Array(this.m.n * 3)).set(b.pose); }
 }
