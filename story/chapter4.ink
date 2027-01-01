@@ -584,6 +584,27 @@ It wasn't the shoes, or the man in row F, or the argument, or Piet. You're runni
 - what == "coat-hook" && how == "look":
     One of them has a P on it. It's as high as your elbow.
     Piet: The class gave it to me. I have to kneel.
+- what == "window" && how == "name":
+    Look out of the window.
+- what == "window" && how == "look":
+    Rain on the glass. Down there is the quay, and a street you never noticed from the ground.
+// NEW: the view from the window (play/src/chapter4-window.js). What is said when it rests on a thing, once each
+- what == "window-crane" && how == "look":
+    Noor's crane, across the water. {c04_saw_window:From up there, this window was the only one lit.|There's a light on in the cab.}
+- what == "window-crane" && how == "light":
+    The light in the cab goes off, and on again.
+    KNEE: That's either Noor or the fuse.
+- what == "window-street" && how == "look":
+    A straight street between two long yellow houses, exactly alike. It looks as wide as they are tall.
+    EAR: Twenty-two metres. Somebody measured.
+- what == "window-studio" && how == "look":
+    One row of tall windows is lit. Somebody in there has a hand on a rail, and is being told to do it again.
+    SPINE: I'm standing up straight. I don't know why.
+- what == "window-theatre" && how == "look":
+    The street ends at the back of a theatre. It's a short walk to work.
+    KNEE: Two hundred and twenty metres.
+- what == "window-away" && how == "look":
+    Piet: The children think the crane's a giraffe. I've stopped correcting them.
 - what == "confiscated-jar" && how == "name":
     Look at the jar on the shelf.
 - what == "confiscated-jar" && how == "look":
