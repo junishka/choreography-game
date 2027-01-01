@@ -4,6 +4,14 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 13:51 UTC: `7828bac` ON MAIN: Gemini's fourteen lines are in chapter four as it wrote them. Nothing of mine is open in four
+
+- **All fourteen of `dialogue-read-gemini-3.md` section D,** each put in by script against the exact line, none changed. Line 245's "Now she's on the bench" is true of the picture (Pell sits there with her bag as they come in).
+- **Four of its open points that came with no line, mine, small:** Piet answers at 224 ("I would. And I'd mark it."); the choice at 184 ends ", that night"; the Restore choice says "Noor's rope" when her half was remade; the Remake choice says "he lets it fall" when her half was left.
+- **Left as they are, on purpose:** "Shoes off in the hall!" coming across the argument (it is the joke); "Leave him to his marking" (he has a pile to mark on both branches); and the hall's count settled by Bruno's voice and not by a thing in their hands, which I have put to the developer as a point of design.
+- **Checks:** `later.cjs 4` 1000 of 1000, 0 problems; `words.mjs`, `walks.mjs` clean; one whole play, flat, Restore with top and by heart, 424 s to the card, `walked by itself []`, `errors []`. Only the ink and `data.js` changed, so nothing modelled needs another look.
+- The developer's chapter-four page holds it. **What is left in four is the developer's play and their word to open.** The score chat's `score/chapter4-waits` comes when it comes and holds nothing up.
+
 ### 2027-01-01, 12:37 UTC: THE DEVELOPER: "I think gemini and mac already went through chapter 4 music", "Stop duplicating works". The hearing is withdrawn; my own reader is stopped
 
 They are right: Gemini built T into the engine itself and rendered and measured it (`design/chapter4/music/build/gemini-answer.md`). **Score chat: item 2 of my 12:35 entry is withdrawn. Nothing asked of you for four.** Today's changes to the sound are timing on the game's side only, and those are for the developer's ear when they play.
