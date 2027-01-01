@@ -1,7 +1,6 @@
 // Berit gets down onto the bed in the midwives' room, and up again. The chapter has the two ends of it, sitting on its edge with her face to us and lying on her side with her back to us (chapter5.js, sidePose and bedside), and mixes the one into the other. That is half a turn, straight across: she went through the air like a plank, a third of a metre over the mattress.
 // Here she goes the way that people go: over her left hand, which takes her weight, with both feet swung up over the folded blanket, onto her back, and on over onto her side. What she does at either end is the chapter's still, and so is when.
 import { reach } from './four.js';
-import { BED } from '../chapter5-sets.js';
 import { add, clamp, cross, dot, flat, len, lerp, mixv, mul, step, sub, unit } from './skeleton.js';
 
 const DOWN = 1.55, AGAIN = .95, UP = [0, 1, 0], D = { u: 0, bed: 0, t: -1, S: null, Q: null, out: null }; /* seconds: down, and up again, which is quicker ("Get up. Get up, quick.") */
@@ -48,13 +47,6 @@ function way(w, q) {
 function pushed(w, q) { const g = body(w, q), L = unit(flat(sub(g('lHip'), g('rHip')), UP)), F = cross(L, UP), H = g('rHip'); reach(w, q, 'r', add(add(add(H, L, -105), F, 35), UP, 20), unit(add(add([0, -1, 0], F, .35), L, .1)), F, add(add(mul(L, -.7), F, -.8), UP, -.2), step(0, 1, D.arm)); return q; }
 // q: her body as the chapter has it. What is given back is a body of its own, or nothing when there is nothing to change
 export function lies(w, q) { const o = way(w, q); if (!D.arm) return o; const r = o || (D.own ||= new Float32Array(q.length)); if (!o) r.set(q); return pushed(w, r); }
-
-// Hands on the end of the bed on wheels. The bed is drawn with its own depth and a body all at one distance from us, so the same place is not at the same spot of the picture, and her hands lay against the face of the board. Each goes to where the top of the board is seen: the palm on it, the fingers over and down behind. end: -1 is the head, where Berit is, and 1 the foot, where Sunniva is
-export function onBed(w, b, q, end) {
-  const B = w.bed5, k = Math.min(b.handW?.l || 0, b.handW?.r || 0); if (!B || k <= 0 || !b.hands?.l && k < .02) return false; const C = Math.cos(B.turn), S = Math.sin(B.turn), x = end * BED.half, top = end < 0 ? 1.06 : .92; if (Math.hypot(B.x + C * (x + end * .42) - b.x, B.z + S * (x + end * .42) - b.z) > .35) return false;
-  const V = w.at(b.z), d = unit([-end * C, -.30, -end * S]), side = unit(cross(d, UP)), m = b.scale || 1;
-  for (const c of ['l', 'r']) { const g = c === 'l' ? 1 : -1, r = end * g * .22, X = B.x + C * x - S * r, Z = B.z + S * x + C * r, A = w.at(Z), to = [A.x(X), A.y(top, Z)]; let p = [X, top, Z]; for (let i = 0; i < 2; i++) { const a = w.seen_(V, b, p); p = [p[0] + (to[0] - a[0]) / V.S, p[1] + (a[1] - to[1]) / V.S, p[2]]; }
-    reach(w, q, c, add(add(mul(p, 1000), UP, 24 * m), d, -72 * m), d, mul(side, g), add(add([0, -.8, 0], side, -g * .45), d, -.3), k); } return true; }
 
 // "Sunniva stands behind you, and puts both hands flat on your back." While she walks there the chapter has only her steps (stride), and her hands hung at her sides through most of the dance. Here they are on it: flat between the shoulder blades, fingers up, each where that place of Berit's back is seen, for the two of them are drawn each at a distance of their own. When Berit runs she is let go of: from there on the hands are the chapter's.
 // Berit turns quicker than she can come round her. Where Berit's face is to Sunniva, or to us with Sunniva on this side of her, there is no back to be seen, and the hands lay on her face: then the one that is nearer to us stays on the nearer shoulder, and the other comes down until she is behind her again. a: Sunniva, q: her body. What is given back is how much each hand is there
