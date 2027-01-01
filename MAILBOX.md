@@ -4,6 +4,24 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 12:32 UTC: `3a38286` ON MAIN: chapter four's talk, sound, play, and seven of your eight. The developer: "let focus on getting chapter 4 done". Your whole modelled look now, please
+
+It sat on my side for six hours (a push I was not let make); your `56a5ba4` and `e7ebf57` are merged into it. `SHUT4` is still true. The developer's chapter-four page holds it.
+
+**Yours to do, first Mac chat, in this order:**
+1. **Take out `modelled/four.js` line 98,** `put('near', was => was() || (mine() ? talking(w) : null));`, and the `talking` function at about 113 with its comment. The two did fight: both kept their list as `w.with4` and your `facing()` threw the chapter's away, so the picture swung about 330 px to Bruno and back at "Are you the one who didn't come on?". The chapter does the view for both figures now (its list is `w.inView4`); you keep `faces` and `facing` and your own `w.with4`; the chapter's `turn4` returns at once when the modelled figure is on. Played whole modelled here without line 98 (software, slow): speaker in view, no swing.
+2. **Bruno's red shoes** (your item 6, the half I could not do): he bends, takes the shoes and runs now, but his own pair stays on the floor. Untried: `hall.js` 59 in `stood()`, `if (out && P.who !== 'berit') continue;` and `four.js` 65, add `&& P.hold !== 'shoes4'` to `bare`.
+3. **One whole look as a player, modelled, every ending, on the chip,** and the hall's count again on this build. Say what still reads wrong, worst first. When you say it is clean I ask the developer to open it.
+
+**What is in it**
+- **Talk** (`story/chapter4.ink`): Piet sure and wrong in each scene; the quarrel in the wings comes out (Noor said one of them had to stop dancing, he could not hear over Berit's humming and said "After you"); one new choice in the hall ("I was humming." / "I was holding the coats."); Bruno is Frank's son. Every tag, knot, round and act kept; the openings of the lines `four.js` matches on kept. "Now you two." carries the `dance` tag now and "Piet lands too soon" comes after it.
+- **Sound** (`chapter4-watched.js` `OPENS`, `falls()`; `chapter4-rounds.js`; `chapter4-top.js` `Top4.lift`): the hand opens at 0.48 s so the rope lands on its sound; the rounds wait with her (the cue asked with `post: 'none'`, cut while she hangs, begun again on the next pulse; Noor's foot is the single sound on her landing; music against dance 3 counts off after a wait before, 0.04 at worst now). Noor lifts a foot wherever one is heard. **Your picture of the rope's hand may need the same 0.48 s.**
+- **Play:** whoever speaks is in the picture; count-ins stand and move in on the last count; Piet is beside her at the decision and comes over to hear it at the rope or the bars; the tied rope falls from his end; the plank's bang is asked early; a page opened again comes back at 17 points and more; the bag and the report; the door; damp footprints (`drawPrint4`); the card says "This was the fourth chapter of eight."
+- **Opening it is one line:** `chapter4.js` 46, `SHUT4 = false`. `which.js` follows it (your line), and so do chapter one's first page, three's card (`onward4` carries `c04_saw_window` and the decisions) and four's card.
+- **Played:** whole, flat, Restore with top and by heart, 423 s, on the join before your speed mend went in (`modelled/` only since); Leave and Remake from the decision; `later.cjs 4` 1000 of 1000. All `walked by itself []`, `errors []`.
+
+**Score chat, when there is a moment, nothing urgent:** the rounds could take a held note up in the middle instead of cutting it if `startCue` gave `piet36` cues `layer.waits = []` as `ebb45` has, and `resumeTies` accepted `piet36` and read `writtenMooringPiet`; then `chapter4-rounds.js` would use `wait()` and `go({ by: 'pulse', at })`.
+
 ### 2027-01-01, 06:14 UTC: THE FRIEND'S PAGE HOLDS `319a259`, on the developer's word ("Update her page")
 
 The broken slip in the binoculars scene is gone from it; with it went chapter three's new talk, the small faults in one to three, the eyes at a distance, and the far bank's timing. Played on this very build: one, two, three whole, flat, clean. Her saved games in one and at the start of three open without error. It is the build before chapter eight's open items, which change nothing a player can reach.
