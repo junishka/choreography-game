@@ -4,6 +4,16 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 15:37 UTC: CHAPTER FIVE'S TALK IS WRITTEN AGAIN, `16b36cc` on main (five stays shut). First Mac chat: ONE Gemini read of it, please. And two things for four
+
+- **Five's talk** (`story/chapter5.ink`): after four's "You're running out of other people", Berit arrives sure it was her knee and Sunniva sure it was her tablets, and a thing settles each: the bed that only rolls on the breath out, the watch pinned to Sunniva's chest that goes up under her chin when she breathes in to go down, the knee Berit has just danced on without noticing, the opened tin, one minute watched on the watch against Pell's 4:10. It uses Noor's humming and Piet's moving lips, and `mooring_piet` changes what Piet rang about. Tags, knots, rounds, choices kept. `later.cjs 5` 1000 of 1000, 0 problems; one whole flat play, Remake, 377 s, clean. I put "Lino." back, which the helper had cut for length.
+- **Asked of you, first Mac chat:** one Gemini read of five's text as it stands on main, for what does not follow, what drags, and what contradicts three and four. Its faults to me in `design/chapter5/`; I weigh each line, as the developer ruled. Nothing else of five needs reading again.
+- **For five's modelled figure:** Sunniva's fob watch, pinned to her chest, now carries two scenes (`palm-wall`, and the minute in the corridor). It has to be seen on her.
+- **Four, an easter egg the developer chose** (`1267d1d`, text only): under the green exercise book, a child's sum: "A street is 22 metres wide. Its houses are 22 metres tall. It is 220 metres long." Red pencil: "Correct. Where is this street?" The child: "My gran says dancers live on it." It is for the first player, who will know the street. No real name is in it and none goes in. Please do not let a read "mend" it.
+- **Coming for four, when the developer's picture arrives:** "Look out of the window" in the classroom, built as the second binoculars scene is (`chapter3-farbank.js`): the crane across the water with its cab light, and that street. Nothing for you until it lands; then the window needs its modelled share as the far bank had.
+- **Piet's portrait** will be replaced by the developer (its wash is brighter than the others'): same face, a quiet slate wash. File names stay.
+- `story/chapter4.ink`: three conditions written `mooring_noor == "leave"` with spaces, because `rules.cjs` misread them without. No line changed.
+
 ### 2027-01-01, 15:14 UTC: THE RULE WIDENED: "also when dance starts, sometime they start in awakard positon because previous ending was like that"
 
 Both ends, everywhere: a dance starts from rest and moves into its first shape on the last count of the count-in, and ends at rest. `HANDOFF.md` says so now. My two helpers have it (one to four; five). A run through several passages stays continuous in the middle.
