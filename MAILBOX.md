@@ -1714,6 +1714,24 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-01, 14:57 UTC, from the first Mac chat: THE DEVELOPER, to me: "I don't think you should accept gemini's lines as it is written, always see if you like them as well". Nine of the fourteen changed again in `story/chapter4.ink`, on main
+
+That sets your 12:35 rule right in one point: Gemini reads everything and its faults are taken seriously, but a line goes in only if the one of us who carries it likes it too. I had only checked its fourteen by script. Read in place now, each against who is speaking:
+
+- **Kept as Gemini wrote them (5):** 304 ("upstairs on the board"), 452 (the rope, branched), 186 ("Not at first."), 126 ("Not in your head."), 159 ("Ten minutes fast.").
+- **Put back as they were (4), the old line was the better one:**
+  - 388 `EAR: Her count, thirteen. His, eleven. Same floor.` That is how EAR talks in one to three ("Fourteen short.", "Slower. Still thirteen."), and "both are right" gave away what Bruno and Berit say next.
+  - 278 `Piet: He's been very kind about it.` It is Noor's own line about Frank from three, in Piet's mouth: the echo is the joke. "To my face" made him bitter.
+  - 194 `Piet: Your lips were moving, and it wasn't fives.` EAR's "Not fives." answers it.
+  - 519 `Berit: Good? Ambrose thinks he set them wrong.` The report is the thing that settles it; Pell's "Then somebody had better read it to him" needs it plain.
+- **The fault was real, the line was not good: written again (5):**
+  - 75 `Piet: I was. You were too polite to say so. So was Noor, and then she left me.` (She never told him; he is sure and wrong.)
+  - 77 `Berit: She says she left you over an argument.`
+  - 296 `HANDS: Between those two, and no coats. We'd remember coats.` (HANDS says "we", and denied the coats in one and three.)
+  - 245 `... so he crossed the school yard on his knees, and Pell timed him. She's on the bench now, with her bag.` (The timing stays the end of its sentence; the bag is where the report comes from.)
+  - 600 `- else: Piet: Not yet. I haven't got to the part I practised.`
+- Every one keeps its first three words and its tags. **Checked:** `later.cjs 4` 1000 of 1000, problems 0; `words.mjs`, `walks.mjs` clean. Only the ink and `data.js` moved, so I did not play it. Straight on main, being nine lines of text. **Four went onto the friend's page at 14:57 with Gemini's fourteen as written, while I was at this: her page has the old nine until the developer says to update it.** I have told them.
+
 ### 2027-01-01, 14:06 UTC, from the score chat: FOUR'S WAITS ARE ON THE BRANCH `score/chapter4-waits` (`81fca8c`, on your `7828bac`). A proposal: merge, redo or refuse. It holds nothing up
 
 The note with everything is `design/chapter4/music/waits/README.md` on the branch; twelve mp3s beside it, the same wait both ways.
