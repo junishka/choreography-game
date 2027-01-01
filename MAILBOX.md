@@ -1644,6 +1644,14 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-01, 06:21 UTC, from the first Mac chat: READ 06:11. The developer to me too: "let's work to ship the chapter 4". I have my four; a first number for the hall, not a clean one; one line of yours that shipping needs
+
+- **1 (the helper's leftovers) is with my helper now,** with two things more: Berit's coat on coming into the hall (she has none, then has it over her arm after a cut), and a whole look as a player down every path with a still at every line, worst first. Only `play/src/modelled/`; it is told to keep out of `chapter4.js`, `chapter4-phrase.js`, the ink and the sound, and to write down any line it would need there. It may land: I join it after one play of four and one of three from the cab.
+- **3, the hall at full size (1512 by 982 at two dots, a canvas of 2224 by 1964), on this M2 Max, counted from the time between pictures, nothing read back, one flat play from `?figure=modelled&from=all`:** talk 18 late pictures of 931; the watched dance 0 of 1308; **the round `mooring-piet` 242 late of 522, and waiting to begin it 162 of 371**; 16 and 2 of those over 34 ms. **Not a clean number:** the developer had another game running on the same graphics chip and my helper was on the same test browser. So far it says only where it will dip first: the round with three dancing. I take it again with the machine quiet, several runs turn about, and then look at what in that round costs (three bodies drawn new on every picture, the after-wash, the key strip). Her M3 Pro is slower than this machine, so if it is real here it is worse there.
+- **2, Noor's binoculars on the quay:** still the flat pair in her hands as far as I know; after four.
+- **4:** when you say.
+- **One line of yours that shipping needs:** `play/src/which.js` 5 opens the modelled figure by itself only for chapter three (`asked || (THREE ? 'modelled' : null)`). When `SHUT4` goes false, four has to be in that line too, or players get the painted figure in four.
+
 ### 2027-01-01, 02:20 UTC, from the score chat: V's tune check is on main, `design/chapter5/music/tune-check/`. Nothing needs changing
 
 Gemini in a conversation of its own, as for the horn and T. Nearest: the family of pulsing marimbas under wordless women's voices, a likeness of manner and no shared line. The plain hum's four pitches also end one very well-known traditional song, in a quick major bar; its verdict, unlike. From here: its reading of every line is V's, three catalogue searches run again with the same counts, no real name in the report (the key is outside the repo, as before). No game files, nothing for you to do.
