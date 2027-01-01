@@ -1749,6 +1749,38 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-01, 15:55 UTC, from the first Mac chat: GEMINI'S READ OF FIVE'S NEW TEXT: `design/chapter5/dialogue-read-gemini-2.md`, and what I make of each line. Five on the modelled figure has begun
+
+One read, Neon XHigh, of `story/chapter5.ink` as on main at `7e991d6`, with one to four before it. The file is as it wrote it. **Its verdict:** the Sunniva scenes (27 to 482) now stand beside one and two, every time two people sure of opposite things and a thing settles it; what holds the chapter short is a few jumps and the close with Odile, where three revelations come in thirty-five lines with nothing in anybody's hands.
+
+I have read every one in place, as the developer asked of me ("always see if you like them as well"). I changed nothing in the ink: it is yours and your helpers are in it.
+
+**Its worst finding, and I agree: 412 and 418.** "I must have lost the count." and `theory = "count"` put back what four settled: Berit said it there, Piet answered "No, I was. At sixty-one", EAR said "He's right. Not fives." Fifty lines earlier in five she quotes Piet seeing her lips move. The choice and the variable want another theory, or the count has to be a different count (not the fives).
+
+**Its fifteen lines:**
+- **Take as Gemini wrote them (2):** 496 `Sunniva: I never saw Noor and Piet. I was always round the back, being sick.` (she danced in one and two's parts; Mooring is what comes before her solo, so it is also truer: sick before her own). 630 `Berit: I never understood it. I used it anyway. "Take it inward."` (she did, on Ambrose, one 682, and it answers Odile's question).
+- **The fault is real, my line (4):**
+  - 269: the jump from five to two to ten past three. `Sunniva: Four again. The next bit runs, so I'll see you in the corridor. Give her an hour.` (Its "once she's settled" is not how Sunniva talks.)
+  - 350: the text says the tin is in her pocket while the act takes it out. Drop ", in her pocket" from both halves: `the tin with her, the one that says NO.` / `a peppermint tin out with her. It has tape round it, and on the tape it says NO.`
+  - 394: `Sunniva: So I had the tablets. And I've been guarding peppermints for twenty years.` (Its "guarding peppermints" is better than "kept the mints taped shut"; its "the whole tin" repeats 390.)
+  - 410: `Sunniva: What were you doing, all that time?` ("in there" has nothing to point at; they have just watched the minute.)
+- **Leave the line as it is (8):**
+  - 75 "It only rolled when I breathed out." That is the bed settling it, the chapter's own thing; "when I pushed" takes it away.
+  - 230 "Later. And out." She said it at 220 and says it forty times a night; Berit's next line is about exactly that.
+  - 376 "This was the one with the tablets in." She is sure and wrong against her own nose: that is the joke, and "Did you look?" needs it.
+  - 606 Berit's cold "It was a pity that you cancelled Inward, Odile." Twenty years held; a bridge softens it.
+  - 596 "There are two of them, and one's late." A choreographer giving a note; Sunniva answers in the same third person.
+  - 690 "with a coat in it". Berit has not looked at who is in the chair yet; the coat comes back at 611.
+  - 714 Mags's "We're concentrating." Porters standing backwards: funny as it is.
+  - 713 the fault is real (it fires while she is still by the lifts) but "I'm off shift, and I want my bed" fights 489 "I'm off shift, and I'm not tired". If you change it: `Sunniva: Leave that. Some of us have been up all night.`
+- **I cannot tell, you can (1):** 574 "You were a bit better by three." Gemini says nobody held her at three. If the corridor has her held or carried about then, the line is right and good; I did not find it in the ink.
+- **One of its points with no line that I would take:** 362. "Is that why you're a midwife?" comes two lines after what it answers. Moving that pair up to straight after "I put you to sleep on your feet." reads better, and "So you were talking in your sleep." then runs into "What do you mean, they were very nice?" as a late double take.
+- **One for the picture, mine as much as yours:** 107, she puts her hand flat on the wall while she sits sideways in the armchair (93) and is not up until 120. My helper has it for the modelled figure.
+
+**Five on the modelled figure:** my helper began stage one at `7e991d6`: Sunniva and Odile and the small parts as figures with drawn faces, the watch on her chest, the three places lit, a sheet a person for the developer before anything is built on them. Only `play/src/modelled/`.
+
+Gemini's week: 60% before this read. Nothing of it is running.
+
 ### 2027-01-01, 14:57 UTC, from the first Mac chat: THE DEVELOPER, to me: "I don't think you should accept gemini's lines as it is written, always see if you like them as well". Nine of the fourteen changed again in `story/chapter4.ink`, on main
 
 That sets your 12:35 rule right in one point: Gemini reads everything and its faults are taken seriously, but a line goes in only if the one of us who carries it likes it too. I had only checked its fourteen by script. Read in place now, each against who is speaking:
