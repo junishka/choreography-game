@@ -4,6 +4,7 @@
 # play/src/chapter5-sets.js, which says how far forward each one stands. Doors and lifts that open are taken from the picture itself by the game, while it runs: what is made here for them is only what is seen behind them.
 #   lift-car     the inside of a lift: the painted lift's own steel, the hall's own rail and floor, in a warm light
 #   ward-dark    the room that the bed comes out of; ward-lit, the last door along: the corridor's own plain wall and floor, farther off and in another light
+#   hospital-street   the street outside, with the paper round it and the ruled frame cut off. 1868 by 804: its pixel 0, 0 is 66, 66 of the picture as it was made (chapter5-walk.js)
 # Nobody can get behind the wheelchairs, the desk or the drinks machine (the floor that is walked on begins in front of them), so they are not cut out.
 import os
 import shutil
@@ -116,7 +117,10 @@ def beyond(wide, rgb, lamp, floor, seed):
 beyond(121, (.72, .74, .86), (96, 190, 70), .42, 3).save(os.path.join(OUT, 'ward-dark.webp'), quality=93, method=6)
 beyond(224, (1.24, 1.1, .8), (112, 70, 190), .8, 4).save(os.path.join(OUT, 'ward-lit.webp'), quality=93, method=6)
 
+# ---- the street ----
+Image.open(os.path.join(IN, 'hospital-street-source.jpg')).convert('RGB').crop((66, 66, 1934, 870)).save(os.path.join(OUT, 'hospital-street.jpg'), quality=93)
+
 # nothing, so that the game takes each place for a finished picture and puts no paper grain of its own over it, as chapter one's and chapter three's places have
-for name in PLACES:
+for name in (*PLACES, 'hospital-street'):
     Image.new('RGBA', (4, 4), (0, 0, 0, 0)).save(os.path.join(OUT, name + '-line.webp'), lossless=True, exact=True)
 print(sorted(os.listdir(OUT)))
