@@ -119,8 +119,12 @@ export class Add8 {
   }
   mark() { if (this.over || this.auto) return; this.auto = true; this.pace = .2; this.hurry = 0; }
   leave() { this.over = 'left'; this.done = this.w.t; this.o.finish(null); }
-  kept() { return { over: !!this.over || !!this.auto, n: this.n, value: this.auto ? this.o.most ?? .7 : this.value ?? null }; }
-  take({ over, n, value }) { if (!over) { this.n = Math.min(n || 0, this.passes.length - 1); return; } this.over = 'done'; this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(value); }); }
+  kept() { return { over: !!this.over || !!this.auto, at: this.state !== 'place', n: this.n, p: Math.round(this.p * 100) / 100, wrongs: this.wrongs, drawn: this.drawn, faults: this.faults, value: this.auto ? this.o.most ?? .7 : this.value ?? null }; }
+  // opened again: in the same pass and in the shape she was in, and she waits there for the key that comes next, which is drawn
+  take({ over, at, n, p, wrongs, drawn, faults, value }) {
+    const b = this.w.b, P = this.stand; if (!over) { Object.assign(this, { n: Math.min(n || 0, this.passes.length - 1), wrongs: wrongs || 0, drawn: drawn || {}, faults: faults || 0, always: wrongs > 1 ? 1 : 0 }); if (!at) return; b.place(P.x, P.z, P.face); b.face = P.face; b.clip5Cut = true; this.near = this.came = 1; this.ring?.settle(); this.state = 'ready'; if (this.n || p > 1.01) { this.state = 'run'; this.p = clamp(p || 1, 1, this.to); this.lastN = Math.floor(this.p); this.wait = 2.1; } return; }
+    this.over = 'done'; this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(value); });
+  }
   view() {
     const w = this.w; if (this.state === 'place' && Math.abs(w.b.x - this.stand.x) > 1.5) return null; if (this.data.view) return this.data.view(w, this); const A = w.set.view8?.(w, this); if (A) return A; const S = this.stand; if (this.ring) return w.hold_([[S, 2.5, 2.9]], .5); return w.hold_([[S, 1.1, 1.3]], this.small ? .62 : .52);
   }
