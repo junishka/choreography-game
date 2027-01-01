@@ -95,7 +95,7 @@ const ours5 = w => w.set.id in SETS5, onPage = (w, b) => w.toScreen(w.view(), w.
 // ---- who is talking: she turns to them, and Sunniva to her. It stays so until she walks. Flat and painted figure only: the modelled one turns by modelled/ (see chapter four) ----
 const hears = (w, l) => { const t = l.tags; if (t.scene || t.learn || t.dance) w.talker5 = null; if (t.scene) w.last5 = null; if (!l.who || l.voice) return; if (l.who !== 'Berit') w.last5 = l.who; w.talker5 = w.last5; };
 function turns5(w) {
-  const b = w.b, P = w.people?.[w.talker5], K = w.keys; if (K.left || K.right || w.path) { w.talker5 = null; return; } if (w.modelled || !P || P.gone || P.in5 != null || w.bout || w.finale || w.watch5 || w.lies5 || w.shown.sitting || w.bedOut?.way > 0) return;
+  const b = w.b, P = w.people?.[w.talker5], K = w.keys; if (K.left || K.right || w.path) { w.talker5 = null; return; } if (!P || P.gone || P.in5 != null || w.bout || w.finale || w.watch5 || w.lies5 || w.shown.sitting || w.bedOut?.way > 0) return;
   const q = P.b, dx = q.x - b.x, at = (a, c, s) => { a.face = s > 0 ? .35 : Math.PI - .35; a.look = { x: c.x, y: c.chair || c.sit ? 1.05 : 1.45, z: c.z }; }; if (Math.abs(dx) < .25) return;
   if (!b.clip5 && !b.task && Math.abs(b.vx) < .05) at(b, q, dx); if (w.talker5 === 'Sunniva' && !P.sits && !w.walks5.Sunniva && !q.clip5 && !w.palm5 && !w.arm5 && !w.shown.atDoor && !w.bed5) at(q, b, -dx);
 }
