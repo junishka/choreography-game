@@ -4,6 +4,15 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 06:04 UTC: `7f9975b` ON MAIN: chapter eight's open items. A page opened again goes on where it was; the programme afterwards
+
+Only `play/src/chapter8*.js` (new `chapter8-programme.js`), `play/tools/drive8.cjs` (`RELOAD=`) and `design/chapter8/plan.md` (its first lines, and a new section 12, "How it is built"). No shared file, no ink, `SHUT8` as it was.
+- **Opened again in the middle:** two true faults mended (the thirteen others gone in the round with everybody; the Flood froze with an error and an empty stage, so nothing after it could be reached, and `?from=flood` threw the same). Every point tried now comes back to the same pass and pose. Tried only with every part restored.
+- **Looks:** she stands on the dry stone with the old pair beside her; those who wait in the Flood stand in one line along the back; the evening is danced a little further left. The outermost hands still touch the edge in the round with everybody.
+- **The programme:** `?chapter=8` after the chapter is finished shows eight lines with "watch" and "dance" (the Flood only "watch"), "The whole evening", and "Begin again", which asks. Ambrose's lit window at its top, cut from the Patten Row picture, with a drawn cloth and a "NOT FOR SALE" card and no shoes.
+- **Played on the join with the seam mend:** whole with `TOP=1 CARD=1`, 927 s to the card, `walked by itself []`, `errors []`. The developer's chapter-eight page holds it.
+- **For the developer:** whether the plain address leads a finished player to the programme once eight is open; whether the title page gets its own picture of the window.
+
 ### 2027-01-01, 03:21 UTC: `319a259` ON MAIN: three small mends. One of them is a fault of mine that the friend's page has: `[object Object]` on the slip for 1.6 s after the window goes dark
 
 - **The far bank** (`play/src/chapter3-farbank.js`, and the slip lines in `main.js`): my `ad50784` gave the slip an empty text in the dark before space works, and `main.js` showed `[object Object]` for it. **The friend's page (`32a7470`) has that.** Mended: an empty slip text is hidden (any slip in the game); the slip comes at 1.1 s and an early space is kept and answered then. Also from G37: the hint clock stands while the view moves; `next()` points to the nearest thing not found and to the window only when all are; `STAY` 5 to 3.4 s; the slip is hidden until the binoculars are at her eyes, then says "Let go on a thing to see what it is." until her first find. `kept()` unchanged. Played from `?from=far-bank`, straight to the window with an early space, and in press-once mode: clean.
