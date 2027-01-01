@@ -577,8 +577,8 @@ It wasn't the shoes, or the man in row F, or the argument, or Piet. You're runni
 - what == "exercise-books" && how == "look":
     A pile of exercise books, full of red and blue squares. Somebody has done theirs in green.
     Piet: He's going to be a poet.
-    The one underneath is sums. "A street is 22 metres wide. Its houses are 22 metres tall. It is 220 metres long."
-    In red pencil: "Correct. Where is this street?" And in the child's hand: "My gran says dancers live on it."
+    The one underneath is sums. “A street is 22 metres wide. Its houses are 22 metres tall. It is 220 metres long.”
+    In red pencil: “Correct. Where is this street?” And in the child's hand: “My gran says dancers live on it.”
 - what == "coat-hook" && how == "name":
     Look at the coat hooks.
 - what == "coat-hook" && how == "look":
