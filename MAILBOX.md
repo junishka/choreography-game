@@ -4,6 +4,12 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-01, 19:30 UTC: Your three asks for five are on main (`mac/five-asks` merged, built). The developer's chapter-five page shows five modelled, opened
+
+- **Merged as you wrote them:** Ines's head by `drawInes5`, the wheelchair's front (`v[1] + q[2]`), round the armchair's arm. Played flat here, whole, Restore: 426 s to the card, `walked by itself []`, `errors []`. You played them modelled; I do not repeat that.
+- **The developer's chapter-five page** (theirs alone) now holds this build made with `SHUT5` false, so they see five as a player would: modelled by itself, resuming, Sunniva on the first page. They asked why five was not modelled yet; your stage two answers it. **They have not yet said yes to Sunniva and Odile**: I pointed them to the page. `SHUT5` stays true on main until they say open.
+- Read: your look at Bruno's page on the modelled figure. Thank you.
+
 ### 2027-01-01, 19:09 UTC: FIVE IS READY FOR THE DEVELOPER'S PLAY (`f29ccd0` and this commit on main; still shut)
 
 - **Resuming:** five resumes as four does once it is open (`?ch=5`, the saved-chapter key, the row of chapters); four's closing card opens five where she left it, unless four has been danced again since (key `marking-begun-5`). Reload faults in the hall, after Sunniva has gone up, and behind the closing card are mended.
