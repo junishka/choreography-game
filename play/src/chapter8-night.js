@@ -3,6 +3,7 @@
 //   begin8(w, id)     a part begins: whoever is in it walks on from the far side, and then it goes, at thirty frames a second, and waits for nobody
 //   Night8       the hands, which are Berit's. She does everybody's part small, in the wing, with the keys it was learned with and no strip. She moves only while the right keys are down.
 //                Lost, her hands rest, and when the next phrase begins its key is drawn once. Space held then is by heart, for the rest of that part. Nothing at all: she watches, and that is all right too
+//   resume8(w, id, t)   a part taken up again t seconds into it, with everybody where they then are: a page opened again in the middle of the evening
 // Who is late, and by how much, is in LATE: nobody is ever exactly with anybody
 import { TUNE } from './tuning.js';
 import { beside, unbeside } from './beside.js'; void beside; void unbeside;
@@ -19,7 +20,8 @@ import { spotLight, WINGS } from './chapter8-sets.js';
 import { sound8 } from './chapter8-air.js';
 
 export const LATE8 = { Ambrose: 0, Casimir: 0, Noor: .1, Piet: .14, Sunniva: .08, Hedda: .05, Emeric: .18, Wen: .12, Mags: .24, Oskar: .3, Porter1: .16, Porter2: .2, Porter3: .27 };
-export const X8 = 7.9, MID = 2.0, OFF = 15.2, KEYS = ['left', 'right', 'up', 'down', 'space'];
+export const X8 = 7.62; /* the middle of what is danced, and no farther to the right: the picture is seven metres wide with the wing in it on the left, and whoever is last in the row has to be in it whole */
+const MID = 2.0, OFF = 15.2, KEYS = ['left', 'right', 'up', 'down', 'space'];
 
 // ---- the keys: tracks that are held, [key, from, to] in frames, and taps, [key, at] ----
 const at = (a, n) => c => a + (c - 1) * n, H = at(1165, 32.7), N = at(1590, 24.7), P = at(2183, 23.7), E5 = frame5, R6 = frame6, O7 = frame7;
@@ -37,7 +39,7 @@ export const keysAt = (D, f) => KEYS.filter(k => D.hold.some(([q, a, b]) => q ==
 const starts = D => [...new Set(D.hold.map(h => Math.round(h[1])))].sort((a, b) => a - b);
 
 // ---- who is in it. [name, metres from the middle, depth, { late, small: only marked, own, stand }] ----
-const six = (o = {}, xs = [-2.1, -1.25, -.4, .5, 1.35, 2.2], zs = [.75, 1.15, .6, 1.2, .7, 1.1]) => PORTERS8.map((n, i) => [n, xs[i], zs[i], o]), rest = (lead, o = {}) => SEVEN8.filter(n => n !== lead).map((n, i) => [n, [-2.2, -1.45, -.75, .8, 1.5, 2.2][i], [.9, .6, 1.1, .6, 1.0, .75][i], o]);
+const six = (o = {}, xs = [-2.1, -1.25, -.4, .5, 1.3, 2.1], zs = [.75, 1.15, .6, 1.2, .7, 1.1]) => PORTERS8.map((n, i) => [n, xs[i], zs[i], o]), rest = (lead, o = {}) => SEVEN8.filter(n => n !== lead).map((n, i) => [n, [-2.2, -1.45, -.75, .8, 1.5, 2.15][i], [.9, .6, 1.1, .6, 1.0, .75][i], o]);
 const ropes = n => ({ rope: n });
 export const FORMS = {
   'laying-out-restored': { cast: [['Ambrose', 0, MID, {}], ...rest('Ambrose', { small: .62 })], pairs: 8 }, 'laying-out-left': { cast: [], light: [[0, MID, 2.1]], pairs: 8 }, 'laying-out-remade': { cast: SEVEN8.map((n, i) => [n, -2.2 + i * .73, 1.5 + i % 2 * .12, { up: 1, late: i * .34 }]), pass: 1 },
@@ -45,7 +47,7 @@ export const FORMS = {
   'mooring-noor-restored': { cast: [['Noor', 0, MID, {}], ['@', 1.25, MID - .35, { stand: 1, arm: 1, face: Math.PI }]] }, 'mooring-noor-left': { cast: [['Oskar', .3, MID, { stand: 1, arm: 1, face: Math.PI }]], light: [[-.5, MID, 1.5]], beside: 'Noor' }, 'mooring-noor-remade': { cast: [['Noor', 0, MID, {}]], ...ropes('Noor') },
   'mooring-piet-restored': { cast: [['Piet', 0, MID, {}], ['Noor?', 1.5, MID - .4, { stand: 1, arm: 1, face: Math.PI }]] }, 'mooring-piet-left': { cast: [], light: [[0, MID, 1.9]] }, 'mooring-piet-remade': { cast: [['Piet', 0, MID, {}]], ...ropes('Piet') },
   'ebb-restored': { cast: [['Sunniva', 0, MID, {}], ...six({ stand: 1, face: -1.57 })] }, 'ebb-left': { cast: six({ stand: 1, face: -1.57 }), light: [[0, MID, 1.8]], beside: 'Sunniva' }, 'ebb-remade': { cast: [['Sunniva', -.55, MID - .3, { stand: 1, back: 1, face: .2 }]], on: 1 },
-  'reeds-restored': { cast: [['Hedda', 0, MID, {}]], chair: [-1.1, MID - .5] }, 'reeds-left': { cast: [['Hedda', 0, MID, { stand: 1, face: 1.2, away: 1 }]], chair: [-1.1, MID - .5], light: [[0, MID, 1.5]] }, 'reeds-remade': { chair: [0, MID - .06], cast: [['Hedda', 0, MID, { sit: 1 }], ...six({ late: .5, small: .4 })] },
+  'reeds-restored': { cast: [['Hedda', 0, MID, {}]], chair: [-1.1, MID - .5] }, 'reeds-left': { cast: [['Hedda', 0, MID, { stand: 1, face: 1.2, away: 1 }]], chair: [-1.1, MID - .5], light: [[0, MID, 1.5]] }, 'reeds-remade': { chair: [0, MID - .06], cast: [['Hedda', 0, MID, { sit: 1 }], ...six({ late: .5, small: .4 }, [-2.3, -1.6, -.9, .45, .95, 1.45])] /* they travel to the right in it */ },
   'holding-restored': { cast: SEVEN8.map((n, i) => [n, .75 + [-1.8, 1.8, -1.15, 1.15, -.9, .9, 0][i], [.75, .8, 2.1, 2.15, .6, .65, .55][i], {}]), light: [[.75, 2.1, .8]], settle: 1 }, 'holding-left': { cast: [['Emeric', 2.0, .5, { stand: 1, face: 2.6, away: 1 }]], light: [[0, MID, 1.7]] }, 'holding-remade': { cast: SEVEN8.map((n, i) => [n, .75 + [-1.8, 1.8, -1.15, 1.15, -.9, .9, 0][i], [.75, .8, 2.1, 2.15, .6, .65, .55][i], {}]), turns: 1, settle: 1 },
 };
 const PART = id => id.replace(/-(restored|left|remade)$/, '');
@@ -62,15 +64,19 @@ export function begin8(w, id) {
   for (const c of S.cast) { const Q = w.people[c.n]; if (Q.gone) { Q.gone = 0; Q.b.place(OFF - 2.4, clamp(c.s.z - .3, .4, 2.4), Math.PI); } Q.b.hands = { l: null, r: null }; w.goes5(c.n, { ...c.s, v: 2.3, then: () => { c.here = 1; } }); }
   if (S.side) { const Q = w.people[S.side], A = w.set.at.wing; if (Q.gone) { Q.gone = 0; Q.b.place(.7, 1.6, 0); } w.goes5(S.side, { x: A.x + .5, z: A.z - .8, face: .3, v: 1.5 }); } return S;
 }
+export function resume8(w, id, t = 1e9) {
+  const S = begin8(w, id); if (!S) return null; const len = (S.D.f[1] - S.D.f[0]) / 30; for (const c of S.cast) { const b = w.people[c.n].b; w.goes5(c.n, null); b.place(c.s.x, c.s.z, c.s.face); b.face = c.s.face; b.clip5Cut = true; c.here = 1; } if (S.side) { const A = w.set.at.wing, b = w.people[S.side].b; w.goes5(S.side, null); b.place(A.x + .5, A.z - .8, .3); }
+  S.lit = S.ready = 1; S.t = Math.min(t, len); S.f = S.D.f[0] + S.t * 30; S.c = Math.floor(S.t / .4); if (S.t >= len) { S.f = S.D.f[1]; S.done = w.t - 2; if (w.shown) w.shown.on8 = id; } else S.hold = 1.6; /* a moment to find the keys in, before it goes on */ return S;
+}
 function leaves(w, n) { const Q = w.people[n]; Q.b.clip5 = null; Q.b.hands = { l: null, r: null }; const back = Q.b.x < 5; w.after_(.5, () => { if (Q.gone || w.night8?.cast.some(c => c.n === n) || w.night8?.side === n) return; w.goes5(n, { x: back ? .6 : OFF, z: back ? 1.4 : .55 + n.length % 3 * .25, v: 2.1, through: 1, then: () => { Q.gone = 1; } }); }); }
 /* "Watch it again" has no round to bring her on in the remade Ebb: there she is put on the stage, and goes by the clock of the part */
 export function onstage8(w, S) { S.me = centred(w, ...S.D.f, X8 + .1, MID); const s = begins7(w, S.D.f[0], S.me); w.b.place(s.x, s.z, s.face); w.b.face = s.face; }
-export function end8(w) { const S = w.night8; if (!S) return; if (S.me && w.b.clip5?.own === S) w.b.clip5 = null; for (const c of S.cast) { const b = w.people[c.n]?.b; if (b?.clip5?.own === S) b.clip5 = null; if (b) Object.assign(b, { hands: { l: null, r: null } }), b.want.chair = 0; } w.night8 = null; }
+export function end8(w) { const S = w.night8; if (w.shown) w.shown.on8 = null; if (!S) return; if (S.me && w.b.clip5?.own === S) w.b.clip5 = null; for (const c of S.cast) { const b = w.people[c.n]?.b; if (b?.clip5?.own === S) b.clip5 = null; if (b) Object.assign(b, { hands: { l: null, r: null } }), b.want.chair = 0; } w.night8 = null; }
 
 export function night8On(w, dt) {
   const S = w.night8; if (!S || w.set.id !== 'weighhouse-wings') return; const { F, D } = S, B = w.bout;
   if (!S.ready) { S.wait += dt; S.lit = clamp(S.lit + dt); if (F.on && !B?.on8 && !S.me) return; if (S.cast.every(c => c.here && !w.people[c.n].b.up7) || S.wait > 9) S.ready = 1; else return; for (const c of S.cast) if (!c.here) { w.goes5(c.n, null); w.people[c.n].b.place(c.s.x, c.s.z, c.s.face); } }
-  S.lit = clamp(S.lit + dt); if (!S.done) { S.t += dt; S.f = D.f[0] + S.t * 30; if (S.f >= D.f[1]) { S.f = D.f[1]; S.done = w.t; } const c = Math.floor(S.t / .4); if (c !== S.c) { S.c = c; if (c % 2 === 0) sound8(w, 'step'); } }
+  S.lit = clamp(S.lit + dt); if (!S.done && !(S.hold > 0 && (S.hold -= dt) > 0)) { S.t += dt; S.f = D.f[0] + S.t * 30; if (S.f >= D.f[1]) { S.f = D.f[1]; S.done = w.t; w.shown.on8 = S.id; /* they stay as they are until the next part, in a saved game too */ } const c = Math.floor(S.t / .4); if (c !== S.c) { S.c = c; if (c % 2 === 0) sound8(w, 'step'); } }
   if (S.me) w.b.clip5 = { f: S.f, place: S.me, own: S, loud: .35 };
   for (const c of S.cast) { const b = w.people[c.n].b, o = c.o; if (o.sit) { if (w.walks5?.[c.n]) continue; const t = S.t, up = smooth(1, 2.2, t) * (1 - .25 * smooth(.2, 1, Math.sin(t * 1.9)) * smooth(2.6, 3, t)), sh = smooth(6.5, 9.5, t); b.seatY = .46; b.want.chair = 1; b.face = 1.2; b.look = { x: X8, y: 1.9, z: 5 }; b.hands = { l: { p: [.24 - .06 * up, lerp(.62, 1.5, up), -.24 - .05 * Math.sin(t * 1.3) * up], dir: [.2 + Math.sin(t * 23) * .06 * sh, 1, Math.sin(t * 19) * .07 * sh], palm: [1, 0, 0], curl: .35 - .2 * up }, r: { p: [.3, .6, .12], dir: [1, 0, 0], palm: [0, -1, 0], curl: .3 } }; continue; } if (o.stand) { if (!w.walks5?.[c.n]) { b.face = o.face ?? 0; if (o.back && (B?.on8 || S.me)) { b.x = w.b.x - .5; b.z = w.b.z - .12; b.face = 0; } b.hands = o.arm ? ARM8 : o.back ? BACK8 : o.away ? AWAY8 : { l: null, r: null }; b.look = o.face === -1.57 ? null : { x: X8, y: .8, z: MID }; } continue; } const f = clamp(S.f - c.late * 30, D.f[0], D.f[1]); b.clip5 = { f, place: c.place, own: S, loud: o.small || o.up ? 0 : .35 }; b.head7 = F.turns && c.n === 'Emeric' && S.done ? { k: smooth(0, .8, w.t - S.done), to: [-1, .22, .5] } : null; }
   if (S.side && !w.walks5?.[S.side]) { const b = w.people[S.side].b; b.face = .3; b.hands = S.side === 'Casimir' ? FOLD8 : { l: null, r: null }; b.look = { x: X8, y: .6, z: MID }; }
@@ -82,7 +88,7 @@ export function night8Draw(w, front, g, V) {
   for (const [dx, z, r] of F.light || []) front.push([-5, () => spotLight(w, g, V, X8 + dx, z, k, r)]);
   if (F.lights) front.push([-5, () => { for (let i = 0; i < F.lights; i++) { const q = clamp((S.f - S.D.f[0]) / (S.D.f[1] - S.D.f[0])), sway = Math.sin(q * 13 * Math.PI / 2 + i * .12) * .75 * smooth(0, .08, q) * (1 - smooth(.93, 1, q)); spotLight(w, g, V, X8 - 2.2 + i * .74 + sway, 1 + i % 2 * .9, k, .42); } }]);
   const pair = (x, z, d = 1, y = 0) => front.push([z + (y ? .2 : 0), () => w.shoePair(g, w.at(z), x, y, z, d, .9)]);
-  if (F.pairs) for (let i = 0; i < 8; i++) pair(X8 - 2.45 + i * .7, 2.72 + i % 2 * .1, i === 7 ? -1 : 1);
+  if (F.pairs) for (let i = 0; i < 8; i++) pair(X8 - 2.2 + i * .62, 2.72 + i % 2 * .1, i === 7 ? -1 : 1);
   if (F.pass) { const t = S.t * .55; for (let j = 0; j < 8; j++) { const u = t - j * 1.5; if (u > 6.4) pair(X8 + 2.4, 1.9 + j % 4 * .22, 1); else if (u < 0) { if (u > -1.5) pair(X8 - 2.3, 1.75, 1, .78); } else { const e = Math.floor(u), q = u - e; pair(X8 - 2.05 + (e + smooth(.3, 1, q)) * .73, 1.78, 1, .78 + Math.sin(smooth(.3, 1, q) * Math.PI) * .1); } } }
   if (F.chair) { const [dx, z] = F.chair; front.push([z, () => chair(w, g, X8 + dx, z)]); }
   if (F.rope) front.push([MID - .6, () => { const b = w.people[F.rope]?.b; if (!b) return; const A = w.at(b.z), h = b.joint('rHand'), q = (S.f - S.D.f[0]) / (S.D.f[1] - S.D.f[0]), held = q < .5, W = w.at(.1), a = [W.x((1250 - 79) / 165), W.y(.35, .1)], m = held ? [A.x(h[0]), A.y(h[1], h[2])] : [A.x(b.x + .9), A.y(0, b.z)]; line(g, held ? [a, [(a[0] + m[0]) / 2, Math.max(a[1], m[1]) + 14], m] : [a, [a[0] + 10, W.y(0, .4)], [(a[0] + m[0]) / 2, w.at(.8).y(0, .8)], m], { w: 3.2, color: '#d8c79b', seed: 21 }); }]);
@@ -118,21 +124,30 @@ export class Night8 {
   show(dt = 0) { const w = this.w, b = w.b; if (this.state === 'place' || this.f == null) return; if (this.hf == null) this.hf = this.D.f[0]; if (this.moving) this.hf += clamp((this.f - this.hf) * (1 - Math.exp(-7 * dt)), -60 * dt * 4, 90 * dt); if (this.moving && this.f - this.hf > 110) this.hf = this.f; b.clip5 = { f: this.hf, place: this.place, own: this, loud: 0 }; }
   finish() { if (this.over) return; this.over = 'done'; const w = this.w, go = () => { this.done = w.t; this.o.finish(null); }; w.keys.left = w.keys.right = false; if (!this.on || this.auto && this.state === 'place') return w.after_(.5, go); w.after_(.9, () => w.cut(() => { const A = w.set.at.wing; w.b.clip5 = null; w.b.clip5Cut = true; w.b.place(A.x, A.z, A.face); w.b.face = A.face; w.cam = w.camAt(); go(); }, .5)); }
   mark() { if (this.over) return; this.auto = 1; const S = this.S; if (S) { S.ready = 1; S.t = (S.D.f[1] - S.D.f[0]) / 30; S.f = S.D.f[1]; S.done = this.w.t - 1; } this.finish(); }
-  leave() { this.over = 'left'; this.o.finish(null); } kept() { return { over: !!this.over }; } take({ over }) { if (over) this.mark(); }
+  leave() { this.over = 'left'; this.o.finish(null); } kept() { const S = this.S; return { over: !!this.over || !!S?.done, t: S?.ready ? Math.round(S.t * 10) / 10 : 0, by: this.by }; }
+  // opened again: the part goes on from where it was, with her in her place, and her hands come in at the next phrase, as they do when they have been lost
+  take({ over, t, by }) {
+    const w = this.w; if (!over && !t) return; if (this.S) this.S = resume8(w, this.S.id, over ? 1e9 : Math.max(0, t - 1)); this.state = 'run'; const P = this.stand; w.b.place(P.x, P.z, P.face); w.b.face = P.face; w.b.clip5Cut = true; this.f = this.hf = this.S?.f ?? this.D.f[1]; this.ever = 1; if (over) { this.auto = 1; this.finish(); return; } this.by = by && this.S ? 1 : 0; this.lost = this.by ? 0 : 1;
+  }
   view() { return null; }
   strip8() { const P = TUNE.pressMode ? 'Press' : 'Hold', n = K => K.map(k => NAME[k]).join(' and '); return { on: false, say: this.over || this.auto ? '' : this.state === 'place' ? this.near ? '' : this.on ? 'Walk on with → when you like.' : 'Stand where you always stood.' : this.by ? '' : this.cue?.length ? `Come in with ${n(this.cue)}.` : this.lost && this.misses > 1 ? `${P} space, and your hands do it.` : '' }; }
 }
 
 // ---- the Flood: the last of each part, backwards, from the Holding to Laying Out, each begun before the last is done. Where a part was left empty only the light goes over ----
 const ORDER = [['holding', 'Emeric', 'Porter1'], ['reeds', 'Hedda', 'Porter2'], ['ebb', 'Sunniva', 'Porter3'], ['mooring-piet', 'Piet', null], ['mooring-noor', 'Noor', null], ['herring', 'Casimir', 'Mags'], ['laying-out', 'Ambrose', 'Wen']], EACH = 3.5, LONG = 4.7, BACK = 132;
+// Who isn't dancing stands in one line along the back, each with room on both sides, near where they are going to dance. They come forward for their own part and go back to the line after it
+const LINE = ['Ambrose', 'Wen', 'Casimir', 'Mags', 'Noor', 'Oskar', 'Piet', 'Sunniva', 'Porter3', 'Hedda', 'Porter2', 'Emeric', 'Porter1'], FORTH = 2.3;
+export const waiting8 = w => { const L = LINE.filter(n => w.people?.[n] && !ORDER.some(([part, a, b]) => w.shown.f8?.[part] === 'leave' && (a === n || b === n))), n = L.length; return Object.fromEntries(L.map((q, i) => [q, { x: 5.75 + (i + .5) * 6.5 / n, z: .34 + i % 2 * .16, face: 1.3 }])); };
 export const flood8 = {
   len: EACH * 6 + LONG + 1.4,
-  init(w) {
-    end8(w); const S = w.flood8 = { t: 0, L: ORDER.map(([part, n, m], i) => { const D = PARTS8N[part], left = w.shown.f8?.[part] === 'leave', f1 = part === 'laying-out' ? 980 : D.f[1], f0 = f1 - BACK, x = 11.4 - i * .93; return { part, left, x, a: i * EACH, f0, f1, who: left ? [] : [[n, 1.5 + i % 2 * .35, 0], ...(m ? [[m, .8, .25]] : [])].map(([n, z, late]) => ({ n, late, place: centred(w, f0, f1, x + (late ? .45 : 0), z, { scale: w.people[n].b.scale, small: late ? .45 : 0 }) })) }; }) };
-    for (const Q of Object.values(w.people)) if (SEVEN8.includes(Q.name) || PORTERS8.includes(Q.name)) { const L = S.L.flatMap(l => l.who.map(c => ({ ...c, l }))).find(c => c.n === Q.name); w.goes5(Q.name, null); Q.b.clip5 = null; if (L) { Q.gone = 0; const s = begins7(w, L.l.f1, L.place); L.s = s; if (Q.b.x > 12.5 || Q.b.x < 1) Q.b.place(12.9, 1, Math.PI); w.goes5(Q.name, { x: s.x, z: s.z, face: s.face, v: 2.4 }); } else if (!Q.gone) leaves(w, Q.name); } return S;
+  init(w, from = 0) {
+    end8(w); const S = w.flood8 = { t: from, line: waiting8(w), L: ORDER.map(([part, n, m], i) => { const D = PARTS8N[part], left = w.shown.f8?.[part] === 'leave', f1 = part === 'laying-out' ? 980 : D.f[1], f0 = f1 - BACK, x = 11.4 - i * .93; return { part, left, x, a: i * EACH, f0, f1, who: left ? [] : [[n, 1.5 + i % 2 * .35, 0], ...(m ? [[m, .8, .25]] : [])].map(([n, z, late]) => ({ n, late, place: centred(w, f0, f1, x + (late ? .45 : 0), z, { scale: w.people[n].b.scale, small: late ? .45 : 0 }) })) }; }) };
+    for (const l of S.L) for (const c of l.who) c.s = begins7(w, l.f1, c.place);
+    for (const Q of Object.values(w.people)) if (SEVEN8.includes(Q.name) || PORTERS8.includes(Q.name)) { const P = S.line[Q.name]; w.goes5(Q.name, null); Q.b.clip5 = null; if (!P) { if (!Q.gone) leaves(w, Q.name); continue; } if (Q.gone) Q.gone = 0, Q.b.place(12.9, .6, Math.PI); if (from) { Q.b.place(P.x, P.z, P.face); Q.b.face = P.face; } else w.goes5(Q.name, { ...P, v: 2.2 }); } return S;
   },
-  frame(w, dt) { const S = w.flood8, F = w.finale; if (!S) return; if (F?.kind !== 'watched8') return; S.t = F.t; F.t = Math.min(F.len, F.t + dt); for (const l of S.L) for (const c of l.who) { const b = w.people[c.n].b, u = clamp((S.t - 1 - l.a - c.late) / LONG); if (S.t - 1 < l.a) continue; w.goes5(c.n, null); if (S.t < 1.2 + l.a && !b.clip5) { b.x = clamp(b.x, 0, 99); } b.clip5 = u >= 1 ? null : { f: lerp(l.f1, l.f0, u), place: c.place, own: S, loud: .25 }; }
-    if (F.t >= F.len) { w.finale = null; w.flood8 = null; for (const Q of Object.values(w.people)) if (Q.b.clip5?.own === S) Q.b.clip5 = null; } },
+  frame(w, dt) { const S = w.flood8, F = w.finale; if (!S) return; if (F?.kind !== 'watched8') return; S.t = F.t; F.t = Math.min(F.len, F.t + dt); w.shown.flooded = Math.floor(F.t);
+    for (const l of S.L) for (const c of l.who) { const b = w.people[c.n].b, t = S.t - 1 - l.a - c.late, u = clamp(t / LONG), P = S.line[c.n]; if (t < -FORTH) continue; if (t < 0) { if (!c.out) { c.out = 1; w.goes5(c.n, { x: c.s.x, z: c.s.z, face: c.s.face, v: 2 }); } continue; } if (u < 1) { w.goes5(c.n, null); b.clip5 = { f: lerp(l.f1, l.f0, u), place: c.place, own: S, loud: .25 }; continue; } if (!c.home) { b.clip5 = null; if ((c.end ??= S.t) < S.t - .3 && !b.up7) { c.home = 1; w.goes5(c.n, { ...P, v: 1.5 }); } } }
+    if (F.t >= F.len) { w.finale = null; w.flood8 = null; w.shown.flooded = 99; for (const l of S.L) for (const c of l.who) { const b = w.people[c.n].b; if (b.clip5?.own === S) b.clip5 = null; if (!c.home) w.after_(.4, () => { if (w.shown.flooded === 99 && !w.shown.pairs) w.goes5(c.n, { ...S.line[c.n], v: 1.5 }); }); } } },
   draw(w, front, g, V) { const S = w.flood8; if (!S) return; for (const l of S.L) { const u = clamp((S.t - 1 - l.a) / LONG); if (u <= 0 || u >= 1) continue; const k = smooth(0, .15, u) * (1 - smooth(.85, 1, u)) * (l.left ? 1 : .55); front.push([-5, () => spotLight(w, g, V, l.x + (l.left ? lerp(.9, -.9, u) : 0), 1.7, k, l.left ? .8 : 1.1)]); } },
 };
 void sitting8; void FIRST8; void WINGS;

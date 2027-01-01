@@ -1,6 +1,6 @@
 # Chapter eight: Inward
 
-Everything here is a spoiler. The script is `story/chapter8.ink`, a path as it is read is `words.md`, the pictures are in `pictures.md`, what is asked of the music is in `music-request.md`. Stage one: nothing of it is in the engine yet.
+Everything here is a spoiler. The script is `story/chapter8.ink`, a path as it is read is `words.md`, the pictures are in `pictures.md`, what is asked of the music is in `music-request.md`. All of it can be played from beginning to end, with `?chapter=8`, and how it is built is in section 12. It is still shut to players (`SHUT8` in `play/src/chapter8.js`), and the music that was asked for isn't in the score yet, so the cues in section 12 are empty.
 
 **The chapter in one line.** Everybody has a piece of Berit's solo and nobody has the whole of it, so she learns it from the only person who does, herself, the way she made it: from the beginning, and one more each time. Then the whole evening is danced, as the player decided it, and she walks home.
 
@@ -268,3 +268,30 @@ None is said to be right.
 **Cards.** `programme` (lettered by the game: credit, eight parts, and for Herring "Shoal came from here." if it was restored), `stop-letter` from chapter seven.
 
 **Sound.** One squeaking step. A bathroom lock. A lamp switch under a foot. Six hundred wooden shoes on a big scale. Black curtains going up. A front curtain coming in slowly. Applause that could be rain. Water in a street. One pair of wooden shoes, walking.
+
+## 12. How it is built
+
+Everything is in `play/src/`, and it touches nothing while another chapter is open. `chapter8.js` says at its top which `?from=` addresses there are.
+
+| file | what is in it |
+|---|---|
+| `chapter8.js` | the chapter itself: its save, what each line of the story does (`before8`), who stands where (`arrive`), the closing card, "Watch it again" (`evening`), and a page opened again (`retake`) |
+| `chapter8-phrase.js` | her solo, one more each time (`Add8`), its keys (`PHRASES8`) and its strip |
+| `chapter8-night.js` | the evening seen from the wing (`Night8`), every part in its three forms (`FORMS`), and the Flood (`flood8`) |
+| `chapter8-top.js` | from the top, all eight parts in a row, with keys or by heart |
+| `chapter8-clip.js` | the tracked passage of Inward |
+| `chapter8-people.js`, `chapter8-sets.js` | the company in age, and the four new places |
+| `chapter8-words.js`, `chapter8-programme.js` | the names and the credit in the programme, and the programme that the game opens on afterwards |
+| `chapter8-air.js` | the small sounds, and `CUES8` |
+
+**The rounds.** `inward-stairs`, `inward-floor`, `inward-open` and `inward` teach the solo. `inward-again` is the solo once more, `inward-all` is with everybody, `inward-night` is in the evening, and `inward-heart` is by heart. `inward-top` and `inward-top-heart` are everything from the top. In the evening there is one round for each part: `night-laying-out`, `night-herring`, `night-mooring-noor`, `night-mooring-piet`, `night-ebb`, `night-reeds` and `night-holding`. The Flood is watched.
+
+**The music.** `CUES8` is the one place that says which cue of the score is used. Its names are `learn-inward`, `inward-all`, `inward-solo`, `top-inward`, `heart-inward`, `heart-all`, `flood`, `performance` and `water`. All nine are `null` now, which means that only the small sounds are heard. When the score has a cue, its name goes there.
+
+**A page opened again.** What a saved game keeps is `w.shown`, where she is, and the round. A lesson goes on in the pass it was in, and waits for the key that comes next. A part of the evening goes on from a second before it was left, after a moment to find the keys. The Flood goes on from the second it was at, and isn't danced again when it was over. "From the top" begins again from the top, as it does in every chapter.
+
+**Afterwards.** When the chapter has been danced to its end, `?chapter=8` opens on the programme (section 9). Reading the page again on the closing card shows the closing card. "Begin again" on the programme asks first, and is the only thing there that clears the save.
+
+**Not as planned.** There was no front picture with Ambrose's window in it, so the programme has the window over its eight lines. It is a piece of the picture of Patten Row, with the cloth and the card drawn into it and no shoes. And while the chapter is shut, the plain address doesn't lead to the programme: that has to be decided with `SHUT8`.
+
+**To try it.** `play/tools/drive8.cjs` plays the chapter by keyboard, and says at its top what it can be asked. With `RELOAD=` it loads the page again at the places it is given, and prints what was there before and after.
