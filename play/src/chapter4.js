@@ -138,7 +138,7 @@ export function before4(l, w, took) {
 
 // ---- who is talking: the picture takes in somebody who speaks from outside it, and she turns to them. It stays so until she walks ----
 // The picture is kept here, for both figures. Her turning is done here for the flat figure only: the modelled one turns by modelled/four.js (faces()), which knows more about it (she hears two lines before she looks up from what she has gone to, and doesn't turn to and fro between two people). The names kept on the world are not those of that file: it has a with4 and a talk4 of its own
-const talk4 = (w, l) => { const t = l.tags; if (t.scene || t.learn || t.dance) w.inView4 = null; w.talker4 = l.who && l.who !== 'Berit' && w.people?.[l.who] ? l.who : l.voice ? null : w.talker4; };
+const talk4 = (w, l) => { const t = l.tags; if (t.scene || t.learn || t.dance) w.inView4 = w.third4 = null; w.talker4 = l.who && l.who !== 'Berit' && w.people?.[l.who] ? l.who : l.voice ? null : w.talker4; };
 function heard4In(w) { // one frame of it: whoever speaks is added once they are seen to be outside
   const P = w.people?.[w.talker4]; if (!P || P.gone || w.bout || w.watch4 && !w.watch4.done || w.keep4) return;
   const V = w.at(P.b.z); if (w.inView4 || V.x(P.b.x - .3) < 0 || V.x(P.b.x + .3) > w.W) { const L = w.inView4 ||= []; if (L.at(-1) !== w.talker4) w.inView4 = [...L.filter(n => n !== w.talker4), w.talker4].slice(-2); }
@@ -349,7 +349,7 @@ if (FOUR) {
       this.shown.atDesk = 0;
       this.b.clip4 = null;
     }
-    if (ours(this) && this.keep4 && (K.left || K.right)) this.keep4 = null; if (K.left || K.right) this.focus4 = this.inView4 = this.talker4 = null; /* the picture is hers again as soon as she walks */
+    if (ours(this) && this.keep4 && (K.left || K.right)) this.keep4 = null; if (K.left || K.right) this.focus4 = this.inView4 = this.talker4 = this.third4 = null; /* the picture is hers again as soon as she walks */
     if (ours(this) && taken4(this)) this.keys = {};
     try { was(dt); } finally { if (this.keys !== K) this.keys = K; }
   });
@@ -394,7 +394,7 @@ if (FOUR) {
     if (ours(this) && this.set.doors && this.meet4 && !this.bout && this.people.Piet) return this.hold_([[this.people.Piet.b, .45, .3], [this.people.Noor.b, .3, .45]], .5);
     if (ours(this) && this.set.doors && this.focus4 && !this.bout && this.people?.Piet && !Object.values(this.hot).some(c => c.decision)) { const f = this.focus4, p = this.people.Piet, n = this.people.Noor, d = this.set.at.door1, wide = [[{ x: d.x, z: 1 }, 2, 2]]; /* who is talking, where she isn't: the hall is wider than the picture */
       if (f === 'door') { const L = [[{ x: d.x, z: 1 }, 1.5, 1.5]]; let a = 1e9, c = -1e9; for (const q of [p, n, this.people.Bruno]) { if (!q || q.gone || q.name === 'Bruno' && !walking4(this, 'Bruno')) continue; const M = [...L, [q.b, .5, .5]]; a = Math.min(...M.map(([o, l]) => this.at(o.z).x(o.x - l))); c = Math.max(...M.map(([o, , r]) => this.at(o.z).x(o.x + r))); if (c - a <= this.W) L.push(M.at(-1)); } return this.hold_(L, .5); } /* the door, and whoever is on the way to it: it was there alone, and waited for them */
-      if (p.gone) return this.hold_(wide, .5); if (f === 'Piet') return this.hold_([[{ x: p.b.x, z: Math.max(.3, p.b.z) }, 1.6, 1.6]], .5); const near = Math.abs(p.b.x - this.b.x) < 3.4 && Math.abs(n.b.x - this.b.x) < 3.4; return this.hold_([[p.b, .5, .5], [n.b, .5, .5], ...(near ? [[this.b, .4, .4]] : [])], .5); }
+      if (p.gone) return this.hold_(wide, .5); if (f === 'Piet') return this.hold_([[{ x: p.b.x, z: Math.max(.3, p.b.z) }, 1.6, 1.6]], .5); const near = Math.abs(p.b.x - this.b.x) < 3.4 && Math.abs(n.b.x - this.b.x) < 3.4; const L = [[p.b, .5, .5], [n.b, .5, .5], ...(near ? [[this.b, .4, .4]] : [])], t = this.people[this.third4 = /Bruno|Pell/.test(this.talker4 || '') ? this.talker4 : this.third4]; if (t && !t.gone) { const M = [...L, [t.b, .4, .4]], X = M.map(([o, l, r]) => [this.at(o.z).x(o.x - l), this.at(o.z).x(o.x + r)]); if (Math.max(...X.map(x => x[1])) - Math.min(...X.map(x => x[0])) <= this.W) L.push(M.at(-1)); } /* and Bruno, who says that he'll count, and was half outside it. He stays in it, or it would go to and fro */ return this.hold_(L, .5); }
     return was() || (ours(this) && !this.finale ? talkView4(this) : null);
   });
   over('bodySpot', function (was, id) { const s = was(id); if (s || !ours(this) || id !== 'piet') return s; const P = this.people?.Piet; if (!P || P.gone) return null; const h = this.set.at[this.shown.who?.Piet], q = this.set.id === 'piet-classroom' && h === this.set.at.desk ? this.set.pixel[0](1175) : P.b.x + (this.b.x <= P.b.x ? -.8 : .8), x = clamp(q, ...this.set.bounds); return { x, z: this.set.box[3], face: x < P.b.x ? 0 : Math.PI, look: [P.b.x, 1.5, P.b.z] }; });
