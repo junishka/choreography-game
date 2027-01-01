@@ -110,7 +110,7 @@ export const hall = make('brill-hall', { k: 204, horizon: 260, rows: [776, 1000]
 }; });
 export const kitchen = make('brill-kitchen', { k: 230, horizon: 210, rows: [778, 1000], ends: [200, 1840] }, ({ X, Z, Y, spot, walk, wall }) => ({
   start: { x: X(890), z: walk, heading: 0 }, way: [X(1100), 1.2, walk], floorOf: 'tiles', look: { ink: '#2b2220', light: '#f2d6a2', much: .58 }, window: WINDOW, cups: CUPS.map(q => [q, 566]), dance: { x: X(742), z: Z(890) },
-  tableAt: { x: TABLE.x, top: 560, foot: 757 }, 
+  tableAt: { x: TABLE.x, top: TABLE.top, foot: 757 }, 
   at: { middle: { x: X(1010), z: Z(872), face: 1.45 }, ruth: { x: wall(1716), z: .06, face: Math.PI / 2, y: .64 }, hedda: { x: wall(1560), z: .06, face: Math.PI / 2 - .15, y: .64 }, sit: { x: wall(1402), z: .22, face: 0, y: .46 }, come: { x: X(1110), z: Z(846), face: .3 }, lean: { x: X(1330), z: Z(828), face: Math.PI / 2 + .3 }, door: { x: wall(186), z: -.5 } },
   zones: [['kitchen-clock', X(1384), .25], ['kitchen-window', X(911), .35]],
   spots: { 'two-handled-cup': spot(1204, [1204, 465]), 'cigarette-case': spot(1302, [1292, 472]), 'solo-costume': spot(352, [352, 560]), 'kitchen-watch': spot(620, [1010, 600], { face: .3 }), 'kitchen-floor': spot(742, [742, 880], { face: .4 }), 'kitchen-chair': spot(1392, [1450, 640], { face: 0, z: Z(790) }), 'gas-bill': spot(1402, [1450, 580], { face: 0, z: Z(790) }), 'bill-pocket': spot(1490, [1500, 580], { face: Math.PI / 2, z: Z(790) }), 'kitchen-out': spot(238, [186, 600], { face: Math.PI }), 'turned-piano': spot(560, [606, 600]), 'drawn-keyboard': spot(1500, [1640, 604]), 'kitchen-radio': spot(1100, [1112, 452]) },
