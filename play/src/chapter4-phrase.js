@@ -95,13 +95,13 @@ function isMuted() {
   return b && b.getAttribute('aria-pressed') === 'false';
 }
 
-export function playPlankBang(sound, level = 1) {
+export function playPlankBang(sound, level = 1, inSec = 0) { /* inSec: in how many seconds it is to be heard. What the machine takes to sound it is taken off */
   const ctx = sound?.score?.context;
   if (!ctx || ctx.state !== 'running' || isMuted()) return false;
   const vol = (TUNE.volume ?? .8) * level;
   if (vol <= .001) return false;
   try {
-    const now = ctx.currentTime + .004;
+    const now = ctx.currentTime + Math.max(.004, inSec - (sound.score.latency?.() || 0));
     if (!bangNoise || bangNoise.sampleRate !== ctx.sampleRate) {
       const len = Math.floor(ctx.sampleRate * .14);
       bangNoise = ctx.createBuffer(1, len, ctx.sampleRate);
@@ -434,7 +434,14 @@ export class Phrase4 {
     this.plank.wobble = 0;
     this.plank.impact = 1;
     this.plank.bounce = 1;
-    playPlankBang(this.w.sound, level);
+    if (!this.bangAsked) playPlankBang(this.w.sound, level);
+    this.bangAsked = false;
+  }
+
+  // the bang is asked for a moment before the plank is down, so that it is heard as it lands. t: seconds until it does
+  askBang(t, level) {
+    if (this.bangAsked || this.over || !(t > 0) || t > (this.w.sound.score?.latency?.() || 0) + .04) return;
+    this.bangAsked = playPlankBang(this.w.sound, level, t);
   }
 
   updatePlank(dt) {
@@ -483,6 +490,7 @@ export class Phrase4 {
         w.sound.make('chair', { level: .24 });
         w.sound.make('breath', { level: .18 });
       }
+      if (!this.bangFallen) this.askBang(-b * this.pace, 1);
       // Bang falls!
       if (!this.bangFallen && b >= 0) {
         this.fireBang(1, true);
@@ -578,6 +586,7 @@ export class Phrase4 {
       this.midLiftDone = true;
       this.plank.target = 1;
     }
+    if (!this.midBangDone && !this.hang) { const G = this.go, at = G ? 7 > G.m ? G.T + 7 - G.m : G.t + (7 - G.from) / (G.m - G.from) * (G.T - G.t) : 7 + this.off; this.askBang((at - this.clock) * this.pace, .82); }
     if (!this.midBangDone && this.c >= 7.0) {
       this.midBangDone = true;
       this.fireBang(.82, false);

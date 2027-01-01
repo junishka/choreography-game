@@ -100,8 +100,8 @@ export function held4(w, g, V, b, what) {
   if (what === 'coat4') { const [x, y] = h('lShoulder'), e = h('lElbow'); S([[x - .06 * u, y], [x + .07 * u, y], [e[0] + .1 * u, e[1] + .3 * u], [e[0] - .12 * u, e[1] + .34 * u]], '#8f7d3c', 9); }
 }
 // the long rope: from one point to another in metres, hanging by `sag`. drop: from 0 to 1 it falls on to the floor, from the end `first` ('a' or 'b')
-export function drawRope4(w, g, a, b, { sag = .35, drop = 0, first = 'a' } = {}) {
-  const P = [], n = 22, len = Math.hypot(b[0] - a[0], b[2] - a[2]); for (let i = 0; i <= n; i++) { const u = i / n, x = lerp(a[0], b[0], u), z = lerp(a[2], b[2], u), hang = Math.max(.03, lerp(a[1], b[1], u) - sag * 4 * u * (1 - u)), mine = clamp(drop * 1.7 - (first === 'a' ? u : 1 - u) * .7), y = lerp(hang, .025, mine * mine), W = w.at(z), wave = mine * .1 * Math.sin(u * len * 2.1); P.push([W.x(x + wave), W.y(y, z + wave * .8)]); }
+export function drawRope4(w, g, a, b, { sag = .35, drop = 0, first = 'a', tied = false } = {}) {
+  const P = [], n = 22, len = Math.hypot(b[0] - a[0], b[2] - a[2]); for (let i = 0; i <= n; i++) { const u = i / n, x = lerp(a[0], b[0], u), z = lerp(a[2], b[2], u), hang = Math.max(.03, lerp(a[1], b[1], u) - sag * 4 * u * (1 - u)), mine = clamp(drop * 1.7 - (first === 'a' ? u : 1 - u) * .7), y = lerp(hang, .025, mine * mine * (tied ? smooth(0, .3, u) : 1)), W = w.at(z), wave = mine * .1 * Math.sin(u * len * 2.1); P.push([W.x(x + wave), W.y(y, z + wave * .8)]); }
   const s = w.at(a[2]).S; line(g, P, { w: Math.max(2.4, .034 * s), color: '#4b3a26', seed: 11 }); line(g, P, { w: Math.max(1.4, .02 * s), color: '#b79a69', seed: 11 });
 }
 
