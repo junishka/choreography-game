@@ -213,18 +213,26 @@ About 2,350 words on a path, against 1,900 for chapter five. The difference is t
 
 **Hedda Brill, 79.**
 
-- **Who she is now.** The model for an evening drawing class. She was the oldest dancer in the country who was still paid for it, and she still is, for keeping still. That is the job she is losing.
+- **Who she is now.** The model for an evening drawing class. She was fifty-nine on the night, and still being paid to dance. Now she is paid to keep still, and that is what she is losing.
 - **How she talks.** Insults, all of them accurate, none of them loud. She says the worst thing first, so that nobody can say it kindly. She says thank you once in the chapter, for "It looks like a hand".
 - **What she does with her body.** Hands under her arms. She points with her chin.
 - **What she wants.** Not to be looked at kindly. Under it: to be looked at.
-- **What she refuses.** To show how Reeds ends. She doesn't say that she can't until she is asked a question about the dance and not about herself.
-- **Why Reeds was hers.** "The young ones could all be blown about. I was the only one who could stop."
-- **What she hides,** and rather enjoys telling: she wished aloud that Berit wouldn't go on, with the dress for the solo on underneath. It is the only wish she ever got.
-- **What she is wrong about.** She says that she never showed anybody the silly bit with the feet. She does it every day, all the way in from the street. She has forgotten nothing, here or anywhere, and nobody may write it so.
+- **What she refuses.** To dance any of Reeds. She can still be blown about, she says, and anybody can. It is the end that she can't do, so she does none of it. Asked what moves first when it gets to her, she answers in spite of herself: her head goes, and one foot stays where it is. After that she will only say when Berit is wrong.
+- **Why Reeds was hers.** At the end one hand goes up and stays there, and nothing moves. "I was the only one who could stop." Now the hand is still for eleven seconds. It was fourteen in the summer.
+- **What she hides,** and rather enjoys telling: the grey dress behind the door was made for her. The solo was to be hers, Odile gave it to Berit, and Hedda read it on the notice board. She had the dress on under her costume that night, and said aloud that she hoped Berit wouldn't go on. It is the only wish she ever got.
+- **What she is wrong about.** She says that she never showed anybody the silly bit with the feet. She does it every day, all the way in from the street, over the tape. She has forgotten nothing, here or anywhere, and nobody may write it so.
 
-**Ruth Ebeling, 77,** wrote the music and lives with her. Two fingers that work. The piano has its face to the wall, so she plays the kitchen table, where the keys are drawn in pencil. She is mild, exact, and never gives way. She thinks that she stopped one round too soon.
+**Ruth Ebeling, 77,** wrote the music and lives with her. Two fingers that work. The piano has its face to the wall, so she plays the kitchen table, where the keys are drawn in pencil. She is mild, exact, and never gives way. She will say how long a thing is. What it is, Berit has to ask Hedda. She thinks that she stopped one round too soon.
 
-**The two of them argue about whether it was wind or water,** and have since the first rehearsal. Nobody wins. The dance has both: four times it is the head that goes, then it is only feet, and in the last one it is both.
+**Wind or water.** This is their argument, and it is older than the chapter.
+
+- Hedda says that it was wind. Ruth says that it was water: she wrote the tide coming in. "You wrote it, and I stood in it."
+- Each of them has something to show. Ruth plays the table and the tea shivers in the cups. Hedda says that it does that if you blow on it.
+- Berit settles it by dancing it. In the silly bit her head never moved, and only her feet were lifted, so that one is water. The other four were wind. Ruth says thank you. Hedda says four to one.
+- The last one is both at once. They both nod, and are both sorry that they did. That is as near as they come to agreeing, and nobody wins.
+- If Reeds is remade, Ruth gives in, "So it was wind", and Hedda doesn't take it: "It was me."
+
+**Was Berit lost, that night?** Berit says that she had lost the count. Ruth says that she hadn't, and shows it. She plays five notes and leaves one out, and Berit's own foot goes feeling about for it. That is what lost looks like. On the night Ruth watched the bottom of the curtain for that foot, because it was her cue, and nothing came out to look. So Berit wasn't hurt, or frightened, or lost. Hedda says what is left: then she didn't want to go on, and it's allowed. Nobody in the chapter knows better.
 
 **KNEE is silent for the whole chapter,** in the story and in passing (`later.cjs` fails if it isn't). Nobody remarks on it.
 
@@ -285,7 +293,7 @@ The branches are within thirteen words of each other. None is said to be right. 
 
 **Figures.** Hedda now: thin, very upright, white hair cropped like a boy's, a man's dark velvet jacket with darned elbows, soft flat shoes, hands under her arms as her resting pose. Ruth: from her portrait; mostly sitting. Six people at easels from behind, one of them Mags. In chapter one's memories Hedda has a yellow dress and pale hair, and is to be made to agree with her portrait, twenty years younger.
 
-**Acts.** `pose`, `off-box`, `over-tape`, `freeze`, `tape-down`, `table-knock`, `pill-alarm`, `hedda-middle`, `table-play`, `right-hand`, `left-hand`, `left-hand-shakes`, `hand-away`, `bill`, `reeds-places`, `tea`, `casimir-goes`, `places-reeds`, `hedda-phone`, `drawing-given`, `hedda-goes`, `porters-go`.
+**Acts.** `pose`, `off-box`, `over-tape`, `freeze`, `tape-down`, `table-knock`, `pill-alarm`, `hedda-middle`, `table-play`, `table-five`, `look-dress`, `right-hand`, `left-hand`, `left-hand-shakes`, `hand-away`, `bill`, `reeds-places`, `tea`, `casimir-goes`, `pencil-ready`, `places-reeds`, `hedda-phone`, `drawing-given`, `hedda-goes`, `porters-go`.
 
 **Cards** (`# object:`): `mags-drawing`, `cigarette-case`, `two-handled-cup`, `solo-costume`, `gas-bill`. The first two are asked for as pictures. The cup and the dress are the room's own picture seen near. The bill is paper, and the game writes on it.
 

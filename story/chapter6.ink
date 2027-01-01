@@ -377,7 +377,7 @@ Ruth: All of it, then. I've got two fingers that still do as they're told. # lea
     Berit: There's a grey dress behind the door. I had one just like it, for my solo. # aim: Ask Hedda about the dress.
 }
 
-Hedda: Yours was the second one. That's the first. Look how long it is.
+Hedda: Yours was the second one. That's the first. Look how long it is. # act: look-dress
 
 Berit: It's your size.
 
@@ -417,8 +417,8 @@ Berit: I lost it again the other week, in front of the porters.
 
 Ruth: Then sit there, and listen.
 
-// Her own foot settles it. Ruth plays again, as she did while Berit was learning
-She plays her five notes on the table, round and round. Then she leaves one out, and your foot goes feeling about for it. # act: table-play # beat
+// NEW: act table-five. Her own foot settles it. Ruth taps five, and then five with the fourth left out, round and round. Berit's foot slides forward on the one that is missing
+She plays her five notes on the table, round and round. Then she leaves one out, and your foot goes feeling about for it. # act: table-five # beat
 
 Ruth: That's lost. The foot goes and looks. # beat
 
@@ -598,7 +598,8 @@ Berit: I don't know.
 
 Hedda: Then I will. I'll stand there with my hands put away, and that's all they get. Write that down, Pell.
 
-Pell has a pencil ready, and doesn't write anything. # beat
+// NEW: act pencil-ready. Pell holds the pencil over the paper, quite still, until Lome is said
+Pell has a pencil ready, and doesn't write anything. # act: pencil-ready # beat
 
 Hedda: What are you waiting for?
 
