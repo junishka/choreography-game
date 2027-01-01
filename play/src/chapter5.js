@@ -265,7 +265,7 @@ if (FIVE) {
     if (!ours(this)) return was(front, g, V, B); const S = this.set, P = this.people || {}, X = this.shown || {}, H = this.holes5 = new Set(), inn = n => { const q = P[n]; if (!q || q.gone) return; this.inside5 = 1; try { this.drawPerson(g, this.at(q.b.z), q); } finally { this.inside5 = 0; } }, behind = Object.values(P).filter(q => !q.gone && (q.b.z < .05 || q.in5 != null)).sort((a, b) => a.b.z - b.b.z).map(q => q.name); for (const n of behind) H.add(n); const near = (n, x, r) => Math.abs(P[n].b.x - x) < r;
     const who = (x, r) => behind.filter(n => near(n, x, r)), door = (D, x) => doorway(this, g, V, D, who(x, .8).map(n => ({ b: P[n].b, draw: () => inn(n) }))); front.push([-10, () => below(this, g, V)]);
     if (S === liftHall) {
-      if (this.watch5?.light) front.push([-7.4, () => pool(this, g, V, S.dance.x, S.dance.z, this.watch5.light)]);
+      if (this.watch5?.light) front.push([-7.4, () => pool(this, g, V, S.dance.x, S.dance.z, this.watch5.light, 1)]);
       S.lifts.forEach((L, i) => front.push([-8 + i * .1, () => drawLift(this, g, V, i, this.lifts5[i].open, () => who(S.at[i ? 'inLift' : 'sunniva'].x, .7).forEach(inn))])); front.push([-7.7, () => door(S.stairs, S.at.up.x)]); if (X.hall === 'six') front.push([-7.5, () => morning(this, g, V)]); /* over the open lifts too: they are part of the picture */
     } else if (S === ward) {
       const bedIn = this.bed5 && this.bed5.z < 1.15, outside = () => { const B = this.bed5; drawBed(this, g, { ...B, out: 1 }); inesHead(this, g, { ...B, out: 1 }, { shut: Math.sin(this.t * .9) > .97 }); }, bed = () => { drawBed(this, g, this.bed5); inesHead(this, g, this.bed5, { shut: Math.sin(this.t * .9) > .97 }); };
