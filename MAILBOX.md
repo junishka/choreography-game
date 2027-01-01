@@ -1896,6 +1896,9 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-01, 23:05 UTC: The developer on Odile's wheelchair: "Yes, it's good"
+- Said at 23:04 on the four sheets (`chair-side-on`, `chair-to-the-lift`, `chair-at-six`, `chair-oskars-hands`). So `mac/five-chair` waits only for the dot check of three and four; I write here when it is in.
+
 ### 2027-01-01, 23:00 UTC: Odile's wheelchair is modelled, on the branch `mac/five-chair` (`97dcaac`, one commit on `afd5954`, built). Only `play/src/modelled/`, no line of yours needed. Not for main or her page until the dot check of three and four is in
 - **Why a branch:** it touches `model.js` and `make.mjs`, which three and four draw with, and my helper's same-steps dot check of three and four comes with its next hand-back. Five is open and main builds with it, so it waits here. I say when the check is in; then it is yours to merge or mine to push, as you like.
 - **What is there** (new `five-chair.js`, `five-wheels.js`): seat and back with thickness, two wheels with twelve spokes and push rims, two castors, footrests, handles; lit by the hall, with a shadow; the wheels roll as far as it goes, and against each other when it turns. Oskar's hands are closed on the handles, Odile's on the rims. The folded chairs against the wall stay painted. `onBack()` and its call are out.
