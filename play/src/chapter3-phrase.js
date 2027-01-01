@@ -9,6 +9,7 @@ import { TUNE } from './tuning.js';
 import { roll, unroll } from './roll.js';
 import { beside, unbeside } from './beside.js';
 import { clamp, lerp, smooth } from './draw.js';
+import { afterRest } from './rest.js';
 import { come3, at3, begins3, step3 } from './chapter3-move.js';
 import { FROM3, frame3, postSpot, SUNG3, LEARN3, WRIST_GO } from './chapter3-clip.js';
 
@@ -151,6 +152,7 @@ export class Phrase3 {
       : ['left', 'right', 'up', 'down', 'space'].some(k => HELD3[k]);
   }
   get running() { return this.state === 'run'; }
+  get stands() { return this.running || this.over || this.state === 'wind' && this.wind > 0 && this.wind < 1 ? 0 : this.state === 'wait' ? this.clock < this.at - 1 : 1; } /* she is counted in standing, and is in the first shape on the last of the four (rest.js). Wound into the rope, she stands in it until then */
 
   key(k, on) {
     if (this.over || this.auto) return;
@@ -440,17 +442,17 @@ export class Phrase3 {
     const all = this.c1 - this.c0 + 1;
     const share = 1 - Object.keys(this.hung).length / all;
     this.value = v == null ? null : (this.auto ? 1 : share) * (this.o.most ?? .7);
-    this.w.after_(.7, () => { this.done = this.w.t; this.o.finish(this.value); });
+    afterRest(this.w, .7, () => { this.done = this.w.t; this.o.finish(this.value); }, () => !this.pupil || this.pupil.ended > 1);
   }
 
   show() {
-    const w = this.w, b = w.b;
+    const w = this.w, b = w.b, rest = this.over === 'done', stands = this.stands; if (this.taken) { if (this.postPos && this.noor) this.post(); return; } /* a game opened again when it was over: they are at rest */
     if (this.state === 'wind') {
       const wf = lerp(1917, 1866, this.wind);
-      b.clip3 = { f: wf, place: this.place, own: this, loud: 0 };
+      b.clip3 = { f: wf, place: this.place, own: this, loud: 0, stands };
     } else if (this.state !== 'place') {
       const cf = frame3(Math.min(this.c, 25));
-      b.clip3 = { f: cf, place: this.place, own: this, loud: this.running && !this.over ? .45 : 0 };
+      b.clip3 = { f: cf, place: this.place, own: this, loud: this.running && !this.over ? .45 : 0, stands, rest };
     }
 
     // Partner beside (mooring-out)
@@ -458,14 +460,14 @@ export class Phrase3 {
       const q = this.by, a = q.P.b;
       const c = this.running ? Math.min(this.c + (this.hang ? 0 : q.ahead * smooth(this.c0, this.c0 + .8, this.c)), this.c1 + .95) : this.c0;
       q.c = q.c == null ? c : Math.max(q.c, c);
-      if (this.came) a.clip3 = { f: frame3(q.c), place: q.place, own: this, loud: this.running ? .18 : 0 };
+      if (this.came) a.clip3 = { f: frame3(q.c), place: q.place, own: this, loud: this.running ? .18 : 0, stands, rest };
     }
 
     // Pupil behind her (mooring-again): Noor dances 0.8 counts behind Berit
     if (this.pupil) {
       const q = this.pupil, a = q.P.b;
-      const c = this.running ? clamp(this.c - q.behind, this.c0, this.c1 + .95) : this.c0;
-      if (this.came) a.clip3 = { f: frame3(c), place: q.place, own: this, loud: this.running ? .18 : 0 };
+      if (rest) q.on = (q.on || 0) + (this.w.dt3 || .016) / this.pace; /* Berit is done, and she dances her last count to its end */ const c = this.running ? clamp(this.c - q.behind + (q.on || 0), this.c0, this.c1 + .95) : this.c0;
+      if (this.came) a.clip3 = { f: frame3(c), place: q.place, own: this, loud: this.running && !q.ended ? .18 : 0, stands, rest: rest && c >= this.c1 + .94 }; if (rest && c >= this.c1 + .94) q.ended = (q.ended || 0) + 1;
     }
 
     if (this.postPos && this.noor) this.post();
@@ -519,7 +521,7 @@ export class Phrase3 {
   kept() { return { over: !!this.over || !!this.auto, value: this.auto ? this.o.most ?? .7 : this.value ?? null }; }
   take({ over, value }) {
     if (!over) return;
-    this.over = 'done';
+    this.over = 'done'; this.taken = 1;
     this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(value); });
   }
 

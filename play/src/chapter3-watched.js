@@ -6,13 +6,14 @@
 //   mooring-wrist-again    Short replay of 1744..1787 when the player chooses "Hold her wrist again, and don't let go at all."
 import { clamp, smooth, letter } from './draw.js';
 import { come3, step3, at3, back3 } from './chapter3-move.js';
+import { atRest, START } from './rest.js';
 import { FROM3, frame3, postSpot, SUNG3, WRIST_GO } from './chapter3-clip.js';
 
 const remadeCount = t => 1 + (t < 8 * SUNG3 ? t / SUNG3 : t < 21.5 * SUNG3 ? 8 + (t / SUNG3 - 8) * 2 / 3 : 17 + t / SUNG3 - 21.5);
 
 export const WATCHED3 = {
   'mooring-short': {
-    len: 9.2,
+    len: 9,
     init(w, S) {
       const O = w.set.belt.origin, N = w.people.Noor;
       S.noorPlace = { x: O.x, z: O.z, ref: FROM3, turn: 0, scale: N.b.scale };
@@ -25,13 +26,13 @@ export const WATCHED3 = {
       if (t < 7.5) f = 1590 + (t / 7.5) * (1836 - 1590);
       else if (t < 8.4) f = 1836;
       else f = 1856 + clamp((t - 8.4) / .6) * (1868 - 1856);
-      nb.clip3 = { f, place: S.noorPlace, own: S, loud: t < 7.5 ? .38 : 0 };
+      nb.clip3 = { f, place: S.noorPlace, own: S, loud: t < 7.5 ? .38 : 0, stands: 0, rest: !!S.rests };
       w.b.look = { x: nb.x, y: 1.3, z: nb.z };
     },
   },
 
   'mooring-noor-restored': {
-    len: 20.4,
+    len: 19.3,
     init(w, S) {
       const O = w.set.belt.origin, N = w.people.Noor;
       S.noorPlace = { x: O.x, z: O.z, ref: FROM3, turn: 0, scale: N.b.scale };
@@ -41,7 +42,7 @@ export const WATCHED3 = {
       const N = w.people.Noor, nb = N.b, b = w.b, ps = S.ps;
       const c = clamp(1 + S.t / SUNG3, 1, 25);
       const f = frame3(c);
-      nb.clip3 = { f, place: S.noorPlace, own: S, loud: c < 24.9 ? .42 : 0 };
+      nb.clip3 = { f, place: S.noorPlace, own: S, loud: c < 24.9 ? .42 : 0, stands: 0, rest: !!S.rests };
       // Berit holds Noor's wrist on 7..8 until frame 1760, then steps right clear of both falls
       const waitPt = [b.x - .52, 1.18, b.z - .10];
       const save = p => { S.lastW = p.slice(); };
@@ -96,7 +97,7 @@ export const WATCHED3 = {
   },
 
   'mooring-noor-remade': {
-    len: 23.4,
+    len: 22.9,
     init(w, S) {
       const O = w.set.belt.origin, N = w.people.Noor;
       S.noorPlace = { x: O.x + .4, z: O.z, ref: FROM3, turn: 0, scale: N.b.scale };
@@ -109,7 +110,7 @@ export const WATCHED3 = {
       // Counts 9..18 run at two-thirds speed, otherwise full speed (0.8 s/count). Read off S.t, which watch3On() keeps on the music: counted up here by itself it never heard of that, and she was a tenth of a count ahead of the band all the way
       S.c = clamp(remadeCount(S.t), 1, 25);
       const f = frame3(S.c);
-      nb.clip3 = { f, place: S.noorPlace, own: S, loud: S.c < 24.9 ? .42 : 0 };
+      nb.clip3 = { f, place: S.noorPlace, own: S, loud: S.c < 24.9 ? .42 : 0, stands: 0, rest: !!S.rests };
       w.b.look = { x: nb.x, y: 1.2, z: nb.z };
       // Rope tied to the bollard: held in Noor's right hand until frame 1762, then dropped where it lies
       S.rope ||= {}; const R = S.rope; R.f = f; R.gone = f > 1762 ? (R.gone || 0) + (S.t >= S.D.len ? 9 : dt) : 0; /* skipped with M: it is on the ground already, and does not hang where her hand was */
@@ -118,7 +119,7 @@ export const WATCHED3 = {
   },
 
   'mooring-wrist-again': {
-    len: 2.3,
+    len: 2.0,
     init(w, S) {
       const O = w.set.belt.origin, N = w.people.Noor;
       S.noorPlace = { x: O.x, z: O.z, ref: FROM3, turn: 0, scale: N.b.scale };
@@ -127,14 +128,14 @@ export const WATCHED3 = {
     frame(w, S) {
       const nb = w.people.Noor.b;
       const f = clamp(1744 + (S.t / 1.8) * (1787 - 1744), 1744, 1787);
-      nb.clip3 = { f, place: S.noorPlace, own: S, loud: 0 };
+      nb.clip3 = { f, place: S.noorPlace, own: S, loud: 0, stands: 0, rest: !!S.rests };
       const save = p => { S.lastW = p.slice(); };
       if (f < WRIST_GO) {
         S.beritPost = f <= 1756 || !S.lastW
           ? { live: nb, save, closed: true, recoil: 0 }
           : { target: S.lastW, closed: true, recoil: 0 };
       } else if (S.lastW) {
-        S.beritPost = { target: S.lastW, closed: true, recoil: .040 };
+        S.beritPost = S.rests ? null : { target: S.lastW, closed: true, recoil: .040 };
       }
     },
   },
@@ -161,13 +162,14 @@ function gather(w, S, dt) {
   if (S.stopped) { const h = N.b.joint('rHand'); S.rope = { h: [h[0], h[1], h[2]] }; }
   if (!S.berit) b.look = N ? { x: N.b.x, y: 1.3, z: N.b.z } : null;
   if (!(hers && noor) && S.wait < 12) return false;
-  S.ready = 1; if (S.music) w.sound.cue(S.music, { from: 0, now: true }); return true;
+  S.ready = 1; return true;
 }
 
 export function watch3On(w, dt) {
   const S = w.watch3, F = w.finale;
   if (!S) return;
   if (!S.ready) { if (F?.kind === 'watched3' && F.t >= F.len) { S.ready = 1; S.t = S.D.len; S.done = w.t; w.goes3('Noor', null); w.finale = null; if (S.music) w.sound.cue(S.music, { from: 0, now: true }); return; } /* skipped before it began: they stay where they are */ if (!gather(w, S, dt)) return; }
+  if (!S.begun && !S.done) { const skip = F?.kind === 'watched3' && F.t >= F.len; if (!skip && S.id !== 'mooring-noor-left' && (S.led = (S.led || 0) + dt) < START) { S.D.frame(w, S, 0); return; } S.begun = 1; if (S.music) w.sound.cue(S.music, { from: 0, now: true }); } /* she stands in her place, and goes into the first shape of it before the music's first note */
   if (F?.kind === 'watched3' && F.t >= F.len) S.t = Math.max(S.t, S.D.len);
   if (!S.done) {
     S.t += dt;
@@ -182,7 +184,9 @@ export function watch3On(w, dt) {
       // Keep paint at 0 so world.js:197 keeps exact:true on Berit during watched dances
       F.paint = 0;
     }
-    if (S.t >= S.D.len) {
+    if (S.t >= S.D.len && !S.rests) { S.rests = 1; S.restAt = S.t; return; } /* it is danced: she comes to rest, and then it is over */
+    if (S.rests && S.t > S.restAt + .1 && atRest(w) || S.t > S.D.len + 4) {
+      if (w.again) S.beritPost = null;
       S.done = w.t;
       if (F?.kind === 'watched3') w.finale = null;
       // Leave wrist-again / short clean once finished

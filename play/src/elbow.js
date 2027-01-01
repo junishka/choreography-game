@@ -124,7 +124,7 @@ export function elbowOn(w, dt) {
     if (!E.shown && E.t > 5.5) E.release(); /* safety if player keeps running away during approach */
   } else {
     if (O && os.gripW > 0) { O.want.fold = 0; O.going = 0; os.gripW = 0; }
-    if (B?.id === 'herring-elbow') b.look = null;
+    if (B?.id === 'herring-elbow') { b.look = null; w.keeps = 1; }
     if (!E.shown) E.release();
   }
 
@@ -179,7 +179,7 @@ export function elbowOn(w, dt) {
 
 // Applied right after wearClip(w, w.b, dt): Oskar's right hand on Berit's right elbow, by the holdElbow() of clip.js, as in the round. When he lets go it is asked for until the hand is back
 export function elbowGrip(w) {
-  const O = w.people?.Oskar?.b, E = w.elbow, want = E && !E.done ? E.oskar.gripW : 0;
+  const O = w.people?.Oskar?.b, E = w.elbow, want = E && !E.done && E.oskar.gripW > 0 ? E.oskar.gripW : w.keeps ? 1 : 0; /* keeps: from before the round until Pell speaks. The story says so: "Oskar still has your elbow. You let him keep it for a count." */ if (w.keeps && (Math.hypot(w.b.vx, w.b.vz) > .1 && !w.bout || w.bout && w.bout.id !== 'herring-elbow')) w.keeps = 0;
   if (!O || O.clip?.grip || !(want > 0 || w.t - O.onElbow?.t < .2 && O.onElbow.k > 0)) return;
   holdElbow(w, O, w.b.pose, O.pose, w.dt2 || 1 / 60, want); O.stir = true;
 }

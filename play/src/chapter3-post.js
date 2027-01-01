@@ -5,6 +5,7 @@
 // Berit's arm springs up slightly and her fingers stay shut. The player meant to let go on 8 and never could.
 import { TUNE } from './tuning.js';
 import { clamp } from './draw.js';
+import { afterRest } from './rest.js';
 import { FROM3, frame3, postSpot, SUNG3, WRIST_GO } from './chapter3-clip.js';
 import { HELD3, row3, COUNT_IN, Phrase3 } from './chapter3-phrase.js';
 import { come3, step3, at3 } from './chapter3-move.js';
@@ -142,12 +143,14 @@ export class Post {
     if (!nb) return;
     if (this.state !== 'place') b.face = this.ps.face;
     const cf = frame3(clamp(this.c, 1, 13));
-    if (this.came) {
-      nb.clip3 = { f: cf, place: this.noorPlace, own: this, loud: this.state === 'run' && !this.over ? .45 : 0 };
+    if (this.over === 'done') this.overT = (this.overT || 0) + (w.dt3 || .016); const rest = this.overT > .6 || !!this.taken; /* she stops there on the one leg for a moment, and that is what the next line says; then she puts her foot down, and Berit's arm comes in, with the hand still shut */
+    if (this.came && !this.taken) {
+      nb.clip3 = { f: cf, place: this.noorPlace, own: this, loud: this.state === 'run' && !this.over ? .45 : 0, stands: this.state === 'run' || this.over ? 0 : this.state === 'wait' ? this.clock < this.at - 1 : 1, rest };
     }
     // Berit's outstretched right arm as the post
     const waitPt = [b.x - .52, 1.18, b.z - .10];
     const save = p => { this.lastWrist = p.slice(); };
+    if (rest) { this.beritPost = null; return; }
     if (this.state === 'run' && cf >= 1730 && !this.slipped) {
       const k = clamp((cf - 1730) / 10);
       if (k >= 1) {
@@ -173,18 +176,18 @@ export class Post {
     this.over = 'done';
     const val = this.o.most ?? .9;
     this.value = val;
-    this.w.after_(.7, () => { this.done = this.w.t; this.o.finish(val); });
+    afterRest(this.w, .9, () => { this.done = this.w.t; this.o.finish(val); });
   }
 
   mark() {
     if (this.over || this.auto) return;
     this.auto = 1;
     this.hang = false;
-    if (this.state !== 'run') { this.over = 'done'; this.value = this.o.most ?? .9; this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(this.value); }); } /* not begun: it is over where they stand, and nobody is put anywhere */
+    if (this.state !== 'run') { this.over = 'done'; this.taken = 1; this.value = this.o.most ?? .9; this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(this.value); }); } /* not begun: it is over where they stand, and nobody is put anywhere */
   }
   leave() { this.over = 'left'; this.done = this.w.t; this.o.finish(null); }
   kept() { return { over: !!this.over || !!this.auto, value: this.o.most ?? .9 }; }
-  take({ over, value }) { if (!over) return; this.over = 'done'; this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(value); }); }
+  take({ over, value }) { if (!over) return; this.over = 'done'; this.taken = 1; this.w.after_(.4, () => { this.done = this.w.t; this.o.finish(value); }); }
 
   view() {
     const L = [[this.w.b, 1.1, 1.1]];

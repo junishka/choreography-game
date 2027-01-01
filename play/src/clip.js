@@ -1,9 +1,10 @@
 // A tracked passage on anybody, by frame. motion.json is 30 frames a second; Herring is frames 1165 to 1589, thirteen counts of 32.7.
 //   c      where in the phrase somebody is, in its own numbers: 1 is the first instant of count one, 13.5 the middle of the last, 14 the end
 //   place  { x, z, turn, scale, ref }: where the pelvis stands at frame `ref` (metres), how far the dance is turned on the floor (degrees), how big the dancer is
-//   b.clip { f, place, own }  put on a body, that body shows frame f. Taken off, it goes back to its own standing or walking. own: whoever put it there
+//   b.clip { f, place, own }  put on a body, that body shows frame f. Taken off, it comes to rest from there, or walks on if somebody has sent it on its way. So a dance that is over, or that is still being counted in, puts none on: she stands (rest.js). own: whoever put it there
 import { CLIPS, OPEN, SHUT, ik, knuckles } from './body.js';
 import { clamp, lerp, smooth } from './draw.js';
+import { settle, rises, ease } from './rest.js';
 
 export const FROM = 1165, TO = 1589, COUNTS = 13, COUNT = (TO + 1 - FROM) / COUNTS, FPS = 30;
 export const OWN = COUNT / FPS; /* seconds to a count at the dance's own speed: 1.09 */
@@ -34,20 +35,20 @@ export function reach(w, c0, c1, turn = 0, scale = 1) {
   return R;
 }
 
-// Put on a body what it is doing, after everything else has moved it. Into it, out of it, and wherever it jumps, one body turns into the other in half a second
+// Put on a body what it is doing, after everything else has moved it. Into it and out of it by the way of rest.js, and wherever it jumps one body turns into the other in half a second
 export function wearClip(w, b, dt) {
-  const N = b.clip, was = b.clipWas; if (!N && !was && !b.clipFade) return;
-  const M = b.clipMade ||= new Float32Array(w.m.n * 3); let at = null, to = b.pose;
+  const N = b.clip, was = b.clipWas; if (!N && !was && !b.clipFade) return; b.stir = true; /* she is painted as she is in this frame */
+  const M = b.clipMade ||= new Float32Array(w.m.n * 3); let at = null, to = b.pose, walks = 0;
   if (N) { at = poseAt(w, N.f, N.place, M); if (N.grip) at = keepUp(w, N.place, M, at); to = M; }
   if (b.clipCut) { b.clipFade = null; b.clipCut = false; }
-  else if (N ? !was || Math.abs(N.f - was.f) > 14 || N.place !== was.place : was) b.clipFade = { t: 0, len: N ? .55 : .6, from: (b.clipShown || b.pose).slice() };
-  if (!N && was) { if (b.onElbow) b.letGo = 1; b.onElbow = null; /* he lets go in the half second in which he comes out of the dance */ b.place(b.x, b.z, b.heading); b.face = Math.cos(b.heading) < 0 ? Math.PI : 0; }
+  else if (N ? !was || Math.abs(N.f - was.f) > 14 || N.place !== was.place : was) { const from = b.clipShown || b.pose; walks = !N && b.strode === w.t; b.clipFade = N ? was ? { t: 0, len: .55, from: from.slice() } : rises(from) : walks ? { t: 0, len: .6, from: from.slice() } : settle(w, b, from, { sits: !!b.restSeat }); }
+  if (!N && was) { if (b.onElbow && !w.keeps) { b.letGo = 1; b.onElbow = null; } /* he lets go as he comes out of the dance, or keeps it: elbow.js */ if (walks) { b.place(b.x, b.z, b.heading); b.face = Math.cos(b.heading) < 0 ? Math.PI : 0; } }
   b.clipWas = N ? { f: N.f, place: N.place } : null;
-  const F = b.clipFade; if (F?.t === 0 && !N && was) { F.t = 1e-6; b.pose.set(F.from); } /* put down where the dance left them, but this frame's pose was made before that: measured against it, they would jump in the next */ else if (F) { F.t += dt; if (F.t >= F.len) b.clipFade = null; else to = w.passage.into_(F, to, smooth(0, F.len, F.t), b.clipMix ||= new Float32Array(w.m.n * 3)); }
+  const F = b.clipFade; if (F?.t === 0 && !N && was) { F.t = 1e-6; b.pose.set(F.from); } /* put down where the dance left them, but this frame's pose was made before that: measured against it, they would jump in the next */ else if (F?.rest || F?.starts) { const q = ease(w, F, b, to, dt); if (q) to = q; else b.clipFade = null; } else if (F) { F.t += dt; if (F.t >= F.len) b.clipFade = null; else to = w.passage.into_(F, to, smooth(0, F.len, F.t), b.clipMix ||= new Float32Array(w.m.n * 3)); }
   if (to !== b.pose) b.pose.set(to);
   if (b.letGo && !N) { b.letGo = b.clipFade ? 1 : 0; if (b.strode !== w.t) b.going = b.letGo && 1e-4; } /* somebody standing is painted again only every two seconds: until his arm is down he counts as moving, or it hangs in the air beside her */
   if (N?.grip) { if (dt) b.gripDt = dt; else holdElbow(w, b, N.grip.pose, b.pose, b.gripDt || 1 / 60); } /* a hand on somebody's elbow, whatever the frames say that arm does. He is dressed twice in a frame, and only the second time, when no time passes, is she in this frame's shape: the first time her elbow is where she would have it standing still */
-  if (at) { b.x = at.x; b.z = at.z; b.vx = b.vz = 0; b.heading = b.face = w.passage.heading(b.pose); b.walkW = b.runW = 0; if (N.loud) steps(w, b, N.loud); }
+  if (at) { const p = w.m.i.pelvis * 3; b.x = F ? b.pose[p] / 1000 : at.x; b.z = F ? b.pose[p + 2] / 1000 : at.z; /* where she is seen */ b.vx = b.vz = 0; b.heading = b.face = w.passage.heading(b.pose); b.walkW = b.runW = 0; if (N.loud) steps(w, b, N.loud); }
   (b.clipShown ||= new Float32Array(w.m.n * 3)).set(b.pose);
 }
 // Two things walk them: their own body, which plants its feet (companyStep), and stride(), below. Each has its legs somewhere else, so from the one to the other, and from a walk to standing, they go in a quarter of a second. After everything has moved them, and before wearClip
