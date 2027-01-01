@@ -4,9 +4,9 @@ Counted as chapter three's is: every line of the story, and the answers that Ber
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 1888 | lift-hall 699, maternity-corridor 666, midwives-room 523 |
-| leave | 1869 | lift-hall 680, maternity-corridor 666, midwives-room 523 |
-| remake | 1888 | lift-hall 699, maternity-corridor 666, midwives-room 523 |
+| restore | 1952 | lift-hall 712, maternity-corridor 688, midwives-room 552 |
+| leave | 1936 | lift-hall 696, maternity-corridor 688, midwives-room 552 |
+| remake | 1961 | lift-hall 721, maternity-corridor 688, midwives-room 552 |
 
 In bold is what the player chose, or did.
 
@@ -16,13 +16,13 @@ In bold is what the player chose, or did.
 
 *[Over the picture: The hospital, Wednesday night, at ten to one.]*  
 The lift comes down by itself, and opens. There's a woman in it with a cup of tea in each hand.  
-*[Aim: Get to the lift.]*  
+*[Aim: Find Sunniva, who danced Ebb.]*  
 Sunniva: Oh, no.  
 Berit: Sunniva! Hold the door!  
 Sunniva: I can't. I've got my hands full.  
 HANDS: She did that with her elbow.  
 You work in the basement here, and Sunniva Krall is a midwife, three floors up. She danced Ebb, the fourth part of Inward.  
-*[Aim: Take the other lift, and find Sunniva.]*  
+*[Aim: Take the other lift, and go up to Sunniva.]*  
 
 - **Take the other lift.**
 
@@ -36,7 +36,8 @@ All the lamps are turned down. Somebody is humming, a long way along.
 - **Go along to the humming.**
 
 Sunniva comes out of a door backwards, with a bed.  
-Sunniva: Take that end. You're the one who teaches it.  
+*[Aim: Help Sunniva with the bed.]*  
+Sunniva: Take that end. You're the one who teaches people to push beds.  
 Berit: You shut the lift on me.  
 Sunniva: I'd have spilled the tea.  
 Ines: Is this a bad time?  
@@ -75,16 +76,18 @@ Sunniva: If it was, I'll say so. And don't stare. It's only me breathing, with s
 
 - **Watch Ebb.**
 
-She goes low to one side, and low to the other, and there she sticks, with her shoulders up.  
+She stands on the bare lino and takes a big breath in.  
 *[She watches: ebb-warped]*  
 *[Aim: Watch what Sunniva does with her breath.]*  
+Low to one side, and low to the other, and there she sticks, with her shoulders up.  
 Sunniva: And then there's more. I can never get out of that bit.  
 Berit: It looks as if it hurts.  
 Sunniva: It's meant to hurt. Isn't it?  
 Berit: I saw it every day from the side. It looked like somebody putting down heavy shopping.  
 A bell rings, and a red lamp comes on over the door.  
-Sunniva: That's not Ines, that's number four. Sit anywhere. Don't touch the.  
+Sunniva: That's not Ines, that's number four. Sit anywhere. And don't touch the.  
 *[Aim: Look at two things in the room until Sunniva comes back.]*  
+She's gone before she says what.  
 
 - **Look at the tin on the shelf.**
 - Look at the wall of photographs.
@@ -104,7 +107,7 @@ HANDS: The pin's still in it.
 *[Aim: Look at one more thing.]*  
 Sunniva: Ice. She wanted ice. Where was I?  
 *[Aim: Find out what is wrong with Sunniva's Ebb.]*  
-Berit: "Don't touch the."  
+Berit: You said, "Don't touch the."  
 Sunniva: And did you?  
 Berit: I picked it up. I put it back.  
 Sunniva: It's a tin.  
@@ -116,17 +119,19 @@ KNEE: She's got cold hands.
 Sunniva: You're holding yourself up.  
 Berit: I'm lying down.  
 Sunniva: You're lying down and holding yourself up. There's a bed under you. It's paid for.  
-Sunniva: Breathe in. And out, for longer, and let me have you.  
+Sunniva: Breathe in. And out, for longer, and let me take your weight.  
 *[Aim: Lie still and breathe with Sunniva. Let go for longer than you hold.]*  
 **[She does it: ebb-held]**  
 
 One of her hands has gone to your knee. It bends it, and straightens it, and stops.  
+*[Aim: Lie still, and let Sunniva look at your knee.]*  
 Sunniva: Hm.  
 Berit: What's "hm"?  
 Sunniva: Later.  
-Berit: Then say the other thing again. What you said when I got heavy.  
+Berit: Then what was it you kept saying, while I was breathing?  
 Sunniva: "And out." I say it forty times a night.  
 Berit: When you showed me Ebb, you breathed in to go down.  
+*[Aim: Show Sunniva what is wrong with her Ebb.]*  
 
 - **Show her. Go down on one breath in.**
 - Which way round do you teach breathing?
@@ -134,7 +139,7 @@ Berit: When you showed me Ebb, you breathed in to go down.
 You sit up, take a big breath in, and try to curl over it. You can't. There's somebody in there already.  
 BREATH: and there's no room, is there, you have to let it out first  
 She puts her hand flat on the wall, and waits.  
-Sunniva: Oh, for heaven's sake.  
+Sunniva: Oh, for heaven's sake. I've been breathing it the wrong way round for twenty years.  
 Sunniva: Get up. Get up, quick, before that bell goes.  
 Sunniva: Out for five, and you go over low, and back. In for four, and it turns you round.  
 *[Aim: Learn the first breath with Sunniva. Out for five, and in for four.]*  
@@ -214,6 +219,7 @@ Berit: They tasted of mint.
 - **Take the tape off.**
 
 They're white and round, and they've gone a little yellow. The whole corridor smells of peppermint.  
+*[Aim: Find out which tin you were given that night.]*  
 Berit: So you gave me two peppermints.  
 Sunniva: No. I had two tins. This was the one with the tablets in.  
 Berit: Did you look?  
@@ -222,8 +228,10 @@ Berit: So where's the other tin?
 Sunniva: I finished it that night, to cheer myself up.  
 Berit: How did you sleep?  
 Sunniva: Till four the next afternoon. I thought it was grief.  
+Berit: So you had the tablets, and I had the mints.  
 HANDS: Have one. They're still good.  
-Berit: How long did you all wait for me?  
+Berit: Then it wasn't my knee, and it wasn't you. How long did you all wait for me?  
+*[Aim: Find out what else could have stopped you that night.]*  
 Sunniva: As long as a contraction. About a minute.  
 Berit: It was four minutes and ten seconds. Pell wrote it down.  
 Sunniva: Nobody has a contraction for four minutes and ten seconds. What were you doing?  
@@ -253,10 +261,10 @@ Six of your porters are waiting for the lifts, with their backs to you. The othe
 Mags: If that's Berit, we're on the clock.  
 Berit: How did you know that it was me?  
 Mags: Nobody else stands behind people and looks at their feet.  
-Oskar: One lift's stuck, and the other one's thinking about it. I've got a lady here for Eyes, at eight.  
+Oskar: One lift's stuck, and the other one's thinking about it. I've got a lady here for the eye clinic, at eight.  
 Berit: It's six.  
 Oskar: She doesn't like to be late.  
-Berit: Then you've got time. Don't turn round. All you have to do is breathe.  
+Berit: Then you've all got time to help me with a dance. Don't turn round. All you have to do is breathe.  
 Wen: How many?  
 Berit: Out for five, and in for four. I'll do it behind you, and you'll hear me. When I breathe out, you go low.  
 Oskar: And what if I want to look?  
@@ -283,7 +291,7 @@ Sunniva: I'm off shift, and I'm not tired. From the top, or this once more?
 
 Odile: One of you is a dancer, or a very careful burglar.  
 *[Aim: Find out who is in the wheelchair.]*  
-It's the lady for Eyes. She hasn't turned round.  
+It's the lady for the eye clinic. She hasn't turned round.  
 Berit: Odile?  
 Odile: I was told that it was your knee. I've been listening to you since six, and that's two good knees.  
 Odile Rask made Inward. She's eighty-three now, and she can hardly see.  
@@ -294,9 +302,9 @@ Odile Rask made Inward. She's eighty-three now, and she can hardly see.
 Odile: Right for what?  
 Berit: For you.  
 Odile: I'm not in it. I only made it. Ask somebody who has to do it.  
-Sunniva: Well, don't look at me. I've got two nights left, and a shoulder that won't go into a coat.  
+Sunniva: Well, don't look at me. I've got two nights left before I retire, and a shoulder that won't go into a coat.  
 *[Aim: Decide how Ebb will be done on the stage.]*  
-Sunniva: Tell me I needn't.  
+Sunniva: Tell me I needn't dance it.  
 Berit: Do you want me to?  
 Sunniva: I want to hear what it sounds like.  
 
@@ -310,10 +318,10 @@ Berit: On the other one.
 Sunniva: People will hear me land.  
 Berit: Yes. They will.  
 Sunniva: I've told two thousand women that they could do it. It's a horrible thing to say to somebody.  
-The porters turn their backs. She lets go, and for five breaths there's nobody in that uniform at all.  
+The porters turn their backs, and Sunniva walks into the middle.  
 *[She watches: ebb-restored]*  
 *[Aim: Watch Ebb, as it was.]*  
-She comes down on her left hand, and then on her right. She stays there till the air comes back.  
+She does all five breaths, and comes down on her left hand, and then on her right. She stays there till the air comes back.  
 Odile: One of your hands came down before the other, Sunniva.  
 Sunniva: The other one's retiring.  
 Berit: It was a pity that you cancelled Inward, Odile.  
@@ -331,6 +339,7 @@ Sunniva: I was asleep. I'd had the wrong tin.
 
 Odile: No. Well. I might have rung somebody.  
 The lift opens. Oskar takes the brake off, and turns her round to go in backwards.  
+*[Aim: Talk to Odile before the lift goes.]*  
 Odile: Did you use my note, at least?  
 Berit: I never understood it. "Take it inward."  
 Odile: That's only half of it.  
