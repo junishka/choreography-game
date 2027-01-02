@@ -128,11 +128,16 @@ export class Phrase5 {
 
   go(dt) {
     const H = this.asked(this.p), id = this.cue || this.follow, sc = id && this.w.sound.playing(id) ? this.w.sound.score : null;
+    const q = way(this.p), g = this.grace ?? HALF, nextOut = q >= 8.7 ? outAt(nine(this.p) + 1) : q < g ? outAt(nine(this.p)) : 0;
+    const preFull = this.running && !this.auto && !this.heart && this.held('space') && !(this.soonAt > this.p) && nextOut > this.p0 - .01 && nextOut < this.p1 - .1 ? nextOut : 0;
     if (H) {
       if (!this.hang || this.hang.what !== H.what || this.hang.n !== H.n) { this.hang = { ...H, t: 0 }; if (!/lead|let/.test(H.what)) { this.hung[H.what + H.n] = 1; this.say(H.what, this.p); } }
       if (this.running && sc && !this.musicHeld) { this.musicHeld = 1; this.waitResume = null; this.hangBreath = H.what === 'full' || H.what === 'empty' ? H.n : null; sc.wait(); }
       this.hang.t += dt; this.speed *= Math.exp(-9 * dt); if (this.speed < .02) this.speed = 0; /* she comes to rest and doesn't stop dead */
-    } else { if (this.musicHeld) { this.musicHeld = 0; const at = this.hangBreath != null ? this.hangBreath - this.p0 : Math.ceil(this.p - this.p0); this.hangBreath = null; const res = sc?.go({ by: 'pulse', at }); if (res != null) this.waitResume = { until: res, at }; } this.hang = null; const hurry = this.rough > this.p ? 1.7 : 1; this.speed += (hurry - this.speed) * (1 - Math.exp(-(this.speed < hurry ? 11 : 5) * dt)); }
+    } else if (preFull) {
+      if (sc && !this.musicHeld) { this.musicHeld = 1; this.waitResume = null; this.hangBreath = preFull; sc.wait(); }
+      this.hang = null; const hurry = this.rough > this.p ? 1.7 : 1; this.speed += (hurry - this.speed) * (1 - Math.exp(-(this.speed < hurry ? 11 : 5) * dt));
+    } else { if (this.musicHeld) { this.musicHeld = 0; const at = this.hangBreath != null ? this.hangBreath - this.p0 : Math.ceil(this.p - this.p0), wasHang = !!this.hang; this.hangBreath = null; const res = sc?.go({ by: 'pulse', at }); if (res != null && (wasHang || this.p - this.p0 >= at)) this.waitResume = { until: res, at }; } this.hang = null; const hurry = this.rough > this.p ? 1.7 : 1; this.speed += (hurry - this.speed) * (1 - Math.exp(-(this.speed < hurry ? 11 : 5) * dt)); }
     const d = this.hang ? 0 : clamp(this.beat(), -.65 * dt / this.pace, .55 * dt / this.pace); let p = this.p + Math.max(0, dt / this.pace * this.speed + d);
     if (this.hang) p = Math.min(p, this.hang.stop ??= this.p + .3); if (this.rough && p >= this.rough) { this.rough = null; this.speed = 1; }
     if (this.state === 'lead' && p >= this.p0) { this.state = 'run'; this.music(); if (TUNE.pressMode && way(this.p0) >= 5) this.virtual.space = this.virtual.space || false; }
