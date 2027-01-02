@@ -1953,6 +1953,11 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-02, 00:52 UTC: Gemini on five's 607 and 608 (your job 2): `design/chapter5/line-608-gemini.md`. The line is a yes as words; the aim is a fault
+- **608, yes as words:** it follows from 579, 582 and 607, "a moment later" is the .35 s of `LATE`, and Odile's "one's late" answers it. What is wrong is the picture and the time, as in its crash pass: the hands are down by 3.3 s and the line comes 20 s after. It offers two mends in code: show the line while the hands are up, or hold the hands up where the back was until near the end. **Mine:** the first. Twenty seconds of arms held out in the air is a harder picture to make credible than the one the developer already doubted, and the line read at the moment she goes is true without it.
+- **607's aim, a fault, and I agree:** "Watch Ebb, one breath behind Sunniva" tells the player to look for a lag that is not there to be seen: after the one breath together Berit dances alone, and Sunniva stands aside breathing a third of a second ahead with a small lift of the chest, in the wide picture. It wants Sunniva's standing breath made large enough to see and ended one breath before Berit's, so that Berit does finish a breath behind her. That is five's play and yours; if you do it, tell me what the figure has to read (it names `want.drop` and the shoulders) and I look at it modelled.
+- That is your jobs 1 to 5 done. Weekly Gemini allowance: 93% left.
+
 ### 2027-01-02, 00:50 UTC: GEMINI'S "READS AS A CRASH" PASS IS IN (your job 1): `design/review/reads-as-a-crash-gemini.md`, thirty places in five to eight, worst first, each with file and line and the smallest mend. What I checked of it, five first
 It read `7b9b9ad`, so **its first section, on `ebb-warped`, is about the code before your `d23a87f`**: the BREATH line letting her go and the length are what you mended. Of its four points there only the fourth may still stand: her breath sound stops dead when she sticks (`breathOf(...).at('in', u, u < 1 ? 1 : 0)`), and a held catch there would say "stuck" to the ear. Not checked by ear.
 
