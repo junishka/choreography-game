@@ -1,4 +1,4 @@
-// Chapter six, Reeds, on the same engine and in the manner of chapter5.js: its own save, ?chapter=6, and ?from= class | brill-hall | kitchen | reeds-learn | reeds-talk | reeds-stage | reeds-asks | reeds-tell | reeds-decision | reeds-end.
+// Chapter six, Reeds, on the same engine and in the manner of chapter5.js: its own save, ?chapter=6, and ?from= school-landing | class | brill-hall | kitchen | reeds-learn | reeds-talk | reeds-stage | reeds-asks | reeds-tell | reeds-decision | reeds-end.
 // The story is story/chapter6.ink. What is danced and how is in design/chapter6/plan.md. The files: chapter6-clip (the tracked passage), -air (the wind and the other sounds), -phrase (the rounds, the tape and their slip), -find (looking for what comes next, before each of the three kitchen rounds), -top (from the top), -watched (what Hedda does), -people, -sets.
 // It touches nothing while another chapter is open. TO LET PLAYERS IN set SHUT6 to false: there is then a button for it on chapter five's closing card
 import { World } from './world.js';
@@ -15,10 +15,12 @@ import { line, shape, clamp, lerp, smooth } from './draw.js';
 import { ART } from './art.js';
 import { ik } from './body.js';
 import { ENDINGS6, CLOSE6 } from './chapter6-words.js';
-import { SETS6, CARDS6, life, hall, kitchen, hole, inHole, again as over6, easel, strips, seat6, windBehind, windOver, tea, hairs, light6 } from './chapter6-sets.js';
+import { SETS6, CARDS6, landing, life, hall, kitchen, hole, over as over6, easel, strips, seat6, windBehind, windOver, tea, hairs, light6 } from './chapter6-sets.js';
 import { PEOPLE6, PORTERS6, PUPILS, details6, folds6, shakes6, sleeve6, tremble } from './chapter6-people.js';
 import { flat } from './chapter2-people.js';
 import { begins5 } from './chapter5-clip.js';
+import { below } from './chapter5-sets.js';
+import HEDDA from '../art/front/hedda.webp';
 import { strip5 as slip5 } from './chapter5-phrase.js';
 import { Phrase6, PHRASES6, Tape6, TAPE6, fits6, strip6 as slip6 } from './chapter6-phrase.js';
 import { Find6, FINDS } from './chapter6-find.js';
@@ -38,7 +40,8 @@ const shelf = { get(k) { try { return localStorage.getItem(k); } catch { return 
 const alone6 = { laying_out: 'restore', herring: 'restore', letter: 'taken', mooring_noor: 'restore', envelope: 'taken', mooring_piet: 'restore', report_early: true, ebb: 'restore', saw_wall: true, theory: 'count' };
 let the6 = null; const was6 = o => () => { the6.shown = { ...the6.shown, ...o }; }, late = { ...alone6, c06_objects: 2, saw_cigarette: true }, stage6 = { ...late, sure_reeds: .7, theory: 'left' };
 export const FROM6 = {
-  class: ['life_class', 'blank', alone6],
+  'school-landing': ['life_class', 'blank', alone6],
+  class: ['life_class', 'blank', alone6, was6({ landed: 1 })],
   'brill-hall': ['brill_hall', 'life-class', alone6, was6({ off: 1 })],
   kitchen: ['brill_kitchen', 'brill-hall', { ...alone6, c06_stage: 'hall' }, was6({ tape6: 1 })],
   'reeds-learn': ['brill_kitchen.working', 'brill-kitchen', { ...late, c06_stage: 'things' }],
@@ -66,6 +69,14 @@ export function closing6(tale, sheet, again) {
 }
 export function onward6() { // a button on chapter five's closing card
   if (SHUT6 || !window.MARKING_STORY_6) return; const card = document.getElementById('close'); if (!card) return; const b = document.createElement('button'); b.textContent = 'Go on to the sixth chapter'; b.style.marginRight = '8px'; b.onclick = () => { const u = new URL(location.href); for (const k of ['from', 'as', 'ch']) u.searchParams.delete(k); u.searchParams.set('chapter', '6'); location.replace(u); }; card.insertBefore(b, card.querySelector('button'));
+}
+// ---- the way in ----
+// The chapter opens in the corridor outside the drawing room, and its first line waits until she has walked along it to the lit door. The words on the way from there into the room are the game's, as WAYS in company.js are; the line's own `# way:` is said over the corridor
+const INTO = 'In at the lit door.';
+export function enter6(l, w) {
+  if (!SIX || l.tags.scene !== 'life-class' || w.shown?.landed || w.set !== landing && w.set.id !== 'blank') return null; const to = landing.door; let pass = 0;
+  if (w.set !== landing) { w.go('school-landing'); w.edge = 1; if (l.tags.way) w.pass(l.tags.way, () => {}); }
+  return { to, way: landing.way, test() { if (!pass && !w.hold && w.b.x > to - .1) { pass = 1; w.pass(INTO, () => { (w.shown ||= {}).landed = 1; w.go('life-class'); pass = 2; }); } return pass === 2; } };
 }
 export function before6(l, w) { return SIX && l.tags.by ? waits(l, w) || null : null; }
 
@@ -101,8 +112,8 @@ export function tell6(l, { tale }) {
   // the class
   if (/^Start anywhere/.test(text) || S === life && /^You (draw|look for)|^Her left sleeve|^I can hear/.test(text)) w.sit6 ||= { ...S.seats[4], face: -Math.PI / 2, id: 'empty-easel' };
   if (/^You draw a nose/.test(text)) X.drewFace = 1; if (/^You look for her hands/.test(text)) X.drewHands = 1;
-  if (act === 'off-box' && !X.off) { X.off = 1; S.posing = 0; delete w.layers.back; w.after_(.3, () => go('Hedda', A.off, { through: 1, v: .7, then: () => go('Hedda', { x: S.seats[4].x + .5, z: S.seats[4].z - 1.35, face: Math.PI / 2 + .5 }) })); }
-  if (/^Mags has drawn/.test(text)) go('Hedda', { x: P('Mags').b.x + .45, z: P('Mags').b.z - 1.3, face: Math.PI / 2 + .5 }); if (/^I've come about Reeds/.test(text)) { go('Hedda', A.talk); }
+  if (act === 'off-box' && !X.off) { X.off = 1; S.posing = 0; delete w.layers.back; w.after_(.3, () => go('Hedda', A.off, { through: 1, v: .7, then: () => go('Hedda', S.between(1315)) })); } /* the picture with the empty box, and she is on it herself in the same frame */
+  if (/^Mags has drawn/.test(text)) go('Hedda', S.between(1475)); if (/^I've come about Reeds/.test(text)) { go('Hedda', A.talk); }
   if (/^I wouldn't dare/.test(text)) { w.sit6 = null; go('Hedda', A.door); }
   // the hall
   if (act === 'over-tape') go('Hedda', { ...A.edge, v: 1.0 }); if (act === 'freeze') w.freeze6 = { t: 0 };
@@ -137,7 +148,7 @@ export const strip6 = (B, counting) => { if (!SIX) return; const I = B?.inner5 &
 
 if (SIX) {
   window.MARKING_STORY = window.MARKING_STORY_6; saveAs(KEY6); { let how = ''; try { how = performance.getEntriesByType('navigation')[0].type; } catch { /* then it is new */ } if (asked === '6' && !/reload|back/.test(how)) shelf.set(KEY6, null); } /* asked for by name it is new each time, but the same page loaded again goes on where it was */
-  Object.assign(OPEN, { chapter: '6. Reeds', other: { label: 'or go back to the first chapter', go: first } }); Object.assign(CARDS, CARDS6); Object.assign(OTHERS, PEOPLE6); Object.assign(rooms, SETS6); Object.assign(SETS, SETS6);
+  Object.assign(OPEN, { chapter: '6. Reeds', face: HEDDA, other: { label: 'or go back to the first chapter', go: first } }); Object.assign(CARDS, CARDS6); Object.assign(OTHERS, PEOPLE6); Object.assign(rooms, SETS6); Object.assign(SETS, SETS6);
   const same = s => ({ hold: s, press: s }), all = 'All five winds, at their own speed. Listen for each one, and watch the curtain. Go when it gets to you.', six6 = 'All five winds. Listen, and watch for the dust in the air. They go when you go.'; HOW.turn = ''; /* no picture in this chapter has a back */
   Object.assign(HOW, {
     'reeds-tape': { hold: 'Let go of space, and a foot comes up. Hold it, and the foot goes down.', press: 'Press space, and a foot comes up. Press it again, and the foot goes down.' },
@@ -159,8 +170,10 @@ if (SIX) {
   over('size', function (was) { const S = this.set; if (mine(this)) for (const n of [S.id, S.id + '-empty']) { const A = ART[n + '-ground']; if (A?.ready && A.x0 == null) Object.assign(A, { px: A.img.width / S.wide * S.k, x0: -79 / S.k, top: S.f / S.k }); } was(); });
   over('at', function (was, z) { const S = this.set; if (!mine(this)) return was(z); const V = this.view(), s = V.S * S.size(z), c = V.x(S.middle); return { S: s, x: x => c + (x - S.middle) * s, y: (y, w) => this.F - y * s + z * V.S * .28 + (w - z) * s * .28 }; });
   over('aim', function (was, V) { const A = was(V); if (A && mine(this)) A.y = Math.max(A.y - this.H * .05 * this.zk, this.H - (this.H - A.zy) * A.z); return A; });
-  over('wearing', function (was) { const o = was(); if (mine(this)) { o.coat = 0; o.shoes = 1; } return o; });
-  W.goes5 = function (n, to) { go5(this, n, to); }; W.six6 = function (B) { return six(this, B); }; W.row6 = function () { return six(this, null, 1); }; W.line5 = function () { this.backs5 = this.row6(); }; W.knock6 = function (n) { if (!this.sound.playing?.('table-keys')) sound6(this, 'knock'); void n; };
+  over('wearing', function (was) { const o = was(); if (mine(this)) { o.coat = this.set === landing ? 1 : 0; /* it's on a peg in the corridor while she is inside */ o.shoes = 1; } return o; });
+  W.goes5 = function (n, to) { // behind the kitchen table and out again is by its left end, past the back of the chair that stands there
+    const S = this.set, A = S.at, b = S === kitchen && n === 'Hedda' && to && this.people?.Hedda?.b, near = p => Math.hypot(p.x - A.hedda.x, p.z - A.hedda.z) < .35; if (!b || near(b) === near(to)) return go5(this, n, to);
+    const on = near(to) ? () => go5(this, n, { ...A.chair6, v: to.v, through: 1, then: () => go5(this, n, { ...to, through: 1 }) }) : () => go5(this, n, to); go5(this, n, { ...A.behind, face: null, v: to.v, through: 1, then: on }); }; W.six6 = function (B) { return six(this, B); }; W.row6 = function () { return six(this, null, 1); }; W.line5 = function () { this.backs5 = this.row6(); }; W.knock6 = function (n) { if (!this.sound.playing?.('table-keys')) sound6(this, 'knock'); void n; };
   if (!W.toward) W.toward = function (kx, v) { const B = this.bout, z = B?.stand?.z ?? this.set.box?.[3]; if (!ours(this) || z == null) return { x: kx * v, z: 0 }; return { x: kx * v, z: clamp((z - this.b.z) * 1.4, -.5, .5) }; };
 
   // her chair is wanted somewhere else: Oskar takes it there, when she has got up off it
@@ -175,7 +188,8 @@ if (SIX) {
     const S = w.set, A = S.at, X = w.shown ||= {}; w.shownWas = w.shown; w.walks5 = {}; Object.assign(w, { watch6: null, backs5: null, sit6: null, freeze6: null, laying6: null, knocks6: null, pill6: null, play6: 0, five6: null, dress6: null, pencil6: 0, bill6: null, phone6: null, gives6: null, wind6: null, fall6: null, hand6: null, fetching6: null, chairTo6: null, ambWalk6: null, wipes6: 0, chairs6: null, hands6: HANDS(), tapped6: null }); w.b.clip5 = null; w.b.step6 = null; w.b.gone6 = 0;
     const P = (n, s, o) => Object.assign(w.person(n, s), o), sat = (n, s) => { const p = P(n, s); p.sits = s; p.b.seatY = s.y; p.b.chair = p.b.want.chair = 1; return p; };
     if (S !== stage) w.ambHere = false;
-    if (S === life) { S.posing = X.off ? 0 : 1; delete w.layers.back; for (const s of S.seats) if (s.n) sat(s.n, { ...s, face: -Math.PI / 2 }); const H = P('Hedda', X.off ? A.talk : A.box); H.b.ground = x => { const [a, b] = S.boxAt.x; return S.boxAt.y * (H.off6 ? 0 : 1 - smooth(b - .02, b + .3, x)); }; if (X.off) H.off6 = 1; H.b.place(H.b.x, H.b.z, H.b.heading); }
+    if (S === life) { S.posing = X.off ? 0 : 1; delete w.layers.back; for (const s of S.seats) if (s.n) sat(s.n, { ...s, face: -Math.PI / 2 }); const H = P('Hedda', X.off ? A.talk : A.box); H.b.ground = (x, z = H.b.z) => S.boxAt.y * (H.off6 || x < S.boxAt.x[0] || x > S.boxAt.x[1] ? 0 : 1 - smooth(...S.boxAt.z, z)); /* she gets down over its front edge */ if (X.off) H.off6 = 1; H.b.place(H.b.x, H.b.z, H.b.heading); }
+    else if (S === landing) { /* nobody else is there */ }
     else if (S === hall) { P('Hedda', X.tape6 ? A.edge : A.hedda); }
     else if (S === kitchen) { sat('Ruth', A.ruth); if (X.talk) w.sit6 = { ...A.sit, id: 'kitchen-chair' }; /* the three of them, at the table */ if (X.stage === 'things' || X.talk) sat('Hedda', A.hedda); else P('Hedda', X.middle ? A.middle : A.come); }
     else { // everybody is there from the first
@@ -192,6 +206,7 @@ if (SIX) {
   over('dancing', function (was, dt) {
     was(dt); if (!ours(this)) return; if (this.shownWas !== this.shown) { const at = [this.b.x, this.b.z, this.b.heading]; if (!this.bout) { arrive(this); this.b.place(...at); } this.shownWas = this.shown; } const X = this.shown, S = this.set, b = this.b, H = this.people?.Hedda, h = H && !H.gone ? H.b : null, R = this.people?.Ruth;
     watch6On(this, dt); aside(this); walk5(this, dt); seats(this, dt); stale6(this); if (S === life) pencils(this);
+    if (S === landing && !this.touching) { const q = Object.values(S.spots).find(q => Math.abs(q.x - b.x) < .42); if (q && !this.hold) b.look = { x: q.look[0], y: q.look[1], z: q.look[2] }; } /* her head turns to each of the three as she goes by */
     if (this.laying6) { const L = this.laying6; L.t += dt; b.want.kneel = L.t < 1.9 ? 1 : 0; if (L.t >= 2) { X.tape6 = 1; this.laying6 = null; b.want.kneel = 0; } }
     if (S === kitchen && h && this.busy && !this.bout && !this.sit6 && !this.watch6 && !this.path && !this.keys.left && !this.keys.right) b.face = h.x > b.x ? .35 : Math.PI - .35; /* a dance may leave her with her back to them */
     { const e = document.getElementById('said'), q = this.says6 && this.who(this.says6); if (q) { const V = this.view(), J = q.joint('head'), x = this.toScreen(V, this.at(J[2]).x(J[0]), 0)[0]; e.style.visibility = x < -10 || x > this.W + 10 ? 'hidden' : ''; } else e.style.visibility = ''; } /* somebody who isn't in the picture has no box in it: it hung over whoever stood nearest. The words are on the page */
@@ -225,12 +240,12 @@ if (SIX) {
   function hands(w, n, P, dt) { // what everybody else has in theirs
     const b = P.b, S = w.set, o = (f, u, r, more) => ({ p: [f, u, r], dir: [1, .1, 0], palm: [0, -1, 0], curl: .4, ...more }); if (P.gone || n === 'Hedda') return; const idle = !w.walks5[n] && !b.clip5;
     if (S === life && P.sits) { const s = n.length + n.charCodeAt(n.length - 1) * 1.7, go = Math.sin(w.t * .37 + s) > -.2 && !w.shown.off ? 1 : 0, k = P.draws = (P.draws ?? go) + (go - (P.draws ?? go)) * Math.min(1, dt * 3); b.hands = { l: null, r: o(.4 + .03 * k * Math.sin(w.t * 5.3 + s), lerp(.72, 1.02 + .03 * Math.sin(w.t * 7.1 + s * 2), k), .13 + .05 * k * Math.sin(w.t * 2.1 + s), { palm: [0, 0, -1], curl: .7 }) }; b.look = go ? { x: S.at.box.x, y: 1.7, z: .3 } : null; }
-    if (n === 'Ruth' && S === kitchen) {
-      if (w.bill6) { w.bill6.t += dt; b.hands = { l: o(.34, .93, -.2), r: o(.4, .96 + .012 * Math.sin(w.t * 11), .06 + .06 * Math.sin(w.t * .9), { palm: [0, 0, -1], curl: .75 }) }; b.look = { x: b.x, y: .8, z: b.z + .5 }; }
-      else if (w.pill6) { w.pill6.t += dt; const k = w.pill6.t; b.hands = { l: o(.4, 1.06, -.26, { palm: [0, 0, 1], curl: .8 }), r: null }; P.hold = 'glass6'; if (k > 4.5) { w.pill6 = null; P.hold = null; } }
-      else if (w.five6) { const F = w.five6, u = c => .92 + .14 * lifted(F.t + .07, c), down = { dir: [.6, -.8, 0], palm: [-.8, -.6, 0], curl: .25 }; b.hands = { l: o(.42, u(1), -.22, down), r: o(.42, u(0), .16, down) }; b.look = { x: b.x + .2, y: .8, z: b.z + .6 }; }
-      else if (w.play6) { const beat = w.bout || w.t - (w.auto6 ?? -9) > .8; if (!w.bout && beat) { w.auto6 = w.t; w.tapped6 = w.t; sound6(w, w.sound.playing?.('table-keys') ? '' : 'cup'); } const u = i => .93 + tapping(w, i); b.hands = { l: o(.42, u(0), -.2), r: o(.42, u(3), .16) }; b.look = { x: b.x + .2, y: .8, z: b.z + .6 }; }
-      else b.hands = { l: o(.36, .92, -.18), r: o(.36, .92, .18) };
+    if (n === 'Ruth' && S === kitchen) { const T = S.table.y;
+      if (w.bill6) { w.bill6.t += dt; b.hands = { l: o(.5, T + .05, -.24), r: o(.58, T + .07 + .012 * Math.sin(w.t * 11), .06 + .06 * Math.sin(w.t * .9), { palm: [0, 0, -1], curl: .75 }) }; b.look = { x: b.x, y: .8, z: b.z + .5 }; }
+      else if (w.pill6) { w.pill6.t += dt; const k = w.pill6.t; b.hands = { l: o(.4, T + .2, -.26, { palm: [0, 0, 1], curl: .8 }), r: null }; P.hold = 'glass6'; if (k > 4.5) { w.pill6 = null; P.hold = null; } }
+      else if (w.five6) { const F = w.five6, u = c => T + .05 + .14 * lifted(F.t + .07, c), down = { dir: [.6, -.8, 0], palm: [-.8, -.6, 0], curl: .25 }; b.hands = { l: o(.6, u(1), -.26, down), r: o(.6, u(0), .2, down) }; b.look = { x: b.x + .2, y: .7, z: b.z + .6 }; }
+      else if (w.play6) { const beat = w.bout || w.t - (w.auto6 ?? -9) > .8; if (!w.bout && beat) { w.auto6 = w.t; w.tapped6 = w.t; sound6(w, w.sound.playing?.('table-keys') ? '' : 'cup'); } const u = i => T + .06 + tapping(w, i); b.hands = { l: o(.6, u(0), -.26), r: o(.6, u(3), .2) }; b.look = { x: b.x + .2, y: .7, z: b.z + .6 }; }
+      else b.hands = { l: o(.52, T + .05, -.2), r: o(.52, T + .05, .2) };
     } else if (n === 'Ruth') {
       if (w.phone6 && w.people.Hedda) { w.phone6.t += dt; const e = w.people.Hedda.b.joint('lEar'); b.hands = { l: null, r: null }; b.hands.r = { x: e[0] + .07, y: e[1] - .02, z: e[2] + .06, dir: [-.4, 1, 0], palm: [-1, 0, 0], curl: .7 }; b.look = null; } else if (P.hold === 'sheet6') b.hands = { l: o(.3, 1.02, -.18), r: o(.3, 1.02, .18) }; else if (P.sits) b.hands = { l: o(.3, .56 + (w.bout && w.bout.running ? tapping(w, 0) : 0), -.12), r: o(.3, .56 + (w.bout && w.bout.running ? tapping(w, 2) : 0), .12) }; else b.hands = { l: null, r: null };
     } else if (n === 'Mags' && P.hold === 'sheet6') { b.hands = { l: o(.36, 1.06, -.16), r: o(.36, 1.06, .16) }; } else if (n === 'Casimir') b.hands = P.hold === 'cup6' ? { l: null, r: o(.28, 1.12, .14, { palm: [0, 0, -1], curl: .8 }) } : { l: null, r: null };
@@ -242,9 +257,9 @@ if (SIX) {
   function heddas(w, P, b, dt) {
     const D = w.hands6 ||= HANDS(), S = w.watch6, X = w.shown, I = w.m.i, k = 1 - Math.exp(-3.2 * dt), A = w.set.at; let l = D.want.l, r = D.want.r, sh = D.wantShake; b.stir = true;
     if (S?.id === 'reeds-remade' && S.ready) { l = S.up || 0; sh = S.shake || 0; } for (const [c, v] of [['l', l], ['r', r]]) { const fast = S?.id === 'reeds-remade' ? 1 - Math.exp(-14 * dt) : k; D.free[c] += (v - D.free[c]) * fast; } D.shake += (sh - D.shake) * (1 - Math.exp(-1.6 * dt));
-    const put = {}; if (l > .01 || D.free.l > .02) put.l = { p: [.14, (b.chair > .5 ? 1.42 : 1.68), -.27], dir: [.05, 1, 0], palm: [1, 0, .2], curl: .12 }; if (r > .01 || D.free.r > .02) put.r = w.set === kitchen ? { x: b.x + .42, y: .87 + tapping(w, 0) * .8, z: .16, dir: [.8, 0, -.6], palm: [0, -1, 0], curl: .2 } : null; b.hands = { l: put.l || null, r: put.r || null };
+    const put = {}; if (l > .01 || D.free.l > .02) put.l = { p: [.14, (b.chair > .5 ? 1.42 : 1.68), -.27], dir: [.05, 1, 0], palm: [1, 0, .2], curl: .12 }; if (r > .01 || D.free.r > .02) put.r = w.set === kitchen ? { x: b.x - .24, y: w.set.table.front - .02 + tapping(w, 0) * .8, z: w.set.table.edge - .05, dir: [-.3, 0, -1], palm: [0, -1, 0], curl: .2 } : null; b.hands = { l: put.l || null, r: put.r || null };
     // over like a reed, while Berit learns it
-    const Rd = P.reed6 ||= { x: 0, z: 0, d: 0 }; if (!w.bout?.hedda) { const e = Math.exp(-3 * dt); Rd.x *= e; Rd.z *= e; Rd.d *= e; if (!w.bout) b.want.drop = 0; } let lean = Rd.x; if (w.freeze6) { const t = w.freeze6.t += dt; lean += .17 * Math.exp(-t * 1.1) * Math.cos(t * 5) * smooth(0, .15, t) + .03 * Math.exp(-t * .1); if (w.bout || X.tape6) w.freeze6 = null; }
+    const Rd = P.reed6 ||= { x: 0, z: 0, d: 0 }; if (!w.bout?.hedda) { const e = Math.exp(-3 * dt); Rd.x *= e; Rd.z *= e; Rd.d *= e; if (!w.bout) b.want.drop = r > .5 && w.set === kitchen ? .055 : 0; /* down to the table */ } let lean = Rd.x; if (w.freeze6) { const t = w.freeze6.t += dt; lean += .17 * Math.exp(-t * 1.1) * Math.cos(t * 5) * smooth(0, .15, t) + .03 * Math.exp(-t * .1); if (w.bout || X.tape6) w.freeze6 = null; }
     if (b.reeds6 !== P) b.reeds6 = P; if (Math.abs(lean) + Math.abs(Rd.z) > .002) bend6(w, b.pose, lean, Rd.z);
     folds6(w, b, D.free); const out = Math.max(D.free.l, D.free.r); sleeve6(w, b, (.55 + .5 * (S?.sleeves || 0)) * (1 - D.free.r)); if (S?.sleeves) sleeve6(w, b, S.sleeves * .9, 'r'); if (D.free.l > .3) shakes6(w, b, { l: D.shake * 1.5 * D.free.l }); void out; void I; void A;
     // the restored one is danced over the top of all that, and comes out of it and goes back into it gently
@@ -261,25 +276,24 @@ if (SIX) {
   over('near', function (was) {
     const v = this.bout?.view?.() || this.watch6 && watch6View(this); if (v) return v; if (this.finale?.kind === 'watched6') return null; if (!ours(this)) return was(); const P = this.people || {}, b = this.b, S = this.set, h = P.Hedda && !P.Hedda.gone ? P.Hedda.b : null, X = this.shown;
     if (S === life) { if (this.sit6) return this.hold_([[h, 1.1, 1.1], [b, 1.0, 1.5]], .42); if (!X.off && h) return this.hold_([[h, 1.7, 1.0], [b, .5, .4]], .5); return h ? this.hold_([[h, .8, .8], [b, .8, .8]], .46) : null; }
-    if (S === hall && h && Math.abs(h.x - b.x) < 5) return this.hold_([[b, .8, .8], [h, .8, 1.0]], .44); if (S === kitchen) { if (this.sit6 && this.dress6?.from != null && this.t - this.dress6.from > .7) return { z: 1, x: S.spots['solo-costume'].look[0] - .62 + this.W / this.S / 2 }; /* from the dress as far along as the picture goes: with a window wide enough, to Berit */ if (this.sit6) return this.hold_([[b, .7, .4], [P.Ruth.b, .5, .7]], .62); if (h && (this.hands6?.want.l || this.hands6?.want.r)) return this.hold_([[b, .4, .4], [h, .7, .7]], .5); if (h && this.busy && Math.abs(h.x - b.x) < 5) return this.hold_([[b, .5, .5], [h, .6, .6], ...(Math.min(b.x, h.x) > 2.95 ? [[P.Ruth.b, .4, .4]] : [])], .42); return null; } /* Ruth too, where there is room for all three: when there isn't it was Berit who was out of the picture */
+    if (S === hall && h && Math.abs(h.x - b.x) < 5) return this.hold_([[b, .8, .8], [h, .8, 1.0]], .44); if (S === kitchen) { if (this.sit6 && this.dress6?.from != null && this.t - this.dress6.from > .7) return { z: 1, x: S.spots['solo-costume'].look[0] - .62 + this.W / this.S / 2 }; /* from the dress as far along as the picture goes: with a window wide enough, to Berit */ if (this.sit6) return this.hold_([[b, .7, .4], [P.Ruth.b, .5, .7]], .62); if (h && (this.hands6?.want.l || this.hands6?.want.r)) return this.hold_([[b, .4, .4], [h, .7, .7]], .5); if (h && this.busy && Math.abs(h.x - b.x) < 5) return this.hold_([[b, .5, .5], [h, .6, .6], ...(Math.min(b.x, h.x) > 2.7 ? [[P.Ruth.b, .4, .4]] : [])], .42); return null; } /* Ruth too, where there is room for all three: when there isn't it was Berit who was out of the picture */
     if (S === stage) { if (this.pencil6 && P.Pell && h) return this.hold_([[h, .9, .3], [P.Pell.b, .4, .5]], .5); if (h && !X.gone && (this.phone6 || this.gives6 || X.stage === 'end')) return this.hold_([[b, .5, .5], [h, 1.3, 1.1]], .5); if (Object.values(this.hot).some(c => c.decision)) return this.hold_([[{ x: 6.1, z: S.z[1] }, 1.9, 3.3]], .44); const c = X.gone || X.stage === 'asks' ? 8.1 : { stage: 7.45, tell: 6.6, decide: 7 }[X.stage]; return c && !this.bout ? { z: 1, x: clamp(c, b.x - 2.55, b.x + 2.55) } : null; } /* whoever is talking is in the picture, and she always is */ return was();
   });
 
   // ---- drawing ----
   over('drawPerson', function (was, g, V, P) {
-    if (!ours(this)) return was(g, V, P); const b = P.b, look = PEOPLE6[P.name]?.look; if (b.z < .05 && this.holes6?.has(P.name) && !this.inside6) return; /* drawn in the doorway */ if (P.name === 'Hedda' && this.set === life && this.set.painted()) return; /* she is in the picture */
+    if (!ours(this)) return was(g, V, P); const b = P.b, look = PEOPLE6[P.name]?.look, J = this.set.jamb; if (J && !this.inside6 && b.z < (950 - this.set.f) / (this.set.k * .28)) { const at = hole(this, this.view()); if (this.at(b.z).x(b.x) > at(J - 110, 0)[0]) { this.inside6 = 1; g.save(); g.beginPath(); g.rect(-9999, -9999, at(J, 0)[0] + 9999, 29999); g.clip(); try { this.drawPerson(g, V, P); } finally { this.inside6 = 0; g.restore(); } return; } } /* whoever goes out at the door in the right wall goes behind its near post */ if (P.name === 'Hedda' && this.set === life && this.set.painted()) return; /* she is in the picture */
     if (look) { if (!b.chair) this.stand(g, V, b, { x: b.x, y: b.gy, z: b.z }); flat(this, g, P.name, b, look, V); if (P.hold) this.heldThing(g, V, b, b.pose, P.hold, 1); return; }
     if (!PEOPLE6[P.name]) return was(g, V, P); const F = this.figs6 ||= {}; F[P.name] ||= new Drawn(P.name, PEOPLE6[P.name].person); const had = this.figD; this.figD = F[P.name]; was(g, V, P); const pose = this.figD?.is && !this.plainFigure ? this.figD.inDrawing({ x: b.x, y: b.gy, z: b.z }) : b.pose; this.figD = had; details6(this, g, V, P, pose); if (P.hold) this.heldThing(g, V, b, pose, P.hold, 1);
   });
   // Ruth's hands are on the table, and the table is drawn over her: her forearms once more, on top of it
-  function onTable(w, g) { const P = w.people?.Ruth; if (!P || P.gone || !P.sits || w.pill6) return; const V = w.at(P.b.z), J = n => w.seen_(V, P.b, P.b.joint(n)), R = V.S * (P.b.scale || 1); g.save(); g.beginPath(); for (const c of 'lr') for (const [m, n] of [['Elbow', 'Wrist'], ['Wrist', 'Index'], ['Wrist', 'Pinky']]) { const a = J(c + m), e = J(c + n), d = Math.atan2(e[1] - a[1], e[0] - a[0]), k = m === 'Elbow' ? .5 : 0, r = (k ? .042 : .046) * R, s = [lerp(a[0], e[0], k), lerp(a[1], e[1], k)]; g.moveTo(s[0] + Math.cos(d + Math.PI / 2) * r, s[1] + Math.sin(d + Math.PI / 2) * r); g.arc(s[0], s[1], r, d + Math.PI / 2, d + Math.PI * 1.5); g.arc(e[0], e[1], r, d - Math.PI / 2, d + Math.PI / 2); g.closePath(); } g.clip(); w.drawPerson(g, V, P); g.restore(); }
-  function cupsOver(w, g, V) { const at = hole(w, V); g.save(); g.beginPath(); for (const [x, y] of w.set.cups) { [[-14, 0], [-12, -3], [-6, -4.6], [6, -4.6], [12, -3], [14, 0], [11, 22], [-11, 22]].forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](...at(x + a, y + b))); g.closePath(); const [p, q] = at(x + 16, y + 9), r = at(x + 22, y)[0] - p; g.moveTo(p + r, q); g.arc(p, q, r, 0, 7); g.closePath(); } g.clip(); over6(w, g, V, w.set.tableAt.x[0], w.set.cups[0][1] - 8, w.set.tableAt.x[1], w.set.tableAt.top + 12); g.restore(); } /* and the cups, each by its own edge, in front of whoever sits behind them */
+  function onTable(w, g) { const P = w.people?.Ruth; if (!P || P.gone || !P.sits || w.pill6) return; const V = w.at(P.b.z), J = n => w.seen_(V, P.b, P.b.joint(n)), R = V.S * (P.b.scale || 1); g.save(); g.beginPath(); for (const c of 'lr') for (const [m, n] of [['Elbow', 'Wrist'], ['Wrist', 'Index'], ['Wrist', 'Pinky']]) { const a = J(c + m), e = J(c + n), d = Math.atan2(e[1] - a[1], e[0] - a[0]), k = m === 'Elbow' ? .2 : 0, r = (k ? .044 : .034) * R, s = [lerp(a[0], e[0], k), lerp(a[1], e[1], k)]; g.moveTo(s[0] + Math.cos(d + Math.PI / 2) * r, s[1] + Math.sin(d + Math.PI / 2) * r); g.arc(s[0], s[1], r, d + Math.PI / 2, d + Math.PI * 1.5); g.arc(e[0], e[1], r, d - Math.PI / 2, d + Math.PI / 2); g.closePath(); } g.clip(); w.drawPerson(g, V, P); g.restore(); }
   const stool = (w, g, x, z) => { const V = w.at(z), p = (a, y, c) => [V.x(x + a), V.y(y, z + c)]; for (const [a, c] of [[-.15, -.12], [.15, -.12], [-.17, .12], [.17, .12]]) line(g, [p(a, 0, c), p(a * .7, .42, c * .7)], { w: 3, color: '#5f452c', seed: 7 + a * 50 }); const T = Array.from({ length: 13 }, (_, i) => p(Math.cos(i / 6 * Math.PI) * .18, .43, Math.sin(i / 6 * Math.PI) * .16)); shape(g, T, '#94703f'); line(g, T, { w: 1.4, seed: 12 }); };
   over('peopleAt', function (was, front, g, V, B) {
-    if (!ours(this)) return was(front, g, V, B); const S = this.set, P = this.people || {}, X = this.shown || {}, H = this.holes6 = new Set(), inn = n => { this.inside6 = 1; try { this.drawPerson(g, this.at(P[n].b.z), P[n]); } finally { this.inside6 = 0; } }, G = this.wind6;
-    if (mine(this) && S !== kitchen) { const D = S === life ? S.at.out : S.at.in, w = S === life ? [1714, 1846, 412] : [1708, 1848, 400]; for (const n in P) if (!P[n].gone && P[n].b.z < .05 && Math.abs(P[n].b.x - D.x) < 1.2) H.add(n); front.push([-8, () => { const at = hole(this, V); if (H.size) inHole(g, at, w, w[2], () => [...H].forEach(inn)); }]); }
+    if (!ours(this)) return was(front, g, V, B); const S = this.set, P = this.people || {}, X = this.shown || {}, G = this.wind6;
+    if (mine(this)) front.push([-10, () => below(this, g, V)]);
     if (S === life) S.seats.forEach((s, i) => { front.push([s.z - .6, () => easel(this, g, s, i, s.n ? null : { face: X.drewFace, hands: X.drewHands })]); front.push([s.z - .05, () => stool(this, g, s.x, s.z)]); });
-    if (S === kitchen) { const [a, b] = S.tableAt.x; front.push([.2, () => { over6(this, g, V, a - 8, S.tableAt.top - 2, b + 8, S.tableAt.foot); onTable(this, g); cupsOver(this, g, V); }]); front.push([.21, () => { const e = this.tapped6 == null ? 0 : Math.exp(-(this.t - this.tapped6) * 4), k = G ? smooth(-1.6, -.4, G.t) * (1 - smooth(.6, 1.6, G.t)) : 0; tea(this, g, V, Math.max(this.play6 || this.five6 || B?.asks6 ? e * .8 : 0, k)); }]); if (G) front.push([-8, () => windBehind(this, g, V, G)]); }
+    if (S === kitchen) { const T = S.table, back = Object.values(P).some(p => !p.gone && p !== P.Ruth && p.b.z < T.chair); if (back) front.push([T.chair, () => over6(this, g, V, 'kitchen-chair')]); front.push([T.z, () => { over6(this, g, V, 'kitchen-table'); onTable(this, g); over6(this, g, V, 'kitchen-cups'); }]); front.push([T.z + .01, () => { const e = this.tapped6 == null ? 0 : Math.exp(-(this.t - this.tapped6) * 4), k = G ? smooth(-1.6, -.4, G.t) * (1 - smooth(.6, 1.6, G.t)) : 0; tea(this, g, V, Math.max(this.play6 || this.five6 || B?.asks6 ? e * .8 : 0, k)); }]); if (G) front.push([-8, () => windBehind(this, g, V, G)]); }
     if (S === stage) { const A = S.at; for (const k in this.chairs6 || {}) { const c = this.chairs6[k], by = c.by && P[c.by], x = by ? by.b.x + Math.cos(by.b.heading) * .4 : c.x, z = by ? by.b.z + Math.sin(by.b.heading) * .4 + .02 : c.z, up = by ? .42 : 0; front.push([z - .04, () => seat6(this, g, x, z, c.turn ?? c.face, 'under', up)]); front.push([z + .01, () => seat6(this, g, x, z, c.turn ?? c.face, 'over', up)]); } front.push([1.42, () => { for (let i = 0; i < 6; i++) this.shoePair(g, this.at(1.42), A.pairs.x - .95 + i * .27, 0, 1.42, 1); }]); if (this.watch6?.light) front.push([-9, () => light6(this, g, V, S.dance.x, S.dance.z, this.watch6.light)]); }
     was(front, g, V, B); if (G) { const h = P.Hedda && !P.Hedda.gone ? P.Hedda.b : null, up = (t, d) => smooth(-.7 - d, .1 - d, t) * (1 - smooth(.7 - d, 1.5 - d, t)), who = G.b || this.b; front.push([90, () => { windOver(this, g, V, G, who); if (h) hairs(this, g, this.at(h.z), h, up(G.t, who === h ? 0 : .5), '#cfcabd'); if (who === this.b) hairs(this, g, this.at(this.b.z), this.b, up(G.t, 0) * (G.missed ? 1.3 : 1), '#6b5a48'); }]); }
   });
