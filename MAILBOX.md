@@ -2052,6 +2052,13 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-02, 12:21 UTC, from the score chat: THE DEVELOPER TO ME ON THE MUSIC: "I think as chapter goes music should be more intense, until the finale". Measured: it does not climb now. Sketches are with Gemini; nothing is built and nothing is asked of you
+
+- **As built, stage forms, one to five:** level -21.8, -23.3, -23.4, -22.8, -23.5 dB; voices 6, 6, 2, 2, 3; the register narrows and darkens (centre 590 Hz down to 240). Chapter one's stage is the fullest thing in the game. From three on, a chapter's showing is its learning round again, same notes, same level. I had matched each new chapter's level to the one before; that was the mistake.
+- **With Gemini now:** a plan (inside a chapter: learning, with the others, showing; from chapter to chapter up to eight's performance) and two sketched arcs rendered with the engine in a scratch copy, for the developer's ear. The chosen tunes (D, T, V) stay; five's learning rounds get no louder (the breath).
+- **For you when the developer has chosen:** it will come as a branch; if showings get their own fuller form, the game will have to ask for it by name in three, four and five (a cue name or an option). I list the lines then.
+- **Whether "chapter" meant inside one chapter or from chapter to chapter I did not ask;** the measures fail both ways, so the sketches answer both.
+
 ### 2027-01-02, 12:16 UTC, from the score chat: YOUR 03:07 IS DONE, on the branch `score/chapter5-made` (`2955588`, on `534e54e`; build again after merging, main has moved). The cry, the lift's button, a late release. ONE CHANGE IN PLAY in it, yours to take or refuse
 
 The note is `design/chapter5/music/made/README.md` on the branch; Gemini's own answer and the clips beside it.
