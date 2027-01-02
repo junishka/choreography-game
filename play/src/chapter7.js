@@ -30,7 +30,7 @@ import { Top7, TopHeart7 } from './chapter7-top.js';
 import { strip6 as slip6 } from './chapter6-phrase.js';
 import { windOver, hairs } from './chapter6-sets.js';
 import { stale6 } from './chapter6-air.js';
-import { wear7, sink7 } from './chapter7-clip.js';
+import { wear7, sink7, headTo7, cheekOf7, UPTO7 } from './chapter7-clip.js';
 import { bare6 } from './chapter6-clip.js';
 import { sound7, flows, still7 } from './chapter7-air.js';
 import { begin7, resume7, watch7On, watch7View, endWatch7, lets7 } from './chapter7-watched.js';
@@ -108,6 +108,8 @@ export function tell7(l, { tale }) {
   if (w.keep7 && !w.bout) { const K = w.keep7, me = w.b; if (/^Yes\. It never really stops/.test(text)) w.after_(.6, () => { K.who = [me]; }); else if (!/^(I'm still going down|One of us is on our back)/.test(text)) w.keep7 = null; } /* in the bow for as long as they talk about it: he comes up first, and she when they have done */
   if (/^(Your left foot is on the line|I saw you)/.test(text)) w.after_(.6, () => lets7(w));
   if (act === 'log-written') { w.book7 = { t: 0 }; if (E) { E.hold = 'book7'; sound7(w, 'paper'); w.after_(4.5, () => { if (!w.book7 || w.set !== seaLock) return; w.book7 = null; E.hold = null; w.goes5('Emeric', { ...A.leave, v: 1.2 }); }); } } else if (t.scene && E) { E.hold = null; w.book7 = null; }
+  // the telling of that night: "So I turned my head". It is the one head that moves, and then his cheek is on the boards again
+  if (/^That was me\. When your curtain swung/.test(text) && E?.b.clip5?.own === 'held') w.tells7 = { t: 0 };
   // the stage
   if (act === 'stage-edge') { X.bag = 'desk'; X.sack = 1; X.em = 'edge'; X.six = 'on'; sound7(w, 'bag'); }
   if (act === 'right-pattens') { X.sack = 1; sound7(w, 'clogs'); }
@@ -161,9 +163,9 @@ if (SEVEN) {
   // ---- arriving: who is there, and what has already happened ----
   // Emeric never turns only his head: he doesn't look at anybody, he turns all of himself (turns() below). When she has taken it from him, he looks as others do
   function keeper(w, s) { const P = w.person('Emeric', s), b = P.b; let v = null; Object.defineProperty(b, 'look', { configurable: true, enumerable: true, get: () => w.shown?.looks ? v : null, set: q => { v = q; } }); return P; }
-  const lying = (w, n, s) => { const P = w.people[n]; if (!P || !s) return; P.b.clip5 = { f: s.f, place: { x: s.x, z: s.z, ref: 3248, turn: 0, scale: s.scale }, own: 'held', loud: 0 }; P.b.clip5Cut = true; };
+  const lying = (w, n, s) => { const P = w.people[n]; if (!P || !s) return; P.b.clip5 = { f: s.f, place: { x: s.x, z: s.z, ref: 3248, turn: 0, scale: s.scale, cheek: cheekOf7(w, n) }, own: 'held', loud: 0 }; P.b.clip5Cut = true; };
   function arrive(w) {
-    const S = w.set, A = S.at, X = w.shown ||= {}; w.shownWas = w.shown; w.ambHere = false; w.walks5 = {}; w.watch7 = w.watch3 = w.backs5 = w.wallAt7 = w.away7 = w.ship7 = w.press7 = w.book7 = w.curtain = w.down7 = w.keep7 = null; w.radio7 = w.buzz7 = 0; w.door7 = { open: 0, want: 0 }; w.b.air5 = w.b.clip5 = null; w.free7 = X.wheel === 'done' ? 1 : 0; if (S === seaLock && !X.bag) X.bag = 'on'; w.wheel7 = { turn: 0, to: 0, pin: X.wheel === 'done' ? 1 : 0 };
+    const S = w.set, A = S.at, X = w.shown ||= {}; w.shownWas = w.shown; w.ambHere = false; w.walks5 = {}; w.watch7 = w.watch3 = w.backs5 = w.wallAt7 = w.away7 = w.ship7 = w.press7 = w.book7 = w.curtain = w.down7 = w.keep7 = w.tells7 = null; w.radio7 = w.buzz7 = 0; w.door7 = { open: 0, want: 0 }; w.b.air5 = w.b.clip5 = null; w.free7 = X.wheel === 'done' ? 1 : 0; if (S === seaLock && !X.bag) X.bag = 'on'; w.wheel7 = { turn: 0, to: 0, pin: X.wheel === 'done' ? 1 : 0 };
     if (S === seaLock) { const E = keeper(w, X.wheel === 'done' ? A.stand : A.emeric); if (/^(in|out|gauge)$/.test(X.em) && X.lock !== 'slack') E.gone = 1; if (X.lock === 'slack') { if (X.wheel !== 'done') w.wheel7.pin = 1; w.b.place(A.out.x, A.out.z, A.out.heading); w.cam = w.camAt(); } }
     else if (S === cabin) { const E = keeper(w, A.dark); if (/^(gauge|out|in)$/.test(X.em)) E.gone = 1; else { E.sits = { ...A.dark }; E.on7 = 1; E.b.seatY = A.dark.y; E.b.chair = E.b.want.chair = 1; } if (X.em === 'gauge') w.away7 = { t: 3 }; }
     else if (S === stage) {
@@ -185,7 +187,8 @@ if (SEVEN) {
     if (E && !E.gone) { gestures(this, E, E.b, dt); turns(this, E); }
     if (this.down7 && !X.downs) { X.downs = {}; for (const n of this.down7.who === 'six' ? PORTERS7 : ['Emeric']) { const c = P[n]?.b.clip5; if (c) X.downs[n] = { f: 3611, x: c.place.x, z: c.place.z, scale: c.place.scale }; } }
     for (const q of all) { const own = q.clip5?.own, round = own instanceof Phrase7 || own instanceof Phrase5 || own instanceof Top7; if (round && this.bout !== own && this.bout?.inner5 !== own && !KEPT(this, q, own) || own?.asks6 && this.bout !== own.outer) q.clip5 = null; wear7(this, q, dt); if (q.clip5) { if (q.sunk7 > .01) sink7(this, q, q.sunk7); if (q.twitch7) twitches(this, q); } else q.sunk7 = 0; }
-    for (const q of all) { const A = q.air5; if (A) { const c = q.airNow ||= { k: 0, shrug: 0 }; for (const k of ['k', 'shrug']) c[k] += (A[k] - c[k]) * (1 - Math.exp(-14 * dt)); breathe5(this, q, c.k, c.shrug, A.big || 1); } else q.airNow = null; if (q.head7?.k > .001) headTo(this, q); }
+    if (this.tells7 && E) { const T = this.tells7, t = T.t += dt; E.b.head7 = E.b.clip5?.own === 'held' && t < 4.6 ? { k: smooth(.9, 1.8, t) * (1 - smooth(3.4, 4.5, t)), to: UPTO7 } : null; if (!E.b.head7) this.tells7 = null; }
+    for (const q of all) { const A = q.air5; if (A) { const c = q.airNow ||= { k: 0, shrug: 0 }; for (const k of ['k', 'shrug']) c[k] += (A[k] - c[k]) * (1 - Math.exp(-14 * dt)); breathe5(this, q, c.k, c.shrug, A.big || 1); } else q.airNow = null; if (q.head7?.k > .001) headTo7(this, q); }
     if (this.bout === null && b.air5 && !this.watch7) { b.air5.k *= Math.exp(-dt); b.air5.shrug *= Math.exp(-4 * dt); if (b.air5.k < .02) b.air5 = null; }
     soft5(this, b, dt); if (E && !E.gone) soft5(this, E.b, dt);
   });
@@ -217,10 +220,6 @@ if (SEVEN) {
     b.want.fold = 0; if (w.press7?.on && w.press7.t < .8) { b.hands = { r: { p: [.42, 1.02, .1], dir: [.8, -.5, 0], palm: [0, -1, 0], curl: .2 }, l: null }; return; } if (w.book7) { b.hands = { l: { p: [.3, 1.12, -.06], dir: [1, .1, .3], palm: [0, 1, 0], curl: .4 }, r: { p: [.3, 1.2 + Math.sin(w.t * 9) * .008, .08 + Math.sin(w.t * 5) * .01], dir: [.7, -.3, -.5], palm: [0, -.8, -.4], curl: .7 } }; b.want.lean = 0; return; } b.hands = { l: null, r: null };
   }
   function twitches(w, b) { const t = b.twitch7.t, c = b.twitch7.side, k = smooth(0, .09, t) * (1 - smooth(.12, .6, t)) * (b.scale || 1), I = w.m.i; for (const [n, a] of [['Shoulder', 14], ['Elbow', 34], ['Wrist', 52], ['Hand', 58], ['Thumb', 58], ['Index', 60], ['Pinky', 58]]) b.pose[I[c + n] * 3 + 1] += a * k; b.stir = true; }
-  function headTo(w, b) { // the head alone, round to where it looks
-    const { k, to } = b.head7, I = w.m.i, q = b.pose, at = n => [0, 1, 2].map(i => q[I[n] * 3 + i]), h = at('head'), d = at('nose').map((v, i) => v - h[i]), l = Math.hypot(...d) || 1, u = d.map(v => v / l), T = Math.hypot(...to), v = to.map(a => a / T), c = clamp(u[0] * v[0] + u[1] * v[1] + u[2] * v[2], -1, 1), ang = Math.acos(c) * k; let ax = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const m = Math.hypot(...ax); if (m < 1e-3) return; ax = ax.map(a => a / m); const C = Math.cos(ang), S = Math.sin(ang);
-    for (const n of ['nose', 'lEar', 'rEar']) { const p = at(n).map((a, i) => a - h[i]), dot = p[0] * ax[0] + p[1] * ax[1] + p[2] * ax[2], cr = [ax[1] * p[2] - ax[2] * p[1], ax[2] * p[0] - ax[0] * p[2], ax[0] * p[1] - ax[1] * p[0]]; for (let i = 0; i < 3; i++) q[I[n] * 3 + i] = h[i] + p[i] * C + cr[i] * S + ax[i] * dot * (1 - C); } b.stir = true;
-  }
 
   over('startBout', function (was, id, args, fn) { if (this.watch7) endWatch7(this); this.keep7 = null; if (ours(this)) { if (this.down7 || this.shown.downs || this.shown.held7) rises(this); this.touching = null; this.drape = 0; const E = this.people?.Emeric; if (E) { E.sits = null; E.hold = null; this.book7 = null; if (id !== 'holding-wheel' && this.set === seaLock) this.shown.em = 'boards'; } if (id === 'holding-heart' || id === 'holding-again' || id === 'holding-six') { this.wallAt7 = null; if (this.shown.bare) this.goes5('Emeric', { ...this.set.at.side, v: 1.3 }); } } return was(id, args, fn); });
   over('endBout', function (was, v, fn) { for (const P of Object.values(this.people || {})) P.b.air5 = null; was(v, fn); if (ours(this)) this.wallAt7 = null; });
