@@ -30,7 +30,7 @@ import { offerAgain } from './again.js';
 import { waits } from './walks.js';
 import { joinWalk5 } from './chapter5-walk.js'; /* the street outside the hospital */
 import { walk5, go5, soft5, step5, at5 } from './chapter5-move.js';
-import { begin5, watch5On, watch5View, endWatch5, WATCHED5 } from './chapter5-watched.js';
+import { begin5, watch5On, watch5View, endWatch5, letsGo, LETS, WATCHED5 } from './chapter5-watched.js';
 import { sound5, stale, breathOf } from './chapter5-air.js';
 
 const Q = new URLSearchParams(location.search), KEY5 = 'marking-play-5-1', OPENED = 'marking-chapter', CARRY5 = 'marking-carry-5', BEGUN5 = 'marking-begun-5'; /* BEGUN5: what had been carried over when the saved game was begun */
@@ -86,6 +86,7 @@ export function before5(l, w, took) {
   if (t.act === 'odile-speaks' && w.people?.Odile && w.chair5 && !w.bout) { X.odile = 1; w.who5 = 'Odile'; w.look5 = w.chair5.x - w.b.x > 2.7; const O = w.people.Odile.b, rests = still(O), hid = () => PORTERS5.some(n => before_(w, n)); if (hid()) toLine(w); return hold(4.5, () => rests() && inView(w, O, .8) && !hid()); } /* she hasn't been looked at before this: the picture goes to her first, with room beside her as there is for all that she says after it. When Berit is too far off for both of them to be in it, it is hers alone until Berit speaks (look5) */ else if (l.who === 'Berit') w.look5 = 0;
   if (/Why is it under my chin/.test(l.text || '') && S && w.lies5 && (w.walks5.Sunniva || w.palm5 || w.wall5)) { const rests = still(S.b); return hold(9, () => rests() && !w.walks5.Sunniva && inView(w, S.b)); } /* when she is at the wall */
   if (/^Did you use my note/.test(l.text || '') && (w.walks5.Oskar || w.wheel5 && w.wheel5.t < WHEEL)) return hold(14, () => !w.walks5.Oskar && (!w.wheel5 || w.wheel5.t >= WHEEL)); /* to take hold of her chair Oskar has to stand between her and us: she speaks when she has been turned round and is in the lift, with him behind her */
+  if (l.who === 'Berit' && w.watch5?.lets < LETS) return hold(LETS + .5, () => !(w.watch5?.lets < LETS)); /* Sunniva has let go of her breath, and stands again before she is answered */
   if (/^It was a pity that you/.test(l.text || '') && w.chair5) w.who5 = 'Odile'; /* it is said to her: the picture goes to the two of them, and is not left with Sunniva who spoke last */
   const C = w.chair5, far = (/^Odile\?$/.test(l.text || '') || /^It was a pity that you/.test(l.text || '')) && C && !w.shown.odileGone && C.x - w.b.x > 2.7; if (far) { if (w.watch5?.done) endWatch5(w); l.tags.until = AIM5.odile; return { test: () => C.x - w.b.x < 2.1, way: [C.x, 1.2, C.z], to: C.x - 1.95 }; }
   const side = l.who === 'Odile' ? .8 : .935; /* she needs room beside her, or what she says is laid over the porters */
@@ -134,7 +135,8 @@ export function tell5(l, { tale }) {
   hears(w, l); if (/^Look at one more thing/.test(t.aim || '') && tale.get('c05_objects') >= 2) t.aim = AIM5.both; /* that was the second of two */
   const act = t.act, X = w.shown ||= {}, A = w.set.at, P = n => w.people?.[n], text = l.text || '', S = P('Sunniva'), go = (n, s, o = {}) => w.goes5(n, { ...s, v: 1.3, ...o });
   if (t.scene || t.learn) w.who5 = null; if (l.who && !l.voice && l.who !== 'Berit') w.who5 = l.who; X.stage = tale.get('c05_stage'); w.dance5 = null; if (t.dance && t.music && t.music !== 'off') { w.dance5 = t.music; delete t.music; } else if (t.music && t.music !== 'off' && t.music !== 'ebb-hum' && t.music !== 'rain-square' && !fits5(w, t.music)) delete t.music;
-  if ((w.watch5?.done || X.remade) && (t.learn || t.act || t.scene || t.dance || /Berit: It was a pity/.test(text) || t.aim === 'Ask Odile why she stopped Inward.' || w.watch5?.id === 'ebb-warped' && l.who)) { endWatch5(w); X.remade = null; if (S && X.odile && t.aim === 'Ask Odile why she stopped Inward.') go('Sunniva', X.talk = w.b.x > A.odile.x ? { ...A.talk } : { x: w.b.x - 1.15, z: 1.55, face: .3 }); /* to where Berit is, and in front of neither of them, nor of a porter. talk: for a page that is opened again after it */ if (S && X.talk && w.b.x > A.odile.x) { const G = w.backs5 || backs(w, X.backs || 'ring'); if (room5(w, G)) for (const n in G.spots) if (P(n) && !P(n).gone) go(n, G.spots[n]); } }
+  if ((w.watch5?.done || X.remade) && (t.learn || t.act || t.scene || t.dance || /Berit: It was a pity/.test(text) || t.aim === 'Ask Odile why she stopped Inward.')) { endWatch5(w); X.remade = null; if (S && X.odile && t.aim === 'Ask Odile why she stopped Inward.') go('Sunniva', X.talk = w.b.x > A.odile.x ? { ...A.talk } : { x: w.b.x - 1.15, z: 1.55, face: .3 }); /* to where Berit is, and in front of neither of them, nor of a porter. talk: for a page that is opened again after it */ if (S && X.talk && w.b.x > A.odile.x) { const G = w.backs5 || backs(w, X.backs || 'ring'); if (room5(w, G)) for (const n in G.spots) if (P(n) && !P(n).gone) go(n, G.spots[n]); } }
+  if (/^There's more, but I can never get out of that bit/.test(text)) letsGo(w); /* she was stuck in it for as long as the page said so */
   if (S && S.sits && /Mind the lamp|Get up\. Get up/.test(text)) S.sits = null;
   // the hall
   if (act === 'lift-opens') { const L = w.lifts5[0]; X.lift = 1; L.want = 1; sound5(w, 'lift'); }
