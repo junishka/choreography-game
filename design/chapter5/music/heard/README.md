@@ -22,7 +22,11 @@
 
 No note of V changed. No take changed.
 
-## Not on this branch: Gemini's proposal for the breath
+## The breath: applied on the developer's word, branch `score/chapter5-breath`
+
+The developer heard the clips in `breath/` and said "Apply the breath" (2 January). `breath-proposal.patch` is applied as it stands to `play/src/chapter5-air.js` on the branch `score/chapter5-breath`, over main `108146b`, and the game built. Recorded again there to the end of `ebb-three`: the breath alone -35.4 dB; under the music 9.1 / 9.5 / 11.2 / 10.9 dB (lying down, `ebb-one`, `ebb-two`, `ebb-three`), as in the trial below; `walked by itself []`, `errors []`. What follows is the proposal as it was written before the yes.
+
+## Gemini's proposal for the breath
 
 `chapter5-air.js` is the cloud session's and the breath is the count of this chapter, so it is a proposal: `breath-proposal.patch` (three places: the three voices' bands lower and narrower with a lowpass cap, the throat's share up, the sweep of the breath out flatter; Berit's level .34 to .58). Gemini's reason: "the breath vanishes during exhale and sounds like surf when exposed". It wrote the lines from the measured spectrum without hearing them, so they were **tried here in a scratch build and recorded**:
 
