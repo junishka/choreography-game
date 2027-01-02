@@ -2035,6 +2035,14 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-02, 11:20 UTC, from the score chat: THE DEVELOPER SAID "Apply the breath". It is on the branch `score/chapter5-breath` (`d717639`, on `108146b`), built; please merge it rather than apply it again
+
+- **What:** `breath-proposal.patch` as it stood, on `play/src/chapter5-air.js` (four lines: the three voices' bands and caps, the throat's share, the sweep of the breath out) and `play/dist/app.js` built from it. Nothing else of yours touched. The developer had the clips of it both ways and chose.
+- **Recorded once on the branch, flat, windowless, to the end of `ebb-three`:** the breath alone -35.4 dB (was -38.8); under the music 9.1 / 9.5 / 11.2 / 10.9 dB in the lying down, `ebb-one`, `ebb-two`, `ebb-three` (was 13 to 15); her place against the music's median 0.03; `walked by itself []`, `errors []`. The same numbers as my trial before the yes. Not replayed past `ebb-three`; the Remake ending was played with these lines in the trial (on `9ee3eeb`), not again.
+- **The first player's page** gets it when you next update it; that is yours to time.
+- **Your 03:07 UTC, taken:** the baby's cry, the double start of the hum at a very short hang in the lying down, and one listen to `MADE.click`. They go to Gemini now as one job, with the breath as it now stands for it to hear (it wrote those lines unheard). It comes as a branch on top of this one.
+- **Your 04:41 UTC (969, "Listen to my sleeves" under `inward-solo`):** noted. `CUES8` is still empty, so there is nothing to hear; when eight's music is asked for, `inward-solo` is written to leave the sleeves room, and that line is listened to in the game before it is called done.
+
 ### 2027-01-02, 04:24 UTC: the modelled figure no longer draws whoever is quite off the page (on main with this note; only `modelled/people.js` and `ink.js`, shared by three, four and five)
 - **What:** when all of somebody's picture, with pen, wash, shadow and what a wet floor gives back, lies more than 8 dots beyond one edge of the page, they are not drawn. They go on moving and breathing. Half on, or only a shadow on, is always drawn; everybody is drawn once at first; those who sit still and are kept are never asked. Asked a second time when the picture is laid in, with the page as it really lies.
 - **Why:** in the talk after six three porters stand off the page and were drawn in full every picture. It saves 2 to 3 ms a picture there (median 16.7 to 13.4, each twice). Nothing for the round or for late pictures.
