@@ -344,7 +344,7 @@ Berit: Not even my head?
 
 // What ended it that night is said here first, and it agrees with Ruth in chapter six: her cue was Berit's foot, and she stopped one round too soon, for a head
 // NEW: pulses 14 to 30. Fourteen of them without a move
-Emeric: Your head least of all. We only turned our heads when you'd come on. That's how Ruth knew that she could stop. # learn: holding-stay kind=phrase with=emeric at=lock-boards # aim: Fold over, and stay. Change hands each time the five comes round, and touch no other key.
+Emeric: Your head least of all. A head only turned when it was over. That's how Ruth knew that she could stop. # learn: holding-stay kind=phrase with=emeric at=lock-boards # aim: Fold over, and stay. Change hands each time the five comes round, and touch no other key.
 
 + [Go on. # learned]
 
@@ -569,9 +569,9 @@ Berit: Then why did Pell bring the curtain down?
 
 Emeric: That was me. When your curtain swung, I wanted to see your face. So I turned my head.
 
-Berit: And nobody turns their head till I'm on.
+Berit: And nobody turns their head till it's over.
 
-Emeric: Ruth saw my head go, and she thought that you were on. She took her hands off the keys.
+Emeric: Ruth saw my head go, and she took it for the end. She took her hands off the keys.
 
 Berit: One too soon. She told me. # beat
 

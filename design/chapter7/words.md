@@ -4,9 +4,9 @@ Counted as chapter three's is: every line of the story, and the answers that Ber
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 2449 | sea-lock 850, lock-cabin 569, weighhouse-stage 1030 |
-| leave | 2448 | sea-lock 850, lock-cabin 569, weighhouse-stage 1029 |
-| remake | 2451 | sea-lock 850, lock-cabin 569, weighhouse-stage 1032 |
+| restore | 2448 | sea-lock 849, lock-cabin 569, weighhouse-stage 1030 |
+| leave | 2447 | sea-lock 849, lock-cabin 569, weighhouse-stage 1029 |
+| remake | 2450 | sea-lock 849, lock-cabin 569, weighhouse-stage 1032 |
 
 In bold is what the player chose, or did.
 
@@ -203,7 +203,7 @@ Emeric: There. The tide isn't going out any more, and it isn't coming in. The ga
 Berit: So what do you do?  
 Emeric: This. Every time the five comes round, you take hold again. Nothing else moves, not even if it itches.  
 Berit: Not even my head?  
-Emeric: Your head least of all. We only turned our heads when you'd come on. That's how Ruth knew that she could stop.  
+Emeric: Your head least of all. A head only turned when it was over. That's how Ruth knew that she could stop.  
 *[Aim: Fold over, and stay. Change hands each time the five comes round, and touch no other key.]*  
 **[She does it: holding-stay]**  
 
@@ -326,8 +326,8 @@ Berit: So I was coming on.
 Emeric: You'd finished it, and you were coming on to do it.  
 Berit: Then why did Pell bring the curtain down?  
 Emeric: That was me. When your curtain swung, I wanted to see your face. So I turned my head.  
-Berit: And nobody turns their head till I'm on.  
-Emeric: Ruth saw my head go, and she thought that you were on. She took her hands off the keys.  
+Berit: And nobody turns their head till it's over.  
+Emeric: Ruth saw my head go, and she took it for the end. She took her hands off the keys.  
 Berit: One too soon. She told me.  
 Emeric: So there was no music, and nobody in the middle, and Pell brought the curtain in. And then your foot came out, under it.  
 At the desk, Pell has stopped looking for the pencil.  
