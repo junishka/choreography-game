@@ -69,13 +69,13 @@ export function breathe5(w, b, k, shrug = 0, big = 1) {
 // ---- on a body ----
 // N.end: the last frame of a dance that is over. The film is cut there too, and she is on her toes in it with her arms out: as wear3() has it in chapter three, a body that has come to that frame is let go of, and comes to rest on its feet. Every dance of the chapter ends so (the developer, 1 January: a dance finishes at rest, and not in the middle of something): whoever says that one is over gives its last frame as the end, whichever frame that is. REST5: how long that takes, and the next line waits for it
 // And it begins at rest as well: whoever counts somebody in puts the dance on them on the last count, and into says how long that is, so that they are in the first shape when it begins
-// b.rest5: the same for a shape that was held and is now let go of. 2: by the one way to rest that the other chapters have (rest.js), one foot after the other
+// b.rest5: the same for a shape that was held and is now let go of. 2: by the one way to rest that the other chapters have (rest.js), one foot after the other. That turns her to the left or to the right, whichever is nearer: b.faces5, if it is set, is the way that she stands instead
 export const REST5 = 1.1, FLOOR5 = 1.5; /* seconds: from her feet, and from lower down than .62 of a metre at the hips */
 export function wear5(w, b, dt) {
   let N = b.clip5; const was = b.clip5Was; b.clip5End = N?.end && N.f >= N.end - .01 ? (b.clip5End || 0) + dt : 0; const ended = b.clip5End > .1; if (ended) N = null; if (!N && !was && !b.clip5Fade) return; b.stir = true;
   const n = w.m.n * 3, M = b.clip5Made ||= new Float32Array(n); let at = null, to = b.pose; if (N) { at = pose5(w, N.f, N.place, M); to = M; }
   if (b.clip5Cut) { b.clip5Fade = null; b.clip5Cut = false; }
-  else if (!N && was && b.rest5 === 2) b.clip5Fade = settle(w, b, b.soft3?.shown || b.pose, { len: 1.5 });
+  else if (!N && was && b.rest5 === 2) { b.clip5Fade = settle(w, b, b.soft3?.shown || b.pose, { len: 1.5 }); if (b.clip5Fade && b.faces5 != null) b.heading = b.face = b.faces5; b.faces5 = null; }
   else if (N ? !was || Math.abs(N.f - was.f) > 16 || N.place !== was.place && !N.join : was) b.clip5Fade = { t: 0, len: ended || b.rest5 ? b.pose[w.m.i.pelvis * 3 + 1] - (b.gy || 0) * 1000 < 620 * (b.scale || 1) ? FLOOR5 : REST5 : N?.into ?? .55, from: (b.soft3?.shown || b.pose).slice() };
   if (!N) b.rest5 = 0; if (!N && was && !b.clip5Fade?.rest) { b.place(b.x, b.z, b.heading); b.face = Math.cos(b.heading) < 0 ? Math.PI : 0; }
   b.clip5Was = N ? { f: N.f, place: N.place } : null;
