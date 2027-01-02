@@ -103,6 +103,18 @@ Attach the hospital hall with the two lifts and the drawing room (number 1), so 
 
 She comes up at the stairhead on the left and walks to the lit door on the right. Three things to look at on the way: the coats, the drawings, the mop.
 
+## What the words bent to (2 January)
+
+The eight pictures are in, and where one of them is not what its brief asked for, the story follows the picture.
+
+| The picture | What is said now |
+|---|---|
+| 1. Her arms are folded and one hand lies on her sleeve | Berit finds one hand, and the other is shut away. The bad one is under her left arm, and that sleeve trembles from when Berit sits down: the picture's own pixels, `trembles6` in `chapter6-sets.js` |
+| 1. The door stands open, and the electric fire faces the class | "Come away from the door", and the fire is for the people who are drawing |
+| 2. The keys are in ink, along the edge nearest to us, and the chairs are behind the table | Ruth plays them from the wrong side, and leans over to them |
+| 2. The cup is at the front of the shelf, and the radio has two knobs and nothing written on it | Somebody wants the cup to be seen. One knob is Ruth's and one is Hedda's |
+| 3. The mirror is as long as a person | One sees all of oneself, and looks at one's feet |
+
 ## Not needed
 
 - The stage: chapter one's.

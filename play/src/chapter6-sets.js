@@ -12,6 +12,7 @@
 //   THE KITCHEN TABLE stands on rows 905 to 950 and the floor in front of it is what is walked on there, row 968. Two sit behind it with their faces to us, one at its left end.
 // Also what moves: the painted curtain, the tea, the wind itself (gusts, over a kitchen and over a stage), the tape, the easels, two chairs on the stage, and the five cards
 import { ART, ok } from './art.js';
+import { tremble } from './chapter6-people.js';
 import { line, shape, letter, clamp, lerp, smooth, noise, INK } from './draw.js';
 
 // horizon: the row where somebody would be no size at all. ref: the row where k pixels are a metre. row: the row people walk along. at(): the place on the floor that is seen at a pixel
@@ -32,11 +33,11 @@ export function pen(g, at, u) {
 
 export const landing = make('school-landing', { rows: [900, 990], ends: [352, 1690] }, ({ X, spot, walk, at }) => ({
   start: { ...at(364, 930), heading: 0 }, way: [X(1735), 1.2, walk], floorOf: 'lino', door: at(1640, 930).x,
-  spots: { coats: spot(566, [566, 620]), drawings: spot(985, [985, 570]), mop: spot(1530, [1535, 740]) }, /* what she turns her head to on the way. There are no words for them yet */
+  spots: { coats: spot(566, [566, 620]), drawings: spot(985, [985, 570]), mop: spot(1530, [1535, 740]) }, /* what she turns her head to on the way. What they are is in bark_school_landing in the ink */
 }));
 // The easels stand in front of whoever walks by: she goes behind them and Hedda too, as one does in such a room
 export const life = make('life-class', { k: 257, rows: [900, 992], row: 918, ends: [330, 1664] }, ({ X, Z, spot, walk, at }) => ({
-  start: { ...at(1640, 918), heading: Math.PI }, way: [X(1240), 1.2, walk], posing: 1, painted() { return !!this.posing && ok('life-class-ground'); },
+  start: { ...at(1640, 918), heading: Math.PI }, way: [X(1240), 1.2, walk], posing: 1, sleeve: [1031, 1050, 1058, 500, 580] /* from the seam to the edge of it, to bare wall, and its rows */, painted() { return !!this.posing && ok('life-class-ground'); },
   boxAt: { y: .4, x: [at(858, 890).x, at(1143, 890).x], z: [Z(906), Z(917)] }, /* y: how high, where she stands on it. z: where its front is, and she has come down */
   at: { box: at(996, 904, { face: Math.PI / 2 }), off: at(1030, 924, { face: Math.PI / 2 }), talk: at(1475, 918, { face: Math.PI - .4 }), door: at(1664, 926, { face: -.5 }) }, between: q => at(q, 916, { face: Math.PI / 2 + .3 }), jamb: 1789,
   // the seven stools, by the column of the easel in front of each. The one that is free is the nearest to her box on its right
@@ -56,8 +57,10 @@ export const hall = make('brill-hall', { rows: [888, 990], row: 945, ends: [300,
 export const kitchen = make('brill-kitchen', { rows: [935, 1000], row: 968, ends: [250, 1720] }, ({ X, Z, spot, walk, at }) => ({
   start: { ...at(935, 968), heading: 0 }, way: [X(1100), 1.2, walk], floorOf: 'tiles', look: { ink: '#2b2220', light: '#f2d6a2', much: .58 }, windowAt: [1030, 540], curtain: [874, 366, 733] /* its left edge, and its rows */, cups: [[1389.5, 715.5], [1431, 729], [1573.5, 714.5], [1613, 722]], dance: { x: at(830, 945).x, z: Z(945) },
   // table: how high it is at its back and at its front edge (the picture has it a little lower there), how deep in the room the chair at its end is, and itself, and its front edge
-  table: { y: .77, front: .71, chair: Z(905), z: Z(940), edge: Z(944) },
-  at: { middle: at(1130, 930, { face: 1.45 }), ruth: at(1572, 897, { face: Math.PI / 2, y: .5 }), hedda: at(1429, 897, { face: Math.PI / 2 - .15, y: .43 }), sit: at(1298, 914, { face: 0, y: .42 }), come: at(1130, 930, { face: .3 }), lean: at(1404, 957, { face: Math.PI - .5 }), behind: at(1206, 880) /* the gap by which one gets behind the table */, chair6: at(1400, 886) },
+  table: { y: .77, front: .71, chair: Z(905), z: Z(940), edge: Z(944),
+    // the painted keys lie along the edge that is nearest to us, and Ruth sits at the far one. keys: where her left and her right hand come down on them, between the cups, and how much nearer to us than she is. lean: how far she leans over for it. beats: where Hedda's fingers beat time, on the wood before the first key. stoop: how far she leans for that
+    keys: { l: [1656, 765], r: [1530, 765], deep: .6 }, lean: .3, beats: Object.assign([1370, 765], { deep: -.22 }), stoop: .2 },
+  at: { middle: at(1130, 930, { face: 1.45 }), ruth: at(1572, 897, { face: Math.PI / 2, y: .5, feet: { l: [.12, .3, 1.15], r: [-.1, .34, 1.95] } }), hedda: at(1429, 897, { face: Math.PI / 2 - .15, y: .43, feet: { l: [.33, .26, 1.0], r: [.17, .3, 1.25] } }) /* feet: where each ankle is from the seat, and which way the shoe points. Hedda has hers to the right, and leaves the tiles on her left to Berit's foot */, sit: at(1298, 914, { face: 0, y: .42 }), come: at(1130, 930, { face: .3 }), lean: at(1428, 957, { face: Math.PI - .5 }), behind: at(1206, 880) /* the gap by which one gets behind the table */, chair6: at(1400, 886) },
   zones: [['kitchen-clock', at(1476, 968).x, .25], ['kitchen-window', at(1030, 968).x, .35]],
   spots: { 'two-handled-cup': spot(1262, [1299, 555]), 'cigarette-case': spot(1378, [1350, 563]), 'solo-costume': spot(371, [371, 680]), 'kitchen-watch': spot(700, [1130, 640], { face: .3 }), 'kitchen-floor': spot(830, [830, 950], { face: .4 }), 'kitchen-chair': spot(1290, [1400, 740], { face: 0 }), 'gas-bill': spot(1290, [1420, 740], { face: 0 }), 'bill-pocket': spot(1336, [1340, 700], { face: Math.PI / 2 }), 'kitchen-out': spot(290, [255, 680], { face: Math.PI }), 'turned-piano': spot(655, [655, 740]), 'drawn-keyboard': spot(1550, [1550, 757]), 'kitchen-radio': spot(1180, [1213, 543]) },
 }));
@@ -89,6 +92,12 @@ const gust = (t, a, b) => smooth(a, (a + b) / 2, t) * (1 - smooth((a + b) / 2, b
 export function windBehind(w, g, V, G) { // what it touches first, at the back of the room: the painted curtain, let out to its right from the rail down, slice by slice. It is the picture's own curtain, and covers itself
   const S = w.set, A = ART[S.id + '-ground'], k = S.curtain ? gust(G.t, -2.1, .5) : 0; if (k < .01 || !A?.ready) return; const at = hole(w, V), n = A.img.width / S.wide, [x0, y0, y1] = S.curtain, H = 5; g.save(); g.imageSmoothingQuality = 'high';
   for (let y = y0; y < y1; y += H) { const h = Math.min(H, y1 - y), v = (y - y0) / (y1 - y0), x1 = lerp(957, 964.5, v), b = k * smooth(0, .6, v) * (34 + 15 * Math.sin(w.t * 9 - v * 5)), [a, t] = at(x0, y), [c, d] = at(x1 + b, y + h); g.drawImage(A.img, x0 * n, y * n, (x1 - x0) * n, h * n, a, t, c - a, d - t + .6); }
+  g.restore();
+}
+// the painted Hedda's left sleeve (the one on our right), which has her bad hand under it: the picture's own pixels, let out and taken in by three of them at most between her lapel and the bare wall beside her, slice by slice, five times a second and never evenly. Nothing else of her moves
+export function trembles6(w, g, V, k) {
+  const S = w.set, A = ART[S.id + '-ground']; if (!A?.ready) return; const at = hole(w, V), n = A.img.width / S.wide, [x0, edge, x1, y0, y1] = S.sleeve, [a] = tremble(w.t, 0), H = 2; g.save(); g.imageSmoothingQuality = 'high';
+  for (let y = y0; y < y1; y += H) { const v = (y - y0) / (y1 - y0), d = k * Math.sin(v * Math.PI) * (2.3 * a + .8 * Math.sin(w.t * 33 - v * 7)), put = (s0, s1, t0, t1) => { const [l, t] = at(t0, y), [r, b] = at(t1, y + H); g.drawImage(A.img, s0 * n, y * n, (s1 - s0) * n, H * n, l, t, r - l, b - t + .4); }; put(x0, edge, x0, edge + d); put(edge, x1, edge + d, x1); }
   g.restore();
 }
 export function tea(w, g, V, k) { // rings in four cups

@@ -25,9 +25,9 @@ VAR c06_stage = "class"
 === life_class ===
 
 // NEW: scene life-class, and act pose. Hedda is on the box from the first frame, near and whole, with six people drawing her
-An old woman in a velvet jacket is standing on a wooden box, with her hands under her arms. Six people are drawing her, and she isn't moving at all. # chapter: Reeds # scene: life-class # way: Friday evening, at the evening school, up three flights. # music: off # act: pose # until: Go in at the lit door. # aim: Find out how to talk to Hedda Brill.
+An old woman in a velvet jacket is standing on a wooden box, with her arms folded. Six people are drawing her, and she isn't moving at all. # chapter: Reeds # scene: life-class # way: Friday evening, at the evening school, up three flights. # music: off # act: pose # until: Go in at the lit door. # aim: Find out how to talk to Hedda Brill.
 
-Hedda: Shut the door, Berit. There's a draught.
+Hedda: Come away from the door, Berit. They're meant to be looking at me.
 
 Berit: Hello, Hedda. Pell told me that you were here on Fridays. I thought you taught.
 
@@ -50,17 +50,18 @@ Mags: Fridays. It was this or Italian.
     You draw a nose. It's a very good nose, and it isn't hers.
     Hedda: I can hear that it's wrong.
 * [Draw her hands. # at: empty-easel # do: hold]
-    You look for her hands, and there aren't any. She's got them both shut away under her arms, so you draw the jacket.
+    You look for her hands, and you only find one. It's lying on her sleeve. She's got the other one shut away under her arm, so you draw the jacket instead.
 
+// The painted sleeve does move, from when Berit sits down: trembles6 in play/src/chapter6-sets.js
 - HANDS: Her left sleeve's moving. Only the sleeve.
 
 Hedda: You've stopped drawing, Berit. It's Parkinson's. You can draw it, or you can stop looking at it.
 
 * [I'm drawing it. # say]
 * [How do you keep so still? # say]
-    Hedda: I don't. I put my hands away. The rest of me is jacket.
+    Hedda: I don't. I put the bad hand away. The rest of me is jacket.
 
-- Hedda: Nobody here ever draws it. They leave it out, to be kind.
+- Hedda: Nobody here ever draws the shaking. They leave it out, to be kind.
 
 // NEW: act off-box. She gets down by herself, and goes along the easels, pointing at each drawing with her chin
 Mags: That's half past eight, everybody. # act: off-box # beat
@@ -144,7 +145,7 @@ Berit: I heard you, just now.
 
 Ruth: That was a table. And there's no tune in it, if you've come for a tune.
 
-She has drawn a keyboard on the kitchen table, in pencil. The real piano has been turned to face the wall.
+She has drawn a row of piano keys along the kitchen table, in ink, and she plays them from the wrong side. The real piano has been turned to face the wall.
 
 // NEW: act pill-alarm. A telephone in the pocket of the velvet jacket. Ruth holds out a tablet and a glass
 Hedda's jacket starts to ring. # act: pill-alarm
@@ -165,7 +166,7 @@ Hedda: Nine o'clock. That's my tablet. Give it half an hour. Look at what you li
     -> dress
 
 = cup
-It's a cup with two handles, pushed to the very back of the shelf. # object: two-handled-cup
+It's a cup with two handles, right at the front of the shelf. Somebody wants it to be seen. # object: two-handled-cup
 
 Hedda: That was a present from the hospital. I'd sooner drink out of my shoe.
 
@@ -204,7 +205,7 @@ Hedda: That's better. You want Reeds, so stand over there and watch. # act: hedd
 * [Watch Reeds. # at: kitchen-watch]
 
 // NEW: dance reeds-warped. She stands as she stood on the box, and that is all
-- She stands there with her hands under her arms, and she doesn't move. # dance: reeds-warped memory=0.1 at=kitchen-floor
+- She stands there with her arms folded, and she doesn't move. # dance: reeds-warped memory=0.1 at=kitchen-floor
 
 Berit: That's what you do on the box.
 
@@ -260,7 +261,7 @@ Hedda: Now do it properly. Wait till the wind gets to you. Don't go to meet it. 
 
 Ruth: You don't. I saw to that. There's a beat in it, but there isn't a count. The man on the marimba used to cry.
 
-// NEW: act table-play. She plays the pencil keys, and rings come in every cup on the table
+// NEW: act table-play. She plays the inked keys, and rings come in every cup on the table
 She plays the table with two fingers. In all the cups, the tea starts to shiver. # act: table-play # music: table-keys
 
 Ruth: You see? Water.
@@ -399,7 +400,11 @@ Ruth: She's rather proud of it. # aim: Ask them how long they waited for you.
 
 - Hedda: As long as a cigarette.
 
-Ruth: You never lit it. It's still in that silver case.
+{ saw_cigarette:
+    Ruth: You never lit it. It's still in that silver case.
+- else:
+    Ruth: You had one ready for after the show, and you never lit it. It's still in your silver case.
+}
 
 Hedda: I know how long one takes.
 
@@ -409,11 +414,11 @@ Berit: A hundred and twenty-five what?
 
 Ruth: Rounds. I had five notes, and the band went round and round them, waiting for you. Then I took my hands off. One too soon, I've always thought.
 
-Berit: It wouldn't have helped. I'd lost the count.
+Berit: It wouldn't have helped. I wasn't on your fives. I was lost somewhere else.
 
-Ruth: You hadn't.
+Ruth: You weren't lost.
 
-Berit: I lost it again the other week, in front of the porters.
+Berit: I was lost again the other week, in front of the porters.
 
 Ruth: Then sit there, and listen.
 
@@ -442,7 +447,7 @@ She writes the numbers on the back of the gas bill, up to twenty-five, and down 
 * [Fold it up, and put it in your pocket. # at: bill-pocket # do: stand]
     Ruth: Keep it. It's only the gas. # beat
 
-- Berit: So I wasn't hurt, and I wasn't frightened, and I wasn't lost.
+- Berit: So I wasn't lost. That was the last excuse I had.
 
 Hedda: Then you didn't want to go on. People don't, you know. It's allowed.
 ~ theory = "left"
@@ -631,7 +636,7 @@ Pell: Lome. # try: reeds
     Berit: You sit in the middle, and you put your hand up first. When it goes, we go.
     Hedda: You want me to be the wind.
     Berit: Yes.
-    Hedda: I've spent eight years keeping that hand where nobody could see it.
+    Hedda: I've spent eight years making sure that nobody saw that hand shake.
     Berit: I know. You're very good at it.
     Hedda: That's the rudest thing that anybody's said to me all week. Fetch my chair.
 
@@ -715,6 +720,23 @@ SPINE: One has been meaning to.
 // ------------------------------------------------------------------
 // Said in passing. One function for each scene id. how: near, pass, touch, run, back, early, name, look, try, help, off1, off2, off3.
 
+=== function bark_school_landing(what, how) ===
+{
+- what == "coats" && how == "name":
+    Look at the coats.
+- what == "coats" && how == "look":
+    Three wet coats, and two umbrellas in a tray. One of the coats smells of buses.
+- what == "drawings" && how == "name":
+    Look at the drawings.
+- what == "drawings" && how == "look":
+    Eight drawings of one old woman, by eight different people. She's keeping perfectly still in all of them.
+    Three of them drew her from behind, and you've seen that back before.
+- what == "mop" && how == "name":
+    Look at the mop.
+- what == "mop" && how == "look":
+    A mop and a bucket, waiting for half past eight. That's when everybody has to be out.
+}
+
 === function bark_life_class(what, how) ===
 {
 - what == "plaster-foot" && how == "name":
@@ -728,7 +750,8 @@ SPINE: One has been meaning to.
 - what == "heater" && how == "name":
     Look at the heater.
 - what == "heater" && how == "look":
-    A small electric fire, pointed at the box. Somebody has written on it: FOR HEDDA. NOT FOR FEET.
+    An electric fire, pointed at the people who are drawing.
+    Hedda: Leave it where it is. They need their fingers more than I need mine.
 - what == "easels" && how == "near":
     HANDS: Six pencils. One of them's a biro.
 - what == "class-window" && how == "name":
@@ -750,7 +773,7 @@ SPINE: One has been meaning to.
 - what == "hall-mirror" && how == "name":
     Look at the mirror.
 - what == "hall-mirror" && how == "look":
-    It's hung so that you see your feet in it, and nothing else.
+    It's a long mirror, and you can see all of yourself in it. In this hall you look at your feet.
 - what == "mop" && how == "name":
     Look in the bucket.
 - what == "mop" && how == "look":
@@ -783,11 +806,13 @@ SPINE: One has been meaning to.
 - what == "drawn-keyboard" && how == "name":
     Look at the table.
 - what == "drawn-keyboard" && how == "look":
-    All eighty-eight keys, in pencil. The ones in the middle have been worn away, and drawn in again.
+    The keys in the middle have been worn away, and drawn in again.
+    Ruth: If I sat on the right side of them, I'd be playing.
 - what == "kitchen-radio" && how == "name":
     Look at the radio.
 - what == "kitchen-radio" && how == "look":
-    There's a pencil line on the dial, and under it: RUTH'S. There's another a hair to the left: HEDDA'S.
+    An old radio with two knobs.
+    Ruth: One knob's mine, and the other one's Hedda's. I find the music, and she turns it down.
 - what == "kitchen-clock" && how == "near":
     EAR: One a second. Nothing to it.
 - what == "kitchen-window" && how == "near":

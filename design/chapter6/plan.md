@@ -232,7 +232,7 @@ About 2,350 words on a path, against 1,900 for chapter five. The difference is t
 - The last one is both at once. They both nod, and are both sorry that they did. That is as near as they come to agreeing, and nobody wins.
 - If Reeds is remade, Ruth gives in, "So it was wind", and Hedda doesn't take it: "It was me."
 
-**Was Berit lost, that night?** Berit says that she had lost the count. Ruth says that she hadn't, and shows it. She plays five notes and leaves one out, and Berit's own foot goes feeling about for it. That is what lost looks like. On the night Ruth watched the bottom of the curtain for that foot, because it was her cue, and nothing came out to look. So Berit wasn't hurt, or frightened, or lost. Hedda says what is left: then she didn't want to go on, and it's allowed. Nobody in the chapter knows better.
+**Was Berit lost, that night?** Berit knows by now that she wasn't counting fives, and says that she was lost somewhere else. Ruth says that she wasn't lost, and shows it. She plays five notes and leaves one out, and Berit's own foot goes feeling about for it. That is what lost looks like. On the night Ruth watched the bottom of the curtain for that foot, because it was her cue, and nothing came out to look. So Berit wasn't hurt, or frightened, or lost. Hedda says what is left: then she didn't want to go on, and it's allowed. Nobody in the chapter knows better.
 
 **KNEE is silent for the whole chapter,** in the story and in passing (`later.cjs` fails if it isn't). Nobody remarks on it.
 
