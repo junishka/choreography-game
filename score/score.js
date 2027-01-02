@@ -332,11 +332,11 @@ const EBB_V_MARIMBA = [
   [57, .671, .36], [52, .671, .68], [45, .636, .68], [52, .671, .36], [45, .74, .92], [57, .671, .36], [52, .671, .68], [45, .636, .68], [52, .671, .36],
 ];
 const EBB_V_FLUTE = [
-  [5, 1, 57, .78, .48, 0], [6, 1, 60, .84, .48, 57], [7, 2, 64, .88, .76, 60],
-  [14, 1, 57, .78, .48, 0], [15, 1, 60, .84, .48, 57], [16, 2, 65, .88, .76, 60],
-  [23, 1, 57, .78, .48, 0], [24, 1, 62, .84, .48, 57], [25, 2, 66, .88, .76, 62],
-  [32, 1, 55, .78, .48, 0], [33, 1, 59, .84, .48, 55], [34, 2, 62, .88, .76, 59],
-  [41, 1, 57, .78, .48, 0], [42, 1, 60, .84, .48, 57], [43, 2, 64, .88, .76, 60],
+  [5, 1, 57, .78, .62, 0], [6, 1, 60, .84, .62, 57], [7, 2, 64, .88, .76, 60],
+  [14, 1, 57, .78, .62, 0], [15, 1, 60, .84, .62, 57], [16, 2, 65, .88, .76, 60],
+  [23, 1, 57, .78, .62, 0], [24, 1, 62, .84, .62, 57], [25, 2, 66, .88, .76, 62],
+  [32, 1, 55, .78, .62, 0], [33, 1, 59, .84, .62, 55], [34, 2, 62, .88, .76, 59],
+  [41, 1, 57, .78, .62, 0], [42, 1, 60, .84, .62, 57], [43, 2, 64, .88, .76, 60],
 ];
 const EBB_V_HUM = [[0, 4, 60, .74, 1.15], [9, 4, 57, .70, 1.15], [18, 4, 57, .70, 1.15], [27, 4, 55, .70, 1.15]];
 const EBB_V_HELD = [0, 5, 55, .80, 1.15];
@@ -537,13 +537,13 @@ function writtenEbbV(P, o) {
     for (const [st, d, m, vel, kv] of EBB_V_REMADE_V2) if (st === p) add('hum2', 'hum2', d, m, vel * 1.32, kv, { tune: true, start: st === 1 });
     const mr = EBB_V_REMADE_MARIMBA[p];
     if (mr) add('ebbmarimba', 'ebbmarimba', 1, mr[0], mr[1] * .45, mr[2], { ring: true, start: p % 9 === 0 || p % 9 === 5, ending: isStage && p >= 41 });
-    for (const [st, d, m, vel, kv, prev] of EBB_V_REMADE_FLUTE) if (st === p) add('altoflute', 'altoflute', d, m, vel * .56, kv, { start: prev === 0, take: { prev }, ending: isStage && st >= 41 });
+    for (const [st, d, m, vel, kv, prev] of EBB_V_REMADE_FLUTE) if (st === p) add('altoflute', 'altoflute', d, m, vel * .68, kv, { start: prev === 0, take: { prev }, ending: isStage && st >= 41 });
     return o.band ? out : bandToPiano(out);
   }
   for (const [st, d, m, vel, kv] of EBB_V_VOICE) if (st === p) add('hum', 'hum', d, m, vel * 1.62, kv, { tune: true, start: true, take: { prev: 0 } });
   const mr = EBB_V_MARIMBA[p];
   if (mr) add('ebbmarimba', 'ebbmarimba', 1, mr[0], mr[1] * .45, mr[2], { ring: true, start: p % 9 === 0 || p % 9 === 5, ending: isStage && p >= 41 });
-  for (const [st, d, m, vel, kv, prev] of EBB_V_FLUTE) if (st === p) add('altoflute', 'altoflute', d, m, vel * .56, kv, { start: prev === 0, take: { prev }, ending: isStage && st >= 41 });
+  for (const [st, d, m, vel, kv, prev] of EBB_V_FLUTE) if (st === p) add('altoflute', 'altoflute', d, m, vel * .68, kv, { start: prev === 0, take: { prev }, ending: isStage && st >= 41 });
   return o.band ? out : bandToPiano(out);
 }
 function writtenChairs(v, P, o) {
@@ -1041,7 +1041,7 @@ const CUE_TABLE = {
   'mooring-together': { only: [0], piet36: 'together', post: 'foot', wrist: true, memory: 0, level: .385, bright: 1.05, room: .8, tape: 0, human: .3, people: .4, top: true, intro: 0, length: 36, ending: 'mooring-piet' },
   'mooring-foot': { only: [0], piet36: 'foot', post: 'foot', wrist: false, memory: 0, level: .68, bright: 1.05, room: .8, tape: 0, human: 0, people: 0, top: true, intro: 0, length: 0, ending: null, cut: .42 },
   // Ebb (Version V: "Five Against Nine")
-  'ebb-hum': { only: [0], ebb45: 'hum', memory: .06, room: 1.7, level: .47, bright: 1.05, tape: 0, human: .3, people: .5, intro: 0, top: true, length: 0, fade: 4, cut: .08 },
+  'ebb-hum': { only: [0], ebb45: 'hum', memory: .06, room: 1.7, level: .56, bright: 1.05, tape: 0, human: .3, people: .5, intro: 0, top: true, length: 0, fade: 1.2, cut: .08 },
   'ebb-held': { only: [0], ebb45: 'held', pulses: 45, memory: 0, room: .8, level: .29, bright: 1.05, tape: 0, human: .3, people: .35, intro: 0, top: true, length: 0, fade: 1.5, cut: .42 },
   'ebb-certain': { only: [0], ebb45: 'certain', pulses: 45, memory: 0, room: .8, level: .425, bright: 1.05, tape: 0, human: .3, people: .4, intro: 0, top: true, length: 45, ending: 'ebb' },
   // Reeds
@@ -1909,11 +1909,12 @@ class Engine {
 
   /** Open or close voice v. The first player's part comes from several chairs, which open and close together. */
   open(l, v, x, t, tau) { glide(l.gains[v].gate.gain, x, t, tau); if (v === 0 || v === TAPE) for (const s of Object.values(l.seats[v] || {})) glide(s.gate.gain, x, t, tau); }
-  startCue(id, cue, { from, now = false, eleven, tape, memory, rate, post, wrist, loop, hold42 } = {}) {
+  startCue(id, cue, { from, now = false, eleven, tape, memory, rate, post, wrist, loop, hold42, stopAfter } = {}) {
     if (this.s.g && SEVEN_CUES[id]) cue = { ...cue, ...SEVEN_CUES[id], ...(this.s.band && BAND_CUES[id]) };
     if (this.s.band && BAND_LOUD[sectionOf(id)]) cue = { ...cue, level: cue.level * BAND_LOUD[sectionOf(id)] };
-    if (post !== undefined || wrist !== undefined || loop !== undefined || hold42 !== undefined) {
-      cue = { ...cue, ...(post !== undefined ? { post } : {}), ...(wrist !== undefined ? { wrist: !!wrist } : {}), ...(loop !== undefined ? { loop: loop ? Math.max(1, Math.round(loop)) : null } : {}), ...(hold42 !== undefined ? { hold42: Math.max(0, +hold42 || 0) } : {}) };
+    const stopN = stopAfter != null && +stopAfter > 0 ? Math.max(1, Math.round(+stopAfter)) : 0;
+    if (post !== undefined || wrist !== undefined || loop !== undefined || hold42 !== undefined || stopN) {
+      cue = { ...cue, ...(post !== undefined ? { post } : {}), ...(wrist !== undefined ? { wrist: !!wrist } : {}), ...(loop !== undefined ? { loop: loop ? Math.max(1, Math.round(loop)) : null } : {}), ...(hold42 !== undefined ? { hold42: Math.max(0, +hold42 || 0) } : {}), ...(stopN ? { ending: cue.ending || (cue.ebb45 ? 'ebb' : cue.piet36 ? 'mooring-piet' : 'round'), close: cue.ebb45 === 'loop' } : {}) };
     }
     const bar = cue.bar && !now && this.current?.score.plan === 'laying' && !this.current.cue.freeze && from == null; // it waits for the end of the eleven that is playing
     const old = this.current, cutOld = !!(old && old.cue.cut), t = this.ctx.currentTime + (old || !cue.people || now ? .06 : .5); // from silence, leave time for somebody to breathe in
@@ -1943,7 +1944,7 @@ class Engine {
       layer.waits = []; layer.activeWait = null;
       layer.stopAt = cue.ending ? layer.stretchEnd + STEPS : layer.stretchEnd;
     } else {
-      layer.stopAt = cue.length ? cue.length * STEPS : Infinity;
+      layer.stopAt = stopN ? pulse + stopN * STEPS : cue.length ? cue.length * STEPS : Infinity;
       if (cue.ebb45 || cue.piet36) {
         layer.waits = []; layer.activeWait = null;
         if (cue.ebb45 === 'certain' && cue.hold42 > 0) {
@@ -2431,6 +2432,15 @@ class Engine {
           if (!l.finished) {
             l.finished = true;
             const endAt = this.timeAt(l, l.next);
+            if (l.cue.close && l.cue.ebb45 === 'loop') {
+              const lastP = Math.floor((l.next - STEPS) / STEPS), pMod = l.score.loop > 0 ? ((l.score.loopFrom + (((lastP - l.score.loopFrom) % l.score.loop) + l.score.loop) % l.score.loop) % 45 + 45) % 45 : ((lastP % 45) + 45) % 45;
+              if (pMod !== 44) {
+                const roots = [45, 53, 50, 43, 45], m = roots[Math.floor(pMod / 9) % 5];
+                const ev = { inst: 'band-ebbmarimba', seat: 'band-ebbmarimba', d: STEPS, midi: m, vel: .72 * .45, keep: 2, w: 1, start: false, gain: 1, free: true, ring: true, ending: true };
+                const list = l.score.band ? [ev] : bandToPiano([ev]);
+                list.forEach((e, k) => this.note(l, 0, e, l.next, k, endAt, now, l.waits ? { pieceStep: l.next } : null));
+              }
+            }
             if (this.current === l) this.onEnd?.(l.id, endAt);
             if (l.cue.ending) {
               const shortEnd = l.cue.ending === 'mooring-noor' || l.cue.ending === 'mooring-piet' || l.cue.ending === 'ebb';
@@ -2691,7 +2701,7 @@ function makeScore(options, offlineCtx) {
       if (id == null || id === 'off') { wanted = null; eng?.silence(2.5, true); return 'off'; }
       const k = resolveCue(id);
       if (opts.eleven && wanted?.id === k && opts.from == null) { wanted.opts = opts; eng?.setEleven(opts.eleven); return k; }
-      if (wanted?.id === k && opts.from == null && opts.post == null && opts.wrist == null && opts.loop == null && opts.hold42 == null && ended !== k) return k;
+      if (wanted?.id === k && opts.from == null && opts.post == null && opts.wrist == null && opts.loop == null && opts.hold42 == null && opts.stopAfter == null && ended !== k) return k;
       wanted = { id: k, opts }; ended = null;
       if (eng) { eng.startCue(k, cues[k], opts); eng.tick(); }
       return k;

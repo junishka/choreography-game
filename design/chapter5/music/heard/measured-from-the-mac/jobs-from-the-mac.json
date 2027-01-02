@@ -1,0 +1,288 @@
+{
+ "five_end_ebb-one": {
+  "duration": 9.0,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0.45
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-ebb',{from:0,now:true,rate:0.75,loop:9,stopAfter:9})"
+   ]
+  ]
+ },
+ "five_end_ebb-one-wait": {
+  "duration": 11.5,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0.45
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-ebb',{from:0,now:true,rate:0.75,loop:9,stopAfter:9})"
+   ],
+   [
+    2.4,
+    "s=>s.wait()"
+   ],
+   [
+    4.6,
+    "s=>s.go({by:'pulse',at:5})"
+   ]
+  ]
+ },
+ "five_end_ebb-two": {
+  "duration": 9.0,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0.45
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-ebb',{from:9,now:true,rate:0.75,loop:9,stopAfter:9})"
+   ]
+  ]
+ },
+ "five_end_ebb-three": {
+  "duration": 11.0,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0.45
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-ebb',{from:14,now:true,rate:0.75,stopAfter:13})"
+   ]
+  ]
+ },
+ "five_end_ebb-four": {
+  "duration": 15.5,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0.45
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-ebb',{from:23,now:true,rate:0.75,stopAfter:22})"
+   ]
+  ]
+ },
+ "five_end_ebb-whole": {
+  "duration": 22.0,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0.3
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-ebb',{from:0,now:true,rate:1,stopAfter:45})"
+   ]
+  ]
+ },
+ "five_end_ebb-held": {
+  "duration": 16.0,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('ebb-held',{from:0,now:true,rate:0.75,stopAfter:23})"
+   ]
+  ]
+ },
+ "five_end_mid22": {
+  "duration": 15.5,
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0.3
+  },
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-ebb',{from:0,now:true,rate:0.75,stopAfter:22})"
+   ]
+  ]
+ },
+ "mine_end-one": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 14,
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-ebb',{from:0,now:true,rate:.75,loop:9,stopAfter:9})"
+   ]
+  ]
+ },
+ "mine_end-three": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 16,
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-ebb',{from:14,now:true,rate:.75,stopAfter:13})"
+   ]
+  ]
+ },
+ "mine_end-four": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 22,
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-ebb',{from:23,now:true,rate:.75,stopAfter:22})"
+   ]
+  ]
+ },
+ "mine_end-whole": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 26,
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-ebb',{from:0,now:true,rate:1,stopAfter:45})"
+   ]
+  ]
+ },
+ "mine_end-held": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 20,
+  "events": [
+   [
+    0,
+    "s=>s.cue('ebb-held',{from:0,now:true,rate:.75,stopAfter:23})"
+   ]
+  ]
+ },
+ "mine_end-wait": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 20,
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-ebb',{from:0,now:true,rate:.75,loop:9,stopAfter:9})"
+   ],
+   [
+    1.9,
+    "s=>s.wait()"
+   ],
+   [
+    5.0,
+    "s=>s.go({by:'pulse'})"
+   ]
+  ]
+ },
+ "mine_no-end": {
+  "samples": [
+   "chapter1.js",
+   "company.js"
+  ],
+  "options": {
+   "arrangement": "band",
+   "volume": 0.8,
+   "memory": 0
+  },
+  "duration": 14,
+  "events": [
+   [
+    0,
+    "s=>s.cue('learn-ebb',{from:0,now:true,rate:.75,loop:9})"
+   ]
+  ]
+ }
+}

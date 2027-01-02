@@ -109,7 +109,7 @@ export class Phrase5 {
   }
   say(what, p) { const k = this.data.off?.[what]; if (k && !this.told[k]) { this.told[k] = 1; this.w.remark(this.id, k); } }
 
-  music() { const s = this.w.sound; if (this.cue && !this.cued) { this.cued = 1; const span = this.last - this.p0 + 1; s.cue(this.cue, { from: (Math.max(0, this.p0 - 1)) % PULSES5, now: true, rate: SUNG5 / this.pace, ...(span === 9 && this.cue === 'learn-ebb' ? { loop: 9 } : {}) }); } }
+  music() { const s = this.w.sound; if (this.cue && !this.cued) { this.cued = 1; const span = this.last - this.p0 + 1; s.cue(this.cue, { from: (Math.max(0, this.p0 - 1)) % PULSES5, now: true, rate: SUNG5 / this.pace, ...(span === 9 && this.cue === 'learn-ebb' ? { loop: 9 } : {}), ...(this.cue === 'learn-ebb' || this.cue === 'ebb-held' ? { stopAfter: span } : {}) }); } }
   beat() { const id = this.cue || this.follow; if (!id || !this.w.sound.playing(id)) return 0; const sc = this.w.sound.score, ck = sc?.context?.state === 'running' ? sc.clock() : null; if (!ck) return 0; if (this.waitResume) { if (performance.now() < this.waitResume.until) return this.waitResume.at - (this.p - this.p0); this.waitResume = null; } if (ck.waiting) return 0; if (ck.stretch) return ck.stretch === 'ebb' ? (ck.count - 1 + ck.phase) - (this.p - this.p0) : 0; return (ck.sinceCue + ck.phase) - (this.p - this.p0); } /* how far the music's pulse is from hers; wait()/go({ at }) keeps them on the same pulse */
 
   update(dt) {
