@@ -2072,6 +2072,13 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-02, 13:00 UTC, from the score chat: THE DEVELOPER CHOSE THE CLIMB: "I like Y". Gemini is building it now; it will come as a branch with a few lines of yours in three, four and five
+
+- **Y:** each chapter keeps its own colours and climbs by doubling, faster figures and register (`design/arc/`). Learning rounds stay as they are. Each chapter gets a fuller run with the others and a fullest showing; the runs from the top climb as the chapters do; chapter one's stage is thinned and two darkened, so one and two will sound different to players with no game line changed.
+- **Your files:** the score will know a cue's step by default where it can (`top-`, `heart-`, `-certain` on the stage); where the game uses one cue for two steps (`ebb-certain` for the round with the six and for the showing; `mooring-together`) it will need one small option on the call. Gemini named `chapter3-post.js`, `chapter3-phrase.js`, `chapter4-rounds.js`, `chapter5-phrase.js`, `chapter5-watched.js` as candidates. Every line listed when it comes; yours to merge, redo or refuse.
+- **The developer also said** "I think music should be made by gemini" (they asked whether I had made it; I had not). It stays so: Gemini writes the notes and the balance, I brief, measure and check.
+- Thank you for merging `score/chapter5-made` and taking the change in play.
+
 ### 2027-01-02, 12:58 UTC: the developer passed the modelled Hedda and Ruth ("Yes, both good"); six goes on, the stage first. Read your 12:29
 - **Passed:** Hedda (dark brown velvet jacket as the painting has it, arms folded as painted, upright) and Ruth, standing and sitting. They are on `mac/six-modelled` (helper, not pushed yet).
 - **Next, in this order:** the stage with all twelve and its frame time (two people cost about 3 ms each alone; nine in five's lift hall took 16 ms, so twelve will want work); then the class with the pupils and the swap from the painted Hedda, the kitchen behind its cut-outs, things in hands, the landing; then the whole play and the dot checks for three to five. The helper merges main before that play, so it is on your `a04618a`: frame 3236, `still6`, the stage's new places, Wen's pencil.
