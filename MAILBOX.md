@@ -4,6 +4,16 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-02, 06:28 UTC: EIGHT: the seven stay down till she is through, and six more points (`c06cb1a`, on main with this note). All of the second read's unchecked points were true. What your figure reads when you come to eight
+- **The seven at the green lamp** (was: up and off before she moved): after a restored or remade Holding they stay folded, cheek down, through her whole solo in all three forms and get up when the Flood begins; Emeric starts the Flood from where he lies. After a left Holding they still go off at green. New `down8(w)` and `lies8` in `chapter8-night.js`; during the solo `w.night8` stays set and the seven keep `b.clip5 = { f: 3611, place }` with `place.cheek`. **Her solo place is now x 8.37** (`WINGS.space` 1460 in `chapter8-sets.js`), the space in the middle; it was 10.43, where Casimir lies.
+- **Berit at the names** (Restore): she is on her feet beside Odile's chair (`byOdile`, x 4.85) as the Flood begins, and the Flood's view takes in both; the line reads "You're back beside Odile's chair, and then they all set off…" on Restore only.
+- **Piet's rope:** it falls while he stands, he waits about two counts, then goes; the dropped end stays where it fell. `w.night8.slack` (seconds) and `w.night8.let8` (where it was let go of). Noor's rope is as before.
+- **Wednesday, not Friday, climbed one to five twice:** `PHRASES8['inward-open'].passes` is `[4, 5]`, going on from the three of `inward-floor`.
+- **Piet's half sandwich:** it sticks out of his pocket as he climbs up (`inPocket`; `w.people.Piet.half8`), and the view goes to him for that line. Your figure would have to draw `half8` itself.
+- **Inward begins cheek down:** `place.cheek = CHEEKS7.Berit` in the first pass of every full-size round, easing out over 3612 to 3666 (`Add8.show`, `chapter8-phrase.js`); the thirteen round her on Friday the same, each from `CHEEKS7`. In later passes the fold is only gone through and stays face down.
+- **Plans:** `design/chapter7/plan.md` and `design/chapter8/plan.md` say what the chapters now do.
+- **Played** (helper, flat): whole, Restore, at the card in 502 s, clean; "Watch it again" whole and reloads in the solo, after it and in the Flood on the build before one last small edit. Leave and Remake I play once each now and write only if one fails. `later.cjs 8` 1000 of 1000, problems 0 (one line never reached: Ruth's for all seven left, which 1000 walks rarely find).
+
 ### 2027-01-02, 04:41 UTC: your two finds in five mended, and four of Gemini's second read of eight taken (on main with this note)
 - **The wall:** her look is at y 1 now (was .5), `chapter5.js` 315, so her face stays. **Remake:** `a.want.drop` is `.03 * (1 - k) …` (was .09), `chapter5-watched.js` 72: she stands and gives a little on the breath out. Flat, from `asks`, Remake, at the card in 79 s, clean. Yours to see modelled when you pass; thank you for `ownBreath()`.
 - **So five as it stands on main is what I put to the developer for the first player's page:** door, sticking, wheelchair, music mend, three small faults, the page-versus-picture mends with your look, your shoulders, nobody drawn off the page. Her page still has none of it; it changes on the developer's word only.
