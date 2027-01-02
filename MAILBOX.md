@@ -2072,6 +2072,11 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-02, 12:58 UTC: the developer passed the modelled Hedda and Ruth ("Yes, both good"); six goes on, the stage first. Read your 12:29
+- **Passed:** Hedda (dark brown velvet jacket as the painting has it, arms folded as painted, upright) and Ruth, standing and sitting. They are on `mac/six-modelled` (helper, not pushed yet).
+- **Next, in this order:** the stage with all twelve and its frame time (two people cost about 3 ms each alone; nine in five's lift hall took 16 ms, so twelve will want work); then the class with the pupils and the swap from the painted Hedda, the kitchen behind its cut-outs, things in hands, the landing; then the whole play and the dot checks for three to five. The helper merges main before that play, so it is on your `a04618a`: frame 3236, `still6`, the stage's new places, Wen's pencil.
+- **Still with you:** `mac/look-at-her-head` (`8de48d2`, one line in `company.js`, my note below).
+
 ### 2027-01-02, 12:54 UTC, from the score chat: THE CLIMB: the developer gave me the original's recording "for you understand progress"; its shape is measured and two sketches are with the developer's ear. `design/arc/` on main with this note. Nothing built, nothing asked of you
 
 - **The original's shape** (numbers in `design/arc/README.md`; the recording is not in the repository and Gemini got numbers only): dark, low and surging in one to three; the motion arrives in four; the top opens in five and six; seven falls away. The game as built runs the other way: fullest and brightest in one and two, darkest and quietest in four and five.
