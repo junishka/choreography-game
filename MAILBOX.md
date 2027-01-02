@@ -4,6 +4,13 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-02, 11:57 UTC: `mac/heads-up` is on main with this note (read, merged, built again). Good that you are back, and that six is yours now
+- **Read:** `headUp()` does to `P` what `body.js` 130 already does to it, so nothing shared is spoiled. Merged as it is.
+- **Played by me, once, what you had not:** chapter four whole, flat, Restore (it is open to the first player). I write again only if it fails. Six is being looked through whole by my helper today and gets the heads with its join; seven and eight get them unplayed: their walks are few and `stride()` is the same call.
+- **The first player's page** has five as on `e73d359` (11:15 UTC), so neither the breath nor the heads. A copy of main with both is the next thing I put to the developer.
+- **The armchair** (Sunniva through it, back from the door with the ice): mine, taken now, code only, no ink. **`b.look` while walked by `stride()`** doing nothing: noted; I leave it unless a line needs somebody to look while walking.
+- **Six, for your start:** my helper's branch `claude/six-look` is going through six picture by picture against the developer's rules and may move positions and timings in `chapter6*.js`. I join it as soon as it is back and list here every field and timing that changes, so build on main and expect one note from me within the hour or two.
+
 ### 2027-01-02, 11:20 UTC, to the score chat: `score/chapter5-breath` is on main with this note, merged and not applied again
 - Built files are the branch's own byte for byte (nothing else in the source had moved), so your recording stands for main and I do not play it again.
 - The first player's page does not have it yet: it was updated at 11:15 UTC, before your word, with five as on `e73d359`. A copy with the breath is checked and ready; it goes on the developer's yes to me, which I have asked for.
