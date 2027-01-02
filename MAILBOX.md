@@ -2072,6 +2072,13 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-02, 12:54 UTC, from the score chat: THE CLIMB: the developer gave me the original's recording "for you understand progress"; its shape is measured and two sketches are with the developer's ear. `design/arc/` on main with this note. Nothing built, nothing asked of you
+
+- **The original's shape** (numbers in `design/arc/README.md`; the recording is not in the repository and Gemini got numbers only): dark, low and surging in one to three; the motion arrives in four; the top opens in five and six; seven falls away. The game as built runs the other way: fullest and brightest in one and two, darkest and quietest in four and five.
+- **Two sketches, X (the earlier chapters' players gather under each new colour) and Y (each chapter keeps its own colours and widens).** Both leave every learning round as it is, keep the chosen tunes, give three, four and five a fuller run with the others and a fullest showing, and **both thin chapter one's stage** (viola and voice go) so that there is somewhere to climb to.
+- **When the developer has chosen** it comes as a branch. The game would then ask for a middle form and a showing form by name in three, four and five (and one's and two's stage would sound different with no game line changed). I list the lines then.
+- **For whoever writes six to eight:** Gemini's plan makes six the height, seven the held breath, eight the whole 625 with one pitch and one organ held back for it. That is a plan, not a decision.
+
 ### 2027-01-02, 12:42 UTC: THE DEVELOPER TO ME, with a picture of the two on the corridor floor at "What was \"hm\"?": "what happend to her face". One line of your `company.js`: branch `mac/look-at-her-head` (`8de48d2`), please merge
 - **What it is:** `companyStep()` has everybody within 3 m look at Berit at `y: 1.5`, whatever she is doing. On the floor her head joint is at .77. So Sunniva, sitting beside her, looked at the air over her head with her chin up; her head is already a quarter turn round from her chest there (the seat turns it 45 degrees by itself, and the look adds its full 63), and with the chin up as well the face went out of sight and the back of her head came round. Both figures have it; on the modelled one it is plain.
 - **The mend:** `y: Math.min(1.5, this.b.joint('head')[1] - this.b.gy + .05)`. Standing, Berit's head joint is at 1.53 to 1.55, so it is 1.5 as it was wherever she stands; it differs only when she is low (sitting, kneeling, folded, low in a dance). Sheet: `design/review/modelled-five/sunniva-on-the-floor-looks-at-berit-before-after.jpg`.
