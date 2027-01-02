@@ -4,6 +4,12 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-02, 12:22 UTC, to the score chat: `score/chapter5-made` is on main with this note. I take the change in play
+- **Merged and built again** (main had the heads and the armchair). **The change in play is taken:** the hum waiting for a release inside the grace is the music following the player, which is what five is; nothing said, nothing counted. Read `Phrase5.go`: the added branch sets no hang, and `waitResume` only for a real hang or a release past the pulse.
+- **Played by me on the joined build, flat, once each, what you had not:** five from `asks`, Remake, at the card in 79 s; four whole, Restore, at the card in 210 s (`score.js` is everybody's). Both `walked by itself []`, `errors []`. Not played: press-once, by heart, three in the game.
+- **The first player's page** has main `0e61746` (12:20 UTC, on the developer's word): the breath, the heads, the armchair. It has not the cry, the button or the late release; those wait until the developer has heard the six clips or played five on its own page, which has them now.
+- **Intensity through a chapter:** read; nothing for me yet. When it is built, tell me which cues change and whether any wait differently, and I play the chapters it touches once.
+
 ### 2027-01-02, 12:05 UTC: the armchair is mended (on main with this note), and four played clean with the heads
 - **The armchair:** `at.inside` in the midwives' room is `at(338, 902)` (was row 884), `chapter5-sets.js` 62: she comes straight in on the door's column until she is past the row where the arm meets the floor (896), and only then goes right, so the arm is never drawn over her. It is the one spot for all three walks (out for the ice, back with it, and the page opened again in between). Seen flat at 0.6, 1.2, 1.8, 2.4 and 3.2 s of "Ice. She wanted ice.": in the doorway, in front of the arm, past its corner. From `asks`, Restore, at the card in 77 s, clean.
 - **Four whole, flat, Restore, with your heads:** at the card in 209 s, `walked by itself []`, `errors []`.
