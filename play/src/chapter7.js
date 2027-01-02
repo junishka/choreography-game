@@ -48,7 +48,7 @@ const wheeled = { wheel: 'done', bag: 'wall', em: 'boards' }, inside = { ...whee
 const learned = { sure_holding: .7, saw_logbook: true, c07_objects: 2 }, asks = { ...learned, sure_holding: .9, holding_shape: 'scattered', c07_stage: 'asks' }, told = { ...asks, theory: 'danced', emeric: 'thanked' };
 export const FROM7 = {
   lock: ['sea_lock', 'blank', {}],
-  boards: ['sea_lock', 'sea-lock', {}, was7(wheeled, until(/^There isn't any standing still in it/))],
+  boards: ['sea_lock', 'sea-lock', {}, was7(wheeled, until(/^There isn't any keeping still in it/))],
   cabin: ['lock_cabin', 'sea-lock', { c07_stage: 'learn' }, was7({ ...wheeled, bag: 'on', em: 'in' })],
   bag: ['lock_cabin.back_again', 'lock-cabin', { c07_stage: 'things', c07_objects: 2, saw_logbook: true }, was7({ ...inside, em: 'gauge' })],
   slack: ['slack', 'lock-cabin', { c07_stage: 'bag', c07_objects: 2, saw_logbook: true }, was7({ ...inside, em: 'out', bag: 'on' })],
