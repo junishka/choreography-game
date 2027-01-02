@@ -25,7 +25,7 @@ VAR c06_stage = "class"
 === life_class ===
 
 // NEW: scene life-class, and act pose. Hedda is on the box from the first frame, near and whole, with six people drawing her
-An old woman in a velvet jacket is standing on a wooden box, with her hands under her arms. Six people are drawing her, and she isn't moving at all. # chapter: Reeds # scene: life-class # way: Friday evening, at the evening school, up three flights. # music: off # act: pose # aim: Find out how to talk to Hedda Brill.
+An old woman in a velvet jacket is standing on a wooden box, with her hands under her arms. Six people are drawing her, and she isn't moving at all. # chapter: Reeds # scene: life-class # way: Friday evening, at the evening school, up three flights. # music: off # act: pose # until: Go in at the lit door. # aim: Find out how to talk to Hedda Brill.
 
 Hedda: Shut the door, Berit. There's a draught.
 

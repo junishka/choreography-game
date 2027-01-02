@@ -3,7 +3,7 @@ import { FROM2, tell, emptied, strip as strip2, closing2, onward } from './chapt
 import { FROM3, tell3, before3, strip3, closing3, onward3 } from './chapter3.js';
 import { FROM4, tell4, before4, strip4, closing4, onward4 } from './chapter4.js'; import { sameStory4 } from './chapter4-window.js';
 import { FROM5, tell5, before5, strip5, closing5, onward5 } from './chapter5.js';
-import { FROM6, tell6, before6, strip6, closing6, onward6 } from './chapter6.js';
+import { FROM6, tell6, before6, enter6, strip6, closing6, onward6 } from './chapter6.js';
 import { FROM7, tell7, before7, strip7, closing7 } from './chapter7.js';
 import { FROM8, tell8, before8, strip8, closing8 } from './chapter8.js';
 import { TUNE } from './tuning.js';
@@ -39,6 +39,7 @@ const near = id => { const s = w.spot(id); return !!s && Math.abs(s.x - w.b.x) <
 function pull() { if (over) return; mark(); line = tale.next(); if (!line) return offer(); const s = line.tags.scene; if (!listMode && before(line)) { w.busy = false; line.held = true; if (line.tags.until) aimAt(line.tags.until); feet(); return; } show(line); }
 const travel = (l, to, fn) => { w.busy = false; l.held = true; gate = { pass: 1 }; const text = l.tags.way || WAYS[w.set.id + '>' + to]; if (!text) { gate = null; fn(); return; } w.pass(text, () => { gate = null; fn(); }); feet(); }; // the picture holds, with one clause of travel, and then she is there
 function before(l) { // where a line waits for her to get somewhere
+  { const E6 = enter6(l, w); if (E6) { gate = E6; return true; } } // chapter six: the corridor outside its first room
   const s = l.tags.scene, now = w.set.id; if (s && s !== now && s !== 'tide-steps' && now !== 'blank' && !l.gone) { l.gone = 1; travel(l, s, () => { if (before(l)) { l.held = true; if (l.tags.until) aimAt(l.tags.until); feet(); } else show(l); }); return true; }
   if (!took) { const G = emptied(l, () => { gate = null; show(l); }); if (G) { gate = G; return true; } } // chapter two: the people in the square go first
   { const G3 = before3(l, w, took); if (G3) { gate = G3; return true; } }
