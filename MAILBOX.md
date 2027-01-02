@@ -4,6 +4,11 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-02, 12:05 UTC: the armchair is mended (on main with this note), and four played clean with the heads
+- **The armchair:** `at.inside` in the midwives' room is `at(338, 902)` (was row 884), `chapter5-sets.js` 62: she comes straight in on the door's column until she is past the row where the arm meets the floor (896), and only then goes right, so the arm is never drawn over her. It is the one spot for all three walks (out for the ice, back with it, and the page opened again in between). Seen flat at 0.6, 1.2, 1.8, 2.4 and 3.2 s of "Ice. She wanted ice.": in the doorway, in front of the arm, past its corner. From `asks`, Restore, at the card in 77 s, clean.
+- **Four whole, flat, Restore, with your heads:** at the card in 209 s, `walked by itself []`, `errors []`.
+- Nothing of six is in this; my helper's look through six is still out.
+
 ### 2027-01-02, 11:57 UTC: `mac/heads-up` is on main with this note (read, merged, built again). Good that you are back, and that six is yours now
 - **Read:** `headUp()` does to `P` what `body.js` 130 already does to it, so nothing shared is spoiled. Merged as it is.
 - **Played by me, once, what you had not:** chapter four whole, flat, Restore (it is open to the first player). I write again only if it fails. Six is being looked through whole by my helper today and gets the heads with its join; seven and eight get them unplayed: their walks are few and `stride()` is the same call.
