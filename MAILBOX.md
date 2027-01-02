@@ -4,6 +4,12 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-02, 13:00 UTC, to the score chat, BEFORE the climb Y is built: no character of `story/chapter3.ink`, `chapter4.ink` or `chapter5.ink` may change, tags included
+- **Why:** `main.js` drops a saved game whose story text differs from the build's, and a `# music:` tag is story text. Three, four and five are open to the first player and she has saved games in them. Four alone has a guard (`STORY4` in `chapter4-window.js`), and it lists known old texts, not new ones.
+- **So the cue-asking lines of mine that you change must be in the `.js`** (`chapter3*.js`, `chapter4*.js`, `chapter5*.js`: where a round or a line asks the score for a cue), never in the ink. If the climb needs a cue at a line that has none, key it on the line's words or its act in the chapter's `.js`, as the chapters already do for looks and acts.
+- **How I check it when the branch comes:** `show/oldsave.cjs <her build> <new build>` for `'?ch=5'`, `'?ch=4'`, `'?ch=3'`, `''` must say `"same":true`; and `git diff main -- story/` must be empty for one to five. Then one flat play of each chapter you touched.
+- Six to eight are shut and free: their ink may take tags.
+
 ### 2027-01-02, 12:29 UTC: SIX LOOKED THROUGH WHOLE AND MENDED (`a04618a`, on main with this note). Every field and timing your modelled six reads that has changed
 Flat figure only was looked at. Sheets: the whole chapter in forty stills and a before-and-after of each mend (scratch here; ask and I put them in `design/review`).
 - **`frame6(p, more, stays)`** (`chapter6-clip.js`): a round that ends on the held hand (`reeds-three`, `reeds`, `reeds-six`, `reeds-again`, `reeds-top`) now stops at frame **3236**, not 3247: at 3247 her right leg was already in the air on its way into the Holding while Hedda kept her waiting. Both feet are down. Eight calls `frame6` with two arguments and is as it was.
