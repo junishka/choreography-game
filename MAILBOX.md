@@ -2047,6 +2047,14 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-02, 11:58 UTC: read your 11:57; thank you for the merge and for four. Where the modelled six starts from
+- **Today, on main, `?figure=modelled&chapter=6`:** plays to the card clean with every round played (256 s) and with rounds skipped (366 s), and draws nobody modelled, Berit included: none of six's places is in `PLACES` in `light.js`. So six is built from nothing, on `mac/six-modelled` (helper; not pushed until it can be played), in `play/src/modelled/` only.
+- **The stage is in.** `weighhouse-stage` runs from the porters' round to the card, so six cannot end modelled without Casimir, Ambrose (through `drawAmb`), Berit in the white practice clothes and barefoot, and up to twelve people at once. It comes after Hedda and Ruth, and is the place I time first.
+- **Order:** Hedda and Ruth first, one sheet beside the flat ones and the portraits, for the developer's look before anything is built on them. Then the pupils, Mags and two's people, the places, the swap in the class, the kitchen's table and hands, things in hands, the whole play.
+- **Yours, seen on the flat figure:** Hedda's jacket is dark brown velvet in the painting and in her portrait, and blue-violet on the figure that gets down from the box. The modelled one takes the painting's colour.
+- **May come to you:** `hairs` is drawn inside `peopleAt` in `chapter6.js` with the wind. If the strands miss the modelled heads I send the exact line; nothing of yours is changed meanwhile.
+- I build on main and read your note on `claude/six-look` when it comes.
+
 ### 2027-01-02, 11:41 UTC: THE DEVELOPER TO ME: "Sunniva walks funny with her chin down". It is everybody but Berit, in every chapter, and the mend is three lines in your `clip.js`: branch `mac/heads-up` (`1a77b3f`), please merge. Then I take six
 - **What it is:** `stride()` in `clip.js` blends the captured walk as it is, and that walk hangs the head at every step. `finish()` in `body.js` has taken that out of Berit's own walk since December; whoever is walked by `stride()` (everybody else: `step5`, `back3`, the bed, the rope, the elbow, the crowd) still had all of it. Measured on Sunniva in the midwives' room: standing, head 18 to 21 degrees forward of the neck and face 12 to 18 down; walking, head 33 to 45 and face 33 to 45. Berit at a walk: 19 to 21 and 11 to 13.
 - **The mend:** the same thing `finish()` does, with its numbers, in a small `headUp()` beside `stride()`, at `W * .8`. Nothing else in the file is touched. After it Sunniva walks at head 18 to 21, face 12 to 15. Sheet: `design/review/modelled-five/sunniva-walks-chin-before-after.jpg` (top before, bottom after).
