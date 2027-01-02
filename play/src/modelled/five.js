@@ -5,7 +5,7 @@ import { says } from './says.js';
 import { broad, seat, lap, reach, LAID } from './four.js';
 import { over } from './things.js';
 import { WHO5, WOOD, STEEL } from './five-cast.js';
-import { bedded, hears, inOrder, onRail, onceSeen } from './five-rolls.js';
+import { bedded, hears, inOrder, onRail, onceSeen, takesIn } from './five-rolls.js';
 import { OF } from './model.js';
 import { FOB } from './five-people.js';
 import { onHandles, passing, stands, wheeled } from './five-wheels.js';
@@ -46,6 +46,11 @@ function palmed(w, q, b, m, k) { const get = joint(w, q), L = sub(get('lShoulder
 function carrying(w, q, m, k) { const get = joint(w, q), L = unit(flat(sub(get('lHip'), get('rHip')), UP)), F = cross(L, UP), h = middle(get, 'Hip'), s = get('lShoulder'), T = [h[0], Math.max(h[1] + .10 * m, s[1] - .36 * m), h[2]]; reach(w, q, 'l', add(add(T, F, .285 * m), L, .060 * m), unit(add(add(mul(F, .50), L, -.84), UP, .06)), F, add(add(mul(UP, -1), L, .55), F, -.10), k); }
 // ---- Sunniva on the floor of the corridor, her back against the wall: her forearms lie on her knees and the hands hang over them ----
 function overKnees(w, q, k) { const get = joint(w, q), wide = unit(sub(get('lHip'), get('rHip'))), v = sub(middle(get, 'Knee'), middle(get, 'Hip')), F = unit([v[0], 0, v[2]]); for (const s of 'lr') { const out = mul(wide, s === 'l' ? 1 : -1); reach(w, q, s, add(add(add(get(s + 'Knee'), F, -20), UP, 84), out, -12), unit(add(add(mul(F, .80), UP, -.50), out, -.22)), mul(out, -1), add(add([0, -.3, 0], out, .8), F, -.5), k); } }
+// ---- a hand that the chapter lays on her own chest (b.hands with a place, p, that is on her): the chapter reckons a body without thickness, and the place is inside this one. The wrist is brought out in front of the cloth, and the forearm goes round her, not through ----
+const CHEST = 168; /* millimetres of her, from the line between her shoulders forward to where a wrist lies when the hand is flat on her breastbone */
+function onBody(w, q, b, m) { const get = joint(w, q); for (const s of 'lr') { const t = b.hands?.[s], k = b.handW?.[s] ?? 0, P = t ? t.p : b.grip?.[s]?.p?.map(v => v / 1000); if (!P || k < .02) continue; /* b.grip: where the hand last was (in millimetres), while it is let fall, so that it comes off her as gently as it went on */ const [x, y, z] = P; if (x > .2 || x < -.05 || y < .95 || y > 1.45 || Math.abs(z) > .2) continue;
+  const L = unit(flat(sub(get('lShoulder'), get('rShoulder')), UP)), F = cross(L, UP), A = middle(get, 'Shoulder'), W = get(s + 'Wrist'), d = (W[0] - A[0]) * F[0] + (W[2] - A[2]) * F[2], need = CHEST * m / 1000, e = s === 'l' ? -1 : 1;
+  if (d < need) reach(w, q, s, add(W, F, need - d), unit(add(mul(L, .8 * e), UP, .55)), UP, add(add([0, -.7, 0], L, -.65 * e), F, .25), k); } }
 const easing = (P, w, name, on) => { const at = name + 'At', d = Math.max(0, w.t - (P[at] ?? w.t)); P[at] = w.t; return P[name] = Math.min(1, Math.max(0, (P[name] ?? (on ? 1 : 0)) + (on ? d : -d) / .45)); };
 
 let PUSHES = [], RAILED = null; const FLAT = [.04, .05, .06, .08, 0, 0, .30, .05, 0];
@@ -59,9 +64,10 @@ export function joinFive(w, M, here, calm) {
       const kp = step(0, 1, easing(P, w, 'palmK', !!w.palm5 && w.palm5.t < 5)); if (kp > 0 && free) { palmed(w, pose, b, k1, kp); if (kp > .5) f[0] = FLAT; }
       if (free && b.sit > .6 && !w.arm5 && !w.tin5) { const k = step(0, 1, easing(P, w, 'kneesK', b.sit > .9)); if (k > 0) { overKnees(w, pose, k); if (k > .5) f[0] = f[1] = LAID; } } }
     const H = free && (onRail(w, b, pose, f) || id === 'oskar' && onHandles(w, b, pose, f)); if (H) { at.x += H.aside || 0; Object.assign(T, H.things); f[0] = H.fingers[0]; f[1] = H.fingers[1]; }
+    if (free && !H) onBody(w, pose, b, k1);
     if (free && b.chair > .5 && !C && !P.hold && !b.hands?.l && !b.hands?.r) { lap(w, pose, step(.5, 1, b.chair)); f[0] = f[1] = LAID; }
     if (C) { onRests(w, pose); onArms(w, pose, C, 1); if (f) f[0] = f[1] = RIM; Object.assign(T, wheeled(w, b)); T.skirt = lapOf; T.felt = hatOn; } else seat(w, g, V, b);
-    const go = () => M.draw(w, V, p, pose, at, { wear: 'jacket', shoes: on(P, id), fingers: f, things: T, mouth: m, calm: calm(b), feet: C ? stands(w, b, p.scale) : null }), still = b.chair > .9 && !P.hold && !b.clip5; w.redraw_ = null; const lay = still ? M.kept(w, V, p, pose, at, [on(P, id), Math.round(m * 8), id === 'sunniva' ? Math.floor(w.t) : 0, w.shown?.hall, C ? [T.grips ? 1 : 0, Math.round((C.roll || 0) * 90)] : 0].join(), go) : go(); lay(g); w.redraw_ = lay; });
+    const go = () => M.draw(w, id === 'marit' && w.bedOut ? takesIn(w, b) : V, p, pose, at, { wear: 'jacket', shoes: on(P, id), fingers: f, things: T, mouth: m, calm: calm(b), feet: C ? stands(w, b, p.scale) : null }), still = b.chair > .9 && !P.hold && !b.clip5; w.redraw_ = null; const lay = still ? M.kept(w, V, p, pose, at, [on(P, id), Math.round(m * 8), id === 'sunniva' ? Math.floor(w.t) : 0, w.shown?.hall, C ? [T.grips ? 1 : 0, Math.round((C.roll || 0) * 90)] : 0].join(), go) : go(); lay(g); w.redraw_ = lay; });
   joinLies(w); w.lower5 = (q, fing) => { RAILED = null; if (!mine()) return q; if (w.set.id === midwives.id) return lies(w, q) || q; if (!w.bed5) return q; const o = PUSHES.length === q.length ? PUSHES : PUSHES = new Float32Array(q.length); o.set(q); RAILED = onRail(w, w.b, o, fing); return RAILED ? o : q; }; w.railed5 = () => RAILED; /* Berit on the bed there, and at the end of the one on wheels, with what she then has in her hands and how they are closed (index.js) */
   for (const p of Object.values(M.people)) { p.colours[OF.wood] = WOOD; p.colours[OF.steel] = STEEL; } for (const n of ['headboard', 'footboard']) M.lend('ines', n, ['berit', 'sunniva', 'marit']); M.lend('odile', 'grips', ['oskar']);
   onceSeen(M); w.drawBed5 = (w, g, B) => bedded(w, M, g, B); w.drawInes5 = () => {}; /* asked for in chapter5.js, where it says drawBed and inesHead: the bed and Ines are one picture. Not w.ines5: that is where the chapter says where her head is, for her lettering */
