@@ -96,12 +96,12 @@ Berit: I heard you, just now.
 Ruth: That was a table. And there's no tune in it, if you've come for a tune.  
 She has drawn a row of piano keys along the kitchen table, in ink, and she plays them from the wrong side. The real piano has been turned to face the wall.  
 Hedda's jacket starts to ring.  
-Hedda: Nine o'clock. That's my tablet. Give it half an hour. Look at what you like, and don't admire anything.  
+Hedda: Ten o'clock. That's my tablet. Give it half an hour. Look at what you like, and don't admire anything.  
 *[Aim: Look at two things while Hedda's tablet starts to work.]*  
 
 - **Look at the cup on the shelf.**
 - Look in the silver case.
-- Look at the dress behind the door.
+- Look at the dress by the door.
 
 It's a cup with two handles, right at the front of the shelf. Somebody wants it to be seen.  
 Hedda: That was a present from the hospital. I'd sooner drink out of my shoe.  
@@ -109,7 +109,7 @@ Ruth: I like it. It's warm on both sides.
 *[Aim: Look at one more thing.]*  
 
 - **Look in the silver case.**
-- Look at the dress behind the door.
+- Look at the dress by the door.
 
 It's a cigarette case with one cigarette in it. The paper has gone brown.  
 Hedda: That was for after the show.  
@@ -224,7 +224,7 @@ Hedda: You've gone red. Sit down, before you fall on the piano.
 
 - **Sit down at the table.**
 
-Berit: There's a grey dress behind the door. I had one just like it, for my solo.  
+Berit: There's a grey dress by the door. I had one just like it, for my solo.  
 *[Aim: Ask Hedda about the dress.]*  
 Hedda: Yours was the second one. That's the first. Look how long it is.  
 Berit: It's your size.  

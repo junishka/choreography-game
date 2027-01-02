@@ -150,7 +150,7 @@ She has drawn a row of piano keys along the kitchen table, in ink, and she plays
 // NEW: act pill-alarm. A telephone in the pocket of the velvet jacket. Ruth holds out a tablet and a glass
 Hedda's jacket starts to ring. # act: pill-alarm
 
-Hedda: Nine o'clock. That's my tablet. Give it half an hour. Look at what you like, and don't admire anything. # aim: Look at two things while Hedda's tablet starts to work.
+Hedda: Ten o'clock. That's my tablet. Give it half an hour. Look at what you like, and don't admire anything. # aim: Look at two things while Hedda's tablet starts to work.
 ~ c06_stage = "things"
 
 -> things
@@ -162,7 +162,7 @@ Hedda: Nine o'clock. That's my tablet. Give it half an hour. Look at what you li
     -> cup
 * [Look in the silver case. # at: cigarette-case]
     -> case_
-* [Look at the dress behind the door. # at: solo-costume]
+* [Look at the dress by the door. # at: solo-costume]
     -> dress
 
 = cup
@@ -375,7 +375,7 @@ Ruth: All of it, then. I've got two fingers that still do as they're told. # lea
 { c06_dress:
     Berit: Why have you got the dress for my solo behind your door? # aim: Ask Hedda about the dress.
 - else:
-    Berit: There's a grey dress behind the door. I had one just like it, for my solo. # aim: Ask Hedda about the dress.
+    Berit: There's a grey dress by the door. I had one just like it, for my solo. # aim: Ask Hedda about the dress.
 }
 
 Hedda: Yours was the second one. That's the first. Look how long it is. # act: look-dress
@@ -751,7 +751,7 @@ SPINE: One has been meaning to.
     Look at the heater.
 - what == "heater" && how == "look":
     An electric fire, pointed at the people who are drawing.
-    Hedda: Leave it where it is. They need their fingers more than I need mine.
+    Hedda: It's for them. They need their fingers more than I need mine.
 - what == "easels" && how == "near":
     HANDS: Six pencils. One of them's a biro.
 - what == "class-window" && how == "name":

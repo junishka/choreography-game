@@ -126,7 +126,7 @@ export function tell6(l, { tale }) {
   if (act === 'table-play') { w.play6 = 1; sound6(w, 'cups'); } if (S === kitchen && t.learn) w.play6 = 1;
   if (S === kitchen && /^That's four\.$/.test(text)) go('Hedda', A.lean); if (act === 'right-hand') { if (!w.walks5.Hedda && H && Math.abs(H.b.x - A.lean.x) > .15) go('Hedda', A.lean); hd.want.r = 1; w.play6 = 1; }
   if (act === 'left-hand') { hd.want.r = 0; hd.want.l = 1; hd.wantShake = 0; w.play6 = 0; if (H) H.b.look = null; } if (act === 'left-hand-shakes') { hd.want.l = 1; hd.wantShake = 1; } if (act === 'hand-away' || t.learn) { hd.want.l = 0; hd.want.r = t.learn === 'find-three' ? 1 : 0; /* she is at the table, and it goes on beating time there while Berit looks for the feet */ hd.wantShake = 0; }
-  if (/^You've gone red/.test(text)) { w.play6 = 0; sits('Hedda', A.hedda); } if (/grey dress behind the door\. I had|dress for my solo behind/.test(text)) { X.talk = 1; if (!w.sit6) w.sit6 = { ...A.sit, id: 'kitchen-chair' }; if (H && !H.sits && !w.walks5.Hedda) sits('Hedda', A.hedda); }
+  if (/^You've gone red/.test(text)) { w.play6 = 0; sits('Hedda', A.hedda); } if (/grey dress by the door\. I had|dress for my solo behind/.test(text)) { X.talk = 1; if (!w.sit6) w.sit6 = { ...A.sit, id: 'kitchen-chair' }; if (H && !H.sits && !w.walks5.Hedda) sits('Hedda', A.hedda); }
   if (act === 'bill') { w.bill6 = { t: 0 }; w.play6 = 0; } if (t.object === 'gas-bill') w.bill6 = null;
   if (S === kitchen && /^I'll come\. I'll want a chair/.test(text)) { w.sit6 = null; X.talk = 0; }
   // the stage
