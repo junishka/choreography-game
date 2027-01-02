@@ -65,7 +65,13 @@ Emeric: I'm sorry.
 
 Sunniva: Don't be sorry. I liked it. # beat
 
-Wen: Ruth, how many times did the band go round?
+Ruth: I saw you turn your head, Emeric, and I stopped the band. One too soon. I've always said so.
+
+Emeric: It wasn't too soon. She'd finished.
+
+Ruth: It was one too soon. I was there. # beat
+
+Wen: How many times did you go round?
 
 Ruth: A hundred and twenty-five. Five notes each time.
 
@@ -90,11 +96,11 @@ Wen: You stopped when she did. # beat
 
 Hedda: Then did we do the piece that night, or didn't we?
 
-Noor: We did.
+Noor: We did. She danced it, and we were all on the stage.
 
-Piet: We didn't.
+Piet: We didn't. Nobody could see her.
 
-Ambrose: We never got to the Flood.
+Ambrose: And we never got to the Flood.
 
 Mags: What's the Flood?
 
@@ -143,7 +149,7 @@ Pell: Ask her again, then. She's on the back stairs.
 
 Berit: What's she doing on the back stairs?
 
-Pell: She wouldn't say. She wanted the third landing. # aim: Find Odile, on the back stairs.
+Oskar: I carried her up. She said to put her down at the top, and go away. # aim: Find Odile, on the back stairs.
 
 * [Go and find Odile. # at: pass-door]
 
@@ -160,9 +166,9 @@ Berit: It squeaks.
 
 Odile: I know it squeaks. I paid for it.
 
-Berit: You didn't make my solo. You saw it. That's what you told me, and then the doors shut.
+Berit: You owe me the end of a sentence. The lift doors shut on it.
 
-* [Where did you see it? # say]
+* [Where did you see my solo? # say]
 
 - Odile: Here. Where are you now?
 
@@ -174,7 +180,7 @@ Berit: I used to wait for him.
 
 Odile: You did. I'd got everybody down on the floor for the Holding, and I couldn't think what came next. I came out here to be cross.
 
-Odile: And you were down there with your eyes shut, going over it. You got to the end, and you went on.
+Odile: And you were down there with your eyes shut, going over the Holding. You got to the end of what I'd given you, and you went on.
 
 Berit: What did I go on with?
 
@@ -224,9 +230,13 @@ Odile: That's about when he used to come out.
 
 Berit: So where do I get the rest of it?
 
-Odile: Where did you get that? # beat
+Odile: Where did you get that?
 
-Berit: I've got a letter for you, in my coat. It's twenty years late. # aim: Give Odile your letter.
+Berit: Here. By myself.
+
+Odile: Well, then. # beat
+
+Berit: Before you come down, I've got a letter for you, in my coat. It's twenty years late. # aim: Give Odile your letter.
 
 Odile: Read it to me. I can't see it.
 
@@ -255,7 +265,7 @@ Odile: Don't look at me. I can hear you looking at me.
     ~ credit = "after"
     Odile: "After." Yes. I've been feeling a bit after.
     Berit: Both the same size, Pell.
-* [Put everybody in. In the order of the alphabet. # say]
+* [Everybody who made it, in the order of the alphabet. # say]
     ~ credit = "company"
     Pell: That puts Hedda at the top.
     Odile: Oh, she'll be unbearable.
@@ -303,7 +313,7 @@ KNEE: I know. I was there.
 
 Berit: Then why did you hurt?
 
-KNEE: You said I did. That night, to Pell, at the tram stop.
+KNEE: You said I did. That night, to Pell, outside in the rain.
 
 Berit: I had to say something.
 
@@ -335,13 +345,13 @@ HANDS: One of us goes up, and the other one goes over there. # learn: inward-ope
 
 + [Go on. # learned]
 
-- Your right hand's pointing at the second curtain, and you're looking along it.
+- Your right hand's still pointing at the second curtain.
 
 HANDS: That's where we were.
 
-Then your head comes round to the front. Six hundred seats. # beat
+But your head has come round to the front. Six hundred seats. # beat
 
-Berit: I look at where I was. And then I look at them.
+Berit: So that's the end of it. I look round.
 
 SPINE: Is that all?
 
@@ -384,7 +394,7 @@ BREATH: and nobody saw, and it's all right, it's still done
         EAR: Nothing left over.
     }
 + [Mine once more. # say]
-    {c08_stage == "alone":HANDS: Good. We weren't finished.|Mags: Good. I was pointing at a radiator.} # learn: inward-again kind=add writes=sure_inward most=0.9 at=bare-stage # aim: Dance your solo once more.
+    {c08_stage == "alone":HANDS: Good. We weren't finished.|Mags: Good. I'll watch, this time. I was pointing at a radiator.} # learn: inward-again kind=add writes=sure_inward most=0.9 at=bare-stage # aim: Dance your solo once more.
     ++ [Go on. # learned]
 + [Mine, by heart. # say]
     {c08_stage == "alone":BREATH: and we only have to watch|Pell: No counting.} # learn: inward-heart kind=heart at=bare-stage # aim: Dance your solo by heart. Hold space, and watch.
@@ -449,7 +459,7 @@ Oskar: It's me. I'm only mentioning it.
 
 Berit: Sit down, everybody, on the floor or on a chair, and fold up. You've got as far as the Holding. I'd like you to have the next bit.
 
-Casimir: You're teaching us your solo? Today?
+Casimir: The next bit's your solo. We had the whole of yesterday to learn the Flood, and you want to teach us that today?
 
 Berit: I was the only one who had it. If I'd gone under a tram, that would have been that.
 
@@ -461,6 +471,12 @@ Berit: I was the only one who had it. If I'd gone under a tram, that would have 
     Berit: No, I am. You're only looking after it.
 }
 
+Casimir: And who counts us in?
+
+Berit: Nobody. You start when I start.
+
+Casimir: Thirteen people can't start without a count, Berit. It'll be soup.
+
 Mags: What if we do it wrong?
 
 Berit: Do it the way you do it when you're by yourself.
@@ -469,16 +485,18 @@ Casimir: Is that a note?
 
 Berit: It's half of one.
 
-// NEW: act all-fold. They all sit and fold, with her in the middle. Then pulses 1 to 25: they take it from her, smaller and a shade late
-Berit: One more each time. Five, six, seven, eight. # act: all-fold # learn: inward-all kind=add writes=sure_inward most=0.9 with=wen at=bare-stage # aim: Teach everybody your solo. They start when you start. One more each time.
+// NEW: act all-fold. They all sit and fold, with her in the middle. Then one to five, and no way down: they take it from her, smaller and a shade late, and it ends at the top, with everybody pointing and looking to the front. They stay so until "Whoever's come" has been said
+Berit: Watch me. We do one thing, and we fold up again. Then we do it again, and one more. # act: all-fold # learn: inward-all kind=add writes=sure_inward most=0.9 with=wen at=bare-stage # aim: Teach everybody your solo. They start when you start. One more each time.
 
 + [Go on. # learned]
 
-- Thirteen people are pointing at the second curtain. Then thirteen heads come round to the front.
+- Thirteen people are pointing at the second curtain, and thirteen heads have come round to the front.
 
 Oskar: Who are we looking at?
 
-Berit: Whoever's come.
+Berit: Whoever's come. # beat
+
+Casimir: I did try to count it. I had to stop, or I'd have been late.
 
 Emeric: I only ever had the hand. # beat
 
@@ -580,7 +598,7 @@ Odile used to come round at the half, with one note for everybody. # act: emil-g
 = casimir_
 { herring:
 - "restore":
-    Casimir: "Shoal came from here." It's the same size as my name. I measured it.
+    Casimir: The programme says, "Shoal came from here." It's the same size as my name. I measured it.
     Berit: On thirteen, don't look for the audience. Look for Mags.
 - "leave":
     Casimir: I've got nothing to do, so I'm doing my hair.
@@ -600,7 +618,7 @@ They've got one kettle and two egg cups, and they're being very polite. # beat
 - "leave":
     Noor: Oskar's standing there with his arm out for me. He's been practising on the coat stand.
 - else:
-    Noor: I've tied my rope to the radiator on the stage. I've had a word with it.
+    Noor: {mooring_piet == "remake":We've got one rope between us|I've tied my rope to the radiator on the stage}. I've had a word with it.
 }
 { mooring_piet:
 - "restore":
@@ -608,11 +626,12 @@ They've got one kettle and two egg cups, and they're being very polite. # beat
 - "leave":
     Piet: I'm in row D. I've brought sandwiches.
 - else:
-    Piet: I've measured my rope. Twice. Three times.
+    Piet: I've measured {mooring_noor == "remake":it|my rope}. Twice. Three times.
 }
 Berit: Stop being polite. One of you have the first cup.
 Noor: He can have it.
 Piet: No, no.
+Berit: You've had my note. Don't help each other.
 -> next
 
 = sunniva_
@@ -624,7 +643,7 @@ Piet: No, no.
     Berit: I know.
 - "leave":
     Sunniva: I keep listening for a bell. What do I do?
-    Berit: Come and stand with me, and look at it.
+    Berit: Come and stand with me, and we'll look at your light.
 - else:
     Sunniva: I've had my hands round a cup for an hour. Feel.
     Berit: If I hold myself up, wait.
@@ -642,7 +661,7 @@ Oskar's putting on Hedda's lipstick for her. He's holding his breath. # beat
     Hedda: I'm about to do the hardest thing I've ever done, and they'll think I've forgotten my steps.
     Berit: I'll be looking at your sleeve.
 - else:
-    Hedda: I've had my nails done. If they're all going to look at it.
+    Hedda: They're all going to look at this hand, so I've had the nails done.
     Berit: Take as long as you like. We can't go till you do.
 }
 -> next
@@ -678,24 +697,26 @@ Berit: Is it broken?
 
 Pell: No. # beat
 
-Pell: You asked me what I'd rubbed out, Lome.
+Pell: You asked me what I'd rubbed out of my report, Lome.
 
 Berit: You said that it was fuses.
 
-Pell: It was a foot. A left one, with nothing on it. It came out under the curtain, into the light.
+Pell: It was a foot. A bare left one. It came out under the curtain, into the light.
 
 Berit: That was mine.
 
-Pell: I know whose it was. The curtain was still a metre off the floor. I could have stopped it.
+Pell: I know whose it was. I could have stopped the curtain. It was still a metre off the floor.
 
-Pell: It took me one breath to see what I was looking at, and then it was down. # beat
+Berit: There wasn't time.
+
+Pell: There was time for one breath. I used it looking at your foot. # beat
 
 Pell: I've called four thousand shows. That's the only cue that I'd like back.
 
 * [It wasn't your fault, Pell. # say]
     ~ pell = "told"
-    Pell: You've said that to seven people.
-    Berit: Eight, now. I'm getting better at it.
+    Pell: You've been saying that to people for weeks.
+    Berit: I know. I'm getting better at it.
 * [Stand there with her, and look at the lamp. # at: cue-lamp # do: stand]
     ~ pell = "let_be"
     You both look at the lamp. There's nothing the matter with it. # beat
@@ -723,7 +744,7 @@ HANDS: We'll do it too. At the back, small. We always did.
 // NEW: learn kind=night. The keys each part was learned with, and no strip. The dance ids are the forms of chapters one to seven, on the stage, seen from the wing
 { laying_out:
 - "restore":
-    Seven people put shoes down for somebody who's late. Ambrose goes all the way to the floor. # dance: laying-out-restored memory=0.1 at=bare-stage # music: performance # learn: night-laying-out kind=night with=ambrose at=stage-right-wing # aim: Do everybody's part with them, from the wing. There's nothing to read. If you lose it, hold space.
+    Seven people lay out shoes for somebody who's late. # dance: laying-out-restored memory=0.1 at=bare-stage # music: performance # learn: night-laying-out kind=night with=ambrose at=stage-right-wing # aim: Do everybody's part with them, from the wing. There's nothing to read. If you lose it, hold space.
 - "leave":
     The light comes up on eight pairs of shoes, and nobody comes. # dance: laying-out-left memory=1 at=bare-stage # music: performance # learn: night-laying-out kind=night with=ambrose at=stage-right-wing # aim: Do everybody's part from the wing. There's nothing to read. If you lose it, hold space.
 - else:
@@ -735,16 +756,16 @@ HANDS: We'll do it too. At the back, small. We always did.
 -
 { laying_out:
 - "restore":
-    Odile: That's Ambrose, going down. # beat
-    Odile: And that's Ambrose, getting up.
+    Odile: I heard Ambrose go down to the floor. # beat
+    Odile: And I heard him get up.
 - "leave":
-    Odile: Who's on?
+    Odile: Who was that?
     Berit: Nobody. It's been done already.
     Odile: It generally has.
 - else:
-    Odile: Nobody's going down to the floor.
-    Berit: They're passing them along.
-    Odile: It sounds like a kitchen. I like it.
+    Odile: Nobody went down to the floor.
+    Berit: No. They passed them along.
+    Odile: It sounded like a kitchen. I liked it.
 }
 { facing:
 - "out":
@@ -769,14 +790,14 @@ HANDS: We'll do it too. At the back, small. We always did.
 -
 { herring:
 - "restore":
-    On twelve somebody claps, all alone. On thirteen Casimir looks back, and waits for Mags.
-    Odile: He's put it back.
+    On twelve somebody clapped, all alone. On thirteen Casimir looked back, and waited for Mags.
+    Odile: He's put my thirteen back.
 - "leave":
-    Casimir's next to you with his arms folded, counting under his breath. He gets to thirteen. # beat
+    Casimir stood next to you all the way through it, with his arms folded, and counted. He got to thirteen. # beat
     Casimir: Nobody noticed.
     Odile: I did.
 - else:
-    On thirteen they all look back, and they don't stop.
+    On thirteen they all looked back, and they didn't stop.
     Odile: That isn't mine.
     Berit: No. It's his.
     Odile: It's good. Don't tell him.
@@ -786,21 +807,29 @@ HANDS: We'll do it too. At the back, small. We always did.
 - "restore":
     Noor takes {mooring_piet == "leave":Oskar|Piet} by the wrist, and leans out. # dance: mooring-noor-restored memory=0.1 at=bare-stage # learn: night-mooring-noor kind=night with=noor at=stage-right-wing # aim: Mooring, her half.
 - "leave":
-    Oskar stands there with his arm out, for twenty-four counts. Somebody in the front row nearly goes up and takes it. # dance: mooring-noor-left memory=1 at=bare-stage # learn: night-mooring-noor kind=night with=oskar at=stage-right-wing # aim: Mooring, her half, for Oskar's arm.
+    Oskar stands there with his arm out for Noor, and Noor's next to you. # dance: mooring-noor-left memory=1 at=bare-stage # learn: night-mooring-noor kind=night with=oskar at=stage-right-wing # aim: Mooring, her half, for Oskar's arm.
 - else:
-    Noor goes out on her rope, and drops it, and falls down twice by herself. # dance: mooring-noor-remade memory=0.1 at=bare-stage # learn: night-mooring-noor kind=night with=noor at=stage-right-wing # aim: Mooring, her half, on a rope.
+    Noor picks up her rope, and goes out on the end of it. # dance: mooring-noor-remade memory=0.1 at=bare-stage # learn: night-mooring-noor kind=night with=noor at=stage-right-wing # aim: Mooring, her half, on a rope.
 }
 
 + [Go on. # learned]
 
 -
+{ mooring_noor == "leave":
+    Somebody in the front row very nearly went up and took his arm.
+- else:
+    Odile: That was Noor, on the floor.
+    Berit: Twice.
+    Odile: I should hope so.
+}
+
 { mooring_piet:
 - "restore":
-    Then Piet's in the air. # dance: mooring-piet-restored memory=0.1 at=bare-stage # learn: night-mooring-piet kind=night with=piet at=stage-right-wing # aim: Mooring, his half.
+    Then it's Piet. {mooring_noor == "leave":There's no foot for him to listen for, and he listens for it all the same.|He's listening for {mooring_noor == "remake":the end of a rope|Noor's foot}.} # dance: mooring-piet-restored memory=0.1 at=bare-stage # learn: night-mooring-piet kind=night with=piet at=stage-right-wing # aim: Mooring, his half.
 - "leave":
     Then there's a lit floor, for sixteen counts. # dance: mooring-piet-left memory=1 at=bare-stage # learn: night-mooring-piet kind=night at=stage-right-wing # aim: Mooring, his half, in an empty light.
 - else:
-    {mooring_noor == "leave":Then Piet lets his rope fall, and counts two, and goes.|Then a rope goes slack, and Piet counts two, and goes.} # dance: mooring-piet-remade memory=0.1 at=bare-stage # learn: night-mooring-piet kind=night with=piet at=stage-right-wing # aim: Mooring, his half, on a rope.
+    {mooring_noor == "leave":Then it's Piet. He lets his rope fall, and counts two, and goes.|Then the rope goes slack, and Piet counts two, and goes.} # dance: mooring-piet-remade memory=0.1 at=bare-stage # learn: night-mooring-piet kind=night with=piet at=stage-right-wing # aim: Mooring, his half, on a rope.
 }
 
 + [Go on. # learned]
@@ -816,7 +845,7 @@ HANDS: We'll do it too. At the back, small. We always did.
     Odile: That's Piet. When did he stop apologising?
 - "leave":
     Odile: Somebody's late.
-    Berit: No, he isn't. He's in row D.
+    Berit: No, he isn't. He's in row D, with a sandwich.
 - else:
     At the end his hand goes out, and there's only air in it.
     Odile: That's Piet. He's listening for somebody.
@@ -824,11 +853,11 @@ HANDS: We'll do it too. At the back, small. We always did.
 
 { ebb:
 - "restore":
-    Six people turn their backs, and Sunniva lets go of everything. # dance: ebb-restored memory=0.1 at=bare-stage # learn: night-ebb kind=night with=sunniva at=stage-right-wing # aim: Ebb, with Sunniva. Breathe.
+    Six people turn their backs, and Sunniva breathes out. # dance: ebb-restored memory=0.1 at=bare-stage # learn: night-ebb kind=night with=sunniva at=stage-right-wing # aim: Ebb, with Sunniva. Breathe.
 - "leave":
     Six people turn their backs on a light. # dance: ebb-left memory=1 at=bare-stage # learn: night-ebb kind=night with=sunniva at=stage-right-wing # aim: Ebb, in an empty light. Breathe.
 - else:
-    Sunniva puts her hands flat on your back, and walks you on. # dance: ebb-remade memory=0.1 at=bare-stage # learn: night-ebb kind=night with=sunniva at=bare-stage # aim: Ebb, with Sunniva's hands on your back. Breathe.
+    Sunniva's out there in the light with both her hands up. They're for your back. # dance: ebb-remade memory=0.1 at=bare-stage # learn: night-ebb kind=night with=sunniva at=bare-stage # aim: Ebb, with Sunniva's hands on your back. Breathe.
 }
 
 + [Go on. # learned]
@@ -836,9 +865,9 @@ HANDS: We'll do it too. At the back, small. We always did.
 -
 { ebb:
 - "restore":
-    One hand comes down, and then the other. You can hear three hundred people breathe out.
+    One hand came down, and then the other. You can hear three hundred people breathing out.
 - "leave":
-    Sunniva looks at it all the way through. This time you look too. # beat
+    Sunniva looked at it all the way through. This time you looked too. # beat
     Neither of you says anything.
 - else:
     You're back in the wing before you notice that you've been on.
@@ -859,12 +888,12 @@ HANDS: We'll do it too. At the back, small. We always did.
 -
 { reeds:
 - "restore":
-    Her left hand goes up. It's still, and then it isn't, and nobody makes a sound until she says so.
+    Her left hand's up, and it isn't quite still. Nobody makes a sound until she says so.
     Odile: She always did finish after everybody else.
 - "leave":
     Odile: She's standing still. I can hear her doing it.
 - else:
-    Odile: Who's leading that?
+    Odile: Who was leading that?
     Berit: Hedda's left hand.
     Odile: About time.
 }
@@ -887,11 +916,11 @@ HANDS: We'll do it too. At the back, small. We always did.
 
 { holding:
 - "restore":
-    Nobody looks up. They're listening for you. # beat
+    Nobody's head turns. They're down there with one cheek on the boards, listening for you. # beat
 - "leave":
     Nobody's keeping your place. You can see it quite well from here. # beat
 - else:
-    Emeric turns his head, and looks straight at you. # beat
+    Emeric turns his head on the boards, and looks straight at you. # beat
 }
 
 // NEW: act cue-green. The lamp over her head changes
@@ -911,7 +940,7 @@ The lamp over your head goes green. # act: cue-green # aim: {inward == "restore"
 * [Go on. # at: solo-place]
 
 // NEW: act left-foot. Near, on the seam: her left foot goes over the line and into the light, and then the rest of her
-- Your left foot goes first, over the seam in the floor and into the light. Then the rest of you does. # act: left-foot
+- Your left foot went first, over the seam in the floor and into the light. Then the rest of you did. # act: left-foot
 
 { knee_peace == "teased":
     KNEE: That was the left one. I checked.
@@ -924,28 +953,32 @@ You sit down in the middle, and fold up. Nobody counts you in. # dance: inward-r
 
 + [Go on. # learned]
 
-- Your left arm doesn't get as high as it used to. It stays there all the same.
+- Your left arm didn't get as high as it used to. It stayed there all the same.
 
-You look along the other one, at the second curtain. There's nobody behind it but an old lady in a coat.
+Your head comes up. Behind the second curtain there's nobody left but an old lady in a coat.
 
-Then you look round to the front, and they're all there. # beat
+And out in front, they're all there. # beat
 -> flood
 
 = sit_down
 * [Sit down on the floor, next to Odile's chair. # at: odile-chair # do: sit]
 
 // NEW: dance inward-left. An empty light in the middle for the whole length of the solo. The keys are the same, and what they play is what Berit tells Odile
-- Odile: What's happening? # dance: inward-left memory=1 at=solo-place # music: inward-solo # learn: inward-night kind=add with=odile at=odile-chair # aim: Tell Odile the solo, with your hands. It doesn't start till you do.
+- Odile: What's happening?
+
+Berit: The light's on, and there's nobody in it. Listen to my sleeves. # dance: inward-left memory=1 at=solo-place # music: inward-solo # learn: inward-night kind=add with=odile at=odile-chair # aim: Tell Odile the solo, with your hands. It doesn't start till you do.
 
 + [Go on. # learned]
 
-- Berit: There's a woman folded up on the floor. Her head comes up, and then her back, and then both her arms.
+- Odile: I heard both your sleeves. What was she doing?
 
-Odile: What's she looking at?
+Berit: She had both her arms open, and she was pointing at us.
 
-Berit: Us. And now she's looking at them.
+Odile: And then it went quiet.
 
-Odile: Is she any good? # beat
+Berit: That was when she looked at them.
+
+Odile: Was she any good? # beat
 
 Berit: Yes.
 -> flood
@@ -971,9 +1004,9 @@ Your hand turns over. # dance: inward-remade memory=0.1 at=floor-seam # music: i
 
 + [Go on. # learned]
 
-- {mooring_piet == "leave":In row D somebody has stopped eating a sandwich.|It's a woman moving one hand. Nobody coughs.}
+- {mooring_piet == "leave":In row D somebody has stopped eating a sandwich.|It was a woman moving one hand. Nobody coughed.}
 
-Then you look round to the front, and they're all there. # beat
+And out in front, they're all there. # beat
 -> flood
 
 // ------------------------------------------------------------------
@@ -982,28 +1015,28 @@ Then you look round to the front, and they're all there. # beat
 ~ c08_named = 0
 
 // NEW: dance flood. The last move of each part, in its chosen form, played backwards, from the Holding to Laying Out, each begun before the last is done
-Then they all set off, and the whole evening goes home backwards. # dance: flood memory=0.1 at=bare-stage # music: flood # aim: Watch the Flood. No audience has ever seen it.
+Then {c08_lefts == 7:the lights|they} all set off, and the whole evening goes home backwards. # dance: flood memory=0.1 at=bare-stage # music: flood # aim: Watch the Flood. No audience has ever seen it.
 
 { c08_lefts == 0:
-    There isn't one gap in it.
+    There wasn't one gap in it.
 - else:
-    Where {c08_gaps()} should be, it goes quiet, and only the light goes over.
+    Where {c08_gaps()} should have been, it went quiet, and only the light went over.
 }
 
-Odile says who's landing, under her breath. She gets one of them wrong. It's Oskar. # beat
+{c08_lefts == 7:Odile listened for feet, all the way through. There weren't any, and she named them all the same. She got one name wrong. She said, "Oskar."|Each time somebody landed, Odile said a name. She got one name wrong. She said, "Oskar."} # beat
 
 { c08_lefts == 0:
-    Oskar: That's a tune!
+    Oskar: That wasn't me. That was a tune, though!
     Ruth: I'd hoped that nobody would notice.
 - else:
-    Oskar: Was there a tune in that?
+    Oskar: That wasn't me. Was there a tune in that?
     Ruth: It's got some holes in it. You'll have to hum those.
 }
 
 ~ c08_stage = "shoes"
 { mooring_piet == "leave":
     // NEW: act piet-climbs. He comes out of row D, up the steps at the front of the stage, with a sandwich in his pocket
-    Piet climbs up out of row D, to get his shoes. # act: piet-climbs
+    Piet climbs up out of row D to get his shoes, with half a sandwich in his pocket. # act: piet-climbs
 }
 // NEW: act pairs-up. One after another, all seven pick up a pair and stand with it. Emeric waits by the last one
 The seven pick up their shoes, one pair after another. Then there's only one pair left, and Emeric's standing next to it. # act: pairs-up # aim: Go and get your shoes.
@@ -1220,7 +1253,7 @@ There's a pair on the dry step. Size thirty-eight. Somebody has put them out for
 - what == "inward-night" && how == "off1":
     HANDS: Not that one yet.
 - what == "inward-night" && how == "off2":
-    EAR: Still yours.
+    EAR: It's still your turn.
 - what == "inward-night" && how == "off3":
     BREATH: and we'll go on, shall we, and you come when you can
 - what == "inward-night" && how == "help":
@@ -1240,7 +1273,7 @@ There's a pair on the dry step. Size thirty-eight. Somebody has put them out for
 - what == "own-door" && how == "early":
     BREATH: not in socks, it's freezing, look on the step
 - what == "thing" && how == "early":
-    KNEE: Leave it. Home.
+    KNEE: Leave that. I want to go home.
 }
 
 === function c08_bark_weighhouse_lobby(what, how) ===

@@ -4,9 +4,9 @@ Counted as chapter three's is: every line of the story, and the answers that Ber
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 2343 | weighhouse-stage 929, back-stairs 498, dressing-rooms 170, weighhouse-wings 586, weighhouse-lobby 103, own-street 57 |
-| leave | 2339 | weighhouse-stage 971, back-stairs 498, dressing-rooms 170, weighhouse-wings 540, weighhouse-lobby 103, own-street 57 |
-| remake | 2326 | weighhouse-stage 936, back-stairs 498, dressing-rooms 170, weighhouse-wings 562, weighhouse-lobby 103, own-street 57 |
+| restore | 2495 | weighhouse-stage 1043, back-stairs 510, dressing-rooms 181, weighhouse-wings 601, weighhouse-lobby 103, own-street 57 |
+| leave | 2511 | weighhouse-stage 1085, back-stairs 510, dressing-rooms 181, weighhouse-wings 575, weighhouse-lobby 103, own-street 57 |
+| remake | 2482 | weighhouse-stage 1050, back-stairs 510, dressing-rooms 181, weighhouse-wings 581, weighhouse-lobby 103, own-street 57 |
 
 In bold is what the player chose, or did.
 
@@ -34,7 +34,10 @@ Noor: He did. In red and blue.
 Sunniva: You saw that, Emeric, and you never told us? I've delivered two thousand babies because of that night!  
 Emeric: I'm sorry.  
 Sunniva: Don't be sorry. I liked it.  
-Wen: Ruth, how many times did the band go round?  
+Ruth: I saw you turn your head, Emeric, and I stopped the band. One too soon. I've always said so.  
+Emeric: It wasn't too soon. She'd finished.  
+Ruth: It was one too soon. I was there.  
+Wen: How many times did you go round?  
 Ruth: A hundred and twenty-five. Five notes each time.  
 Wen: And how long's the solo?  
 Ruth: One. Then one, two. It goes up to twenty-five, and it comes down again.  
@@ -44,9 +47,9 @@ EAR: Thank you, Wen.
 Ruth: So I didn't stop too soon.  
 Wen: You stopped when she did.  
 Hedda: Then did we do the piece that night, or didn't we?  
-Noor: We did.  
-Piet: We didn't.  
-Ambrose: We never got to the Flood.  
+Noor: We did. She danced it, and we were all on the stage.  
+Piet: We didn't. Nobody could see her.  
+Ambrose: And we never got to the Flood.  
 Mags: What's the Flood?  
 Ambrose: It's the end. It all goes backwards, and everybody picks up some shoes and goes home. I'd forgotten that there was an end.  
 Casimir: What would Odile say?  
@@ -76,7 +79,7 @@ Casimir: So that's a hum, a mouth, a hand and a foot. Has nobody seen the whole 
 Berit: Odile has. She told me so, by the lifts. I asked her where, and the doors shut.  
 Pell: Ask her again, then. She's on the back stairs.  
 Berit: What's she doing on the back stairs?  
-Pell: She wouldn't say. She wanted the third landing.  
+Oskar: I carried her up. She said to put her down at the top, and go away.  
 *[Aim: Find Odile, on the back stairs.]*  
 
 - **Go and find Odile.**
@@ -89,16 +92,16 @@ Odile: That's you. Don't come up yet. You'll only miss out the fourth step.
 *[Aim: Find out where Odile saw your solo.]*  
 Berit: It squeaks.  
 Odile: I know it squeaks. I paid for it.  
-Berit: You didn't make my solo. You saw it. That's what you told me, and then the doors shut.  
+Berit: You owe me the end of a sentence. The lift doors shut on it.  
 
-- **Where did you see it?**
+- **Where did you see my solo?**
 
 Odile: Here. Where are you now?  
 Berit: At the bottom, by the bathroom.  
 Odile: That's where you were. There was one bathroom for eight of you, and Casimir was always in it.  
 Berit: I used to wait for him.  
 Odile: You did. I'd got everybody down on the floor for the Holding, and I couldn't think what came next. I came out here to be cross.  
-Odile: And you were down there with your eyes shut, going over it. You got to the end, and you went on.  
+Odile: And you were down there with your eyes shut, going over the Holding. You got to the end of what I'd given you, and you went on.  
 Berit: What did I go on with?  
 Odile: That's what I wanted to know.  
 Odile: You did one thing. The next day you did it again, from the beginning, and there was one more. It went on for weeks. He had a lot of hair.  
@@ -131,7 +134,9 @@ Berit: And then it stops.
 Odile: That's about when he used to come out.  
 Berit: So where do I get the rest of it?  
 Odile: Where did you get that?  
-Berit: I've got a letter for you, in my coat. It's twenty years late.  
+Berit: Here. By myself.  
+Odile: Well, then.  
+Berit: Before you come down, I've got a letter for you, in my coat. It's twenty years late.  
 *[Aim: Give Odile your letter.]*  
 Odile: Read it to me. I can't see it.  
 
@@ -148,7 +153,7 @@ Odile: Don't look at me. I can hear you looking at me.
 
 - **By Odile Rask.**
 - After Odile Rask, by Berit Lome.
-- Put everybody in. In the order of the alphabet.
+- Everybody who made it, in the order of the alphabet.
 
 Odile: Seven eighths of it.  
 Berit: You saw the other eighth. I didn't.  
@@ -182,7 +187,7 @@ KNEE: Yes.
 Berit: Sunniva says that there was never anything wrong with you.  
 KNEE: I know. I was there.  
 Berit: Then why did you hurt?  
-KNEE: You said I did. That night, to Pell, at the tram stop.  
+KNEE: You said I did. That night, to Pell, outside in the rain.  
 Berit: I had to say something.  
 KNEE: I was nearest.  
 KNEE: So I kept it up. Somebody had to.  
@@ -200,10 +205,10 @@ HANDS: One of us goes up, and the other one goes over there.
 *[Aim: Go from the beginning to the end. Open, look at the curtain, and then let go of every key.]*  
 **[She does it: inward-open]**  
 
-Your right hand's pointing at the second curtain, and you're looking along it.  
+Your right hand's still pointing at the second curtain.  
 HANDS: That's where we were.  
-Then your head comes round to the front. Six hundred seats.  
-Berit: I look at where I was. And then I look at them.  
+But your head has come round to the front. Six hundred seats.  
+Berit: So that's the end of it. I look round.  
 SPINE: Is that all?  
 Berit: That's all.  
 Berit: Ear? That little count, the one that finished. Who were you counting?  
@@ -242,21 +247,25 @@ There are fourteen of you on the stage, and one of you is going to be sick.
 *[Aim: Teach everybody your solo.]*  
 Oskar: It's me. I'm only mentioning it.  
 Berit: Sit down, everybody, on the floor or on a chair, and fold up. You've got as far as the Holding. I'd like you to have the next bit.  
-Casimir: You're teaching us your solo? Today?  
+Casimir: The next bit's your solo. We had the whole of yesterday to learn the Flood, and you want to teach us that today?  
 Berit: I was the only one who had it. If I'd gone under a tram, that would have been that.  
 Hedda: So are we all doing it tonight?  
 Berit: No, I am. You're only looking after it.  
+Casimir: And who counts us in?  
+Berit: Nobody. You start when I start.  
+Casimir: Thirteen people can't start without a count, Berit. It'll be soup.  
 Mags: What if we do it wrong?  
 Berit: Do it the way you do it when you're by yourself.  
 Casimir: Is that a note?  
 Berit: It's half of one.  
-Berit: One more each time. Five, six, seven, eight.  
+Berit: Watch me. We do one thing, and we fold up again. Then we do it again, and one more.  
 *[Aim: Teach everybody your solo. They start when you start. One more each time.]*  
 **[She does it: inward-all]**  
 
-Thirteen people are pointing at the second curtain. Then thirteen heads come round to the front.  
+Thirteen people are pointing at the second curtain, and thirteen heads have come round to the front.  
 Oskar: Who are we looking at?  
 Berit: Whoever's come.  
+Casimir: I did try to count it. I had to stop, or I'd have been late.  
 Emeric: I only ever had the hand.  
 Oskar: Ruth, is there a tune in this? I'd like to hum something.  
 Ruth: No.  
@@ -302,7 +311,7 @@ Pell: Half an hour, please.
 - Knock at Hedda's door.
 - Knock at Emeric's door.
 
-Casimir: "Shoal came from here." It's the same size as my name. I measured it.  
+Casimir: The programme says, "Shoal came from here." It's the same size as my name. I measured it.  
 Berit: On thirteen, don't look for the audience. Look for Mags.  
 Pell: Quarter of an hour, please.  
 *[Aim: Go to one more door.]*  
@@ -318,6 +327,7 @@ Piet: I'm not going to say sorry. I've written it on my hand.
 Berit: Stop being polite. One of you have the first cup.  
 Noor: He can have it.  
 Piet: No, no.  
+Berit: You've had my note. Don't help each other.  
 Pell: Five minutes, please.  
 *[Aim: Go up to the wing, or knock at another door.]*  
 
@@ -337,19 +347,20 @@ Pell's looking at the little lamp over your head.
 *[Aim: Find out what is wrong with the lamp.]*  
 Berit: Is it broken?  
 Pell: No.  
-Pell: You asked me what I'd rubbed out, Lome.  
+Pell: You asked me what I'd rubbed out of my report, Lome.  
 Berit: You said that it was fuses.  
-Pell: It was a foot. A left one, with nothing on it. It came out under the curtain, into the light.  
+Pell: It was a foot. A bare left one. It came out under the curtain, into the light.  
 Berit: That was mine.  
-Pell: I know whose it was. The curtain was still a metre off the floor. I could have stopped it.  
-Pell: It took me one breath to see what I was looking at, and then it was down.  
+Pell: I know whose it was. I could have stopped the curtain. It was still a metre off the floor.  
+Berit: There wasn't time.  
+Pell: There was time for one breath. I used it looking at your foot.  
 Pell: I've called four thousand shows. That's the only cue that I'd like back.  
 
 - **It wasn't your fault, Pell.**
 - Stand there with her, and look at the lamp.
 
-Pell: You've said that to seven people.  
-Berit: Eight, now. I'm getting better at it.  
+Pell: You've been saying that to people for weeks.  
+Berit: I know. I'm getting better at it.  
 Pell: Tonight the curtain stays up till you tell me.  
 Pell goes round to the desk, on the far side. You keep an eye on the lamp.  
 Pell: Standing by?  
@@ -358,73 +369,76 @@ Pell: Standing by?
 - **Go.**
 
 HANDS: We'll do it too. At the back, small. We always did.  
-Seven people put shoes down for somebody who's late. Ambrose goes all the way to the floor.  
+Seven people lay out shoes for somebody who's late.  
 *[She watches: laying-out-restored]*  
 *[Aim: Do everybody's part with them, from the wing. There's nothing to read. If you lose it, hold space.]*  
 **[She does it: night-laying-out]**  
 
-Odile: That's Ambrose, going down.  
-Odile: And that's Ambrose, getting up.  
+Odile: I heard Ambrose go down to the floor.  
+Odile: And I heard him get up.  
 The eighth pair is on the pale cross, pointing in, where you put it.  
 Casimir runs in the middle, with porters all round him.  
 *[She watches: herring-restored]*  
 *[Aim: Herring, with all of them.]*  
 **[She does it: night-herring]**  
 
-On twelve somebody claps, all alone. On thirteen Casimir looks back, and waits for Mags.  
-Odile: He's put it back.  
+On twelve somebody clapped, all alone. On thirteen Casimir looked back, and waited for Mags.  
+Odile: He's put my thirteen back.  
 Noor takes Piet by the wrist, and leans out.  
 *[She watches: mooring-noor-restored]*  
 *[Aim: Mooring, her half.]*  
 **[She does it: night-mooring-noor]**  
 
-Then Piet's in the air.  
+Odile: That was Noor, on the floor.  
+Berit: Twice.  
+Odile: I should hope so.  
+Then it's Piet. He's listening for Noor's foot.  
 *[She watches: mooring-piet-restored]*  
 *[Aim: Mooring, his half.]*  
 **[She does it: night-mooring-piet]**  
 
 At the end Noor's got him by the wrist, and neither of them looks at it.  
 Odile: That's Piet. When did he stop apologising?  
-Six people turn their backs, and Sunniva lets go of everything.  
+Six people turn their backs, and Sunniva breathes out.  
 *[She watches: ebb-restored]*  
 *[Aim: Ebb, with Sunniva. Breathe.]*  
 **[She does it: night-ebb]**  
 
-One hand comes down, and then the other. You can hear three hundred people breathe out.  
+One hand came down, and then the other. You can hear three hundred people breathing out.  
 Hedda stands beside her chair, and waits for the wind.  
 *[She watches: reeds-restored]*  
 *[Aim: Reeds, with Hedda. Wait for the wind.]*  
 **[She does it: night-reeds]**  
 
-Her left hand goes up. It's still, and then it isn't, and nobody makes a sound until she says so.  
+Her left hand's up, and it isn't quite still. Nobody makes a sound until she says so.  
 Odile: She always did finish after everybody else.  
 Seven people run, and stop, and go down. There's a space in the middle, and the five goes round.  
 *[She watches: holding-restored]*  
 *[Aim: The Holding. Don't let go of anything until the next thing's got it.]*  
 **[She does it: night-holding]**  
 
-Nobody looks up. They're listening for you.  
+Nobody's head turns. They're down there with one cheek on the boards, listening for you.  
 The lamp over your head goes green.  
 *[Aim: Go on.]*  
 
 - **Go on.**
 
-Your left foot goes first, over the seam in the floor and into the light. Then the rest of you does.  
+Your left foot went first, over the seam in the floor and into the light. Then the rest of you did.  
 KNEE: Got you.  
 You sit down in the middle, and fold up. Nobody counts you in.  
 *[She watches: inward-restored]*  
 *[Aim: Dance your solo. It doesn't start till you do.]*  
 **[She does it: inward-night]**  
 
-Your left arm doesn't get as high as it used to. It stays there all the same.  
-You look along the other one, at the second curtain. There's nobody behind it but an old lady in a coat.  
-Then you look round to the front, and they're all there.  
+Your left arm didn't get as high as it used to. It stayed there all the same.  
+Your head comes up. Behind the second curtain there's nobody left but an old lady in a coat.  
+And out in front, they're all there.  
 Then they all set off, and the whole evening goes home backwards.  
 *[She watches: flood]*  
 *[Aim: Watch the Flood. No audience has ever seen it.]*  
-There isn't one gap in it.  
-Odile says who's landing, under her breath. She gets one of them wrong. It's Oskar.  
-Oskar: That's a tune!  
+There wasn't one gap in it.  
+Each time somebody landed, Odile said a name. She got one name wrong. She said, "Oskar."  
+Oskar: That wasn't me. That was a tune, though!  
 Ruth: I'd hoped that nobody would notice.  
 The seven pick up their shoes, one pair after another. Then there's only one pair left, and Emeric's standing next to it.  
 *[Aim: Go and get your shoes.]*  
@@ -446,7 +460,7 @@ BREATH: and it's raining, no, it isn't, that's them
 
 ### weighhouse-lobby
 
-*[Over the picture: The lobby, at ten past nine. High water.]*  
+*[Over the picture: The lobby, at half past eight. Nearly high water.]*  
 Three hundred people in socks are still looking for their own shoes on the big scale. The needle says nought.  
 *[Aim: Find the others.]*  
 Child: You're the lady from the tram. You did the shoes on your knee. Did the last one ever come?  

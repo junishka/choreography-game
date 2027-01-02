@@ -24,7 +24,7 @@ export const PHRASES8 = {
   'inward-floor': { passes: [1, 2, 3], pace: LEARN8 },
   'inward-open': { passes: [1, 2, 3, 4, 5], pace: LEARN8, keeps: 1 },
   inward: { passes: UP, pace: SUNG8, keys: 2 },
-  'inward-all': { passes: UP, pace: SUNG8, keys: 0, ring: 1, keeps: 1 },
+  'inward-all': { passes: [1, 2, 3, 4, 5], pace: SUNG8, keys: 0, ring: 1, keeps: 1 }, /* it ends at the top (3904), with everybody pointing and looking to the front. The way down is hers alone */
   'inward-again': { passes: UP, pace: SUNG8, keys: 0 },
   'inward-night': { passes: UP, pace: SUNG8, keys: 0, night: 1, keeps: 1 },
 };
