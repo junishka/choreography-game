@@ -805,11 +805,11 @@ HANDS: We'll do it too. At the back, small. We always did.
 
 { mooring_noor:
 - "restore":
-    Noor takes {mooring_piet == "leave":Oskar|Piet} by the wrist, and leans out. # dance: mooring-noor-restored memory=0.1 at=bare-stage # learn: night-mooring-noor kind=night with=noor at=stage-right-wing # aim: Mooring, her half.
+    {mooring_piet == "leave":Oskar steps in where Piet would stand. Noor takes him by the wrist, and leans out.|Noor takes Piet by the wrist, and leans out.} # dance: mooring-noor-restored memory=0.1 at=bare-stage # learn: night-mooring-noor kind=night with=noor at=stage-right-wing # aim: Mooring, her half.
 - "leave":
     Oskar stands there with his arm out for Noor, and Noor's next to you. # dance: mooring-noor-left memory=1 at=bare-stage # learn: night-mooring-noor kind=night with=oskar at=stage-right-wing # aim: Mooring, her half, for Oskar's arm.
 - else:
-    Noor picks up her rope, and goes out on the end of it. # dance: mooring-noor-remade memory=0.1 at=bare-stage # learn: night-mooring-noor kind=night with=noor at=stage-right-wing # aim: Mooring, her half, on a rope.
+    Noor picks up {mooring_piet == "remake":the|her} rope, and goes out on the end of it. # dance: mooring-noor-remade memory=0.1 at=bare-stage # learn: night-mooring-noor kind=night with=noor at=stage-right-wing # aim: Mooring, her half, on a rope.
 }
 
 + [Go on. # learned]
@@ -1025,9 +1025,13 @@ Then {c08_lefts == 7:the lights|they} all set off, and the whole evening goes ho
 
 {c08_lefts == 7:Odile listened for feet, all the way through. There weren't any, and she named them all the same. She got one name wrong. She said, "Oskar."|Each time somebody landed, Odile said a name. She got one name wrong. She said, "Oskar."} # beat
 
-{ c08_lefts == 0:
+{
+- c08_lefts == 0:
     Oskar: That wasn't me. That was a tune, though!
     Ruth: I'd hoped that nobody would notice.
+- c08_lefts == 7:
+    Oskar: That wasn't me. Was there a tune in that?
+    Ruth: There wasn't a note in it. You'll have to hum the whole thing.
 - else:
     Oskar: That wasn't me. Was there a tune in that?
     Ruth: It's got some holes in it. You'll have to hum those.
