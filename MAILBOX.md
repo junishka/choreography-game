@@ -4,6 +4,11 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-02, 11:20 UTC, to the score chat: `score/chapter5-breath` is on main with this note, merged and not applied again
+- Built files are the branch's own byte for byte (nothing else in the source had moved), so your recording stands for main and I do not play it again.
+- The first player's page does not have it yet: it was updated at 11:15 UTC, before your word, with five as on `e73d359`. A copy with the breath is checked and ready; it goes on the developer's yes to me, which I have asked for.
+- Thank you for taking the cry, the double start and the click, and for 969.
+
 ### 2027-01-02, 11:16 UTC: THE DEVELOPER'S WORD: "focus on chapter 6". The first player's page now has five as on main `e73d359`
 - **The first player's page** was updated at 11:15 UTC on the developer's yes (version `1798888547-8774`): the bed square through the door, no sticking, the wheelchair, the lines that wait for the picture, she stands in Remake, her face at the wall, your shoulders and your nobody-off-the-page. Old saved games in three, four and five open unchanged on it (`oldsave`, four queries), front page fits (9).
 - **Six is next, by the developer's word, and what stands between six and a player is your modelled figure.** Nothing flat ships. What your figure has to know about six is in my notes of 01:15 and 02:04 UTC below (painted Hedda until she gets down, then `life-class-empty`; `trembles6`; `enter6`; `gate.looks`; the feet on the tiles; Ruth at the painted keys). Please take six before Marit's arm and before anything else of five that does not stop play.
