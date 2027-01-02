@@ -2431,5 +2431,213 @@
         "s=>s.cue('learn-ebb',{from:0,now:true,rate:0.75,stopAfter:22})"
       ]
     ]
+  },
+  "five_late_held-01": {
+    "duration": 15.1,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8,
+      "memory": 0
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('ebb-held',{from:0,now:true,rate:0.75,stopAfter:23})"
+      ],
+      [
+        4.83,
+        "s=>s.wait()"
+      ],
+      [
+        4.93,
+        "s=>s.go({by:'pulse',at:9})"
+      ]
+    ]
+  },
+  "five_late_held-03": {
+    "duration": 15.3,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8,
+      "memory": 0
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('ebb-held',{from:0,now:true,rate:0.75,stopAfter:23})"
+      ],
+      [
+        4.83,
+        "s=>s.wait()"
+      ],
+      [
+        5.13,
+        "s=>s.go({by:'pulse',at:9})"
+      ]
+    ]
+  },
+  "five_late_held-06": {
+    "duration": 15.6,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8,
+      "memory": 0
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('ebb-held',{from:0,now:true,rate:0.75,stopAfter:23})"
+      ],
+      [
+        4.83,
+        "s=>s.wait()"
+      ],
+      [
+        5.43,
+        "s=>s.go({by:'pulse',at:9})"
+      ]
+    ]
+  },
+  "five_late_held-20": {
+    "duration": 17.0,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8,
+      "memory": 0
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('ebb-held',{from:0,now:true,rate:0.75,stopAfter:23})"
+      ],
+      [
+        4.83,
+        "s=>s.wait()"
+      ],
+      [
+        6.83,
+        "s=>s.go({by:'pulse',at:9})"
+      ]
+    ]
+  },
+  "five_late_learn-01": {
+    "duration": 12.6,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8,
+      "memory": 0.35
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('learn-ebb',{from:0,now:true,rate:0.75,stopAfter:18})"
+      ],
+      [
+        4.83,
+        "s=>s.wait()"
+      ],
+      [
+        4.93,
+        "s=>s.go({by:'pulse',at:9})"
+      ]
+    ]
+  },
+  "five_late_learn-03": {
+    "duration": 12.8,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8,
+      "memory": 0.35
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('learn-ebb',{from:0,now:true,rate:0.75,stopAfter:18})"
+      ],
+      [
+        4.83,
+        "s=>s.wait()"
+      ],
+      [
+        5.13,
+        "s=>s.go({by:'pulse',at:9})"
+      ]
+    ]
+  },
+  "five_late_learn-06": {
+    "duration": 13.1,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8,
+      "memory": 0.35
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('learn-ebb',{from:0,now:true,rate:0.75,stopAfter:18})"
+      ],
+      [
+        4.83,
+        "s=>s.wait()"
+      ],
+      [
+        5.43,
+        "s=>s.go({by:'pulse',at:9})"
+      ]
+    ]
+  },
+  "five_late_learn-20": {
+    "duration": 14.5,
+    "samples": [
+      "chapter1.js",
+      "company.js"
+    ],
+    "options": {
+      "arrangement": "band",
+      "volume": 0.8,
+      "memory": 0.35
+    },
+    "events": [
+      [
+        0,
+        "s=>s.cue('learn-ebb',{from:0,now:true,rate:0.75,stopAfter:18})"
+      ],
+      [
+        4.83,
+        "s=>s.wait()"
+      ],
+      [
+        6.83,
+        "s=>s.go({by:'pulse',at:9})"
+      ]
+    ]
   }
 }

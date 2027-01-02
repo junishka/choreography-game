@@ -2162,12 +2162,25 @@ class Engine {
       field: chordAtStretchStep(ss, whole),
     };
   }
+  /** True when step is the first pulse of an Ebb breath (p % 9 === 0), where a hum starts. */
+  isEbbBreathStart(l, step) {
+    if (step % STEPS) return false;
+    if (l.stretches) {
+      if (step >= l.stretchEnd) return false;
+      const s = stretchForStep(l.stretches, step);
+      return s.id === 'ebb' && Math.floor((step - s.stepStart) / STEPS) % 9 === 0;
+    }
+    if (!l.cue.ebb45 || l.cue.ebb45 === 'hum' || step >= l.stopAt) return false;
+    const pRaw = Math.floor(step / STEPS), o = l.score;
+    const p = o.ebb45 === 'held' ? ((pRaw % 9) + 9) % 9 : o.loop > 0 ? ((o.loopFrom + (((pRaw - o.loopFrom) % o.loop) + o.loop) % o.loop) % 45 + 45) % 45 : ((pRaw % 45) + 45) % 45;
+    return p % 9 === 0;
+  }
   /** Hold the current stretch or pulse-waitable Ebb cue after finishing the count/pulse it is in. Returns heardAt (ms) of the hold, or null. */
   wait() {
     const l = this.current; if (!l || (!l.stretches && !l.waits) || l.finished) return null;
     if (l.activeWait) return this.heardTime(l.activeWait.start);
     const now = this.ctx.currentTime;
-    let holdStep = null, holdTime = Infinity, stretchIdx = 0, stretchId = null, chord = 0, unit = 1, pd = l.pd, noVamp = true;
+    let holdStep = null, holdTime = Infinity, stretchIdx = 0, stretchId = null, chord = 0, unit = 1, pd = l.pd, noVamp = true, minStep = Math.ceil(l.p0 / STEPS) * STEPS;
     if (l.stretches) {
       const bounds = [];
       for (const s of l.stretches) {
@@ -2180,15 +2193,22 @@ class Engine {
       }
       if (holdStep == null) return null;
       const prevStep = Math.max(0, holdStep - STEPS), s = stretchForStep(l.stretches, prevStep);
-      stretchIdx = s.idx; stretchId = s.id; chord = chordAtStretchStep(l.stretches, prevStep); unit = s.unit; pd = s.pd; noVamp = !!s.noVamp;
+      stretchIdx = s.idx; stretchId = s.id; chord = chordAtStretchStep(l.stretches, prevStep); unit = s.unit; pd = s.pd; noVamp = !!s.noVamp; minStep = s.stepStart;
     } else {
-      const minStep = Math.ceil(l.p0 / STEPS) * STEPS;
       let k = Math.max(minStep, Math.ceil(this.pulseAt(l, now + WAIT_MARGIN) / STEPS) * STEPS);
       while (k < l.stopAt && this.timeAt(l, k) < now + WAIT_MARGIN) k += STEPS;
       if (k >= l.stopAt) return null;
       holdStep = k; holdTime = this.timeAt(l, holdStep);
       pd = l.tempoMap ? mapPd(l.tempoMap, Math.max(l.p0, holdStep - STEPS)) : l.pd;
       noVamp = true;
+    }
+    // At the start of an Ebb breath, catch a not-yet-started or just-started breath-out pulse so a late release never plays the hum twice.
+    if (noVamp && (l.cue.ebb45 || stretchId === 'ebb') && holdStep - STEPS >= minStep) {
+      const bs = holdStep - STEPS;
+      if (this.isEbbBreathStart(l, bs)) {
+        const bt = this.timeAt(l, bs);
+        if (bt >= now + .004 || (now >= bt && now - bt < Math.min(.1, pd * STEPS * .25))) { holdStep = bs; holdTime = bt; }
+      }
     }
     // Cancel any already-scheduled future piece notes >= holdStep, and cleanly release any crossing note at holdTime
     const faded = [];
@@ -2212,7 +2232,7 @@ class Engine {
   go({ by = 'count', at } = {}) {
     const l = this.current; if (!l || (!l.stretches && !l.waits) || !l.activeWait) return null;
     const w = l.activeWait, now = this.ctx.currentTime;
-    if (now < w.start - WAIT_MARGIN) {
+    if (now < w.start - (w.noVamp ? .012 : WAIT_MARGIN)) {
       for (const n of l.notes) if (!n.done && n.vamp) { if (n.rec) n.rec.cancelled = true; n.stop(now); }
       if (w.faded) for (const n of w.faded) n.unfade?.(w.start);
       l.activeWait = null;
