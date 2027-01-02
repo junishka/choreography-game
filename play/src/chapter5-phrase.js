@@ -143,7 +143,7 @@ export class Phrase5 {
   finish(v) {
     if (this.over) return; if (this.musicHeld) { this.musicHeld = 0; this.hangBreath = null; this.waitResume = null; this.w.sound.score?.go({ by: 'pulse' }); } this.p = this.p1; this.over = 'done'; const w = this.w; w.keys.left = w.keys.right = false; const all = this.segs.length + this.taps.length + 2 * Math.max(1, Math.round((this.p1 - this.p0) / 9)), wrong = Object.keys(this.hung).length + Object.keys(this.roughs).length * .5;
     this.value = v == null ? null : (this.auto ? 1 : clamp(1 - wrong / all, .1, 1)) * (this.o.most ?? .7); if (this.cue && this.data.last !== 0) w.after_(2.4, () => { if (w.sound.playing(this.cue)) w.sound.cue('off'); });
-    w.after_(REST5 + .25, () => { /* she has come to rest */ this.done = w.t; this.o.finish(this.value); });
+    w.after_(this.data.rest ?? REST5 + .25, () => { /* she has come to rest. rest: a round that nobody stands up out of */ this.done = w.t; this.o.finish(this.value); });
   }
 
   // ---- what is seen of it ----
