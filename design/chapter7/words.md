@@ -4,9 +4,9 @@ Counted as chapter three's is: every line of the story, and the answers that Ber
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 2296 | sea-lock 789, lock-cabin 560, weighhouse-stage 947 |
-| leave | 2295 | sea-lock 789, lock-cabin 560, weighhouse-stage 946 |
-| remake | 2298 | sea-lock 789, lock-cabin 560, weighhouse-stage 949 |
+| restore | 2448 | sea-lock 849, lock-cabin 569, weighhouse-stage 1030 |
+| leave | 2447 | sea-lock 849, lock-cabin 569, weighhouse-stage 1029 |
+| remake | 2450 | sea-lock 849, lock-cabin 569, weighhouse-stage 1032 |
 
 In bold is what the player chose, or did.
 
@@ -34,6 +34,7 @@ Emeric: Then it's yours. Wind it till I get the pin in. One hand on, before the 
 **[She does it: holding-wheel]**  
 
 He puts a pin through the wheel, and it stays where it is.  
+*[Aim: none]*  
 Emeric: Control, this is the lock. I'll open at three thirty-five.  
 Control: Received.  
 Emeric: You didn't drop it.  
@@ -41,14 +42,14 @@ Berit: I teach people to do that with patients. Nobody lets go until the next on
 Emeric: And if the next one doesn't say it?  
 Berit: Then you stand there and hold him.  
 Emeric: Yes.  
-Berit: Pell rang you up about the dance, and you put the telephone down.  
+Berit: You let go of Pell, though. She rang you about the dance, and you put the telephone down.  
 Emeric: The gates were opening. I needed the hand.  
 Berit: I've been to all the others. Have you still got the Holding?  
 Emeric: Yes.  
 Berit: All of it?  
-Emeric: I do it every night. I'm sorry. Ambrose writes to me, and he says that everybody else has had to look for theirs.  
-Berit: Well, yours is only standing still.  
-Emeric: There isn't any standing still in it.  
+Emeric: I do it every night. I'm sorry. Ambrose writes to me, and he says everybody else has had to look for theirs.  
+Berit: Well, yours is only keeping still.  
+Emeric: There isn't any keeping still in it.  
 *[Aim: Watch Emeric's part.]*  
 
 - **Stand back, and watch him.**
@@ -63,32 +64,34 @@ Emeric: Not till somebody's got it.
 
 - **I've got it.**
 
-He comes up. He wasn't joking.  
+He comes up at once.  
 *[Aim: Find out what everybody did while they waited for you.]*  
-Berit: And then you all stood there and waited for me. Ten minutes, Ambrose says. Casimir says ninety seconds.  
-Emeric: Nobody stood. We were sitting on the floor, folded over, with our faces on the boards. Somebody had just oiled them.  
-Berit: Casimir told me so himself.  
+Berit: And then you all stood there and waited for me, for four minutes and ten seconds.  
+Emeric: Nobody stood. We were down on the floor, the same as every day, folded over, with one cheek on the boards. Somebody had just oiled them.  
+Berit: Casimir told me himself that you stood.  
 Emeric: Casimir was next to me. I could see his ear.  
-Berit: You always went down. But not that night. I saw you all on your feet.  
+Berit: You weren't on the floor that night. When I saw you, you were on your feet.  
 Emeric: Did you?  
 
 - **Yes. I'd swear that you were all standing.**
 - I don't remember anybody sitting down.
 
-Emeric: You might have been looking. I didn't see you.  
+Emeric: Then one of us had our eyes shut.  
 Berit: What does that mean?  
-Emeric: Ask me when you can do it. Come over here, on the boards. I've swept them.  
-Emeric: Your right leg goes up, and you run after it, and turn. It's the same as the wheel. Nothing stops until the next thing has started.  
+Emeric: Learn it, and see where you end up. Come over here, on the boards. I've swept them.  
+Emeric: It's all in fives. Your right leg goes up, and you run after it, and turn. It's the same as the wheel. Nothing stops until the next thing has started.  
 *[Aim: Learn the first five with Emeric. Leg, run, and turn, with no gap between them.]*  
 **[She does it: holding-go]**  
 
 Berit: That's not holding. That's running away.  
+*[Aim: none]*  
 Emeric: You have to be going somewhere. If you aren't, there's nothing to stop.  
 Emeric: Now you stop. Your left hand goes on your back, and it stays there. The rest of you goes down over it.  
 *[Aim: Learn the stop. Hold space for the hand on your back, and bow over it.]*  
 **[She does it: holding-stop]**  
 
 Berit: I'm still going down.  
+*[Aim: none]*  
 Emeric: Yes. It never really stops. It's only so slow that nobody says anything.  
 HANDS: One of us is on our back, and it's staying there. We've been told.  
 Emeric: The tide's got an hour to go, and you're cold. Come in. The kettle's on.  
@@ -102,7 +105,7 @@ Emeric: The tide's got an hour to go, and you're cold. Come in. The kettle's on.
 *[Over the picture: In at the cabin door.]*  
 Emeric: Sit on that one. Nobody's sat on it yet.  
 *[Aim: Get warm.]*  
-Berit: You've got a second stool, and nobody has ever sat on it?  
+Berit: What did you get it for, then?  
 Emeric: Somebody might have come.  
 Berit: Who are we going to wake up?  
 Emeric: Nobody. Why?  
@@ -130,7 +133,7 @@ SPINE: One approves of a ruled line.
 Eleven pattens, all the same size, in a row. Every one of them is for the left foot.  
 HANDS: We know that stitching. That's Ambrose.  
 *[Aim: Look at one more thing.]*  
-Emeric: Forty minutes.  
+Emeric: Forty minutes to go.  
 *[Aim: Talk to Emeric while the tide goes out.]*  
 Berit: I've been looking at your shelf. Why are all those wooden shoes for the left foot?  
 Emeric: Ambrose sends me one every New Year. That's eleven. He says that I can have the right ones when I come and see him.  
@@ -141,7 +144,8 @@ Berit: I don't know. It's what I had with me that night. I left it behind, and P
 Emeric: And you've never looked?  
 Berit: I've been busy.  
 Emeric: For twenty years.  
-Berit: My son found it on Thursday, at the back of a cupboard. Emil's fifteen, and nobody had ever told him that I was a dancer. I've been carrying it about ever since.  
+Berit: My son found it on Thursday, in the hall cupboard. Emil's fifteen, and he didn't know that I'd ever danced. I've carried it about ever since, so that I needn't open it in front of him.  
+Emeric: He isn't here now.  
 *[Aim: Open your old bag.]*  
 
 - **Open the bag.**
@@ -153,6 +157,7 @@ Berit: It's to Odile. I never gave it to her.
 - **Read it out.**
 
 "Dear Odile, I would like to stop when we get to the end of the run. I'm not unhappy. I can do it when nobody's looking, and I don't think that's what you need."  
+*[Aim: none]*  
 Berit: It's got the date on it. I wrote it that afternoon.  
 SPINE: I wrote it. I packed the bag, and I put my hair up.  
 Berit: So that's what it was. I wasn't ill, and I wasn't frightened. I'd made up my mind.  
@@ -161,7 +166,7 @@ Berit: Not to come on.
 Emeric: It doesn't say that. It says the end of the run.  
 Berit: The run was twelve nights.  
 Emeric: And that was the first one.  
-Berit: Then what was I doing in there, for four minutes and ten seconds?  
+Berit: Then what was I doing behind that curtain, for four minutes and ten seconds?  
 Emeric: Are you asking me?  
 
 - **Yes. What did you see?**
@@ -171,7 +176,7 @@ Emeric: You're the first one who's asked.
 Emeric: I'll tell you on that stage, where I saw it from. If I tell you sitting here in the warm, I'll start making bits up.  
 Berit: You've had twenty years, and you want to wait till the morning?  
 Emeric: It's ten past three. It is the morning.  
-Berit: Ten o'clock, then. I've got six porters coming to learn the Holding. Everybody else comes at two.  
+Berit: Ten o'clock, then, at the Weighhouse. I've got six porters coming to learn the Holding. Everybody else comes at two.  
 Emeric: I'm off at six.  
 You put the letter in your pocket. A buzzer goes off over the door.  
 Emeric: That's the tide nearly out. There's time to learn the next bit.  
@@ -187,22 +192,27 @@ Emeric: From the bow. You go round with your back flat, as if there was a full g
 *[Aim: Go round in the bow with Emeric. Keep space down until you've stood up tall, and then sit.]*  
 **[She does it: holding-round]**  
 
-Berit: That's very quick, at the end.  
-Emeric: You get one look at everybody. Then you go down, and you don't see them again.  
+Berit: That's very quick, at the end. And now I'm on the floor.  
+*[Aim: none]*  
+Emeric: So were we. You get one look at everybody, and then you're down, and all you get is Casimir's ear.  
 Berit: And then what?  
-Emeric: Then you fold up, and you stay there till somebody comes.  
-Emeric: There. It isn't going out any more, and it isn't coming in. The gates do the next bit by themselves, and nobody's allowed to touch anything.  
+Emeric: Then you fold up, with one cheek on the boards, and you stay there till somebody comes.  
+Berit: I still say that you were standing.  
+Emeric: Ask Pell. Pell writes everything down.  
+Emeric: There. The tide isn't going out any more, and it isn't coming in. The gates do the next bit by themselves, and nobody's allowed to touch anything.  
 Berit: So what do you do?  
-Emeric: This.  
-Emeric: Every time the five comes round, you take hold again. Nothing else moves. Not even if it itches.  
+Emeric: This. Every time the five comes round, you take hold again. Nothing else moves, not even if it itches.  
+Berit: Not even my head?  
+Emeric: Your head least of all. A head only turned when it was over. That's how Ruth knew that she could stop.  
 *[Aim: Fold over, and stay. Change hands each time the five comes round, and touch no other key.]*  
 **[She does it: holding-stay]**  
 
 The gates are open, and you didn't hear them stop.  
+*[Aim: none]*  
 Berit: I thought that it'd be dull.  
 Emeric: What did you hear?  
 Berit: Water. You. Somebody on the other side, walking about.  
-Emeric: Then you were doing it. You're not waiting. You're listening for who's coming.  
+Emeric: Then you were doing it.  
 A ship goes through, so close that you could write on it. Emeric turns round to look at it, all of him, feet first.  
 Berit: Have you hurt your neck?  
 Emeric: No.  
@@ -211,6 +221,7 @@ Emeric: All six fives now. You pick it up at the beginning, and you don't put it
 **[She does it: holding]**  
 
 Berit: I've got it. You can get up.  
+*[Aim: none]*  
 Emeric: Thank you.  
 Berit: I'll stay till six. Who takes over from you?  
 Emeric: A camera. I say, "The lock's yours," and Control says, "Received."  
@@ -232,7 +243,7 @@ Emeric: The gates were opening.
 Pell: They've had a month to shut.  
 Pell: Ambrose left you this. He got tired of waiting.  
 It's a laundry bag, and it knocks. Emeric looks in. Eleven pattens, all for the right foot.  
-Berit: Pell, that night, when they were waiting for me. Did they stand, or did they sit?  
+Berit: Pell, when they were all waiting for me, that night, were they standing up, or were they down on the floor?  
 Pell: "All seven down. Good." I wrote it at the time.  
 Berit: Then why does everybody tell me that they stood there?  
 Pell: They stood up when I'd brought the curtain in. I expect that's the bit they remember.  
@@ -243,7 +254,7 @@ Berit: Right, everybody. What do you say when you hand over a patient?
 Mags: "Have you got him?"  
 Oskar: "I've got him."  
 Wen: And if he hasn't got him, you don't let go.  
-Berit: That's all this is. A leg, a run, a bow, and none of them lets go till the next one's got it. Then you're on the floor, and you stay there.  
+Berit: That's all this is. A leg, a run, a bow, and none of them lets go till the next one's got it. Then you're down on the floor, with one cheek on the boards, and nobody's head moves.  
 Mags: On the floor doing what?  
 Berit: Listening for somebody.  
 
@@ -256,6 +267,7 @@ Berit: Watch me. Five, six, seven, eight.
 **[She does it: holding-six]**  
 
 Nobody gets up. They're waiting for you to say it.  
+*[Aim: none]*  
 Berit: I've got it. Up you get.  
 Oskar: I kept thinking that somebody was going to come in.  
 Emeric: Yes. That's right.  
@@ -276,23 +288,27 @@ Emeric: Go and stand where you stood. I'll go where I was.
 
 - **Stand behind the second curtain, and take hold of it.**
 
-His leg just misses your curtain. Then he's gone, and he goes down on the floor five steps away from you.  
+His leg just misses your curtain. Then he runs, and turns, and goes down on the floor, five steps away from you.  
 *[She watches: holding-place]*  
-Emeric: Now I can see under my arm. I can see your left foot, and the hand that isn't holding on. That's all that there is. The rest of you is curtain.  
+Emeric: With my cheek down I can see under my arm. There's your left foot, and the hand that isn't holding on. The rest of you is curtain.  
 *[Aim: Ask Emeric what he saw.]*  
 
 - **What did you see that night?**
 
 Emeric: We were all down. The band was going round on the five, and it was your turn. And your hand started.  
+*[Aim: none]*  
 Berit: Started what?  
-Emeric: One small thing. Then the same thing, and one more. Then both of those, and one more.  
-Berit: That's my solo. That's how it goes. I always did the beginning in here first, to catch the count.  
-Emeric: I know. Every day you did the first few, and then you came on. That night you caught it, and you didn't stop.  
+Emeric: One small thing. Then the same thing, and one more. Then the same two, and one more.  
+Berit: That's only how I caught the count. Every day I did the start of my solo in here, up to three or four, and then I came on.  
+Emeric: I know. That night you went on to five. And then to six.  
 EAR: That's my little one. It went up.  
-Emeric: Where an arm goes up, it was just your wrist. Where you look round, your foot turned.  
+Emeric: It was all very small. Where your arm goes up, it was just your wrist. Where you look round, your foot turned.  
 Berit: How far did I get?  
 Emeric: All the way up, and all the way back down. To the end.  
-Emeric: You did your solo, Berit. You did all of it, in there, with one hand on the curtain.  
+Berit: I didn't do it, Emeric. Ask anybody.  
+Emeric: What did they see?  
+Berit: Noor heard me humming. Piet saw my lips move. One, and then one, two.  
+Emeric: And I saw your hand. You did your solo, Berit. You did all of it, in there, with one hand on the curtain.  
 EAR: And it came back down, and it finished. I did say.  
 
 - **Look at your other hand.**
@@ -301,16 +317,19 @@ EAR: And it came back down, and it finished. I did say.
 It hangs there. It looks like somebody who has been asked a question.  
 HANDS: We said that we were only holding on. One of us was.  
 Berit: I had my eyes shut. I always did, for the count. That's why I never saw you on the floor.  
-Emeric: Yes.  
+Emeric: I didn't know that. I couldn't see your face.  
 Berit: And then what? I just stood here?  
 Emeric: No. You let go of the curtain, and it swung. After a moment your left foot came out, over the line where the stage starts.  
 Berit: Which way was it pointing?  
 Emeric: At me.  
 Berit: So I was coming on.  
 Emeric: You'd finished it, and you were coming on to do it.  
-Berit: Then why did the curtain come down?  
+Berit: Then why did Pell bring the curtain down?  
 Emeric: That was me. When your curtain swung, I wanted to see your face. So I turned my head.  
-Emeric: Once we're down, nobody moves. If a head turns, it's over. So the music stopped, and Pell's curtain started to come in. And then your foot came out, under it.  
+Berit: And nobody turns their head till it's over.  
+Emeric: Ruth saw my head go, and she took it for the end. She took her hands off the keys.  
+Berit: One too soon. She told me.  
+Emeric: So there was no music, and nobody in the middle, and Pell brought the curtain in. And then your foot came out, under it.  
 At the desk, Pell has stopped looking for the pencil.  
 
 - Twenty years, Emeric! You could have rung me.
@@ -320,7 +339,8 @@ At the desk, Pell has stopped looking for the pencil.
 Emeric: It's the best thing that I've ever seen. Since then it's mostly been seals.  
 Berit: Why didn't you tell anybody?  
 Emeric: They were all busy telling each other what they'd done. And I thought that you knew. You were there.  
-Emeric: I'm sorry about my head. There's another thing, and I'm not sorry about that one.  
+Berit: I wasn't looking.  
+Emeric: No. I'm sorry about my head. There's another thing, and I'm not sorry about that one.  
 Berit: What is it?  
 Emeric: I was the nearest. I could have said your name, quietly, any time I liked. I didn't want it to stop.  
 Berit: You can get up now, Emeric.  
@@ -352,7 +372,7 @@ The porters come back with their tea, and Pell tells them where she wants them.
 Seven people run, and stop, and go down. After that there's only the five, going round.  
 *[She watches: holding-restored]*  
 *[Aim: Watch the Holding, as it was.]*  
-Nobody looks up. They've left a space in the middle, and they're listening for you.  
+Nobody's head turns. They've left a space in the middle, and they're listening for you.  
 Your left foot is on the line. You leave it there, for today.  
 Pell: That's all seven, then.  
 *[Aim: Answer Pell.]*  
