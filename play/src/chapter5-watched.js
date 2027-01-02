@@ -38,10 +38,11 @@ function strains(w, q, t) {
 }
 // and she lets go: all the air at once, and she comes up out of it on to her two feet as anybody does who comes to rest (rest.js, through wear5), with a hand on her chest until she has it back
 export const LETS = 1.9; /* seconds: then she stands, and somebody else may speak */
-export function letsGo(w) { const S = w.watch5; if (S?.id !== 'ebb-warped' || !S.done || S.lets != null) return; const b = w.people.Sunniva.b; S.lets = 0; b.clip5 = null; b.rest5 = 2; }
+export function letsGo(w) { const S = w.watch5; if (S?.id !== 'ebb-warped' || !S.done || S.lets != null) return; const b = w.people.Sunniva.b; S.lets = 0; b.clip5 = null; b.rest5 = 2; b.faces5 = b.heading; /* she comes up as she was, turned to us: wear5() in chapter5-clip.js */ }
 function lets(w, S, b, dt) {
   const t = S.lets += dt, B = breathOf(w, 'sunniva'); b.air5 = { k: t < .8 ? 1 - smooth(0, .6, t) : .5 * smooth(1.3, 2.3, t) * (1 - .6 * smooth(2.6, 3.8, t)), shrug: .95 * (1 - smooth(0, .35, t)) }; if (t < 1.3) B.at('out', clamp(t / 1.2), 1, 2.6); else B.at('in', clamp((t - 1.3) / 1), t < 2.3 ? 1 : 0, .8);
   b.want.fold = t < .8 ? .2 : 0; b.hands = { l: null, r: t < 2.3 ? { p: [.115, 1.2, .03], dir: [.15, .35, -1], palm: [-1, 0, 0], curl: .15 } : null }; b.look = t > .7 ? { x: w.b.x, y: 1.4, z: w.b.z } : null;
+  if (t >= 2.3 && !S.turned) { S.turned = 1; if (!w.walks5?.Sunniva) b.face = w.b.x > b.x ? .35 : Math.PI - .35; } /* her eyes go to Berit first. She herself turns to her when the hand comes down: turned away sooner, she hid it from us */
 }
 export const WATCHED5 = {
   'ebb-warped': { len: DOWN + .5,
@@ -97,7 +98,7 @@ export function watch5On(w, dt) {
   const sc = S.music && w.sound.playing(S.music) ? w.sound.score : null, ck = sc?.context?.state === 'running' ? sc.clock() : null;
   S.ck = ck; if (!skip && ck && !ck.started) { S.D.goes?.(w, S, dt); return; } /* they stand at rest until the music has begun, and go into the dance with it */
   S.t += dt; if (!skip && S.id === 'ebb-restored' && ck && ck.started && !ck.finished) { const mt = (ck.sinceCue + ck.phase) * SUNG5 + (ck.waitedSeconds || 0); S.t += clamp(mt - S.t, -dt * .5, dt * .5); }
-  S.D.frame(w, S, dt); if (skip) for (const n in S.on) { const b = bodyOf(w, n); if (b?.clip5?.own === S) b.clip5Cut = true; } if (mine) F.t = Math.min(F.len, S.t); if (S.t >= S.D.len) { S.done = w.t; S.D.over?.(w, S); if (mine) w.finale = null; }
+  S.D.frame(w, S, dt); if (skip) for (const n in S.on) { const b = bodyOf(w, n); if (b?.clip5?.own === S) b.clip5Cut = true; } if (mine) F.t = Math.min(F.len, S.t); if (S.t >= S.D.len) { S.done = w.t; S.D.over?.(w, S); for (const P of Object.values(w.people || {})) P.b.want.drop = 0; /* the six went a little low with the last breath (breathe() in chapter5.js), and stand up again */ if (mine) w.finale = null; }
 }
 export function endWatch5(w) { const S = w.watch5; if (!S) return; w.watch5 = w.watch3 = null; for (const b of [w.b, ...Object.values(w.people || {}).map(P => P.b)]) { if (b.clip5?.own === S) { b.clip5 = null; if (S.id === 'ebb-warped') b.rest5 = 2; } b.air5 = null; } const a = w.people?.Sunniva?.b; if (a && S.lets != null) a.look = null; if (a && (S.id === 'ebb-remade' || S.lets != null)) { a.hands = { l: null, r: null }; a.want.fold = 0; } if (w.finale?.kind === 'watched5') w.finale = null; }
 export function watch5View(w) {
