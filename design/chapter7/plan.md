@@ -1,6 +1,6 @@
 # Chapter seven: The Holding
 
-Everything here is a spoiler. The script is `story/chapter7.ink`, a path as it is read is `words.md`, the pictures are in `pictures.md`, what is asked of the music is in `music-request.md`. Stage one: nothing of it is in the engine yet.
+Everything here is a spoiler. The script is `story/chapter7.ink`, a path as it is read is `words.md`, the pictures are in `pictures.md`, what is asked of the music is in `music-request.md`. All of it can be played, with `?chapter=7` (`play/src/chapter7*.js`).
 
 **The chapter in one line.** Emeric never lets go of anything until somebody says "I've got it", and nobody has said it to him for twenty years. He teaches Berit to hand a hold over without a gap, tells her what he saw, and she takes it from him.
 
@@ -21,7 +21,7 @@ Measured in `motion/motion.json`, frames 3248 to 3611: 364 frames, 12.1 s. Heigh
 | **The round** | 3357 to 3404 | Small steps round to the left, bowed, a little to the right as they go. The head stays between 1.05 and 1.10 until about 3400. The right hand sweeps past the feet |
 | **Tall** | 3405 to 3416 | Straightens and turns on, up to 1.58 at 3413. For an instant only |
 | **Down** | 3417 to 3428 | Spirals straight down to sit with crossed legs. Half a second |
-| **Fold, and stay** | 3429 to 3611 | Folds forward, both forearms along the floor, face down (head 0.2). Nothing is moved from about 3447 |
+| **Fold, and stay** | 3429 to 3611 | Folds forward, both forearms along the floor (head 0.2). In the film the face is down. **In the game one cheek is on the boards**: the head is turned about the neck as they fold (3425 to 3451), each their own way (`cheek7()` and `CHEEKS7` in `play/src/chapter7-clip.js`), and comes up out of it when Inward goes on (3612 to 3666). Nothing is moved from about 3447, and a head only turns when it is over |
 
 Things in the frames that the chapter stands on:
 
@@ -250,7 +250,7 @@ She has a bag on her shoulder from the first frame. `bag-down`: against the cabi
 | `holding-place` | 3248 to 3611, held there | whole | Emeric now, on the stage, from beside her curtain. He stays folded through all of page 7 | 12, and as long as they talk |
 | `holding-restored` | 3248 to 3611, and the last pose held for three more fives | whole | Emeric and the six, all together. The five goes on | 18 |
 | `holding-left` | none | the count only | A light on bare boards. Emeric on Pell's stool with his arms | 12 |
-| `holding-remade` | 3248 to 3611, the last pose held for one more five, and his head turns to the left of the picture on its last pulse | whole; the bow (7 to 10) at two thirds | Emeric and the six. Only he turns | 16 |
+| `holding-remade` | 3248 to 3611, the last pose held for one more five. When that is over his head turns to the left of the picture, to her | whole; the bow (7 to 10) at two thirds | Emeric and the six. Only he turns | 16 |
 
 `holding-place` is the only time the whole phrase is watched, and it is after she has learned it, and it isn't there to be admired: it puts him where he was. The rule "danced twice, watched little" holds.
 

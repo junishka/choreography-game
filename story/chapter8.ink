@@ -1014,8 +1014,9 @@ And out in front, they're all there. # beat
 ~ c08_lefts = (laying_out == "leave") + (herring == "leave") + (mooring_noor == "leave") + (mooring_piet == "leave") + (ebb == "leave") + (reeds == "leave") + (holding == "leave")
 ~ c08_named = 0
 
+// Restored, she has been on. For the Flood she is beside the chair again, where she can hear what Odile says
 // NEW: dance flood. The last move of each part, in its chosen form, played backwards, from the Holding to Laying Out, each begun before the last is done
-Then {c08_lefts == 7:the lights|they} all set off, and the whole evening goes home backwards. # dance: flood memory=0.1 at=bare-stage # music: flood # aim: Watch the Flood. No audience has ever seen it.
+{inward == "restore":You're back beside Odile's chair, and then|Then} {c08_lefts == 7:the lights|they} all set off, and the whole evening goes home backwards. # dance: flood memory=0.1 at=bare-stage # music: flood # aim: Watch the Flood. No audience has ever seen it.
 
 { c08_lefts == 0:
     There wasn't one gap in it.

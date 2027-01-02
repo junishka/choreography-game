@@ -4,7 +4,7 @@ Counted as chapter three's is: every line of the story, and the answers that Ber
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 2495 | weighhouse-stage 1043, back-stairs 510, dressing-rooms 181, weighhouse-wings 601, weighhouse-lobby 103, own-street 57 |
+| restore | 2501 | weighhouse-stage 1043, back-stairs 510, dressing-rooms 181, weighhouse-wings 607, weighhouse-lobby 103, own-street 57 |
 | leave | 2511 | weighhouse-stage 1085, back-stairs 510, dressing-rooms 181, weighhouse-wings 575, weighhouse-lobby 103, own-street 57 |
 | remake | 2482 | weighhouse-stage 1050, back-stairs 510, dressing-rooms 181, weighhouse-wings 581, weighhouse-lobby 103, own-street 57 |
 
@@ -433,7 +433,7 @@ You sit down in the middle, and fold up. Nobody counts you in.
 Your left arm didn't get as high as it used to. It stayed there all the same.  
 Your head comes up. Behind the second curtain there's nobody left but an old lady in a coat.  
 And out in front, they're all there.  
-Then they all set off, and the whole evening goes home backwards.  
+You're back beside Odile's chair, and then they all set off, and the whole evening goes home backwards.  
 *[She watches: flood]*  
 *[Aim: Watch the Flood. No audience has ever seen it.]*  
 There wasn't one gap in it.  

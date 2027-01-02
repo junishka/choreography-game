@@ -16,7 +16,7 @@ Measured in `motion/motion.json`, frames 3612 to 3904: 293 frames, 9.8 s. Height
 
 | Move | Frames | What the body does |
 |---|---|---|
-| **The fold comes up** | 3612 to 3670 | Folded over crossed legs, forearms on the floor. The head rises from 0.25 to 0.45 and the face comes up. The arms stay where they are |
+| **The fold comes up** | 3612 to 3670 | Folded over crossed legs, forearms on the floor. In the game she begins with one cheek on the boards, where the Holding stops, and her head comes up out of that by 3666. In the later passes of a round the fold is only gone through, face down. The head rises from 0.25 to 0.45 and the face comes up. The arms stay where they are |
 | **The back** | 3671 to 3728 | The back unrolls, from leaning 57 degrees to 10. Quickest at pulse 7. The arms slide in, and lift from pulse 9; the left hand goes from 0.25 to 0.80 |
 | **Open** | 3729 to 3787 | The left arm goes up to the right, hand at 0.94, above the head (0.79). The right arm goes out wide and low to the left, about 0.55. The head turns about 50 degrees to the left |
 | **The look** | 3788 to 3845 | Nearly still. She looks along the low arm. That hand sinks to 0.43 |
@@ -92,14 +92,14 @@ Things in the frames that the chapter stands on:
 |---|---|---|---|---|
 | 1. `inward-stairs` (add) | the back stairs, by the bathroom door, standing, small, eyes shut. Odile above | **3612 to 3728**, at a third of the size | 1 / 1, 2 | nobody counts. The rule of one more. Space, Up, Down, Up |
 | 2. `inward-floor` (add) | the stage at night, alone, full size | 3612 to 3728, then **3729 to 3787** | 1 / 1, 2 / 1, 2, 3 | sitting down. Two arms, two keys |
-| 3. `inward-open` (add) | the same | 3612 to 3787, then **3788 to 3904** | up to 5 | one key alone, and then none |
+| 3. `inward-open` (add) | the same | 3612 to 3787, then **3788 to 3904** | 1, 2, 3, 4 / 1, 2, 3, 4, 5 | one key alone, and then none. It goes on from the three of round 2, so the whole climb is danced once, in round 4 |
 | 4. `inward` (add) | the same | all | up **and down**, 25 fives | the way down. No keys drawn at all from the third pass |
-| 5. `inward-all` (add) | the stage on Friday, thirteen people round her | all | up and down | **it is her teaching.** They start when she starts |
+| 5. `inward-all` (add) | the stage on Friday, thirteen people round her | all | up only: 1 / 1, 2 / 1, 2, 3 / 1, 2, 3, 4 / 1, 2, 3, 4, 5. It ends at the top, at 3904 | **it is her teaching.** They start when she starts, and at the end all fourteen point at the second curtain and look to the front, until "Whoever's come." has been said. The way down is hers alone |
 | 6. `inward-night` (add) | the performance, in the form chosen | all | up and down | people |
 
 `inward` writes `sure_inward` up to 0.7, `inward-all` and `inward-again` up to 0.9. The others write nothing.
 
-**The one count-in of the chapter is Berit's own**, "Five, six, seven, eight", to the others in round 5. Round 4 and round 6 have none.
+**There is no count-in in the chapter.** Casimir asks for one on Friday, for thirteen people, and gets none: "You start when I start."
 
 ### The asks
 
@@ -116,6 +116,8 @@ By herself on Wednesday it is EAR that asks, and on Friday it is Pell. Again aft
 ### Who is where
 
 - Round 1: Odile on the third landing, listening. She never looks at Berit's feet; she can hardly see.
+- In the evening: who went down in the Holding stays down, one cheek on the boards, all through her solo, in all three of its forms. Restored, she dances it in the space that they left in the middle. They get up when the Flood begins, and Emeric begins it from where he lies. If the Holding was left, they go off when the lamp is green.
+- In the Flood: Berit is beside Odile's chair, whatever was decided about the solo.
 - Rounds 2 to 4: nobody. One lamp on the floor.
 - Round 5: Berit in the middle; the seven and the six in two loose rings. They take it from her: together, smaller, a shade late. Hedda's arm doesn't get high. Oskar's goes too far.
 
@@ -129,7 +131,7 @@ From "Go" to the curtain, about five minutes. The order is the dance's, nothing 
 |---|---|---|---|
 | Laying Out | one | the dancers carry the timing | Berit's small marking is the only dancing there is |
 | Herring | two | the porters' run-up says when | the lights say when |
-| Mooring, both halves | three, four | Noor's wrist; Piet's foot. Remade: the rope | Oskar's arm; the light's sixteen |
+| Mooring, both halves | three, four | Noor's wrist; Piet's foot. Remade: the rope. Piet's goes slack while he stands there, and he counts two, and goes | Oskar's arm; the light's sixteen |
 | Ebb | five | Sunniva's back. Remade: she is on the stage, with Sunniva's hands on her | six backs |
 | Reeds | six | the wind, and Hedda's hand | the wind can't be heard. Her sleeves move |
 | The Holding | seven | seven backs | nothing. The hardest thing in the game, and nobody is told so |
@@ -175,7 +177,7 @@ About 2,300 words on a path. Chapter seven has 2,230. The caller's measure was 1
 | 5 | One note each | `dressing-rooms`, five to seven | Emil, the programme, three doors |
 | 6 | A lamp | `weighhouse-wings`, twenty-five past seven | Pell's foot. "Standing by?" "Go." |
 | 7 | The evening | the same | The seven parts, the solo, the Flood, the shoes, the curtain |
-| 8 | Socks | `weighhouse-lobby`, ten past nine | The child from the tram. The other half. Emil goes ahead |
+| 8 | Socks | `weighhouse-lobby`, half past eight | The child from the tram. The other half. Emil goes ahead |
 | 9 | High water | `own-street`, ten o'clock | A pair on the dry step |
 
 ### Who comes and goes, always in sight
@@ -229,7 +231,7 @@ None is said to be right.
 
 - **The last page.** She leaves the old pair on the step in case there's somebody still out, puts on her own, and the player walks her home. The voice that was followed most says one line on the way: KNEE "Stairs next. I'll do those." SPINE "I'm tired. It's very nice." BREATH "And out." HANDS "That was us, you know." EAR, if it is close, "That's the big one closed."
 - **The last line:** "You go in."
-- **The card.** The door shuts, and the step with the old pair on it stays, with the water round it. Over it the game letters INWARD, the credit as it was chosen, and nothing else. No "The End", no numbers. After ten seconds, small: "Watch it again".
+- **The card.** The door shuts, and the step with the old pair on it stays, with the water round it. Over it the game letters INWARD, the credit as it was chosen, and nothing else. No "The End", no numbers. After four seconds, or at once when anything is pressed, the buttons: "Watch it again", "Begin it again", "Back to the first chapter".
 - **"Watch it again"** plays the whole evening from Go to the curtain in the forms chosen, about five minutes, no words.
 - **If the player comes back afterwards**, the game opens on the programme and not on a menu. Each of its eight lines can be opened: watch that part in its form, or dance it. Under them "The whole evening", and small, "Begin again", which asks first. Nothing chosen can be changed from there. **In the front picture the eighth pair is gone from Ambrose's window.**
 

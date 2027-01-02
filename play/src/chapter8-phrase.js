@@ -11,7 +11,7 @@ import { beside, unbeside } from './beside.js';
 import { aimed } from './whereto.js';
 import { clamp, lerp, smooth } from './draw.js';
 import { HELD3 as HELD, NAME3 as NAME } from './chapter3-phrase.js';
-import { begins7, sample7 } from './chapter7-clip.js';
+import { begins7, sample7, CHEEKS7 } from './chapter7-clip.js';
 import { frame8, STEPS8, SUNG8, LEARN8, FIRST8, standing8 } from './chapter8-clip.js';
 import { step5, at5 } from './chapter5-move.js';
 import { note8 } from './chapter8-air.js';
@@ -22,7 +22,7 @@ const KEYS = ['left', 'right', 'up', 'down', 'space'], EARLY = .9, GAP = .16, UP
 export const PHRASES8 = {
   'inward-stairs': { passes: [1, 2], small: 1, pace: LEARN8, shut: 1, from: 1 },
   'inward-floor': { passes: [1, 2, 3], pace: LEARN8 },
-  'inward-open': { passes: [1, 2, 3, 4, 5], pace: LEARN8, keeps: 1 },
+  'inward-open': { passes: [4, 5], /* on from the three of inward-floor, in the same place: the first time that it goes from one to five in one round is inward */ pace: LEARN8, keeps: 1 },
   inward: { passes: UP, pace: SUNG8, keys: 2 },
   'inward-all': { passes: [1, 2, 3, 4, 5], pace: SUNG8, keys: 0, ring: 1, keeps: 1 }, /* it ends at the top (3904), with everybody pointing and looking to the front. The way down is hers alone */
   'inward-again': { passes: UP, pace: SUNG8, keys: 0 },
@@ -113,7 +113,7 @@ export class Add8 {
   // ---- what is seen of it ----
   frame() { const B = this.back, f = frame8(this.p); if (!B) return f; const k = (this.p - 1) / B.len; if (k >= 1) return this.p >= 6 ? f : frame8(1 + (this.p - 1 - B.len) * 5 / (5 - B.len)); return lerp(B.f, FIRST8, smooth(0, 1, k)); } /* down quickly, and then the first five in what is left of it */
   show(dt) {
-    const w = this.w, b = w.b; if (this.state === 'place') return; const f = this.f = this.frame(), P = this.place; if (!P.was8) { P.was8 = 1; const own = P.own; P.own = (w, q, g) => { this.sway(q, g); own?.(w, q, g); }; } this.breath = (this.breath || 0) + dt;
+    const w = this.w, b = w.b; if (this.state === 'place') return; const f = this.f = this.frame(), P = this.place; if (!this.data.place && !this.small) P.cheek = this.n ? null : CHEEKS7.Berit; /* it starts where the Holding stops: one cheek on the boards, and her head comes up out of that (cheek7, frames 3612 to 3666). In the passes after it the fold is only gone through */ if (!P.was8) { P.was8 = 1; const own = P.own; P.own = (w, q, g) => { this.sway(q, g); own?.(w, q, g); }; } this.breath = (this.breath || 0) + dt;
     b.clip5 = { f, place: P, own: this, loud: 0, join: this.data.place ? 1 : 0, stands: !!this.small && this.state === 'ready', rest: !!this.let8 }; if (b.clip5.stands) b.face = this.stand.face; if (this.let8 && this.sits && b.worn?.was) b.restSeat = lap8(w, b); this.ring?.dance(this, f, dt);
   }
   // held still, she breathes; a wrong key begins another move and lets go of it; and what comes next stirs when nobody has come for it
