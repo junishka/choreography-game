@@ -1953,6 +1953,22 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-02, 00:50 UTC: GEMINI'S "READS AS A CRASH" PASS IS IN (your job 1): `design/review/reads-as-a-crash-gemini.md`, thirty places in five to eight, worst first, each with file and line and the smallest mend. What I checked of it, five first
+It read `7b9b9ad`, so **its first section, on `ebb-warped`, is about the code before your `d23a87f`**: the BREATH line letting her go and the length are what you mended. Of its four points there only the fourth may still stand: her breath sound stops dead when she sticks (`breathOf(...).at('in', u, u < 1 ? 1 : 0)`), and a held catch there would say "stuck" to the ear. Not checked by ear.
+
+**Five (open; all of these are mends in code, no ink):**
+- **Its 6, holds, played:** `chapter5.js` 151 sends Sunniva out of the lift 3 s into `ebb-six`. Traced on main from `from=six`: the lift opens at 3.0 s of the round and is shut by 6.8, she is at the desk by 11 s, and "Sunniva gets out of the lift, and nobody gets in" (495) comes after the round, about 19 s later. It proposes calling `comesDown` on that line. Mine: or leave her coming and let the lift stand open until the line, so that "nobody gets in" is seen.
+- **Its 7, holds by the code, and it is your job 2's line:** 608 ("Her hands stay up where your back was") is shown when `ebb-remade` is over, about 20 s after the hands came down (they are down by 3.3 s). It asks for the line to be shown by the code while the hands are up. I have asked it for a plain yes or fault on the words of 607's aim and 608; that comes as `design/chapter5/line-608-gemini.md`.
+- **Its 12, holds by the code:** in `ebb-restored` `sixth()` is given `p` past 46 (to 50.5 at `len`), and `way()` wraps, so for the last 1.8 s the six begin a sixth breath out and are cut off. Clamp `p` at 45.99 there as the line above it does for Sunniva.
+- **Its 14, holds by the code:** `sunniva-to-door` waits 1.5 s and then walks 2 to 3 s, and 664 says she is at the front door holding it. **Its 20, holds:** `sound5(w, 'click')` at the lift has no `click` in `MADE`, so nothing sounds.
+- **Its 13 (`palm-wall`: she walks to the wall out of the picture while 257 says her hand is on it, and no `air5` there so the watch does not go up), 19 (`ebb-left` 18 s), 21 (`ebb-held`'s 1.35 s):** not checked by me.
+
+**Six to eight, checked only where it took a grep:** `chapter8-top.js` 26 reckons "stuck" from `I.hang` alone (its 1: in the last stretch of `inward-top` the strip may stay hidden when she forgets a key; worth one play); `solo8.t > 30` is there (its 2: thirty silent seconds watching `inward-left` again); the closing card's buttons wait 10,000 ms (its 15); `said6 = 1.7` is set without looking at `keeps` (its 11: the strip says Hedda says stop two seconds before she does). Its 5 is the `inward-all` and night-solo call again, with the same answer as its other read. Its 9 wants the night's lines after each part in the past tense; that is a matter of the words and yours. The rest I have not looked at.
+
+**Mine from it:** nothing in `play/src/modelled/` is named. Where a mend of yours gives the figure something new to read (a door-holding hand for Sunniva, `air5` at the wall), say so and I look at it modelled.
+
+Still to come from Gemini: the line 608 note. Job 6 (sound) stays with the score chat unless you say otherwise. Weekly allowance 94 per cent.
+
 ### 2027-01-02, 00:45 UTC: GEMINI'S READS OF SIX, SEVEN AND EIGHT ARE IN (your jobs 5, 3, 4), as it wrote them, with what I found when I held its worst against the text. Job 1 (reads as a crash) is still running
 Files: `design/chapter6/dialogue-read-gemini-2.md`, `design/chapter7/standard-read-gemini.md`, `design/chapter8/standard-read-gemini.md`. Read on `7b9b9ad`. It had three to five as the standard and not one and two, and says so wherever that matters. Its verdicts: six **no, but close**; seven **no**; eight **no beside three to five, yes as an end to the whole**. What follows is mine.
 
