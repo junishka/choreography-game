@@ -70,5 +70,5 @@ export function watch6On(w, dt) {
 }
 export function endWatch6(w) { const S = w.watch6; if (!S) return; w.watch6 = null; w.wind6 = null; for (const b of [w.b, ...Object.values(w.people || {}).map(P => P.b)]) if (b.clip5?.own === S) { b.clip5 = null; b.going = 0; } if (w.finale?.kind === 'watched6') w.finale = null; }
 export function watch6View(w) {
-  const S = w.watch6; if (!S) return null; const D = w.set.dance, z = w.set.z[1]; if (S.id === 'reeds-warped') return w.hold_([[w.people.Hedda.b, .7, .7], [w.b, .4, .4]], .56); if (S.id === 'reeds-remade') return w.hold_([[{ x: D.x, z }, 3.0, 3.2]], .42); if (S.id === 'reeds-left') return w.hold_([[{ x: D.x, z: D.z }, 2.0, 1.7]], .56); return w.hold_([[{ x: D.x, z: D.z }, 1.55, 2.4]], .56);
+  const S = w.watch6; if (!S) return null; const D = w.set.dance, z = w.set.z[1]; if (S.id === 'reeds-warped') return w.hold_([[w.people.Hedda.b, .7, .7], [w.b, .4, .4]], .56); if (S.id === 'reeds-remade') return w.hold_([[{ x: D.x, z }, 2.85, 3.4]], .42); if (S.id === 'reeds-left') return w.hold_([[{ x: D.x, z: D.z }, 2.0, 1.7]], .56); return w.hold_([[{ x: D.x, z: D.z }, 1.55, 2.4]], .56);
 }

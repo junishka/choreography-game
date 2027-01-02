@@ -28,7 +28,7 @@ export const FINDS = {
     { id: 'leap', key: 'left', n: 3, frames: [2396, 2426], turn: 180, step: .25, kill: 2.4, pic: 2412, who: "Piet's" } /* his half of Mooring: low, and the jump */,
     { id: 'reeds', key: 'down', right: 1, n: 7, pic: 3030, word: 'both hands, out long' },
     { id: 'lean', key: 'right', n: 7, frames: [1720, 1780], kill: 3.4, pic: 1756, who: "Noor's" } /* her half of Mooring: the long lean */ ] },
-  'find-three': { kind: 'find6', as: 'find', p0: 23, n: 4, lean: 1, back: .22, tries: [
+  'find-three': { kind: 'find6', as: 'find', p0: 23, n: 4, lean: 1, back: .22, right: .6, tries: [
     { id: 'walk', key: 'left', n: 6, frames: [1230, 1286], turn: 180, step: .5, kill: 5.2, pic: 1252, who: "Casimir's" } /* Herring: the walk across. It begins as the right one does */,
     { id: 'reeds', key: 'up', right: 1, n: 4, pic: 3150, word: 'foot, foot' },
     { id: 'shut', key: 'right', n: 4, frames: [2664, 2696], kill: 2.7, pic: 2690, who: "Sunniva's" } /* Ebb: out long, and shut */ ] },
@@ -39,7 +39,7 @@ export class Find6 {
     Object.assign(this, { w, id, data, o, find6: 1, asks6: 1, state: 'place', tried: {}, cur: null, on: null, idle: 0, beat: -2.3, hinted: 0, queue: [], back: 0, note: '', over: null, auto: null, waits: 0, fly: 0 });
     Object.assign(this, { started: true, holding: false, seq: [], prints: [], pairs: [], changes: [], offs: 0, stage: 0, taught: 0, memory: .55, paint: 0 }); /* what the rest of the game asks of any round */
     w.b.release(); if (w.sound.playing?.('table-keys')) w.sound.cue('off'); /* her tapping has to be heard by itself */ w.wind6 = null; w.play6 = 1;
-    this.f0 = frame6(data.p0); this.place = { ...place6(w, 'find'), own: (w_, q) => this.stir(w_, q) }; this.place.z -= data.back || 0; /* it is all in the feet, and the slip would lie over them */ this.startAt = this.stand = begins5(w, this.f0, this.place);
+    this.f0 = frame6(data.p0); this.place = { ...place6(w, 'find'), own: (w_, q) => this.stir(w_, q) }; this.place.z -= data.back || 0; /* it is all in the feet, and the slip would lie over them */ this.place.x += data.right || 0; /* or Casimir's walk takes her out of the picture */ this.startAt = this.stand = begins5(w, this.f0, this.place);
     this.tries = data.tries.map(t => ({ ...t, place: t.right ? this.place : { x: this.stand.x, z: this.stand.z, ref: t.frames[0], turn: t.turn || 0, scale: 1, own: t.step ? (w_, q) => shorter(w_, q, t) : null } })); const P = w.people?.Hedda; this.hed = P && !P.gone ? P : null; this.ruth = w.people?.Ruth || null; this.n = data.n;
   }
   stir(w, q) { if (!this.cur) bend6(w, q, Math.sin(w.t * 1.9) * .012); }

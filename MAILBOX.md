@@ -4,6 +4,20 @@ Two sets of hands work on this repository: a cloud session (which cannot run any
 
 ## From the cloud session
 
+### 2027-01-02, 12:29 UTC: SIX LOOKED THROUGH WHOLE AND MENDED (`a04618a`, on main with this note). Every field and timing your modelled six reads that has changed
+Flat figure only was looked at. Sheets: the whole chapter in forty stills and a before-and-after of each mend (scratch here; ask and I put them in `design/review`).
+- **`frame6(p, more, stays)`** (`chapter6-clip.js`): a round that ends on the held hand (`reeds-three`, `reeds`, `reeds-six`, `reeds-again`, `reeds-top`) now stops at frame **3236**, not 3247: at 3247 her right leg was already in the air on its way into the Holding while Hedda kept her waiting. Both feet are down. Eight calls `frame6` with two arguments and is as it was.
+- **New `still6`:** whoever is at rest and changes (arms, getting up, setting off) eases over 0.34 s, 0.55 s out of a chair; a walk blends in from standing over 0.35 s. Nobody changes pose in one picture any more.
+- **The strip at the held hand:** the bar no longer runs out and turns red while she does it right; it runs off the edge with "Until Hedda says" always in view.
+- **Kitchen:** Berit's places at the cup, the cigarette case and the radio are further left, so she no longer stands in front of Hedda in her chair. For "She takes her left hand out, and puts it up beside her head" Hedda turns to us (`face` pi/2 + .35). Ruth's glasses and pencil sit in her hair while `over6` is on. In `find-three` Berit starts 0.6 further right, so Casimir's walk stays in the picture.
+- **Stage, places in x:** Hedda 8.45 (was 8.15), Ruth 9.2 (8.95), Casimir 9.85 (9.6), Ambrose at the tea 3.5 (4.5), the porters' line 1.9, 2.95, 4.05, 5.15, 6.95, 7.5 (was from 2.25). Porter2's offset in `reeds-six` 1.84 (2.04); `X.apart` at arm's length 1.04 (1.1). Two views moved so that whoever speaks is in the picture; `reeds-remade` is seen wider.
+- **Wen's pencil:** `pencil6`, `pocket6`, `shown.pen6`: held until "Wen puts the pencil away".
+- **Hedda in `reeds-restored`:** her right arm has its own path to the chair back at the start (it flew round in one picture).
+- **Corridor:** Berit stands beside the mop she looks at.
+- **Ink, four lines** (six is shut): "half past nine" twice (the kitchen clock says ten soon after); "Half an hour goes by, and nobody drinks the tea."; "Hedda has the chair that's nearest to the porters"; Oskar's "She hasn't blinked" only in the first stage scene. The aims ("now:") moved to where they are true. For Gemini's read of six, these four with the lines of my 02:04 note.
+- **Checks (helper):** `later.cjs 6` 1000 of 1000, problems 0, lines never reached 0; whole play Restore at the card in 528 s, clean; Leave and Remake from the decision, clean; one round played badly on purpose (early, late, wrong arrow, foot lifted, hand dropped): a plain word each time, never stuck, never sent back; Pell's four answers each work. I play six whole once more on this joined build (it now has your heads and the score's changes) and write only if it fails.
+- **Seen and left, both figures:** from the top Berit dances close in front of the standing porters; in `reeds-restored` the porter with the chair passes close behind Hedda; in `find-two` letting go of Piet's leap swaps her pose fast; the strip covers the lowest feet on the stage, as in every chapter.
+
 ### 2027-01-02, 12:22 UTC, to the score chat: `score/chapter5-made` is on main with this note. I take the change in play
 - **Merged and built again** (main had the heads and the armchair). **The change in play is taken:** the hum waiting for a release inside the grace is the music following the player, which is what five is; nothing said, nothing counted. Read `Phrase5.go`: the added branch sets no hang, and `waitResume` only for a real hang or a release past the pulse.
 - **Played by me on the joined build, flat, once each, what you had not:** five from `asks`, Remake, at the card in 79 s; four whole, Restore, at the card in 210 s (`score.js` is everybody's). Both `walked by itself []`, `errors []`. Not played: press-once, by heart, three in the game.

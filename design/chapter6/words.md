@@ -4,9 +4,9 @@ Counted as chapter three's is: every line of the story, and the answers that Ber
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 2446 | life-class 264, brill-hall 176, brill-kitchen 1272, weighhouse-stage 734 |
-| leave | 2421 | life-class 264, brill-hall 176, brill-kitchen 1272, weighhouse-stage 709 |
-| remake | 2440 | life-class 264, brill-hall 176, brill-kitchen 1272, weighhouse-stage 728 |
+| restore | 2449 | life-class 264, brill-hall 176, brill-kitchen 1272, weighhouse-stage 737 |
+| leave | 2424 | life-class 264, brill-hall 176, brill-kitchen 1272, weighhouse-stage 712 |
+| remake | 2443 | life-class 264, brill-hall 176, brill-kitchen 1272, weighhouse-stage 731 |
 
 In bold is what the player chose, or did.
 
@@ -42,13 +42,13 @@ Hedda: You've stopped drawing, Berit. It's Parkinson's. You can draw it, or you 
 - How do you keep so still?
 
 Hedda: Nobody here ever draws the shaking. They leave it out, to be kind.  
-Mags: That's half past eight, everybody.  
+Mags: That's half past nine, everybody.  
+*[Aim: Get Hedda to talk about Reeds.]*  
 Hedda: Berit's is all wrong, and it isn't kind. It's quite like me.  
 Mags has drawn the left sleeve four times, one on top of the other.  
 Mags: I couldn't get it to stay put.  
 Hedda looks at that one for longer than she looked at yours.  
 Berit: I've come about Reeds.  
-*[Aim: Get Hedda to talk about Reeds.]*  
 Hedda: I know. Sunniva rang me. She asked me everything twice.  
 Hedda: You can walk me home. Don't take my arm, and don't tell me I'm marvellous.  
 Berit: I wouldn't dare.  
@@ -81,8 +81,8 @@ Berit: Me first, then. On Ruth's beat.
 **[She does it: reeds-tape]**  
 
 Hedda: There. You needn't look so pleased with yourself.  
-Berit: I was looking at your foot.  
 *[Aim: Go in to the kitchen.]*  
+Berit: I was looking at your foot.  
 
 - **Go in.**
 
@@ -116,7 +116,7 @@ Hedda: That was for after the show.
 Berit: It's twenty years old.  
 Hedda: Well, we never finished, did we?  
 *[Aim: Look at one more thing.]*  
-Ruth makes the tea, and that takes the half hour.  
+Half an hour goes by, and nobody drinks the tea.  
 Hedda: That's better. You want Reeds, so stand over there and watch.  
 *[Aim: Watch Hedda do Reeds.]*  
 
@@ -153,12 +153,14 @@ Ruth: Start from there, then. It's four. Listen.
 **[She does it: find-one]**  
 
 Berit: One hand goes down, and it turns me round. So then it must be the other hand, and up.  
+*[Aim: Learn the first two winds.]*  
 Ruth: That's another four.  
 Hedda: Now do it properly. Wait till the wind gets to you. Don't go to meet it.  
 *[Aim: Keep a foot on the floor with space. When the wind gets to you, go down with it, and then come up.]*  
 **[She does it: reeds-one]**  
 
 Berit: How do I know when the next one's coming?  
+*[Aim: Find out when the next wind comes.]*  
 Ruth: You don't. I saw to that. There's a beat in it, but there isn't a count. The man on the marimba used to cry.  
 She plays the table with two fingers. In all the cups, the tea starts to shiver.  
 Ruth: You see? Water.  
@@ -168,6 +170,7 @@ Ruth: The next one's longer. It's seven.
 **[She does it: find-two]**  
 
 Berit: Both hands, and it throws me out long, and I hang there.  
+*[Aim: Find out what comes after that.]*  
 Ruth: And after that there's a slow one. She never liked the slow one.  
 Berit: It must go over my front leg. There's nowhere else to go from here.  
 Hedda: Nobody likes the slow one. It gives people time to look at you.  
@@ -175,15 +178,16 @@ Hedda: Nobody likes the slow one. It gives people time to look at you.
 **[She does it: reeds-two]**  
 
 EAR: That's four.  
+*[Aim: Find out how Reeds ends.]*  
 Hedda has gone to lean on the table. Her right hand's out, and it's beating time on the edge.  
 Berit: And then there's one more.  
-*[Aim: Find out how Reeds ends.]*  
 Ruth: There's a bit before it. It's only four.  
 Hedda: It's a silly bit. You won't get it.  
 *[Aim: Find the silly bit. Ruth is tapping four.]*  
 **[She does it: find-three]**  
 
 Berit: But that's the tape! You showed me that in the hall.  
+*[Aim: Find out how Reeds ends.]*  
 Hedda: I did not.  
 Berit: The tape's still on the floor. A foot up, and over, and down, and then the other one. You do it all the way in from the street.  
 Hedda: That's from the physiotherapist.  
@@ -213,6 +217,7 @@ Hedda: Now you. The feet, and the last one, and then you put your hand up and ke
 **[She does it: reeds-three]**  
 
 Hedda: Put it down now. You could have stopped a while ago. I was looking.  
+*[Aim: none]*  
 Berit: My arm's shaking.  
 Hedda: So it is.  
 Ruth: All of it, then. I've got two fingers that still do as they're told.  
@@ -278,7 +283,7 @@ Hedda: I'll come. I'll want a chair, and nobody's to be polite.
 ### weighhouse-stage
 
 *[Over the picture: Sunday afternoon, at the Weighhouse.]*  
-The porters are on the stage in their socks. Ambrose, Casimir and Ruth have come to watch. Hedda has the only good chair, and she's having a look at them.  
+The porters are on the stage in their socks. Ambrose, Casimir and Ruth have come to watch. Hedda has the chair that's nearest to the porters, and she's having a look at them.  
 *[Aim: Get the porters ready for Reeds.]*  
 Mags: You never told us that you were a dancer.  
 Hedda: You never asked. You asked me if I was warm enough.  
@@ -302,6 +307,7 @@ Berit: Five, six, seven, eight.
 **[She does it: reeds-six]**  
 
 Hedda: You can all put your hands down. It's been over for some time.  
+*[Aim: none]*  
 Oskar: My hand was shaking.  
 Hedda: So was everybody's. I looked.  
 Wen: It comes after four, and four, and seven, and eleven. I'm sorry. I couldn't help it.  

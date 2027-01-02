@@ -64,7 +64,7 @@ Hedda: You've stopped drawing, Berit. It's Parkinson's. You can draw it, or you 
 - Hedda: Nobody here ever draws the shaking. They leave it out, to be kind.
 
 // NEW: act off-box. She gets down by herself, and goes along the easels, pointing at each drawing with her chin
-Mags: That's half past eight, everybody. # act: off-box # beat
+Mags: That's half past nine, everybody. # act: off-box # beat # aim: Get Hedda to talk about Reeds.
 
 Hedda: Berit's is all wrong, and it isn't kind. It's quite like me.
 
@@ -74,7 +74,7 @@ Mags: I couldn't get it to stay put.
 
 Hedda looks at that one for longer than she looked at yours. # beat
 
-Berit: I've come about Reeds. # aim: Get Hedda to talk about Reeds.
+Berit: I've come about Reeds.
 
 Hedda: I know. Sunniva rang me. She asked me everything twice.
 
@@ -126,9 +126,9 @@ Berit: Me first, then. On Ruth's beat. # learn: reeds-tape kind=phrase with=hedd
 
 + [Go on. # learned]
 
-- Hedda: There. You needn't look so pleased with yourself. # music: off
+- Hedda: There. You needn't look so pleased with yourself. # music: off # aim: Go in to the kitchen.
 
-Berit: I was looking at your foot. # aim: Go in to the kitchen.
+Berit: I was looking at your foot.
 
 * [Go in. # at: kitchen-door]
 
@@ -198,7 +198,7 @@ SPINE: One was told that there was only one. # aim: Look at one more thing.
 ~ c06_stage = "learn"
 
 // NEW: act hedda-middle
-Ruth makes the tea, and that takes the half hour.
+Half an hour goes by, and nobody drinks the tea.
 
 Hedda: That's better. You want Reeds, so stand over there and watch. # act: hedda-middle # aim: Watch Hedda do Reeds.
 
@@ -248,7 +248,7 @@ Ruth: Start from there, then. It's four. Listen. # learn: find-one kind=find wit
 
 + [Go on. # learned]
 
-- Berit: One hand goes down, and it turns me round. So then it must be the other hand, and up.
+- Berit: One hand goes down, and it turns me round. So then it must be the other hand, and up. # aim: Learn the first two winds.
 
 Ruth: That's another four.
 
@@ -257,7 +257,7 @@ Hedda: Now do it properly. Wait till the wind gets to you. Don't go to meet it. 
 
 + [Go on. # learned]
 
-- Berit: How do I know when the next one's coming?
+- Berit: How do I know when the next one's coming? # aim: Find out when the next wind comes.
 
 Ruth: You don't. I saw to that. There's a beat in it, but there isn't a count. The man on the marimba used to cry.
 
@@ -272,7 +272,7 @@ Ruth: The next one's longer. It's seven. # learn: find-two kind=find with=hedda 
 
 + [Go on. # learned]
 
-- Berit: Both hands, and it throws me out long, and I hang there.
+- Berit: Both hands, and it throws me out long, and I hang there. # aim: Find out what comes after that.
 
 Ruth: And after that there's a slow one. She never liked the slow one.
 
@@ -283,12 +283,12 @@ Hedda: Nobody likes the slow one. It gives people time to look at you. # learn: 
 
 + [Go on. # learned]
 
-- EAR: That's four.
+- EAR: That's four. # aim: Find out how Reeds ends.
 
 // NEW: act right-hand. The right hand has come out by itself, and beats time on the edge of the table
 Hedda has gone to lean on the table. Her right hand's out, and it's beating time on the edge. # act: right-hand # beat
 
-Berit: And then there's one more. # aim: Find out how Reeds ends.
+Berit: And then there's one more.
 
 Ruth: There's a bit before it. It's only four.
 
@@ -297,7 +297,7 @@ Hedda: It's a silly bit. You won't get it. # learn: find-three kind=find with=he
 
 + [Go on. # learned]
 
-- Berit: But that's the tape! You showed me that in the hall.
+- Berit: But that's the tape! You showed me that in the hall. # aim: Find out how Reeds ends.
 
 Hedda: I did not.
 
@@ -351,7 +351,7 @@ Hedda: Now you. The feet, and the last one, and then you put your hand up and ke
 
 + [Go on. # learned]
 
-- Hedda: Put it down now. You could have stopped a while ago. I was looking.
+- Hedda: Put it down now. You could have stopped a while ago. I was looking. # aim: none
 
 Berit: My arm's shaking.
 
@@ -467,7 +467,7 @@ Hedda: I'll come. I'll want a chair, and nobody's to be polite. # aim: Go home, 
 ~ c06_stage = "stage"
 
 // NEW: Hedda and Ruth on two chairs at the front corner of the stage. Casimir against the wall with his coat on, Ambrose with his pairs, Pell at the desk: all there from the first frame
-The porters are on the stage in their socks. Ambrose, Casimir and Ruth have come to watch. Hedda has the only good chair, and she's having a look at them. # scene: weighhouse-stage # way: Sunday afternoon, at the Weighhouse. # music: off # aim: Get the porters ready for Reeds.
+The porters are on the stage in their socks. Ambrose, Casimir and Ruth have come to watch. Hedda has the chair that's nearest to the porters, and she's having a look at them. # scene: weighhouse-stage # way: Sunday afternoon, at the Weighhouse. # music: off # aim: Get the porters ready for Reeds.
 
 Mags: You never told us that you were a dancer.
 
@@ -504,7 +504,7 @@ Berit: Five, six, seven, eight. # learn: reeds-six kind=phrase writes=sure_reeds
 
 + [Go on. # learned]
 
-- Hedda: You can all put your hands down. It's been over for some time.
+- Hedda: You can all put your hands down. It's been over for some time. # aim: none
 
 Oskar: My hand was shaking.
 
@@ -524,10 +524,10 @@ Pell: {From the top, Lome? Or Reeds once more?|Again? From the top, or Reeds?|I'
     ++ [Go on. # learned]
     ~ c06_tops++
     { c06_tops:
-    - 1: Hedda: I didn't know that there was so much of it before me.
+    - 1: Hedda: I didn't know that there was so much of it before me. # aim: none
         Berit: You were in it. You were next to Ambrose.
         Hedda: I had my eyes shut. He breathes through his mouth.
-    - 2: Ruth: You're lighter than the last time. I can hear it from here.
+    - 2: Ruth: You're lighter than the last time. I can hear it from here. # aim: none
     }
 + [Reeds once more. # say]
     Hedda: {Big one, bend your knees.|Better. I nearly looked at somebody else.} # learn: reeds-again kind=phrase writes=sure_reeds most=0.9 with=wen at=bare-stage # aim: Dance Reeds once more, with the porters round you.
@@ -734,7 +734,7 @@ SPINE: One has been meaning to.
 - what == "mop" && how == "name":
     Look at the mop.
 - what == "mop" && how == "look":
-    A mop and a bucket, waiting for half past eight. That's when everybody has to be out.
+    A mop and a bucket, waiting for half past nine. That's when everybody has to be out.
 }
 
 === function bark_life_class(what, how) ===
@@ -917,7 +917,7 @@ SPINE: One has been meaning to.
     Ruth: I wrote them an hour of music. They gave me a cushion.
 - what == "casimir" && how == "near" && c06_stage == "stage":
     Casimir: Don't mind me. I'm only holding up the wall.
-- what == "oskar" && how == "near":
+- what == "oskar" && how == "near" && c06_stage == "stage":
     Oskar: She hasn't blinked. I've been watching.
 - what == "ambrose-pairs" && how == "near":
     HANDS: Hedda's pair is next to Ambrose's. It always was.

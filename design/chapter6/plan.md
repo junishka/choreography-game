@@ -132,7 +132,7 @@ Rung six of the ladder: part of the strip isn't shown, and is done by ear and by
 
 - The hardest moment is pulse 27. The second foot lands and the wind is there on the next pulse. "The foot goes down, and it hits you. Both at once."
 - It is a different thing from chapter five, though the same finger is on the space bar. There space was moved all the time and the arrows were quiet. Here space is mostly left alone, and that is the point of it.
-- At the end two keys are held and nothing on the strip says for how long. It says: "Until Hedda says." Her word ends it, never the player's mistake.
+- At the end two keys are held and nothing on the strip says for how long. It says: "Until Hedda says." Her word ends it, never the player's mistake. The bar runs off the edge of the strip and never comes to an end there. At the end of a round of Reeds the film stops at 3236, with both feet on the floor: from 3238 the right foot is on its way into chapter seven.
 - The turn in 3 and 4 is hers. The player holds Up and lets go of the floor, and it happens.
 - She moves only while a key asks for it, as everywhere. In 13 to 15 and 21 to 22 the foot is what asks.
 

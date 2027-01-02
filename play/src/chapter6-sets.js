@@ -33,7 +33,7 @@ export function pen(g, at, u) {
 
 export const landing = make('school-landing', { rows: [900, 990], ends: [352, 1690] }, ({ X, spot, walk, at }) => ({
   start: { ...at(364, 930), heading: 0 }, way: [X(1735), 1.2, walk], floorOf: 'lino', door: at(1640, 930).x,
-  spots: { coats: spot(566, [566, 620]), drawings: spot(985, [985, 570]), mop: spot(1530, [1535, 740]) }, /* what she turns her head to on the way. What they are is in bark_school_landing in the ink */
+  spots: { coats: spot(566, [566, 620]), drawings: spot(985, [985, 570]), mop: spot(1462, [1535, 740]) }, /* what she turns her head to on the way. What they are is in bark_school_landing in the ink */
 }));
 // The easels stand in front of whoever walks by: she goes behind them and Hedda too, as one does in such a room
 export const life = make('life-class', { k: 257, rows: [900, 992], row: 918, ends: [330, 1664] }, ({ X, Z, spot, walk, at }) => ({
@@ -62,7 +62,7 @@ export const kitchen = make('brill-kitchen', { rows: [935, 1000], row: 968, ends
     keys: { l: [1656, 765], r: [1530, 765], deep: .6 }, lean: .3, beats: Object.assign([1370, 765], { deep: -.22 }), stoop: .2 },
   at: { middle: at(1130, 930, { face: 1.45 }), ruth: at(1572, 897, { face: Math.PI / 2, y: .5, feet: { l: [.12, .3, 1.15], r: [-.1, .34, 1.95] } }), hedda: at(1429, 897, { face: Math.PI / 2 - .15, y: .43, feet: { l: [.33, .26, 1.0], r: [.17, .3, 1.25] } }) /* feet: where each ankle is from the seat, and which way the shoe points. Hedda has hers to the right, and leaves the tiles on her left to Berit's foot */, sit: at(1298, 914, { face: 0, y: .42 }), come: at(1130, 930, { face: .3 }), lean: at(1428, 957, { face: Math.PI - .5 }), behind: at(1206, 880) /* the gap by which one gets behind the table */, chair6: at(1400, 886) },
   zones: [['kitchen-clock', at(1476, 968).x, .25], ['kitchen-window', at(1030, 968).x, .35]],
-  spots: { 'two-handled-cup': spot(1262, [1299, 555]), 'cigarette-case': spot(1378, [1350, 563]), 'solo-costume': spot(371, [371, 680]), 'kitchen-watch': spot(700, [1130, 640], { face: .3 }), 'kitchen-floor': spot(830, [830, 950], { face: .4 }), 'kitchen-chair': spot(1290, [1400, 740], { face: 0 }), 'gas-bill': spot(1290, [1420, 740], { face: 0 }), 'bill-pocket': spot(1336, [1340, 700], { face: Math.PI / 2 }), 'kitchen-out': spot(290, [255, 680], { face: Math.PI }), 'turned-piano': spot(655, [655, 740]), 'drawn-keyboard': spot(1550, [1550, 757]), 'kitchen-radio': spot(1180, [1213, 543]) },
+  spots: { 'two-handled-cup': spot(1228, [1299, 555]), 'cigarette-case': spot(1330, [1350, 563]) /* and not in front of Hedda, who talks from her chair */, 'solo-costume': spot(371, [371, 680]), 'kitchen-watch': spot(700, [1130, 640], { face: .3 }), 'kitchen-floor': spot(830, [830, 950], { face: .4 }), 'kitchen-chair': spot(1290, [1400, 740], { face: 0 }), 'gas-bill': spot(1290, [1420, 740], { face: 0 }), 'bill-pocket': spot(1336, [1340, 700], { face: Math.PI / 2 }), 'kitchen-out': spot(290, [255, 680], { face: Math.PI }), 'turned-piano': spot(655, [655, 740]), 'drawn-keyboard': spot(1550, [1550, 757]), 'kitchen-radio': spot(1140, [1213, 543]) },
 }));
 export const SETS6 = { 'school-landing': landing, 'life-class': life, 'brill-hall': hall, 'brill-kitchen': kitchen };
 
