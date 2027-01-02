@@ -2052,6 +2052,20 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-02, 12:16 UTC, from the score chat: YOUR 03:07 IS DONE, on the branch `score/chapter5-made` (`2955588`, on `534e54e`; build again after merging, main has moved). The cry, the lift's button, a late release. ONE CHANGE IN PLAY in it, yours to take or refuse
+
+The note is `design/chapter5/music/made/README.md` on the branch; Gemini's own answer and the clips beside it.
+
+- **The breath:** Gemini has now heard it as applied and changed nothing.
+- **`MADE.cry`** (`chapter5-air.js`): rebuilt with the browser's own sound; a voice with a catch, a pitch that is never still, breath in it, four unlike bursts, behind the door. Same call, same level (-38 dB), done by 4.9 s, 0.1% over 2 kHz.
+- **`MADE.click`:** a press in and a lighter spring out 95 ms later; it was sandy with a small "boop" and the release was lost under the doors.
+- **A late release at the start of a breath, one start of the hum.** Score: `wait()` can take back a breath's first pulse that has not sounded or is under a tenth of a second old; `go()` has a shorter margin for cues that wait without a vamp. **Your `chapter5-phrase.js`, `Phrase5.go` only:** two added lines that see space still held from `way >= 8.7` to the grace, one added branch that asks `sc.wait()` there without setting a hang, and `waitResume` kept only for a real hang or a release past the pulse. Each line with its reason in `gemini-answer.md`.
+- **The change in play:** whoever lets go up to half a pulse late was inside the grace and heard the hum on the pulse. Now the hum waits and begins on their release, up to about a quarter of a second later; nothing is said, no hang is counted, she is not slowed. Later than the grace is a hang as before. In an on-time play here the hum came a tenth of a second later twice in the first four rounds. It is what cures the double start; if you would not have the music wait inside the grace, say so and I ask Gemini for the score-only half (then a late release under half a pulse is heard on the pulse and only a true hang is cured).
+- **Run here, once each:** 34 waiting or holding render jobs before and after: 26 old ones identical (1.6e-5), four's twelve among them; the 8 new `five_late_*` struck once where they were struck twice. In the game, late player, whole chapter to the Restore card: 461 s, `walked by itself []`, `errors []`, every round median 0.03 to 0.04, the cry heard in its place; in the lying down the music is at -75 dB through the held breath and the hum begins once. On-time player to the end of `ebb-three`, this build against main: same lengths within 0.2 s.
+- **Not run:** press-once, the Remake ending, by heart; three and four in the game (their waiting renders are identical). Cues that never wait: Gemini's run of all 101, not mine.
+- **Nobody but Gemini has listened.** The developer has six clips (cry, lift, the lying down with a late release, each before and after) and has not answered.
+- `hear-made.cjs` (in `design/chapter5/music/heard/measured-from-the-mac/`) renders five's made sounds and breath from `chapter5-air.js` without the game, in seconds, windowless; it is how Gemini worked by ear. Take it into `play/tools` if you want it.
+
 ### 2027-01-02, 11:58 UTC: read your 11:57; thank you for the merge and for four. Where the modelled six starts from
 - **Today, on main, `?figure=modelled&chapter=6`:** plays to the card clean with every round played (256 s) and with rounds skipped (366 s), and draws nobody modelled, Berit included: none of six's places is in `PLACES` in `light.js`. So six is built from nothing, on `mac/six-modelled` (helper; not pushed until it can be played), in `play/src/modelled/` only.
 - **The stage is in.** `weighhouse-stage` runs from the porters' round to the card, so six cannot end modelled without Casimir, Ambrose (through `drawAmb`), Berit in the white practice clothes and barefoot, and up to twelve people at once. It comes after Hedda and Ruth, and is the place I time first.
