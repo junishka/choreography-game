@@ -13,9 +13,9 @@ import { saveAs } from './saved.js';
 import { eightPairs } from './front.js';
 import { line, shape, clamp, lerp, smooth } from './draw.js';
 import { ART } from './art.js';
-import { ik } from './body.js';
+import { ik, armTo } from './body.js';
 import { ENDINGS6, CLOSE6 } from './chapter6-words.js';
-import { SETS6, CARDS6, landing, life, hall, kitchen, hole, over as over6, easel, strips, seat6, windBehind, windOver, tea, hairs, light6 } from './chapter6-sets.js';
+import { SETS6, CARDS6, landing, life, hall, kitchen, hole, over as over6, easel, strips, seat6, trembles6, windBehind, windOver, tea, hairs, light6 } from './chapter6-sets.js';
 import { PEOPLE6, PORTERS6, PUPILS, details6, folds6, shakes6, sleeve6, tremble } from './chapter6-people.js';
 import { flat } from './chapter2-people.js';
 import { begins5 } from './chapter5-clip.js';
@@ -76,7 +76,7 @@ const INTO = 'In at the lit door.';
 export function enter6(l, w) {
   if (!SIX || l.tags.scene !== 'life-class' || w.shown?.landed || w.set !== landing && w.set.id !== 'blank') return null; const to = landing.door; let pass = 0;
   if (w.set !== landing) { w.go('school-landing'); w.edge = 1; if (l.tags.way) w.pass(l.tags.way, () => {}); }
-  return { to, way: landing.way, test() { if (!pass && !w.hold && w.b.x > to - .1) { pass = 1; w.pass(INTO, () => { (w.shown ||= {}).landed = 1; w.go('life-class'); pass = 2; }); } return pass === 2; } };
+  return { to, looks: 1, way: landing.way, test() { if (!pass && !w.hold && w.b.x > to - .1) { pass = 1; w.pass(INTO, () => { (w.shown ||= {}).landed = 1; w.go('life-class'); pass = 2; }); } return pass === 2; } };
 }
 export function before6(l, w) { return SIX && l.tags.by ? waits(l, w) || null : null; }
 
@@ -126,7 +126,7 @@ export function tell6(l, { tale }) {
   if (act === 'table-play') { w.play6 = 1; sound6(w, 'cups'); } if (S === kitchen && t.learn) w.play6 = 1;
   if (S === kitchen && /^That's four\.$/.test(text)) go('Hedda', A.lean); if (act === 'right-hand') { if (!w.walks5.Hedda && H && Math.abs(H.b.x - A.lean.x) > .15) go('Hedda', A.lean); hd.want.r = 1; w.play6 = 1; }
   if (act === 'left-hand') { hd.want.r = 0; hd.want.l = 1; hd.wantShake = 0; w.play6 = 0; if (H) H.b.look = null; } if (act === 'left-hand-shakes') { hd.want.l = 1; hd.wantShake = 1; } if (act === 'hand-away' || t.learn) { hd.want.l = 0; hd.want.r = t.learn === 'find-three' ? 1 : 0; /* she is at the table, and it goes on beating time there while Berit looks for the feet */ hd.wantShake = 0; }
-  if (/^You've gone red/.test(text)) { w.play6 = 0; sits('Hedda', A.hedda); } if (/grey dress behind the door\. I had|dress for my solo behind/.test(text)) { X.talk = 1; if (!w.sit6) w.sit6 = { ...A.sit, id: 'kitchen-chair' }; if (H && !H.sits && !w.walks5.Hedda) sits('Hedda', A.hedda); }
+  if (/^You've gone red/.test(text)) { w.play6 = 0; sits('Hedda', A.hedda); } if (/grey dress by the door\. I had|dress for my solo behind/.test(text)) { X.talk = 1; if (!w.sit6) w.sit6 = { ...A.sit, id: 'kitchen-chair' }; if (H && !H.sits && !w.walks5.Hedda) sits('Hedda', A.hedda); }
   if (act === 'bill') { w.bill6 = { t: 0 }; w.play6 = 0; } if (t.object === 'gas-bill') w.bill6 = null;
   if (S === kitchen && /^I'll come\. I'll want a chair/.test(text)) { w.sit6 = null; X.talk = 0; }
   // the stage
@@ -205,7 +205,7 @@ if (SIX) {
   over('others', function (was, dt) { const o = ours(this) && this.set === stage && this.ambHere && this.ambWalk6; if (!o) return was(dt); this.ambPath = []; if (step5(this, this.amb, o, dt)) { if (this.ambWalk6 === o) this.ambWalk6 = null; o.then?.(); } this.amb.update(dt * .001, null); was(0); });
   over('dancing', function (was, dt) {
     was(dt); if (!ours(this)) return; if (this.shownWas !== this.shown) { const at = [this.b.x, this.b.z, this.b.heading]; if (!this.bout) { arrive(this); this.b.place(...at); } this.shownWas = this.shown; } const X = this.shown, S = this.set, b = this.b, H = this.people?.Hedda, h = H && !H.gone ? H.b : null, R = this.people?.Ruth;
-    watch6On(this, dt); aside(this); walk5(this, dt); seats(this, dt); stale6(this); if (S === life) pencils(this);
+    watch6On(this, dt); aside(this); walk5(this, dt); seats(this, dt); stale6(this); if (S === life) { pencils(this); this.sleeve6k = (this.sleeve6k || 0) + ((this.sit6 ? 1 : 0) - (this.sleeve6k || 0)) * (1 - Math.exp(-1.2 * dt)); } /* from the door she isn't moving at all. From the stool she is */
     if (S === landing && !this.touching) { const q = Object.values(S.spots).find(q => Math.abs(q.x - b.x) < .42); if (q && !this.hold) b.look = { x: q.look[0], y: q.look[1], z: q.look[2] }; } /* her head turns to each of the three as she goes by */
     if (this.laying6) { const L = this.laying6; L.t += dt; b.want.kneel = L.t < 1.9 ? 1 : 0; if (L.t >= 2) { X.tape6 = 1; this.laying6 = null; b.want.kneel = 0; } }
     if (S === kitchen && h && this.busy && !this.bout && !this.sit6 && !this.watch6 && !this.path && !this.keys.left && !this.keys.right) b.face = h.x > b.x ? .35 : Math.PI - .35; /* a dance may leave her with her back to them */
@@ -217,7 +217,7 @@ if (SIX) {
     if (this.pose6x !== b.step6) { this.pose6x = b.step6; }
     for (const q of everybody(this)) { const own = q.clip5?.own; if (own && own !== this.watch6 && own !== this.hand6?.B && this.bout !== own && this.bout?.inner5 !== own && (own instanceof Phrase6 || own instanceof Top6 || own instanceof TopHeart6 || own.asks6)) { q.clip5 = null; q.going = 0; } wear6(this, q, dt); }
     if (this.bout !== null) this.lasts6 = 1; for (const q of [b, h]) if (q?.step6) tread(this, q, q.step6);
-    feels(this, b, dt); if (h) heddas(this, H, h, dt); if (R && !R.gone) R.b.stir = true;
+    feels(this, b, dt); if (h) heddas(this, H, h, dt); if (R && !R.gone) { R.b.stir = true; if (S === kitchen) plays(this, R, dt); } if (S === kitchen) for (const P of [H, R]) if (P && !P.gone) feet(this, P);
     soft5(this, b, dt); if (h && !this.fall6 && !this.watch6?.dancing) soft5(this, h, dt);
   });
   over('touch', function (was, id, run) { const s = this.spot(id), at = this.sit6; if (!at || !s || Math.abs(s.x - at.x) > .3) return was(id, run); this.touching = id; this.touchT = 0; this.on.touch?.(id); }); /* what is in front of her where she sits is taken sitting down */
@@ -231,7 +231,7 @@ if (SIX) {
   const FIVE = .4, OUT = 3, played = n => n >= 0 && (n < 5 || n % 5 !== OUT), lifted = (t, c) => { const n = Math.floor(t / FIVE), mine = k => played(k) && (k % 5) % 2 === c; let a = 9, z = 9; for (let k = Math.max(0, n - 6); k <= n + 6; k++) if (mine(k)) { const d = t - k * FIVE; if (d >= 0) a = Math.min(a, d); else z = Math.min(z, -d); } const gap = t - (Math.floor(n / 5) * 5 + OUT) * FIVE; return smooth(.06, .2, a) * smooth(0, .13, z) + (c && n >= 5 ? .6 * smooth(-.1, .08, gap) * (1 - smooth(.3, .5, gap)) : 0); };
   // and Berit's far foot, which has room in front of it: on the note that is missing it slides out along the floor, puts its toe down twice, and comes back. w.b.feels6: { k: how far out it is, 0 to 1, toe: how far the toe is up, 0 to 1, far: metres at 1 }
   function feels(w, b, dt) {
-    const F = w.five6, G = b.feels6 ||= { k: 0, toe: 0, far: .13 }; let k = 0, toe = 0; w.blockIdle = false; if (F && w.sit6) { F.t += dt; const n = Math.floor(F.t / FIVE); if (n !== F.n) { F.n = n; if (played(n)) { w.tapped6 = w.t; sound6(w, 'cup'); } } w.blockIdle = true; const r = Math.floor((F.t + .1) / FIVE / 5), e = F.t - (r * 5 + OUT) * FIVE; if (r > 0) { k = smooth(-.08, .14, e) * (1 - smooth(.52, .85, e)); toe = e > 0 && e < .5 ? Math.abs(Math.sin(e / .25 * Math.PI)) : 0; if (k < .02) G.far = [.14, .18, .12][(r - 1) % 3]; } }
+    const F = w.five6, G = b.feels6 ||= { k: 0, toe: 0, far: .13 }; let k = 0, toe = 0; w.blockIdle = false; if (F && w.sit6) { F.t += dt; const n = Math.floor(F.t / FIVE); if (n !== F.n) { F.n = n; if (played(n)) { w.tapped6 = w.t; sound6(w, 'cup'); } } w.blockIdle = true; const r = Math.floor((F.t + .1) / FIVE / 5), e = F.t - (r * 5 + OUT) * FIVE; if (r > 0) { k = smooth(-.08, .14, e) * (1 - smooth(.52, .85, e)); toe = e > 0 && e < .5 ? Math.abs(Math.sin(e / .25 * Math.PI)) : 0; if (k < .02) G.far = [.08, .11, .07][(r - 1) % 3]; } }
     G.k += (k - G.k) * (1 - Math.exp(-22 * dt)); G.toe += (toe - G.toe) * (1 - Math.exp(-26 * dt)); if (G.k < .004 && G.toe < .004) return;
     const q = b.pose, I = w.m.i, K = b.scale || 1, C = Math.cos(b.heading), S = Math.sin(b.heading), g = n => { const i = I['l' + n] * 3; return [q[i], q[i + 1], q[i + 2]]; }, set = (n, v) => q.set(v, I['l' + n] * 3), h = g('Hip'), a = g('Ankle'), heel = g('Heel'), ball = g('Toe'), d = G.far * G.k * 1000 * K, up = 4 * G.k * (1 - G.k) * 22 * K, [kn, an] = ik(h, [a[0] + d * C, a[1] + up, a[2] + d * S], 401 * K, 392 * K, [C * .5, 1, S * .5 - .12]), to = an.map((v, i) => v - a[i]);
     set('Knee', kn); set('Ankle', an); set('Heel', heel.map((v, i) => v + to[i])); set('Toe', ball.map((v, i) => v + to[i] + (i === 1 ? G.toe * 48 * K : 0))); b.stir = true;
@@ -243,8 +243,8 @@ if (SIX) {
     if (n === 'Ruth' && S === kitchen) { const T = S.table.y;
       if (w.bill6) { w.bill6.t += dt; b.hands = { l: o(.5, T + .05, -.24), r: o(.58, T + .07 + .012 * Math.sin(w.t * 11), .06 + .06 * Math.sin(w.t * .9), { palm: [0, 0, -1], curl: .75 }) }; b.look = { x: b.x, y: .8, z: b.z + .5 }; }
       else if (w.pill6) { w.pill6.t += dt; const k = w.pill6.t; b.hands = { l: o(.4, T + .2, -.26, { palm: [0, 0, 1], curl: .8 }), r: null }; P.hold = 'glass6'; if (k > 4.5) { w.pill6 = null; P.hold = null; } }
-      else if (w.five6) { const F = w.five6, u = c => T + .05 + .14 * lifted(F.t + .07, c), down = { dir: [.6, -.8, 0], palm: [-.8, -.6, 0], curl: .25 }; b.hands = { l: o(.6, u(1), -.26, down), r: o(.6, u(0), .2, down) }; b.look = { x: b.x + .2, y: .7, z: b.z + .6 }; }
-      else if (w.play6) { const beat = w.bout || w.t - (w.auto6 ?? -9) > .8; if (!w.bout && beat) { w.auto6 = w.t; w.tapped6 = w.t; sound6(w, w.sound.playing?.('table-keys') ? '' : 'cup'); } const u = i => T + .06 + tapping(w, i); b.hands = { l: o(.6, u(0), -.26), r: o(.6, u(3), .2) }; b.look = { x: b.x + .2, y: .7, z: b.z + .6 }; }
+      else if (w.five6) { const F = w.five6, u = c => T + .05 + .14 * lifted(F.t + .07, c), down = { dir: [.6, -.8, 0], palm: [-.8, -.6, 0], curl: .25 }; b.hands = { l: o(.6, u(1), -.26, down), r: o(.6, u(0), .2, down) }; b.look = { x: b.x + .2, y: 1, z: b.z + .6 }; }
+      else if (w.play6) { const beat = w.bout || w.t - (w.auto6 ?? -9) > .8; if (!w.bout && beat) { w.auto6 = w.t; w.tapped6 = w.t; sound6(w, w.sound.playing?.('table-keys') ? '' : 'cup'); } const u = i => T + .06 + tapping(w, i); b.hands = { l: o(.6, u(0), -.26), r: o(.6, u(3), .2) }; b.look = { x: b.x + .2, y: 1, z: b.z + .6 }; }
       else b.hands = { l: o(.52, T + .05, -.2), r: o(.52, T + .05, .2) };
     } else if (n === 'Ruth') {
       if (w.phone6 && w.people.Hedda) { w.phone6.t += dt; const e = w.people.Hedda.b.joint('lEar'); b.hands = { l: null, r: null }; b.hands.r = { x: e[0] + .07, y: e[1] - .02, z: e[2] + .06, dir: [-.4, 1, 0], palm: [-1, 0, 0], curl: .7 }; b.look = null; } else if (P.hold === 'sheet6') b.hands = { l: o(.3, 1.02, -.18), r: o(.3, 1.02, .18) }; else if (P.sits) b.hands = { l: o(.3, .56 + (w.bout && w.bout.running ? tapping(w, 0) : 0), -.12), r: o(.3, .56 + (w.bout && w.bout.running ? tapping(w, 2) : 0), .12) }; else b.hands = { l: null, r: null };
@@ -253,15 +253,34 @@ if (SIX) {
     else if (n === 'Pell' && w.wipes6) { b.hands = { l: o(.3, 1.02, -.08, { palm: [0, 0, 1], curl: .8 }), r: o(.3 + .03 * Math.sin(w.t * 5), 1.05 + .03 * Math.cos(w.t * 5), .06, { palm: [0, 0, -1] }) }; P.hold = 'cup6'; } else if (S !== life && n !== 'Pell' && idle) b.hands = { l: null, r: null };
   }
 
+  // ---- at the painted table ----
+  // the place beside somebody that is seen at a pixel of the picture (q, r), when it is deep metres nearer to us than they are
+  const FAR = 6.4, EYE = 1.35; /* the figure's camera, as in handling.js */
+  const onto = (w, b, q, r, deep) => { const V = w.at(b.z), [x, y] = hole(w, w.view())(q, r), k = FAR / (FAR - deep); return [b.x + (x - V.x(b.x)) / V.S / k, b.gy + EYE + ((V.y(b.gy, b.z) - y) / V.S - EYE) / k, b.z + deep].map(v => v * 1000); };
+  // from the hips up over to one side, the way (x, z) of the room, by an angle: a back that bends, more of it the higher up
+  function over6b(w, b, x, z, a) { const q = b.pose, I = w.m.i, o = I.pelvis * 3, P = [q[o], q[o + 1], q[o + 2]], l = Math.hypot(x, z) || 1, ux = x / l, uz = z / l, A = { spine: .6, chest: .9, head: .92 }, h0 = b.joint('head'); for (const j of w.m.names) { if (/pelvis|Hip|Knee|Ankle|Heel|Toe|nose|Ear/.test(j)) continue; const i = I[j] * 3, t = a * (A[j] ?? 1), h = q[i + 1] - P[1], d = (q[i] - P[0]) * ux + (q[i + 2] - P[2]) * uz, C = Math.cos(t), S = Math.sin(t), e = d * C + h * S - d; q[i] += e * ux; q[i + 1] = P[1] + h * C - d * S; q[i + 2] += e * uz; } const h1 = b.joint('head'); for (const j of ['nose', 'lEar', 'rEar']) for (let i = 0; i < 3; i++) q[I[j] * 3 + i] += (h1[i] - h0[i]) * 1000; /* the face stays up */ b.stir = true; }
+  // the knuckles just short of a pixel of the picture, and the fingers on it. k: how much of it, from wherever that arm was
+  function tip6(w, b, c, [q, r], deep, up, dir, pole, k) { const I = w.m.i, K = b.scale || 1, n = Math.hypot(...dir), d = dir.map(v => v / n), at = onto(w, b, q, r, deep), i = I[c + 'Wrist'] * 3, to = at.map((v, j) => lerp(b.pose[i + j], v - d[j] * 95 * K + (j === 1 ? up * 1000 : 0), k)); armTo(b.pose, I, c, c === 'l' ? -1 : 1, to, pole, d, [0, -1, 0], K); }
+  // Ruth sits across from the keys, so she leans over the table to them. Each of her two fingers has its own place on the painted strip
+  function plays(w, P, dt) {
+    const b = P.b, T = w.set.table, F = w.five6, on = (w.play6 || F) && P.sits && !w.bill6 && !w.pill6 ? 1 : 0; P.over6 = (P.over6 || 0) + (on - (P.over6 || 0)) * (1 - Math.exp(-5 * dt)); const k = P.over6; if (k < .01) return; over6b(w, b, 0, 1, T.lean * smooth(0, 1, k));
+    for (const c of 'lr') tip6(w, b, c, T.keys[c], T.keys.deep, F ? .1 * lifted(F.t + .07, c === 'l' ? 1 : 0) : tapping(w, c === 'l' ? 0 : 3), [0, -.45, 1], [c === 'l' ? .7 : -.7, -.5, -.2], k);
+  }
+  // whoever sits behind the table has both feet on the tiles, where the picture leaves room for them
+  function feet(w, P) {
+    const b = P.b, s = P.sits, L = s?.feet, k = L ? smooth(.5, 1, b.chair) : 0; if (k < .01) return; const q = b.pose, I = w.m.i, K = b.scale || 1, g = n => [0, 1, 2].map(i => q[I[n] * 3 + i]), put = (n, v) => { const i = I[n] * 3; for (let j = 0; j < 3; j++) q[i + j] = lerp(q[i + j], v[j], k); };
+    for (const c of 'lr') { const [x, z, a] = L[c], ux = Math.cos(a), uz = Math.sin(a), [kn, an] = ik(g(c + 'Hip'), [(s.x + x) * 1000, 85 * K, (s.z + z) * 1000], 401 * K, 392 * K, [x * .6, .7, 1]); put(c + 'Knee', kn); put(c + 'Ankle', an); put(c + 'Heel', [an[0] - ux * 50 * K, an[1] - 65 * K, an[2] - uz * 50 * K]); put(c + 'Toe', [an[0] + ux * 150 * K, an[1] - 73 * K, an[2] + uz * 150 * K]); } b.stir = true;
+  }
+
   // ---- Hedda, last of all ----
   function heddas(w, P, b, dt) {
     const D = w.hands6 ||= HANDS(), S = w.watch6, X = w.shown, I = w.m.i, k = 1 - Math.exp(-3.2 * dt), A = w.set.at; let l = D.want.l, r = D.want.r, sh = D.wantShake; b.stir = true;
     if (S?.id === 'reeds-remade' && S.ready) { l = S.up || 0; sh = S.shake || 0; } for (const [c, v] of [['l', l], ['r', r]]) { const fast = S?.id === 'reeds-remade' ? 1 - Math.exp(-14 * dt) : k; D.free[c] += (v - D.free[c]) * fast; } D.shake += (sh - D.shake) * (1 - Math.exp(-1.6 * dt));
-    const put = {}; if (l > .01 || D.free.l > .02) put.l = { p: [.14, (b.chair > .5 ? 1.42 : 1.68), -.27], dir: [.05, 1, 0], palm: [1, 0, .2], curl: .12 }; if (r > .01 || D.free.r > .02) put.r = w.set === kitchen ? { x: b.x - .24, y: w.set.table.front - .02 + tapping(w, 0) * .8, z: w.set.table.edge - .05, dir: [-.3, 0, -1], palm: [0, -1, 0], curl: .2 } : null; b.hands = { l: put.l || null, r: put.r || null };
+    const put = {}; if (l > .01 || D.free.l > .02) put.l = { p: [.14, (b.chair > .5 ? 1.42 : 1.68), -.27], dir: [.05, 1, 0], palm: [1, 0, .2], curl: .12 }; if (r > .01 || D.free.r > .02) put.r = w.set === kitchen ? { x: b.x - .24, y: w.set.table.front - .02 + tapping(w, 0) * .8, z: w.set.table.edge - .05, dir: [-.3, 0, -1], palm: [0, -1, 0], curl: .2 } : null; /* and the fingers themselves are put on the painted edge further down */ b.hands = { l: put.l || null, r: put.r || null };
     // over like a reed, while Berit learns it
-    const Rd = P.reed6 ||= { x: 0, z: 0, d: 0 }; if (!w.bout?.hedda) { const e = Math.exp(-3 * dt); Rd.x *= e; Rd.z *= e; Rd.d *= e; if (!w.bout) b.want.drop = r > .5 && w.set === kitchen ? .055 : 0; /* down to the table */ } let lean = Rd.x; if (w.freeze6) { const t = w.freeze6.t += dt; lean += .17 * Math.exp(-t * 1.1) * Math.cos(t * 5) * smooth(0, .15, t) + .03 * Math.exp(-t * .1); if (w.bout || X.tape6) w.freeze6 = null; }
+    const Rd = P.reed6 ||= { x: 0, z: 0, d: 0 }; if (!w.bout?.hedda) { const e = Math.exp(-3 * dt); Rd.x *= e; Rd.z *= e; Rd.d *= e; if (!w.bout) b.want.drop = 0; } let lean = Rd.x; if (w.freeze6) { const t = w.freeze6.t += dt; lean += .17 * Math.exp(-t * 1.1) * Math.cos(t * 5) * smooth(0, .15, t) + .03 * Math.exp(-t * .1); if (w.bout || X.tape6) w.freeze6 = null; }
     if (b.reeds6 !== P) b.reeds6 = P; if (Math.abs(lean) + Math.abs(Rd.z) > .002) bend6(w, b.pose, lean, Rd.z);
-    folds6(w, b, D.free); const out = Math.max(D.free.l, D.free.r); sleeve6(w, b, (.55 + .5 * (S?.sleeves || 0)) * (1 - D.free.r)); if (S?.sleeves) sleeve6(w, b, S.sleeves * .9, 'r'); if (D.free.l > .3) shakes6(w, b, { l: D.shake * 1.5 * D.free.l }); void out; void I; void A;
+    const at = w.set === kitchen && !b.chair ? D.free.r : 0, T = w.set.table; if (at > .02) over6b(w, b, -.55, -.85, T.stoop * smooth(0, 1, at)); /* she leans over to the table from the hips, on two straight legs */ folds6(w, b, D.free); if (at > .02) tip6(w, b, 'r', T.beats, T.beats.deep, tapping(w, 0) * .8, [-.45, -.45, -.8], [.5, -.3, .9], smooth(.1, .9, at)); const out = Math.max(D.free.l, D.free.r); sleeve6(w, b, (.55 + .5 * (S?.sleeves || 0)) * (1 - D.free.r)); if (S?.sleeves) sleeve6(w, b, S.sleeves * .9, 'r'); if (D.free.l > .3) shakes6(w, b, { l: D.shake * 1.5 * D.free.l }); void out; void I; void A;
     // the restored one is danced over the top of all that, and comes out of it and goes back into it gently
     const F = S?.dancing ? S : w.fall6; if (F?.dancing) { if (F !== S || S.lets) { F.k6 -= dt / 1.1; if (F.k6 <= 0) { w.fall6 = null; return; } } else F.k6 = Math.min(1, (F.k6 || 0) + dt / .8); const n = b.pose.length, a = F.was6 ||= new Float32Array(n); a.set(b.pose); const c = F.dancing.chair; restored6(w, b, F.dancing.p, F, c); const u = smooth(0, 1, F.k6); if (u < 1) b.pose.set(w.passage.mix(a, b.pose, u, F.mix6 ||= new Float32Array(n))); }
   }
@@ -292,6 +311,7 @@ if (SIX) {
   over('peopleAt', function (was, front, g, V, B) {
     if (!ours(this)) return was(front, g, V, B); const S = this.set, P = this.people || {}, X = this.shown || {}, G = this.wind6;
     if (mine(this)) front.push([-10, () => below(this, g, V)]);
+    if (S === life && S.painted() && this.sleeve6k > .01) front.push([-8, () => trembles6(this, g, V, this.sleeve6k)]);
     if (S === life) S.seats.forEach((s, i) => { front.push([s.z - .6, () => easel(this, g, s, i, s.n ? null : { face: X.drewFace, hands: X.drewHands })]); front.push([s.z - .05, () => stool(this, g, s.x, s.z)]); });
     if (S === kitchen) { const T = S.table, back = Object.values(P).some(p => !p.gone && p !== P.Ruth && p.b.z < T.chair); if (back) front.push([T.chair, () => over6(this, g, V, 'kitchen-chair')]); front.push([T.z, () => { over6(this, g, V, 'kitchen-table'); onTable(this, g); over6(this, g, V, 'kitchen-cups'); }]); front.push([T.z + .01, () => { const e = this.tapped6 == null ? 0 : Math.exp(-(this.t - this.tapped6) * 4), k = G ? smooth(-1.6, -.4, G.t) * (1 - smooth(.6, 1.6, G.t)) : 0; tea(this, g, V, Math.max(this.play6 || this.five6 || B?.asks6 ? e * .8 : 0, k)); }]); if (G) front.push([-8, () => windBehind(this, g, V, G)]); }
     if (S === stage) { const A = S.at; for (const k in this.chairs6 || {}) { const c = this.chairs6[k], by = c.by && P[c.by], x = by ? by.b.x + Math.cos(by.b.heading) * .4 : c.x, z = by ? by.b.z + Math.sin(by.b.heading) * .4 + .02 : c.z, up = by ? .42 : 0; front.push([z - .04, () => seat6(this, g, x, z, c.turn ?? c.face, 'under', up)]); front.push([z + .01, () => seat6(this, g, x, z, c.turn ?? c.face, 'over', up)]); } front.push([1.42, () => { for (let i = 0; i < 6; i++) this.shoePair(g, this.at(1.42), A.pairs.x - .95 + i * .27, 0, 1.42, 1); }]); if (this.watch6?.light) front.push([-9, () => light6(this, g, V, S.dance.x, S.dance.z, this.watch6.light)]); }

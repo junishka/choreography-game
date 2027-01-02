@@ -4,9 +4,9 @@ Counted as chapter three's is: every line of the story, and the answers that Ber
 
 | Ending | Words | By place |
 |---|---|---|
-| restore | 2421 | life-class 259, brill-hall 176, brill-kitchen 1252, weighhouse-stage 734 |
-| leave | 2396 | life-class 259, brill-hall 176, brill-kitchen 1252, weighhouse-stage 709 |
-| remake | 2415 | life-class 259, brill-hall 176, brill-kitchen 1252, weighhouse-stage 728 |
+| restore | 2446 | life-class 264, brill-hall 176, brill-kitchen 1272, weighhouse-stage 734 |
+| leave | 2421 | life-class 264, brill-hall 176, brill-kitchen 1272, weighhouse-stage 709 |
+| remake | 2440 | life-class 264, brill-hall 176, brill-kitchen 1272, weighhouse-stage 728 |
 
 In bold is what the player chose, or did.
 
@@ -15,9 +15,9 @@ In bold is what the player chose, or did.
 ### life-class
 
 *[Over the picture: Friday evening, at the evening school, up three flights.]*  
-An old woman in a velvet jacket is standing on a wooden box, with her hands under her arms. Six people are drawing her, and she isn't moving at all.  
+An old woman in a velvet jacket is standing on a wooden box, with her arms folded. Six people are drawing her, and she isn't moving at all.  
 *[Aim: Find out how to talk to Hedda Brill.]*  
-Hedda: Shut the door, Berit. There's a draught.  
+Hedda: Come away from the door, Berit. They're meant to be looking at me.  
 Berit: Hello, Hedda. Pell told me that you were here on Fridays. I thought you taught.  
 Hedda: I'm the model. They pay me to keep still. Take a board and sit down, or you'll put them off.  
 Hedda Brill danced Reeds, the fifth part of Inward. She was fifty-nine that night, and still being paid for it.  
@@ -41,7 +41,7 @@ Hedda: You've stopped drawing, Berit. It's Parkinson's. You can draw it, or you 
 - **I'm drawing it.**
 - How do you keep so still?
 
-Hedda: Nobody here ever draws it. They leave it out, to be kind.  
+Hedda: Nobody here ever draws the shaking. They leave it out, to be kind.  
 Mags: That's half past eight, everybody.  
 Hedda: Berit's is all wrong, and it isn't kind. It's quite like me.  
 Mags has drawn the left sleeve four times, one on top of the other.  
@@ -94,22 +94,22 @@ Ruth: She'll have told you that I don't play any more. I don't.
 *[Aim: Get Hedda to show you Reeds.]*  
 Berit: I heard you, just now.  
 Ruth: That was a table. And there's no tune in it, if you've come for a tune.  
-She has drawn a keyboard on the kitchen table, in pencil. The real piano has been turned to face the wall.  
+She has drawn a row of piano keys along the kitchen table, in ink, and she plays them from the wrong side. The real piano has been turned to face the wall.  
 Hedda's jacket starts to ring.  
-Hedda: Nine o'clock. That's my tablet. Give it half an hour. Look at what you like, and don't admire anything.  
+Hedda: Ten o'clock. That's my tablet. Give it half an hour. Look at what you like, and don't admire anything.  
 *[Aim: Look at two things while Hedda's tablet starts to work.]*  
 
 - **Look at the cup on the shelf.**
 - Look in the silver case.
-- Look at the dress behind the door.
+- Look at the dress by the door.
 
-It's a cup with two handles, pushed to the very back of the shelf.  
+It's a cup with two handles, right at the front of the shelf. Somebody wants it to be seen.  
 Hedda: That was a present from the hospital. I'd sooner drink out of my shoe.  
 Ruth: I like it. It's warm on both sides.  
 *[Aim: Look at one more thing.]*  
 
 - **Look in the silver case.**
-- Look at the dress behind the door.
+- Look at the dress by the door.
 
 It's a cigarette case with one cigarette in it. The paper has gone brown.  
 Hedda: That was for after the show.  
@@ -122,7 +122,7 @@ Hedda: That's better. You want Reeds, so stand over there and watch.
 
 - **Watch Reeds.**
 
-She stands there with her hands under her arms, and she doesn't move.  
+She stands there with her arms folded, and she doesn't move.  
 *[She watches: reeds-warped]*  
 Berit: That's what you do on the box.  
 Hedda: And that's all that anybody's getting.  
@@ -224,7 +224,7 @@ Hedda: You've gone red. Sit down, before you fall on the piano.
 
 - **Sit down at the table.**
 
-Berit: There's a grey dress behind the door. I had one just like it, for my solo.  
+Berit: There's a grey dress by the door. I had one just like it, for my solo.  
 *[Aim: Ask Hedda about the dress.]*  
 Hedda: Yours was the second one. That's the first. Look how long it is.  
 Berit: It's your size.  
@@ -245,9 +245,9 @@ Hedda: I know how long one takes.
 Ruth: It was a hundred and twenty-five times.  
 Berit: A hundred and twenty-five what?  
 Ruth: Rounds. I had five notes, and the band went round and round them, waiting for you. Then I took my hands off. One too soon, I've always thought.  
-Berit: It wouldn't have helped. I'd lost the count.  
-Ruth: You hadn't.  
-Berit: I lost it again the other week, in front of the porters.  
+Berit: It wouldn't have helped. I wasn't on your fives. I was lost somewhere else.  
+Ruth: You weren't lost.  
+Berit: I was lost again the other week, in front of the porters.  
 Ruth: Then sit there, and listen.  
 She plays her five notes on the table, round and round. Then she leaves one out, and your foot goes feeling about for it.  
 Ruth: That's lost. The foot goes and looks.  
@@ -265,7 +265,7 @@ She writes the numbers on the back of the gas bill, up to twenty-five, and down 
 EAR: Six hundred and twenty-five.  
 EAR: A hundred and twenty-five fives. Also six hundred and twenty-five.  
 You add it up again, and it's still the same. You don't say anything about it.  
-Berit: So I wasn't hurt, and I wasn't frightened, and I wasn't lost.  
+Berit: So I wasn't lost. That was the last excuse I had.  
 Hedda: Then you didn't want to go on. People don't, you know. It's allowed.  
 SPINE: One would rather have had the knee.  
 Berit: I've got to teach Reeds to six porters on Sunday, at the Weighhouse.  
