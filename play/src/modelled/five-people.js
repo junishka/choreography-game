@@ -4,6 +4,7 @@
 import { add, sub, mul, dot, cross, unit, mixv, clamp, lerp, step } from './skeleton.js';
 import { WEAR, melt, slope, solid, pair, headShape } from './shape.js';
 import { bed } from './five-bed.js';
+import { chair } from './five-chair.js';
 import { strays, pellHair } from './two.js';
 import { mac } from './props.js';
 
@@ -93,6 +94,6 @@ const LOOSE = { sunniva: [[.98, .40, 1.16, -.44, .003, .013, .06, .10, .5], [-.9
   odile: [[.5, 1.00, .9, 1.25, .003, .010, .05, .03, .5], [-.4, 1.02, -1.0, 1.24, .003, .010, -.05, .03, .5], [1.0, .62, 2.0, .60, .003, .008, 0, .03, .5], [-1.0, .62, -2.0, .60, .003, .008, 0, .03, .5], [2.2, -.50, 2.05, -.96, .003, .012, 0, .08, .6], [-2.2, -.50, -2.05, -.94, .003, .012, 0, .08, .6], [2.7, -.72, 2.5, -1.06, .003, .012, 0, .08, .6], [-2.7, -.72, -2.5, -1.06, .003, .012, 0, .08, .6]] };
 const LIKE = { wide: 1.35, fine: 1.25, big: 1.06 };
 export const SUNNIVA = { ...LIKE, wear: 'sunniva', fine: 1.15, head: sunnivaHead, hair: sunnivaHair, wisps: loose(LOOSE.sunniva, sunnivaHair, sunnivaHead), sleeve: SHORT };
-export const ODILE = { ...LIKE, wear: 'odile', fine: 1.15, head: odileHead, hair: odileHair, wisps: loose(LOOSE.odile, odileHair, odileHead), collar: rounded, without: ['arms', 'shins', 'feet'], more: () => [['skirt', 'pelvis', skirt(), [-.22, -.34, -.18], [.22, .19, .62], .0095, { of: 'coat', part: 'coat', when: 'skirt', e: .004 }]] };
+export const ODILE = { ...LIKE, wear: 'odile', fine: 1.15, chair, head: odileHead, hair: odileHair, wisps: loose(LOOSE.odile, odileHair, odileHead), collar: rounded, without: ['arms', 'shins', 'feet'], more: () => [['skirt', 'pelvis', skirt(), [-.22, -.34, -.18], [.22, .19, .62], .0095, { of: 'coat', part: 'coat', when: 'skirt', e: .004 }]] };
 export const PORTER = { ...LIKE, wear: 'scrubs', head: () => headShape(true), wisps: () => [], sleeve: SHORT, without: ['hair', 'shins', 'feet'], more: () => [['crop', 'head', crop(), [-.110, -.10, -.14], [.110, .155, .125], .0042, { of: 'hair', part: 'hair', e: .0016, when: 'crop' }], ['bun', 'head', pellHair(1), [-.110, -.09, -.165], [.110, .150, .115], .0042, { of: 'hair', part: 'hair', e: .0016, when: 'bun' }], ['beard', 'head', beard(), [-.085, -.115, -.025], [.085, -.005, .110], .0040, { of: 'hair', part: 'hair', e: .0018, when: 'beard' }]] };
 export const INES = { ...LIKE, wear: 'scrubs', head: () => headShape(true), wisps: () => [], sleeve: SHORT, bed, without: ['trousers', 'shins', 'ends', 'collar', 'hair', 'head'], more: () => [['face', 'head', headShape(true), [-.1, -.115, -.12], [.1, .135, .131], .0038, { of: 'skin', part: 'head', e: .0018 }], ['plait', 'head', inesHair(), [-.120, -.21, -.14], [.120, .145, .115], .0044, { of: 'hair', part: 'hair', e: .0018 }]] };

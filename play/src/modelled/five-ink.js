@@ -12,7 +12,8 @@ void swept_(vec3 q, float n0, float grey, inout int of, inout float mark, inout 
   for(int i=0;i<3;i++){ float k=i==0?n0:i==1?n0*2.3:n0*4.8, s=(up+.04*sin(rr*34.+up*2.))*k+vn(vec2(up*3.+float(i)*9.,rr*9.))*.35+float(i)*.31, id=floor(s), d=abs(fract(s)-.5)/k*w, on=(i==0?.86:i==1?.56:.34)*smoothstep(-.35,.35,sin(rr*(26.+7.*fract(id*.37))+id*2.1+float(i))+.5-.35*float(i)); mark=max(mark,on*pen(d,i==0?.0012:i==1?.0008:.0006)); }
   float g=.6*vn(vec2(up*9.,rr*8.))+.6*vn(vec2(up*33.,rr*14.)); if(g>.72-grey) tint=.75; b=vec2(up*.05,rr); }
 bool five(inout int of, inout int part, inout float mark, inout float tint, inout float heavy, inout float join, inout vec2 flesh, inout vec2 b, bool front){ vec3 r=vR; int D=uDress&7, V=uDress>>9; float x=abs(r.x);
-  if(of>12){ ${PLANK} return true; }
+  if(of>12||of==11&&uPart>7){ ${PLANK} return true; }
+  if(D==4&&of==12){ b=vec2(r.z*.6,uPart==11?r.x*.6:r.y*.6); mark=max(mark,.62*pen(abs(abs(vA.y)-.8500),.0045*.3)); if(uPart==12) mark=max(mark,.50*pen(abs(vA.x-.3960),.0011)*step(abs(vA.y),.85)); return true; } /* the cloth of the chair, with a seam beside each of the tubes it goes round */
   if(D==6&&uKind==0){ /* ---- the bed, and what is on it. vA: what five-bed.js has written at every corner */
     if(uPart==8){ b=vec2(vA.y*.50+.13*vA.x,vA.x*.62); float e=vA.x-${f(EDGE)}; if(!front){ tint=1.; return true; } if(e<0.){ of=9; heavy=.30*smoothstep(-.020,.0,e); mark=max(mark,.45*pen(abs(e+.0160),.0009)); } else { heavy=.55*smoothstep(.030,.0,e)+.60*smoothstep(.030,.004,vA.z); mark=max(mark,.50*pen(abs(vA.z-.0200),.0011)); ${creases} } mark=max(mark,.95*pen(abs(e),.0015)); return true; } /* the blanket, with the sheet turned back over the top of it, and its hem */
     if(uPart==10){ b=vec2(r.z*.5,r.x*.5+r.y*.3); mark=max(mark,.40*fine(abs(r.z*sign(r.z)-.2560+.010*vn(vec2(r.x*16.,2.))),.0012)*smoothstep(.0,.03,r.y-.66+(r.x+.1)*.42)); return true; } /* the seam of the pillow */
