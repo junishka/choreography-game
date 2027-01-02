@@ -11,7 +11,7 @@ import { wheels } from './chapter5-air.js';
 const NINES = 4;
 export const BEDS5 = {
   'ebb-bed': { kind: 'bed5', as: 'bed', pulses: [1, NINES * 9], pace: LEARN5, segs: [{ key: 'right', a: 1, b: NINES * 9 + 1, word: 'push', at: 1 }], taps: [], none: [], off: { full: 'off1', arrow: 'off2', empty: 'off3' }, walkTo: 'Walk to the end of the bed.', wait: 'Sunniva is taking the other end.' },
-  'ebb-held': { kind: 'held5', as: 'breathe', wait: 'Sunniva is sitting down behind you.', pulses: [1, 23], pace: LEARN5, cue: 'ebb-held', segs: [], taps: [], none: [], walkKey: 1, off: { soon: 'off1', full: 'off2', early: 'off2', empty: 'off3' } },
+  'ebb-held': { kind: 'held5', as: 'breathe', wait: 'Sunniva is sitting down behind you.', pulses: [1, 23], pace: LEARN5, cue: 'ebb-held', segs: [], taps: [], none: [], walkKey: 1, rest: .35 /* she lies there already: there is nothing to come to rest from */, off: { soon: 'off1', full: 'off2', early: 'off2', empty: 'off3' } },
 };
 
 export class Bed5 extends Phrase5 {
@@ -38,6 +38,6 @@ export class Held5 extends Phrase5 {
   here() { if (this.came) return true; const w = this.w; if ((w.lies5?.k ?? 1) >= 1 && w.people.Sunniva.on5) this.came = 1; this.waits = (this.waits || 0) + 1; if (this.waits > 600) this.came = 1; return !!this.came; }
   key(k, on) { if (k !== 'space') return; super.key(k, on); }
   // how much of herself she is still holding up: 1 at first. What each breath out takes away
-  dress() { const w = this.w, p = this.state === 'run' || this.over ? this.p : 0, L = w.lies5; if (!L) return; L.tight = 1 - .06 * smooth(1, 6, p) - .44 * smooth(10, 14.5, p) - .5 * smooth(19, 23, p); L.head = smooth(19.5, 23.5, p); L.air = this.full; w.people.Sunniva.b.air5 = { k: this.full, shrug: 0 }; }
+  dress() { const w = this.w, p = this.state === 'run' || this.over ? this.p : 0, L = w.lies5; if (!L) return; L.tight = 1 - .06 * smooth(1, 6, p) - .44 * smooth(10, 14.5, p) - .5 * smooth(19, 23, p); L.head = smooth(19.5, 23.5, p); if (!this.over) L.air = this.full; /* and when it is over she goes on breathing by herself: bedside() in chapter5.js */ w.people.Sunniva.b.air5 = { k: this.over ? L.air : this.full, shrug: 0 }; }
   view() { const A = this.w.set.at.bed; return this.w.hold_([[{ x: A.x, z: this.w.set.z[1] }, 1.1, .95]], .72); }
 }

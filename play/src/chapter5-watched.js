@@ -2,7 +2,7 @@
 //   ebb-warped     Sunniva as she does it now: she breathes in as she goes down, and sticks there with her shoulders up. 2562 to 2611. What is watched is over half a second after that, and she is still stuck in it, shaking, for as long as the page says so; at her own line the air goes out of her and she comes to rest (letsGo)
 //   ebb-restored   all five breaths, barefoot, with six backs round her. She stays on her hands a little longer than it was
 //   ebb-left       a light on a clean piece of floor and nobody in it. The six breathe, and Sunniva looks
-//   ebb-remade     Sunniva lays both hands on Berit's back, and they stand still and breathe once. Then Berit goes and dances it alone, the second breath and the fifth slowly, and Sunniva stays where she stood: her hands are up where the back was for two counts more, and come slowly down. Nobody is touched who moves (the developer, 1 January: hands that go after a moving back are never believed)
+//   ebb-remade     Sunniva lays both hands on Berit's back, and they stand still and breathe once. Then Berit goes and dances it alone, the second breath and the fifth slowly, and Sunniva stays where she stood: her hands are up where the back was for the whole of the first breath, and come slowly down. What the page says of it is said at the moment she goes, and the rest of the dance goes on under it (says5, before5() and tell5() in chapter5.js). Nobody is touched who moves (the developer, 1 January: hands that go after a moving back are never believed)
 import { clamp, smooth } from './draw.js';
 import { ik } from './body.js';
 import { frame5, begins5, lowArm, SUNG5, PULSES5, LAST5 } from './chapter5-clip.js';
@@ -12,7 +12,7 @@ import { stride } from './clip.js';
 import { breathOf } from './chapter5-air.js';
 
 const spot = w => { const D = w.set.dance; return { x: D.x, z: D.z, ref: 2562, turn: 0, scale: 1 }; };
-const sixth = (w, S, p, dt, own = 1) => { w.backs5?.breathe(breathAt(Math.max(1, p)).full, 0, p, true, breathAt(p), null); const B = breathAt(Math.max(1, p)); breathOf(w, 'six').at(B.way, B.u, S.t > 0 && S.t < S.D.len ? 1 : 0, own); };
+const sixth = (w, S, p, dt, own = 1) => { const on = p < 45.9, B = breathAt(clamp(p, 1, 45.99)); w.backs5?.breathe(on ? B.full : .45, 0, p, on, B, null); breathOf(w, 'six').at(B.way, B.u, on && S.t > 0 && S.t < S.D.len ? 1 : 0, own); }; /* five breaths and no more: after the last of them they stand as they do after a round, and no sixth begins */
 const ON = 1.15, IN = 2.5, OUT = 4.1, LATE = .35; /* seconds: her hands are there; she is full; she is empty. And how much later Berit is with all of it */
 // Sunniva's two hands between her sides (S.up 0) and the place on Berit's back (1), on the arc of an arm that is nearly long: nothing bends out behind her on the way. That place is taken once, while Berit stands, and does not move any more
 function lays(w, S, a, b) {
@@ -21,8 +21,8 @@ function lays(w, S, a, b) {
   const [fx, fz] = S.fwd, q = (a.scale || 1), far = Math.hypot(...S.at), t = Math.atan2(S.at[1], S.at[0]), turn = -1.5 + (t + 1.5) * k, r = .53 * q + (far - .53 * q) * smooth(.45, 1, k), x = Math.min(Math.cos(turn) * r, S.hands === 'back' ? S.at[0] - .09 * (1 - smooth(.8, 1, k)) : 9) /* on the way up they come to her from behind, and not through her */, y = S.top + Math.sin(turn) * r, wide = .17 - .08 * k;
   const h = s => { const on = x + (s < 0 ? .05 * smooth(.6, 1, k) : 0); return { x: a.x + fx * on + s * fz * wide, y, z: a.z + fz * on - s * fx * wide, dir: [.15 + Math.sin(Math.PI * k) + .3 * k, -1 + 1.85 * k, 0], palm: [.1 + .9 * k, -.5 * Math.sin(Math.PI * k), s * (1 - k)], curl: .25 - .2 * k }; }; a.hands = { l: h(1), r: h(-1) };
 }
-// Berit has gone. They stay for two counts of the dance, and then take two seconds and a half to come down
-const falls = (w, S, dt) => { if (S.hands === null) return; S.hands = 'air'; S.up = 1 - smooth(.8, 3.3, S.t); lays(w, S, w.people.Sunniva.b); if (S.up <= .001) S.hands = null; };
+// Berit has gone. They stay for the first breath of the dance, for as long as it takes to read that they do, and then take two seconds and a half to come down
+const falls = (w, S, dt) => { if (S.hands === null) return; S.hands = 'air'; S.up = 1 - smooth(4, 6.5, S.t); lays(w, S, w.people.Sunniva.b); if (S.up <= .001) S.hands = null; };
 // Sunniva stuck with all her breath in her (ebb-warped), t seconds since she stuck. She pushes against it: the raised arm and the two knees shake by three to five centimetres, unevenly and more as the time goes on, she sinks a little, tries to get up and can't, and her head goes back as the air runs out. The feet stay where they are, and every bone as long as it was. It is done to the joints of the dance itself (place.own), so whoever draws them has it
 const DOWN = 2.2; /* seconds until she sticks */
 const shake = (t, a) => (Math.sin(t * 37 + a) + .8 * Math.sin(t * 27.3 + a * 2.1) + .6 * Math.sin(t * 46.1 + a * 3.7)) / 1.9;
@@ -61,22 +61,25 @@ export const WATCHED5 = {
       S.nears = { x: S.on.Sunniva.x + .5, z: S.on.Sunniva.z - .05, face: Math.PI }; /* Berit's dance goes through every place that is an arm's length behind where it begins. So they stand a metre to the right of that and a little nearer to us, where it never comes, and Berit goes to her dance from there, the way that it goes itself. Sunniva waits at nears until Berit stands, and then comes up behind her */ },
     before(w, S, dt) { // the hands, and one breath together. Then Berit is on her way, and the music is called so that its first count is there when she is
       const t = S.b4 = (S.b4 || 0) + dt, a = w.people.Sunniva.b, b = w.b, air = t => t < IN ? [smooth(ON, IN, t), 'in', clamp((t - ON) / (IN - ON))] : t < OUT ? [1 - smooth(IN, OUT, t), 'out', clamp((t - IN) / (OUT - IN))] : [smooth(OUT, OUT + 1.3, t), 'in', clamp((t - OUT) / 1.3)];
+      if (S.says && w.finale && t > .2) { S.says = 0; w.finale.end = 1; } /* from here the page may go on. By itself it does so after about the four seconds that this breath takes (auto in main.js), and nobody waits: what it says next is kept until she goes, in before5() */
       b.clip5Cut = false; if (t < OUT + LATE) b.face = S.on.Berit.face; if (t < .25) return false; const [k, way, u] = air(t), [k2, way2, u2] = air(t - LATE); a.air5 = { k, shrug: 0, big: 2.3 }; b.air5 = { k: k2, shrug: 0, big: 1.9 }; breathOf(w, 'sunniva').at(way, u, t > ON ? 1 : 0, 1.2); breathOf(w, 'berit').at(way2, u2, t - LATE > ON ? .7 : 0, .7);
       if (t < OUT + LATE) { S.hands = 'back'; S.up = smooth(.25, ON - .1, t); lays(w, S, a, b); return false; }
       return this.goes(w, S, dt); },
     goes(w, S, dt) { falls(w, S, dt); const b = w.b, s = S.from; step5(w, b, S.way ||= { x: s.x, z: s.z, v: 1.5, through: 1 }, dt); return Math.hypot(b.x - s.x, b.z - s.z) < .3; },
     frame(w, S, dt) {
       const slow = S.p >= 10 && S.p < 19 || S.p >= 37 && S.p < 46 ? 2 / 3 : 1; S.p = Math.min(46, S.p + dt / SUNG5 * slow); if (S.ck && S.ck.started && !S.ck.finished) S.p = clamp(S.p + clamp(1 + S.ck.sinceCue + S.ck.phase - S.p, -dt * 3, dt * 3), 1, 46); if (S.t >= S.D.len) S.p = 46; /* skipped: she is where it ends, and comes to rest there */
-      const a = w.people.Sunniva.b, b = w.b, B = breathAt(Math.min(45.99, S.p)), A = breathAt(Math.min(45.99, S.p + .6)), on = S.p < 45.9 ? 1 : 0; S.out = on ? 0 : (S.out || 0) + dt; const rest = 1 - .65 * smooth(0, 1.3, S.out); /* nobody is left standing with it held */
-      b.clip5 = { f: frame5(S.p), place: S.place, own: S, loud: on * .42, end: LAST5, into: .5 }; b.air5 = { k: breathAt(Math.max(1, Math.min(45.9, S.p - .3))).full * rest, shrug: 0 }; a.air5 = { k: A.full * rest, shrug: 0, big: 2.3 }; /* hers is the first, and it is all that she does */
-      breathOf(w, 'sunniva').at(A.way, A.u, on, 1.2); breathOf(w, 'berit').at(B.way, Math.max(0, B.u - .06), on * .7, .7); sixth(w, S, S.p, dt, .5); falls(w, S, dt); },
+      const a = w.people.Sunniva.b, b = w.b, B = breathAt(Math.min(45.99, S.p)), A = breathAt(Math.min(36.99, S.p + .6)), on = S.p < 45.9 ? 1 : 0, hers = S.p + .6 < 36.9 ? 1 : 0; S.out = on ? 0 : (S.out || 0) + dt; S.outs = hers ? 0 : Math.max(S.out, (S.outs || 0) + dt); const ends = t => 1 - .65 * smooth(0, 1.3, t), rest = ends(S.out), k = A.full * ends(S.outs); /* nobody is left standing with it held. Sunniva has done when Berit has one breath still to go */
+      b.clip5 = { f: frame5(S.p), place: S.place, own: S, loud: on * .42, end: LAST5, into: .5 }; b.air5 = { k: breathAt(Math.max(1, Math.min(45.9, S.p - .3))).full * rest, shrug: 0 }; a.air5 = { k, shrug: .2 * k, big: 2.6 }; a.want.drop = .09 * (1 - k) * (1 - smooth(0, 1.3, S.outs)); /* hers is the first, and it is all that she does: with all of her, so that it is seen from where we are */
+      breathOf(w, 'sunniva').at(A.way, A.u, hers, 1.2); breathOf(w, 'berit').at(B.way, Math.max(0, B.u - .06), on * .7, .7); sixth(w, S, S.p, dt, .5); falls(w, S, dt); },
     over(w, S) { (w.shown ||= {}).remade = { ...S.on.Sunniva }; /* for a page that is opened again before anybody has walked on: arrive() in chapter5.js */ S.hands = null; S.up = 0; w.people.Sunniva.b.hands = { l: null, r: null }; } },
 };
 
 export function begin5(w, id, memory, music) {
-  const D = WATCHED5[id]; if (!D) return false; endWatch5(w); w.touching = null; w.path = null; const S = w.watch5 = w.watch3 = { id, D, t: 0, done: 0, music: fits5(w, music) ? music : null }; w.sound.memory(memory ?? .1);
-  w.finale = { id, kind: 'watched5', t: 0, len: D.len, c: 0, paint: 0, me: { q: 0, started: true, prints: [] }, set: {}, prints: [], passed: [] }; if (!w.bout) w.b.release(); w.b.clip5 = null; w.goes5('Sunniva', null); D.init(w, S); return true;
+  const D = WATCHED5[id]; if (!D) return false; endWatch5(w); w.touching = null; w.path = null; const S = w.watch5 = w.watch3 = { id, D, t: 0, done: 0, says: w.says5, music: fits5(w, music) ? music : null }; w.sound.memory(memory ?? .1);
+  w.finale = { id, kind: 'watched5', t: 0, len: D.len, c: 0, paint: 0, me: { q: 0, started: true, prints: [] }, set: {}, prints: [], passed: [] }; w.says5 = 0; if (!w.bout) w.b.release(); w.b.clip5 = null; w.goes5('Sunniva', null); D.init(w, S); return true;
 }
+// a page that is opened again while it says that she goes: they stand there, with Sunniva behind her, and it is danced from the one breath on
+export function goesOn(w) { if (!begin5(w, 'ebb-remade', .1, 'ebb-remade')) return; const S = w.watch5; for (const n in S.on) { const b = bodyOf(w, n), s = S.on[n]; b.place(s.x, s.z, s.face); b.face = s.face; } S.there = 1; }
 const bodyOf = (w, n) => n === 'Berit' ? w.b : w.people[n]?.b;
 function gather(w, S, dt) {
   S.wait = (S.wait || 0) + dt; if (S.there) { if (!S.D.before(w, S, dt)) return false; return begins(w, S); } let all = !w.backs5 || S.id === 'ebb-warped' || w.backs5.there(dt); for (const n in S.on) { const b = bodyOf(w, n), early = n === 'Sunniva' && S.nears && !S.walk?.Berit?.ok, o = (S.walk ||= {})[early ? 'nears' : n] ||= { ...(early ? S.nears : S.on[n]), v: 1.35 }; if (!b) continue; if (n !== 'Berit') w.people[n].path = null; for (const k of ['sit', 'chair', 'fold']) b.want[k] = 0; const near = step5(w, b, o, dt); if (!near) o.ok = 0; else { b.look = null; if (at5(b, S.on[n])) o.ok = 1; } if (!o.ok || early) all = false; }
@@ -100,7 +103,7 @@ export function watch5On(w, dt) {
   S.t += dt; if (!skip && S.id === 'ebb-restored' && ck && ck.started && !ck.finished) { const mt = (ck.sinceCue + ck.phase) * SUNG5 + (ck.waitedSeconds || 0); S.t += clamp(mt - S.t, -dt * .5, dt * .5); }
   S.D.frame(w, S, dt); if (skip) for (const n in S.on) { const b = bodyOf(w, n); if (b?.clip5?.own === S) b.clip5Cut = true; } if (mine) F.t = Math.min(F.len, S.t); if (S.t >= S.D.len) { S.done = w.t; S.D.over?.(w, S); for (const P of Object.values(w.people || {})) P.b.want.drop = 0; /* the six went a little low with the last breath (breathe() in chapter5.js), and stand up again */ if (mine) w.finale = null; }
 }
-export function endWatch5(w) { const S = w.watch5; if (!S) return; w.watch5 = w.watch3 = null; for (const b of [w.b, ...Object.values(w.people || {}).map(P => P.b)]) { if (b.clip5?.own === S) { b.clip5 = null; if (S.id === 'ebb-warped') b.rest5 = 2; } b.air5 = null; } const a = w.people?.Sunniva?.b; if (a && S.lets != null) a.look = null; if (a && (S.id === 'ebb-remade' || S.lets != null)) { a.hands = { l: null, r: null }; a.want.fold = 0; } if (w.finale?.kind === 'watched5') w.finale = null; }
+export function endWatch5(w) { const S = w.watch5; if (!S) return; w.watch5 = w.watch3 = null; for (const b of [w.b, ...Object.values(w.people || {}).map(P => P.b)]) { if (b.clip5?.own === S) { b.clip5 = null; if (S.id === 'ebb-warped') b.rest5 = 2; } b.air5 = null; } const a = w.people?.Sunniva?.b; if (a && S.lets != null) a.look = null; if (a && (S.id === 'ebb-remade' || S.lets != null)) { a.hands = { l: null, r: null }; a.want.fold = a.want.drop = 0; } if (w.finale?.kind === 'watched5') w.finale = null; }
 export function watch5View(w) {
   const S = w.watch5; if (!S) return null; if (S.id === 'ebb-warped') return w.hold_([[w.people.Sunniva.b, 1, 1], [w.b, .5, .5]], .5);
   return round5(w);

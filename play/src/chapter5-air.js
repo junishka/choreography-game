@@ -45,6 +45,7 @@ const rush = (K, t, len, level, f0, f1, q = 1, type = 'bandpass', shape = null) 
 const MADE = {
   bell(K, t) { for (const [f, l] of [[880, .09], [1320, .05], [2637, .015]]) tone(K, 'sine', f, t, 1.6, l); },
   lift(K, t) { rush(K, t, 1.5, .13, 180, 120, .7); rush(K, t + 1.35, .25, .16, 110, 70, 1); },
+  click(K, t) { rush(K, t, .03, .2, 2600, 1500, 1.4); tone(K, 'sine', 310, t, .07, .05, 180); rush(K, t + .085, .025, .09, 1800, 1100, 1.4); }, /* the button of the lift, in and out again */
   doors(K, t) { rush(K, t, .7, .1, 300, 200, .7); },
   buzz(K, t) { for (const d of [0, .55]) for (const f of [196, 247]) { const o = K.c.createOscillator(), g = K.c.createGain(), a = K.c.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = f; a.type = 'lowpass'; a.frequency.value = 700; g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.045, t + d + .04); g.gain.setValueAtTime(.045, t + d + .32); g.gain.linearRampToValueAtTime(0, t + d + .4); o.connect(a).connect(g).connect(K.out); o.start(t + d); o.stop(t + d + .45); } },
   tape(K, t) { rush(K, t, .75, .22, 1800, 4200, .6, 'bandpass', [[.05, .7], [.2, .3], [.35, 1], [.5, .4], [.8, 1], [1, 0]]); },
