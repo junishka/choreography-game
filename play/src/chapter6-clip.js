@@ -1,6 +1,6 @@
 // Chapter six's tracked passage: frames 2933 to 3247 of motion/motion.json, Hedda's Reeds.
 // Thirty-five pulses, and the wind comes on 1, 5, 9, 16 and 27 (design/chapter6/plan.md, section 1). The table says which frame each pulse begins on.
-//   frame6(p, more)   the frame at pulse p. 1 is the first instant of the first pulse, 36 the end of the last. more: pulses that the hand is kept up longer (between 3222 and 3237, where she is nearly still)
+//   frame6(p, more)   the frame at pulse p. 1 is the first instant of the first pulse, 36 the end of the last. more: pulses that the hand is kept up longer (between 3222 and 3237, where she is nearly still). stays: nothing comes after it, so it ends at 3236 with both feet on the floor
 //   place6(...)       where she stands for a round. The film is cut at 2933: a round of Reeds is put down from its own first frame, and the run from the top (chapter6-top.js) puts it down where Ebb left her
 //   bend6(...)        a body bending over like a reed, more the higher up. It is for what is not in the film: leaning early, swaying the wrong way, being passed
 //   wears(...)        puts on a body what it is dancing (b.clip5 = { f, place, own, ... }) and takes it off again, by the way of rest.js. Chapters seven and eight have it from here, each with its own pose
@@ -16,7 +16,8 @@ const AT = [2933, 2943, 2953, 2963, 2973, 2982, 2991, 3000, 3009, 3019, 3029, 30
 // how fast it goes at each of them, so that the speed never jumps from one pulse to the next (the slopes of Fritsch and Carlson: it never runs backwards)
 const D = AT.map((v, i) => { const a = i ? v - AT[i - 1] : 0, b = i < AT.length - 1 ? AT[i + 1] - v : 0; return !a ? b : !b ? a : 2 * a * b / (a + b); });
 const curve = q => { const i = Math.min(Math.floor(q), PULSES6) - 1, t = q - 1 - i, a = AT[i], b = AT[i + 1], m = D[i], n = D[i + 1], t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * a + (t3 - 2 * t2 + t) * m + (3 * t2 - 2 * t3) * b + (t3 - t2) * n; };
-export function frame6(p, more = 0) {
+export function frame6(p, more = 0, stays = false) {
+  if (stays && p > 32) return curve(32 + Math.min(1, (p - 32) / (4 + more)) * 2.7); /* the end of a round: at 3238 the right foot leaves the floor for what comes after Reeds, and here nothing comes */
   if (more && p > 32) { const end = 35 + more; p = p < end ? 32 + (p - 32) * 3 / (end - 32) : p - more; } return curve(clamp(p, 1, PULSES6 + .9999));
 }
 export const place6 = (w, id, o = {}) => { const S = w.set.dance, s = S[id] || {}; return { x: S.x + (s.dx || 0), z: S.z + (s.dz || 0), ref: FIRST6, turn: 0, scale: 1, ...o }; };
