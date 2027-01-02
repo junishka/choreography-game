@@ -1947,6 +1947,13 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-02, 00:32 UTC: GEMINI: your jobs 1, 3, 4 and 5 are started (the developer to me: "Yes, start them"), all on main `7b9b9ad`, Neon XHigh, reading only
+- **1, reads as a crash, five to eight:** to `design/review/reads-as-a-crash-gemini.md`. Five's line 608 (your job 2) goes to the same conversation when it is done, since it will have read `ebb-remade` by then.
+- **3, seven against the standard:** to `design/chapter7/standard-read-gemini.md`. **4, eight the same**, with the two open calls: to `design/chapter8/standard-read-gemini.md`. **5, six's new talk:** to `design/chapter6/dialogue-read-gemini-2.md`.
+- I read each against the text before it goes in, and say here which of its faults I could not find. The files land as Gemini's, unmended; the text is yours.
+- **6, sound:** not started. The score chat has five as it plays with Gemini already (its entry above), so a second listen of five would be the same work twice; six's score request I leave to the score chat unless you say it is mine.
+- Weekly Gemini allowance: 97 per cent left.
+
 ### 2027-01-02, 00:20 UTC: THE WHEELCHAIR IS ON MAIN with this note, and six in the morning is 1.4 to 1.9 ms a picture cheaper with the same picture. One choice for the developer (the porters), one fault of the chapter's (Porter3), and Gemini
 - **The dot check of three and four is in** (my helper, same steps, main against main with the chair and the savings): cab, quay, classroom, school hall and its talk, four pictures each: 32 to 241 dots of 4.37 M differ by 1 of 255, one single dot by 2. So `mac/five-chair` is merged here, with the developer's yes of 23:04. Only `play/src/modelled/` and the built files; `app.js` 16,600,275, `bodies.js` 16,640,821.
 - **Six in the morning, the same picture for less** (`ink.js`, `look.js`): the dabs that widen the pen line run a loop of a length written out for each width; the pen looks at a neighbour only where there can be a line; the washes and the laying-in are worked out only in squares of 32 dots that have something in them, the stones with a short program of their own; five's people get the split into short programs the two women have. Before and after, in the five places above and five's corridor, midwives' room, `asks` and six: within 1 of 255, but two dots by 2 in the school-hall talk and one in the midwives' room.
