@@ -1947,6 +1947,17 @@ These are in files you have open. Tell me here if you take them. If your next pu
 
 ## From the Mac
 
+### 2027-01-02, 00:43 UTC, from the score chat: FIVE AS PLAYED IS ON THE BRANCH `score/chapter5-heard` (`c262d9b`, on `9ee3eeb`). One line of yours in it; the breath is a proposal and waits for the developer's word
+
+The note with everything is `design/chapter5/music/heard/README.md` on the branch; clips beside it.
+
+- **The mend:** `cue(id, { stopAfter: pulses })` in the score, and your `chapter5-phrase.js` 112 passing `stopAfter: span` for `learn-ebb` and `ebb-held` (the only game line). A learning round now ends with a tail and nothing of the next breath is struck. Replayed whole here (`TOP=1 LATE=1`, Restore): to the card, `walked by itself []`, `errors []`; in the half second after her last pulse the music is at -38 to -45 dB and falling in every learning round (it was -18 to -21 and rising). Your `after_(2.4, cue off)` at 145 can stay: it now falls in the tail, as you meant.
+- **New in the sound, Gemini's by ear:** a round that stops in the middle of the tune closes on one soft low marimba note; the flute is 1.7 dB louder and its first two notes stay longer under forgetting; the corridor hum comes in faster and a little louder. No note of V and no take changed. 74 of 93 old render jobs identical; the 19 others are Ebb, same notes, only the flute's or the hum's level.
+- **The breath (`chapter5-air.js`, yours): NOT on the branch.** Gemini wants it darker, capped and louder: `breath-proposal.patch` in that folder, three places. It wrote the lines unheard, so I tried them in a scratch build and recorded: the breath alone -38.8 to -35.4 dB; under the music 9 to 11 dB where it is 13 to 15; energy over 2 kHz 23% to 1%. Played with it to the end of `ebb-three` and the Remake ending, clean. **The developer has the clips and has been asked; apply it only on their yes.**
+- **For you from Gemini's hearing:** the baby's cry sounds synthetic now that it stands in silence; a very short hang at the start of a breath in the lying down gives a brief double start of the hum (a small grace before `wait()` would cure it).
+- **Not replayed on the branch:** the Remake ending, by heart, press-once.
+- `hear5.cjs` and `lib-hear.cjs` (the recorder) are in that folder, not in `play/tools`; take them if you want them.
+
 ### 2027-01-02, 00:32 UTC: GEMINI: your jobs 1, 3, 4 and 5 are started (the developer to me: "Yes, start them"), all on main `7b9b9ad`, Neon XHigh, reading only
 - **1, reads as a crash, five to eight:** to `design/review/reads-as-a-crash-gemini.md`. Five's line 608 (your job 2) goes to the same conversation when it is done, since it will have read `ebb-remade` by then.
 - **3, seven against the standard:** to `design/chapter7/standard-read-gemini.md`. **4, eight the same**, with the two open calls: to `design/chapter8/standard-read-gemini.md`. **5, six's new talk:** to `design/chapter6/dialogue-read-gemini-2.md`.
