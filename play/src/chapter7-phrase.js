@@ -14,7 +14,7 @@ import { beside, unbeside } from './beside.js';
 import { aimed } from './whereto.js';
 import { clamp, lerp, smooth } from './draw.js';
 import { HELD3 as HELD, NAME3 as NAME, COUNT_IN } from './chapter3-phrase.js';
-import { frame7, begins7, SUNG7, LEARN7 } from './chapter7-clip.js';
+import { frame7, begins7, SUNG7, LEARN7, CHEEKS7, cheekOf7 } from './chapter7-clip.js';
 import { step5, at5 } from './chapter5-move.js';
 import { sound7 } from './chapter7-air.js';
 import { START, afterRest } from './rest.js';
@@ -53,8 +53,8 @@ export class Phrase7 {
   }
   // where she dances, and where whoever is with her does
   lay() {
-    const w = this.w, d = this.data, D = w.set.dance || { x: w.b.x, z: 2.4 }; this.place = d.place || { x: D.x, z: D.z, ref: this.ref, turn: 0, scale: 1 }; this.startAt = this.stand = begins7(w, this.frame(this.p0), this.place);
-    const P = w.people?.Emeric && !w.people.Emeric.gone ? w.people.Emeric : null; if (d.by && P) { P.path = null; const s = w.set.beside; this.by = { P, place: { x: this.place.x + s.x, z: this.place.z + s.z, ref: this.ref, turn: 0, scale: P.b.scale } }; this.by.stand = begins7(w, this.frame(this.p0), this.by.place); }
+    const w = this.w, d = this.data, D = w.set.dance || { x: w.b.x, z: 2.4 }; this.place = { ...(d.place || { x: D.x, z: D.z, ref: this.ref, turn: 0, scale: 1 }), cheek: CHEEKS7.Berit }; this.startAt = this.stand = begins7(w, this.frame(this.p0), this.place);
+    const P = w.people?.Emeric && !w.people.Emeric.gone ? w.people.Emeric : null; if (d.by && P) { P.path = null; const s = w.set.beside; this.by = { P, place: { x: this.place.x + s.x, z: this.place.z + s.z, ref: this.ref, turn: 0, scale: P.b.scale, cheek: cheekOf7(w, 'Emeric') } }; this.by.stand = begins7(w, this.frame(this.p0), this.by.place); }
     if (d.six) this.six = w.six7?.(this) || null;
   }
   // late: whoever goes a little after her stands a little longer, and comes to rest a little after her. other: it is one of the six, or whoever is beside her

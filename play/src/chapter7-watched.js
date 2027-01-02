@@ -7,7 +7,7 @@
 //   holding-remade     seven people. The bow slower, one more five at the end, and on its last pulse he turns his head to her
 // What he is left in when a dance is over is kept in w.shown.held7 { f, x, z, scale } and is put on him again when a saved game is opened: held7() in chapter7.js
 import { clamp, smooth } from './draw.js';
-import { frame7, begins7, SUNG7 } from './chapter7-clip.js';
+import { frame7, begins7, SUNG7, CHEEKS7, UPTO7 } from './chapter7-clip.js';
 import { fits7 } from './chapter7-phrase.js';
 import { step5, at5 } from './chapter5-move.js';
 import { sound7 } from './chapter7-air.js';
@@ -15,7 +15,7 @@ import { WALL7, wall7 } from './chapter7-six.js';
 import { START, afterRest, atRest } from './rest.js';
 
 const five = (w, p, last, soft = .8) => { const n = Math.floor(p + 1e-6), S = w.watch7; if (S.music || S.led < START || n === S.n || n > last) return; S.n = n; sound7(w, 'drop', { first: (n - 1) % 5 === 0, soft }); };
-const solo = (w, x, z) => ({ x, z, ref: 3248, turn: 0, scale: w.people.Emeric.b.scale });
+const solo = (w, x, z) => ({ x, z, ref: 3248, turn: 0, scale: w.people.Emeric.b.scale, cheek: CHEEKS7.Emeric });
 const wing = w => ({ x: w.set.at.wing.x, z: w.set.at.wing.z, face: .25 });
 const lift = p => p < 16.5 ? 0 : Math.exp(-(((p - 1) % 5) * 1.3)) * smooth(0, .3, (p - 1) % 5); /* on each new five a back lifts a little, and settles */
 function seven(w, S) { S.place = solo(w, w.set.seven.emeric[0], w.set.seven.emeric[1]); S.on = { Emeric: begins7(w, 3248, S.place), Berit: wing(w) }; S.six = w.porters7(w.set.seven.six); Object.assign(S.on, S.six.begins()); }
@@ -32,7 +32,7 @@ export const WATCHED7 = {
     init(w, S) { S.on = { Emeric: w.set.at.stool, Berit: wing(w) }; S.light = 0; w.shown.stool = 1; for (const [n, s] of w.set.cups) S.on[n] = s; },
     frame(w, S) { const E = w.people.Emeric, b = E.b, t = S.t, X = w.shown; if (!S.lit) { S.lit = 1; sound7(w, 'light'); } S.light = smooth(0, 1.4, t); E.sits = { ...w.set.at.stool }; const fold = smooth(2.6, 3.4, t) - smooth(5.6, 6.3, t), up = smooth(7, 7.6, t) - smooth(8.6, 9.2, t); b.look = t < 9 ? { x: w.set.at.light.x, y: .2, z: w.set.at.light.z } : null; E.arms = { fold, up, tea: smooth(9.4, 10.4, t) }; if (t > 9.6 && w.people.Oskar?.hold === 'cup7') { w.people.Oskar.hold = null; E.hold = 'cup7'; X.tea7 = 1; } } },
   'holding-remade': { len: 32.6 * SUNG7 + 5 * SUNG7 + .3, cue: 'holding-remade', wing: 1, turns: 1, init(w, S) { seven(w, S); S.p = 1; },
-    frame(w, S, dt) { S.p += dt / SUNG7 * (S.p >= 7 && S.p < 11 ? 2 / 3 : 1); const p = S.p, q = Math.min(31, p), E = w.people.Emeric; five(w, p, 35, .7); E.b.clip5 = { f: frame7(q), place: S.place, loud: p < 17 && S.led >= START ? .5 : 0, ...S.worn() }; E.b.head7 = { k: smooth(35, 36, p) * (1 - smooth(0, 1, S.lets || 0)), to: [-1, .22, .5] }; S.six.show(S, q, dt, lift(p)); } },
+    frame(w, S, dt) { S.p += dt / SUNG7 * (S.p >= 7 && S.p < 11 ? 2 / 3 : 1); const p = S.p, q = Math.min(31, p), E = w.people.Emeric; five(w, p, 35, .7); E.b.clip5 = { f: frame7(q), place: S.place, loud: p < 17 && S.led >= START ? .5 : 0, ...S.worn() }; E.b.head7 = { k: smooth(35, 36, p) * (1 - smooth(0, 1, S.lets || 0)), to: UPTO7 }; S.six.show(S, q, dt, lift(p)); } },
 };
 
 export function begin7(w, id, memory, music) {

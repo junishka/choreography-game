@@ -10,7 +10,7 @@ import { Add8 } from './chapter8-phrase.js';
 const more = Run => class extends Run {
   update(dt) {
     super.update(dt); const H = this.inner5, w = this.w; if (!(H instanceof Phrase7) || H.goes8) return; H.goes8 = 1; const by = H.heart;
-    H.finish = () => { if (H.over || this.inner5 !== H) return; H.over = 'done'; const A = this.inner5 = new Add8(w, this.id, { passes: [5], pace: SUNG8, place: this.last.place, heart: by ? 1 : 0, bare: 1, keys: 0, says: 'inward-again' }, { ...this.o, most: 1, finish: () => { this.over = 'done'; this.done = w.t; w.keys.left = w.keys.right = false; this.o.finish(null); } }); A.outer = this; if (TUNE.pressMode) A.virtual = { space: true }; };
+    H.finish = () => { if (H.over || this.inner5 !== H) return; H.over = 'done'; const A = this.inner5 = new Add8(w, this.id, { passes: [5], pace: SUNG8, place: H.place, heart: by ? 1 : 0, bare: 1, keys: 0, says: 'inward-again' }, { ...this.o, most: 1, finish: () => { this.over = 'done'; this.done = w.t; w.keys.left = w.keys.right = false; this.o.finish(null); } }); A.outer = this; if (TUNE.pressMode) A.virtual = { space: true }; };
   }
   view() { const A = this.inner5; if (A instanceof Add8) return this.w.hold_([[this.w.b, 1.1, 1.1]], .52); return super.view(); }
 };

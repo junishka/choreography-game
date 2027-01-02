@@ -3,7 +3,7 @@
 //   porters7(w, at)    the same six in a dance that is watched: begins() and show(own, p, dt, lift)
 //   wall7(w)           back to the wall, all of them, with room for the whole dance
 import { clamp, smooth } from './draw.js';
-import { frame7, begins7 } from './chapter7-clip.js';
+import { frame7, begins7, CHEEKS7 } from './chapter7-clip.js';
 import { at5, go5 } from './chapter5-move.js';
 import { PORTERS7 } from './chapter7-people.js';
 
@@ -15,7 +15,7 @@ const behind = (n, p) => { const l = LATE[n] + (LOST[n] || 0) * smooth(12.6, 13.
 const less = f => .62 * (1 - smooth(3405, 3429, f)); /* how much smaller. On the floor there is nothing to make smaller */
 
 function group(w, at) {
-  const place = {}; for (const n of PORTERS7) place[n] = { x: at[n][0], z: at[n][1], ref: 3248, turn: 0, scale: w.people[n].b.scale, small: less, leg: .5 }; let start = null; const G = { place, wait: 0, begins: () => start ||= Object.fromEntries(PORTERS7.map(n => [n, begins7(w, 3248, place[n])])),
+  const place = {}; for (const n of PORTERS7) place[n] = { x: at[n][0], z: at[n][1], ref: 3248, turn: 0, scale: w.people[n].b.scale, small: less, leg: .5, cheek: CHEEKS7[n] }; let start = null; const G = { place, wait: 0, begins: () => start ||= Object.fromEntries(PORTERS7.map(n => [n, begins7(w, 3248, place[n])])),
     show(own, p, dt, lift = 0) { for (const n of PORTERS7) { const P = w.people[n]; if (P.gone) continue; const b = P.b, q = behind(n, p); b.clip5 = { f: frame7(q), place: place[n], loud: p > 1 && p < 17 ? .16 : 0, ...own.worn(LATE[n], 1) }; b.look = null; b.air5 = p > 16 ? { k: .3 + lift * .7, shrug: lift * .25, big: 1.4 } : null; } },
     there(dt) { let all = true; G.wait += dt; const to = G.begins(); for (const n of PORTERS7) { const P = w.people[n], b = P.b; if (P.gone) continue; P.path = null; if (b.up7) { all = false; continue; } if (at5(b, to[n])) { b.look = null; continue; } if (b.clip5?.place === place[n]) continue; all = false; if (!w.walks5?.[n]) go5(w, n, { ...to[n], v: 1.25 }); } return all || G.wait > 15; },
     dance(round, p, dt) { if (!round.came) return; if (round.state === 'ready' || round.state === 'lead' || round.running || round.over) { const u = (p - 1) % 5; G.show(round, p, dt, p > 16 && p < 31 ? smooth(0, .3, u) * Math.exp(-u * 1.3) : 0); } } }; /* on each new five six backs lift a little, with her key, and settle */
